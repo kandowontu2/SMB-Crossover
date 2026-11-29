@@ -1,6 +1,6 @@
-# Shared engine optimization, November 30
+# Shared engine optimization, November 29
 
-The Downloads nightly is `f099c547ff4701dd7a3b77664f8a342457ba2944f3d48b1cff09033c1f4ac611`.
+The header/resolver update is `f099c547ff4701dd7a3b77664f8a342457ba2944f3d48b1cff09033c1f4ac611`.
 It retains the delivered renderer and Prince standing-climb repairs, then adds
 two shared changes with disjoint native byte edits and an exact inverse.
 
@@ -50,3 +50,55 @@ image sequence or release asset was created. The working build inventory was
 Prince's walking-left Up input at the floating brick is still an open case.
 The next private adapter is being checked for preservation of the existing
 supported-recovery action before it enters the native emulator queue.
+
+## Shared HUD and weapon routing
+
+The current Downloads nightly, `cfa01f5a79e937d1337891c685104707724933876a20a6bfbeb676cdd0739332`,
+adds two bounded native dispatcher edits over f099. Both use their existing
+space and the existing public call protocol. Original owning routines still
+perform their gameplay and cold-loading work. The source qualification covers
+6,198 mapped pairs, all 256 alternate values in four families, 128 status
+patterns, 223 NMI and 223 IRQ cut points, and 176 cold gameplay updates over
+11 identities. The active Castlevania UI can return a different carry bit;
+the actual caller kills that bit before reading it. All other returned flags
+and application state retain their required values.
+
+| Menu-selected character | Missed reads, f099 to cfa | Instruction-level saving per update |
+| --- | ---: | ---: |
+| Bass | 30 to 16 | 1,077 cycles |
+| Mario | 0 to 0 | 305 cycles |
+| Samus | 0 to 0 | 297 cycles |
+| Rogue Dawn | 47 to 47 | 17 additional cycles |
+| Roll | 0 to 0 | unchanged |
+| Quick Man | 63 to 63 | unchanged |
+| Leonardo | 0 to 0 | 3 cycles |
+| Little Mac | 0 to 0 | 108 cycles |
+| Zelda II Link | 6 to 6 | 79 cycles |
+| Vic Viper | 0 to 0 | 118 cycles |
+
+The ordinary samples contain 48 idle and 16 Right gameplay updates. Vic Viper
+uses 24 idle and eight Right updates so that the ship's automatic scrolling
+does not bring an enemy into an empty-scene measurement. All samples use normal
+menu selection and physical controller input. Rogue Dawn needs 79 video frames
+for 64 updates; Quick Man needs 95. This update does not resolve their lag.
+
+Bass's per-frame update histogram improves from 29 zero / 6 single / 29 double
+updates to 18 / 28 / 18 in the 64-frame interval. Its worst sampled idle update
+falls from 30,652 to 29,472 cycles and its worst walking update from 31,942 to
+30,863. These full update costs include interrupts and drawing. Completing
+more draws can obscure a leaf routine's CPU saving in total work.
+
+Four superseded November 1 Arthur emulator startup logs were pruned while their
+compact results, profiles, bindings and source remain. The removed logs were
+the terrain and terrain-baseline logs under `arthur-auth-fast-1101-v2`, plus the
+pit-death and terrain logs under `arthur-camera-1101-v3`. No current replay
+depends on them. Build storage after that cleanup was 2,907,891,053 bytes and
+19,989 files.
+
+The installed bytes match the tested candidate. Actual Downloads receipts match
+the paired private tests for Bass, Mario, Samus and Rogue Dawn. Prince's
+standing floating-brick replay also passes at X1274/Y112 with four health and
+both lives, receipt `86af6a512f631e154bef3cac7358ece56fe1fd4eda0406e66ca745b2b4f47b29`.
+The compact combined evidence is `build/shared-legacy-local-1130/receipt.json`.
+Patch checks were clear before and after replacement. No backups, captures or
+release assets were created.
