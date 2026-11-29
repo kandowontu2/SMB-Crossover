@@ -149,6 +149,12 @@ local function renderedFrameAudit()
  if not side then return end
  local sign=side=='left'and 1 or -1
  if q.pad~=(side=='left'and 1 or 2)then return end
+ -- On the return trip the player presses Left while still landing and facing
+ -- away from the pipe. Keep those frames in the full publication audit. Start
+ -- the contact displacement measurement when the gameplay route records the
+ -- grounded, correctly facing approach, up to 32 pixels before collision.
+ local approach=face[side]
+ if not approach or not approach.armed or q.commit<approach.armed.commit then return end
  -- Start before contact, after the actual sprite publication is near the face.
  if side=='left'and q.native_x<880 or side=='right'and q.native_x>976 then return end
  if not anchor then
@@ -284,7 +290,7 @@ def check_observer():
     lua = LuaRuntime()
     setup = r'''
 local mem,hw,src,callbacks,cpu={},{},{},{},{['cpu.x']=0}
-local face={started=1,phase='left-approach'}
+local face={started=1,phase='left-approach',left={armed={commit=0}},right={armed={commit=0}}}
 local late,frame,commits,pad={},100,1900,1
 local function read(a)return mem[a]or 0 end
 local function source(a)return src[a]or 0 end

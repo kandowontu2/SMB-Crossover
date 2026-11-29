@@ -10,6 +10,7 @@ import compose_prince_ledge_landing_1124 as Build
 INSTALL_TESTS = ('224', '405', 'ordinary', 'fourth', 'stage')
 extra_contact_extents = None
 completed_cap_route = False
+first_face_reach_route = False
 
 
 LEDGE_ROUTE = """
@@ -195,11 +196,15 @@ def replay_extents(raw):
 
 
 def replay(script, path, raw, test, parent):
-    if test in ('fourth-face', 'fourth-reverse-face', 'fourth-incoming', 'fourth-cap'):
+    if test in ('fourth-face', 'fourth-reverse-face', 'fourth-incoming', 'fourth-cap', 'fourth-quick-up', 'fourth-rendered'):
         import prince_fourth_face_route_1129 as Face
         base = Pipes.Build.inverse(parent)
         contents = Face.controller(raw, base, replay_extents(raw), reverse_only=test=='fourth-reverse-face',
-                                   incoming=test=='fourth-incoming', cap_only=test=='fourth-cap')
+                                   incoming=test=='fourth-incoming', cap_only=test=='fourth-cap',
+                                   quick_up=test=='fourth-quick-up')
+        if test == 'fourth-rendered':
+            import prince_fourth_oam_audit_1129 as Oam
+            contents = Oam.extend(contents, raw, diagnostic=True)
     elif test in ('walk-only', 'walk-only-both', 'walk-trace'):
         import run_prince_pipe_walk_only_1126 as Walk
         contents = Walk.controller(raw, both=test == 'walk-only-both', trace=test == 'walk-trace')
@@ -207,10 +212,22 @@ def replay(script, path, raw, test, parent):
         contents = Pipes.first_pipe(raw, mixed=test == 'mixed')
     elif test == 'second-return':
         contents = pipe_crossing(raw, None, 2, reverse=True)
-    elif test in ('stage', 'fourth', 'fourth-return', 'third-return', 'third-edge', 'third-close'):
+    elif test in ('stage', 'stage-early-up', 'fourth', 'fourth-return', 'third-return', 'third-edge', 'third-close'):
         base = Pipes.Build.inverse(parent)
-        if test == 'stage':
+        if test in ('stage', 'stage-early-up'):
             contents = Pipes.Replay.stage_controller(raw, base, replay_extents(raw))
+            if first_face_reach_route:
+                # The player can press Up as soon as Prince's body reaches the
+                # pipe. A held direction now keeps his contact pose steady.
+                marker = "  elseif progress=='third-running-flight' then"
+                assert contents.count(marker) == 1
+                approach = 's.action==20' if test == 'stage-early-up' else '(s.action==1 or s.action==30 or s.action==32)'
+                contents = contents.replace(marker, marker + """
+    if APPROACH and s.x==897
+       and math.abs(s.foot-208)<=2 and solid(s.x+8,208)
+       and read(0x65a)+s.scroll==911 and tile(912,144)==0x10 then
+      late.fourth_practical_stand=s;switch('fourth-practical-up',8);return
+    end""".replace('APPROACH', approach), 1)
             import compose_prince_fourth_landing_1129 as Landing
             if Build.H(raw) == Landing.CANDIDATE or completed_cap_route:
                 begin = contents.index("  elseif progress=='fourth-practical-up' then")
@@ -364,15 +381,18 @@ def native(raw, installed, parent, tests, install=False):
             if test in ('walk-only', 'walk-only-both', 'walk-trace'):
                 import run_prince_pipe_walk_only_1126 as Walk
                 result['walk_only'] = Walk.compact_audit(receipt['later_route'].get('walk_only', {}))
-            if test in ('fourth-face', 'fourth-reverse-face', 'fourth-incoming', 'fourth-cap'):
+            if test in ('fourth-face', 'fourth-reverse-face', 'fourth-incoming', 'fourth-cap', 'fourth-quick-up', 'fourth-rendered'):
                 import prince_fourth_face_route_1129 as Face
                 result['fourth_face'] = Face.compact(receipt)
+                if test == 'fourth-rendered':
+                    import prince_fourth_oam_audit_1129 as Oam
+                    result['rendered'] = Oam.compact(receipt)
             ledge = receipt['later_route'].get('ledge')
             if ledge:
                 result = report(dict(result, steps=ledge))
             else:
                 result['terminal'] = Pipes.compact(result['terminal'])
-            if test == 'stage' and not result['passed']:
+            if test in ('stage', 'stage-early-up') and not result['passed']:
                 result['phase'] = receipt.get('progress')
                 result['third_jump'] = {k: Pipes.compact(v) for k, v in receipt['later_route'].items()
                                         if k in ('third_running_request', 'third_running_admission', 'fourth_practical_stand')}
@@ -397,7 +417,7 @@ def native(raw, installed, parent, tests, install=False):
                     assert result['states']['terminal']['x'] == ledge['stand']['x']
                 elif test == '405':
                     assert ledge['recovery_y'] <= ledge['top'] - 30
-                elif test == 'stage':
+                elif test in ('stage', 'stage-early-up'):
                     assert receipt['grounded_1_2_completed_returns'] >= 25
                     assert receipt['persistent_sword']['Sword'] == 1
         if install:
@@ -442,6 +462,11 @@ if __name__ == '__main__':
     parser.add_argument('--climb-cap', action='store_true', help='Test the landing after a completed pipe climb')
     parser.add_argument('--grounded-contact', action='store_true', help='Test pipe contact before rendering')
     parser.add_argument('--complete-contact', action='store_true', help='Test wall contact, grabbing and cap landing')
+    parser.add_argument('--first-contact-up', action='store_true', help='Test climbing immediately after walking into a tall pipe')
+    parser.add_argument('--swept-reach', action='store_true', help='Test first-contact climbing with pre-render wall collision')
+    parser.add_argument('--recovery-up', action='store_true', help='Test holding Up while recovering from a fall against the pipe')
+    parser.add_argument('--bank-return', action='store_true', help='Test the wall sweep with restored sprite render bank')
+    parser.add_argument('--swept-cap', action='store_true', help='Test early wall contact and cap landing with stock grabs')
     parser.add_argument('--active-fall', action='store_true', help='Test steering during pipe descent')
     parser.add_argument('--walkoff', action='store_true', help='Test both the used-block grab and pipe walk-off updates')
     parser.add_argument('--grab', action='store_true', help='Test the close-range used-block grab update')
@@ -449,11 +474,58 @@ if __name__ == '__main__':
     parser.add_argument('--install', action='store_true')
     args = parser.parse_args()
     installed = Pipes.Replay.ROM.read_bytes()
-    if args.grounded_contact or args.complete_contact:
+    if args.swept_reach or args.recovery_up:
+        import compose_prince_first_contact_up_1129 as Reach
+        import compose_prince_swept_reach_1129 as Candidate
+        import compose_prince_fourth_landing_1129 as Landing
+        import compose_prince_used_ledge_grab_1126 as Grab
+        import compose_prince_active_pipe_fall_1126 as Active
+        if Build.H(installed) == Landing.CANDIDATE:
+            old = Landing.inverse(installed)
+        elif Build.H(installed) == Reach.CANDIDATE:
+            old = Landing.inverse(Reach.inverse(installed))
+        elif Build.H(installed) == Candidate.CANDIDATE:
+            old = Candidate.inverse(installed)
+        else:
+            import compose_prince_recovery_up_1129 as Recovery
+            old = Candidate.inverse(Recovery.inverse(installed))
+        raw = installed
+        if args.trial or args.install:
+            raw = Candidate.compose(old)
+            if args.recovery_up:
+                import compose_prince_recovery_up_1129 as Recovery
+                raw = Recovery.compose(raw)
+        extra_contact_extents = Candidate.static_extents
+        completed_cap_route = True
+        first_face_reach_route = True
+        parent = Build.inverse(Grab.inverse(Active.inverse(old)))
+        INSTALL_TESTS = ('fourth-rendered', 'fourth-quick-up', 'walk-only-both', 'used-late',
+                         'stage-early-up' if args.recovery_up else 'stage')
+        native(raw, installed, parent, args.tests, args.install)
+        raise SystemExit(0)
+    if args.first_contact_up:
+        import compose_prince_first_contact_up_1129 as Candidate
+        import compose_prince_fourth_landing_1129 as Landing
+        import compose_prince_used_ledge_grab_1126 as Grab
+        import compose_prince_active_pipe_fall_1126 as Active
+        baseline = installed if Build.H(installed) == Landing.CANDIDATE else Candidate.inverse(installed)
+        raw = Candidate.compose(baseline) if args.trial or args.install else installed
+        extra_contact_extents = Candidate.static_extents
+        completed_cap_route = True
+        parent = Build.inverse(Grab.inverse(Active.inverse(Landing.inverse(baseline))))
+        INSTALL_TESTS = ('fourth-quick-up', 'fourth-cap', 'walk-only-both', 'used-late', 'stage')
+        native(raw, installed, parent, args.tests, args.install)
+        raise SystemExit(0)
+    if args.grounded_contact or args.complete_contact or args.swept_cap or args.bank_return:
         import compose_prince_active_pipe_fall_1126 as Active
         import compose_prince_used_ledge_grab_1126 as Grab
         import compose_prince_fourth_landing_1129 as Landing
-        if args.complete_contact:
+        if args.bank_return:
+            import compose_prince_export_bank_return_1129 as Candidate
+        elif args.swept_cap:
+            import compose_prince_swept_cap_1129 as Candidate
+            completed_cap_route = True
+        elif args.complete_contact:
             import compose_prince_complete_contact_1129 as Candidate
             completed_cap_route = True
         else:

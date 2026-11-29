@@ -44,7 +44,8 @@ local function faceContact(s,side)
   t={start=q,best=q,last_x=s.x,last_change=commits,max_reverse_displacement=0,
      max_reverse_step=0,previous_x=s.x,started=commits};face[side]=t
  end
- local near_floor=s.y_high==1 and s.ground==0 and math.abs(s.foot-208)<=4 and
+ local wall_stance=s.action==1 or s.action==30 or s.action==32
+ local near_floor=s.y_high==1 and (s.ground==0 or wall_stance) and math.abs(s.foot-208)<=4 and
                   (solid(s.x+2,208) or solid(s.x+13,208))
  if not t.armed and not (floor(s) or near_floor)then
   assert(commits-t.started<80,
@@ -52,7 +53,7 @@ local function faceContact(s,side)
   return
  end
  if not face.grounded_start and side=='left' then
-  if s.action==20 or not support(s) then return end
+  if s.action==20 or not (support(s) or near_floor) then return end
   face.grounded_start=q
  end
  assert(s.hp==face.grounded_start.hp and s.lives==face.initial.lives,'Health and lives retained during fourth-pipe contact')
@@ -157,7 +158,7 @@ def controller(raw, baseline, extra_extents=(), reverse_only=False, incoming=Fal
     marker = 'local function laterTick(s)'
     assert text.count(marker) == 1
     policy = POLICY.replace('@WALL@', str(wall))
-    if quick_up or cap_only:
+    if quick_up or cap_only or incoming:
         policy += """
 face.reach_events={}
 face.tile_events={}
@@ -187,10 +188,14 @@ end
         contact_marker = ' if t.armed then'
         assert policy.count(contact_marker) == 1
         policy = policy.replace(contact_marker, """
- if t.armed and floor(s) and q.wall_timer>0 and gap>=0 and gap<=3 then
-  t.stop=q;facePhase(side..'-up',8,s);return
+ local floor_contact=(floor(s) or math.abs(s.foot-208)<=2 and solid(s.x+8,208))
+ if t.armed and floor_contact and gap>=0 and gap<=1 then
+  t.immediate=true;t.stop=q;facePhase(side..'-up',8,s);return
  end
 """ + contact_marker)
+        start = policy.index(' if commits-t.last_change>=face.stable_required then')
+        end = policy.index(' if commits-t.started>=180 then', start)
+        policy = policy[:start] + policy[end:]
         policy = policy.replace('Fourth pipe continuous contacts, Up climbs, cap rests and walk-offs both sides',
                                 'Fourth pipe immediate Up after contact, cap rests and walk-offs both sides')
     if cap_only:
@@ -248,7 +253,7 @@ def compact(receipt):
         if side not in audit:
             continue
         t = audit[side]
-        out[side] = {k: t[k] for k in ('stable_commits', 'gap_native', 'close', 'max_reverse_displacement', 'max_reverse_step') if k in t}
+        out[side] = {k: t[k] for k in ('immediate', 'stable_commits', 'gap_native', 'close', 'max_reverse_displacement', 'max_reverse_step') if k in t}
         out[side].update({k: state(t[k]) for k in ('start', 'armed', 'best', 'stop', 'climb', 'cap', 'rest', 'walkoff', 'climb_terminal') if k in t})
         if 'recoil' in t:
             out[side]['recoil'] = dict(pixels=t['recoil']['pixels'], before=state(t['recoil']['from']), after=state(t['recoil']['to']))
