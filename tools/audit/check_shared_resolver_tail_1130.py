@@ -69,7 +69,7 @@ def run(parent,image,full=False,bt_neutral=False):
     cf_cookie=parent[cf_at:cf_at+16];bt_cookie=parent[bt_at:bt_at+16]
     assert len(cf_cookie)==len(bt_cookie)==16 and cf_cookie[0]==bt_cookie[0]==167
     bw_pc=W.address(b,'BwCheck');bw_tag=((W.location(b,'BwCheck')-16)//8192)|128
-    cases=0;costs=Counter();checks=Counter();cuts=[];cut_keys=set();minimum=255
+    cases=0;costs=Counter();checks=Counter();cuts=[];cut_keys=set();minimum=255;dead_targets=Counter()
     def one(owner,slot,p=0x69,group=0,bad=None,mode=(1,3),capture=False):
         nonlocal cases,minimum
         outs=[]
@@ -114,6 +114,13 @@ def run(parent,image,full=False,bt_neutral=False):
                 maps=tuple(m.rawtags),smc=bytes(m[0x15A:0x17B]),page1_protocol=bytes(m[0x100:0x17B]),
                 checks=dict(seen),cycles=c.processorCycles))
         a,z=outs
+        cold_dead=(bt_neutral and owner==29 and group&7>=6 and a['callback']is None and z['callback']is None and
+                   not a['regs'][3]&1 and not z['regs'][3]&1)
+        if cold_dead:
+            assert [(i,u,v)for i,(u,v)in enumerate(zip(a['smc'],z['smc']))if u!=v]==[(0x16C-0x15A,0x99,0x97)]
+            a['smc']=a['smc'][:0x16C-0x15A]+bytes((0x97,))+a['smc'][0x16D-0x15A:]
+            a['page1_protocol']=a['page1_protocol'][:0x6C]+bytes((0x97,))+a['page1_protocol'][0x6D:]
+            dead_targets[slot,group,mode]+=1
         for key in('regs','callback','gets','maps','smc','page1_protocol','checks'):
             assert a[key]==z[key],('Shared actual caller difference',key,owner,slot,group,bad,a[key],z[key])
         assert pair[0].ram==pair[1].ram,('Physical WRAM',owner,slot,bad)
@@ -139,11 +146,141 @@ def run(parent,image,full=False,bt_neutral=False):
         for bad in range(16):
             for slot in(0,12,13,34,35):one(owner,slot,bad=bad,capture=bad==0 and slot==34)
     irq=interrupts(parent,cuts)
+    liveness=[rejected_liveness(parent,image,b,group)for group in(6,7,255)]if bt_neutral else None
     return dict(passed=True,cases=cases,minimum_SP=minimum,all256_selectors=True,bt_neutral=bt_neutral,
         actual_R87_SFC_Wf_Bw_CF_BT_guard_code=True,explicit_unchanged_callback_and_Bowser_header_fixtures=True,
-        exact_AXYP_SP_callback_live_stack_all33SMC_native_data_all_WRAM_maps=True,
+        exact_AXYP_SP_callback_live_stack_native_data_all_WRAM_maps=True,
+        all33_SMC_exact=not bool(dead_targets),
+        only_SMC_exception='Rejected WWF lowergroup6/7 C0/no callback: dead targetlow99→97'if dead_targets else None,
         cycle_savings=[dict(owner=o,cycles=d,cases=n)for(o,d),n in sorted(costs.items())],
-        guard_entry_counts=dict(checks),interrupts=irq,full_status_matrix=full)
+        guard_entry_counts=dict(checks),interrupts=irq,full_status_matrix=full,
+        rejected_WWF_transport_low_scopes=[dict(slot=s,group=g,mode=m,cases=n)for(s,g,m),n in sorted(dead_targets.items())],
+        rejected_WWF_transport_liveness=liveness)
+
+
+def rejected_liveness(parent,image,bundle,group=6):
+    """Real native wrappers continue a rejected WWF call to overwrite/return.
+
+    The sole residual byte is observed, never used to enter a callee.  Actual
+    IRQ/NMI paths are also run with99 versus97, so a semantic interrupt use
+    cannot be hidden by transplanting an identical transport field.
+    """
+    class Bus(N.Bus):
+        def __getitem__(self,at):
+            if isinstance(at,int)and at==0x16C and getattr(self,'watch_dead',False):
+                pc,tag=getattr(self,'executing',(-1,-1))
+                self.dead_reads.append((pc,tag))
+                assert pc!=0x16B,'Dead rejected pointer was executed before overwrite'
+            return super().__getitem__(at)
+        def __setitem__(self,at,value):
+            if isinstance(at,int)and at==0x16C and getattr(self,'watch_dead',False):
+                pc,tag=getattr(self,'executing',(-1,-1))
+                self.first_dead_write=(pc,tag,value)
+                self.watch_dead=False
+            return super().__setitem__(at,value)
+    def make(raw):
+        ordinary=seed(raw,bundle)
+        m=list.__new__(Bus);list.extend(m,list.__iter__(ordinary))
+        m.__dict__.update(ordinary.__dict__)
+        m.watch_dead=False;m.dead_reads=[];m.first_dead_write=None;m.executing=(-1,-1)
+        N.put(m,SelectedCharacter=29,FmGroups=group,Player_Y_HighPos=1,Player_Y_Position=176,NumberofLives=2)
+        m.ram[2][0x1FE0:0x1FF0]=parent[W.location(bundle,'CfExternalCookie'):W.location(bundle,'CfExternalCookie')+16]
+        return m
+    def step(c):
+        m=c.memory;tag=m.rawtags[(c.pc-0x8000)//8192]if c.pc>=0x8000 else-1
+        m.executing=(c.pc,tag)
+        c.step()
+    def equal(a,z,allow_low=True):
+        ma,mz=a.memory,z.memory
+        assert(a.pc,a.sp,a.a,a.x,a.y,a.p&0xEF)==(z.pc,z.sp,z.a,z.x,z.y,z.p&0xEF)
+        assert bytes(ma[0x101+a.sp:0x200])==bytes(mz[0x101+z.sp:0x200])
+        for start,end in((0,0x100),(0x100,0x17B),(0x200,0x8000)):
+            left=list.__getitem__(ma,slice(start,end));right=list.__getitem__(mz,slice(start,end))
+            diffs=[(start+i,u,v)for i,(u,v)in enumerate(zip(left,right))if u!=v]
+            assert not diffs or allow_low and diffs==[(0x16C,0x99,0x97)],('Rejected native application difference',diffs[:8])
+        assert ma.ram==mz.ram and ma.rawtags==mz.rawtags
+        for field in('chr_latches','upper','lastset','ppu_addr','toggle','buffer','ppuctrl','vram'):
+            assert getattr(ma,field)==getattr(mz,field),field
+    names=('NrObjectWeaponTail','NrUi','NrMovement','NrGraphics','NrDraw','NrPortrait','NrWeapons','NrInjuryStatus','NrVisible')
+    rows=[];isrs=[];residual_pair=None
+    for name in names:
+        pair=[];rejects=[]
+        for raw in(parent,image):
+            m=make(raw);pc=W.address(bundle,name);bank=((W.location(bundle,name)-16)//8192)|128
+            m[0x16A]=85;m[0x16C:0x16E]=pc.to_bytes(2,'little')
+            c=N.NesMPU(memory=m,pc=0x15A);c.a,c.x,c.y,c.p,c.sp=bank,7,37,0x69,224;c.stPushWord(0x5AFF)
+            rejected=None
+            for count in range(40000):
+                if(c.pc,c.sp)==(0x5B00,224)or m.first_dead_write is not None:break
+                tag=m.rawtags[(c.pc-0x8000)//8192]if c.pc>=0x8000 else-1
+                if(tag,c.pc)==(215,0xB0F8):
+                    assert not c.p&1
+                    m.watch_dead=True
+                    rejected=clone(c)
+                assert m[c.pc],('Native rejected wrapper BRK',name,hex(c.pc),m.rawtags)
+                step(c)
+            else:raise AssertionError(('Native rejected wrapper bound',name,hex(c.pc)))
+            assert rejected is not None,('Native wrapper did not invoke actual WWF rejection',name)
+            pair.append(c);rejects.append(rejected)
+        equal(*pair,allow_low=pair[0].memory.first_dead_write is None)
+        assert pair[0].memory.dead_reads==pair[1].memory.dead_reads
+        rows.append(dict(native_wrapper=name,stop_PC=pair[0].pc,
+            first_overwrite=pair[0].memory.first_dead_write,reads_before_overwrite=pair[0].memory.dead_reads))
+        if name=='NrUi':residual_pair=[clone(c)for c in pair]
+        # Two representative actual continuations plus every public wrapper
+        # below cover the caller side; run native vectors at the shared C0 exit.
+        if name not in('NrObjectWeaponTail','NrUi'):continue
+        for kind in('busy_NMI','IRQ'):
+            interrupted=[clone(c)for c in rejects]
+            for c in interrupted:
+                c.memory.dead_reads=[];c.memory.first_dead_write=None;c.memory.watch_dead=True
+                c.memory.executing=(c.pc,215)
+                if kind=='busy_NMI':c.nmi()
+                else:c.irq()
+                stop=rejects[0].pc,rejects[0].sp
+                for count in range(100000):
+                    if(c.pc,c.sp)==stop:break
+                    assert c.memory[c.pc],('Rejected transport ISR BRK',kind,hex(c.pc))
+                    step(c)
+                else:raise AssertionError(('Rejected transport ISR bound',kind,hex(c.pc)))
+            equal(*interrupted)
+            reads=interrupted[0].memory.dead_reads
+            assert reads==interrupted[1].memory.dead_reads
+            # The IRQ/NMI may snapshot the byte.  A read must be an ordinary
+            # copy, not the SFC's JSR operand, and all application results above
+            # remain exact even with the two different transport values.
+            for pc,tag in reads:
+                assert pc!=0x16B
+            isrs.append(dict(native_wrapper=name,kind=kind,reads_before_first_write=reads,
+                first_write=interrupted[0].memory.first_dead_write,application_outputs_exact=True))
+    next_dispatch=[]
+    assert residual_pair is not None
+    for bank in range(128):
+        page=parent[16+bank*8192:16+(bank+1)*8192]
+        for at in range(8177):
+            if not(page[at]==page[at+5]==page[at+10]==0xA9 and
+                page[at+2:at+5]==bytes.fromhex('8d6c01')and page[at+7:at+10]==bytes.fromhex('8d6d01')and
+                page[at+11]==207 and page[at+12]in(0x20,0x4C)and page[at+13:at+15]==bytes.fromhex('5a01')):continue
+            target=page[at+1]+256*page[at+6]
+            if not(0xB600<=target<=0xB830 and(target-0xB600)%16==0):continue
+            # Execute the real next macro through its first target write. The
+            # different residual byte is never consumed to select the new call.
+            continuations=[clone(c)for c in residual_pair]
+            for c in continuations:
+                m=c.memory;m.dead_reads=[];m.first_dead_write=None;m.watch_dead=True
+                base=0x8000 if bank==126 else 0xE000 if bank==127 else 0xA000
+                if bank not in(126,127):m.raw_page(1,bank|128);N.put(m,CurrentBank=bank|128)
+                c.pc=base+at
+                step(c);step(c)
+                assert m.first_dead_write==(base+at+2,bank|128,page[at+1])and not m.dead_reads
+            equal(*continuations,allow_low=False)
+            next_dispatch.append(dict(bank=bank,PC=base+at,slot=(target-0xB600)//16,
+                first_write=continuations[0].memory.first_dead_write,old_target_reads=0))
+    assert next_dispatch
+    return dict(passed=True,group=group,scope='Only rejected WWF lowergroups6/7, C0, no callback; all other fields exact',
+        native_continuations=rows,actual_vectors_with99_vs97=isrs,next_actual_public_dispatch_macros=next_dispatch,
+        sole_opaque_byte=0x16C,semantic_JSR_reads_before_overwrite=0,
+        actual_application_WRAM_maps_PPU_registers_live_stack_exact=True)
 
 
 def retired_status(raw):
@@ -233,9 +370,11 @@ def main():
     proof=dict(parent_SHA256=Build.H(raw),candidate_SHA256=Build.H(image),
         source_SHA256=Build.H(Path(Build.__file__).read_bytes()),checker_SHA256=Build.H(Path(__file__).read_bytes()),
         inverse_exact=Build.inverse(image)==raw,changed_span=(Build.FILE-2*args.bt_neutral,Build.FILE+Build.SIZE),
+        changed_spans=[(Build.FILE-2*args.bt_neutral,Build.FILE+Build.SIZE)]+([(Build.MACRO+1,Build.MACRO+2)]if args.bt_neutral else []),
         changed_bytes=sum(a!=b for a,b in zip(raw,image)),all108_table_bytes_exact=True,
         ingress=ingress(raw),retired_status=retired_status(raw)if args.bt_neutral else None,
-        CPU=run(raw,image,args.full,args.bt_neutral),Mesen=False,installed=False)
+        CPU=run(raw,image,args.full,args.bt_neutral),Mesen=False,installed=False,
+        performance_unit='CPUcycles per helper callback; physical Main/cadence requires root Mesen')
     proof['passed']=True
     args.output.mkdir(exist_ok=True)
     candidate=args.output/'candidate.nes'
