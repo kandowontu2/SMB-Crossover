@@ -654,3 +654,15 @@ trial still reduced work inside those updates. For example, Fighter averaged
 | White Mage | `abe81d98f2e7310be057412d3594dda5551ad16945be0b4bfc4e926f16a929ab` | `4681887c76d4e0f5a5ed68f6ce4027bfb944f70bc668074f80ff422310b8709f` |
 | Black Mage | `9105702631ecc65935039b5e93a0407ce4e72e1df7a1ec749ab7eea5182dd22f` | `6d270d75476ca7fe167a079494077471894c0155468a9b994a8c39e335190702` |
 | Thief | `2f6383e789574e5526a176b341cd83d848f70be70250828ae11031273ab8aeae` | `d201e952b1b492fd7fd8d510b059f27127f80b15851c5d40e89ac0a241259596` |
+# November 29 shared-engine baseline
+
+Downloads MMC5 SHA-256 `069ad4c8d62a5bfde68502ff73f0cee21a8eedefca9b40c8ccf1128e62263e77`. Each character used the same empty stretch of 1-1, standing for 48 frames and walking for 16.
+
+| Character | Gameplay updates | Frames with 0 / 1 / 2 updates | Missed controller reads | Shared bank calls |
+| --- | ---: | --- | ---: | ---: |
+| Mario | 64 | 0 / 64 / 0 | 0 | 4,838 |
+| Bass | 64 | 29 / 6 / 29 | 30 | 5,821 |
+| Donkey Kong | 64 | 0 / 64 / 0 | 0 | 4,742 |
+
+Bass's busiest walking update took 31,962 CPU cycles. All three characters called the enemy parser six times per update. These counts establish where to profile. Enemy spawning and command processing still run in apparently empty terrain. Compare identical inputs after changes and retain the per-frame histogram to detect missed updates hidden by catch-up.
+

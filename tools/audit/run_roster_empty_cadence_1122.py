@@ -36,7 +36,7 @@ def roster(raw):
 def observer(raw):
     # Preserve the validated observer's actual Main entry and return tracking,
     # its clock, frame history and physical controller-read callbacks.
-    text = Timing.controller(raw, 'sonic').split('\n', 1)[1]
+    text = Timing.observer_source()
 
     def replace(old, new):
         nonlocal text
@@ -150,7 +150,7 @@ def main():
             assert result['outputs_written'] == 0 and not result['images']
             fields = ('passed', 'reason', 'character', 'phases', 'inclusive_video_frames',
                       'measured_Main', 'no_controller_read_frames', 'native_lag_NMI',
-                      'inclusive_Main_costs', 'Main_return_histogram')
+                      'inclusive_Main_costs', 'Main_return_histogram', 'shared_dispatch')
             report = {name: result['receipt'][name] for name in fields if name in result['receipt']}
             report.update(receipt_SHA256=result['receipt_SHA256'], script_SHA256=result['script_SHA256'])
             print('ROSTER CADENCE ' + json.dumps(report, separators=(',', ':')), flush=True)

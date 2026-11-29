@@ -25,9 +25,7 @@ def H(raw):
     return sha256(raw).hexdigest()
 
 
-def controller(raw, form, *, candidate=None):
-    assert H(raw) == PIN and form in FORMS
-    image = raw if candidate is None else candidate
+def observer_source():
     text = BASE.read_text(encoding='utf-8')
 
     def once(old, new):
@@ -82,6 +80,13 @@ emu.addMemoryCallback(guarded(function()
 end),emu.callbackType.exec,0xbbb0)
 '''
     once('local function frames(n)', extra+'\nlocal function frames(n)')
+    return text
+
+
+def controller(raw, form, *, candidate=None):
+    assert H(raw) == PIN and form in FORMS
+    image = raw if candidate is None else candidate
+    text = observer_source()
     motor = Motion.kernel(raw)[0x1bb0:0x1bb0+16]
     assert Motion.kernel(image)[0x1bb0:0x1bb0+16] == motor
     q = dict(sha=H(image), form=form, select=FORMS[form], cookie=list(image[Motion.COOKIE_AT:Motion.COOKIE_AT+16]),
