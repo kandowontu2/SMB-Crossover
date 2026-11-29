@@ -148,6 +148,7 @@ def native(raw, image, names, *, observer_reference=None, include_baseline=True)
     base = Cadence.Previous
     timing = base.Timing
     roster = base.roster(raw)
+    assert all(name in roster for name in names), [name for name in names if name not in roster]
     anchor = (observer_reference or Cadence.reference)(raw)
     work = timing.SHARED
     candidate, script = work / 'candidate.nes', work / 'controller.lua'

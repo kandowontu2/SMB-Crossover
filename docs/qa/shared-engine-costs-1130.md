@@ -185,7 +185,7 @@ two more superseded Arthur startup logs while retaining their compact results.
 
 ## Delivered fixed-bank math
 
-The current Downloads ROM is `92590755ef93bc8b2edc0fe20d099b401b9a87ba56e5bf0d7577e9757eb1140f`.
+The fixed-bank math update is `92590755ef93bc8b2edc0fe20d099b401b9a87ba56e5bf0d7577e9757eb1140f`.
 It retains the full 6e67 update and changes two existing PRG126 functions.
 GetYOffscreenBits uses a shorter equivalent edge test and return path.
 BlockBufferCollision omits a carry clear after an addition whose result cannot
@@ -217,3 +217,36 @@ guard is clear, installed bytes match, and no backup, capture or release was
 created. The frozen source receipt remains at
 `build/shared-small-math-1130/receipt.json`; native receipt bindings are above
 and in the current continuation note. Build is 2,918,574,213 bytes / 19,995 files.
+
+## Delivered FF validation
+
+The current Downloads ROM is `f7e26f1e35ff981c8450109d8c065d6fb08cd3480073c83d994c46c7e7017d9e`.
+It retains the math and Prince components. The FF checker still compares all
+sixteen header bytes; a two-byte comparison loop reduces a valid check from
+325 to 288 cycles. Its return tail occupies the explicitly owned eleven-byte
+tail. A direct foreign-owner rejection costs three extra cycles, while sampled
+other-character Main costs remain exact.
+
+A successful stage guard already has the saved A/P frame needed by the checker.
+Removing its immediate pop/push pair saves fourteen cycles without changing
+that frame. Two validated foot/body forwarding paths now enter their existing
+trusted bodies. Their preceding full check is followed only by PLP/JMP, with
+no intervening header writer. Standalone wrappers and all failure paths remain.
+The UI and draw checks stay because their intervening work did not prove the
+same guarantee. There is no new frame stamp, cache or RAM allocation.
+
+Source qualification covers 23,447 mapped checker/stage/service pairs, all 132
+legal C-window mappings, 136 cold Main updates over all four FF forms, and
+1,270 interrupt cuts. Both composition orders with math and the exact inverse
+are checked. Ten paired native opening samples also pass. For all four forms,
+Mesen measures 1,806 cycles saved per update on average, and 1,843 at the sampled
+maximum. Their 64 missed reads over 64 updates/96 video frames remain unchanged.
+
+Bass, Mario, Samus, Hulk Hogan, Rash and Prince retain exact sampled Main cost
+and cadence. Bass stays at eleven missed reads; Rash stays at five. Actual
+Downloads reruns of all four FF forms and Bass match private receipt hashes.
+The source and native evidence is `build/shared-ff-validation-1130/receipt.json`.
+The automatic patch guard is clear and installed bytes match. No backup,
+capture or release asset was created. Four additional old Doki/Excitebike
+startup logs were pruned while retaining their compact results; build was
+2,920,660,508 bytes / 19,993 files before the final small receipt update.
