@@ -198,7 +198,7 @@ def replay_extents(raw):
 
 
 def unarmed_controller(raw, test='fourth-unarmed'):
-    if test in ('fourth-unarmed','floating-brick-left','floating-brick-idle','floating-brick-right'):
+    if test in ('fourth-unarmed','floating-brick-left','floating-brick-idle','floating-brick-right','floating-brick-right-idle'):
         import prince_short_pipe_inputs_1129 as Short
         contents = Short.controller(raw, 'up')
         start = contents.index("   shortDone(true,'Independent '..short.mode..' reached")
@@ -257,6 +257,21 @@ def unarmed_controller(raw, test='fourth-unarmed'):
             contents=contents.replace('commits-short.started<2600','commits-short.started<4000')
             marker='local function laterTick(s)'
             contents=contents.replace(marker, """
+for _,addr in ipairs({0x75,0xc60f}) do
+ emu.addMemoryCallback(guarded(function(address,value)
+  if short.phase~='brick-up' or source(0x616)~=10 then return end
+  if addr==0xc60f and not mapped(addr,2) then return end
+  short.writes=short.writes or {}
+  local old=read(address)
+  if old~=value and #short.writes<100 then
+   local pc=emu.getState()['cpu.pc']
+   local map=emu.convertAddress(pc)
+   table.insert(short.writes,{commits-short.entered,pc,address,old,value,
+     read(0xbd),source(0x617),source(0x618),source(0x616),source(0x615),read(3),read(4),read(5),
+     read(6),read(7),read(8),read(9),read(10),map and map.address})
+  end
+ end),emu.callbackType.write,addr)
+end
 for _,pc in ipairs({0xaab8,0xa413,0xa490,0xa51e,0xa52f,0xa5b6,0xa5c2,0xc40b,0xc427,0xd844}) do
  observe(pc,pc>=0xc000 and 2 or 3,function()
   if short.phase~='brick-up' or commits-short.entered>95 then return end
@@ -292,9 +307,9 @@ end
     short.last_brick_action=s.action
    end
    if s.action==10 then pad=0 end
-   if idle(s) and math.abs(s.y-112)<=1 and s.x+8<short.brick_edge and solid(s.x+8,144) then shortPhase('brick-rest',0) end
+   if idle(s) and math.abs(s.y-112)<=1 and support(s) and s.x+2<short.brick_edge and solid(s.x+2,144) then shortPhase('brick-rest',0) end
   elseif short.phase=='brick-rest' and age>=25 then
-   shortDone(idle(s) and math.abs(s.foot-144)<=1 and solid(s.x+8,144),'Climbed the exposed end of the floating brick row and rested on top',s)
+   shortDone(idle(s) and support(s) and math.abs(s.foot-144)<=1,'Climbed the exposed end of the floating brick row and rested on top',s)
   elseif short.phase=='wait-for-goombas' then""",1)
             if test=='floating-brick-idle':
                 contents=contents.replace('s.x>=short.brick_edge+18','s.x>=short.brick_edge+65').replace(
@@ -302,7 +317,7 @@ end
                     """if s.facing==0 and s.x<=short.brick_edge+43 then shortPhase('brick-brake',0) end
   elseif short.phase=='brick-brake' then
    if idle(s) and s.facing==0 then shortPhase('brick-up',8) end""")
-            if test=='floating-brick-right':
+            if test.startswith('floating-brick-right'):
                 a=contents.index("   if s.x>=1264 then")
                 b=contents.index("  elseif short.phase=='brick-turn'",a)
                 contents=contents[:a]+"""   for edge=1216,1264,16 do
@@ -310,7 +325,13 @@ end
    end
    if short.brick_edge and s.x>=short.brick_edge-15 then shortPhase('brick-up',8) end
 """+contents[b:]
-                contents=contents.replace('s.x+8<short.brick_edge','s.x+8>=short.brick_edge')
+                contents=contents.replace('s.x+2<short.brick_edge and solid(s.x+2,144)',
+                                          's.x+13>=short.brick_edge and solid(s.x+13,144)')
+                if test=='floating-brick-right-idle':
+                    contents=contents.replace("if short.brick_edge and s.x>=short.brick_edge-15 then shortPhase('brick-up',8) end",
+                       """if short.brick_edge and s.x>=short.brick_edge-45 then shortPhase('brick-brake-right',0) end
+  elseif short.phase=='brick-brake-right' then
+   if idle(s) and s.facing==255 then shortPhase('brick-up',8) end""")
         return contents
     raise ValueError(test)
 
@@ -575,6 +596,7 @@ def native(raw, installed, parent, tests, install=False):
                     result['route']=[(s['phase'],s['x'],s['y'],s['action']) for s in audit.get('events',[])][-10:]
                     result['edge']=audit.get('brick_edge')
                     result['reach']=audit.get('reaches')
+                    result['writes']=audit.get('writes')
                 result['short_pipe'] = {k: audit[k] for k in ('phase','start','stop','cap','flush','net_pixels',
                     'maximum_reverse','maximum_source_reverse','maximum_rendered_reverse','render_recoil','gap_up','final_gap','contact_trace','takeoff','minimum_y','minimum_source_y','jump_trace') if k in audit}
                 result['short_pipe']['events'] = [(s.get('commit'),s.get('phase'),s.get('x'),
