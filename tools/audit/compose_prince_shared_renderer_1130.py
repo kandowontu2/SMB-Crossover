@@ -21,7 +21,6 @@ def compose():
     assert H(prince) == receipt['candidate_SHA256'] == PRINCE_SHA
     assert receipt['inverse_exact']
     renderer = Render.compose(base)
-    assert NIGHTLY.read_bytes() == renderer
     assert len(base) == len(prince) == len(renderer)
     merged = bytearray(prince)
     changed = []
@@ -32,6 +31,7 @@ def compose():
         merged[offset] = new
         changed.append(offset)
     image = bytes(merged)
+    assert NIGHTLY.read_bytes() in (renderer, image)
     assert changed and all(16 + 4 * 8192 <= offset < 16 + 5 * 8192
                            for offset in changed)
     restored = bytearray(image)

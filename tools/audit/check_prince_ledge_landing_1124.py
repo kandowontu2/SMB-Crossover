@@ -712,6 +712,8 @@ if __name__ == '__main__':
     parser.add_argument('--grounded-tall-pipe', type=Path, help='Test a tall-pipe follow-on against the four-pipe walk and the short-pipe input regressions')
     parser.add_argument('--terrain-candidate', type=Path, help='Run terrain regressions on a candidate with a matching CPU validation receipt')
     parser.add_argument('--install-bank', action='store_true', help='Install and validate a ground-bank-only nightly')
+    parser.add_argument('--install-standing-brick', action='store_true',
+                        help='Deliver the standing brick climb with pipe and pit regressions')
     parser.add_argument('--pipe-only-hold', action='store_true', help='Test stair contacts alongside pipe contacts')
     parser.add_argument('--flush-face', action='store_true', help='Test flush contact without requiring the side-collision timer')
     parser.add_argument('--bank-return', action='store_true', help='Test the wall sweep with restored sprite render bank')
@@ -725,6 +727,9 @@ if __name__ == '__main__':
                         help='Deliver a nightly after checking all short-pipe inputs directly in Downloads')
     args = parser.parse_args()
     if args.install_bank:
+        assert args.terrain_candidate
+        args.install=True
+    if args.install_standing_brick:
         assert args.terrain_candidate
         args.install=True
     if args.install_short_pipe:
@@ -743,6 +748,9 @@ if __name__ == '__main__':
                          'short-run','short-up','walk-only-both','used-late')
         if args.install_bank:
             INSTALL_TESTS=('pit-bank','pit-landing','fourth-unarmed','short-run','used-late')
+        if args.install_standing_brick:
+            INSTALL_TESTS=('floating-brick-idle','floating-brick-right-idle',
+                           'pit-bank','fourth-unarmed','short-run','used-late')
         native(raw, installed, None, args.tests, args.install)
         raise SystemExit(0)
     if args.grounded_tall_pipe:

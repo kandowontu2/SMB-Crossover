@@ -1,5 +1,18 @@
 {
-  "CURRENT_PRIORITY": "Finish Prince's reported floating-brick climb and second-pit bank grab. Then focus exclusively on removing lag for every playable character and alternate. Profile and optimize shared per-frame work first. Compare Mesen lag frames with identical inputs across characters before pursuing costs unique to one character.",
+  "CURRENT_PRIORITY": "Prince's standing floating-brick climbs and far-bank grab are delivered. Finish the remaining Up-while-walking-left brick admission. Focus lag work on shared per-frame engine costs first, then costs unique to each playable character and alternate. Compare Mesen missed controller reads, update histograms and CPU work with identical inputs.",
+  "CURRENT_NIGHTLY": {
+    "sha256": "5aadace0dbbd7a851501ed71d849c8ceab22324cdc77bad851e2c0f188e51fc2",
+    "path": "C:/Users/kando/Downloads/SMB-Crossover-Latest-WIP-MMC5.nes",
+    "components": "Shared renderer5d209 plus Prince packet1e780. Component edits are disjoint and their exact bytes are retained.",
+    "verification": "Six actual Downloads replays passed and matched private receipts. Patch guard clear before and after replacement. Candidate equals installed bytes. Zero backups and captures.",
+    "Prince_completed": "Stopped approach from each side of the floating row, genuine original grab/hoist, supported rest for25 neutral updates; all four pipes and reverse fourth climb; second-pit far-bank grab with correct hardware OAM; sustained short-pipe approach; used-block climb from both sides.",
+    "remaining": "Walking left into the floating brick edge and pressing Up still fails, endingX1233/Y176 action14. Existing independent early-Up adapter is source-tested but needs packet space. Avoid geometry shifts to satisfy center-only tests.",
+    "landing_test_correction": "The game accepts support under either foot (x+2 orx+13). The original test required the body center over the tile and falsely rejected a stable edge stance. The corrected test uses the existing grounded foot-support function, authentic climb and25 neutral updates.",
+    "receipt_path": "build/prince-shared-renderer-1130/receipt.json",
+    "receipts": {"floating-brick-idle":"5338111ff0389ec307688259e8642caf0e21f682acae5ab82ec1775ce0b4ca89","floating-brick-right-idle":"c0179146d0363607de214445f72bfffcc778fad229c1602e4ce8a31415291221","pit-bank":"c58a623a1c2e770778b99b966a9904e624677d5b6dd89609424f59d3a23d9ca0","fourth-unarmed":"f323335991b0c9cb3ee865ad73d5b8a3d67b2f7593e03df8f8b7f8c4db7dce0e","short-run":"700e9b06eb9f98ac62a13ee224ee1d7dad39fc61f246d2614f47e312c4784e09","used-late":"d221d77a41f0b980f4b540a872ff3ff5e21cc3caea52cb9f7d952323c0825bf8"},
+    "open_case_receipt": "d7039fc78c446f3fdb1928cdd088f2dc6d399cfad70baf46bc69470a0bcbcf1c",
+    "next_shared_candidates": "Resolver3c72 is source/ISR-qualified and now in root's native cadence queue forSMB3 Bowser, Burns, Hulk Hogan andRash. Header-pair97943e is an in-memory source proposal, still needs cold/retire/ISR/ingress closure. Neither is installed."
+  },
   "DELIVERED_SHARED_RENDERER_1129": {
     "downloads_sha256": "5d209af3abcbcd222164ca6e16bd45d7484123be107fbba4080ed24cbb71da81",
     "parent_sha256": "069ad4c8d62a5bfde68502ff73f0cee21a8eedefca9b40c8ccf1128e62263e77",
