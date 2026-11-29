@@ -60,7 +60,10 @@ def repack(raw, chunks, rows, *, reverse=False):
     config[2] = rows[2][:2] + (len(packed[2]), len(chunks[2]))
     config[3] = rows[3][:2] + (len(packed[3]), len(chunks[3]))
     assert config[0][2] <= 0xDC00 - Pipe.Cold.WRAP
-    assert config[3][0] + config[3][2] < config[1][0]
+    # Private code is staged and decoded before metadata is staged. The two
+    # packed inputs use this RAM successively. The loader wraps at $DC00.
+    private_limit = 0xC800 if reverse else 0xDC00
+    assert config[3][0] + config[3][2] <= private_limit
     if reverse or not already_new:
         cold_order(header, reverse=reverse)
     struct.pack_into('<16H', header, Pipe.TABLE - 32, *(v for row in config for v in row))

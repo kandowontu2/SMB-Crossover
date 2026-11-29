@@ -1,4 +1,17 @@
 {
+  "PRINCE_IMMEDIATE_UP_1129": {
+    "installed": "Verified in the Downloads launch context with Mesen. Candidate and installed bytes match. The final automatic-patch guard found no matching patch.",
+    "candidate": "ff5585b1c4d4daa925df04d0cbba31c3d4e56b1bbdc57be1730bc60cba8d030d",
+    "root_cause": "At the fourth pipe, pressing Up during the first walking contact sampled the floor with the previous pose's foot at Y210. The standing reach needs Y208. Refreshing the original standing pose's collision projection before the reach lets the original grab, climb and landing run.",
+    "downloads_checks": {
+      "immediate_up": "Pressed Up at X897 and X943 on the first grounded contact. Stood on the cap for 20 updates after releasing input, then walked off both edges with four health and two lives throughout. 887883300e1ca1a168dbbe404b33aca11bf9da98957d3585be6383b7e75ec001",
+      "ordinary_fourth_pipe": "14f71e754294fb7dec7e7f171a30af1bd9d4ff3d28b2b5e896bcc9984f6635dd",
+      "first_pipe_both_faces": "1a4db51cbb8013e306d43bebc1cc7de282aa409fa67fe5589df64cba32831db3",
+      "used_block_both_faces": "99cd4fcfcf3c2aad8e1200cd9de249d1b824263cf2af77e83d81bfb832853b40",
+      "stage": "Collected the sword, cleared Easy 1-1 and stood on the floor in 1-2 for 25 gameplay updates with full health and both lives. 1bffc4568f0be7bf6d24b07775927e5251513527d8678a55ac7daee738bd5f99"
+    },
+    "rollback": "compose_prince_first_contact_up_1129.inverse restores cd16f44a byte for byte."
+  },
   "PRINCE_PIPE_NIGHTLY_1129": {
     "rendered_approach": "On the installed nightly, a fourth-pipe left approach showed a 13-pixel retreat of the sprite edge as the running poses cycled. The pose-adjusted rendered position retreated up to two pixels over 262 displayed frames. This run did not qualify the right face. Receipt 37efa963a2d03948517c34bcc576c92f8ccb93ba272d880e08bb2225a374e2ad.",
     "rejected_candidate": "Private 60aba7a4 reached the fourth pipe with five health and two lives. On the left at X897/Y176, pressing Up one pixel from the face entered the standing reach at AAB8, then A413 rejected the ledge through A5B6 and selected action 14. Its separate experimental wall sweep also wrote the render coordinates into the wrong RAM bank. Mesen showed all 405 observed frames fully clipped. Do not distribute this build.",

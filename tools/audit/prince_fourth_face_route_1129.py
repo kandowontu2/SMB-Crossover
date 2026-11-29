@@ -161,10 +161,16 @@ def controller(raw, baseline, extra_extents=(), reverse_only=False, incoming=Fal
         policy += """
 face.reach_events={}
 face.tile_events={}
+local projections={}
 for _,pc in ipairs({0xa484,0xa490,0xa51b,0xa553,0xb310,0xa5b6,0xa5c2}) do
  observe(pc,3,function()
   if face.phase~='left-up' and face.phase~='right-up' then return end
   if commits-face.entered>28 or #face.tile_events>=100 then return end
+  if pc==0xb310 then
+   local count=projections[face.phase] or 0
+   if count>=12 then return end
+   projections[face.phase]=count+1
+  end
   table.insert(face.tile_events,{commits,pc,source(0x4b1),source(0x78),source(0x82),source(0x84),source(0x611),source(0x60f),emu.getState()['cpu.a']})
  end)
 end
