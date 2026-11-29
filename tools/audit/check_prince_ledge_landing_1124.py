@@ -198,7 +198,62 @@ def replay_extents(raw):
 
 
 def replay(script, path, raw, test, parent):
-    if test in ('short-tap', 'short-up', 'short-run', 'short-sneak', 'short-jump', 'short-standing-jump', 'short-flush-up', 'short-trace'):
+    if test == 'fourth-unarmed':
+        import prince_short_pipe_inputs_1129 as Short
+        contents = Short.controller(raw, 'up')
+        start = contents.index("   shortDone(true,'Independent '..short.mode..' reached")
+        end = contents.index('\n', start)
+        contents = contents[:start] + "   short.nextpipe=2;shortPhase('next-pipe',1);return" + contents[end:]
+        marker = " if short.phase=='seek'then"
+        contents = contents.replace(marker, """
+ local lips={448,608,736,912}
+ local tops={176,160,144,144}
+ local n=short.nextpipe
+ if n then
+  local lip,top=lips[n],tops[n]
+  if short.phase=='wait-for-goombas' then
+   local walkers=thirdWalkers()
+   if #walkers==2 and walkers[1].direction==1 and walkers[2].direction==1 and walkers[1].x>=850 and walkers[2].x>=850 then
+    shortPhase('next-pipe',1)
+   end
+  elseif short.phase=='next-pipe' then
+   if n==4 and not short.leapt and s.x>=744 and s.x<768 and s.action==1 and s.mode==1 and s.pose>=6 and s.pose<=13 and s.lock==0 then
+    pad=129
+   elseif n==4 and s.action==4 then short.leapt=true;pad=1 end
+   if s.x>=lip-19 and s.x<=lip-15 and math.abs(s.foot-208)<=3 then shortPhase('next-climb',8) end
+  elseif short.phase=='next-climb' then
+   if n==4 then
+    short.contact_trace=short.contact_trace or {}
+    if #short.contact_trace<60 and (not short.last_action or short.last_action~=s.action or age%24==0) then
+     table.insert(short.contact_trace,{age,s.x,s.y,s.action,s.pose,s.mode,s.ground,s.foot,s.hp,
+      tile(912,144),tile(928,144),tile(912,160),s.facing,pad})
+    end
+    short.last_action=s.action
+   end
+   if s.action==10 then pad=0 elseif s.y>=174 then pad=8 end
+   if idle(s) and math.abs(s.foot-top)<=1 and s.x+2>=lip and s.x+13<lip+32 then
+    if n==4 then shortPhase('fourth-rest',0)
+    elseif n==3 then short.nextpipe=4;shortPhase('wait-for-goombas',0)
+    else short.nextpipe=n+1;shortPhase('next-pipe',1)end
+   end
+  elseif short.phase=='fourth-rest' and age>=25 then
+   assert(idle(s) and math.abs(s.foot-top)<=1,'Rest above the fourth pipe')
+   shortPhase('cross-fourth',1)
+  elseif short.phase=='cross-fourth' and s.x>=964 and math.abs(s.foot-208)<=2 then
+   shortPhase('fourth-from-right',2)
+  elseif short.phase=='fourth-from-right' and s.x>=943 and s.x<=944 and s.facing==0 and math.abs(s.foot-208)<=2 then
+   shortPhase('fourth-right-up',8)
+  elseif short.phase=='fourth-right-up' then
+   if s.action==10 then pad=0 elseif s.y>=174 then pad=8 end
+   if idle(s) and math.abs(s.foot-top)<=1 and s.x+2>=lip and s.x+13<lip+32 then shortPhase('fourth-right-rest',0) end
+  elseif short.phase=='fourth-right-rest' and age>=25 then
+   shortDone(idle(s) and math.abs(s.foot-top)<=1,'Climbed all four pipes, walked off the fourth and climbed it from the right',s)
+  end
+  if age>=360 then shortDone(false,'Bounded '..short.phase..' at pipe '..n,s);return end
+  return
+ end
+""" + marker, 1).replace('commits-short.started<1100','commits-short.started<2600').replace('s.hp==initial.hp and s.lives==initial.lives','s.hp>0 and s.lives==initial.lives')
+    elif test in ('short-tap', 'short-up', 'short-run', 'short-sneak', 'short-jump', 'short-standing-jump', 'short-flush-up', 'short-trace'):
         import prince_short_pipe_inputs_1129 as Short
         contents = Short.controller(raw, 'run' if test == 'short-trace' else test.removeprefix('short-'))
         if test == 'short-trace':
@@ -238,16 +293,6 @@ end
         base = Pipes.Build.inverse(parent)
         if test in ('stage', 'stage-early-up'):
             contents = Pipes.Replay.stage_controller(raw, base, replay_extents(raw))
-            if aim_opening_powerup:
-                marker = "      switch('pickup-jump',8)\n    end\n  elseif progress=='pickup-jump' then"
-                assert contents.count(marker) == 1
-                contents = contents.replace(marker, """      switch('pickup-align-step',65)
-    end
-  elseif progress=='pickup-align-step' and s.action==42 then
-    switch('pickup-align-settle',0)
-  elseif progress=='pickup-align-settle' and idle(s) and floor(s) then
-    switch('pickup-jump',8)
-  elseif progress=='pickup-jump' then""", 1)
             if first_face_reach_route:
                 run_marker = "  elseif progress=='late-finish-run' then"
                 assert contents.count(run_marker) == 1
@@ -301,6 +346,9 @@ end
         contents = ledge_controller(raw, 224, used_return=True, return_brake=292 if test=='used-late' else 307)
     else:
         contents = ledge_controller(raw, int(test.removeprefix('right-')), test.startswith('right-'))
+    if aim_opening_powerup and test in ('fourth-rendered','stage','stage-early-up'):
+        import prince_physical_pickup_route_1129 as Pickup
+        contents = Pickup.pickup(contents)
     Pipes.Replay.Original.LuaRuntime().compile(contents)
     script.write_bytes(contents.encode())
     return Pipes.run(script, path, Pipes.SHARED / 'capture', Build.H(raw),
@@ -431,7 +479,7 @@ def native(raw, installed, parent, tests, install=False):
             receipt = info['receipt']
             result = dict(passed=info['passed'], reason=receipt['reason'], terminal=receipt['terminal'],
                           receipt_SHA256=info['receipt_SHA256'])
-            if test.startswith('short-'):
+            if test.startswith('short-') or test=='fourth-unarmed':
                 audit = receipt['later_route'].get('short_pipe', {})
                 result['short_pipe'] = {k: audit[k] for k in ('phase','start','stop','cap','flush','net_pixels',
                     'maximum_reverse','maximum_source_reverse','maximum_rendered_reverse','render_recoil','gap_up','final_gap','contact_trace','takeoff','minimum_y','minimum_source_y','jump_trace') if k in audit}
@@ -545,6 +593,7 @@ if __name__ == '__main__':
     parser.add_argument('--near-floor-up', action='store_true', help='Test reaches during landing pose offsets above or below the floor')
     parser.add_argument('--body-reach', action='store_true', help='Test the physical pipe face across run, sneak and jump')
     parser.add_argument('--motion-face', action='store_true', help='Test collisions while residual movement continues after an input is released')
+    parser.add_argument('--grounded-tall-pipe', type=Path, help='Test a tall-pipe follow-on against the four-pipe walk and the short-pipe input regressions')
     parser.add_argument('--pipe-only-hold', action='store_true', help='Test stair contacts alongside pipe contacts')
     parser.add_argument('--flush-face', action='store_true', help='Test flush contact without requiring the side-collision timer')
     parser.add_argument('--bank-return', action='store_true', help='Test the wall sweep with restored sprite render bank')
@@ -563,6 +612,22 @@ if __name__ == '__main__':
     if args.motion_face:
         args.body_reach = True
     installed = Pipes.Replay.ROM.read_bytes()
+    if args.grounded_tall_pipe:
+        import prince_pipe_motion_geometry_1129 as Motion
+        import prince_supported_recovery_reach_1129 as RecoveryReach
+        raw = args.grounded_tall_pipe.read_bytes()
+        assert Build.H(raw)==RecoveryReach.CANDIDATE
+        assert Build.H(installed) in (Motion.CANDIDATE, Build.H(raw))
+        INSTALL_TESTS = ('fourth-unarmed','short-run','short-sneak','short-tap','short-up',
+                         'short-jump','short-standing-jump','short-flush-up','walk-only-both','used-late')
+        assert all(test in INSTALL_TESTS for test in args.tests)
+        native(raw, installed, None, args.tests, args.install)
+        raise SystemExit(0)
+    if args.motion_face and args.tests == ['fourth-unarmed'] and not (args.install or args.trial):
+        import prince_pipe_motion_geometry_1129 as Motion
+        assert Build.H(installed) == Motion.CANDIDATE
+        native(installed, installed, None, args.tests)
+        raise SystemExit(0)
     if args.flush_face:
         import compose_prince_flush_face_1129 as Flush
         import compose_prince_first_contact_up_1129 as Reach
