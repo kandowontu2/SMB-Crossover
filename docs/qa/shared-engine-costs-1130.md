@@ -53,7 +53,7 @@ supported-recovery action before it enters the native emulator queue.
 
 ## Shared HUD and weapon routing
 
-The current Downloads nightly, `cfa01f5a79e937d1337891c685104707724933876a20a6bfbeb676cdd0739332`,
+The intermediate Downloads nightly, `cfa01f5a79e937d1337891c685104707724933876a20a6bfbeb676cdd0739332`,
 adds two bounded native dispatcher edits over f099. Both use their existing
 space and the existing public call protocol. Original owning routines still
 perform their gameplay and cold-loading work. The source qualification covers
@@ -102,3 +102,83 @@ both lives, receipt `86af6a512f631e154bef3cac7358ece56fe1fd4eda0406e66ca745b2b4f
 The compact combined evidence is `build/shared-legacy-local-1130/receipt.json`.
 Patch checks were clear before and after replacement. No backups, captures or
 release assets were created.
+
+The first natural Goomba scene was also compared for Bass, Donkey Kong and
+Mini Mario, for 48 gameplay updates each. Missed-read counts remain 24, nine
+and zero respectively. Bass uses 48,897 fewer total cycles in this scene,
+but has the same 24 completed draws and update histogram. DK and Mini retain
+their full measured cost and cadence. These occupied-scene limits are distinct
+from the improvement in Bass's empty opening. All six compact receipts are
+retained in the same combined evidence file.
+
+## Delivered combined update
+
+The current Downloads ROM is `6e67e18ee1821078b5a2fed9e13d56725d7d6341e7651e5fd5f022ff840af088`.
+It combines shared native parent `e019c3f1` with Prince packet `0a6efa46`.
+Both compositions have exact inverses. Their native byte edits are disjoint;
+mounting Prince changes only his cookie in PRG and his allocated CHR packet.
+
+The shared argument/result copy reuses the existing returned-A operand at
+`$0179`. It saves twelve cycles per routed callback without new RAM. Its
+8,192 instruction cases cover complete status patterns and stack positions.
+Actual interrupt cut points preserve the complete saved foreground state,
+including all SMC fields and the physical clock's legitimate ISR effect.
+
+Shinobi reuses his existing accepted-update stamp after a mandatory full
+movement validation. Six subsequent callbacks use the existing live-prefix
+and epoch checks. A frame-counter wrap retains full checks. Qualification
+covers seven cold/warm owners, 49 ordered transitions, 224 malformed full
+headers, independent header retirement, 262,144 selector cases and 220 actual
+interrupt cut points. The raw42 scalar legacy exception remains exact.
+
+Inventory support now uses its existing Roll and Mac envelopes plus their
+proved orphaned legacy wrappers. The original native classifier and owning
+Castlevania/Zelda checks remain. It saves another 268 cycles in a normal Bass
+update and 264 for Mario/Samus. All 11,008 API pairs retain exact AXYP/SP and
+application state. Residual SFC transport operands may differ after a shorter
+call chain; the caller and interrupt proofs cover their required lifetime.
+There are 242 interrupt cases and 176 cold updates across eleven identities.
+
+Thirteen menu-selected native opening profiles pass on the shared parent.
+Seven earlier paired profiles isolate the callback/epoch component. The final
+Downloads ROM passes four further opening profiles with exactly the same
+cadence and costs as that shared parent:
+
+| Final Downloads opening | Missed reads | Updates / video frames |
+| --- | ---: | --- |
+| Bass | 12, down from 30 before shared routing | 64 / 64 |
+| Mario | 0 | 64 / 64 |
+| Mini Mario | 0 | 64 / 64 |
+| Shinobi | 64 | 64 / 96 |
+
+The normal source-CPU Shinobi update saves 1,138 cycles. The longer native
+sample averages 1,002 cycles saved because it also exercises periodic full
+fallbacks. Its missed-read count is unchanged. Samus retains zero missed
+reads in the shared-parent sample. These improvements do not establish a
+lag-free roster or replace full-stage and powerup verification.
+
+Prince's new admission uses original standing initialization, reach, grab and
+hoist routines after real floor, exposure and room checks. The action49
+recovery predicate retains its original bytes; only its two return operands
+move. The hold latch moves inside proved owned padding to `$ABA9`, allowing
+the packet to fit exactly in 48,128 bytes. The decoder is unchanged.
+
+Eight actual Downloads terrain replays pass. The formerly failing moving-left
+Up climb rests at X1260/Y112; the stopped-left approach rests at X1274/Y112.
+Both retain four health and both lives. All four pipes, the reverse fourth
+climb, the two first-pipe walk stops, short-pipe Up, used block from both sides
+and the second-pit far-bank grab also pass. The pit receipt includes its actual
+hardware-OAM check. No screenshots or videos were written.
+
+One separately tracked landing issue remains. The moving-right brick approach
+rests one pixel too low at X1244/Y113, source Y65, foot145 and native ground2.
+It reproduces at the same gameplay update on CFA, e019 and 6e67. The new
+admission and shared changes did not introduce it. The support assertion stays
+failed while the completed-climb vertical settle is investigated.
+
+Final evidence is `build/prince-brick-current-1130/receipt.json`. It binds eight
+Downloads terrain receipts, four Downloads opening receipts, the source
+component and the shared parent's thirteen-profile evidence. The automatic
+patch guard is clear and installed bytes match. No backup or release asset
+was made. Build storage is 2,916,393,342 bytes and 19,995 files after pruning
+two more superseded Arthur startup logs while retaining their compact results.

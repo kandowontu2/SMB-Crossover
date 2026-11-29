@@ -144,7 +144,7 @@ def interrupt_controls(image):
     print(json.dumps(result), flush=True)
 
 
-def native(raw, image, names, *, observer_reference=None):
+def native(raw, image, names, *, observer_reference=None, include_baseline=True):
     base = Cadence.Previous
     timing = base.Timing
     roster = base.roster(raw)
@@ -160,7 +160,10 @@ def native(raw, image, names, *, observer_reference=None):
     try:
         candidate.write_bytes(image)
         for name in names:
-            for path, digest in ((timing.ROM, baseline_hash), (candidate, trial_hash)):
+            launches = ((timing.ROM, baseline_hash), (candidate, trial_hash))
+            if not include_baseline:
+                launches = launches[1:]
+            for path, digest in launches:
                 assert base.check(path)['ROM_sha256'] == digest
                 controller = Cadence.controller(anchor, roster[name])
                 assert controller.count(timing.PIN) == 1
