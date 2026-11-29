@@ -144,7 +144,8 @@ end
 '''
 
 
-def controller(raw, baseline, extra_extents=(), reverse_only=False, incoming=False, cap_only=False):
+def controller(raw, baseline, extra_extents=(), reverse_only=False, incoming=False, cap_only=False,
+               quick_up=False):
     text = Replay.later_pipe_controller(raw, 4, baseline, extra_extents)
     old = "progress=='third-running-flight' and ((s.x>=897 and idle(s)) or s.mode==2 or s.mode==6)"
     assert text.count(old) == 1
@@ -156,6 +157,36 @@ def controller(raw, baseline, extra_extents=(), reverse_only=False, incoming=Fal
     marker = 'local function laterTick(s)'
     assert text.count(marker) == 1
     policy = POLICY.replace('@WALL@', str(wall))
+    if quick_up or cap_only:
+        policy += """
+face.reach_events={}
+face.tile_events={}
+for _,pc in ipairs({0xa484,0xa490,0xa51b,0xa553,0xb310,0xa5b6,0xa5c2}) do
+ observe(pc,3,function()
+  if face.phase~='left-up' and face.phase~='right-up' then return end
+  if commits-face.entered>28 or #face.tile_events>=100 then return end
+  table.insert(face.tile_events,{commits,pc,source(0x4b1),source(0x78),source(0x82),source(0x84),source(0x611),source(0x60f),emu.getState()['cpu.a']})
+ end)
+end
+for _,pc in ipairs({0xaab8,0xa413,0xb379}) do
+ observe(pc,3,function()
+  if face.phase~='left-up' and face.phase~='right-up' then return end
+  if commits-face.entered>24 or #face.reach_events>=96 then return end
+  local s=state()
+  table.insert(face.reach_events,{commits,pc,s.x,s.y,s.action,s.pose,s.mode,source(0x60f),source(0x611),source(0x40a)})
+ end)
+end
+"""
+    if quick_up:
+        contact_marker = ' if t.armed then'
+        assert policy.count(contact_marker) == 1
+        policy = policy.replace(contact_marker, """
+ if t.armed and floor(s) and q.wall_timer>0 and gap>=0 and gap<=3 then
+  t.stop=q;facePhase(side..'-up',8,s);return
+ end
+""" + contact_marker)
+        policy = policy.replace('Fourth pipe continuous contacts, Up climbs, cap rests and walk-offs both sides',
+                                'Fourth pipe immediate Up after contact, cap rests and walk-offs both sides')
     if cap_only:
         policy = policy.replace('if reverse>face.maximum_reverse_pixels then',
                                 'if reverse>face.right_edge-face.left_edge then')
@@ -204,6 +235,9 @@ def compact(receipt):
     out = {k: audit[k] for k in ('phase', 'started', 'complete', 'stable_required', 'maximum_reverse_pixels') if k in audit}
     if 'contact_events' in audit:
         out['contact_events'] = audit['contact_events']
+    if 'reach_events' in audit:
+        out['reach_events'] = audit['reach_events']
+        out['tile_events'] = audit.get('tile_events', [])
     for side in ('left', 'right'):
         if side not in audit:
             continue
@@ -213,7 +247,8 @@ def compact(receipt):
         if 'recoil' in t:
             out[side]['recoil'] = dict(pixels=t['recoil']['pixels'], before=state(t['recoil']['from']), after=state(t['recoil']['to']))
     if not receipt.get('passed'):
-        out['recent'] = [dict(phase=row['phase'], state=state(row['state'])) for row in audit.get('samples', [])[-12:]]
+        samples = audit.get('samples') or []
+        out['recent'] = [dict(phase=row['phase'], state=state(row['state'])) for row in samples[-12:]]
     return out
 
 
