@@ -10,6 +10,7 @@ Packet, H = Cold.Packet, Cold.H
 PARENT = Nightly.CANDIDATE
 CANDIDATE = 'd38c42bf5073b3b81a9cbc39bbf5e5b82c4316a5521970f6f0cc9583ac2c6ba8'
 PAGE = 931
+EXTRA_PAGE = 932
 PAGES = (*Packet.PAGES, PAGE)
 GATE = 0xB39F
 OLD_GATE = bytes.fromhex('a9038d2cc0a5dc8d0ac42092ab4c83c3')
@@ -21,9 +22,9 @@ ORIGINAL_RAW1_SIZE = 608
 SOURCE = Packet.R / 'tools/reference/prince_pipe_approach_1123.s'
 
 
-def split_packed(data, position, rows):
+def split_packed(data, position, rows, order=Cold.STREAM_ORDER):
     packed = [None] * 4
-    for index in Cold.STREAM_ORDER:
+    for index in order:
         size = rows[index][2]
         packed[index] = data[position:position + size]
         position += size
@@ -33,11 +34,20 @@ def split_packed(data, position, rows):
 def extract(image):
     start = Packet.CHR + PAGE * 1024
     data = Cold._backing(image) + image[start:start + 1024]
-    header = data[:HEAD + 2]
+    extended = data[HIGH_PAGE_READ:HIGH_PAGE_READ + 3] == bytes.fromhex('bd6ec2')
+    pages = (*PAGES, EXTRA_PAGE) if extended else PAGES
+    count = 17 if extended else 16
+    if extended:
+        at = Packet.CHR + EXTRA_PAGE * 1024
+        data += image[at:at + 1024]
+    header = data[:TABLE + 2 * count]
     table = header[TABLE:]
-    assert PAGES[-16:] == tuple(lo | (hi << 8) for lo, hi in zip(table[:16], table[16:], strict=True))
+    assert pages[-count:] == tuple(lo | (hi << 8) for lo, hi in zip(table[:count], table[count:], strict=True))
     rows = tuple(struct.iter_unpack('<4H', header[TABLE-32:TABLE]))
-    packed, position = split_packed(data, len(header), rows)
+    call_site = Packet.LOADER + Cold.BOOT_BYTES + 8
+    private_first = header[call_site:call_site + 5] == bytes.fromhex('a0182030c1')
+    order = (0, 3, 1, 2) if private_first else Cold.STREAM_ORDER
+    packed, position = split_packed(data, len(header), rows, order)
     chunks = tuple(Packet.decode(value, row[3]) for value, row in zip(packed, rows, strict=True))
     assert data[position:] == b'\xff' * (len(data) - position)
     cookie = Packet.cookie(chunks, data[:position])

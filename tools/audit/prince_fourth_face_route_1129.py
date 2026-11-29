@@ -12,7 +12,7 @@ import check_prince_pipe_controls_1123 as Replay
 
 
 POLICY = r'''
-local face={left_edge=912,right_edge=944,top=144,phase='left-approach',samples={},events={},
+local face={left_edge=912,right_edge=944,top=144,phase='land-before-approach',samples={},events={},
             stable_required=64,maximum_reverse_pixels=4}
 late.fourth_face=face
 local function faceState(s)
@@ -44,9 +44,11 @@ local function faceContact(s,side)
   t={start=q,best=q,last_x=s.x,last_change=commits,max_reverse_displacement=0,
      max_reverse_step=0,previous_x=s.x,started=commits};face[side]=t
  end
- if not floor(s)then
-  assert(side=='left'and not t.armed and commits-t.started<80,
-         'The retained third-pipe flight must land on the real floor before fourth-face contact')
+ local near_floor=s.y_high==1 and s.ground==0 and math.abs(s.foot-208)<=4 and
+                  (solid(s.x+2,208) or solid(s.x+13,208))
+ if not t.armed and not (floor(s) or near_floor)then
+  assert(commits-t.started<80,
+         'The approach must land on the floor before measuring contact')
   return
  end
  if not face.grounded_start and side=='left' then
@@ -74,7 +76,7 @@ local function faceContact(s,side)
  if s.x~=t.last_x then t.last_x=s.x;t.last_change=commits end
  if commits-t.last_change>=face.stable_required then
   t.stop=q;t.stable_commits=commits-t.last_change;t.gap_native=gap
-  t.close=t.armed and gap>=-1 and gap<=4
+  t.close=t.armed and (floor(s) or near_floor) and gap>=-1 and gap<=4
   if not t.close then final=q;finish(false,'Fourth-pipe '..side..' stop is not flush');return end
   facePhase(side..'-up',8,s);return
  end
@@ -86,7 +88,12 @@ local function fourthFaceTick(s)
  if not face.started then
   face.started=commits;face.entered=commits;face.initial=faceState(s)
   assert(s.x>=870 and s.x<900,'Take over the normal fourth approach before its face')
-  pad=1
+  pad=0
+ end
+ if face.phase=='land-before-approach' then
+  if floor(s) and support(s) and idle(s) then facePhase('left-approach',1,s) end
+  if commits-face.started>=160 then final=faceState(s);finish(false,'Landing from the third pipe did not settle')end
+  return
  end
  if commits%4==0 then
   if #face.samples==64 then table.remove(face.samples,1)end
@@ -108,7 +115,13 @@ local function fourthFaceTick(s)
    finish(false,'Fourth-pipe '..side..' Up climb did not land');return
   end
  elseif face.phase==side..'-rest'then
-  if not oncap then final=faceState(s);finish(false,'Fourth-pipe '..side..' cap lost support');return end
+  if not oncap or t.first_loss then
+   t.first_loss=t.first_loss or faceState(s)
+   if commits-t.first_loss.commit>=16 then
+    final=faceState(s);finish(false,'Fourth-pipe '..side..' cap lost support');return
+   end
+   return
+  end
   if commits-face.entered>=20 and idle(s)then
    t.rest=faceState(s);facePhase(side..'-walkoff',side=='left'and 1 or 2,s);return
   end
@@ -131,7 +144,7 @@ end
 '''
 
 
-def controller(raw, baseline, extra_extents=()):
+def controller(raw, baseline, extra_extents=(), reverse_only=False, incoming=False, cap_only=False):
     text = Replay.later_pipe_controller(raw, 4, baseline, extra_extents)
     old = "progress=='third-running-flight' and ((s.x>=897 and idle(s)) or s.mode==2 or s.mode==6)"
     assert text.count(old) == 1
@@ -142,7 +155,37 @@ def controller(raw, baseline, extra_extents=()):
     wall = Replay.Original.W.address(Replay.Original.W.Symbols.bundle(), 'SideCollisionTimer')
     marker = 'local function laterTick(s)'
     assert text.count(marker) == 1
-    text = text.replace(marker, POLICY.replace('@WALL@', str(wall)) + '\n' + marker, 1)
+    policy = POLICY.replace('@WALL@', str(wall))
+    if cap_only:
+        policy = policy.replace('if reverse>face.maximum_reverse_pixels then',
+                                'if reverse>face.right_edge-face.left_edge then')
+        policy = policy.replace('Fourth pipe continuous contacts, Up climbs, cap rests and walk-offs both sides',
+                                'Fourth pipe Up climbs, cap rests and walk-offs both sides')
+        policy = policy.replace('if commits-t.last_change>=face.stable_required then',
+                                "if t.armed and commits-t.started>=90 and gap>=0 and gap<=3 and floor(s) then")
+    if incoming or cap_only:
+        policy = policy.replace("phase='land-before-approach'", "phase='left-approach'").replace(
+            "pad=0\n end\n if face.phase=='land-before-approach'", "pad=1\n end\n if face.phase=='land-before-approach'")
+    if incoming:
+        policy += """
+face.contact_events={}
+for _,pc in ipairs({0xb379,0xa9b3}) do
+ observe(pc,3,function()
+  if face.phase~='left-approach' or not face.started then return end
+  local s=state()
+  if s.x<884 or s.x>909 then return end
+  local rows=face.contact_events
+  local row={commits,pc,s.x,s.y,s.action,s.mode,s.ground,s.foot,read(0x782),read(0x6eba),read(0xdc)}
+  if #rows<64 then rows[#rows+1]=row end
+ end)
+end
+"""
+    if reverse_only:
+        policy = policy.replace("if not oncap or t.first_loss then",
+                                "if side=='left' then facePhase('left-walkoff',1,s);return end\n  if not oncap or t.first_loss then")
+        policy = policy.replace("Fourth pipe continuous contacts, Up climbs, cap rests and walk-offs both sides",
+                                "Fourth pipe reverse face, climb, cap rest and walk-off")
+    text = text.replace(marker, policy + '\n' + marker, 1)
     old = "  if progress=='audit-approach' then auditPipe(s);return end"
     assert text.count(old) == 1
     text = text.replace(old, "  if progress=='audit-approach' then fourthFaceTick(s);return end", 1)
@@ -159,6 +202,8 @@ def compact(receipt):
     def state(row):
         return {k: row[k] for k in fields if k in row} if row else row
     out = {k: audit[k] for k in ('phase', 'started', 'complete', 'stable_required', 'maximum_reverse_pixels') if k in audit}
+    if 'contact_events' in audit:
+        out['contact_events'] = audit['contact_events']
     for side in ('left', 'right'):
         if side not in audit:
             continue

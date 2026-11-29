@@ -186,11 +186,21 @@ def check_support(raw):
 def replay_extents(raw):
     import compose_prince_used_ledge_grab_1126 as Grab
     import compose_prince_idle_walkoff_1126 as Edge
-    return (*Build.static_extents(raw), *Grab.static_extents(raw), *Edge.static_extents(raw))
+    regions = (*Build.static_extents(raw), *Grab.static_extents(raw), *Edge.static_extents(raw))
+    import compose_prince_pipe_face_1126 as Face
+    return regions + Face.static_extents(raw)
 
 
 def replay(script, path, raw, test, parent):
-    if test in ('ordinary', 'mixed'):
+    if test in ('fourth-face', 'fourth-reverse-face', 'fourth-incoming', 'fourth-cap'):
+        import prince_fourth_face_route_1129 as Face
+        base = Pipes.Build.inverse(parent)
+        contents = Face.controller(raw, base, replay_extents(raw), reverse_only=test=='fourth-reverse-face',
+                                   incoming=test=='fourth-incoming', cap_only=test=='fourth-cap')
+    elif test in ('walk-only', 'walk-only-both', 'walk-trace'):
+        import run_prince_pipe_walk_only_1126 as Walk
+        contents = Walk.controller(raw, both=test == 'walk-only-both', trace=test == 'walk-trace')
+    elif test in ('ordinary', 'mixed'):
         contents = Pipes.first_pipe(raw, mixed=test == 'mixed')
     elif test == 'second-return':
         contents = pipe_crossing(raw, None, 2, reverse=True)
@@ -336,6 +346,12 @@ def native(raw, installed, parent, tests, install=False):
             receipt = info['receipt']
             result = dict(passed=info['passed'], reason=receipt['reason'], terminal=receipt['terminal'],
                           receipt_SHA256=info['receipt_SHA256'])
+            if test in ('walk-only', 'walk-only-both', 'walk-trace'):
+                import run_prince_pipe_walk_only_1126 as Walk
+                result['walk_only'] = Walk.compact_audit(receipt['later_route'].get('walk_only', {}))
+            if test in ('fourth-face', 'fourth-reverse-face', 'fourth-incoming', 'fourth-cap'):
+                import prince_fourth_face_route_1129 as Face
+                result['fourth_face'] = Face.compact(receipt)
             ledge = receipt['later_route'].get('ledge')
             if ledge:
                 result = report(dict(result, steps=ledge))
@@ -407,6 +423,8 @@ def report(result):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('tests', nargs='+')
+    parser.add_argument('--pipe-face', action='store_true', help='Walk into the pipe continuously before climbing')
+    parser.add_argument('--climb-cap', action='store_true', help='Test the landing after a completed pipe climb')
     parser.add_argument('--active-fall', action='store_true', help='Test steering during pipe descent')
     parser.add_argument('--walkoff', action='store_true', help='Test both the used-block grab and pipe walk-off updates')
     parser.add_argument('--grab', action='store_true', help='Test the close-range used-block grab update')
@@ -414,6 +432,24 @@ if __name__ == '__main__':
     parser.add_argument('--install', action='store_true')
     args = parser.parse_args()
     installed = Pipes.Replay.ROM.read_bytes()
+    if args.pipe_face or args.climb_cap:
+        import compose_prince_active_pipe_fall_1126 as Active
+        import compose_prince_used_ledge_grab_1126 as Grab
+        INSTALL_TESTS = ('fourth-face', 'walk-only-both', 'ordinary', 'second-return', 'third-edge', 'third-close',
+                         'fourth-return', 'used-late', 'stage')
+        if args.climb_cap:
+            INSTALL_TESTS = ('fourth-cap', 'walk-only-both', 'used-late', 'stage')
+        old = raw = installed
+        if Build.H(installed) != Active.CANDIDATE or args.trial or args.install:
+            if args.climb_cap:
+                import compose_prince_fourth_landing_1129 as Face
+            else:
+                import compose_prince_pipe_face_1126 as Face
+            old = installed if Build.H(installed) == Active.CANDIDATE else Face.inverse(installed)
+            raw = Face.compose(old) if args.trial or args.install else installed
+        parent = Build.inverse(Grab.inverse(Active.inverse(old)))
+        native(raw, installed, parent, args.tests, args.install)
+        raise SystemExit(0)
     if args.active_fall:
         import compose_prince_used_ledge_grab_1126 as Grab
         import compose_prince_active_pipe_fall_1126 as Active

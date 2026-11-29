@@ -112,11 +112,16 @@ local function probeTick(s)
   if not walk.right_face and s.nativeInput~=2 and commits-changedAt<=4 then return end
   walking(s,'right_face');return
  end
+ if progress=='walk-only-settle'then
+  if floor(s)and support(s)and idle(s)then switch('walk-only-left',2);return end
+  if commits-changedAt>=100 then final=walkState(s);finish(false,'Landing to the right of the pipe did not settle')end
+  return
+ end
  if progress=='walk-only-cross'then
   walk.cross_tail=walk.cross_tail or{}
   if #walk.cross_tail<36 and(commits-changedAt)%8==0 then walk.cross_tail[#walk.cross_tail+1]=walkState(s)end
   if s.x>=516 and floor(s)and support(s)then
-   walk.right_bank=walkState(s);switch('walk-only-left',2);return
+   walk.right_bank=walkState(s);switch('walk-only-settle',0);return
   end
   if commits-changedAt>=360 then
    final=walkState(s);finish(false,'Normal Up+Right crossing could not reach the separate reverse approach')
