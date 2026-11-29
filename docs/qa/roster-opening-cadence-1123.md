@@ -688,3 +688,31 @@ Counts, costs and elapsed video frames measure different properties.
 
 Bass's busiest walking update took 31,962 CPU cycles. All three characters called the enemy parser six times per update. These counts establish where to profile. Enemy spawning and command processing still run in apparently empty terrain. Compare identical inputs after changes and retain the per-frame histogram to detect missed updates hidden by catch-up.
 
+Two private renderer trials preserved output in instruction tests and were
+compared in Mesen against the same 069a inputs. Both retained the baseline
+cadence histogram for each character. Positive values below mean more CPU work.
+
+| Character | Trial 086e, change in total cycles | Trial 9464, change in total cycles |
+| --- | ---: | ---: |
+| Bass | +278 | +82 |
+| Donkey Kong | -192 | -544 |
+| Samus Aran | +176 | -181 |
+| Mini Mario | 0 | 0 |
+
+Neither trial was installed. Trial 086e moved a frequent X-sign branch across a
+CPU page boundary. Trial 9464 repaired that branch and reduced visible
+negative-Y arithmetic. Longer clipped poses still added work. The active next
+trial also reduces positive-Y arithmetic and preserves the original overflow
+flag, including clipped coordinates.
+
+The 9464 Mesen receipt hashes for Bass, Donkey Kong, Samus and Mini Mario are
+`d11eb8b45f30312b4bd44e53ff3603c53ce77c3762101d292af2fc60d7c9159b`,
+`a7ca37e2f4c2aaa058b681560d74af95615eb58af7a11a657a68a5fa7341c4aa`,
+`8f57c230f2cc64287e04e13f9496bfd5fbfc2e6cc698250256565dcbb66e0dca`
+and `e92c6c8aa76b09a35c034827873accbbcb04adc3752f847bce1773810dfb6666`.
+
+The full shared-entry profiler also observes public dispatchers that preload
+the bank and enter at Common+3. On Bass it counted 6,269 calls over 64 updates,
+with all observed spans closed. The receipt is
+`5ed1cbda75b9df1d6bdc730ffbdd57b55dc0eb57613512c8aa6f4ee59e565118`.
+
