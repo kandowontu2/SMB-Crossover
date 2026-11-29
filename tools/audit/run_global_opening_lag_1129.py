@@ -5,7 +5,7 @@ import sys
 import run_roster_empty_cadence_current_1123 as Cadence
 
 
-def dispatch_controller(raw,row):
+def dispatch_controller(raw,row, *, costs=False):
     text = Cadence.controller(raw,row)
     text = text.replace('local function finish(ok,why)', """
 local dispatch={calls=0,same_bank=0,targets={}}
@@ -31,6 +31,47 @@ emu.addMemoryCallback(guarded(function()
 end),emu.callbackType.exec,0x15a)
 """+marker,1)
     text=text.replace('inclusive_Main_costs=costs,','shared_dispatch=dispatchReport(),inclusive_Main_costs=costs,',1)
+    if costs:
+        text = text.replace(
+            'local dispatch={calls=0,same_bank=0,targets={}}',
+            'local dispatch={calls=0,same_bank=0,targets={},costs={}}\n'
+            'local spans,returnHooks={},{}', 1)
+        text = text.replace(
+            'return {calls=dispatch.calls,same_bank=dispatch.same_bank,top_targets=ordered}',
+            """assert(#spans==0,'All observed far calls returned')
+ local timed={}
+ for target,row in pairs(dispatch.costs)do
+  timed[#timed+1]={target=target,calls=row.calls,cycles=row.cycles,maximum=row.maximum}
+ end
+ table.sort(timed,function(a,b)return a.cycles>b.cycles end)
+ while #timed>20 do table.remove(timed)end
+ return {calls=dispatch.calls,same_bank=dispatch.same_bank,top_targets=ordered,inclusive_costs=timed}""", 1)
+        text = text.replace(
+            'dispatch.targets[key]=(dispatch.targets[key]or 0)+1',
+            """dispatch.targets[key]=(dispatch.targets[key]or 0)+1
+ local s=emu.getState();local sp=s['cpu.sp']
+ local ret=(r(0x100+((sp+1)&255))+256*r(0x100+((sp+2)&255))+1)&65535
+ local q=assert(emu.convertAddress(ret),'Mapped far-call return')
+ local site=string.format('%s:%X:%04X',q.memType,q.address,ret)
+ local name=key..' from '..site
+ spans[#spans+1]={ret=ret,sp=(sp+2)&255,kind=q.memType,address=q.address,
+  begin=s['cpu.cycleCount'],name=name}
+ if not returnHooks[ret]then
+  returnHooks[ret]=true
+  emu.addMemoryCallback(guarded(function()
+   local top=spans[#spans]
+   if not top or top.ret~=ret then return end
+   local c=emu.getState();if c['cpu.sp']~=top.sp then return end
+   local mapped=emu.convertAddress(ret)
+   assert(mapped and mapped.memType==top.kind and mapped.address==top.address,
+    'Far-call return mapping')
+   local elapsed=c['cpu.cycleCount']-top.begin
+   local row=dispatch.costs[top.name]or{calls=0,cycles=0,maximum=0}
+   row.calls=row.calls+1;row.cycles=row.cycles+elapsed
+   row.maximum=math.max(row.maximum,elapsed);dispatch.costs[top.name]=row
+   spans[#spans]=nil
+  end),emu.callbackType.exec,ret)
+ end""", 1)
     Cadence.Previous.LuaRuntime().compile(text)
     return text
 
@@ -53,8 +94,13 @@ def current_observer_image(raw):
 
 if __name__ == '__main__':
     profile='--dispatch' in sys.argv
-    if profile:
+    costs='--costs' in sys.argv
+    if costs:
+        sys.argv.remove('--costs')
+        profile=True
+    if '--dispatch' in sys.argv:
         sys.argv.remove('--dispatch')
     with patch.multiple(Cadence.Previous, cadence_reference=current_observer_image,
-                        controller=dispatch_controller if profile else Cadence.controller):
+                        controller=(lambda raw,row: dispatch_controller(raw,row,costs=costs))
+                        if profile else Cadence.controller):
         Cadence.Previous.main()

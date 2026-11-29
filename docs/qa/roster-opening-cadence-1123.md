@@ -664,5 +664,27 @@ Downloads MMC5 SHA-256 `069ad4c8d62a5bfde68502ff73f0cee21a8eedefca9b40c8ccf1128e
 | Bass | 64 | 29 / 6 / 29 | 30 | 5,821 |
 | Donkey Kong | 64 | 0 / 64 / 0 | 0 | 4,742 |
 
+The same installed image was also measured with returned-call timing enabled.
+All runs selected their character through the normal menu and produced zero
+capture files. Prince uses 48 walking updates to include his acceleration.
+
+| Character | Updates / video frames | Frames with 0 / 1 / 2 updates | Missed controller reads | Skipped NMIs |
+| --- | --- | --- | ---: | ---: |
+| Mini Mario | 64 / 64 | 0 / 64 / 0 | 0 | 0 |
+| Samus Aran | 64 / 64 | 0 / 64 / 0 | 0 | 0 |
+| Prince of Persia | 96 / 144 | 48 / 96 / 0 | 96 | 96 |
+| FF Fighter | 64 / 96 | 32 / 64 / 0 | 64 | 64 |
+
+Mesen receipt SHA-256 values are `324bdcde44a6e559693eeba124f994b26558da48900d7066b7259f5f67736278`
+for Mini Mario, `7b1eaa3a73e7ac609987cb3589e242124f149bc8c56f434521595a5e22067fbf`
+for Samus, `be2dca9e87506793211172c28130b0a478e01c0f49ba3976191dc3a26f498eac`
+for Prince, and `71d977f2381573405b7da8bbab76db2d315b3b4269c50de9f14d517cbea42a8f`
+for FF Fighter. Bass's returned-call profile is
+`02ce84bb93a943158fe916718dd258a565cb7a2d216587ae49056d07a1859c12`.
+
+The new `--costs` option records inclusive shared bank-call spans, matching
+each return's CPU PC, stack depth and mapped address. Nested spans overlap.
+Counts, costs and elapsed video frames measure different properties.
+
 Bass's busiest walking update took 31,962 CPU cycles. All three characters called the enemy parser six times per update. These counts establish where to profile. Enemy spawning and command processing still run in apparently empty terrain. Compare identical inputs after changes and retain the per-frame histogram to detect missed updates hidden by catch-up.
 
