@@ -197,8 +197,8 @@ def replay_extents(raw):
     return regions + Face.static_extents(raw) + tuple(extra)
 
 
-def replay(script, path, raw, test, parent):
-    if test == 'fourth-unarmed':
+def unarmed_controller(raw, test='fourth-unarmed'):
+    if test in ('fourth-unarmed','floating-brick-left','floating-brick-idle','floating-brick-right'):
         import prince_short_pipe_inputs_1129 as Short
         contents = Short.controller(raw, 'up')
         start = contents.index("   shortDone(true,'Independent '..short.mode..' reached")
@@ -253,6 +253,92 @@ def replay(script, path, raw, test, parent):
   return
  end
 """ + marker, 1).replace('commits-short.started<1100','commits-short.started<2600').replace('s.hp==initial.hp and s.lives==initial.lives','s.hp>0 and s.lives==initial.lives')
+        if test.startswith('floating-brick-'):
+            contents=contents.replace('commits-short.started<2600','commits-short.started<4000')
+            marker='local function laterTick(s)'
+            contents=contents.replace(marker, """
+for _,pc in ipairs({0xaab8,0xa413,0xa490,0xa51e,0xa52f,0xa5b6,0xa5c2,0xc40b,0xc427,0xd844}) do
+ observe(pc,pc>=0xc000 and 2 or 3,function()
+  if short.phase~='brick-up' or commits-short.entered>95 then return end
+  short.reaches=short.reaches or {}
+  if #short.reaches<64 then
+   table.insert(short.reaches,{commits-short.entered,pc,read(0x75)+256*read(0x5c),
+    source(0x616),source(0x617),source(0x4b1),emu.getState()['cpu.a'],source(0x7d)+256*source(0x7e),
+    source(0x78)+256*source(0x79),source(0x7a),emu.getState()['cpu.y']})
+  end
+ end)
+end
+""" + marker,1)
+            contents=contents.replace("shortPhase('cross-fourth',1)","shortPhase('brick-run',1)",1)
+            contents=contents.replace("if short.phase=='wait-for-goombas' then","""if short.phase=='brick-run' then
+   if s.x>=1059 and s.x<=1090 and running(s) then shortPhase('brick-first-gap',129) end
+  elseif short.phase=='brick-first-gap' then
+   if s.action==4 then pad=1 end
+   if s.x>=1152 and s.y==176 and support(s) then shortPhase('brick-scan',1) end
+  elseif short.phase=='brick-scan' then
+   if s.x>=1264 then
+    for edge=1248,1312,16 do
+     if tile(edge-1,144)==0x51 and tile(edge,144)==0 then short.brick_edge=edge end
+    end
+   end
+   if short.brick_edge and s.x>=short.brick_edge+18 then shortPhase('brick-turn',2) end
+  elseif short.phase=='brick-turn' then
+   if s.facing==0 and s.x<=short.brick_edge+1 then shortPhase('brick-up',8) end
+  elseif short.phase=='brick-up' then
+   if age==1 then short.contact_trace={} end
+   if short.contact_trace and #short.contact_trace<64 and (short.last_brick_action~=s.action or age%12==0) then
+    table.insert(short.contact_trace,{age,s.x,s.y,s.action,s.pose,s.mode,s.lock,s.facing,s.foot,source(0x9f),
+     source(0x7f),source(0x84),source(0x78),source(0x79),source(0x7a)})
+    short.last_brick_action=s.action
+   end
+   if s.action==10 then pad=0 end
+   if idle(s) and s.y==112 and s.x+8<short.brick_edge and solid(s.x+8,144) then shortPhase('brick-rest',0) end
+  elseif short.phase=='brick-rest' and age>=25 then
+   shortDone(idle(s) and math.abs(s.foot-144)<=1,'Climbed the right end of the floating brick row facing left and rested on top',s)
+  elseif short.phase=='wait-for-goombas' then""",1)
+            if test=='floating-brick-idle':
+                contents=contents.replace('s.x>=short.brick_edge+18','s.x>=short.brick_edge+65').replace(
+                    "if s.facing==0 and s.x<=short.brick_edge+1 then shortPhase('brick-up',8) end",
+                    """if s.facing==0 and s.x<=short.brick_edge+43 then shortPhase('brick-brake',0) end
+  elseif short.phase=='brick-brake' then
+   if idle(s) and s.facing==0 then shortPhase('brick-up',8) end""")
+            if test=='floating-brick-right':
+                a=contents.index("   if s.x>=1264 then")
+                b=contents.index("  elseif short.phase=='brick-turn'",a)
+                contents=contents[:a]+"""   for edge=1216,1264,16 do
+    if tile(edge,144)==0x51 and tile(edge-1,144)==0 then short.brick_edge=edge end
+   end
+   if short.brick_edge and s.x>=short.brick_edge-15 then shortPhase('brick-up',8) end
+"""+contents[b:]
+                contents=contents.replace('s.x+8<short.brick_edge','s.x+8>=short.brick_edge')
+        return contents
+    raise ValueError(test)
+
+
+def replay(script, path, raw, test, parent):
+    if test=='fourth-unarmed' or test.startswith('floating-brick-'):
+        contents = unarmed_controller(raw,test)
+    elif test.startswith('pit-bank') or test=='pit-landing':
+        import prince_pit_bank_regression_1130 as Pit
+        takeoff=int(test.split('-')[-1]) if test.split('-')[-1].isdigit() else 1300
+        contents = Pit.controller(raw,mode='landing' if test=='pit-landing' else 'grab',
+                                  takeoff=takeoff,grab_mask=137)
+        marker='local function probeTick(s)'
+        contents=contents.replace(marker,"""
+for _,addr in ipairs({0xc40b,0xc427,0xc475}) do
+ observe(addr,2,function()
+  if not pit.active or source(0x616)~=9 then return end
+  pit.align=pit.align or {}
+  if #pit.align>=16 then return end
+  local cpu=emu.getState()
+  local q={pc=addr,a=cpu['cpu.a'],x=cpu['cpu.x'],y=cpu['cpu.y'],commit=commits}
+  for _,n in ipairs({0xa1,0xa2,0x78,0x79,0x7a,0x4b1,0x7c,0x7d,0x7e,0x81,0x82,0x83,0x89,0x8a,0x615,0x60f,0x610,0x611,0x84,0x85}) do
+   q[string.format('%x',n)]=source(n)
+  end
+  table.insert(pit.align,q)
+ end)
+end
+""" + marker,1)
     elif test in ('short-tap', 'short-up', 'short-run', 'short-sneak', 'short-jump', 'short-standing-jump', 'short-flush-up', 'short-trace'):
         import prince_short_pipe_inputs_1129 as Short
         contents = Short.controller(raw, 'run' if test == 'short-trace' else test.removeprefix('short-'))
@@ -479,8 +565,16 @@ def native(raw, installed, parent, tests, install=False):
             receipt = info['receipt']
             result = dict(passed=info['passed'], reason=receipt['reason'], terminal=receipt['terminal'],
                           receipt_SHA256=info['receipt_SHA256'])
-            if test.startswith('short-') or test=='fourth-unarmed':
+            if test.startswith('pit-bank') or test=='pit-landing':
+                import prince_pit_bank_regression_1130 as Pit
+                result['pit'] = Pit.compact(receipt)
+                result['pit']['align']=receipt['later_route'].get('pit_bank',{}).get('align')
+            if test.startswith(('short-','floating-brick-')) or test=='fourth-unarmed':
                 audit = receipt['later_route'].get('short_pipe', {})
+                if test.startswith('floating-brick-'):
+                    result['route']=[(s['phase'],s['x'],s['y'],s['action']) for s in audit.get('events',[])][-10:]
+                    result['edge']=audit.get('brick_edge')
+                    result['reach']=audit.get('reaches')
                 result['short_pipe'] = {k: audit[k] for k in ('phase','start','stop','cap','flush','net_pixels',
                     'maximum_reverse','maximum_source_reverse','maximum_rendered_reverse','render_recoil','gap_up','final_gap','contact_trace','takeoff','minimum_y','minimum_source_y','jump_trace') if k in audit}
                 result['short_pipe']['events'] = [(s.get('commit'),s.get('phase'),s.get('x'),
@@ -594,6 +688,7 @@ if __name__ == '__main__':
     parser.add_argument('--body-reach', action='store_true', help='Test the physical pipe face across run, sneak and jump')
     parser.add_argument('--motion-face', action='store_true', help='Test collisions while residual movement continues after an input is released')
     parser.add_argument('--grounded-tall-pipe', type=Path, help='Test a tall-pipe follow-on against the four-pipe walk and the short-pipe input regressions')
+    parser.add_argument('--terrain-candidate', type=Path, help='Run terrain regressions on a candidate with a matching CPU validation receipt')
     parser.add_argument('--pipe-only-hold', action='store_true', help='Test stair contacts alongside pipe contacts')
     parser.add_argument('--flush-face', action='store_true', help='Test flush contact without requiring the side-collision timer')
     parser.add_argument('--bank-return', action='store_true', help='Test the wall sweep with restored sprite render bank')
@@ -612,6 +707,15 @@ if __name__ == '__main__':
     if args.motion_face:
         args.body_reach = True
     installed = Pipes.Replay.ROM.read_bytes()
+    if args.terrain_candidate:
+        raw = args.terrain_candidate.read_bytes()
+        source_proof = json.loads(args.terrain_candidate.with_name('receipt.json').read_text())
+        assert (source_proof.get('passed') or source_proof.get('CPU',{}).get('passed'))
+        assert source_proof['candidate_SHA256']==Build.H(raw)
+        INSTALL_TESTS = ('floating-brick-idle','floating-brick-left','pit-bank','fourth-unarmed',
+                         'short-run','short-up','walk-only-both','used-late')
+        native(raw, installed, None, args.tests, args.install)
+        raise SystemExit(0)
     if args.grounded_tall_pipe:
         import prince_pipe_motion_geometry_1129 as Motion
         import prince_supported_recovery_reach_1129 as RecoveryReach
@@ -620,7 +724,7 @@ if __name__ == '__main__':
         assert Build.H(installed) in (Motion.CANDIDATE, Build.H(raw))
         INSTALL_TESTS = ('fourth-unarmed','short-run','short-sneak','short-tap','short-up',
                          'short-jump','short-standing-jump','short-flush-up','walk-only-both','used-late')
-        assert all(test in INSTALL_TESTS for test in args.tests)
+        assert all(test in (*INSTALL_TESTS,'floating-brick-left','floating-brick-idle') for test in args.tests)
         native(raw, installed, None, args.tests, args.install)
         raise SystemExit(0)
     if args.motion_face and args.tests == ['fourth-unarmed'] and not (args.install or args.trial):
