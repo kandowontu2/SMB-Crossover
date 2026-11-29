@@ -8,10 +8,10 @@ import run_prince_pipe_walk_only_1126 as Walk
 import prince_fourth_oam_audit_1129 as OAM
 
 
-BUTTONS = dict(tap=1, up=8, run=1, sneak=65, jump=129, **{'flush-up': 8})
+BUTTONS = dict(tap=1, up=8, run=1, sneak=65, jump=129, **{'flush-up': 8, 'standing-jump': 128})
 POLICY = r'''
 local short={mode='@MODE@',control=@PAD@,started=false,phase='prefix',events={},trace={},taps={},
-             requested_start_gap={16,22},gap_units='hardware OAM cell bounds in world pixels',
+             requested_start_gap={17,17},gap_units='hardware OAM cell bounds in world pixels',
              opaque_pixel_edge_verified=false,maximum_reverse=0,maximum_source_reverse=0}
 late.short_pipe=short
 local face=short
@@ -28,9 +28,9 @@ end
 local function shortPhase(name,buttons)
  short.phase=name;short.entered=commits
  local q=shortState(state());q.phase=name
+ if #short.events>=48 then table.remove(short.events,3)end
  short.events[#short.events+1]=q
- assert(#short.events<=48,'Bounded short-pipe input milestones')
- switch('walk-only-short-'..name,buttons)
+ progress,pad,changedAt='walk-only-short-'..name,buttons,commits
 end
 local function shortCap(s)
  return s.y_high==1 and s.y>=143 and s.y<=145 and math.abs(s.foot-176)<=1
@@ -39,13 +39,39 @@ end
 local function shortFloor(s)
  return floor(s)and solid(s.x+2,208)and solid(s.x+13,208)
 end
+local function costumeGap(s)
+ local r=short.last_render
+ if not r or not r.world_bounds or r.draw_native_x~=s.x or s.y<172 then return nil end
+ local screen=emu.getScreenBuffer()
+ local b=r.world_bounds
+ local edge=nil
+ -- In this particular 1-1 scene the pipe and hills are green, the sky is
+ -- blue, and the ground begins at 208. Inspect the white tunic and warm
+ -- skin/hair colors inside the displayed sprite rectangle above the floor.
+ for wy=math.max(32,b[2]),math.min(207,b[4]) do
+  for wx=math.max(r.camera,b[1]),math.min(r.camera+255,b[3]) do
+   local rgb=screen[1+wy*256+wx-r.camera]
+   local red,green,blue=(rgb>>16)&255,(rgb>>8)&255,rgb&255
+   if (red>=225 and green>=225 and blue>=225) or (red>green+24 and red>blue+40) then
+    edge=math.max(edge or wx,wx)
+   end
+  end
+ end
+ return edge and 447-edge
+end
 local function shortDone(ok,reason,s)
  short.stop=shortState(s);short.net_pixels=short.start and s.x-short.start.x or 0
+ short.stop.costume_pixel_gap=costumeGap(s)
  short.final_gap=short.stop.rendered and short.stop.rendered.gap
  final=short.stop;finish(ok,reason)
 end
 local function shortBegin(s)
  short.start=shortState(s);short.best_x=s.x;short.best_source=s.source_x
+ short.start.original_controls={}
+ for _,addr in ipairs({0x02c,0x03b,0x03c,0x03d,0x03e,0x03f,0x040,0x4f4,0x4f5,0x6c6,0x735}) do
+  short.start.original_controls[#short.start.original_controls+1]=source(addr)
+ end
+ short.start.costume_pixel_gap=costumeGap(s)
  print('SMB_NATIVE_PROGRESS '..encode({milestone='Prince-short-pipe-idle-gap',mode=short.mode,start=short.start}))
  if short.mode=='tap'then shortPhase('tap',1)
  elseif short.mode=='up'then short.gap_up={start=short.start};shortPhase('up',8)
@@ -76,7 +102,7 @@ local function probeTick(s)
  local currentDraw=v and v.world_bounds and v.physical>=frame-1 and v.draw_native_x==s.x
  local drawn=currentDraw and v.pose==15
  if short.phase=='seek'then
-  if s.x>=415 then shortPhase('prepare',0)end
+  if s.x>=388 then shortPhase('prepare',0)end
   return
  end
  if short.phase=='correct'then
@@ -87,10 +113,10 @@ local function probeTick(s)
  if short.phase=='prepare'then
   if short.last_x~=s.x then short.last_x=s.x;short.last_change=commits end
   if shortFloor(s)and idle(s)and drawn and commits-(short.last_change or commits)>=8 and age>=12 then
-   if v.gap>=16 and v.gap<=22 and s.facing==255 then shortBegin(s);return end
+   if v.gap==17 and s.facing==255 then shortBegin(s);return end
    short.corrections=(short.corrections or 0)+1
-   assert(short.corrections<=16,'Could not reproduce the actual rendered idle gap')
-   short.correction=s.facing~=255 and 1 or(v.gap>22 and 1 or 2)
+   assert(short.corrections<=32,'Could not reproduce the actual rendered idle gap')
+   short.correction=s.facing~=255 and 1 or(v.gap>17 and 1 or 2)
    shortPhase('correct',short.correction);return
   end
   assert(age<160,'Native idle and hardware OAM settle before the independent probe')
@@ -107,7 +133,9 @@ local function probeTick(s)
   if short.last_x~=s.x then short.last_x=s.x;short.last_change=commits end
   if idle(s)and floor(s)and drawn and age>=12 and commits-(short.last_change or commits)>=8 then
    short.tap.stop=q;short.taps[#short.taps+1]=short.tap
-   if v.gap>=-1 and v.gap<=4 and s.x>short.start.x then
+   local pixelGap=costumeGap(s)
+   if pixelGap and pixelGap>=-1 and pixelGap<=4 and s.native_body_gap>=0
+      and s.native_body_gap<=4 and s.x>short.start.x then
     shortDone(true,'Repeated released Right taps advanced to visible first-pipe contact',s);return
    end
    if #short.taps>=12 then shortDone(false,'Repeated Right taps did not reach visible first-pipe contact',s);return end
@@ -124,6 +152,25 @@ local function probeTick(s)
   return
  end
  if short.phase=='up'or short.phase=='drive'then
+  if short.mode=='jump' or short.mode=='standing-jump' then
+   short.minimum_source_y=math.min(short.minimum_source_y or source(0x611),source(0x611))
+  end
+  if (short.mode=='jump' or short.mode=='standing-jump') and age<=90 then
+   short.jump_trace=short.jump_trace or {}
+   local row={commits,s.x,s.y,s.action,s.pose,s.mode,s.foot,source(0x611),
+              source(0x88),source(0x40a),source(0x9f),source(0x7f)}
+   short.jump_trace[#short.jump_trace+1]=row
+  end
+  if short.mode=='standing-jump' then
+   if s.action==3 then short.takeoff=short.takeoff or q end
+   short.minimum_y=math.min(short.minimum_y or s.y,s.y)
+   if short.takeoff then pad=0 end
+   if short.takeoff and age>=25 and shortFloor(s) and idle(s) then
+    shortDone(short.minimum_y<=short.start.y-2 and short.minimum_source_y<=short.start.source_y-6
+              and s.x>short.start.x and s.x<448 and short.maximum_reverse<=4,
+              'Standing A initiated the original forward jump and landed before the pipe',s);return
+   end
+  end
   if short.phase=='up'and s.nativeInput==8 then
    local t=short.flush or short.gap_up
    if t then t.first_Up_update=t.first_Up_update or q end
@@ -136,18 +183,25 @@ local function probeTick(s)
   if short.mode=='run'or short.mode=='sneak'then
    if short.last_x~=s.x then short.last_x=s.x;short.last_change=commits end
    if age>=64 and floor(s)and commits-(short.last_change or commits)>=32 and currentDraw then
-    local close=v.gap>=-1 and v.gap<=4
+    local pixelGap=costumeGap(s)
+    local close=pixelGap and pixelGap>=-1 and pixelGap<=4 and s.native_body_gap>=0 and s.native_body_gap<=4
     local forward=short.maximum_reverse<=4 and(short.maximum_rendered_reverse or 0)<=4
     shortDone(close and forward and s.x>short.start.x,'Independent '..short.mode..' first-pipe approach measured',s);return
    end
   end
   if short.mode=='jump'and s.nativeInput&128~=0 then
-   if s.y<short.start.y then short.takeoff=short.takeoff or q end
-   if short.takeoff and(s.y>=(short.jump_previous_y or short.start.y)or s.mode==2 or s.mode==6)then pad=1 end
+   if s.action==3 or s.action==4 then short.takeoff=short.takeoff or q end
+   short.minimum_y=math.min(short.minimum_y or s.y,s.y)
+   if short.takeoff and short.minimum_y<short.start.y-6 and s.y>short.minimum_y then pad=1 end
    short.jump_previous_y=s.y
   end
   if short.mode=='jump'and short.takeoff and s.x>=496 and shortFloor(s)then
    short.jump_clear=q;shortPhase('bank-rest',0);return
+  end
+  if short.mode=='jump' and short.takeoff and short.minimum_y<=short.start.y-2
+     and short.minimum_source_y<=short.start.source_y-6 and shortFloor(s)
+     and age>=90 and currentDraw and s.x>short.start.x and s.native_body_gap>=0 and s.native_body_gap<=4 then
+   shortDone(true,'Forward jump landed against the real pipe face',s);return
   end
   if age>=300 then
    shortDone(false,'Independent '..short.mode..' did not establish a resting first-pipe cap',s)
@@ -185,8 +239,12 @@ def attach_rendered(text, raw):
  if row.gap and short.start then
   if not short.worst_gap or row.gap>short.worst_gap.gap then short.worst_gap=row end
   if not short.closest_gap or row.gap<short.closest_gap.gap then short.closest_gap=row end
-  short.best_rendered_anchor=math.max(short.best_rendered_anchor or row.world_anchor,row.world_anchor)
-  short.maximum_rendered_reverse=math.max(short.maximum_rendered_reverse or 0,short.best_rendered_anchor-row.world_anchor)
+  if not short.best_draw or row.world_anchor>short.best_draw.world_anchor then short.best_draw=row end
+  local back=short.best_draw.world_anchor-row.world_anchor
+  if back>(short.maximum_rendered_reverse or 0) then
+   short.maximum_rendered_reverse=back
+   short.render_recoil={from=short.best_draw,to=row}
+  end
  end
 end
 '''
@@ -204,7 +262,7 @@ end
 def controller(raw, mode):
     """Return a current-bound cold controller; never launch or write anything."""
     assert mode in BUTTONS, (mode, tuple(BUTTONS))
-    text = Walk.controller(raw)
+    text = Walk.controller(raw).replace('s.x>=400', 's.x>=380')
     start = text.index('local walk={')
     stop = text.index('local function laterTick(s)', start)
     policy = POLICY.replace('@MODE@', mode).replace('@PAD@', str(BUTTONS[mode]))

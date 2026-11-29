@@ -2,6 +2,7 @@
 
 import argparse
 import json
+from pathlib import Path
 
 import check_prince_pipe_play_1124 as Pipes
 import compose_prince_ledge_landing_1124 as Build
@@ -11,6 +12,7 @@ INSTALL_TESTS = ('224', '405', 'ordinary', 'fourth', 'stage')
 extra_contact_extents = None
 completed_cap_route = False
 first_face_reach_route = False
+aim_opening_powerup = False
 
 
 LEDGE_ROUTE = """
@@ -196,7 +198,27 @@ def replay_extents(raw):
 
 
 def replay(script, path, raw, test, parent):
-    if test in ('fourth-face', 'fourth-reverse-face', 'fourth-incoming', 'fourth-cap', 'fourth-quick-up', 'fourth-rendered'):
+    if test in ('short-tap', 'short-up', 'short-run', 'short-sneak', 'short-jump', 'short-standing-jump', 'short-flush-up', 'short-trace'):
+        import prince_short_pipe_inputs_1129 as Short
+        contents = Short.controller(raw, 'run' if test == 'short-trace' else test.removeprefix('short-'))
+        if test == 'short-trace':
+            marker = 'local function laterTick(s)'
+            assert contents.count(marker) == 1
+            contents = contents.replace(marker, """
+short.contact_trace={}
+for _,pc in ipairs({0xa9b3,0xa9c9,0xd672,0xc427}) do
+ emu.addMemoryCallback(guarded(function()
+  if short.phase~='drive' or #short.contact_trace>=30 then return end
+  local m=emu.convertAddress(pc)
+  if not m or m.memType~=emu.memType.nesWorkRam then return end
+  local function word(n)return source(n)+256*source(n+1)end
+  table.insert(short.contact_trace,{commits,pc,read(0x75)+256*read(0x5c),word(0x60f),
+   source(0x616),source(0x618),source(0x7c),source(0x83),word(0x7d),source(0x9f),
+   word(0x7f),word(0x78),source(0x7a),source(0x4b1),emu.getState()['cpu.y'],read(0x782)})
+ end),emu.callbackType.exec,pc)
+end
+""" + marker, 1)
+    elif test in ('fourth-face', 'fourth-reverse-face', 'fourth-incoming', 'fourth-cap', 'fourth-quick-up', 'fourth-rendered'):
         import prince_fourth_face_route_1129 as Face
         base = Pipes.Build.inverse(parent)
         contents = Face.controller(raw, base, replay_extents(raw), reverse_only=test=='fourth-reverse-face',
@@ -216,7 +238,28 @@ def replay(script, path, raw, test, parent):
         base = Pipes.Build.inverse(parent)
         if test in ('stage', 'stage-early-up'):
             contents = Pipes.Replay.stage_controller(raw, base, replay_extents(raw))
+            if aim_opening_powerup:
+                marker = "      switch('pickup-jump',8)\n    end\n  elseif progress=='pickup-jump' then"
+                assert contents.count(marker) == 1
+                contents = contents.replace(marker, """      switch('pickup-align-step',65)
+    end
+  elseif progress=='pickup-align-step' and s.action==42 then
+    switch('pickup-align-settle',0)
+  elseif progress=='pickup-align-settle' and idle(s) and floor(s) then
+    switch('pickup-jump',8)
+  elseif progress=='pickup-jump' then""", 1)
             if first_face_reach_route:
+                run_marker = "  elseif progress=='late-finish-run' then"
+                assert contents.count(run_marker) == 1
+                contents = contents.replace(run_marker, run_marker + """
+    local lip=x+15
+    local tile_at_face=tile(lip,192)
+    if lip%16==0 and (tile_at_face==0x10 or tile_at_face==0x12 or tile_at_face==0x14)
+       and math.abs(s.foot-208)<=3 and solid(x+8,208) and s.facing==255
+       and commits-p.advanced>=20 then
+      p.climbs[#p.climbs+1]={wall=s,stance=s,kind='wall',pipe_left=lip,tiles=finishGeometry(s)}
+      switch('late-finish-climb',8);return
+    end""", 1)
                 # The player can press Up as soon as Prince's body reaches the
                 # pipe. A held direction now keeps his contact pose steady.
                 marker = "  elseif progress=='third-running-flight' then"
@@ -240,6 +283,16 @@ def replay(script, path, raw, test, parent):
       switch('fourth-cross',1)
     end
 """ + contents[end:]
+            if test == 'stage-early-up':
+                marker = "  elseif progress=='fourth-practical-up' then"
+                contents = contents.replace(marker,marker + """
+    late.recovery_trace=late.recovery_trace or {}
+    local rows=late.recovery_trace
+    if #rows<60 then
+     rows[#rows+1]={commits,s.x,s.y,s.action,s.pose,s.mode,s.foot,
+      source(0x60f),source(0x611),source(0x40a),source(0x88)}
+    end
+""", 1)
         else:
             contents = pipe_crossing(raw, base, 3 if test.startswith('third-') else 4,
                                      reverse=test != 'fourth', brake=18 if test == 'third-return' else 11,
@@ -251,7 +304,7 @@ def replay(script, path, raw, test, parent):
     Pipes.Replay.Original.LuaRuntime().compile(contents)
     script.write_bytes(contents.encode())
     return Pipes.run(script, path, Pipes.SHARED / 'capture', Build.H(raw),
-                     320 if test == 'stage' else 135, variant=3, long_no_capture=True)
+                     320 if test in ('stage', 'stage-early-up') else 135, variant=3, long_no_capture=True)
 
 
 def pipe_crossing(raw, base, target, reverse=False, brake=18, stop_on_floor=False):
@@ -378,6 +431,14 @@ def native(raw, installed, parent, tests, install=False):
             receipt = info['receipt']
             result = dict(passed=info['passed'], reason=receipt['reason'], terminal=receipt['terminal'],
                           receipt_SHA256=info['receipt_SHA256'])
+            if test.startswith('short-'):
+                audit = receipt['later_route'].get('short_pipe', {})
+                result['short_pipe'] = {k: audit[k] for k in ('phase','start','stop','cap','flush','net_pixels',
+                    'maximum_reverse','maximum_source_reverse','maximum_rendered_reverse','render_recoil','gap_up','final_gap','contact_trace','takeoff','minimum_y','minimum_source_y','jump_trace') if k in audit}
+                result['short_pipe']['events'] = [(s.get('commit'),s.get('phase'),s.get('x'),
+                    s.get('source_x'),s.get('action'),s.get('rendered',{}).get('gap')) for s in (audit.get('events') or [])]
+                result['short_pipe']['tail'] = [(s.get('commit'),s.get('x'),s.get('source_x'),s.get('action'),
+                    s.get('pose'),s.get('rendered',{}).get('gap')) for s in (audit.get('trace') or [])[-12:]]
             if test in ('walk-only', 'walk-only-both', 'walk-trace'):
                 import run_prince_pipe_walk_only_1126 as Walk
                 result['walk_only'] = Walk.compact_audit(receipt['later_route'].get('walk_only', {}))
@@ -393,9 +454,25 @@ def native(raw, installed, parent, tests, install=False):
             else:
                 result['terminal'] = Pipes.compact(result['terminal'])
             if test in ('stage', 'stage-early-up') and not result['passed']:
+                result['recovery_trace'] = receipt['later_route'].get('recovery_trace', [])
+                ending = receipt['later_route'].get('finish', {})
+                collection = receipt['later_route'].get('collection') or {}
+                result['pickup_trace'] = (collection.get('trace') or [])[-16:]
+                pickup = receipt['later_route'].get('pickup') or {}
+                result['pickup'] = {k: pickup.get(k) for k in ('spawned','minimumY','sword','headHits')}
+                result['pickup']['trace'] = (pickup.get('trace') or [])[-10:]
+                result['pickup']['headTrace'] = (pickup.get('headTrace') or [])[-8:]
+                result['last_climb'] = (ending.get('climbs') or [{}])[-1].get('kind')
+                control = receipt['later_route'].get('late_pipe_control') or []
+                result['late_controls'] = [(q['phase'],q['state']['x'],q['state']['action'],
+                                            q['requested_pad']) for q in control[-6:]]
                 result['phase'] = receipt.get('progress')
                 result['third_jump'] = {k: Pipes.compact(v) for k, v in receipt['later_route'].items()
                                         if k in ('third_running_request', 'third_running_admission', 'fourth_practical_stand')}
+            if test == 'stage-early-up' and result['passed']:
+                landing = receipt['later_route']['fourth_practical_stand']
+                assert landing['x'] == 897 and landing['action'] == 20
+                result['up_during_landing'] = Pipes.compact(landing)
             if test.startswith('third-') or test == 'second-return':
                 audit = receipt['later_route'].get('pipe_audit', {})
                 result['crossing'] = {key: Pipes.compact(audit[key]) for key in
@@ -465,6 +542,11 @@ if __name__ == '__main__':
     parser.add_argument('--first-contact-up', action='store_true', help='Test climbing immediately after walking into a tall pipe')
     parser.add_argument('--swept-reach', action='store_true', help='Test first-contact climbing with pre-render wall collision')
     parser.add_argument('--recovery-up', action='store_true', help='Test holding Up while recovering from a fall against the pipe')
+    parser.add_argument('--near-floor-up', action='store_true', help='Test reaches during landing pose offsets above or below the floor')
+    parser.add_argument('--body-reach', action='store_true', help='Test the physical pipe face across run, sneak and jump')
+    parser.add_argument('--motion-face', action='store_true', help='Test collisions while residual movement continues after an input is released')
+    parser.add_argument('--pipe-only-hold', action='store_true', help='Test stair contacts alongside pipe contacts')
+    parser.add_argument('--flush-face', action='store_true', help='Test flush contact without requiring the side-collision timer')
     parser.add_argument('--bank-return', action='store_true', help='Test the wall sweep with restored sprite render bank')
     parser.add_argument('--swept-cap', action='store_true', help='Test early wall contact and cap landing with stock grabs')
     parser.add_argument('--active-fall', action='store_true', help='Test steering during pipe descent')
@@ -472,35 +554,102 @@ if __name__ == '__main__':
     parser.add_argument('--grab', action='store_true', help='Test the close-range used-block grab update')
     parser.add_argument('--trial', action='store_true')
     parser.add_argument('--install', action='store_true')
+    parser.add_argument('--install-short-pipe', action='store_true',
+                        help='Deliver a nightly after checking all short-pipe inputs directly in Downloads')
     args = parser.parse_args()
+    if args.install_short_pipe:
+        assert args.body_reach or args.motion_face
+        args.install = True
+    if args.motion_face:
+        args.body_reach = True
     installed = Pipes.Replay.ROM.read_bytes()
-    if args.swept_reach or args.recovery_up:
+    if args.flush_face:
+        import compose_prince_flush_face_1129 as Flush
+        import compose_prince_first_contact_up_1129 as Reach
+        import compose_prince_fourth_landing_1129 as Landing
+        import compose_prince_used_ledge_grab_1126 as Grab
+        import compose_prince_active_pipe_fall_1126 as Active
+        base = installed if Build.H(installed) == Reach.CANDIDATE else Flush.inverse(installed)
+        old = Landing.inverse(Reach.inverse(base))
+        raw = Flush.compose(base) if args.trial or args.install else installed
+        extra_contact_extents = Flush.static_extents
+        completed_cap_route = True
+        parent = Build.inverse(Grab.inverse(Active.inverse(old)))
+        INSTALL_TESTS = ('short-run', 'short-tap', 'short-sneak', 'short-up', 'short-jump', 'short-flush-up',
+                         'fourth-quick-up', 'used-late', 'stage')
+        native(raw, installed, parent, args.tests, args.install)
+        raise SystemExit(0)
+    if args.swept_reach or args.recovery_up or args.near_floor_up or args.body_reach or args.pipe_only_hold:
         import compose_prince_first_contact_up_1129 as Reach
         import compose_prince_swept_reach_1129 as Candidate
         import compose_prince_fourth_landing_1129 as Landing
         import compose_prince_used_ledge_grab_1126 as Grab
         import compose_prince_active_pipe_fall_1126 as Active
-        if Build.H(installed) == Landing.CANDIDATE:
-            old = Landing.inverse(installed)
-        elif Build.H(installed) == Reach.CANDIDATE:
-            old = Landing.inverse(Reach.inverse(installed))
-        elif Build.H(installed) == Candidate.CANDIDATE:
-            old = Candidate.inverse(installed)
+        from importlib import import_module
+        baseline = installed
+        for package in ('prince_pipe_motion_geometry_1129', 'compose_prince_body_reach_1129', 'compose_prince_near_floor_up_1129',
+                        'compose_prince_recovery_up_1129', 'compose_prince_flush_face_1129'):
+            try:
+                component = import_module(package)
+            except ModuleNotFoundError as missing:
+                if missing.name != package:
+                    raise
+                continue
+            if Build.H(baseline) == component.CANDIDATE:
+                baseline = component.inverse(baseline)
+        if Build.H(baseline) == Landing.CANDIDATE:
+            old = Landing.inverse(baseline)
+        elif Build.H(baseline) == Reach.CANDIDATE:
+            old = Landing.inverse(Reach.inverse(baseline))
         else:
-            import compose_prince_recovery_up_1129 as Recovery
-            old = Candidate.inverse(Recovery.inverse(installed))
+            old = Candidate.inverse(baseline)
         raw = installed
-        if args.trial or args.install:
+        artifact = Path('build/prince-body-reach-1129/candidate.nes')
+        if args.body_reach:
+            import compose_prince_body_reach_1129 as Body
+        if args.body_reach and (args.trial or args.install) and Body.CANDIDATE and artifact.is_file():
+            raw = artifact.read_bytes()
+            assert Build.H(raw) == Body.CANDIDATE
+        elif args.trial or args.install:
             raw = Candidate.compose(old)
-            if args.recovery_up:
+            if args.recovery_up or args.near_floor_up or args.body_reach or args.pipe_only_hold:
                 import compose_prince_recovery_up_1129 as Recovery
                 raw = Recovery.compose(raw)
+            if args.near_floor_up or args.body_reach or args.pipe_only_hold:
+                import compose_prince_near_floor_up_1129 as NearFloor
+                raw = NearFloor.compose(raw)
+            if args.pipe_only_hold:
+                import compose_prince_pipe_only_hold_1129 as PipeHold
+                raw = PipeHold.compose(raw)
+            if args.body_reach:
+                import compose_prince_body_reach_1129 as Body
+                raw = Body.compose(raw)
         extra_contact_extents = Candidate.static_extents
+        if args.body_reach:
+            import compose_prince_body_reach_1129 as Body
+            extra_contact_extents = Body.static_extents
+            aim_opening_powerup = True
+        if args.motion_face:
+            import prince_pipe_motion_geometry_1129 as Motion
+            if args.install or args.trial:
+                cached = artifact.parent.parent / 'prince-pipe-motion-1129' / 'candidate.nes'
+                raw = cached.read_bytes() if cached.is_file() else Motion.compose(raw)
+                assert Build.H(raw) == Motion.CANDIDATE
+            extra_contact_extents = Motion.static_extents
         completed_cap_route = True
         first_face_reach_route = True
         parent = Build.inverse(Grab.inverse(Active.inverse(old)))
-        INSTALL_TESTS = ('fourth-rendered', 'fourth-quick-up', 'walk-only-both', 'used-late',
-                         'stage-early-up' if args.recovery_up else 'stage')
+        INSTALL_TESTS = ('fourth-rendered', 'fourth-quick-up', 'fourth-incoming',
+                         'walk-only-both', 'used-late', 'stage-early-up' if args.recovery_up or args.near_floor_up else 'stage')
+        if args.body_reach:
+            INSTALL_TESTS = ('short-run', 'short-tap', 'short-sneak', 'short-up',
+                             'short-flush-up', 'fourth-rendered', 'stage-early-up')
+        if args.motion_face:
+            INSTALL_TESTS = ('short-run', 'short-tap', 'short-sneak', 'short-up', 'short-jump',
+                             'short-standing-jump', 'short-flush-up', 'fourth-rendered','stage-early-up')
+        if args.install_short_pipe:
+            INSTALL_TESTS = ('short-run', 'short-sneak', 'short-tap', 'short-up', 'short-jump',
+                             'short-standing-jump', 'short-flush-up')
         native(raw, installed, parent, args.tests, args.install)
         raise SystemExit(0)
     if args.first_contact_up:
