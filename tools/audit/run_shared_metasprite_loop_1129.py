@@ -3,7 +3,7 @@ import argparse
 from unittest.mock import patch
 
 import check_shared_result_copy_1123 as Compare
-import compose_shared_metasprite_reflow_1129 as Renderer
+import compose_shared_metasprite_ingress_1129 as Renderer
 import run_global_opening_lag_1129 as Current
 
 

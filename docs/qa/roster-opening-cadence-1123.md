@@ -716,3 +716,30 @@ the bank and enter at Common+3. On Bass it counted 6,269 calls over 64 updates,
 with all observed spans closed. The receipt is
 `5ed1cbda75b9df1d6bdc730ffbdd57b55dc0eb57613512c8aa6f4ee59e565118`.
 
+The final renderer image `5d209af3abcbcd222164ca6e16bd45d7484123be107fbba4080ed24cbb71da81`
+was installed directly in Downloads and tested there. The exact private and
+Downloads receipts matched for Bass, Donkey Kong and Mini Mario. Automatic
+patch checks were clear before and after replacement. No backups or captures
+were created.
+
+The final instruction suite passed 379,132 generic and specialized cases.
+It also checks the real native drawing entries that jump into the relocated
+return tail at three separate sites. The earlier symbol map assigned different
+ownership to two of those sites, so current bytes and executed ancestry were
+used to qualify them.
+
+| First natural Goomba, 48 updates | Missed controller reads, 069a → 5d209 | Completed sprite draws |
+| --- | --- | --- |
+| Bass | 24 → 24 | 24 → 24 |
+| Donkey Kong | 12 → 9 | 40 → 43 |
+| Mini Mario | 0 → 0 | 48 → 48 |
+
+All three reached matching gameplay endpoints in the paired scene. Donkey
+Kong's total CPU work increased while completing three more draws, so total
+work alone does not measure the cadence improvement. The new occupied-scene
+receipts are `e7aa0ad0aedf389d6cbbb99544b8afd6b5dfff37f0de683f5453da5200702379`,
+`f1031c3d07a3deff9ed437e384bf76b58db05ea380745e706e5e6e3c67f4434b`
+and `ae84e860b5f945039fe114141aa227cdee8476966ef3a035c05ded15091ca56d`.
+The change reduces shared rendering work in the measured normal scenes.
+Heavy lag remains for several characters.
+

@@ -1,5 +1,16 @@
 {
   "CURRENT_PRIORITY": "Finish Prince's reported floating-brick climb and second-pit bank grab. Then focus exclusively on removing lag for every playable character and alternate. Profile and optimize shared per-frame work first. Compare Mesen lag frames with identical inputs across characters before pursuing costs unique to one character.",
+  "DELIVERED_SHARED_RENDERER_1129": {
+    "downloads_sha256": "5d209af3abcbcd222164ca6e16bd45d7484123be107fbba4080ed24cbb71da81",
+    "parent_sha256": "069ad4c8d62a5bfde68502ff73f0cee21a8eedefca9b40c8ccf1128e62263e77",
+    "change": "Shared positive/negative Y coordinate arithmetic, cold clipping layout and equivalent return tail. Three specialized native sprite exits at BA16, BB70 and BF29 now target relocated tail A644. No new RAM or ROM capacity.",
+    "CPU": "379132 exact generic and specialized renderer cases, plus eight banked Prince draws. Ordered OAM writes, registers, flags, stack, scratch, cursor, real specialized ingress and exact inverse passed. Synthetic long fully clipped poses can cost more cycles. Native scenes determine delivery scope.",
+    "native": "Private paired empty-opening tests for Bass, DK, Samus and Mini passed. With the first Goomba visible, DK missed-controller-read frames dropped 12 to 9 over 48 game updates and completed draws increased 40 to 43. Bass stayed24, Mini stayed0. Actual Downloads empty-opening reruns for Bass, DK and Mini matched private receipts byte-for-byte.",
+    "downloads_receipts": {"Bass":"7e5c532289cb078cfad7f0310ecacd3aa49ed3def361989fe91498c27741e006","DonkeyKong":"cddbeeea9ea663692d041ac488c08d59adfc8357641fecde932060baaf682ddd","MiniMario":"f479763571df26af67768ecfc01358e64aed6762aee4d60e26cab21bb4238120"},
+    "patch_guard": "Clear before and after direct replacement. Installed bytes match build/shared-metasprite-ingress-1129/candidate.nes. Zero backup copies, capture files or release assets.",
+    "limits": "This is a measured shared improvement. Bass, Prince and FF still have lag. Prince's standing floating-brick candidate1e780 remains private pending Mesen, and early running Up remains separate. The shared resolver tail3c72 remains private pending Mesen.",
+    "base_for_forward_composition": "Exact069a remains at build/prince-ground-bank-grab-1129/candidate.nes. PRG4 renderer and specialized tail changes are independent of the Prince CHR packet and PRG96 resolver."
+  },
   "GLOBAL_LAG_SHARED_FIRST_1129": {
     "downloads_sha256": "069ad4c8d62a5bfde68502ff73f0cee21a8eedefca9b40c8ccf1128e62263e77",
     "baseline": "Normal-menu, input-only Mesen opening samples. Mario, Donkey Kong, Mini Mario and Samus have zero missed controller reads over 64 updates. Bass has 30 missed reads and 29 zero-update plus 29 double-update frames. Prince needs 144 video frames for 96 updates and FF Fighter needs 96 for 64. See roster-opening-cadence-1123.md for exact scopes and receipt hashes.",
