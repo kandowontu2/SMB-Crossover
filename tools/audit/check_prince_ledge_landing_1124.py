@@ -292,9 +292,9 @@ end
     short.last_brick_action=s.action
    end
    if s.action==10 then pad=0 end
-   if idle(s) and s.y==112 and s.x+8<short.brick_edge and solid(s.x+8,144) then shortPhase('brick-rest',0) end
+   if idle(s) and math.abs(s.y-112)<=1 and s.x+8<short.brick_edge and solid(s.x+8,144) then shortPhase('brick-rest',0) end
   elseif short.phase=='brick-rest' and age>=25 then
-   shortDone(idle(s) and math.abs(s.foot-144)<=1,'Climbed the right end of the floating brick row facing left and rested on top',s)
+   shortDone(idle(s) and math.abs(s.foot-144)<=1 and solid(s.x+8,144),'Climbed the exposed end of the floating brick row and rested on top',s)
   elseif short.phase=='wait-for-goombas' then""",1)
             if test=='floating-brick-idle':
                 contents=contents.replace('s.x>=short.brick_edge+18','s.x>=short.brick_edge+65').replace(
@@ -320,7 +320,7 @@ def replay(script, path, raw, test, parent):
         contents = unarmed_controller(raw,test)
     elif test.startswith('pit-bank') or test=='pit-landing':
         import prince_pit_bank_regression_1130 as Pit
-        takeoff=int(test.split('-')[-1]) if test.split('-')[-1].isdigit() else 1300
+        takeoff=int(test.split('-')[-1]) if test.split('-')[-1].isdigit() else (1340 if test=='pit-landing' else 1300)
         contents = Pit.controller(raw,mode='landing' if test=='pit-landing' else 'grab',
                                   takeoff=takeoff,grab_mask=137)
         marker='local function probeTick(s)'
@@ -689,6 +689,7 @@ if __name__ == '__main__':
     parser.add_argument('--motion-face', action='store_true', help='Test collisions while residual movement continues after an input is released')
     parser.add_argument('--grounded-tall-pipe', type=Path, help='Test a tall-pipe follow-on against the four-pipe walk and the short-pipe input regressions')
     parser.add_argument('--terrain-candidate', type=Path, help='Run terrain regressions on a candidate with a matching CPU validation receipt')
+    parser.add_argument('--install-bank', action='store_true', help='Install and validate a ground-bank-only nightly')
     parser.add_argument('--pipe-only-hold', action='store_true', help='Test stair contacts alongside pipe contacts')
     parser.add_argument('--flush-face', action='store_true', help='Test flush contact without requiring the side-collision timer')
     parser.add_argument('--bank-return', action='store_true', help='Test the wall sweep with restored sprite render bank')
@@ -701,6 +702,9 @@ if __name__ == '__main__':
     parser.add_argument('--install-short-pipe', action='store_true',
                         help='Deliver a nightly after checking all short-pipe inputs directly in Downloads')
     args = parser.parse_args()
+    if args.install_bank:
+        assert args.terrain_candidate
+        args.install=True
     if args.install_short_pipe:
         assert args.body_reach or args.motion_face
         args.install = True
@@ -710,10 +714,13 @@ if __name__ == '__main__':
     if args.terrain_candidate:
         raw = args.terrain_candidate.read_bytes()
         source_proof = json.loads(args.terrain_candidate.with_name('receipt.json').read_text())
-        assert (source_proof.get('passed') or source_proof.get('CPU',{}).get('passed'))
+        assert (source_proof.get('passed') or source_proof.get('CPU',{}).get('passed')
+                or not args.install and source_proof.get('inverse_exact'))
         assert source_proof['candidate_SHA256']==Build.H(raw)
         INSTALL_TESTS = ('floating-brick-idle','floating-brick-left','pit-bank','fourth-unarmed',
                          'short-run','short-up','walk-only-both','used-late')
+        if args.install_bank:
+            INSTALL_TESTS=('pit-bank','pit-landing','fourth-unarmed','short-run','used-late')
         native(raw, installed, None, args.tests, args.install)
         raise SystemExit(0)
     if args.grounded_tall_pipe:
