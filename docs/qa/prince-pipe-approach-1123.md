@@ -194,3 +194,11 @@ Prince packet remains in its existing carrier pages and uses 46,864 of
 | First pipe from both sides | Climbed, paused, walked off and landed in both directions with full health | `379db763c5f76b60c19220594da889e3216da947f01d0b4ef28032cbba0b5c20` |
 | Fourth pipe | Stood on the tall cap and walked off without losing health | `6e06011ee2689d08ce941564b7687d49c9758c2ec68d6c4dad39befd8aa09008` |
 | Full Easy 1-1 | Earned the sword and retained full health and both lives through 25 grounded updates in 1-2 | `e9b4b15ff507ef9e11f7f34f8caffff065f8f22db9c2abc86ceca28c2bdac9e1` |
+# Holding Right against the first pipe
+
+On November 26, the Downloads nightly `83b38793` reproduced the reported knockback in 1-1. The replay held Right from world X404 with full health. At update 233 the native collision handler stopped Prince at X433 beside the pipe at X448. The source engine imported the corrected center X441. Three updates later its alignment routine at $C427 moved that center to X436 and selected action 47. The next animation update moved the center to X425 and exported X417. Holding Right repeated this 16-pixel retreat. Receipt `388aa9aec5af105c940a55f3d9ab7dc249939c012ef95f19f5c87ab1ca86c94d`.
+
+# Standing and climbing at the fourth pipe
+
+On November 29 the installed `83b38793` nightly passed the earlier moving approach and reverse landing. A separate replay held Right against the fourth pipe, waited, pressed Up alone and released when the climb began. Prince's body stopped at X899–911 beside the cap's left edge at X912. The climb ended at player X899/Y112 with the body extending only to X913. By update 2087, two updates later, the cap no longer supported him. He had four health and both lives throughout this contact. Mesen receipt `5e6ac03a1dbde892fb54b28c50634e995ab7cb1c2026d3e57da83ac1fa6b0661`.
+
