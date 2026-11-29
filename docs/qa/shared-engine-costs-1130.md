@@ -250,3 +250,47 @@ The automatic patch guard is clear and installed bytes match. No backup,
 capture or release asset was created. Four additional old Doki/Excitebike
 startup logs were pruned while retaining their compact results; build was
 2,920,660,508 bytes / 19,993 files before the final small receipt update.
+
+## Delivered Prince roof synchronization
+
+Downloads now contains `20539f80011df9e475fcd7b48432a87cef7f696779da858a59d5ad0138a0c628`.
+This retains all f7 shared optimizations. Prince now settles an exposed roof
+through his original origin/foot synchronization routine. The hoist script and
+X position remain unchanged. Moving platforms have precedence, both head rows
+must be clear, and the existing running-support admission remains intact.
+A logical foot anchor avoids treating walking-animation bobs as new landings.
+
+A lossless cold-header compaction funds the repair: it saves 34 bytes while
+preserving the bootstrap, decoder, artwork and all existing packed streams.
+The completed packet uses 48,125 of its 48,128 bytes. Its positive sync gateway
+uses the proved retired logical D2 / physical 0x52 lease at AF12. Other shared,
+math and FF native bytes remain exact.
+
+The initial frame-end observer sometimes interrupted native BG handling after
+its falling reset at 9B7D and before its support result at 9C6E. The final brick
+assertions now wait for the full native Main return, matched by physical PC and
+stack depth. Support is stricter: 25 completed updates must hold exact foot144,
+Y112 and ground0. The original route remains unchanged through brick-rest25.
+The old f7 control still fails this check at foot145; the candidate passes.
+This corrects the observation phase without weakening the gameplay assertion.
+
+All ten actual Downloads regressions pass: running and stopped brick approaches
+from each side; the second-pit far-bank grab with its hardware-OAM check; all
+four pipes and the reverse fourth climb; first-pipe direction-only contact from
+both sides; short-pipe run and Up; and the used block climbed from both sides.
+The new moving-right landing holds X1244/Y112; the moving-left landing holds
+X1260/Y112. Source qualification also covers 65,536 machine guard cases,
+408 pose projections, 30 neutral updates, both 128-update walking departures
+and 32 actual native moving-platform updates.
+
+Exact source and native receipt bindings are in
+`docs/qa/prince-floor-current-native-1130.json`. The patch guard is clear,
+installed bytes match, and no backups, captures or release assets were made.
+Build is 2,924,934,887 bytes / 19,989 files after pruning eight explicitly scoped
+old generated controller logs; their compact results and all source remain.
+Full-stage/powerup coverage and a lag-free roster are not newly claimed.
+
+Further work now focuses on shared lag. Removing a redundant rare/public bank
+frame and simplifying shared drawing are private candidates pending native
+comparisons. Inclusive player/BG costs at DD:AFA7 and 94:BDF4 must not be
+misattributed to audio; actual AudioUpdate starts at FF:F05D.

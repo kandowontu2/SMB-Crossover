@@ -332,6 +332,9 @@ end
                        """if short.brick_edge and s.x>=short.brick_edge-45 then shortPhase('brick-brake-right',0) end
   elseif short.phase=='brick-brake-right' then
    if idle(s) and s.facing==255 then shortPhase('brick-up',8) end""")
+        if test.startswith('floating-brick-'):
+            import prince_completed_main_observer_1130 as Completed
+            contents = Completed.attach(contents, raw)
         return contents
     raise ValueError(test)
 
@@ -598,7 +601,7 @@ def native(raw, installed, parent, tests, install=False):
                     result['reach']=audit.get('reaches')
                     result['writes']=audit.get('writes')
                 result['short_pipe'] = {k: audit[k] for k in ('phase','start','stop','cap','flush','net_pixels',
-                    'maximum_reverse','maximum_source_reverse','maximum_rendered_reverse','render_recoil','gap_up','final_gap','contact_trace','takeoff','minimum_y','minimum_source_y','jump_trace') if k in audit}
+                    'maximum_reverse','maximum_source_reverse','maximum_rendered_reverse','render_recoil','gap_up','final_gap','contact_trace','takeoff','minimum_y','minimum_source_y','jump_trace','completed_Main') if k in audit}
                 result['short_pipe']['events'] = [(s.get('commit'),s.get('phase'),s.get('x'),
                     s.get('source_x'),s.get('action'),s.get('rendered',{}).get('gap')) for s in (audit.get('events') or [])]
                 result['short_pipe']['tail'] = [(s.get('commit'),s.get('x'),s.get('source_x'),s.get('action'),
