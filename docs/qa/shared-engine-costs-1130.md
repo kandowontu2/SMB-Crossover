@@ -294,3 +294,37 @@ Further work now focuses on shared lag. Removing a redundant rare/public bank
 frame and simplifying shared drawing are private candidates pending native
 comparisons. Inclusive player/BG costs at DD:AFA7 and 94:BDF4 must not be
 misattributed to audio; actual AudioUpdate starts at FF:F05D.
+
+## Delivered shared bank-call reduction
+
+The Downloads ROM is now `5f21c28f673d456d3488ec29a69b3be60596c74483720d4257ff4800561829e7`.
+It retains the complete Prince repair. The common rare/public route removes
+one completed bank-call frame before entering its existing public dispatcher.
+All selectors, alternate checks and owning service bodies remain unchanged.
+Reset and helper entry points move within their existing 90-byte reservation;
+one explicit NOP supplies the final byte. All callback arguments/results,
+live stack, 33 SMC bytes and mapper state remain equivalent. No state is added.
+
+Source qualification passes 22,446 finite/transport/reset-liveness comparisons,
+1,120 interrupt cases and 272 cold updates across 17 actual menu identities.
+Each admitted callback saves 30 cycles. Direct compact-header extraction,
+exact inverse and both composition orders preserve the Prince packet and sync.
+
+Six paired Mesen opening profiles pass:
+
+| Character | Missed reads before / after | Updates / video frames after |
+| --- | ---: | ---: |
+| Hulk Hogan | 115 / 112 | 96 / 160 (previously 163) |
+| FF Fighter | 64 / 64 | 64 / 96 |
+| Prince | 96 / 96 | 96 / 144 |
+| Bass | 11 / 11 | 64 / 64 |
+| Mario | 0 / 0 | 64 / 64 |
+| Samus | 0 / 0 | 64 / 64 |
+
+FF and Prince use fewer cycles with unchanged cadence. Bass, Mario and Samus
+retain exact sampled Main costs. Actual Downloads reruns of Hogan, FF Fighter
+and Bass match the private receipts. Prince's moving-right brick landing also
+passes from Downloads with exact foot144/ground0 through 25 completed updates.
+See `docs/qa/shared-nr-current-native-1130.json` for all bindings. Installed
+bytes match, the patch guard is clear, and no backups, captures or releases
+were created. Significant lag remains; shared drawing/audio work is private.
