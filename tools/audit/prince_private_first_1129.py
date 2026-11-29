@@ -45,23 +45,7 @@ def cold_order(header, reverse=False):
 
 
 def extract(raw):
-    data = carrier(raw)
-    at = Pipe.Packet.LOADER + Pipe.Cold.BOOT_BYTES + 8
-    if data[at:at + 2] == bytes.fromhex('a008'):
-        return Pipe.extract(raw)
-    assert data[at:at + 5] == bytes.fromhex('a0182030c1')
-    header = data[:Pipe.HEAD + (4 if extended_table(data) else 2)]
-    rows = tuple(struct.iter_unpack('<4H', header[Pipe.TABLE - 32:Pipe.TABLE]))
-    assert rows[3][0] + rows[3][2] < rows[1][0]
-    packed, pos = [None] * 4, len(header)
-    for i in ORDER:
-        packed[i] = data[pos:pos + rows[i][2]]
-        pos += rows[i][2]
-    parts = tuple(Pipe.Packet.decode(x, row[3]) for x, row in zip(packed, rows, strict=True))
-    cookie = Pipe.Packet.cookie(parts, data[:pos])
-    assert raw[Pipe.Packet.COOKIE:Pipe.Packet.COOKIE + 16] == cookie
-    assert data[pos:] == b'\xff' * (len(data) - pos)
-    return parts, rows, cookie, pos
+    return Pipe.extract(raw)
 
 
 def repack(raw, chunks, rows, *, reverse=False):
@@ -69,11 +53,6 @@ def repack(raw, chunks, rows, *, reverse=False):
     was_extended = extended_table(backing)
     header = bytearray(backing[:Pipe.HEAD + (4 if was_extended else 2)])
     already_new = header[Pipe.Packet.LOADER + Pipe.Cold.BOOT_BYTES + 8] == 0xA0 and header[Pipe.Packet.LOADER + Pipe.Cold.BOOT_BYTES + 9] == 24
-    order = ORDER if already_new else Pipe.Cold.STREAM_ORDER
-    packed, pos = [None] * 4, len(header)
-    for i in order:
-        packed[i] = backing[pos:pos + rows[i][2]]
-        pos += rows[i][2]
     packed = [Pipe.Packet.encode(chunk) for chunk in chunks]
     config = list(rows)
     config[0] = rows[0][:2] + (len(packed[0]), len(chunks[0]))

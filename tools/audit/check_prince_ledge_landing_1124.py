@@ -8,6 +8,8 @@ import compose_prince_ledge_landing_1124 as Build
 
 
 INSTALL_TESTS = ('224', '405', 'ordinary', 'fourth', 'stage')
+extra_contact_extents = None
+completed_cap_route = False
 
 
 LEDGE_ROUTE = """
@@ -188,7 +190,8 @@ def replay_extents(raw):
     import compose_prince_idle_walkoff_1126 as Edge
     regions = (*Build.static_extents(raw), *Grab.static_extents(raw), *Edge.static_extents(raw))
     import compose_prince_pipe_face_1126 as Face
-    return regions + Face.static_extents(raw)
+    extra = extra_contact_extents(raw) if extra_contact_extents else ()
+    return regions + Face.static_extents(raw) + tuple(extra)
 
 
 def replay(script, path, raw, test, parent):
@@ -208,6 +211,18 @@ def replay(script, path, raw, test, parent):
         base = Pipes.Build.inverse(parent)
         if test == 'stage':
             contents = Pipes.Replay.stage_controller(raw, base, replay_extents(raw))
+            import compose_prince_fourth_landing_1129 as Landing
+            if Build.H(raw) == Landing.CANDIDATE or completed_cap_route:
+                begin = contents.index("  elseif progress=='fourth-practical-up' then")
+                end = contents.index("  elseif progress==", begin + 12)
+                contents = contents[:begin] + """  elseif progress=='fourth-practical-up' then
+    if s.action==10 then pad=0 end
+    local left,right=capFeet(s,912,144)
+    if left and right and idle(s) then
+      late.fourth_practical_cap=s;late.fourth_partial=s;late.fourth_full_cap=s
+      switch('fourth-cross',1)
+    end
+""" + contents[end:]
         else:
             contents = pipe_crossing(raw, base, 3 if test.startswith('third-') else 4,
                                      reverse=test != 'fourth', brake=18 if test == 'third-return' else 11,
@@ -425,6 +440,8 @@ if __name__ == '__main__':
     parser.add_argument('tests', nargs='+')
     parser.add_argument('--pipe-face', action='store_true', help='Walk into the pipe continuously before climbing')
     parser.add_argument('--climb-cap', action='store_true', help='Test the landing after a completed pipe climb')
+    parser.add_argument('--grounded-contact', action='store_true', help='Test pipe contact before rendering')
+    parser.add_argument('--complete-contact', action='store_true', help='Test wall contact, grabbing and cap landing')
     parser.add_argument('--active-fall', action='store_true', help='Test steering during pipe descent')
     parser.add_argument('--walkoff', action='store_true', help='Test both the used-block grab and pipe walk-off updates')
     parser.add_argument('--grab', action='store_true', help='Test the close-range used-block grab update')
@@ -432,6 +449,27 @@ if __name__ == '__main__':
     parser.add_argument('--install', action='store_true')
     args = parser.parse_args()
     installed = Pipes.Replay.ROM.read_bytes()
+    if args.grounded_contact or args.complete_contact:
+        import compose_prince_active_pipe_fall_1126 as Active
+        import compose_prince_used_ledge_grab_1126 as Grab
+        import compose_prince_fourth_landing_1129 as Landing
+        if args.complete_contact:
+            import compose_prince_complete_contact_1129 as Candidate
+            completed_cap_route = True
+        else:
+            import compose_prince_grounded_contact_1129 as Candidate
+        INSTALL_TESTS = ('fourth-face', 'fourth-incoming', 'walk-only-both', 'used-late', 'stage')
+        if Build.H(installed) == Landing.CANDIDATE:
+            old = Landing.inverse(installed)
+        elif Build.H(installed) == Active.CANDIDATE:
+            old = installed
+        else:
+            old = Candidate.inverse(installed)
+        raw = Candidate.compose(old) if args.trial or args.install else installed
+        extra_contact_extents = Candidate.static_extents
+        parent = Build.inverse(Grab.inverse(Active.inverse(old)))
+        native(raw, installed, parent, args.tests, args.install)
+        raise SystemExit(0)
     if args.pipe_face or args.climb_cap:
         import compose_prince_active_pipe_fall_1126 as Active
         import compose_prince_used_ledge_grab_1126 as Grab

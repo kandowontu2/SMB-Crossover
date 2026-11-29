@@ -58,6 +58,9 @@ local function probeTick(s)
 if __name__=='__main__':
     parser=argparse.ArgumentParser();parser.add_argument('--candidate-only',action='store_true');parser.add_argument('--walk-contact',action='store_true');args=parser.parse_args()
     raw=Path('C:/Users/kando/Downloads/SMB-Crossover-Latest-WIP-MMC5.nes').read_bytes()
+    import compose_prince_fourth_landing_1129 as Landing
+    if Fix.H(raw)==Landing.CANDIDATE:
+        raw=Landing.inverse(raw)
     assert Fix.H(raw)==Fix.PARENT
     for image in((Fix.compose(raw),)if args.candidate_only else(raw,Fix.compose(raw))):
         q=prefix(image,args.walk_contact)
