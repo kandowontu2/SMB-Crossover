@@ -32,6 +32,13 @@ end),emu.callbackType.exec,0x15a)
 """+marker,1)
     text=text.replace('inclusive_Main_costs=costs,','shared_dispatch=dispatchReport(),inclusive_Main_costs=costs,',1)
     if costs:
+        # Public dispatchers can preload NextBank and enter at Common+3.
+        # Observe that shared entry to include those calls once, together
+        # with ordinary calls that fall through after writing NextBank.
+        text = text.replace(
+            "local dest=emu.getState()['cpu.a']", "local dest=r(0x162)", 1)
+        text = text.replace(
+            'emu.callbackType.exec,0x15a)', 'emu.callbackType.exec,0x15d)', 1)
         text = text.replace(
             'local dispatch={calls=0,same_bank=0,targets={}}',
             'local dispatch={calls=0,same_bank=0,targets={},costs={}}\n'
@@ -45,7 +52,8 @@ end),emu.callbackType.exec,0x15a)
  end
  table.sort(timed,function(a,b)return a.cycles>b.cycles end)
  while #timed>20 do table.remove(timed)end
- return {calls=dispatch.calls,same_bank=dispatch.same_bank,top_targets=ordered,inclusive_costs=timed}""", 1)
+ return {entry=0x15d,calls=dispatch.calls,same_bank=dispatch.same_bank,
+  top_targets=ordered,inclusive_costs=timed}""", 1)
         text = text.replace(
             'dispatch.targets[key]=(dispatch.targets[key]or 0)+1',
             """dispatch.targets[key]=(dispatch.targets[key]or 0)+1
@@ -86,6 +94,9 @@ def current_observer_image(raw):
         return raw[offset:offset + length]
     for ret in (0x82BE, 0x82D0):
         assert code(ret - 3, 3) == bytes.fromhex('20 d9 82')
+    assert raw[8208:8241] == bytes.fromhex(
+        '8d6201ad450148a9428d45018d1551a94220defa'
+        '8d7901688d45018d1551a94260')
     assert code(0x82D9, 5) == bytes.fromhex('a9 ff 8d 39 01')
     assert code(0x82BE, 4) == bytes.fromhex('68 cd 3a 01')
     assert code(0x82D0, 6) == bytes.fromhex('68 a9 00 8d 3b 01')

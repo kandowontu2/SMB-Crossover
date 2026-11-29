@@ -144,11 +144,11 @@ def interrupt_controls(image):
     print(json.dumps(result), flush=True)
 
 
-def native(raw, image, names):
+def native(raw, image, names, *, observer_reference=None):
     base = Cadence.Previous
     timing = base.Timing
     roster = base.roster(raw)
-    anchor = Cadence.reference(raw)
+    anchor = (observer_reference or Cadence.reference)(raw)
     work = timing.SHARED
     candidate, script = work / 'candidate.nes', work / 'controller.lua'
     assert set(work.iterdir()) == {candidate, script} and candidate.read_bytes() == raw
@@ -170,6 +170,7 @@ def native(raw, image, names):
                 assert not result['images'] and result['outputs_written'] == 0
                 receipt = result['receipt']
                 keys = ('inclusive_video_frames', 'measured_Main', 'Main_return_histogram',
+                        'no_controller_read_frames',
                         'native_lag_NMI', 'inclusive_Main_costs')
                 print(json.dumps(dict(character=name, ROM=digest, receipt_SHA256=result['receipt_SHA256'],
                     cadence={key: receipt[key] for key in keys}), separators=(',', ':')), flush=True)
