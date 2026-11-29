@@ -113,7 +113,7 @@ retained in the same combined evidence file.
 
 ## Delivered combined update
 
-The current Downloads ROM is `6e67e18ee1821078b5a2fed9e13d56725d7d6341e7651e5fd5f022ff840af088`.
+The combined update is `6e67e18ee1821078b5a2fed9e13d56725d7d6341e7651e5fd5f022ff840af088`.
 It combines shared native parent `e019c3f1` with Prince packet `0a6efa46`.
 Both compositions have exact inverses. Their native byte edits are disjoint;
 mounting Prince changes only his cookie in PRG and his allocated CHR packet.
@@ -182,3 +182,38 @@ component and the shared parent's thirteen-profile evidence. The automatic
 patch guard is clear and installed bytes match. No backup or release asset
 was made. Build storage is 2,916,393,342 bytes and 19,995 files after pruning
 two more superseded Arthur startup logs while retaining their compact results.
+
+## Delivered fixed-bank math
+
+The current Downloads ROM is `92590755ef93bc8b2edc0fe20d099b401b9a87ba56e5bf0d7577e9757eb1140f`.
+It retains the full 6e67 update and changes two existing PRG126 functions.
+GetYOffscreenBits uses a shorter equivalent edge test and return path.
+BlockBufferCollision omits a carry clear after an addition whose result cannot
+overflow. Entry points and lookup tables stay fixed; no state or space is added.
+
+Qualification passes 311,328 paired leaves, 91 actual gameplay pairs, 46 input
+and inverse guard rejections, and 258 interrupt cuts with full live page1,
+SMC, scratch, WRAM and native bookkeeping parity. Deepest ISR stack is 195.
+Source checks save six to twenty-four cycles per normal update, depending on
+which shared queries that character uses.
+
+Three private paired Mesen samples and matching actual Downloads reruns pass:
+
+| Character | Missed reads, 6e67 to 9259 | Updates / video frames | Downloads receipt |
+| --- | ---: | --- | --- |
+| Bass | 12 to 11 | 64 / 64 | `d6e9d80e338b0b6db5c4bf0c3644917b5a23f5250fb6229de6b95b0de00e96bd` |
+| Donkey Kong | 0 to 0 | 64 / 64 | `d06a6d64034adce9c6b83bb8b001d372f122090466d95c9a4904c48e9046a031` |
+| Mini Mario | 0 to 0 | 64 / 64 | `64f4a8681422e7cb3452f04c5ddb97899afd19ae2e07bd7807a1acce0a02005b` |
+
+Bass completes more draws in this sample, so its total idle work increases
+despite the instruction savings and fewer missed reads. DK saves six cycles
+per update and Mini saves sixteen, with their cadence unchanged.
+
+The final Downloads moving-left Prince replay also passes at X1260/Y112,
+four health and both lives, receipt
+`9871ac89737d7fe0a426760fafd650c68fe184f9e09f3a3a41f58b278acffd01`.
+The earlier one-pixel moving-right landing remains open. The automatic patch
+guard is clear, installed bytes match, and no backup, capture or release was
+created. The frozen source receipt remains at
+`build/shared-small-math-1130/receipt.json`; native receipt bindings are above
+and in the current continuation note. Build is 2,918,574,213 bytes / 19,995 files.
