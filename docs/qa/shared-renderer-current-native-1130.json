@@ -1,0 +1,2281 @@
+{
+  "status": "Delivered and byte-verified; all14actual Downloads launch checks match private",
+  "parent_SHA256": "b96c8832f0565e52fb11c137d6ff07072ffca289979ce8a599ca1ac3f22f091f",
+  "candidate_SHA256": "f74de388801d1f29021dfac1b99780ea2569e1eb20683ea70cc1d6bca2dfec17",
+  "composer_SHA256": "180833995e3ee87326926f668d565e31e227421f4267d7f7b1efe4114b6595f4",
+  "private_qualification_complete": true,
+  "installed": true,
+  "change": "Compress the native4 right-pointer table into unsigned deltas, retain typed Mini/score/death pointer caches and the B7CD bank-table sentinel, and use a guarded shared renderer for eligible multi-cell sprites. No new RAM or CHR assets; actor-loop order and capacity/rotation remain unchanged.",
+  "source": {
+    "component_receipt": "build/shared-pointer-delta-1130/receipt.json",
+    "component_receipt_SHA256": "2cdf9d0e82f4966c5a9ed572a0646daefef94b6ec118bf7c45d22b6d75ad6519",
+    "joint_receipt": "docs/qa/shared-renderer-joint-source-1130.json",
+    "joint_receipt_SHA256": "acf09685682afd3869c99854cb2dd909945d38ba43725fb09b1d039724cd3b0a",
+    "passed": true,
+    "Main_cohorts": 17,
+    "actor_cases": 680,
+    "death_cases": 96,
+    "busy_cases": 68,
+    "interrupts": {
+      "nmi": 871,
+      "irq": 871
+    },
+    "minimum_SP": 161
+  },
+  "known_tradeoffs": [
+    "Mario's six-Goomba source scene costs up to15 additional cycles/Main; its tested native opening and first-Goomba scenes retain zero missed reads.",
+    "A synthetic23-actor draw can cost162 additional cycles; a firebar-only draw can cost7. These are explicit tradeoffs, not uniform cycle nonregression.",
+    "Synthetic NZCV independence excludes only the source-declared WWF audio status-save byte WRAM1:1FFD after proving its write/read lifetime. Actual paired ISR state and ordered writes remain exact."
+  ],
+  "private_openings": [
+    {
+      "character": "MARIO",
+      "ROM": "b96c8832f0565e52fb11c137d6ff07072ffca289979ce8a599ca1ac3f22f091f",
+      "receipt_SHA256": "b39b77e8cddb64bdbb061edb3a38fd7dbda639ee6f4908a2a489be47056ba36a",
+      "cadence": {
+        "inclusive_video_frames": 64,
+        "measured_Main": 64,
+        "Main_return_histogram": {
+          "1": 64
+        },
+        "no_controller_read_frames": 0,
+        "native_lag_NMI": 0,
+        "inclusive_Main_costs": {
+          "idle": {
+            "calls": 48,
+            "cycles": 805751,
+            "maximum": 17533
+          },
+          "right": {
+            "calls": 16,
+            "cycles": 264720,
+            "maximum": 16791
+          }
+        }
+      }
+    },
+    {
+      "character": "MARIO",
+      "ROM": "f74de388801d1f29021dfac1b99780ea2569e1eb20683ea70cc1d6bca2dfec17",
+      "receipt_SHA256": "03b1217994c89328e760109ad3304c1c1847b146a79b3d2d25d5d360e8661e79",
+      "cadence": {
+        "inclusive_video_frames": 64,
+        "measured_Main": 64,
+        "Main_return_histogram": {
+          "1": 64
+        },
+        "no_controller_read_frames": 0,
+        "native_lag_NMI": 0,
+        "inclusive_Main_costs": {
+          "idle": {
+            "calls": 48,
+            "cycles": 805367,
+            "maximum": 17525
+          },
+          "right": {
+            "calls": 16,
+            "cycles": 264592,
+            "maximum": 16783
+          }
+        }
+      }
+    },
+    {
+      "character": "BASS",
+      "ROM": "b96c8832f0565e52fb11c137d6ff07072ffca289979ce8a599ca1ac3f22f091f",
+      "receipt_SHA256": "3d6219908fb1dc413b0c36da76d9d2b91c8f5685fcb0535418c4ab4d542549fa",
+      "cadence": {
+        "inclusive_video_frames": 64,
+        "measured_Main": 64,
+        "Main_return_histogram": {
+          "0": 1,
+          "1": 62,
+          "2": 1
+        },
+        "no_controller_read_frames": 1,
+        "native_lag_NMI": 1,
+        "inclusive_Main_costs": {
+          "idle": {
+            "calls": 48,
+            "cycles": 1108431,
+            "maximum": 23884
+          },
+          "right": {
+            "calls": 16,
+            "cycles": 371817,
+            "maximum": 29313
+          }
+        }
+      }
+    },
+    {
+      "character": "BASS",
+      "ROM": "f74de388801d1f29021dfac1b99780ea2569e1eb20683ea70cc1d6bca2dfec17",
+      "receipt_SHA256": "cdde996d5e0e5c1966befaeafddd39e7fcc1d7b6bef4d229deac4183dd283dd4",
+      "cadence": {
+        "inclusive_video_frames": 64,
+        "measured_Main": 64,
+        "Main_return_histogram": {
+          "0": 1,
+          "1": 62,
+          "2": 1
+        },
+        "no_controller_read_frames": 1,
+        "native_lag_NMI": 1,
+        "inclusive_Main_costs": {
+          "idle": {
+            "calls": 48,
+            "cycles": 1098159,
+            "maximum": 23670
+          },
+          "right": {
+            "calls": 16,
+            "cycles": 369257,
+            "maximum": 29101
+          }
+        }
+      }
+    },
+    {
+      "character": "SAMUS ARAN",
+      "ROM": "b96c8832f0565e52fb11c137d6ff07072ffca289979ce8a599ca1ac3f22f091f",
+      "receipt_SHA256": "c9aaf1977132d942c35dcaf98f43a780d9c158ae571a58cedf0f09c60527b615",
+      "cadence": {
+        "inclusive_video_frames": 64,
+        "measured_Main": 64,
+        "Main_return_histogram": {
+          "1": 64
+        },
+        "no_controller_read_frames": 0,
+        "native_lag_NMI": 0,
+        "inclusive_Main_costs": {
+          "idle": {
+            "calls": 48,
+            "cycles": 944933,
+            "maximum": 20482
+          },
+          "right": {
+            "calls": 16,
+            "cycles": 322585,
+            "maximum": 20937
+          }
+        }
+      }
+    },
+    {
+      "character": "SAMUS ARAN",
+      "ROM": "f74de388801d1f29021dfac1b99780ea2569e1eb20683ea70cc1d6bca2dfec17",
+      "receipt_SHA256": "505d4c57a01b01315363aed05c01797012e682de6216e80d6d9f197bf2bf620f",
+      "cadence": {
+        "inclusive_video_frames": 64,
+        "measured_Main": 64,
+        "Main_return_histogram": {
+          "1": 64
+        },
+        "no_controller_read_frames": 0,
+        "native_lag_NMI": 0,
+        "inclusive_Main_costs": {
+          "idle": {
+            "calls": 48,
+            "cycles": 941573,
+            "maximum": 20412
+          },
+          "right": {
+            "calls": 16,
+            "cycles": 321581,
+            "maximum": 20868
+          }
+        }
+      }
+    },
+    {
+      "character": "FF FIGHTER",
+      "ROM": "b96c8832f0565e52fb11c137d6ff07072ffca289979ce8a599ca1ac3f22f091f",
+      "receipt_SHA256": "34ef1890793115ea6737ea0c359e9d0d435d2a9a170aa1880860d991324262c6",
+      "cadence": {
+        "inclusive_video_frames": 96,
+        "measured_Main": 64,
+        "Main_return_histogram": {
+          "0": 32,
+          "1": 64
+        },
+        "no_controller_read_frames": 64,
+        "native_lag_NMI": 64,
+        "inclusive_Main_costs": {
+          "idle": {
+            "calls": 48,
+            "cycles": 1803436,
+            "maximum": 43308
+          },
+          "right": {
+            "calls": 16,
+            "cycles": 599972,
+            "maximum": 42193
+          }
+        }
+      }
+    },
+    {
+      "character": "FF FIGHTER",
+      "ROM": "f74de388801d1f29021dfac1b99780ea2569e1eb20683ea70cc1d6bca2dfec17",
+      "receipt_SHA256": "f80454c79c4efcd0fd0ef95bc4a6b8c9cad7fac8113825c2a3d9d080f443d70d",
+      "cadence": {
+        "inclusive_video_frames": 96,
+        "measured_Main": 64,
+        "Main_return_histogram": {
+          "0": 32,
+          "1": 64
+        },
+        "no_controller_read_frames": 64,
+        "native_lag_NMI": 64,
+        "inclusive_Main_costs": {
+          "idle": {
+            "calls": 48,
+            "cycles": 1802260,
+            "maximum": 43259
+          },
+          "right": {
+            "calls": 16,
+            "cycles": 599580,
+            "maximum": 42144
+          }
+        }
+      }
+    },
+    {
+      "character": "HULK HOGAN",
+      "ROM": "b96c8832f0565e52fb11c137d6ff07072ffca289979ce8a599ca1ac3f22f091f",
+      "receipt_SHA256": "16164a4c39ca083ce9b698ff5b27858d85e5a88062daf5f6f803437dbec316c3",
+      "cadence": {
+        "inclusive_video_frames": 144,
+        "measured_Main": 96,
+        "Main_return_histogram": {
+          "0": 48,
+          "1": 96
+        },
+        "no_controller_read_frames": 96,
+        "native_lag_NMI": 96,
+        "inclusive_Main_costs": {
+          "idle": {
+            "calls": 48,
+            "cycles": 1799923,
+            "maximum": 46276
+          },
+          "right": {
+            "calls": 48,
+            "cycles": 1926390,
+            "maximum": 53859
+          }
+        }
+      }
+    },
+    {
+      "character": "HULK HOGAN",
+      "ROM": "f74de388801d1f29021dfac1b99780ea2569e1eb20683ea70cc1d6bca2dfec17",
+      "receipt_SHA256": "0fe91a39552a5c92b976836e0cf79113f6364aa0237ebd93081abfae591044df",
+      "cadence": {
+        "inclusive_video_frames": 144,
+        "measured_Main": 96,
+        "Main_return_histogram": {
+          "0": 48,
+          "1": 96
+        },
+        "no_controller_read_frames": 96,
+        "native_lag_NMI": 96,
+        "inclusive_Main_costs": {
+          "idle": {
+            "calls": 48,
+            "cycles": 1796059,
+            "maximum": 46115
+          },
+          "right": {
+            "calls": 48,
+            "cycles": 1922250,
+            "maximum": 53694
+          }
+        }
+      }
+    },
+    {
+      "character": "SONIC",
+      "ROM": "b96c8832f0565e52fb11c137d6ff07072ffca289979ce8a599ca1ac3f22f091f",
+      "receipt_SHA256": "e52d42e55da18676bdb8110e03fe9bbec4d3387ceba04199e8c1c2b95ce2d50b",
+      "cadence": {
+        "inclusive_video_frames": 96,
+        "measured_Main": 64,
+        "Main_return_histogram": {
+          "0": 32,
+          "1": 64
+        },
+        "no_controller_read_frames": 64,
+        "native_lag_NMI": 64,
+        "inclusive_Main_costs": {
+          "idle": {
+            "calls": 48,
+            "cycles": 1895796,
+            "maximum": 43181
+          },
+          "right": {
+            "calls": 16,
+            "cycles": 631098,
+            "maximum": 42891
+          }
+        }
+      }
+    },
+    {
+      "character": "SONIC",
+      "ROM": "f74de388801d1f29021dfac1b99780ea2569e1eb20683ea70cc1d6bca2dfec17",
+      "receipt_SHA256": "1c59f4da2eb5015ffc854d49097bfeebe3ac810a02c7e3c0582bc9ef240f1691",
+      "cadence": {
+        "inclusive_video_frames": 96,
+        "measured_Main": 64,
+        "Main_return_histogram": {
+          "0": 32,
+          "1": 64
+        },
+        "no_controller_read_frames": 64,
+        "native_lag_NMI": 64,
+        "inclusive_Main_costs": {
+          "idle": {
+            "calls": 48,
+            "cycles": 1895796,
+            "maximum": 43181
+          },
+          "right": {
+            "calls": 16,
+            "cycles": 631098,
+            "maximum": 42891
+          }
+        }
+      }
+    },
+    {
+      "character": "MARIO THE TANK",
+      "ROM": "b96c8832f0565e52fb11c137d6ff07072ffca289979ce8a599ca1ac3f22f091f",
+      "receipt_SHA256": "bc0d3fc0eb3717ef70ca1e6f7c627ea8538caf71e6392009147e92b6828107d2",
+      "cadence": {
+        "inclusive_video_frames": 64,
+        "measured_Main": 64,
+        "Main_return_histogram": {
+          "1": 64
+        },
+        "no_controller_read_frames": 0,
+        "native_lag_NMI": 0,
+        "inclusive_Main_costs": {
+          "idle": {
+            "calls": 48,
+            "cycles": 895071,
+            "maximum": 19399
+          },
+          "right": {
+            "calls": 16,
+            "cycles": 299722,
+            "maximum": 18948
+          }
+        }
+      }
+    },
+    {
+      "character": "MARIO THE TANK",
+      "ROM": "f74de388801d1f29021dfac1b99780ea2569e1eb20683ea70cc1d6bca2dfec17",
+      "receipt_SHA256": "8b7d02446705975995095c00c468b39debc0285a0a2ddf77220fd5c5655035b5",
+      "cadence": {
+        "inclusive_video_frames": 64,
+        "measured_Main": 64,
+        "Main_return_histogram": {
+          "1": 64
+        },
+        "no_controller_read_frames": 0,
+        "native_lag_NMI": 0,
+        "inclusive_Main_costs": {
+          "idle": {
+            "calls": 48,
+            "cycles": 894687,
+            "maximum": 19391
+          },
+          "right": {
+            "calls": 16,
+            "cycles": 299594,
+            "maximum": 18940
+          }
+        }
+      }
+    },
+    {
+      "character": "MINI MARIO",
+      "ROM": "b96c8832f0565e52fb11c137d6ff07072ffca289979ce8a599ca1ac3f22f091f",
+      "receipt_SHA256": "3dd70a3331b2029b38305f568a0494ae84ffaaff6bc64afd5c4de0060c73fa73",
+      "cadence": {
+        "inclusive_video_frames": 64,
+        "measured_Main": 64,
+        "Main_return_histogram": {
+          "1": 64
+        },
+        "no_controller_read_frames": 0,
+        "native_lag_NMI": 0,
+        "inclusive_Main_costs": {
+          "idle": {
+            "calls": 48,
+            "cycles": 696427,
+            "maximum": 15315
+          },
+          "right": {
+            "calls": 16,
+            "cycles": 242764,
+            "maximum": 15614
+          }
+        }
+      }
+    },
+    {
+      "character": "MINI MARIO",
+      "ROM": "f74de388801d1f29021dfac1b99780ea2569e1eb20683ea70cc1d6bca2dfec17",
+      "receipt_SHA256": "46ac444b3e98827ace34dd3392fa67239d81a2ba8212125bc899c6e9c7e6a299",
+      "cadence": {
+        "inclusive_video_frames": 64,
+        "measured_Main": 64,
+        "Main_return_histogram": {
+          "1": 64
+        },
+        "no_controller_read_frames": 0,
+        "native_lag_NMI": 0,
+        "inclusive_Main_costs": {
+          "idle": {
+            "calls": 48,
+            "cycles": 696427,
+            "maximum": 15315
+          },
+          "right": {
+            "calls": 16,
+            "cycles": 242764,
+            "maximum": 15614
+          }
+        }
+      }
+    }
+  ],
+  "private_occupied": [
+    {
+      "passed": true,
+      "reason": "Natural first Goomba cadence",
+      "character": "MARIO",
+      "phases": [
+        {
+          "after": {
+            "cycle": 0,
+            "enemies": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "engine": 8,
+            "frame": 414,
+            "lives": 2,
+            "power": 0,
+            "raw": 0,
+            "skipped": 8,
+            "ticks": 48,
+            "x": 200,
+            "y": 176
+          },
+          "before": {
+            "cycle": 0,
+            "enemies": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "engine": 8,
+            "frame": 367,
+            "lives": 2,
+            "power": 0,
+            "raw": 0,
+            "skipped": 8,
+            "ticks": 0,
+            "x": 181,
+            "y": 176
+          },
+          "closestGoomba": 112,
+          "goomba": 336,
+          "name": "first Goomba visible"
+        }
+      ],
+      "terminal": {
+        "cycle": 0,
+        "enemies": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "engine": 8,
+        "frame": 415,
+        "lives": 2,
+        "power": 0,
+        "raw": 0,
+        "skipped": 8,
+        "ticks": 48,
+        "x": 200,
+        "y": 176
+      },
+      "draw_returns": 48,
+      "measured_Main": 48,
+      "inclusive_video_frames": 48,
+      "Main_return_histogram": {
+        "1": 48
+      },
+      "native_lag_NMI": 0,
+      "inclusive_Main_costs": {
+        "idle": {
+          "calls": 48,
+          "cycles": 895425,
+          "maximum": 21011
+        },
+        "right": {
+          "calls": 0,
+          "cycles": 0,
+          "maximum": 0
+        }
+      },
+      "no_controller_read_frames": 0,
+      "version": "installed",
+      "ROM": "b96c8832f0565e52fb11c137d6ff07072ffca289979ce8a599ca1ac3f22f091f",
+      "receipt_SHA256": "4099a334690519ff33f518ccb9327bb54b2e7d6787ac96f4416f4891b74120d1"
+    },
+    {
+      "passed": true,
+      "reason": "Natural first Goomba cadence",
+      "character": "BASS",
+      "phases": [
+        {
+          "after": {
+            "cycle": 0,
+            "enemies": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "engine": 8,
+            "frame": 432,
+            "lives": 2,
+            "power": 0,
+            "raw": 9,
+            "skipped": 51,
+            "ticks": 48,
+            "x": 194,
+            "y": 176
+          },
+          "before": {
+            "cycle": 0,
+            "enemies": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "engine": 8,
+            "frame": 384,
+            "lives": 2,
+            "power": 0,
+            "raw": 9,
+            "skipped": 37,
+            "ticks": 0,
+            "x": 192,
+            "y": 176
+          },
+          "closestGoomba": 118,
+          "goomba": 336,
+          "name": "first Goomba visible"
+        }
+      ],
+      "terminal": {
+        "cycle": 0,
+        "enemies": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "engine": 8,
+        "frame": 433,
+        "lives": 2,
+        "power": 0,
+        "raw": 9,
+        "skipped": 51,
+        "ticks": 48,
+        "x": 194,
+        "y": 176
+      },
+      "draw_returns": 34,
+      "measured_Main": 48,
+      "inclusive_video_frames": 49,
+      "Main_return_histogram": {
+        "0": 16,
+        "1": 18,
+        "2": 15
+      },
+      "native_lag_NMI": 14,
+      "inclusive_Main_costs": {
+        "idle": {
+          "calls": 48,
+          "cycles": 1148465,
+          "maximum": 30565
+        },
+        "right": {
+          "calls": 0,
+          "cycles": 0,
+          "maximum": 0
+        }
+      },
+      "no_controller_read_frames": 15,
+      "version": "installed",
+      "ROM": "b96c8832f0565e52fb11c137d6ff07072ffca289979ce8a599ca1ac3f22f091f",
+      "receipt_SHA256": "72d6c396ec8c26062a4438dd17db8d36788ca0ca4223fc475884308f075cdccb"
+    },
+    {
+      "passed": true,
+      "reason": "Natural first Goomba cadence",
+      "character": "DONKEY KONG",
+      "phases": [
+        {
+          "after": {
+            "cycle": 0,
+            "enemies": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "engine": 8,
+            "frame": 505,
+            "lives": 2,
+            "power": 0,
+            "raw": 28,
+            "skipped": 21,
+            "ticks": 48,
+            "x": 225,
+            "y": 176
+          },
+          "before": {
+            "cycle": 0,
+            "enemies": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "engine": 8,
+            "frame": 456,
+            "lives": 2,
+            "power": 0,
+            "raw": 28,
+            "skipped": 17,
+            "ticks": 0,
+            "x": 195,
+            "y": 176
+          },
+          "closestGoomba": 89,
+          "goomba": 338,
+          "name": "first Goomba visible"
+        }
+      ],
+      "terminal": {
+        "cycle": 0,
+        "enemies": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "engine": 8,
+        "frame": 506,
+        "lives": 2,
+        "power": 0,
+        "raw": 28,
+        "skipped": 21,
+        "ticks": 48,
+        "x": 225,
+        "y": 176
+      },
+      "draw_returns": 46,
+      "measured_Main": 48,
+      "inclusive_video_frames": 50,
+      "Main_return_histogram": {
+        "0": 4,
+        "1": 44,
+        "2": 2
+      },
+      "native_lag_NMI": 4,
+      "inclusive_Main_costs": {
+        "idle": {
+          "calls": 48,
+          "cycles": 1245326,
+          "maximum": 30235
+        },
+        "right": {
+          "calls": 0,
+          "cycles": 0,
+          "maximum": 0
+        }
+      },
+      "no_controller_read_frames": 4,
+      "version": "installed",
+      "ROM": "b96c8832f0565e52fb11c137d6ff07072ffca289979ce8a599ca1ac3f22f091f",
+      "receipt_SHA256": "62f62476349a9976b31e3a940581a0adafe874d94b973f7e54a380a6d6496a08"
+    },
+    {
+      "passed": true,
+      "reason": "Natural first Goomba cadence",
+      "character": "MINI MARIO",
+      "phases": [
+        {
+          "after": {
+            "cycle": 8,
+            "enemies": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "engine": 8,
+            "frame": 557,
+            "lives": 2,
+            "power": 0,
+            "raw": 41,
+            "skipped": 20,
+            "ticks": 48,
+            "x": 166,
+            "y": 176
+          },
+          "before": {
+            "cycle": 8,
+            "enemies": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "engine": 8,
+            "frame": 510,
+            "lives": 2,
+            "power": 0,
+            "raw": 41,
+            "skipped": 20,
+            "ticks": 0,
+            "x": 159,
+            "y": 176
+          },
+          "closestGoomba": 144,
+          "goomba": 334,
+          "name": "first Goomba visible"
+        }
+      ],
+      "terminal": {
+        "cycle": 8,
+        "enemies": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "engine": 8,
+        "frame": 558,
+        "lives": 2,
+        "power": 0,
+        "raw": 41,
+        "skipped": 20,
+        "ticks": 48,
+        "x": 166,
+        "y": 176
+      },
+      "draw_returns": 48,
+      "measured_Main": 48,
+      "inclusive_video_frames": 48,
+      "Main_return_histogram": {
+        "1": 48
+      },
+      "native_lag_NMI": 0,
+      "inclusive_Main_costs": {
+        "idle": {
+          "calls": 48,
+          "cycles": 775227,
+          "maximum": 16921
+        },
+        "right": {
+          "calls": 0,
+          "cycles": 0,
+          "maximum": 0
+        }
+      },
+      "no_controller_read_frames": 0,
+      "version": "installed",
+      "ROM": "b96c8832f0565e52fb11c137d6ff07072ffca289979ce8a599ca1ac3f22f091f",
+      "receipt_SHA256": "cedad5d8c16cc9c43cd9acd9403222c2360b1a90e94ee23555c616597b6e179c"
+    },
+    {
+      "passed": true,
+      "reason": "Natural first Goomba cadence",
+      "character": "MARIO",
+      "phases": [
+        {
+          "after": {
+            "cycle": 0,
+            "enemies": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "engine": 8,
+            "frame": 414,
+            "lives": 2,
+            "power": 0,
+            "raw": 0,
+            "skipped": 8,
+            "ticks": 48,
+            "x": 200,
+            "y": 176
+          },
+          "before": {
+            "cycle": 0,
+            "enemies": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "engine": 8,
+            "frame": 367,
+            "lives": 2,
+            "power": 0,
+            "raw": 0,
+            "skipped": 8,
+            "ticks": 0,
+            "x": 181,
+            "y": 176
+          },
+          "closestGoomba": 112,
+          "goomba": 336,
+          "name": "first Goomba visible"
+        }
+      ],
+      "terminal": {
+        "cycle": 0,
+        "enemies": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "engine": 8,
+        "frame": 415,
+        "lives": 2,
+        "power": 0,
+        "raw": 0,
+        "skipped": 8,
+        "ticks": 48,
+        "x": 200,
+        "y": 176
+      },
+      "draw_returns": 48,
+      "measured_Main": 48,
+      "inclusive_video_frames": 48,
+      "Main_return_histogram": {
+        "1": 48
+      },
+      "native_lag_NMI": 0,
+      "inclusive_Main_costs": {
+        "idle": {
+          "calls": 48,
+          "cycles": 894993,
+          "maximum": 21002
+        },
+        "right": {
+          "calls": 0,
+          "cycles": 0,
+          "maximum": 0
+        }
+      },
+      "no_controller_read_frames": 0,
+      "version": "trial",
+      "ROM": "f74de388801d1f29021dfac1b99780ea2569e1eb20683ea70cc1d6bca2dfec17",
+      "receipt_SHA256": "d28d3de36c1a74e38408d5428f0bfd46f5423a136efc7f674ba97f0d12fc830f"
+    },
+    {
+      "passed": true,
+      "reason": "Natural first Goomba cadence",
+      "character": "BASS",
+      "phases": [
+        {
+          "after": {
+            "cycle": 0,
+            "enemies": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "engine": 8,
+            "frame": 429,
+            "lives": 2,
+            "power": 0,
+            "raw": 9,
+            "skipped": 41,
+            "ticks": 48,
+            "x": 194,
+            "y": 176
+          },
+          "before": {
+            "cycle": 0,
+            "enemies": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "engine": 8,
+            "frame": 382,
+            "lives": 2,
+            "power": 0,
+            "raw": 9,
+            "skipped": 33,
+            "ticks": 0,
+            "x": 192,
+            "y": 176
+          },
+          "closestGoomba": 118,
+          "goomba": 336,
+          "name": "first Goomba visible"
+        }
+      ],
+      "terminal": {
+        "cycle": 0,
+        "enemies": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "engine": 8,
+        "frame": 430,
+        "lives": 2,
+        "power": 0,
+        "raw": 9,
+        "skipped": 41,
+        "ticks": 48,
+        "x": 194,
+        "y": 176
+      },
+      "draw_returns": 39,
+      "measured_Main": 48,
+      "inclusive_video_frames": 48,
+      "Main_return_histogram": {
+        "0": 11,
+        "1": 26,
+        "2": 11
+      },
+      "native_lag_NMI": 8,
+      "inclusive_Main_costs": {
+        "idle": {
+          "calls": 48,
+          "cycles": 1147580,
+          "maximum": 29074
+        },
+        "right": {
+          "calls": 0,
+          "cycles": 0,
+          "maximum": 0
+        }
+      },
+      "no_controller_read_frames": 9,
+      "version": "trial",
+      "ROM": "f74de388801d1f29021dfac1b99780ea2569e1eb20683ea70cc1d6bca2dfec17",
+      "receipt_SHA256": "2cd18cb5ad93e388355d64b4ded0ba5a0ef4fb680a0ebc5fbf4afab1818e7f64"
+    },
+    {
+      "passed": true,
+      "reason": "Natural first Goomba cadence",
+      "character": "DONKEY KONG",
+      "phases": [
+        {
+          "after": {
+            "cycle": 0,
+            "enemies": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "engine": 8,
+            "frame": 504,
+            "lives": 2,
+            "power": 0,
+            "raw": 28,
+            "skipped": 20,
+            "ticks": 48,
+            "x": 225,
+            "y": 176
+          },
+          "before": {
+            "cycle": 0,
+            "enemies": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "engine": 8,
+            "frame": 455,
+            "lives": 2,
+            "power": 0,
+            "raw": 28,
+            "skipped": 16,
+            "ticks": 0,
+            "x": 195,
+            "y": 176
+          },
+          "closestGoomba": 89,
+          "goomba": 338,
+          "name": "first Goomba visible"
+        }
+      ],
+      "terminal": {
+        "cycle": 0,
+        "enemies": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "engine": 8,
+        "frame": 505,
+        "lives": 2,
+        "power": 0,
+        "raw": 28,
+        "skipped": 20,
+        "ticks": 48,
+        "x": 225,
+        "y": 176
+      },
+      "draw_returns": 46,
+      "measured_Main": 48,
+      "inclusive_video_frames": 50,
+      "Main_return_histogram": {
+        "0": 4,
+        "1": 44,
+        "2": 2
+      },
+      "native_lag_NMI": 4,
+      "inclusive_Main_costs": {
+        "idle": {
+          "calls": 48,
+          "cycles": 1238192,
+          "maximum": 30069
+        },
+        "right": {
+          "calls": 0,
+          "cycles": 0,
+          "maximum": 0
+        }
+      },
+      "no_controller_read_frames": 4,
+      "version": "trial",
+      "ROM": "f74de388801d1f29021dfac1b99780ea2569e1eb20683ea70cc1d6bca2dfec17",
+      "receipt_SHA256": "97df6edc9bfa5cb596757d773685e198ac774cbb64ebfd9d93b109d24996ddfe"
+    },
+    {
+      "passed": true,
+      "reason": "Natural first Goomba cadence",
+      "character": "MINI MARIO",
+      "phases": [
+        {
+          "after": {
+            "cycle": 8,
+            "enemies": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "engine": 8,
+            "frame": 557,
+            "lives": 2,
+            "power": 0,
+            "raw": 41,
+            "skipped": 20,
+            "ticks": 48,
+            "x": 166,
+            "y": 176
+          },
+          "before": {
+            "cycle": 8,
+            "enemies": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "engine": 8,
+            "frame": 510,
+            "lives": 2,
+            "power": 0,
+            "raw": 41,
+            "skipped": 20,
+            "ticks": 0,
+            "x": 159,
+            "y": 176
+          },
+          "closestGoomba": 144,
+          "goomba": 334,
+          "name": "first Goomba visible"
+        }
+      ],
+      "terminal": {
+        "cycle": 8,
+        "enemies": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "engine": 8,
+        "frame": 558,
+        "lives": 2,
+        "power": 0,
+        "raw": 41,
+        "skipped": 20,
+        "ticks": 48,
+        "x": 166,
+        "y": 176
+      },
+      "draw_returns": 48,
+      "measured_Main": 48,
+      "inclusive_video_frames": 48,
+      "Main_return_histogram": {
+        "1": 48
+      },
+      "native_lag_NMI": 0,
+      "inclusive_Main_costs": {
+        "idle": {
+          "calls": 48,
+          "cycles": 775227,
+          "maximum": 16921
+        },
+        "right": {
+          "calls": 0,
+          "cycles": 0,
+          "maximum": 0
+        }
+      },
+      "no_controller_read_frames": 0,
+      "version": "trial",
+      "ROM": "f74de388801d1f29021dfac1b99780ea2569e1eb20683ea70cc1d6bca2dfec17",
+      "receipt_SHA256": "78c18c6145b358d023e4185d6bc563812958d895f81d5a35df861b482eedc68a"
+    }
+  ],
+  "private_prince": [
+    {
+      "test": "walk-only-both",
+      "passed": true,
+      "reason": "Direction-only first-pipe stop distance measured",
+      "receipt_SHA256": "3e47554acb845230878c3377a454021a744c9f901f672568c1846028ad398672",
+      "completed_support_returns": null,
+      "walk_gaps": {
+        "left_face": {
+          "gap_native": 1,
+          "stable_commits": 64
+        },
+        "right_face": {
+          "gap_native": 1,
+          "stable_commits": 64
+        }
+      }
+    },
+    {
+      "test": "fourth-unarmed",
+      "passed": true,
+      "reason": "Climbed all four pipes, walked off the fourth and climbed it from the right",
+      "receipt_SHA256": "80ff13e2350160bcbd1664f91b01f291e94e8e4a4f2841dac7dfdc8c60b1e356",
+      "completed_support_returns": null,
+      "walk_gaps": {}
+    },
+    {
+      "test": "floating-brick-right",
+      "passed": true,
+      "reason": "Climbed the exposed brick and held exact support for25 complete native updates",
+      "receipt_SHA256": "9ae5520bc40accb51ed42231892b1f5cec926e08c12fa9aa4e33f6d161f54b49",
+      "completed_support_returns": 25,
+      "walk_gaps": {}
+    },
+    {
+      "test": "floating-brick-left",
+      "passed": true,
+      "reason": "Climbed the exposed brick and held exact support for25 complete native updates",
+      "receipt_SHA256": "9df64009fc8ceeef19c1833a1abf25d8fcd8f85d33fac7035e1937bae654785f",
+      "completed_support_returns": 25,
+      "walk_gaps": {}
+    }
+  ],
+  "private_sound": {
+    "paired": true,
+    "baseline": {
+      "version": "installed",
+      "ROM": "b96c8832f0565e52fb11c137d6ff07072ffca289979ce8a599ca1ac3f22f091f",
+      "receipt_SHA256": "e5cfebf6b57e78ee428c31bf4b6797e4c52426c9d53b676a8048f7fb811c151e",
+      "receipt": {
+        "ROM_SHA256": "b96c8832f0565e52fb11c137d6ff07072ffca289979ce8a599ca1ac3f22f091f",
+        "captures": 0,
+        "characters": 37,
+        "files_written": 0,
+        "passed": true,
+        "reason": "Sustained sound menu all37",
+        "results": [
+          {
+            "APU_writes": 1816,
+            "IRQ_calls": 0,
+            "character": "MARIO",
+            "max_NMI_cycles": 4264,
+            "nmis": 313,
+            "pixel_hash": 3507980229,
+            "static_frames": 30,
+            "ticks": 313,
+            "visible_scroll_writes": 0
+          },
+          {
+            "APU_writes": 1816,
+            "IRQ_calls": 0,
+            "character": "LUIGI",
+            "max_NMI_cycles": 4268,
+            "nmis": 313,
+            "pixel_hash": 3618335173,
+            "static_frames": 30,
+            "ticks": 313,
+            "visible_scroll_writes": 0
+          },
+          {
+            "APU_writes": 1900,
+            "IRQ_calls": 0,
+            "character": "MEGA MAN",
+            "max_NMI_cycles": 18518,
+            "nmis": 313,
+            "pixel_hash": 2847490501,
+            "static_frames": 30,
+            "ticks": 313,
+            "visible_scroll_writes": 0
+          },
+          {
+            "APU_writes": 651,
+            "IRQ_calls": 0,
+            "character": "PROTO MAN",
+            "max_NMI_cycles": 15614,
+            "nmis": 313,
+            "pixel_hash": 3376463301,
+            "static_frames": 30,
+            "ticks": 313,
+            "visible_scroll_writes": 0
+          },
+          {
+            "APU_writes": 308,
+            "IRQ_calls": 0,
+            "character": "SAMUS",
+            "max_NMI_cycles": 9385,
+            "nmis": 313,
+            "pixel_hash": 1547210181,
+            "static_frames": 30,
+            "ticks": 313,
+            "visible_scroll_writes": 0
+          },
+          {
+            "APU_writes": 766,
+            "IRQ_calls": 0,
+            "character": "BILL",
+            "max_NMI_cycles": 17054,
+            "nmis": 313,
+            "pixel_hash": 914889157,
+            "static_frames": 30,
+            "ticks": 313,
+            "visible_scroll_writes": 0
+          },
+          {
+            "APU_writes": 766,
+            "IRQ_calls": 0,
+            "character": "LANCE",
+            "max_NMI_cycles": 17034,
+            "nmis": 313,
+            "pixel_hash": 2717537221,
+            "static_frames": 30,
+            "ticks": 313,
+            "visible_scroll_writes": 0
+          },
+          {
+            "APU_writes": 989,
+            "IRQ_calls": 0,
+            "character": "LINK",
+            "max_NMI_cycles": 11983,
+            "nmis": 313,
+            "pixel_hash": 2487170501,
+            "static_frames": 30,
+            "ticks": 313,
+            "visible_scroll_writes": 0
+          },
+          {
+            "APU_writes": 989,
+            "IRQ_calls": 0,
+            "character": "ZELDA II LINK",
+            "max_NMI_cycles": 11963,
+            "nmis": 313,
+            "pixel_hash": 691594181,
+            "static_frames": 30,
+            "ticks": 313,
+            "visible_scroll_writes": 0
+          },
+          {
+            "APU_writes": 549,
+            "IRQ_calls": 0,
+            "character": "SIMON",
+            "max_NMI_cycles": 15729,
+            "nmis": 313,
+            "pixel_hash": 1845992901,
+            "static_frames": 30,
+            "ticks": 313,
+            "visible_scroll_writes": 0
+          },
+          {
+            "APU_writes": 549,
+            "IRQ_calls": 0,
+            "character": "GRANT",
+            "max_NMI_cycles": 15715,
+            "nmis": 313,
+            "pixel_hash": 2638448069,
+            "static_frames": 30,
+            "ticks": 313,
+            "visible_scroll_writes": 0
+          },
+          {
+            "APU_writes": 549,
+            "IRQ_calls": 0,
+            "character": "SYPHA",
+            "max_NMI_cycles": 15715,
+            "nmis": 313,
+            "pixel_hash": 1508782021,
+            "static_frames": 30,
+            "ticks": 313,
+            "visible_scroll_writes": 0
+          },
+          {
+            "APU_writes": 549,
+            "IRQ_calls": 0,
+            "character": "ALUCARD",
+            "max_NMI_cycles": 15716,
+            "nmis": 313,
+            "pixel_hash": 3668323269,
+            "static_frames": 30,
+            "ticks": 313,
+            "visible_scroll_writes": 0
+          },
+          {
+            "APU_writes": 299,
+            "IRQ_calls": 0,
+            "character": "PIT",
+            "max_NMI_cycles": 11577,
+            "nmis": 313,
+            "pixel_hash": 355261893,
+            "static_frames": 30,
+            "ticks": 313,
+            "visible_scroll_writes": 0
+          },
+          {
+            "APU_writes": 408,
+            "IRQ_calls": 0,
+            "character": "RYGAR",
+            "max_NMI_cycles": 11608,
+            "nmis": 313,
+            "pixel_hash": 678622149,
+            "static_frames": 30,
+            "ticks": 313,
+            "visible_scroll_writes": 0
+          },
+          {
+            "APU_writes": 379,
+            "IRQ_calls": 0,
+            "character": "SCROOGE",
+            "max_NMI_cycles": 11581,
+            "nmis": 313,
+            "pixel_hash": 1047685061,
+            "static_frames": 30,
+            "ticks": 313,
+            "visible_scroll_writes": 0
+          },
+          {
+            "APU_writes": 379,
+            "IRQ_calls": 0,
+            "character": "DARKWING DUCK",
+            "max_NMI_cycles": 11581,
+            "nmis": 313,
+            "pixel_hash": 1076703685,
+            "static_frames": 30,
+            "ticks": 313,
+            "visible_scroll_writes": 0
+          },
+          {
+            "APU_writes": 1142,
+            "IRQ_calls": 0,
+            "character": "BASS",
+            "max_NMI_cycles": 11412,
+            "nmis": 313,
+            "pixel_hash": 217769413,
+            "static_frames": 30,
+            "ticks": 313,
+            "visible_scroll_writes": 0
+          },
+          {
+            "APU_writes": 1142,
+            "IRQ_calls": 0,
+            "character": "ROLL",
+            "max_NMI_cycles": 11413,
+            "nmis": 313,
+            "pixel_hash": 2801255877,
+            "static_frames": 30,
+            "ticks": 313,
+            "visible_scroll_writes": 0
+          },
+          {
+            "APU_writes": 1170,
+            "IRQ_calls": 0,
+            "character": "RYU",
+            "max_NMI_cycles": 7624,
+            "nmis": 313,
+            "pixel_hash": 2244821957,
+            "static_frames": 30,
+            "ticks": 313,
+            "visible_scroll_writes": 0
+          },
+          {
+            "APU_writes": 466,
+            "IRQ_calls": 0,
+            "character": "SOPHIA",
+            "max_NMI_cycles": 8310,
+            "nmis": 313,
+            "pixel_hash": 1952272325,
+            "static_frames": 30,
+            "ticks": 313,
+            "visible_scroll_writes": 0
+          },
+          {
+            "APU_writes": 641,
+            "IRQ_calls": 0,
+            "character": "KIRBY",
+            "max_NMI_cycles": 6655,
+            "nmis": 313,
+            "pixel_hash": 401349,
+            "static_frames": 30,
+            "ticks": 313,
+            "visible_scroll_writes": 0
+          },
+          {
+            "APU_writes": 682,
+            "IRQ_calls": 0,
+            "character": "META KNIGHT",
+            "max_NMI_cycles": 6407,
+            "nmis": 313,
+            "pixel_hash": 1025224645,
+            "static_frames": 30,
+            "ticks": 313,
+            "visible_scroll_writes": 0
+          },
+          {
+            "APU_writes": 299,
+            "IRQ_calls": 0,
+            "character": "CHIP",
+            "max_NMI_cycles": 11597,
+            "nmis": 313,
+            "pixel_hash": 3238279109,
+            "static_frames": 30,
+            "ticks": 313,
+            "visible_scroll_writes": 0
+          },
+          {
+            "APU_writes": 299,
+            "IRQ_calls": 0,
+            "character": "DALE",
+            "max_NMI_cycles": 11597,
+            "nmis": 313,
+            "pixel_hash": 2891722181,
+            "static_frames": 30,
+            "ticks": 313,
+            "visible_scroll_writes": 0
+          },
+          {
+            "APU_writes": 2100,
+            "IRQ_calls": 0,
+            "character": "LITTLE MAC",
+            "max_NMI_cycles": 6512,
+            "nmis": 313,
+            "pixel_hash": 710690757,
+            "static_frames": 30,
+            "ticks": 313,
+            "visible_scroll_writes": 0
+          },
+          {
+            "APU_writes": 2295,
+            "IRQ_calls": 0,
+            "character": "MIKE JONES",
+            "max_NMI_cycles": 8194,
+            "nmis": 313,
+            "pixel_hash": 2608507333,
+            "static_frames": 30,
+            "ticks": 313,
+            "visible_scroll_writes": 0
+          },
+          {
+            "APU_writes": 299,
+            "IRQ_calls": 0,
+            "character": "SMB3 MARIO",
+            "max_NMI_cycles": 11597,
+            "nmis": 313,
+            "pixel_hash": 1353400261,
+            "static_frames": 30,
+            "ticks": 313,
+            "visible_scroll_writes": 0
+          },
+          {
+            "APU_writes": 299,
+            "IRQ_calls": 0,
+            "character": "SMB3 LUIGI",
+            "max_NMI_cycles": 11597,
+            "nmis": 313,
+            "pixel_hash": 2235715013,
+            "static_frames": 30,
+            "ticks": 313,
+            "visible_scroll_writes": 0
+          },
+          {
+            "APU_writes": 614,
+            "IRQ_calls": 0,
+            "character": "VIC VIPER",
+            "max_NMI_cycles": 7997,
+            "nmis": 313,
+            "pixel_hash": 294923717,
+            "static_frames": 30,
+            "ticks": 313,
+            "visible_scroll_writes": 0
+          },
+          {
+            "APU_writes": 299,
+            "IRQ_calls": 0,
+            "character": "OCTOPUS",
+            "max_NMI_cycles": 11604,
+            "nmis": 313,
+            "pixel_hash": 649526213,
+            "static_frames": 30,
+            "ticks": 313,
+            "visible_scroll_writes": 0
+          },
+          {
+            "APU_writes": 299,
+            "IRQ_calls": 0,
+            "character": "TWINBEE",
+            "max_NMI_cycles": 11603,
+            "nmis": 313,
+            "pixel_hash": 1909915077,
+            "static_frames": 30,
+            "ticks": 313,
+            "visible_scroll_writes": 0
+          },
+          {
+            "APU_writes": 299,
+            "IRQ_calls": 0,
+            "character": "PENTAROU",
+            "max_NMI_cycles": 11604,
+            "nmis": 313,
+            "pixel_hash": 1915717061,
+            "static_frames": 30,
+            "ticks": 313,
+            "visible_scroll_writes": 0
+          },
+          {
+            "APU_writes": 408,
+            "IRQ_calls": 0,
+            "character": "LEONARDO",
+            "max_NMI_cycles": 11629,
+            "nmis": 313,
+            "pixel_hash": 3415410629,
+            "static_frames": 30,
+            "ticks": 313,
+            "visible_scroll_writes": 0
+          },
+          {
+            "APU_writes": 408,
+            "IRQ_calls": 0,
+            "character": "RAPHAEL",
+            "max_NMI_cycles": 11629,
+            "nmis": 313,
+            "pixel_hash": 2033646533,
+            "static_frames": 30,
+            "ticks": 313,
+            "visible_scroll_writes": 0
+          },
+          {
+            "APU_writes": 408,
+            "IRQ_calls": 0,
+            "character": "MICHELANGELO",
+            "max_NMI_cycles": 11629,
+            "nmis": 313,
+            "pixel_hash": 1867108805,
+            "static_frames": 30,
+            "ticks": 313,
+            "visible_scroll_writes": 0
+          },
+          {
+            "APU_writes": 408,
+            "IRQ_calls": 0,
+            "character": "DONATELLO",
+            "max_NMI_cycles": 11629,
+            "nmis": 313,
+            "pixel_hash": 511340485,
+            "static_frames": 30,
+            "ticks": 313,
+            "visible_scroll_writes": 0
+          }
+        ],
+        "scope": "Controller-only37 overworld Sound Test selections, one audio tick per NMI,30 static pixel checks each. No all-track waveform or gameplay claim."
+      }
+    },
+    "candidate": {
+      "version": "trial",
+      "ROM": "f74de388801d1f29021dfac1b99780ea2569e1eb20683ea70cc1d6bca2dfec17",
+      "receipt_SHA256": "07dc9dfc9217ddffcf0effcd9f10e47dd2ec6f0ad3b78a122fe22d3bcf12ed01",
+      "receipt": {
+        "ROM_SHA256": "f74de388801d1f29021dfac1b99780ea2569e1eb20683ea70cc1d6bca2dfec17",
+        "captures": 0,
+        "characters": 37,
+        "files_written": 0,
+        "passed": true,
+        "reason": "Sustained sound menu all37",
+        "results": [
+          {
+            "APU_writes": 1816,
+            "IRQ_calls": 0,
+            "character": "MARIO",
+            "max_NMI_cycles": 4264,
+            "nmis": 313,
+            "pixel_hash": 3507980229,
+            "static_frames": 30,
+            "ticks": 313,
+            "visible_scroll_writes": 0
+          },
+          {
+            "APU_writes": 1816,
+            "IRQ_calls": 0,
+            "character": "LUIGI",
+            "max_NMI_cycles": 4268,
+            "nmis": 313,
+            "pixel_hash": 3618335173,
+            "static_frames": 30,
+            "ticks": 313,
+            "visible_scroll_writes": 0
+          },
+          {
+            "APU_writes": 1900,
+            "IRQ_calls": 0,
+            "character": "MEGA MAN",
+            "max_NMI_cycles": 18518,
+            "nmis": 313,
+            "pixel_hash": 2847490501,
+            "static_frames": 30,
+            "ticks": 313,
+            "visible_scroll_writes": 0
+          },
+          {
+            "APU_writes": 651,
+            "IRQ_calls": 0,
+            "character": "PROTO MAN",
+            "max_NMI_cycles": 15614,
+            "nmis": 313,
+            "pixel_hash": 3376463301,
+            "static_frames": 30,
+            "ticks": 313,
+            "visible_scroll_writes": 0
+          },
+          {
+            "APU_writes": 308,
+            "IRQ_calls": 0,
+            "character": "SAMUS",
+            "max_NMI_cycles": 9385,
+            "nmis": 313,
+            "pixel_hash": 1547210181,
+            "static_frames": 30,
+            "ticks": 313,
+            "visible_scroll_writes": 0
+          },
+          {
+            "APU_writes": 766,
+            "IRQ_calls": 0,
+            "character": "BILL",
+            "max_NMI_cycles": 17054,
+            "nmis": 313,
+            "pixel_hash": 914889157,
+            "static_frames": 30,
+            "ticks": 313,
+            "visible_scroll_writes": 0
+          },
+          {
+            "APU_writes": 766,
+            "IRQ_calls": 0,
+            "character": "LANCE",
+            "max_NMI_cycles": 17034,
+            "nmis": 313,
+            "pixel_hash": 2717537221,
+            "static_frames": 30,
+            "ticks": 313,
+            "visible_scroll_writes": 0
+          },
+          {
+            "APU_writes": 989,
+            "IRQ_calls": 0,
+            "character": "LINK",
+            "max_NMI_cycles": 11983,
+            "nmis": 313,
+            "pixel_hash": 2487170501,
+            "static_frames": 30,
+            "ticks": 313,
+            "visible_scroll_writes": 0
+          },
+          {
+            "APU_writes": 989,
+            "IRQ_calls": 0,
+            "character": "ZELDA II LINK",
+            "max_NMI_cycles": 11963,
+            "nmis": 313,
+            "pixel_hash": 691594181,
+            "static_frames": 30,
+            "ticks": 313,
+            "visible_scroll_writes": 0
+          },
+          {
+            "APU_writes": 549,
+            "IRQ_calls": 0,
+            "character": "SIMON",
+            "max_NMI_cycles": 15729,
+            "nmis": 313,
+            "pixel_hash": 1845992901,
+            "static_frames": 30,
+            "ticks": 313,
+            "visible_scroll_writes": 0
+          },
+          {
+            "APU_writes": 549,
+            "IRQ_calls": 0,
+            "character": "GRANT",
+            "max_NMI_cycles": 15715,
+            "nmis": 313,
+            "pixel_hash": 2638448069,
+            "static_frames": 30,
+            "ticks": 313,
+            "visible_scroll_writes": 0
+          },
+          {
+            "APU_writes": 549,
+            "IRQ_calls": 0,
+            "character": "SYPHA",
+            "max_NMI_cycles": 15715,
+            "nmis": 313,
+            "pixel_hash": 1508782021,
+            "static_frames": 30,
+            "ticks": 313,
+            "visible_scroll_writes": 0
+          },
+          {
+            "APU_writes": 549,
+            "IRQ_calls": 0,
+            "character": "ALUCARD",
+            "max_NMI_cycles": 15716,
+            "nmis": 313,
+            "pixel_hash": 3668323269,
+            "static_frames": 30,
+            "ticks": 313,
+            "visible_scroll_writes": 0
+          },
+          {
+            "APU_writes": 299,
+            "IRQ_calls": 0,
+            "character": "PIT",
+            "max_NMI_cycles": 11577,
+            "nmis": 313,
+            "pixel_hash": 355261893,
+            "static_frames": 30,
+            "ticks": 313,
+            "visible_scroll_writes": 0
+          },
+          {
+            "APU_writes": 408,
+            "IRQ_calls": 0,
+            "character": "RYGAR",
+            "max_NMI_cycles": 11608,
+            "nmis": 313,
+            "pixel_hash": 678622149,
+            "static_frames": 30,
+            "ticks": 313,
+            "visible_scroll_writes": 0
+          },
+          {
+            "APU_writes": 379,
+            "IRQ_calls": 0,
+            "character": "SCROOGE",
+            "max_NMI_cycles": 11581,
+            "nmis": 313,
+            "pixel_hash": 1047685061,
+            "static_frames": 30,
+            "ticks": 313,
+            "visible_scroll_writes": 0
+          },
+          {
+            "APU_writes": 379,
+            "IRQ_calls": 0,
+            "character": "DARKWING DUCK",
+            "max_NMI_cycles": 11581,
+            "nmis": 313,
+            "pixel_hash": 1076703685,
+            "static_frames": 30,
+            "ticks": 313,
+            "visible_scroll_writes": 0
+          },
+          {
+            "APU_writes": 1142,
+            "IRQ_calls": 0,
+            "character": "BASS",
+            "max_NMI_cycles": 11412,
+            "nmis": 313,
+            "pixel_hash": 217769413,
+            "static_frames": 30,
+            "ticks": 313,
+            "visible_scroll_writes": 0
+          },
+          {
+            "APU_writes": 1142,
+            "IRQ_calls": 0,
+            "character": "ROLL",
+            "max_NMI_cycles": 11413,
+            "nmis": 313,
+            "pixel_hash": 2801255877,
+            "static_frames": 30,
+            "ticks": 313,
+            "visible_scroll_writes": 0
+          },
+          {
+            "APU_writes": 1170,
+            "IRQ_calls": 0,
+            "character": "RYU",
+            "max_NMI_cycles": 7624,
+            "nmis": 313,
+            "pixel_hash": 2244821957,
+            "static_frames": 30,
+            "ticks": 313,
+            "visible_scroll_writes": 0
+          },
+          {
+            "APU_writes": 466,
+            "IRQ_calls": 0,
+            "character": "SOPHIA",
+            "max_NMI_cycles": 8310,
+            "nmis": 313,
+            "pixel_hash": 1952272325,
+            "static_frames": 30,
+            "ticks": 313,
+            "visible_scroll_writes": 0
+          },
+          {
+            "APU_writes": 641,
+            "IRQ_calls": 0,
+            "character": "KIRBY",
+            "max_NMI_cycles": 6655,
+            "nmis": 313,
+            "pixel_hash": 401349,
+            "static_frames": 30,
+            "ticks": 313,
+            "visible_scroll_writes": 0
+          },
+          {
+            "APU_writes": 682,
+            "IRQ_calls": 0,
+            "character": "META KNIGHT",
+            "max_NMI_cycles": 6407,
+            "nmis": 313,
+            "pixel_hash": 1025224645,
+            "static_frames": 30,
+            "ticks": 313,
+            "visible_scroll_writes": 0
+          },
+          {
+            "APU_writes": 299,
+            "IRQ_calls": 0,
+            "character": "CHIP",
+            "max_NMI_cycles": 11597,
+            "nmis": 313,
+            "pixel_hash": 3238279109,
+            "static_frames": 30,
+            "ticks": 313,
+            "visible_scroll_writes": 0
+          },
+          {
+            "APU_writes": 299,
+            "IRQ_calls": 0,
+            "character": "DALE",
+            "max_NMI_cycles": 11597,
+            "nmis": 313,
+            "pixel_hash": 2891722181,
+            "static_frames": 30,
+            "ticks": 313,
+            "visible_scroll_writes": 0
+          },
+          {
+            "APU_writes": 2100,
+            "IRQ_calls": 0,
+            "character": "LITTLE MAC",
+            "max_NMI_cycles": 6512,
+            "nmis": 313,
+            "pixel_hash": 710690757,
+            "static_frames": 30,
+            "ticks": 313,
+            "visible_scroll_writes": 0
+          },
+          {
+            "APU_writes": 2295,
+            "IRQ_calls": 0,
+            "character": "MIKE JONES",
+            "max_NMI_cycles": 8194,
+            "nmis": 313,
+            "pixel_hash": 2608507333,
+            "static_frames": 30,
+            "ticks": 313,
+            "visible_scroll_writes": 0
+          },
+          {
+            "APU_writes": 299,
+            "IRQ_calls": 0,
+            "character": "SMB3 MARIO",
+            "max_NMI_cycles": 11597,
+            "nmis": 313,
+            "pixel_hash": 1353400261,
+            "static_frames": 30,
+            "ticks": 313,
+            "visible_scroll_writes": 0
+          },
+          {
+            "APU_writes": 299,
+            "IRQ_calls": 0,
+            "character": "SMB3 LUIGI",
+            "max_NMI_cycles": 11597,
+            "nmis": 313,
+            "pixel_hash": 2235715013,
+            "static_frames": 30,
+            "ticks": 313,
+            "visible_scroll_writes": 0
+          },
+          {
+            "APU_writes": 614,
+            "IRQ_calls": 0,
+            "character": "VIC VIPER",
+            "max_NMI_cycles": 7997,
+            "nmis": 313,
+            "pixel_hash": 294923717,
+            "static_frames": 30,
+            "ticks": 313,
+            "visible_scroll_writes": 0
+          },
+          {
+            "APU_writes": 299,
+            "IRQ_calls": 0,
+            "character": "OCTOPUS",
+            "max_NMI_cycles": 11604,
+            "nmis": 313,
+            "pixel_hash": 649526213,
+            "static_frames": 30,
+            "ticks": 313,
+            "visible_scroll_writes": 0
+          },
+          {
+            "APU_writes": 299,
+            "IRQ_calls": 0,
+            "character": "TWINBEE",
+            "max_NMI_cycles": 11603,
+            "nmis": 313,
+            "pixel_hash": 1909915077,
+            "static_frames": 30,
+            "ticks": 313,
+            "visible_scroll_writes": 0
+          },
+          {
+            "APU_writes": 299,
+            "IRQ_calls": 0,
+            "character": "PENTAROU",
+            "max_NMI_cycles": 11604,
+            "nmis": 313,
+            "pixel_hash": 1915717061,
+            "static_frames": 30,
+            "ticks": 313,
+            "visible_scroll_writes": 0
+          },
+          {
+            "APU_writes": 408,
+            "IRQ_calls": 0,
+            "character": "LEONARDO",
+            "max_NMI_cycles": 11629,
+            "nmis": 313,
+            "pixel_hash": 3415410629,
+            "static_frames": 30,
+            "ticks": 313,
+            "visible_scroll_writes": 0
+          },
+          {
+            "APU_writes": 408,
+            "IRQ_calls": 0,
+            "character": "RAPHAEL",
+            "max_NMI_cycles": 11629,
+            "nmis": 313,
+            "pixel_hash": 2033646533,
+            "static_frames": 30,
+            "ticks": 313,
+            "visible_scroll_writes": 0
+          },
+          {
+            "APU_writes": 408,
+            "IRQ_calls": 0,
+            "character": "MICHELANGELO",
+            "max_NMI_cycles": 11629,
+            "nmis": 313,
+            "pixel_hash": 1867108805,
+            "static_frames": 30,
+            "ticks": 313,
+            "visible_scroll_writes": 0
+          },
+          {
+            "APU_writes": 408,
+            "IRQ_calls": 0,
+            "character": "DONATELLO",
+            "max_NMI_cycles": 11629,
+            "nmis": 313,
+            "pixel_hash": 511340485,
+            "static_frames": 30,
+            "ticks": 313,
+            "visible_scroll_writes": 0
+          }
+        ],
+        "scope": "Controller-only37 overworld Sound Test selections, one audio tick per NMI,30 static pixel checks each. No all-track waveform or gameplay claim."
+      }
+    },
+    "all37_rows_exact": true
+  },
+  "actual_Downloads": [
+    {
+      "kind": "opening",
+      "character": "MARIO",
+      "passed": true,
+      "receipt_SHA256": "03b1217994c89328e760109ad3304c1c1847b146a79b3d2d25d5d360e8661e79",
+      "matches_private": true
+    },
+    {
+      "kind": "opening",
+      "character": "BASS",
+      "passed": true,
+      "receipt_SHA256": "cdde996d5e0e5c1966befaeafddd39e7fcc1d7b6bef4d229deac4183dd283dd4",
+      "matches_private": true
+    },
+    {
+      "kind": "opening",
+      "character": "SAMUS ARAN",
+      "passed": true,
+      "receipt_SHA256": "505d4c57a01b01315363aed05c01797012e682de6216e80d6d9f197bf2bf620f",
+      "matches_private": true
+    },
+    {
+      "kind": "opening",
+      "character": "FF FIGHTER",
+      "passed": true,
+      "receipt_SHA256": "f80454c79c4efcd0fd0ef95bc4a6b8c9cad7fac8113825c2a3d9d080f443d70d",
+      "matches_private": true
+    },
+    {
+      "kind": "opening",
+      "character": "HULK HOGAN",
+      "passed": true,
+      "receipt_SHA256": "0fe91a39552a5c92b976836e0cf79113f6364aa0237ebd93081abfae591044df",
+      "matches_private": true
+    },
+    {
+      "kind": "opening",
+      "character": "SONIC",
+      "passed": true,
+      "receipt_SHA256": "1c59f4da2eb5015ffc854d49097bfeebe3ac810a02c7e3c0582bc9ef240f1691",
+      "matches_private": true
+    },
+    {
+      "kind": "opening",
+      "character": "MARIO THE TANK",
+      "passed": true,
+      "receipt_SHA256": "8b7d02446705975995095c00c468b39debc0285a0a2ddf77220fd5c5655035b5",
+      "matches_private": true
+    },
+    {
+      "kind": "opening",
+      "character": "MINI MARIO",
+      "passed": true,
+      "receipt_SHA256": "46ac444b3e98827ace34dd3392fa67239d81a2ba8212125bc899c6e9c7e6a299",
+      "matches_private": true
+    },
+    {
+      "kind": "OCCUPIED SPRITES",
+      "character": "MARIO",
+      "passed": true,
+      "receipt_SHA256": "d28d3de36c1a74e38408d5428f0bfd46f5423a136efc7f674ba97f0d12fc830f",
+      "matches_private": true
+    },
+    {
+      "kind": "OCCUPIED SPRITES",
+      "character": "BASS",
+      "passed": true,
+      "receipt_SHA256": "2cd18cb5ad93e388355d64b4ded0ba5a0ef4fb680a0ebc5fbf4afab1818e7f64",
+      "matches_private": true
+    },
+    {
+      "kind": "OCCUPIED SPRITES",
+      "character": "DONKEY KONG",
+      "passed": true,
+      "receipt_SHA256": "97df6edc9bfa5cb596757d773685e198ac774cbb64ebfd9d93b109d24996ddfe",
+      "matches_private": true
+    },
+    {
+      "kind": "OCCUPIED SPRITES",
+      "character": "MINI MARIO",
+      "passed": true,
+      "receipt_SHA256": "78c18c6145b358d023e4185d6bc563812958d895f81d5a35df861b482eedc68a",
+      "matches_private": true
+    },
+    {
+      "kind": "PRINCE_TERRAIN",
+      "character": "walk-only-both",
+      "passed": true,
+      "receipt_SHA256": "3e47554acb845230878c3377a454021a744c9f901f672568c1846028ad398672",
+      "matches_private": true
+    },
+    {
+      "kind": "SOUND MENU",
+      "character": "all37",
+      "passed": true,
+      "receipt_SHA256": "07dc9dfc9217ddffcf0effcd9f10e47dd2ec6f0ad3b78a122fe22d3bcf12ed01",
+      "matches_private": true
+    }
+  ],
+  "bindings": {
+    "tools/audit/compose_shared_renderer_current_1130.py": "180833995e3ee87326926f668d565e31e227421f4267d7f7b1efe4114b6595f4",
+    "tools/audit/run_shared_renderer_current_1130.py": "c12c15ba7f1d5b9e2e18cd349af1d27f6a95d7878845d80aa313a3578c2e4d8e",
+    "tools/audit/check_shared_renderer_joint_1130.py": "c00fe02f0919955661365ed967bb62db75ad26b7f4f7ad5c22f2f272ae6ca955",
+    "docs/qa/shared-renderer-joint-source-1130.json": "acf09685682afd3869c99854cb2dd909945d38ba43725fb09b1d039724cd3b0a",
+    "tools/audit/run_shared_tail_prince_current_1130.py": "7f630e5183cc98a3faebae922600356fa64634b20a9f07327aaf0fa0b28146d9",
+    "tools/audit/run_shared_runtime_current_1130.py": "0c496dcac97aef1c82719773a1078efeee9f4f03e08082be8deaf6aeb2e8beca",
+    "tools/audit/check_shared_result_copy_1123.py": "5220f65ae6f7f8dd643d3cd24b033eadb94e3fe45aaa187ad258fa78122ad198"
+  },
+  "scope": "Paired controller-only Easy1-1 openings and naturally visible Goomba samples, Prince pipe/brick contact and landing regressions. Source matrices cover signed coordinates/attributes/clipping/capacity/rotation and all252 admitted pointer IDs. No new full1-1/all-powerup/hardware-console guarantee.",
+  "remaining": "Sonic and FF retain64 missed reads in the opening sample; Hogan retains96. Bass opening remains1. Work continues on larger shared costs.",
+  "storage": {
+    "new_ROM_files": 0,
+    "backups": 0,
+    "captures": 0,
+    "videos": 0,
+    "new_build_receipts": 1,
+    "build_files": 19999,
+    "build_byte_cap": 5000000000,
+    "build_file_cap": 20000
+  },
+  "releases": 0,
+  "checks": [
+    {
+      "name": "Combined source Main/actor/death/busy and ISR comparisons",
+      "passed": true
+    },
+    {
+      "name": "Eight paired opening identities",
+      "passed": true
+    },
+    {
+      "name": "Four paired natural-Goomba cohorts",
+      "passed": true
+    },
+    {
+      "name": "Four Prince terrain regressions",
+      "passed": true
+    },
+    {
+      "name": "All37 paired sound-menu rows exact",
+      "passed": true
+    },
+    {
+      "name": "All14actual Downloads receipts match private",
+      "passed": true
+    },
+    {
+      "name": "Installed bytes, shared slot and patch guard",
+      "passed": true
+    }
+  ],
+  "delivery": {
+    "path": "C:/Users/kando/Downloads/SMB-Crossover-Latest-WIP-MMC5.nes",
+    "SHA256": "f74de388801d1f29021dfac1b99780ea2569e1eb20683ea70cc1d6bca2dfec17",
+    "bytes_equal_tested_candidate": true,
+    "matching_patch_files": [],
+    "actual_launches": 14,
+    "source_push": "This verified source/QA checkpoint is committed and pushed together; consult git log."
+  }
+}
