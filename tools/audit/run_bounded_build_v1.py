@@ -29,8 +29,11 @@ def main():
     assert 1<=args.max_files<=G.TASK_FILES,'Task file budget must be within the existing hard cap'
     command=args.command[1:]if args.command[:1]==['--']else args.command
     assert command
-    G.inventory(output,G.TASK_BYTES,args.max_files)
-    G.preflight(private_root=output,reserved_bytes=G.TASK_BYTES,reserved_files=args.max_files,fresh=True)
+    initial_bytes,initial_files=G.inventory(output,G.TASK_BYTES,args.max_files)
+    # Existing outputs already count in the workspace inventory. Reserve only
+    # the remaining growth within this task's unchanged byte/file caps.
+    G.preflight(private_root=output,reserved_bytes=G.TASK_BYTES-initial_bytes,
+                reserved_files=args.max_files-initial_files,fresh=True)
     options=dict(creationflags=subprocess.CREATE_NEW_PROCESS_GROUP|subprocess.CREATE_NO_WINDOW)if os.name=='nt'else dict(start_new_session=True)
     child=subprocess.Popen(command,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,**options)
     def relay():

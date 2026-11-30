@@ -1,0 +1,4602 @@
+{
+  "status": "Delivered and verified. All11 actual Downloads launch receipts match the private combined candidate.",
+  "parent_SHA256": "61357f1e5ba59f6ec2fe34ebb1e4d0e59d774bd4966971826104bd562a6d9dab",
+  "candidate_SHA256": "b96c8832f0565e52fb11c137d6ff07072ffca289979ce8a599ca1ac3f22f091f",
+  "composer_SHA256": "22f49ec0558b7e5cc20179dd0efccbd8df062f3d012d2e92f4a148f3746e2842",
+  "private_qualification_complete": true,
+  "source": {
+    "A1_receipt": "build/shared-a1-admission-1130/receipt.json",
+    "A1_receipt_SHA256": "fc3ce82d7c474572768a745f0e0ae7adba363558b8c538c7da13e65a0a9f6684",
+    "D9_receipt": "build/shared-d9-side-admission-1130/receipt.json",
+    "D9_receipt_SHA256": "e59893d6f35504efc50a5851a5b9c5274a5f41bedfa52512088843ec3e7bab07",
+    "joint_A1_ISR": "docs/qa/shared-admission-joint-isr-1130.json",
+    "joint_A1_ISR_canonical_SHA256": "46109f4beafc395c80ceff0c37212706ad38b2a0a2a06d4574d36d8a40ae26b4",
+    "composition_and_inverse_orders_verified": true,
+    "scope": "Independent A1/D9 query/owner/IRQ/ingress/reader proofs;17 joint CPU cohorts; additional combined A1-boundary116 IRQ/NMI vectors and19 backup lifetime continuations. Exactly three WWF backup bytes may differ after restore until overwritten-before-read; all application/live state remains strict."
+  },
+  "native": {
+    "private_candidate_launches": 16,
+    "openings": [
+      {
+        "character": "BASS",
+        "ROM": "b96c8832f0565e52fb11c137d6ff07072ffca289979ce8a599ca1ac3f22f091f",
+        "receipt_SHA256": "3d6219908fb1dc413b0c36da76d9d2b91c8f5685fcb0535418c4ab4d542549fa",
+        "cadence": {
+          "inclusive_video_frames": 64,
+          "measured_Main": 64,
+          "Main_return_histogram": {
+            "0": 1,
+            "1": 62,
+            "2": 1
+          },
+          "no_controller_read_frames": 1,
+          "native_lag_NMI": 1,
+          "inclusive_Main_costs": {
+            "idle": {
+              "calls": 48,
+              "cycles": 1108431,
+              "maximum": 23884
+            },
+            "right": {
+              "calls": 16,
+              "cycles": 371817,
+              "maximum": 29313
+            }
+          }
+        }
+      },
+      {
+        "character": "HULK HOGAN",
+        "ROM": "b96c8832f0565e52fb11c137d6ff07072ffca289979ce8a599ca1ac3f22f091f",
+        "receipt_SHA256": "16164a4c39ca083ce9b698ff5b27858d85e5a88062daf5f6f803437dbec316c3",
+        "cadence": {
+          "inclusive_video_frames": 144,
+          "measured_Main": 96,
+          "Main_return_histogram": {
+            "0": 48,
+            "1": 96
+          },
+          "no_controller_read_frames": 96,
+          "native_lag_NMI": 96,
+          "inclusive_Main_costs": {
+            "idle": {
+              "calls": 48,
+              "cycles": 1799923,
+              "maximum": 46276
+            },
+            "right": {
+              "calls": 48,
+              "cycles": 1926390,
+              "maximum": 53859
+            }
+          }
+        }
+      },
+      {
+        "character": "FF FIGHTER",
+        "ROM": "b96c8832f0565e52fb11c137d6ff07072ffca289979ce8a599ca1ac3f22f091f",
+        "receipt_SHA256": "34ef1890793115ea6737ea0c359e9d0d435d2a9a170aa1880860d991324262c6",
+        "cadence": {
+          "inclusive_video_frames": 96,
+          "measured_Main": 64,
+          "Main_return_histogram": {
+            "0": 32,
+            "1": 64
+          },
+          "no_controller_read_frames": 64,
+          "native_lag_NMI": 64,
+          "inclusive_Main_costs": {
+            "idle": {
+              "calls": 48,
+              "cycles": 1803436,
+              "maximum": 43308
+            },
+            "right": {
+              "calls": 16,
+              "cycles": 599972,
+              "maximum": 42193
+            }
+          }
+        }
+      },
+      {
+        "character": "SONIC",
+        "ROM": "b96c8832f0565e52fb11c137d6ff07072ffca289979ce8a599ca1ac3f22f091f",
+        "receipt_SHA256": "e52d42e55da18676bdb8110e03fe9bbec4d3387ceba04199e8c1c2b95ce2d50b",
+        "cadence": {
+          "inclusive_video_frames": 96,
+          "measured_Main": 64,
+          "Main_return_histogram": {
+            "0": 32,
+            "1": 64
+          },
+          "no_controller_read_frames": 64,
+          "native_lag_NMI": 64,
+          "inclusive_Main_costs": {
+            "idle": {
+              "calls": 48,
+              "cycles": 1895796,
+              "maximum": 43181
+            },
+            "right": {
+              "calls": 16,
+              "cycles": 631098,
+              "maximum": 42891
+            }
+          }
+        }
+      },
+      {
+        "character": "BURNS",
+        "ROM": "b96c8832f0565e52fb11c137d6ff07072ffca289979ce8a599ca1ac3f22f091f",
+        "receipt_SHA256": "ec329bc98fbde2c0553c23760284be4beb31ee795c2f34f5e77098bd1a29fa6e",
+        "cadence": {
+          "inclusive_video_frames": 96,
+          "measured_Main": 64,
+          "Main_return_histogram": {
+            "0": 32,
+            "1": 64
+          },
+          "no_controller_read_frames": 64,
+          "native_lag_NMI": 64,
+          "inclusive_Main_costs": {
+            "idle": {
+              "calls": 48,
+              "cycles": 1642490,
+              "maximum": 41242
+            },
+            "right": {
+              "calls": 16,
+              "cycles": 546842,
+              "maximum": 40721
+            }
+          }
+        }
+      },
+      {
+        "character": "MARIO THE TANK",
+        "ROM": "b96c8832f0565e52fb11c137d6ff07072ffca289979ce8a599ca1ac3f22f091f",
+        "receipt_SHA256": "bc0d3fc0eb3717ef70ca1e6f7c627ea8538caf71e6392009147e92b6828107d2",
+        "cadence": {
+          "inclusive_video_frames": 64,
+          "measured_Main": 64,
+          "Main_return_histogram": {
+            "1": 64
+          },
+          "no_controller_read_frames": 0,
+          "native_lag_NMI": 0,
+          "inclusive_Main_costs": {
+            "idle": {
+              "calls": 48,
+              "cycles": 895071,
+              "maximum": 19399
+            },
+            "right": {
+              "calls": 16,
+              "cycles": 299722,
+              "maximum": 18948
+            }
+          }
+        }
+      },
+      {
+        "character": "MINI MARIO",
+        "ROM": "b96c8832f0565e52fb11c137d6ff07072ffca289979ce8a599ca1ac3f22f091f",
+        "receipt_SHA256": "3dd70a3331b2029b38305f568a0494ae84ffaaff6bc64afd5c4de0060c73fa73",
+        "cadence": {
+          "inclusive_video_frames": 64,
+          "measured_Main": 64,
+          "Main_return_histogram": {
+            "1": 64
+          },
+          "no_controller_read_frames": 0,
+          "native_lag_NMI": 0,
+          "inclusive_Main_costs": {
+            "idle": {
+              "calls": 48,
+              "cycles": 696427,
+              "maximum": 15315
+            },
+            "right": {
+              "calls": 16,
+              "cycles": 242764,
+              "maximum": 15614
+            }
+          }
+        }
+      },
+      {
+        "character": "KARNOV",
+        "ROM": "b96c8832f0565e52fb11c137d6ff07072ffca289979ce8a599ca1ac3f22f091f",
+        "receipt_SHA256": "cdef8e463b711bcc5e37dc69d5a392b3e041f74a99f822f5254389cf40768152",
+        "cadence": {
+          "inclusive_video_frames": 96,
+          "measured_Main": 64,
+          "Main_return_histogram": {
+            "0": 32,
+            "1": 64
+          },
+          "no_controller_read_frames": 64,
+          "native_lag_NMI": 64,
+          "inclusive_Main_costs": {
+            "idle": {
+              "calls": 48,
+              "cycles": 1643670,
+              "maximum": 38784
+            },
+            "right": {
+              "calls": 16,
+              "cycles": 545802,
+              "maximum": 37680
+            }
+          }
+        }
+      }
+    ],
+    "Prince": [
+      {
+        "test": "walk-only-both",
+        "ROM_sha256": "b96c8832f0565e52fb11c137d6ff07072ffca289979ce8a599ca1ac3f22f091f",
+        "passed": true,
+        "reason": "Direction-only first-pipe stop distance measured",
+        "terminal": {
+          "A": 0,
+          "A_map": {
+            "address": 0,
+            "kind": 47
+          },
+          "A_shadow": 128,
+          "C_map": {
+            "address": 598016,
+            "kind": 47
+          },
+          "C_shadow": 201,
+          "E_map": {
+            "address": 1040384,
+            "kind": 47
+          },
+          "P": 2,
+          "PC": 33470,
+          "PC_map": {
+            "address": 1032894,
+            "kind": 47
+          },
+          "SP": 252,
+          "X": 0,
+          "Y": 0,
+          "action": 1,
+          "area": 5,
+          "body": [
+            64,
+            184,
+            76,
+            208
+          ],
+          "body_world": [
+            481,
+            184,
+            493,
+            208
+          ],
+          "cached_x": 494,
+          "commit": 785,
+          "delta": 3,
+          "engine": 8,
+          "entry_commit": 784,
+          "facing": 0,
+          "floor_components": {
+            "native_high": true,
+            "native_y": true,
+            "source_foot": true
+          },
+          "foot": 208,
+          "frame": 2279,
+          "gap_avatar_left": -47,
+          "gap_avatar_right": -1,
+          "gap_native_left": -45,
+          "gap_native_right": 1,
+          "ground": 2,
+          "hp": 5,
+          "last_source_y": 128,
+          "level": 0,
+          "lives": 2,
+          "lock": 0,
+          "mode": 1,
+          "nativeInput": 2,
+          "native_foot": 208,
+          "native_status": 1,
+          "old_native_x": 479,
+          "origin": 77,
+          "original_walk_floor": true,
+          "phase": 17,
+          "pipe_tiles": [
+            18,
+            19,
+            20,
+            21
+          ],
+          "pose": 8,
+          "prior_foot": 209,
+          "projection_width": 40,
+          "query_raw": 0,
+          "query_x": 480,
+          "query_y": 200,
+          "readpoint": "Main82D9-return-82be",
+          "requested_pad": 2,
+          "return_count": 988,
+          "scroll": 417,
+          "source_before": 784,
+          "source_changed": true,
+          "source_material": 1,
+          "source_pad": 2,
+          "source_phase": 0,
+          "source_x": 487,
+          "source_y": 128,
+          "source_y_raw": 128,
+          "surface": 208,
+          "sword": 0,
+          "wall_timer": 0,
+          "world": 0,
+          "x": 479,
+          "y": 176,
+          "y_high": 1
+        },
+        "initial": {
+          "action": 0,
+          "area": 5,
+          "commit": 0,
+          "engine": 8,
+          "facing": 255,
+          "foot": 65312,
+          "frame": 1074,
+          "ground": 0,
+          "hp": 5,
+          "level": 0,
+          "lives": 2,
+          "lock": 0,
+          "mode": 0,
+          "nativeInput": 0,
+          "phase": 0,
+          "pose": 0,
+          "scroll": 0,
+          "world": 0,
+          "x": 40,
+          "y": 176,
+          "y_high": 1
+        },
+        "walk": {
+          "left_face": {
+            "start": {
+              "A": 0,
+              "A_map": {
+                "address": 0,
+                "kind": 47
+              },
+              "A_shadow": 128,
+              "C_map": {
+                "address": 598016,
+                "kind": 47
+              },
+              "C_shadow": 201,
+              "E_map": {
+                "address": 1040384,
+                "kind": 47
+              },
+              "P": 2,
+              "PC": 33488,
+              "PC_map": {
+                "address": 1032912,
+                "kind": 47
+              },
+              "SP": 252,
+              "X": 0,
+              "Y": 2,
+              "action": 1,
+              "area": 5,
+              "body": [
+                121,
+                186,
+                133,
+                210
+              ],
+              "body_world": [
+                406,
+                186,
+                418,
+                210
+              ],
+              "cached_x": 404,
+              "commit": 214,
+              "delta": 5,
+              "engine": 8,
+              "entry_commit": 213,
+              "facing": 255,
+              "floor_components": {
+                "native_high": true,
+                "native_y": true,
+                "source_foot": true
+              },
+              "foot": 210,
+              "frame": 1411,
+              "gap_avatar_left": 28,
+              "gap_avatar_right": -76,
+              "gap_native_left": 30,
+              "gap_native_right": -74,
+              "ground": 0,
+              "hp": 5,
+              "last_source_y": 128,
+              "level": 0,
+              "lives": 2,
+              "lock": 0,
+              "mode": 1,
+              "nativeInput": 1,
+              "native_foot": 208,
+              "native_status": 1,
+              "old_native_x": 404,
+              "origin": 77,
+              "original_walk_floor": true,
+              "phase": 214,
+              "pipe_tiles": [
+                18,
+                19,
+                20,
+                21
+              ],
+              "pose": 11,
+              "prior_foot": 209,
+              "projection_width": 24,
+              "query_raw": 0,
+              "query_x": 416,
+              "query_y": 202,
+              "readpoint": "Main82D9-return-82d0",
+              "requested_pad": 1,
+              "return_count": 417,
+              "scroll": 285,
+              "source_before": 213,
+              "source_changed": true,
+              "source_material": 1,
+              "source_pad": 1,
+              "source_phase": 0,
+              "source_x": 412,
+              "source_y": 128,
+              "source_y_raw": 128,
+              "surface": 208,
+              "sword": 0,
+              "wall_timer": 0,
+              "world": 0,
+              "x": 404,
+              "y": 176,
+              "y_high": 1
+            },
+            "best": {
+              "A": 0,
+              "A_map": {
+                "address": 0,
+                "kind": 47
+              },
+              "A_shadow": 128,
+              "C_map": {
+                "address": 598016,
+                "kind": 47
+              },
+              "C_shadow": 201,
+              "E_map": {
+                "address": 1040384,
+                "kind": 47
+              },
+              "P": 2,
+              "PC": 33470,
+              "PC_map": {
+                "address": 1032894,
+                "kind": 47
+              },
+              "SP": 252,
+              "X": 0,
+              "Y": 0,
+              "action": 1,
+              "area": 5,
+              "body": [
+                120,
+                184,
+                132,
+                208
+              ],
+              "body_world": [
+                435,
+                184,
+                447,
+                208
+              ],
+              "cached_x": 440,
+              "commit": 233,
+              "delta": 3,
+              "engine": 8,
+              "entry_commit": 232,
+              "facing": 255,
+              "floor_components": {
+                "native_high": true,
+                "native_y": true,
+                "source_foot": true
+              },
+              "foot": 208,
+              "frame": 1442,
+              "gap_avatar_left": -1,
+              "gap_avatar_right": -47,
+              "gap_native_left": 1,
+              "gap_native_right": -45,
+              "ground": 2,
+              "hp": 5,
+              "last_source_y": 128,
+              "level": 0,
+              "lives": 2,
+              "lock": 0,
+              "mode": 1,
+              "nativeInput": 1,
+              "native_foot": 208,
+              "native_status": 1,
+              "old_native_x": 432,
+              "origin": 77,
+              "original_walk_floor": true,
+              "phase": 233,
+              "pipe_tiles": [
+                18,
+                19,
+                20,
+                21
+              ],
+              "pose": 8,
+              "prior_foot": 209,
+              "projection_width": 40,
+              "query_raw": 0,
+              "query_x": 432,
+              "query_y": 200,
+              "readpoint": "Main82D9-return-82be",
+              "requested_pad": 1,
+              "return_count": 436,
+              "scroll": 315,
+              "source_before": 232,
+              "source_changed": true,
+              "source_material": 1,
+              "source_pad": 1,
+              "source_phase": 0,
+              "source_x": 441,
+              "source_y": 128,
+              "source_y_raw": 128,
+              "surface": 208,
+              "sword": 0,
+              "wall_timer": 0,
+              "world": 0,
+              "x": 433,
+              "y": 176,
+              "y_high": 1
+            },
+            "stop": {
+              "A": 0,
+              "A_map": {
+                "address": 0,
+                "kind": 47
+              },
+              "A_shadow": 128,
+              "C_map": {
+                "address": 598016,
+                "kind": 47
+              },
+              "C_shadow": 201,
+              "E_map": {
+                "address": 1040384,
+                "kind": 47
+              },
+              "P": 2,
+              "PC": 33470,
+              "PC_map": {
+                "address": 1032894,
+                "kind": 47
+              },
+              "SP": 252,
+              "X": 0,
+              "Y": 0,
+              "action": 1,
+              "area": 5,
+              "body": [
+                120,
+                184,
+                132,
+                208
+              ],
+              "body_world": [
+                435,
+                184,
+                447,
+                208
+              ],
+              "cached_x": 440,
+              "commit": 297,
+              "delta": 3,
+              "engine": 8,
+              "entry_commit": 296,
+              "facing": 255,
+              "floor_components": {
+                "native_high": true,
+                "native_y": true,
+                "source_foot": true
+              },
+              "foot": 208,
+              "frame": 1538,
+              "gap_avatar_left": -1,
+              "gap_avatar_right": -47,
+              "gap_native_left": 1,
+              "gap_native_right": -45,
+              "ground": 2,
+              "hp": 5,
+              "last_source_y": 128,
+              "level": 0,
+              "lives": 2,
+              "lock": 0,
+              "mode": 1,
+              "nativeInput": 1,
+              "native_foot": 208,
+              "native_status": 1,
+              "old_native_x": 433,
+              "origin": 77,
+              "original_walk_floor": true,
+              "phase": 41,
+              "pipe_tiles": [
+                18,
+                19,
+                20,
+                21
+              ],
+              "pose": 8,
+              "prior_foot": 209,
+              "projection_width": 40,
+              "query_raw": 0,
+              "query_x": 432,
+              "query_y": 200,
+              "readpoint": "Main82D9-return-82be",
+              "requested_pad": 1,
+              "return_count": 500,
+              "scroll": 315,
+              "source_before": 296,
+              "source_changed": true,
+              "source_material": 1,
+              "source_pad": 1,
+              "source_phase": 0,
+              "source_x": 441,
+              "source_y": 128,
+              "source_y_raw": 128,
+              "surface": 208,
+              "sword": 0,
+              "wall_timer": 0,
+              "world": 0,
+              "x": 433,
+              "y": 176,
+              "y_high": 1
+            },
+            "updates": 84,
+            "stable_commits": 64,
+            "gap_native": 1,
+            "close": true
+          },
+          "right_face": {
+            "start": {
+              "A": 0,
+              "A_map": {
+                "address": 0,
+                "kind": 47
+              },
+              "A_shadow": 128,
+              "C_map": {
+                "address": 598016,
+                "kind": 47
+              },
+              "C_shadow": 201,
+              "E_map": {
+                "address": 1040384,
+                "kind": 47
+              },
+              "P": 2,
+              "PC": 33470,
+              "PC_map": {
+                "address": 1032894,
+                "kind": 47
+              },
+              "SP": 252,
+              "X": 0,
+              "Y": 0,
+              "action": 0,
+              "area": 5,
+              "body": [
+                109,
+                184,
+                121,
+                208
+              ],
+              "body_world": [
+                525,
+                184,
+                537,
+                208
+              ],
+              "cached_x": 531,
+              "commit": 653,
+              "delta": 3,
+              "engine": 8,
+              "entry_commit": 652,
+              "facing": 255,
+              "floor_components": {
+                "native_high": true,
+                "native_y": true,
+                "source_foot": true
+              },
+              "foot": 208,
+              "frame": 2081,
+              "gap_avatar_left": -91,
+              "gap_avatar_right": 43,
+              "gap_native_left": -89,
+              "gap_native_right": 45,
+              "ground": 0,
+              "hp": 5,
+              "last_source_y": 128,
+              "level": 0,
+              "lives": 2,
+              "lock": 0,
+              "mode": 0,
+              "nativeInput": 2,
+              "native_foot": 208,
+              "native_status": 1,
+              "old_native_x": 523,
+              "origin": 77,
+              "original_walk_floor": true,
+              "phase": 141,
+              "pipe_tiles": [
+                18,
+                19,
+                20,
+                21
+              ],
+              "pose": 15,
+              "prior_foot": 208,
+              "projection_width": 16,
+              "query_raw": 0,
+              "query_x": 520,
+              "query_y": 207,
+              "readpoint": "Main82D9-return-82be",
+              "requested_pad": 2,
+              "return_count": 856,
+              "scroll": 416,
+              "source_before": 652,
+              "source_changed": true,
+              "source_material": 1,
+              "source_pad": 0,
+              "source_phase": 0,
+              "source_x": 531,
+              "source_y": 128,
+              "source_y_raw": 128,
+              "surface": 208,
+              "sword": 0,
+              "wall_timer": 0,
+              "world": 0,
+              "x": 523,
+              "y": 176,
+              "y_high": 1
+            },
+            "best": {
+              "A": 0,
+              "A_map": {
+                "address": 0,
+                "kind": 47
+              },
+              "A_shadow": 128,
+              "C_map": {
+                "address": 598016,
+                "kind": 47
+              },
+              "C_shadow": 201,
+              "E_map": {
+                "address": 1040384,
+                "kind": 47
+              },
+              "P": 2,
+              "PC": 33470,
+              "PC_map": {
+                "address": 1032894,
+                "kind": 47
+              },
+              "SP": 252,
+              "X": 0,
+              "Y": 0,
+              "action": 1,
+              "area": 5,
+              "body": [
+                64,
+                184,
+                76,
+                208
+              ],
+              "body_world": [
+                481,
+                184,
+                493,
+                208
+              ],
+              "cached_x": 494,
+              "commit": 721,
+              "delta": 3,
+              "engine": 8,
+              "entry_commit": 720,
+              "facing": 0,
+              "floor_components": {
+                "native_high": true,
+                "native_y": true,
+                "source_foot": true
+              },
+              "foot": 208,
+              "frame": 2183,
+              "gap_avatar_left": -47,
+              "gap_avatar_right": -1,
+              "gap_native_left": -45,
+              "gap_native_right": 1,
+              "ground": 2,
+              "hp": 5,
+              "last_source_y": 128,
+              "level": 0,
+              "lives": 2,
+              "lock": 0,
+              "mode": 1,
+              "nativeInput": 2,
+              "native_foot": 208,
+              "native_status": 1,
+              "old_native_x": 486,
+              "origin": 77,
+              "original_walk_floor": true,
+              "phase": 209,
+              "pipe_tiles": [
+                18,
+                19,
+                20,
+                21
+              ],
+              "pose": 8,
+              "prior_foot": 209,
+              "projection_width": 40,
+              "query_raw": 0,
+              "query_x": 480,
+              "query_y": 200,
+              "readpoint": "Main82D9-return-82be",
+              "requested_pad": 2,
+              "return_count": 924,
+              "scroll": 417,
+              "source_before": 720,
+              "source_changed": true,
+              "source_material": 1,
+              "source_pad": 2,
+              "source_phase": 0,
+              "source_x": 487,
+              "source_y": 128,
+              "source_y_raw": 128,
+              "surface": 208,
+              "sword": 0,
+              "wall_timer": 0,
+              "world": 0,
+              "x": 479,
+              "y": 176,
+              "y_high": 1
+            },
+            "stop": {
+              "A": 0,
+              "A_map": {
+                "address": 0,
+                "kind": 47
+              },
+              "A_shadow": 128,
+              "C_map": {
+                "address": 598016,
+                "kind": 47
+              },
+              "C_shadow": 201,
+              "E_map": {
+                "address": 1040384,
+                "kind": 47
+              },
+              "P": 2,
+              "PC": 33470,
+              "PC_map": {
+                "address": 1032894,
+                "kind": 47
+              },
+              "SP": 252,
+              "X": 0,
+              "Y": 0,
+              "action": 1,
+              "area": 5,
+              "body": [
+                64,
+                184,
+                76,
+                208
+              ],
+              "body_world": [
+                481,
+                184,
+                493,
+                208
+              ],
+              "cached_x": 494,
+              "commit": 785,
+              "delta": 3,
+              "engine": 8,
+              "entry_commit": 784,
+              "facing": 0,
+              "floor_components": {
+                "native_high": true,
+                "native_y": true,
+                "source_foot": true
+              },
+              "foot": 208,
+              "frame": 2279,
+              "gap_avatar_left": -47,
+              "gap_avatar_right": -1,
+              "gap_native_left": -45,
+              "gap_native_right": 1,
+              "ground": 2,
+              "hp": 5,
+              "last_source_y": 128,
+              "level": 0,
+              "lives": 2,
+              "lock": 0,
+              "mode": 1,
+              "nativeInput": 2,
+              "native_foot": 208,
+              "native_status": 1,
+              "old_native_x": 479,
+              "origin": 77,
+              "original_walk_floor": true,
+              "phase": 17,
+              "pipe_tiles": [
+                18,
+                19,
+                20,
+                21
+              ],
+              "pose": 8,
+              "prior_foot": 209,
+              "projection_width": 40,
+              "query_raw": 0,
+              "query_x": 480,
+              "query_y": 200,
+              "readpoint": "Main82D9-return-82be",
+              "requested_pad": 2,
+              "return_count": 988,
+              "scroll": 417,
+              "source_before": 784,
+              "source_changed": true,
+              "source_material": 1,
+              "source_pad": 2,
+              "source_phase": 0,
+              "source_x": 487,
+              "source_y": 128,
+              "source_y_raw": 128,
+              "surface": 208,
+              "sword": 0,
+              "wall_timer": 0,
+              "world": 0,
+              "x": 479,
+              "y": 176,
+              "y_high": 1
+            },
+            "updates": 133,
+            "stable_commits": 64,
+            "gap_native": 1,
+            "close": true
+          }
+        },
+        "walk_readpoint": {
+          "completed": [
+            {
+              "A": 0,
+              "A_map": {
+                "address": 0,
+                "kind": 47
+              },
+              "A_shadow": 128,
+              "C_map": {
+                "address": 598016,
+                "kind": 47
+              },
+              "C_shadow": 201,
+              "E_map": {
+                "address": 1040384,
+                "kind": 47
+              },
+              "P": 2,
+              "PC": 33488,
+              "PC_map": {
+                "address": 1032912,
+                "kind": 47
+              },
+              "SP": 252,
+              "X": 0,
+              "Y": 1,
+              "action": 1,
+              "area": 5,
+              "body": [
+                64,
+                184,
+                76,
+                208
+              ],
+              "body_world": [
+                481,
+                184,
+                493,
+                208
+              ],
+              "cached_x": 494,
+              "commit": 782,
+              "delta": 3,
+              "engine": 8,
+              "entry_commit": 781,
+              "facing": 0,
+              "floor_components": {
+                "native_high": true,
+                "native_y": true,
+                "source_foot": true
+              },
+              "foot": 208,
+              "frame": 2274,
+              "gap_avatar_left": -47,
+              "gap_avatar_right": -1,
+              "gap_native_left": -45,
+              "gap_native_right": 1,
+              "ground": 2,
+              "hp": 5,
+              "last_source_y": 128,
+              "level": 0,
+              "lives": 2,
+              "lock": 0,
+              "mode": 1,
+              "nativeInput": 2,
+              "native_foot": 208,
+              "native_status": 1,
+              "old_native_x": 479,
+              "origin": 77,
+              "original_walk_floor": true,
+              "phase": 14,
+              "pipe_tiles": [
+                18,
+                19,
+                20,
+                21
+              ],
+              "pose": 8,
+              "prior_foot": 209,
+              "projection_width": 40,
+              "query_raw": 0,
+              "query_x": 480,
+              "query_y": 200,
+              "readpoint": "Main82D9-return-82d0",
+              "requested_pad": 2,
+              "return_count": 985,
+              "scroll": 417,
+              "source_before": 781,
+              "source_changed": true,
+              "source_material": 1,
+              "source_pad": 2,
+              "source_phase": 0,
+              "source_x": 487,
+              "source_y": 128,
+              "source_y_raw": 128,
+              "surface": 208,
+              "sword": 0,
+              "wall_timer": 0,
+              "world": 0,
+              "x": 479,
+              "y": 176,
+              "y_high": 1
+            },
+            {
+              "A": 0,
+              "A_map": {
+                "address": 0,
+                "kind": 47
+              },
+              "A_shadow": 128,
+              "C_map": {
+                "address": 598016,
+                "kind": 47
+              },
+              "C_shadow": 201,
+              "E_map": {
+                "address": 1040384,
+                "kind": 47
+              },
+              "P": 2,
+              "PC": 33470,
+              "PC_map": {
+                "address": 1032894,
+                "kind": 47
+              },
+              "SP": 252,
+              "X": 0,
+              "Y": 0,
+              "action": 1,
+              "area": 5,
+              "body": [
+                64,
+                184,
+                76,
+                208
+              ],
+              "body_world": [
+                481,
+                184,
+                493,
+                208
+              ],
+              "cached_x": 494,
+              "commit": 783,
+              "delta": 3,
+              "engine": 8,
+              "entry_commit": 782,
+              "facing": 0,
+              "floor_components": {
+                "native_high": true,
+                "native_y": true,
+                "source_foot": true
+              },
+              "foot": 208,
+              "frame": 2276,
+              "gap_avatar_left": -47,
+              "gap_avatar_right": -1,
+              "gap_native_left": -45,
+              "gap_native_right": 1,
+              "ground": 2,
+              "hp": 5,
+              "last_source_y": 128,
+              "level": 0,
+              "lives": 2,
+              "lock": 0,
+              "mode": 1,
+              "nativeInput": 2,
+              "native_foot": 208,
+              "native_status": 1,
+              "old_native_x": 479,
+              "origin": 77,
+              "original_walk_floor": true,
+              "phase": 15,
+              "pipe_tiles": [
+                18,
+                19,
+                20,
+                21
+              ],
+              "pose": 8,
+              "prior_foot": 209,
+              "projection_width": 40,
+              "query_raw": 0,
+              "query_x": 480,
+              "query_y": 200,
+              "readpoint": "Main82D9-return-82be",
+              "requested_pad": 2,
+              "return_count": 986,
+              "scroll": 417,
+              "source_before": 782,
+              "source_changed": true,
+              "source_material": 1,
+              "source_pad": 2,
+              "source_phase": 0,
+              "source_x": 487,
+              "source_y": 128,
+              "source_y_raw": 128,
+              "surface": 208,
+              "sword": 0,
+              "wall_timer": 0,
+              "world": 0,
+              "x": 479,
+              "y": 176,
+              "y_high": 1
+            },
+            {
+              "A": 0,
+              "A_map": {
+                "address": 0,
+                "kind": 47
+              },
+              "A_shadow": 128,
+              "C_map": {
+                "address": 598016,
+                "kind": 47
+              },
+              "C_shadow": 201,
+              "E_map": {
+                "address": 1040384,
+                "kind": 47
+              },
+              "P": 2,
+              "PC": 33488,
+              "PC_map": {
+                "address": 1032912,
+                "kind": 47
+              },
+              "SP": 252,
+              "X": 255,
+              "Y": 0,
+              "action": 1,
+              "area": 5,
+              "body": [
+                64,
+                184,
+                76,
+                208
+              ],
+              "body_world": [
+                481,
+                184,
+                493,
+                208
+              ],
+              "cached_x": 494,
+              "commit": 784,
+              "delta": 3,
+              "engine": 8,
+              "entry_commit": 783,
+              "facing": 0,
+              "floor_components": {
+                "native_high": true,
+                "native_y": true,
+                "source_foot": true
+              },
+              "foot": 208,
+              "frame": 2277,
+              "gap_avatar_left": -47,
+              "gap_avatar_right": -1,
+              "gap_native_left": -45,
+              "gap_native_right": 1,
+              "ground": 2,
+              "hp": 5,
+              "last_source_y": 128,
+              "level": 0,
+              "lives": 2,
+              "lock": 0,
+              "mode": 1,
+              "nativeInput": 2,
+              "native_foot": 208,
+              "native_status": 1,
+              "old_native_x": 479,
+              "origin": 77,
+              "original_walk_floor": true,
+              "phase": 16,
+              "pipe_tiles": [
+                18,
+                19,
+                20,
+                21
+              ],
+              "pose": 8,
+              "prior_foot": 209,
+              "projection_width": 40,
+              "query_raw": 0,
+              "query_x": 480,
+              "query_y": 200,
+              "readpoint": "Main82D9-return-82d0",
+              "requested_pad": 2,
+              "return_count": 987,
+              "scroll": 417,
+              "source_before": 783,
+              "source_changed": true,
+              "source_material": 1,
+              "source_pad": 2,
+              "source_phase": 0,
+              "source_x": 487,
+              "source_y": 128,
+              "source_y_raw": 128,
+              "surface": 208,
+              "sword": 0,
+              "wall_timer": 0,
+              "world": 0,
+              "x": 479,
+              "y": 176,
+              "y_high": 1
+            },
+            {
+              "A": 0,
+              "A_map": {
+                "address": 0,
+                "kind": 47
+              },
+              "A_shadow": 128,
+              "C_map": {
+                "address": 598016,
+                "kind": 47
+              },
+              "C_shadow": 201,
+              "E_map": {
+                "address": 1040384,
+                "kind": 47
+              },
+              "P": 2,
+              "PC": 33470,
+              "PC_map": {
+                "address": 1032894,
+                "kind": 47
+              },
+              "SP": 252,
+              "X": 0,
+              "Y": 0,
+              "action": 1,
+              "area": 5,
+              "body": [
+                64,
+                184,
+                76,
+                208
+              ],
+              "body_world": [
+                481,
+                184,
+                493,
+                208
+              ],
+              "cached_x": 494,
+              "commit": 785,
+              "delta": 3,
+              "engine": 8,
+              "entry_commit": 784,
+              "facing": 0,
+              "floor_components": {
+                "native_high": true,
+                "native_y": true,
+                "source_foot": true
+              },
+              "foot": 208,
+              "frame": 2279,
+              "gap_avatar_left": -47,
+              "gap_avatar_right": -1,
+              "gap_native_left": -45,
+              "gap_native_right": 1,
+              "ground": 2,
+              "hp": 5,
+              "last_source_y": 128,
+              "level": 0,
+              "lives": 2,
+              "lock": 0,
+              "mode": 1,
+              "nativeInput": 2,
+              "native_foot": 208,
+              "native_status": 1,
+              "old_native_x": 479,
+              "origin": 77,
+              "original_walk_floor": true,
+              "phase": 17,
+              "pipe_tiles": [
+                18,
+                19,
+                20,
+                21
+              ],
+              "pose": 8,
+              "prior_foot": 209,
+              "projection_width": 40,
+              "query_raw": 0,
+              "query_x": 480,
+              "query_y": 200,
+              "readpoint": "Main82D9-return-82be",
+              "requested_pad": 2,
+              "return_count": 988,
+              "scroll": 417,
+              "source_before": 784,
+              "source_changed": true,
+              "source_material": 1,
+              "source_pad": 2,
+              "source_phase": 0,
+              "source_x": 487,
+              "source_y": 128,
+              "source_y_raw": 128,
+              "surface": 208,
+              "sword": 0,
+              "wall_timer": 0,
+              "world": 0,
+              "x": 479,
+              "y": 176,
+              "y_high": 1
+            }
+          ],
+          "completed_sampler": true,
+          "returns": 988,
+          "scope": "Read-only endFrame failure versus stack-matched complete native Main returns",
+          "source_commit_filtered": true
+        },
+        "completed_Main": null,
+        "receipt_SHA256": "1f117747d476f455a15869f1f60f9669b4fe64bbf0e9c89606a3e843b5cace0f"
+      },
+      {
+        "test": "fourth-unarmed",
+        "ROM_sha256": "b96c8832f0565e52fb11c137d6ff07072ffca289979ce8a599ca1ac3f22f091f",
+        "passed": true,
+        "reason": "Climbed all four pipes, walked off the fourth and climbed it from the right",
+        "terminal": {
+          "action": 0,
+          "area": 5,
+          "body": [
+            62,
+            120,
+            74,
+            144
+          ],
+          "body_world": [
+            932,
+            120,
+            944,
+            144
+          ],
+          "cached_x": 938,
+          "commit": 2488,
+          "engine": 8,
+          "facing": 0,
+          "foot": 144,
+          "frame": 4871,
+          "ground": 0,
+          "hp": 4,
+          "level": 0,
+          "lives": 2,
+          "lock": 0,
+          "mode": 0,
+          "nativeInput": 0,
+          "native_avatar_gap": -498,
+          "native_body_gap": -496,
+          "native_status": 1,
+          "old_native_x": 930,
+          "phase": 184,
+          "pose": 15,
+          "projection_width": 16,
+          "query_raw": 17,
+          "query_x": 936,
+          "query_y": 144,
+          "rendered": {
+            "draw_commit": 2485,
+            "gap": -508,
+            "hidden_parts": 0,
+            "physical": 4871,
+            "pose": 15,
+            "visible_parts": 5,
+            "world_anchor": 938,
+            "world_bounds": [
+              940,
+              104,
+              955,
+              151
+            ]
+          },
+          "requested_pad": 0,
+          "scroll": 870,
+          "source_pad": 0,
+          "source_x": 938,
+          "source_y": 65,
+          "sword": 0,
+          "wall_timer": 0,
+          "world": 0,
+          "x": 930,
+          "y": 112,
+          "y_high": 1
+        },
+        "initial": {
+          "action": 0,
+          "area": 5,
+          "commit": 0,
+          "engine": 8,
+          "facing": 255,
+          "foot": 65312,
+          "frame": 1074,
+          "ground": 0,
+          "hp": 5,
+          "level": 0,
+          "lives": 2,
+          "lock": 0,
+          "mode": 0,
+          "nativeInput": 0,
+          "phase": 0,
+          "pose": 0,
+          "scroll": 0,
+          "world": 0,
+          "x": 40,
+          "y": 176,
+          "y_high": 1
+        },
+        "walk": {},
+        "walk_readpoint": null,
+        "completed_Main": null,
+        "receipt_SHA256": "9854183aaa640ee9cce499a262c03febef873f4f1225db5c4c83ee8021ddc740"
+      },
+      {
+        "test": "floating-brick-right",
+        "ROM_sha256": "b96c8832f0565e52fb11c137d6ff07072ffca289979ce8a599ca1ac3f22f091f",
+        "passed": true,
+        "reason": "Climbed the exposed brick and held exact support for25 complete native updates",
+        "terminal": {
+          "action": 0,
+          "area": 5,
+          "body": [
+            97,
+            120,
+            109,
+            144
+          ],
+          "body_world": [
+            1246,
+            120,
+            1258,
+            144
+          ],
+          "cached_x": 1252,
+          "commit": 2722,
+          "engine": 8,
+          "facing": 255,
+          "foot": 144,
+          "frame": 5273,
+          "ground": 0,
+          "hp": 4,
+          "level": 0,
+          "lives": 2,
+          "lock": 0,
+          "mode": 0,
+          "nativeInput": 0,
+          "native_avatar_gap": -812,
+          "native_body_gap": -810,
+          "native_status": 1,
+          "old_native_x": 1244,
+          "phase": 162,
+          "pose": 15,
+          "projection_width": 16,
+          "query_raw": 0,
+          "query_x": 1256,
+          "query_y": 143,
+          "rendered": {
+            "draw_commit": 2719,
+            "gap": -810,
+            "hidden_parts": 0,
+            "physical": 5273,
+            "pose": 15,
+            "visible_parts": 5,
+            "world_anchor": 1252,
+            "world_bounds": [
+              1242,
+              104,
+              1257,
+              151
+            ]
+          },
+          "requested_pad": 0,
+          "scroll": 1149,
+          "source_pad": 0,
+          "source_x": 1252,
+          "source_y": 66,
+          "sword": 0,
+          "wall_timer": 0,
+          "world": 0,
+          "x": 1244,
+          "y": 112,
+          "y_high": 1
+        },
+        "initial": {
+          "action": 0,
+          "area": 5,
+          "commit": 0,
+          "engine": 8,
+          "facing": 255,
+          "foot": 65312,
+          "frame": 1074,
+          "ground": 0,
+          "hp": 5,
+          "level": 0,
+          "lives": 2,
+          "lock": 0,
+          "mode": 0,
+          "nativeInput": 0,
+          "phase": 0,
+          "pose": 0,
+          "scroll": 0,
+          "world": 0,
+          "x": 40,
+          "y": 176,
+          "y_high": 1
+        },
+        "walk": {},
+        "walk_readpoint": null,
+        "completed_Main": {
+          "exact_support": true,
+          "first": {
+            "action": 0,
+            "area": 5,
+            "commit": 2698,
+            "engine": 8,
+            "facing": 255,
+            "foot": 144,
+            "frame": 5235,
+            "ground": 0,
+            "hp": 4,
+            "level": 0,
+            "lives": 2,
+            "lock": 0,
+            "mode": 0,
+            "nativeInput": 0,
+            "phase": 138,
+            "pose": 15,
+            "scroll": 1149,
+            "world": 0,
+            "x": 1244,
+            "y": 112,
+            "y_high": 1
+          },
+          "last": {
+            "action": 0,
+            "area": 5,
+            "body": [
+              97,
+              120,
+              109,
+              144
+            ],
+            "body_world": [
+              1246,
+              120,
+              1258,
+              144
+            ],
+            "cached_x": 1252,
+            "commit": 2722,
+            "engine": 8,
+            "facing": 255,
+            "foot": 144,
+            "frame": 5273,
+            "ground": 0,
+            "hp": 4,
+            "level": 0,
+            "lives": 2,
+            "lock": 0,
+            "mode": 0,
+            "nativeInput": 0,
+            "native_avatar_gap": -812,
+            "native_body_gap": -810,
+            "native_status": 1,
+            "old_native_x": 1244,
+            "phase": 162,
+            "pose": 15,
+            "projection_width": 16,
+            "query_raw": 0,
+            "query_x": 1256,
+            "query_y": 143,
+            "rendered": {
+              "draw_commit": 2719,
+              "gap": -810,
+              "hidden_parts": 0,
+              "physical": 5273,
+              "pose": 15,
+              "visible_parts": 5,
+              "world_anchor": 1252,
+              "world_bounds": [
+                1242,
+                104,
+                1257,
+                151
+              ]
+            },
+            "requested_pad": 0,
+            "scroll": 1149,
+            "source_pad": 0,
+            "source_x": 1252,
+            "source_y": 66,
+            "sword": 0,
+            "wall_timer": 0,
+            "world": 0,
+            "x": 1244,
+            "y": 112,
+            "y_high": 1
+          },
+          "readpoint": "Fixed126 Main82D9 return82BE/82D0, mappedPC andSP matched",
+          "returns": 25,
+          "source_commit_first": 2698
+        },
+        "receipt_SHA256": "dfd8889ca4bc39166219cfbe091d2763d80463f4426cb7686985351daa10fdc9"
+      },
+      {
+        "test": "floating-brick-left",
+        "ROM_sha256": "b96c8832f0565e52fb11c137d6ff07072ffca289979ce8a599ca1ac3f22f091f",
+        "passed": true,
+        "reason": "Climbed the exposed brick and held exact support for25 complete native updates",
+        "terminal": {
+          "action": 0,
+          "area": 5,
+          "body": [
+            36,
+            120,
+            48,
+            144
+          ],
+          "body_world": [
+            1262,
+            120,
+            1274,
+            144
+          ],
+          "cached_x": 1268,
+          "commit": 2702,
+          "engine": 8,
+          "facing": 0,
+          "foot": 144,
+          "frame": 5223,
+          "ground": 0,
+          "hp": 4,
+          "level": 0,
+          "lives": 2,
+          "lock": 0,
+          "mode": 0,
+          "nativeInput": 0,
+          "native_avatar_gap": -828,
+          "native_body_gap": -826,
+          "native_status": 1,
+          "old_native_x": 1260,
+          "phase": 142,
+          "pose": 15,
+          "projection_width": 16,
+          "query_raw": 0,
+          "query_x": 1256,
+          "query_y": 143,
+          "rendered": {
+            "draw_commit": 2699,
+            "gap": -838,
+            "hidden_parts": 0,
+            "physical": 5223,
+            "pose": 15,
+            "visible_parts": 5,
+            "world_anchor": 1268,
+            "world_bounds": [
+              1270,
+              104,
+              1285,
+              151
+            ]
+          },
+          "requested_pad": 0,
+          "scroll": 1226,
+          "source_pad": 0,
+          "source_x": 1268,
+          "source_y": 65,
+          "sword": 0,
+          "wall_timer": 0,
+          "world": 0,
+          "x": 1260,
+          "y": 112,
+          "y_high": 1
+        },
+        "initial": {
+          "action": 0,
+          "area": 5,
+          "commit": 0,
+          "engine": 8,
+          "facing": 255,
+          "foot": 65312,
+          "frame": 1074,
+          "ground": 0,
+          "hp": 5,
+          "level": 0,
+          "lives": 2,
+          "lock": 0,
+          "mode": 0,
+          "nativeInput": 0,
+          "phase": 0,
+          "pose": 0,
+          "scroll": 0,
+          "world": 0,
+          "x": 40,
+          "y": 176,
+          "y_high": 1
+        },
+        "walk": {},
+        "walk_readpoint": null,
+        "completed_Main": {
+          "exact_support": true,
+          "first": {
+            "action": 0,
+            "area": 5,
+            "commit": 2678,
+            "engine": 8,
+            "facing": 0,
+            "foot": 144,
+            "frame": 5187,
+            "ground": 0,
+            "hp": 4,
+            "level": 0,
+            "lives": 2,
+            "lock": 0,
+            "mode": 0,
+            "nativeInput": 0,
+            "phase": 118,
+            "pose": 15,
+            "scroll": 1226,
+            "world": 0,
+            "x": 1260,
+            "y": 112,
+            "y_high": 1
+          },
+          "last": {
+            "action": 0,
+            "area": 5,
+            "body": [
+              36,
+              120,
+              48,
+              144
+            ],
+            "body_world": [
+              1262,
+              120,
+              1274,
+              144
+            ],
+            "cached_x": 1268,
+            "commit": 2702,
+            "engine": 8,
+            "facing": 0,
+            "foot": 144,
+            "frame": 5223,
+            "ground": 0,
+            "hp": 4,
+            "level": 0,
+            "lives": 2,
+            "lock": 0,
+            "mode": 0,
+            "nativeInput": 0,
+            "native_avatar_gap": -828,
+            "native_body_gap": -826,
+            "native_status": 1,
+            "old_native_x": 1260,
+            "phase": 142,
+            "pose": 15,
+            "projection_width": 16,
+            "query_raw": 0,
+            "query_x": 1256,
+            "query_y": 143,
+            "rendered": {
+              "draw_commit": 2699,
+              "gap": -838,
+              "hidden_parts": 0,
+              "physical": 5223,
+              "pose": 15,
+              "visible_parts": 5,
+              "world_anchor": 1268,
+              "world_bounds": [
+                1270,
+                104,
+                1285,
+                151
+              ]
+            },
+            "requested_pad": 0,
+            "scroll": 1226,
+            "source_pad": 0,
+            "source_x": 1268,
+            "source_y": 65,
+            "sword": 0,
+            "wall_timer": 0,
+            "world": 0,
+            "x": 1260,
+            "y": 112,
+            "y_high": 1
+          },
+          "readpoint": "Fixed126 Main82D9 return82BE/82D0, mappedPC andSP matched",
+          "returns": 25,
+          "source_commit_first": 2678
+        },
+        "receipt_SHA256": "ade81abacc3e230e5b3a1305cf2427a8137c4b2c87923eb29e4a17e0cc8328f8"
+      }
+    ],
+    "occupied_pairs": [
+      {
+        "passed": true,
+        "reason": "Natural first Goomba cadence",
+        "character": "BASS",
+        "phases": [
+          {
+            "after": {
+              "cycle": 0,
+              "enemies": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "engine": 8,
+              "frame": 432,
+              "lives": 2,
+              "power": 0,
+              "raw": 9,
+              "skipped": 53,
+              "ticks": 48,
+              "x": 194,
+              "y": 176
+            },
+            "before": {
+              "cycle": 0,
+              "enemies": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "engine": 8,
+              "frame": 384,
+              "lives": 2,
+              "power": 0,
+              "raw": 9,
+              "skipped": 37,
+              "ticks": 0,
+              "x": 192,
+              "y": 176
+            },
+            "closestGoomba": 118,
+            "goomba": 336,
+            "name": "first Goomba visible"
+          }
+        ],
+        "terminal": {
+          "cycle": 0,
+          "enemies": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "engine": 8,
+          "frame": 433,
+          "lives": 2,
+          "power": 0,
+          "raw": 9,
+          "skipped": 53,
+          "ticks": 48,
+          "x": 194,
+          "y": 176
+        },
+        "draw_returns": 32,
+        "measured_Main": 48,
+        "inclusive_video_frames": 49,
+        "Main_return_histogram": {
+          "0": 16,
+          "1": 18,
+          "2": 15
+        },
+        "native_lag_NMI": 16,
+        "inclusive_Main_costs": {
+          "idle": {
+            "calls": 48,
+            "cycles": 1139929,
+            "maximum": 30613
+          },
+          "right": {
+            "calls": 0,
+            "cycles": 0,
+            "maximum": 0
+          }
+        },
+        "no_controller_read_frames": 17,
+        "version": "installed",
+        "ROM": "61357f1e5ba59f6ec2fe34ebb1e4d0e59d774bd4966971826104bd562a6d9dab",
+        "receipt_SHA256": "b024656651326d40c32857449fe05e81067f8dcaac25b1dae9dbdb40be98c40d"
+      },
+      {
+        "passed": true,
+        "reason": "Natural first Goomba cadence",
+        "character": "DONKEY KONG",
+        "phases": [
+          {
+            "after": {
+              "cycle": 0,
+              "enemies": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "engine": 8,
+              "frame": 505,
+              "lives": 2,
+              "power": 0,
+              "raw": 28,
+              "skipped": 21,
+              "ticks": 48,
+              "x": 225,
+              "y": 176
+            },
+            "before": {
+              "cycle": 0,
+              "enemies": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "engine": 8,
+              "frame": 456,
+              "lives": 2,
+              "power": 0,
+              "raw": 28,
+              "skipped": 17,
+              "ticks": 0,
+              "x": 195,
+              "y": 176
+            },
+            "closestGoomba": 89,
+            "goomba": 338,
+            "name": "first Goomba visible"
+          }
+        ],
+        "terminal": {
+          "cycle": 0,
+          "enemies": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "engine": 8,
+          "frame": 506,
+          "lives": 2,
+          "power": 0,
+          "raw": 28,
+          "skipped": 21,
+          "ticks": 48,
+          "x": 225,
+          "y": 176
+        },
+        "draw_returns": 46,
+        "measured_Main": 48,
+        "inclusive_video_frames": 50,
+        "Main_return_histogram": {
+          "0": 4,
+          "1": 44,
+          "2": 2
+        },
+        "native_lag_NMI": 4,
+        "inclusive_Main_costs": {
+          "idle": {
+            "calls": 48,
+            "cycles": 1247630,
+            "maximum": 30283
+          },
+          "right": {
+            "calls": 0,
+            "cycles": 0,
+            "maximum": 0
+          }
+        },
+        "no_controller_read_frames": 4,
+        "version": "installed",
+        "ROM": "61357f1e5ba59f6ec2fe34ebb1e4d0e59d774bd4966971826104bd562a6d9dab",
+        "receipt_SHA256": "9ee36f8ef482f5de56619d6369d242f2bdcddd136396512d734427a523553381"
+      },
+      {
+        "passed": true,
+        "reason": "Natural first Goomba cadence",
+        "character": "MINI MARIO",
+        "phases": [
+          {
+            "after": {
+              "cycle": 8,
+              "enemies": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "engine": 8,
+              "frame": 557,
+              "lives": 2,
+              "power": 0,
+              "raw": 41,
+              "skipped": 20,
+              "ticks": 48,
+              "x": 166,
+              "y": 176
+            },
+            "before": {
+              "cycle": 8,
+              "enemies": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "engine": 8,
+              "frame": 510,
+              "lives": 2,
+              "power": 0,
+              "raw": 41,
+              "skipped": 20,
+              "ticks": 0,
+              "x": 159,
+              "y": 176
+            },
+            "closestGoomba": 144,
+            "goomba": 334,
+            "name": "first Goomba visible"
+          }
+        ],
+        "terminal": {
+          "cycle": 8,
+          "enemies": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "engine": 8,
+          "frame": 558,
+          "lives": 2,
+          "power": 0,
+          "raw": 41,
+          "skipped": 20,
+          "ticks": 48,
+          "x": 166,
+          "y": 176
+        },
+        "draw_returns": 48,
+        "measured_Main": 48,
+        "inclusive_video_frames": 48,
+        "Main_return_histogram": {
+          "1": 48
+        },
+        "native_lag_NMI": 0,
+        "inclusive_Main_costs": {
+          "idle": {
+            "calls": 48,
+            "cycles": 775227,
+            "maximum": 16921
+          },
+          "right": {
+            "calls": 0,
+            "cycles": 0,
+            "maximum": 0
+          }
+        },
+        "no_controller_read_frames": 0,
+        "version": "installed",
+        "ROM": "61357f1e5ba59f6ec2fe34ebb1e4d0e59d774bd4966971826104bd562a6d9dab",
+        "receipt_SHA256": "c4a6c437af85d9ca76da992adccb42d0709204486edad95a2543aad78e204012"
+      },
+      {
+        "passed": true,
+        "reason": "Natural first Goomba cadence",
+        "character": "BASS",
+        "phases": [
+          {
+            "after": {
+              "cycle": 0,
+              "enemies": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "engine": 8,
+              "frame": 432,
+              "lives": 2,
+              "power": 0,
+              "raw": 9,
+              "skipped": 51,
+              "ticks": 48,
+              "x": 194,
+              "y": 176
+            },
+            "before": {
+              "cycle": 0,
+              "enemies": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "engine": 8,
+              "frame": 384,
+              "lives": 2,
+              "power": 0,
+              "raw": 9,
+              "skipped": 37,
+              "ticks": 0,
+              "x": 192,
+              "y": 176
+            },
+            "closestGoomba": 118,
+            "goomba": 336,
+            "name": "first Goomba visible"
+          }
+        ],
+        "terminal": {
+          "cycle": 0,
+          "enemies": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "engine": 8,
+          "frame": 433,
+          "lives": 2,
+          "power": 0,
+          "raw": 9,
+          "skipped": 51,
+          "ticks": 48,
+          "x": 194,
+          "y": 176
+        },
+        "draw_returns": 34,
+        "measured_Main": 48,
+        "inclusive_video_frames": 49,
+        "Main_return_histogram": {
+          "0": 16,
+          "1": 18,
+          "2": 15
+        },
+        "native_lag_NMI": 14,
+        "inclusive_Main_costs": {
+          "idle": {
+            "calls": 48,
+            "cycles": 1148465,
+            "maximum": 30565
+          },
+          "right": {
+            "calls": 0,
+            "cycles": 0,
+            "maximum": 0
+          }
+        },
+        "no_controller_read_frames": 15,
+        "version": "trial",
+        "ROM": "b96c8832f0565e52fb11c137d6ff07072ffca289979ce8a599ca1ac3f22f091f",
+        "receipt_SHA256": "72d6c396ec8c26062a4438dd17db8d36788ca0ca4223fc475884308f075cdccb"
+      },
+      {
+        "passed": true,
+        "reason": "Natural first Goomba cadence",
+        "character": "DONKEY KONG",
+        "phases": [
+          {
+            "after": {
+              "cycle": 0,
+              "enemies": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "engine": 8,
+              "frame": 505,
+              "lives": 2,
+              "power": 0,
+              "raw": 28,
+              "skipped": 21,
+              "ticks": 48,
+              "x": 225,
+              "y": 176
+            },
+            "before": {
+              "cycle": 0,
+              "enemies": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "engine": 8,
+              "frame": 456,
+              "lives": 2,
+              "power": 0,
+              "raw": 28,
+              "skipped": 17,
+              "ticks": 0,
+              "x": 195,
+              "y": 176
+            },
+            "closestGoomba": 89,
+            "goomba": 338,
+            "name": "first Goomba visible"
+          }
+        ],
+        "terminal": {
+          "cycle": 0,
+          "enemies": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "engine": 8,
+          "frame": 506,
+          "lives": 2,
+          "power": 0,
+          "raw": 28,
+          "skipped": 21,
+          "ticks": 48,
+          "x": 225,
+          "y": 176
+        },
+        "draw_returns": 46,
+        "measured_Main": 48,
+        "inclusive_video_frames": 50,
+        "Main_return_histogram": {
+          "0": 4,
+          "1": 44,
+          "2": 2
+        },
+        "native_lag_NMI": 4,
+        "inclusive_Main_costs": {
+          "idle": {
+            "calls": 48,
+            "cycles": 1245326,
+            "maximum": 30235
+          },
+          "right": {
+            "calls": 0,
+            "cycles": 0,
+            "maximum": 0
+          }
+        },
+        "no_controller_read_frames": 4,
+        "version": "trial",
+        "ROM": "b96c8832f0565e52fb11c137d6ff07072ffca289979ce8a599ca1ac3f22f091f",
+        "receipt_SHA256": "62f62476349a9976b31e3a940581a0adafe874d94b973f7e54a380a6d6496a08"
+      },
+      {
+        "passed": true,
+        "reason": "Natural first Goomba cadence",
+        "character": "MINI MARIO",
+        "phases": [
+          {
+            "after": {
+              "cycle": 8,
+              "enemies": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "engine": 8,
+              "frame": 557,
+              "lives": 2,
+              "power": 0,
+              "raw": 41,
+              "skipped": 20,
+              "ticks": 48,
+              "x": 166,
+              "y": 176
+            },
+            "before": {
+              "cycle": 8,
+              "enemies": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "engine": 8,
+              "frame": 510,
+              "lives": 2,
+              "power": 0,
+              "raw": 41,
+              "skipped": 20,
+              "ticks": 0,
+              "x": 159,
+              "y": 176
+            },
+            "closestGoomba": 144,
+            "goomba": 334,
+            "name": "first Goomba visible"
+          }
+        ],
+        "terminal": {
+          "cycle": 8,
+          "enemies": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "engine": 8,
+          "frame": 558,
+          "lives": 2,
+          "power": 0,
+          "raw": 41,
+          "skipped": 20,
+          "ticks": 48,
+          "x": 166,
+          "y": 176
+        },
+        "draw_returns": 48,
+        "measured_Main": 48,
+        "inclusive_video_frames": 48,
+        "Main_return_histogram": {
+          "1": 48
+        },
+        "native_lag_NMI": 0,
+        "inclusive_Main_costs": {
+          "idle": {
+            "calls": 48,
+            "cycles": 775227,
+            "maximum": 16921
+          },
+          "right": {
+            "calls": 0,
+            "cycles": 0,
+            "maximum": 0
+          }
+        },
+        "no_controller_read_frames": 0,
+        "version": "trial",
+        "ROM": "b96c8832f0565e52fb11c137d6ff07072ffca289979ce8a599ca1ac3f22f091f",
+        "receipt_SHA256": "cedad5d8c16cc9c43cd9acd9403222c2360b1a90e94ee23555c616597b6e179c"
+      }
+    ],
+    "sound_menu": {
+      "version": "trial",
+      "ROM": "b96c8832f0565e52fb11c137d6ff07072ffca289979ce8a599ca1ac3f22f091f",
+      "receipt_SHA256": "e5cfebf6b57e78ee428c31bf4b6797e4c52426c9d53b676a8048f7fb811c151e",
+      "receipt": {
+        "ROM_SHA256": "b96c8832f0565e52fb11c137d6ff07072ffca289979ce8a599ca1ac3f22f091f",
+        "captures": 0,
+        "characters": 37,
+        "files_written": 0,
+        "passed": true,
+        "reason": "Sustained sound menu all37",
+        "results": [
+          {
+            "APU_writes": 1816,
+            "IRQ_calls": 0,
+            "character": "MARIO",
+            "max_NMI_cycles": 4264,
+            "nmis": 313,
+            "pixel_hash": 3507980229,
+            "static_frames": 30,
+            "ticks": 313,
+            "visible_scroll_writes": 0
+          },
+          {
+            "APU_writes": 1816,
+            "IRQ_calls": 0,
+            "character": "LUIGI",
+            "max_NMI_cycles": 4268,
+            "nmis": 313,
+            "pixel_hash": 3618335173,
+            "static_frames": 30,
+            "ticks": 313,
+            "visible_scroll_writes": 0
+          },
+          {
+            "APU_writes": 1900,
+            "IRQ_calls": 0,
+            "character": "MEGA MAN",
+            "max_NMI_cycles": 18518,
+            "nmis": 313,
+            "pixel_hash": 2847490501,
+            "static_frames": 30,
+            "ticks": 313,
+            "visible_scroll_writes": 0
+          },
+          {
+            "APU_writes": 651,
+            "IRQ_calls": 0,
+            "character": "PROTO MAN",
+            "max_NMI_cycles": 15614,
+            "nmis": 313,
+            "pixel_hash": 3376463301,
+            "static_frames": 30,
+            "ticks": 313,
+            "visible_scroll_writes": 0
+          },
+          {
+            "APU_writes": 308,
+            "IRQ_calls": 0,
+            "character": "SAMUS",
+            "max_NMI_cycles": 9385,
+            "nmis": 313,
+            "pixel_hash": 1547210181,
+            "static_frames": 30,
+            "ticks": 313,
+            "visible_scroll_writes": 0
+          },
+          {
+            "APU_writes": 766,
+            "IRQ_calls": 0,
+            "character": "BILL",
+            "max_NMI_cycles": 17054,
+            "nmis": 313,
+            "pixel_hash": 914889157,
+            "static_frames": 30,
+            "ticks": 313,
+            "visible_scroll_writes": 0
+          },
+          {
+            "APU_writes": 766,
+            "IRQ_calls": 0,
+            "character": "LANCE",
+            "max_NMI_cycles": 17034,
+            "nmis": 313,
+            "pixel_hash": 2717537221,
+            "static_frames": 30,
+            "ticks": 313,
+            "visible_scroll_writes": 0
+          },
+          {
+            "APU_writes": 989,
+            "IRQ_calls": 0,
+            "character": "LINK",
+            "max_NMI_cycles": 11983,
+            "nmis": 313,
+            "pixel_hash": 2487170501,
+            "static_frames": 30,
+            "ticks": 313,
+            "visible_scroll_writes": 0
+          },
+          {
+            "APU_writes": 989,
+            "IRQ_calls": 0,
+            "character": "ZELDA II LINK",
+            "max_NMI_cycles": 11963,
+            "nmis": 313,
+            "pixel_hash": 691594181,
+            "static_frames": 30,
+            "ticks": 313,
+            "visible_scroll_writes": 0
+          },
+          {
+            "APU_writes": 549,
+            "IRQ_calls": 0,
+            "character": "SIMON",
+            "max_NMI_cycles": 15729,
+            "nmis": 313,
+            "pixel_hash": 1845992901,
+            "static_frames": 30,
+            "ticks": 313,
+            "visible_scroll_writes": 0
+          },
+          {
+            "APU_writes": 549,
+            "IRQ_calls": 0,
+            "character": "GRANT",
+            "max_NMI_cycles": 15715,
+            "nmis": 313,
+            "pixel_hash": 2638448069,
+            "static_frames": 30,
+            "ticks": 313,
+            "visible_scroll_writes": 0
+          },
+          {
+            "APU_writes": 549,
+            "IRQ_calls": 0,
+            "character": "SYPHA",
+            "max_NMI_cycles": 15715,
+            "nmis": 313,
+            "pixel_hash": 1508782021,
+            "static_frames": 30,
+            "ticks": 313,
+            "visible_scroll_writes": 0
+          },
+          {
+            "APU_writes": 549,
+            "IRQ_calls": 0,
+            "character": "ALUCARD",
+            "max_NMI_cycles": 15716,
+            "nmis": 313,
+            "pixel_hash": 3668323269,
+            "static_frames": 30,
+            "ticks": 313,
+            "visible_scroll_writes": 0
+          },
+          {
+            "APU_writes": 299,
+            "IRQ_calls": 0,
+            "character": "PIT",
+            "max_NMI_cycles": 11577,
+            "nmis": 313,
+            "pixel_hash": 355261893,
+            "static_frames": 30,
+            "ticks": 313,
+            "visible_scroll_writes": 0
+          },
+          {
+            "APU_writes": 408,
+            "IRQ_calls": 0,
+            "character": "RYGAR",
+            "max_NMI_cycles": 11608,
+            "nmis": 313,
+            "pixel_hash": 678622149,
+            "static_frames": 30,
+            "ticks": 313,
+            "visible_scroll_writes": 0
+          },
+          {
+            "APU_writes": 379,
+            "IRQ_calls": 0,
+            "character": "SCROOGE",
+            "max_NMI_cycles": 11581,
+            "nmis": 313,
+            "pixel_hash": 1047685061,
+            "static_frames": 30,
+            "ticks": 313,
+            "visible_scroll_writes": 0
+          },
+          {
+            "APU_writes": 379,
+            "IRQ_calls": 0,
+            "character": "DARKWING DUCK",
+            "max_NMI_cycles": 11581,
+            "nmis": 313,
+            "pixel_hash": 1076703685,
+            "static_frames": 30,
+            "ticks": 313,
+            "visible_scroll_writes": 0
+          },
+          {
+            "APU_writes": 1142,
+            "IRQ_calls": 0,
+            "character": "BASS",
+            "max_NMI_cycles": 11412,
+            "nmis": 313,
+            "pixel_hash": 217769413,
+            "static_frames": 30,
+            "ticks": 313,
+            "visible_scroll_writes": 0
+          },
+          {
+            "APU_writes": 1142,
+            "IRQ_calls": 0,
+            "character": "ROLL",
+            "max_NMI_cycles": 11413,
+            "nmis": 313,
+            "pixel_hash": 2801255877,
+            "static_frames": 30,
+            "ticks": 313,
+            "visible_scroll_writes": 0
+          },
+          {
+            "APU_writes": 1170,
+            "IRQ_calls": 0,
+            "character": "RYU",
+            "max_NMI_cycles": 7624,
+            "nmis": 313,
+            "pixel_hash": 2244821957,
+            "static_frames": 30,
+            "ticks": 313,
+            "visible_scroll_writes": 0
+          },
+          {
+            "APU_writes": 466,
+            "IRQ_calls": 0,
+            "character": "SOPHIA",
+            "max_NMI_cycles": 8310,
+            "nmis": 313,
+            "pixel_hash": 1952272325,
+            "static_frames": 30,
+            "ticks": 313,
+            "visible_scroll_writes": 0
+          },
+          {
+            "APU_writes": 641,
+            "IRQ_calls": 0,
+            "character": "KIRBY",
+            "max_NMI_cycles": 6655,
+            "nmis": 313,
+            "pixel_hash": 401349,
+            "static_frames": 30,
+            "ticks": 313,
+            "visible_scroll_writes": 0
+          },
+          {
+            "APU_writes": 682,
+            "IRQ_calls": 0,
+            "character": "META KNIGHT",
+            "max_NMI_cycles": 6407,
+            "nmis": 313,
+            "pixel_hash": 1025224645,
+            "static_frames": 30,
+            "ticks": 313,
+            "visible_scroll_writes": 0
+          },
+          {
+            "APU_writes": 299,
+            "IRQ_calls": 0,
+            "character": "CHIP",
+            "max_NMI_cycles": 11597,
+            "nmis": 313,
+            "pixel_hash": 3238279109,
+            "static_frames": 30,
+            "ticks": 313,
+            "visible_scroll_writes": 0
+          },
+          {
+            "APU_writes": 299,
+            "IRQ_calls": 0,
+            "character": "DALE",
+            "max_NMI_cycles": 11597,
+            "nmis": 313,
+            "pixel_hash": 2891722181,
+            "static_frames": 30,
+            "ticks": 313,
+            "visible_scroll_writes": 0
+          },
+          {
+            "APU_writes": 2100,
+            "IRQ_calls": 0,
+            "character": "LITTLE MAC",
+            "max_NMI_cycles": 6512,
+            "nmis": 313,
+            "pixel_hash": 710690757,
+            "static_frames": 30,
+            "ticks": 313,
+            "visible_scroll_writes": 0
+          },
+          {
+            "APU_writes": 2295,
+            "IRQ_calls": 0,
+            "character": "MIKE JONES",
+            "max_NMI_cycles": 8194,
+            "nmis": 313,
+            "pixel_hash": 2608507333,
+            "static_frames": 30,
+            "ticks": 313,
+            "visible_scroll_writes": 0
+          },
+          {
+            "APU_writes": 299,
+            "IRQ_calls": 0,
+            "character": "SMB3 MARIO",
+            "max_NMI_cycles": 11597,
+            "nmis": 313,
+            "pixel_hash": 1353400261,
+            "static_frames": 30,
+            "ticks": 313,
+            "visible_scroll_writes": 0
+          },
+          {
+            "APU_writes": 299,
+            "IRQ_calls": 0,
+            "character": "SMB3 LUIGI",
+            "max_NMI_cycles": 11597,
+            "nmis": 313,
+            "pixel_hash": 2235715013,
+            "static_frames": 30,
+            "ticks": 313,
+            "visible_scroll_writes": 0
+          },
+          {
+            "APU_writes": 614,
+            "IRQ_calls": 0,
+            "character": "VIC VIPER",
+            "max_NMI_cycles": 7997,
+            "nmis": 313,
+            "pixel_hash": 294923717,
+            "static_frames": 30,
+            "ticks": 313,
+            "visible_scroll_writes": 0
+          },
+          {
+            "APU_writes": 299,
+            "IRQ_calls": 0,
+            "character": "OCTOPUS",
+            "max_NMI_cycles": 11604,
+            "nmis": 313,
+            "pixel_hash": 649526213,
+            "static_frames": 30,
+            "ticks": 313,
+            "visible_scroll_writes": 0
+          },
+          {
+            "APU_writes": 299,
+            "IRQ_calls": 0,
+            "character": "TWINBEE",
+            "max_NMI_cycles": 11603,
+            "nmis": 313,
+            "pixel_hash": 1909915077,
+            "static_frames": 30,
+            "ticks": 313,
+            "visible_scroll_writes": 0
+          },
+          {
+            "APU_writes": 299,
+            "IRQ_calls": 0,
+            "character": "PENTAROU",
+            "max_NMI_cycles": 11604,
+            "nmis": 313,
+            "pixel_hash": 1915717061,
+            "static_frames": 30,
+            "ticks": 313,
+            "visible_scroll_writes": 0
+          },
+          {
+            "APU_writes": 408,
+            "IRQ_calls": 0,
+            "character": "LEONARDO",
+            "max_NMI_cycles": 11629,
+            "nmis": 313,
+            "pixel_hash": 3415410629,
+            "static_frames": 30,
+            "ticks": 313,
+            "visible_scroll_writes": 0
+          },
+          {
+            "APU_writes": 408,
+            "IRQ_calls": 0,
+            "character": "RAPHAEL",
+            "max_NMI_cycles": 11629,
+            "nmis": 313,
+            "pixel_hash": 2033646533,
+            "static_frames": 30,
+            "ticks": 313,
+            "visible_scroll_writes": 0
+          },
+          {
+            "APU_writes": 408,
+            "IRQ_calls": 0,
+            "character": "MICHELANGELO",
+            "max_NMI_cycles": 11629,
+            "nmis": 313,
+            "pixel_hash": 1867108805,
+            "static_frames": 30,
+            "ticks": 313,
+            "visible_scroll_writes": 0
+          },
+          {
+            "APU_writes": 408,
+            "IRQ_calls": 0,
+            "character": "DONATELLO",
+            "max_NMI_cycles": 11629,
+            "nmis": 313,
+            "pixel_hash": 511340485,
+            "static_frames": 30,
+            "ticks": 313,
+            "visible_scroll_writes": 0
+          }
+        ],
+        "scope": "Controller-only37 overworld Sound Test selections, one audio tick per NMI,30 static pixel checks each. No all-track waveform or gameplay claim."
+      }
+    },
+    "sound_equivalence": "All37 entries match611 tick/NMI/APU-write counts, static pixel hashes, IRQ and visible-scroll counts. Not an all-track waveform assertion."
+  },
+  "measured_improvements": {
+    "Hogan_opening_missed_reads": [
+      100,
+      96
+    ],
+    "Bass_visible_Goomba_missed_reads": [
+      17,
+      15
+    ],
+    "Mini_opening_and_visible_Goomba": [
+      0,
+      0
+    ],
+    "native_phase_CPU_savings_per_Main": {
+      "Hogan": 712,
+      "FF": 128,
+      "Bass": 48,
+      "Prince": 148,
+      "DK_Jr": 200
+    },
+    "tradeoff": "Tank adds4cycles/Main and retains0measured lag. Most other sampled paths are faster or unchanged; not a universal cycle-reduction claim."
+  },
+  "scope": "Opening/visible-Goomba/music-menu and Prince contact/climb/landing regression scope only; not a full roster1-1/all-powerup or lag-free game claim.",
+  "delivery": {
+    "installed": true,
+    "path": "C:/Users/kando/Downloads/SMB-Crossover-Latest-WIP-MMC5.nes",
+    "SHA256": "b96c8832f0565e52fb11c137d6ff07072ffca289979ce8a599ca1ac3f22f091f",
+    "actual_Downloads_launches": 11,
+    "all_receipts_match_private": true,
+    "opening_checks": [
+      {
+        "character": "BASS",
+        "ROM": "b96c8832f0565e52fb11c137d6ff07072ffca289979ce8a599ca1ac3f22f091f",
+        "receipt_SHA256": "3d6219908fb1dc413b0c36da76d9d2b91c8f5685fcb0535418c4ab4d542549fa",
+        "launch": "actual Downloads",
+        "cadence": {
+          "inclusive_video_frames": 64,
+          "measured_Main": 64,
+          "Main_return_histogram": {
+            "0": 1,
+            "1": 62,
+            "2": 1
+          },
+          "no_controller_read_frames": 1,
+          "native_lag_NMI": 1,
+          "inclusive_Main_costs": {
+            "idle": {
+              "calls": 48,
+              "cycles": 1108431,
+              "maximum": 23884
+            },
+            "right": {
+              "calls": 16,
+              "cycles": 371817,
+              "maximum": 29313
+            }
+          }
+        }
+      },
+      {
+        "character": "HULK HOGAN",
+        "ROM": "b96c8832f0565e52fb11c137d6ff07072ffca289979ce8a599ca1ac3f22f091f",
+        "receipt_SHA256": "16164a4c39ca083ce9b698ff5b27858d85e5a88062daf5f6f803437dbec316c3",
+        "launch": "actual Downloads",
+        "cadence": {
+          "inclusive_video_frames": 144,
+          "measured_Main": 96,
+          "Main_return_histogram": {
+            "0": 48,
+            "1": 96
+          },
+          "no_controller_read_frames": 96,
+          "native_lag_NMI": 96,
+          "inclusive_Main_costs": {
+            "idle": {
+              "calls": 48,
+              "cycles": 1799923,
+              "maximum": 46276
+            },
+            "right": {
+              "calls": 48,
+              "cycles": 1926390,
+              "maximum": 53859
+            }
+          }
+        }
+      },
+      {
+        "character": "FF FIGHTER",
+        "ROM": "b96c8832f0565e52fb11c137d6ff07072ffca289979ce8a599ca1ac3f22f091f",
+        "receipt_SHA256": "34ef1890793115ea6737ea0c359e9d0d435d2a9a170aa1880860d991324262c6",
+        "launch": "actual Downloads",
+        "cadence": {
+          "inclusive_video_frames": 96,
+          "measured_Main": 64,
+          "Main_return_histogram": {
+            "0": 32,
+            "1": 64
+          },
+          "no_controller_read_frames": 64,
+          "native_lag_NMI": 64,
+          "inclusive_Main_costs": {
+            "idle": {
+              "calls": 48,
+              "cycles": 1803436,
+              "maximum": 43308
+            },
+            "right": {
+              "calls": 16,
+              "cycles": 599972,
+              "maximum": 42193
+            }
+          }
+        }
+      },
+      {
+        "character": "SONIC",
+        "ROM": "b96c8832f0565e52fb11c137d6ff07072ffca289979ce8a599ca1ac3f22f091f",
+        "receipt_SHA256": "e52d42e55da18676bdb8110e03fe9bbec4d3387ceba04199e8c1c2b95ce2d50b",
+        "launch": "actual Downloads",
+        "cadence": {
+          "inclusive_video_frames": 96,
+          "measured_Main": 64,
+          "Main_return_histogram": {
+            "0": 32,
+            "1": 64
+          },
+          "no_controller_read_frames": 64,
+          "native_lag_NMI": 64,
+          "inclusive_Main_costs": {
+            "idle": {
+              "calls": 48,
+              "cycles": 1895796,
+              "maximum": 43181
+            },
+            "right": {
+              "calls": 16,
+              "cycles": 631098,
+              "maximum": 42891
+            }
+          }
+        }
+      },
+      {
+        "character": "MARIO THE TANK",
+        "ROM": "b96c8832f0565e52fb11c137d6ff07072ffca289979ce8a599ca1ac3f22f091f",
+        "receipt_SHA256": "bc0d3fc0eb3717ef70ca1e6f7c627ea8538caf71e6392009147e92b6828107d2",
+        "launch": "actual Downloads",
+        "cadence": {
+          "inclusive_video_frames": 64,
+          "measured_Main": 64,
+          "Main_return_histogram": {
+            "1": 64
+          },
+          "no_controller_read_frames": 0,
+          "native_lag_NMI": 0,
+          "inclusive_Main_costs": {
+            "idle": {
+              "calls": 48,
+              "cycles": 895071,
+              "maximum": 19399
+            },
+            "right": {
+              "calls": 16,
+              "cycles": 299722,
+              "maximum": 18948
+            }
+          }
+        }
+      },
+      {
+        "character": "MINI MARIO",
+        "ROM": "b96c8832f0565e52fb11c137d6ff07072ffca289979ce8a599ca1ac3f22f091f",
+        "receipt_SHA256": "3dd70a3331b2029b38305f568a0494ae84ffaaff6bc64afd5c4de0060c73fa73",
+        "launch": "actual Downloads",
+        "cadence": {
+          "inclusive_video_frames": 64,
+          "measured_Main": 64,
+          "Main_return_histogram": {
+            "1": 64
+          },
+          "no_controller_read_frames": 0,
+          "native_lag_NMI": 0,
+          "inclusive_Main_costs": {
+            "idle": {
+              "calls": 48,
+              "cycles": 696427,
+              "maximum": 15315
+            },
+            "right": {
+              "calls": 16,
+              "cycles": 242764,
+              "maximum": 15614
+            }
+          }
+        }
+      },
+      {
+        "character": "KARNOV",
+        "ROM": "b96c8832f0565e52fb11c137d6ff07072ffca289979ce8a599ca1ac3f22f091f",
+        "receipt_SHA256": "cdef8e463b711bcc5e37dc69d5a392b3e041f74a99f822f5254389cf40768152",
+        "launch": "actual Downloads",
+        "cadence": {
+          "inclusive_video_frames": 96,
+          "measured_Main": 64,
+          "Main_return_histogram": {
+            "0": 32,
+            "1": 64
+          },
+          "no_controller_read_frames": 64,
+          "native_lag_NMI": 64,
+          "inclusive_Main_costs": {
+            "idle": {
+              "calls": 48,
+              "cycles": 1643670,
+              "maximum": 38784
+            },
+            "right": {
+              "calls": 16,
+              "cycles": 545802,
+              "maximum": 37680
+            }
+          }
+        }
+      }
+    ],
+    "occupied_checks": [
+      {
+        "passed": true,
+        "reason": "Natural first Goomba cadence",
+        "character": "BASS",
+        "phases": [
+          {
+            "after": {
+              "cycle": 0,
+              "enemies": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "engine": 8,
+              "frame": 432,
+              "lives": 2,
+              "power": 0,
+              "raw": 9,
+              "skipped": 51,
+              "ticks": 48,
+              "x": 194,
+              "y": 176
+            },
+            "before": {
+              "cycle": 0,
+              "enemies": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "engine": 8,
+              "frame": 384,
+              "lives": 2,
+              "power": 0,
+              "raw": 9,
+              "skipped": 37,
+              "ticks": 0,
+              "x": 192,
+              "y": 176
+            },
+            "closestGoomba": 118,
+            "goomba": 336,
+            "name": "first Goomba visible"
+          }
+        ],
+        "terminal": {
+          "cycle": 0,
+          "enemies": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "engine": 8,
+          "frame": 433,
+          "lives": 2,
+          "power": 0,
+          "raw": 9,
+          "skipped": 51,
+          "ticks": 48,
+          "x": 194,
+          "y": 176
+        },
+        "draw_returns": 34,
+        "measured_Main": 48,
+        "inclusive_video_frames": 49,
+        "Main_return_histogram": {
+          "0": 16,
+          "1": 18,
+          "2": 15
+        },
+        "native_lag_NMI": 14,
+        "inclusive_Main_costs": {
+          "idle": {
+            "calls": 48,
+            "cycles": 1148465,
+            "maximum": 30565
+          },
+          "right": {
+            "calls": 0,
+            "cycles": 0,
+            "maximum": 0
+          }
+        },
+        "no_controller_read_frames": 15,
+        "version": "installed",
+        "ROM": "b96c8832f0565e52fb11c137d6ff07072ffca289979ce8a599ca1ac3f22f091f",
+        "receipt_SHA256": "72d6c396ec8c26062a4438dd17db8d36788ca0ca4223fc475884308f075cdccb"
+      },
+      {
+        "passed": true,
+        "reason": "Natural first Goomba cadence",
+        "character": "DONKEY KONG",
+        "phases": [
+          {
+            "after": {
+              "cycle": 0,
+              "enemies": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "engine": 8,
+              "frame": 505,
+              "lives": 2,
+              "power": 0,
+              "raw": 28,
+              "skipped": 21,
+              "ticks": 48,
+              "x": 225,
+              "y": 176
+            },
+            "before": {
+              "cycle": 0,
+              "enemies": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "engine": 8,
+              "frame": 456,
+              "lives": 2,
+              "power": 0,
+              "raw": 28,
+              "skipped": 17,
+              "ticks": 0,
+              "x": 195,
+              "y": 176
+            },
+            "closestGoomba": 89,
+            "goomba": 338,
+            "name": "first Goomba visible"
+          }
+        ],
+        "terminal": {
+          "cycle": 0,
+          "enemies": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "engine": 8,
+          "frame": 506,
+          "lives": 2,
+          "power": 0,
+          "raw": 28,
+          "skipped": 21,
+          "ticks": 48,
+          "x": 225,
+          "y": 176
+        },
+        "draw_returns": 46,
+        "measured_Main": 48,
+        "inclusive_video_frames": 50,
+        "Main_return_histogram": {
+          "0": 4,
+          "1": 44,
+          "2": 2
+        },
+        "native_lag_NMI": 4,
+        "inclusive_Main_costs": {
+          "idle": {
+            "calls": 48,
+            "cycles": 1245326,
+            "maximum": 30235
+          },
+          "right": {
+            "calls": 0,
+            "cycles": 0,
+            "maximum": 0
+          }
+        },
+        "no_controller_read_frames": 4,
+        "version": "installed",
+        "ROM": "b96c8832f0565e52fb11c137d6ff07072ffca289979ce8a599ca1ac3f22f091f",
+        "receipt_SHA256": "62f62476349a9976b31e3a940581a0adafe874d94b973f7e54a380a6d6496a08"
+      },
+      {
+        "passed": true,
+        "reason": "Natural first Goomba cadence",
+        "character": "MINI MARIO",
+        "phases": [
+          {
+            "after": {
+              "cycle": 8,
+              "enemies": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "engine": 8,
+              "frame": 557,
+              "lives": 2,
+              "power": 0,
+              "raw": 41,
+              "skipped": 20,
+              "ticks": 48,
+              "x": 166,
+              "y": 176
+            },
+            "before": {
+              "cycle": 8,
+              "enemies": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "engine": 8,
+              "frame": 510,
+              "lives": 2,
+              "power": 0,
+              "raw": 41,
+              "skipped": 20,
+              "ticks": 0,
+              "x": 159,
+              "y": 176
+            },
+            "closestGoomba": 144,
+            "goomba": 334,
+            "name": "first Goomba visible"
+          }
+        ],
+        "terminal": {
+          "cycle": 8,
+          "enemies": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "engine": 8,
+          "frame": 558,
+          "lives": 2,
+          "power": 0,
+          "raw": 41,
+          "skipped": 20,
+          "ticks": 48,
+          "x": 166,
+          "y": 176
+        },
+        "draw_returns": 48,
+        "measured_Main": 48,
+        "inclusive_video_frames": 48,
+        "Main_return_histogram": {
+          "1": 48
+        },
+        "native_lag_NMI": 0,
+        "inclusive_Main_costs": {
+          "idle": {
+            "calls": 48,
+            "cycles": 775227,
+            "maximum": 16921
+          },
+          "right": {
+            "calls": 0,
+            "cycles": 0,
+            "maximum": 0
+          }
+        },
+        "no_controller_read_frames": 0,
+        "version": "installed",
+        "ROM": "b96c8832f0565e52fb11c137d6ff07072ffca289979ce8a599ca1ac3f22f091f",
+        "receipt_SHA256": "cedad5d8c16cc9c43cd9acd9403222c2360b1a90e94ee23555c616597b6e179c"
+      }
+    ],
+    "Prince_checks": [
+      {
+        "test": "walk-only-both",
+        "ROM_sha256": "b96c8832f0565e52fb11c137d6ff07072ffca289979ce8a599ca1ac3f22f091f",
+        "passed": true,
+        "reason": "Direction-only first-pipe stop distance measured",
+        "terminal": {
+          "A": 0,
+          "A_map": {
+            "address": 0,
+            "kind": 47
+          },
+          "A_shadow": 128,
+          "C_map": {
+            "address": 598016,
+            "kind": 47
+          },
+          "C_shadow": 201,
+          "E_map": {
+            "address": 1040384,
+            "kind": 47
+          },
+          "P": 2,
+          "PC": 33470,
+          "PC_map": {
+            "address": 1032894,
+            "kind": 47
+          },
+          "SP": 252,
+          "X": 0,
+          "Y": 0,
+          "action": 1,
+          "area": 5,
+          "body": [
+            64,
+            184,
+            76,
+            208
+          ],
+          "body_world": [
+            481,
+            184,
+            493,
+            208
+          ],
+          "cached_x": 494,
+          "commit": 785,
+          "delta": 3,
+          "engine": 8,
+          "entry_commit": 784,
+          "facing": 0,
+          "floor_components": {
+            "native_high": true,
+            "native_y": true,
+            "source_foot": true
+          },
+          "foot": 208,
+          "frame": 2279,
+          "gap_avatar_left": -47,
+          "gap_avatar_right": -1,
+          "gap_native_left": -45,
+          "gap_native_right": 1,
+          "ground": 2,
+          "hp": 5,
+          "last_source_y": 128,
+          "level": 0,
+          "lives": 2,
+          "lock": 0,
+          "mode": 1,
+          "nativeInput": 2,
+          "native_foot": 208,
+          "native_status": 1,
+          "old_native_x": 479,
+          "origin": 77,
+          "original_walk_floor": true,
+          "phase": 17,
+          "pipe_tiles": [
+            18,
+            19,
+            20,
+            21
+          ],
+          "pose": 8,
+          "prior_foot": 209,
+          "projection_width": 40,
+          "query_raw": 0,
+          "query_x": 480,
+          "query_y": 200,
+          "readpoint": "Main82D9-return-82be",
+          "requested_pad": 2,
+          "return_count": 988,
+          "scroll": 417,
+          "source_before": 784,
+          "source_changed": true,
+          "source_material": 1,
+          "source_pad": 2,
+          "source_phase": 0,
+          "source_x": 487,
+          "source_y": 128,
+          "source_y_raw": 128,
+          "surface": 208,
+          "sword": 0,
+          "wall_timer": 0,
+          "world": 0,
+          "x": 479,
+          "y": 176,
+          "y_high": 1
+        },
+        "initial": {
+          "action": 0,
+          "area": 5,
+          "commit": 0,
+          "engine": 8,
+          "facing": 255,
+          "foot": 65312,
+          "frame": 1074,
+          "ground": 0,
+          "hp": 5,
+          "level": 0,
+          "lives": 2,
+          "lock": 0,
+          "mode": 0,
+          "nativeInput": 0,
+          "phase": 0,
+          "pose": 0,
+          "scroll": 0,
+          "world": 0,
+          "x": 40,
+          "y": 176,
+          "y_high": 1
+        },
+        "walk": {
+          "left_face": {
+            "start": {
+              "A": 0,
+              "A_map": {
+                "address": 0,
+                "kind": 47
+              },
+              "A_shadow": 128,
+              "C_map": {
+                "address": 598016,
+                "kind": 47
+              },
+              "C_shadow": 201,
+              "E_map": {
+                "address": 1040384,
+                "kind": 47
+              },
+              "P": 2,
+              "PC": 33488,
+              "PC_map": {
+                "address": 1032912,
+                "kind": 47
+              },
+              "SP": 252,
+              "X": 0,
+              "Y": 2,
+              "action": 1,
+              "area": 5,
+              "body": [
+                121,
+                186,
+                133,
+                210
+              ],
+              "body_world": [
+                406,
+                186,
+                418,
+                210
+              ],
+              "cached_x": 404,
+              "commit": 214,
+              "delta": 5,
+              "engine": 8,
+              "entry_commit": 213,
+              "facing": 255,
+              "floor_components": {
+                "native_high": true,
+                "native_y": true,
+                "source_foot": true
+              },
+              "foot": 210,
+              "frame": 1411,
+              "gap_avatar_left": 28,
+              "gap_avatar_right": -76,
+              "gap_native_left": 30,
+              "gap_native_right": -74,
+              "ground": 0,
+              "hp": 5,
+              "last_source_y": 128,
+              "level": 0,
+              "lives": 2,
+              "lock": 0,
+              "mode": 1,
+              "nativeInput": 1,
+              "native_foot": 208,
+              "native_status": 1,
+              "old_native_x": 404,
+              "origin": 77,
+              "original_walk_floor": true,
+              "phase": 214,
+              "pipe_tiles": [
+                18,
+                19,
+                20,
+                21
+              ],
+              "pose": 11,
+              "prior_foot": 209,
+              "projection_width": 24,
+              "query_raw": 0,
+              "query_x": 416,
+              "query_y": 202,
+              "readpoint": "Main82D9-return-82d0",
+              "requested_pad": 1,
+              "return_count": 417,
+              "scroll": 285,
+              "source_before": 213,
+              "source_changed": true,
+              "source_material": 1,
+              "source_pad": 1,
+              "source_phase": 0,
+              "source_x": 412,
+              "source_y": 128,
+              "source_y_raw": 128,
+              "surface": 208,
+              "sword": 0,
+              "wall_timer": 0,
+              "world": 0,
+              "x": 404,
+              "y": 176,
+              "y_high": 1
+            },
+            "best": {
+              "A": 0,
+              "A_map": {
+                "address": 0,
+                "kind": 47
+              },
+              "A_shadow": 128,
+              "C_map": {
+                "address": 598016,
+                "kind": 47
+              },
+              "C_shadow": 201,
+              "E_map": {
+                "address": 1040384,
+                "kind": 47
+              },
+              "P": 2,
+              "PC": 33470,
+              "PC_map": {
+                "address": 1032894,
+                "kind": 47
+              },
+              "SP": 252,
+              "X": 0,
+              "Y": 0,
+              "action": 1,
+              "area": 5,
+              "body": [
+                120,
+                184,
+                132,
+                208
+              ],
+              "body_world": [
+                435,
+                184,
+                447,
+                208
+              ],
+              "cached_x": 440,
+              "commit": 233,
+              "delta": 3,
+              "engine": 8,
+              "entry_commit": 232,
+              "facing": 255,
+              "floor_components": {
+                "native_high": true,
+                "native_y": true,
+                "source_foot": true
+              },
+              "foot": 208,
+              "frame": 1442,
+              "gap_avatar_left": -1,
+              "gap_avatar_right": -47,
+              "gap_native_left": 1,
+              "gap_native_right": -45,
+              "ground": 2,
+              "hp": 5,
+              "last_source_y": 128,
+              "level": 0,
+              "lives": 2,
+              "lock": 0,
+              "mode": 1,
+              "nativeInput": 1,
+              "native_foot": 208,
+              "native_status": 1,
+              "old_native_x": 432,
+              "origin": 77,
+              "original_walk_floor": true,
+              "phase": 233,
+              "pipe_tiles": [
+                18,
+                19,
+                20,
+                21
+              ],
+              "pose": 8,
+              "prior_foot": 209,
+              "projection_width": 40,
+              "query_raw": 0,
+              "query_x": 432,
+              "query_y": 200,
+              "readpoint": "Main82D9-return-82be",
+              "requested_pad": 1,
+              "return_count": 436,
+              "scroll": 315,
+              "source_before": 232,
+              "source_changed": true,
+              "source_material": 1,
+              "source_pad": 1,
+              "source_phase": 0,
+              "source_x": 441,
+              "source_y": 128,
+              "source_y_raw": 128,
+              "surface": 208,
+              "sword": 0,
+              "wall_timer": 0,
+              "world": 0,
+              "x": 433,
+              "y": 176,
+              "y_high": 1
+            },
+            "stop": {
+              "A": 0,
+              "A_map": {
+                "address": 0,
+                "kind": 47
+              },
+              "A_shadow": 128,
+              "C_map": {
+                "address": 598016,
+                "kind": 47
+              },
+              "C_shadow": 201,
+              "E_map": {
+                "address": 1040384,
+                "kind": 47
+              },
+              "P": 2,
+              "PC": 33470,
+              "PC_map": {
+                "address": 1032894,
+                "kind": 47
+              },
+              "SP": 252,
+              "X": 0,
+              "Y": 0,
+              "action": 1,
+              "area": 5,
+              "body": [
+                120,
+                184,
+                132,
+                208
+              ],
+              "body_world": [
+                435,
+                184,
+                447,
+                208
+              ],
+              "cached_x": 440,
+              "commit": 297,
+              "delta": 3,
+              "engine": 8,
+              "entry_commit": 296,
+              "facing": 255,
+              "floor_components": {
+                "native_high": true,
+                "native_y": true,
+                "source_foot": true
+              },
+              "foot": 208,
+              "frame": 1538,
+              "gap_avatar_left": -1,
+              "gap_avatar_right": -47,
+              "gap_native_left": 1,
+              "gap_native_right": -45,
+              "ground": 2,
+              "hp": 5,
+              "last_source_y": 128,
+              "level": 0,
+              "lives": 2,
+              "lock": 0,
+              "mode": 1,
+              "nativeInput": 1,
+              "native_foot": 208,
+              "native_status": 1,
+              "old_native_x": 433,
+              "origin": 77,
+              "original_walk_floor": true,
+              "phase": 41,
+              "pipe_tiles": [
+                18,
+                19,
+                20,
+                21
+              ],
+              "pose": 8,
+              "prior_foot": 209,
+              "projection_width": 40,
+              "query_raw": 0,
+              "query_x": 432,
+              "query_y": 200,
+              "readpoint": "Main82D9-return-82be",
+              "requested_pad": 1,
+              "return_count": 500,
+              "scroll": 315,
+              "source_before": 296,
+              "source_changed": true,
+              "source_material": 1,
+              "source_pad": 1,
+              "source_phase": 0,
+              "source_x": 441,
+              "source_y": 128,
+              "source_y_raw": 128,
+              "surface": 208,
+              "sword": 0,
+              "wall_timer": 0,
+              "world": 0,
+              "x": 433,
+              "y": 176,
+              "y_high": 1
+            },
+            "updates": 84,
+            "stable_commits": 64,
+            "gap_native": 1,
+            "close": true
+          },
+          "right_face": {
+            "start": {
+              "A": 0,
+              "A_map": {
+                "address": 0,
+                "kind": 47
+              },
+              "A_shadow": 128,
+              "C_map": {
+                "address": 598016,
+                "kind": 47
+              },
+              "C_shadow": 201,
+              "E_map": {
+                "address": 1040384,
+                "kind": 47
+              },
+              "P": 2,
+              "PC": 33470,
+              "PC_map": {
+                "address": 1032894,
+                "kind": 47
+              },
+              "SP": 252,
+              "X": 0,
+              "Y": 0,
+              "action": 0,
+              "area": 5,
+              "body": [
+                109,
+                184,
+                121,
+                208
+              ],
+              "body_world": [
+                525,
+                184,
+                537,
+                208
+              ],
+              "cached_x": 531,
+              "commit": 653,
+              "delta": 3,
+              "engine": 8,
+              "entry_commit": 652,
+              "facing": 255,
+              "floor_components": {
+                "native_high": true,
+                "native_y": true,
+                "source_foot": true
+              },
+              "foot": 208,
+              "frame": 2081,
+              "gap_avatar_left": -91,
+              "gap_avatar_right": 43,
+              "gap_native_left": -89,
+              "gap_native_right": 45,
+              "ground": 0,
+              "hp": 5,
+              "last_source_y": 128,
+              "level": 0,
+              "lives": 2,
+              "lock": 0,
+              "mode": 0,
+              "nativeInput": 2,
+              "native_foot": 208,
+              "native_status": 1,
+              "old_native_x": 523,
+              "origin": 77,
+              "original_walk_floor": true,
+              "phase": 141,
+              "pipe_tiles": [
+                18,
+                19,
+                20,
+                21
+              ],
+              "pose": 15,
+              "prior_foot": 208,
+              "projection_width": 16,
+              "query_raw": 0,
+              "query_x": 520,
+              "query_y": 207,
+              "readpoint": "Main82D9-return-82be",
+              "requested_pad": 2,
+              "return_count": 856,
+              "scroll": 416,
+              "source_before": 652,
+              "source_changed": true,
+              "source_material": 1,
+              "source_pad": 0,
+              "source_phase": 0,
+              "source_x": 531,
+              "source_y": 128,
+              "source_y_raw": 128,
+              "surface": 208,
+              "sword": 0,
+              "wall_timer": 0,
+              "world": 0,
+              "x": 523,
+              "y": 176,
+              "y_high": 1
+            },
+            "best": {
+              "A": 0,
+              "A_map": {
+                "address": 0,
+                "kind": 47
+              },
+              "A_shadow": 128,
+              "C_map": {
+                "address": 598016,
+                "kind": 47
+              },
+              "C_shadow": 201,
+              "E_map": {
+                "address": 1040384,
+                "kind": 47
+              },
+              "P": 2,
+              "PC": 33470,
+              "PC_map": {
+                "address": 1032894,
+                "kind": 47
+              },
+              "SP": 252,
+              "X": 0,
+              "Y": 0,
+              "action": 1,
+              "area": 5,
+              "body": [
+                64,
+                184,
+                76,
+                208
+              ],
+              "body_world": [
+                481,
+                184,
+                493,
+                208
+              ],
+              "cached_x": 494,
+              "commit": 721,
+              "delta": 3,
+              "engine": 8,
+              "entry_commit": 720,
+              "facing": 0,
+              "floor_components": {
+                "native_high": true,
+                "native_y": true,
+                "source_foot": true
+              },
+              "foot": 208,
+              "frame": 2183,
+              "gap_avatar_left": -47,
+              "gap_avatar_right": -1,
+              "gap_native_left": -45,
+              "gap_native_right": 1,
+              "ground": 2,
+              "hp": 5,
+              "last_source_y": 128,
+              "level": 0,
+              "lives": 2,
+              "lock": 0,
+              "mode": 1,
+              "nativeInput": 2,
+              "native_foot": 208,
+              "native_status": 1,
+              "old_native_x": 486,
+              "origin": 77,
+              "original_walk_floor": true,
+              "phase": 209,
+              "pipe_tiles": [
+                18,
+                19,
+                20,
+                21
+              ],
+              "pose": 8,
+              "prior_foot": 209,
+              "projection_width": 40,
+              "query_raw": 0,
+              "query_x": 480,
+              "query_y": 200,
+              "readpoint": "Main82D9-return-82be",
+              "requested_pad": 2,
+              "return_count": 924,
+              "scroll": 417,
+              "source_before": 720,
+              "source_changed": true,
+              "source_material": 1,
+              "source_pad": 2,
+              "source_phase": 0,
+              "source_x": 487,
+              "source_y": 128,
+              "source_y_raw": 128,
+              "surface": 208,
+              "sword": 0,
+              "wall_timer": 0,
+              "world": 0,
+              "x": 479,
+              "y": 176,
+              "y_high": 1
+            },
+            "stop": {
+              "A": 0,
+              "A_map": {
+                "address": 0,
+                "kind": 47
+              },
+              "A_shadow": 128,
+              "C_map": {
+                "address": 598016,
+                "kind": 47
+              },
+              "C_shadow": 201,
+              "E_map": {
+                "address": 1040384,
+                "kind": 47
+              },
+              "P": 2,
+              "PC": 33470,
+              "PC_map": {
+                "address": 1032894,
+                "kind": 47
+              },
+              "SP": 252,
+              "X": 0,
+              "Y": 0,
+              "action": 1,
+              "area": 5,
+              "body": [
+                64,
+                184,
+                76,
+                208
+              ],
+              "body_world": [
+                481,
+                184,
+                493,
+                208
+              ],
+              "cached_x": 494,
+              "commit": 785,
+              "delta": 3,
+              "engine": 8,
+              "entry_commit": 784,
+              "facing": 0,
+              "floor_components": {
+                "native_high": true,
+                "native_y": true,
+                "source_foot": true
+              },
+              "foot": 208,
+              "frame": 2279,
+              "gap_avatar_left": -47,
+              "gap_avatar_right": -1,
+              "gap_native_left": -45,
+              "gap_native_right": 1,
+              "ground": 2,
+              "hp": 5,
+              "last_source_y": 128,
+              "level": 0,
+              "lives": 2,
+              "lock": 0,
+              "mode": 1,
+              "nativeInput": 2,
+              "native_foot": 208,
+              "native_status": 1,
+              "old_native_x": 479,
+              "origin": 77,
+              "original_walk_floor": true,
+              "phase": 17,
+              "pipe_tiles": [
+                18,
+                19,
+                20,
+                21
+              ],
+              "pose": 8,
+              "prior_foot": 209,
+              "projection_width": 40,
+              "query_raw": 0,
+              "query_x": 480,
+              "query_y": 200,
+              "readpoint": "Main82D9-return-82be",
+              "requested_pad": 2,
+              "return_count": 988,
+              "scroll": 417,
+              "source_before": 784,
+              "source_changed": true,
+              "source_material": 1,
+              "source_pad": 2,
+              "source_phase": 0,
+              "source_x": 487,
+              "source_y": 128,
+              "source_y_raw": 128,
+              "surface": 208,
+              "sword": 0,
+              "wall_timer": 0,
+              "world": 0,
+              "x": 479,
+              "y": 176,
+              "y_high": 1
+            },
+            "updates": 133,
+            "stable_commits": 64,
+            "gap_native": 1,
+            "close": true
+          }
+        },
+        "walk_readpoint": {
+          "completed": [
+            {
+              "A": 0,
+              "A_map": {
+                "address": 0,
+                "kind": 47
+              },
+              "A_shadow": 128,
+              "C_map": {
+                "address": 598016,
+                "kind": 47
+              },
+              "C_shadow": 201,
+              "E_map": {
+                "address": 1040384,
+                "kind": 47
+              },
+              "P": 2,
+              "PC": 33488,
+              "PC_map": {
+                "address": 1032912,
+                "kind": 47
+              },
+              "SP": 252,
+              "X": 0,
+              "Y": 1,
+              "action": 1,
+              "area": 5,
+              "body": [
+                64,
+                184,
+                76,
+                208
+              ],
+              "body_world": [
+                481,
+                184,
+                493,
+                208
+              ],
+              "cached_x": 494,
+              "commit": 782,
+              "delta": 3,
+              "engine": 8,
+              "entry_commit": 781,
+              "facing": 0,
+              "floor_components": {
+                "native_high": true,
+                "native_y": true,
+                "source_foot": true
+              },
+              "foot": 208,
+              "frame": 2274,
+              "gap_avatar_left": -47,
+              "gap_avatar_right": -1,
+              "gap_native_left": -45,
+              "gap_native_right": 1,
+              "ground": 2,
+              "hp": 5,
+              "last_source_y": 128,
+              "level": 0,
+              "lives": 2,
+              "lock": 0,
+              "mode": 1,
+              "nativeInput": 2,
+              "native_foot": 208,
+              "native_status": 1,
+              "old_native_x": 479,
+              "origin": 77,
+              "original_walk_floor": true,
+              "phase": 14,
+              "pipe_tiles": [
+                18,
+                19,
+                20,
+                21
+              ],
+              "pose": 8,
+              "prior_foot": 209,
+              "projection_width": 40,
+              "query_raw": 0,
+              "query_x": 480,
+              "query_y": 200,
+              "readpoint": "Main82D9-return-82d0",
+              "requested_pad": 2,
+              "return_count": 985,
+              "scroll": 417,
+              "source_before": 781,
+              "source_changed": true,
+              "source_material": 1,
+              "source_pad": 2,
+              "source_phase": 0,
+              "source_x": 487,
+              "source_y": 128,
+              "source_y_raw": 128,
+              "surface": 208,
+              "sword": 0,
+              "wall_timer": 0,
+              "world": 0,
+              "x": 479,
+              "y": 176,
+              "y_high": 1
+            },
+            {
+              "A": 0,
+              "A_map": {
+                "address": 0,
+                "kind": 47
+              },
+              "A_shadow": 128,
+              "C_map": {
+                "address": 598016,
+                "kind": 47
+              },
+              "C_shadow": 201,
+              "E_map": {
+                "address": 1040384,
+                "kind": 47
+              },
+              "P": 2,
+              "PC": 33470,
+              "PC_map": {
+                "address": 1032894,
+                "kind": 47
+              },
+              "SP": 252,
+              "X": 0,
+              "Y": 0,
+              "action": 1,
+              "area": 5,
+              "body": [
+                64,
+                184,
+                76,
+                208
+              ],
+              "body_world": [
+                481,
+                184,
+                493,
+                208
+              ],
+              "cached_x": 494,
+              "commit": 783,
+              "delta": 3,
+              "engine": 8,
+              "entry_commit": 782,
+              "facing": 0,
+              "floor_components": {
+                "native_high": true,
+                "native_y": true,
+                "source_foot": true
+              },
+              "foot": 208,
+              "frame": 2276,
+              "gap_avatar_left": -47,
+              "gap_avatar_right": -1,
+              "gap_native_left": -45,
+              "gap_native_right": 1,
+              "ground": 2,
+              "hp": 5,
+              "last_source_y": 128,
+              "level": 0,
+              "lives": 2,
+              "lock": 0,
+              "mode": 1,
+              "nativeInput": 2,
+              "native_foot": 208,
+              "native_status": 1,
+              "old_native_x": 479,
+              "origin": 77,
+              "original_walk_floor": true,
+              "phase": 15,
+              "pipe_tiles": [
+                18,
+                19,
+                20,
+                21
+              ],
+              "pose": 8,
+              "prior_foot": 209,
+              "projection_width": 40,
+              "query_raw": 0,
+              "query_x": 480,
+              "query_y": 200,
+              "readpoint": "Main82D9-return-82be",
+              "requested_pad": 2,
+              "return_count": 986,
+              "scroll": 417,
+              "source_before": 782,
+              "source_changed": true,
+              "source_material": 1,
+              "source_pad": 2,
+              "source_phase": 0,
+              "source_x": 487,
+              "source_y": 128,
+              "source_y_raw": 128,
+              "surface": 208,
+              "sword": 0,
+              "wall_timer": 0,
+              "world": 0,
+              "x": 479,
+              "y": 176,
+              "y_high": 1
+            },
+            {
+              "A": 0,
+              "A_map": {
+                "address": 0,
+                "kind": 47
+              },
+              "A_shadow": 128,
+              "C_map": {
+                "address": 598016,
+                "kind": 47
+              },
+              "C_shadow": 201,
+              "E_map": {
+                "address": 1040384,
+                "kind": 47
+              },
+              "P": 2,
+              "PC": 33488,
+              "PC_map": {
+                "address": 1032912,
+                "kind": 47
+              },
+              "SP": 252,
+              "X": 255,
+              "Y": 0,
+              "action": 1,
+              "area": 5,
+              "body": [
+                64,
+                184,
+                76,
+                208
+              ],
+              "body_world": [
+                481,
+                184,
+                493,
+                208
+              ],
+              "cached_x": 494,
+              "commit": 784,
+              "delta": 3,
+              "engine": 8,
+              "entry_commit": 783,
+              "facing": 0,
+              "floor_components": {
+                "native_high": true,
+                "native_y": true,
+                "source_foot": true
+              },
+              "foot": 208,
+              "frame": 2277,
+              "gap_avatar_left": -47,
+              "gap_avatar_right": -1,
+              "gap_native_left": -45,
+              "gap_native_right": 1,
+              "ground": 2,
+              "hp": 5,
+              "last_source_y": 128,
+              "level": 0,
+              "lives": 2,
+              "lock": 0,
+              "mode": 1,
+              "nativeInput": 2,
+              "native_foot": 208,
+              "native_status": 1,
+              "old_native_x": 479,
+              "origin": 77,
+              "original_walk_floor": true,
+              "phase": 16,
+              "pipe_tiles": [
+                18,
+                19,
+                20,
+                21
+              ],
+              "pose": 8,
+              "prior_foot": 209,
+              "projection_width": 40,
+              "query_raw": 0,
+              "query_x": 480,
+              "query_y": 200,
+              "readpoint": "Main82D9-return-82d0",
+              "requested_pad": 2,
+              "return_count": 987,
+              "scroll": 417,
+              "source_before": 783,
+              "source_changed": true,
+              "source_material": 1,
+              "source_pad": 2,
+              "source_phase": 0,
+              "source_x": 487,
+              "source_y": 128,
+              "source_y_raw": 128,
+              "surface": 208,
+              "sword": 0,
+              "wall_timer": 0,
+              "world": 0,
+              "x": 479,
+              "y": 176,
+              "y_high": 1
+            },
+            {
+              "A": 0,
+              "A_map": {
+                "address": 0,
+                "kind": 47
+              },
+              "A_shadow": 128,
+              "C_map": {
+                "address": 598016,
+                "kind": 47
+              },
+              "C_shadow": 201,
+              "E_map": {
+                "address": 1040384,
+                "kind": 47
+              },
+              "P": 2,
+              "PC": 33470,
+              "PC_map": {
+                "address": 1032894,
+                "kind": 47
+              },
+              "SP": 252,
+              "X": 0,
+              "Y": 0,
+              "action": 1,
+              "area": 5,
+              "body": [
+                64,
+                184,
+                76,
+                208
+              ],
+              "body_world": [
+                481,
+                184,
+                493,
+                208
+              ],
+              "cached_x": 494,
+              "commit": 785,
+              "delta": 3,
+              "engine": 8,
+              "entry_commit": 784,
+              "facing": 0,
+              "floor_components": {
+                "native_high": true,
+                "native_y": true,
+                "source_foot": true
+              },
+              "foot": 208,
+              "frame": 2279,
+              "gap_avatar_left": -47,
+              "gap_avatar_right": -1,
+              "gap_native_left": -45,
+              "gap_native_right": 1,
+              "ground": 2,
+              "hp": 5,
+              "last_source_y": 128,
+              "level": 0,
+              "lives": 2,
+              "lock": 0,
+              "mode": 1,
+              "nativeInput": 2,
+              "native_foot": 208,
+              "native_status": 1,
+              "old_native_x": 479,
+              "origin": 77,
+              "original_walk_floor": true,
+              "phase": 17,
+              "pipe_tiles": [
+                18,
+                19,
+                20,
+                21
+              ],
+              "pose": 8,
+              "prior_foot": 209,
+              "projection_width": 40,
+              "query_raw": 0,
+              "query_x": 480,
+              "query_y": 200,
+              "readpoint": "Main82D9-return-82be",
+              "requested_pad": 2,
+              "return_count": 988,
+              "scroll": 417,
+              "source_before": 784,
+              "source_changed": true,
+              "source_material": 1,
+              "source_pad": 2,
+              "source_phase": 0,
+              "source_x": 487,
+              "source_y": 128,
+              "source_y_raw": 128,
+              "surface": 208,
+              "sword": 0,
+              "wall_timer": 0,
+              "world": 0,
+              "x": 479,
+              "y": 176,
+              "y_high": 1
+            }
+          ],
+          "completed_sampler": true,
+          "returns": 988,
+          "scope": "Read-only endFrame failure versus stack-matched complete native Main returns",
+          "source_commit_filtered": true
+        },
+        "completed_Main": null,
+        "receipt_SHA256": "1f117747d476f455a15869f1f60f9669b4fe64bbf0e9c89606a3e843b5cace0f"
+      }
+    ],
+    "patch_guard_clear": true,
+    "installed_and_shared_bytes_equal_tested_candidate": true
+  },
+  "outputs": {
+    "captures": 0,
+    "videos": 0,
+    "new_ROM_files": 0,
+    "backups": 0,
+    "releases": 0
+  }
+}

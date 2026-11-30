@@ -1,0 +1,228 @@
+{
+  "A1_SHA256": "1c48c0220c5b89349c62d07175aa77908aa7ae5028c83699a89e6cd6e232693a",
+  "ROM_copies": 0,
+  "WWF_backup_lifetime": {
+    "actual_writers": [
+      [
+        3,
+        56901
+      ],
+      [
+        3,
+        56907
+      ],
+      [
+        3,
+        56913
+      ]
+    ],
+    "fields": [
+      [
+        1,
+        8186
+      ],
+      [
+        1,
+        8187
+      ],
+      [
+        1,
+        8188
+      ]
+    ],
+    "limits": "Coherent authenticated WWF private layout and declared source pointer domains; not arbitrary indirect reads or damaged foreign layouts.",
+    "names": [
+      "WfAudioSavedSmc+2 target low",
+      "+3 target high",
+      "+4 returned A"
+    ],
+    "passed": true,
+    "restore_sequence_SHA256": "c7f5384b4be8f5cd78cd9d051c22b826497558d7a83372a3891c763ac2866069",
+    "save_sequence_SHA256": "768d27ea1cb180207bbe585b55e0c3b2684a923a6e8deade9f42245fa19c0e6a",
+    "sole_private_payload_absolute_readers": [
+      [
+        3,
+        56999
+      ],
+      [
+        3,
+        57005
+      ],
+      [
+        3,
+        57011
+      ]
+    ],
+    "source": "tools\\reference\\wwf_roster_native_support_v1.s",
+    "source_SHA256": "a93d63ec85fc1e05605a73cd8de8f85db02d33b6a9ef8d025270ed67ec16e5a0",
+    "source_contract": "Authenticated WfAudioAcquiredC saves all five operands before native music; sole WfAudioFinishC restores them. IRQ uses no footer. Next accepted NMI saves before restore."
+  },
+  "both_orders_and_canonical_inverse": true,
+  "code_only_rebound_clones_keep_AXYP_PC_SP_cycles_state_and_raw_stops": true,
+  "cut_capture": {
+    "AXYP_SP_live_stack_all_native_SMC_WRAM_maps_peripherals_exact": true,
+    "cases": 80,
+    "cycle_hist": [
+      {
+        "cases": 4,
+        "delta": -46,
+        "name": "HULK HOGAN"
+      },
+      {
+        "cases": 4,
+        "delta": -46,
+        "name": "FF FIGHTER"
+      },
+      {
+        "cases": 29,
+        "delta": -37,
+        "name": "PRINCE PERSIA"
+      },
+      {
+        "cases": 7,
+        "delta": -40,
+        "name": "PRINCE PERSIA"
+      },
+      {
+        "cases": 32,
+        "delta": -50,
+        "name": "DONKEY KONG JR"
+      },
+      {
+        "cases": 4,
+        "delta": -44,
+        "name": "DONKEY KONG JR"
+      }
+    ],
+    "passed": true
+  },
+  "files_written": 0,
+  "interrupts": {
+    "cuts": 58,
+    "each_ISR_restores_AXYP_live_stack_SMC_maps": true,
+    "only_post_NMI_differences_permitted": "Physical1:1FFA/1FFB/1FFC only after individually bound save/restore proof; IRQ +remaining full Main reads none, next normal NMI overwrites each before read, next complete Main fully exact.",
+    "paired_resumed_query_application_and_live_state_exact": true,
+    "passed": true,
+    "scope": "Actual IRQ and busy/lag NMI at every reached rewritten A1 instruction/P(C,I) boundary.",
+    "transport_backup_continuations": 19,
+    "vectors": {
+      "irq": 58,
+      "nmi": 58
+    }
+  },
+  "joint_SHA256": "b96c8832f0565e52fb11c137d6ff07072ffca289979ce8a599ca1ac3f22f091f",
+  "new_sources": 0,
+  "parent_SHA256": "61357f1e5ba59f6ec2fe34ebb1e4d0e59d774bd4966971826104bd562a6d9dab",
+  "passed": true,
+  "profiles": {
+    "all_native_SMC_WRAM_maps_PPU_controller_exact": true,
+    "cohorts": [
+      {
+        "cycles": [
+          377551,
+          371143
+        ],
+        "name": "HULK HOGAN",
+        "owning_calls": {
+          "A1": 36,
+          "D9": 36,
+          "TankCheck": 18,
+          "native": 36
+        },
+        "saved_per_Main": 712,
+        "updates": 9
+      },
+      {
+        "cycles": [
+          408010,
+          406858
+        ],
+        "name": "FF FIGHTER",
+        "owning_calls": {
+          "A1": 36,
+          "D9": 36,
+          "TankCheck": 18
+        },
+        "saved_per_Main": 128,
+        "updates": 9
+      },
+      {
+        "cycles": [
+          326471,
+          325139
+        ],
+        "name": "PRINCE PERSIA",
+        "owning_calls": {
+          "A1": 36,
+          "DkEpoch": 99,
+          "PrinceEpoch": 99,
+          "TankCheck": 18,
+          "native": 36
+        },
+        "saved_per_Main": 148,
+        "updates": 9
+      },
+      {
+        "cycles": [
+          340010,
+          338210
+        ],
+        "name": "DONKEY KONG JR",
+        "owning_calls": {
+          "A1": 36,
+          "DkEpoch": 108,
+          "PrinceEpoch": 72,
+          "TankCheck": 18,
+          "native": 36
+        },
+        "saved_per_Main": 200,
+        "updates": 9
+      }
+    ],
+    "passed": true
+  },
+  "query_header_fault_matrix": {
+    "AXYP_SP_live_stack_all_native_SMC_WRAM_maps_peripherals_exact": true,
+    "cases": 816,
+    "cycle_hist": [
+      {
+        "cases": 140,
+        "delta": -178,
+        "name": "HULK HOGAN"
+      },
+      {
+        "cases": 140,
+        "delta": -32,
+        "name": "FF FIGHTER"
+      },
+      {
+        "cases": 240,
+        "delta": -37,
+        "name": "PRINCE PERSIA"
+      },
+      {
+        "cases": 28,
+        "delta": -172,
+        "name": "PRINCE PERSIA"
+      },
+      {
+        "cases": 252,
+        "delta": -50,
+        "name": "DONKEY KONG JR"
+      },
+      {
+        "cases": 16,
+        "delta": -44,
+        "name": "DONKEY KONG JR"
+      }
+    ],
+    "passed": true
+  },
+  "scope": "Combined A1 interrupt boundaries only; remaining owns D9 boundary proof. No Mesen/native/cadence claim.",
+  "source_SHA256": {
+    "C:\\Users\\kando\\Documents\\ChatGPT\\SMB Crossover\\tools\\audit\\check_shared_a1_admission_1130.py": "bc3c4983bf9094c5c14ad1a669cf925314147d24e454aa90990eb8799dcf8dc3",
+    "C:\\Users\\kando\\Documents\\ChatGPT\\SMB Crossover\\tools\\audit\\compose_shared_a1_admission_1130.py": "f82398bd962241837ea8597f0f5dc130e77a8162023edbd07405596ab7f7a01a",
+    "C:\\Users\\kando\\Documents\\ChatGPT\\SMB Crossover\\tools\\audit\\compose_shared_d9_side_admission_1130.py": "882bc52e8d89b6972dd37e453348e6082630d287b642e05c7bffc87eb473460e"
+  },
+  "source_only": true
+}
