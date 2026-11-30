@@ -19,7 +19,21 @@ TESTS = ('walk-only-both', 'fourth-unarmed', 'floating-brick-right', 'floating-b
 def native(raw, image, tests, walk_readpoint=False, walk_recovery=False, walk_completed=False):
     original = Prince.replay
     def replay(script, path, payload, test, parent):
-        result = original(script, path, payload, test, parent)
+        # The short-pipe/brick factories derive from Walk.controller and then
+        # replace its policy. Attaching a walk-only observer before that rewrite
+        # can leave a suppressed tick with no replacement callback.
+        if test in ('walk-only', 'walk-only-both', 'walk-trace') and (
+                walk_readpoint or walk_recovery or walk_completed):
+            import run_prince_pipe_walk_only_1126 as Walk
+            import prince_walk_readpoint_1130 as Readpoint
+            original_controller = Walk.controller
+            attach = (Readpoint.attach_recovery if walk_recovery else
+                      Readpoint.attach_completed if walk_completed else Readpoint.attach)
+            with patch.object(Walk, 'controller', lambda raw, *a, **k:
+                    attach(original_controller(raw, *a, **k), raw)):
+                result = original(script, path, payload, test, parent)
+        else:
+            result = original(script, path, payload, test, parent)
         receipt = result['receipt']
         short = receipt.get('later_route', {}).get('short_pipe', {})
         walk = receipt.get('later_route', {}).get('walk_only', {})
@@ -40,14 +54,6 @@ def native(raw, image, tests, walk_readpoint=False, walk_recovery=False, walk_co
         stack.enter_context(patch.object(Prince, 'replay', replay))
         stack.enter_context(patch.object(Prince, 'print', lambda *a, **k: None, create=True))
         stack.enter_context(Floor.legacy_observer())
-        if walk_readpoint or walk_recovery or walk_completed:
-            import run_prince_pipe_walk_only_1126 as Walk
-            import prince_walk_readpoint_1130 as Readpoint
-            original_controller = Walk.controller
-            attach = (Readpoint.attach_recovery if walk_recovery else
-                      Readpoint.attach_completed if walk_completed else Readpoint.attach)
-            stack.enter_context(patch.object(Walk, 'controller', lambda payload, *a, **k:
-                attach(original_controller(payload, *a, **k), payload)))
         Prince.native(image, raw, None, tests)
 
 
