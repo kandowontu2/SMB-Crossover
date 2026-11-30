@@ -1,0 +1,992 @@
+{
+  "passed": true,
+  "parent_SHA256": "b474bf805dd5660fcc48065fcd12cb8481171177e6ba02c974ba9cc3e2b6290a",
+  "installed_SHA256": "0b731bb8ac16c3b1bc1eaadc618cb4f58e6b0c9d9e18ef22f6f8d211dd586cdf",
+  "installed_path": "C:/Users/kando/Downloads/SMB-Crossover-Latest-WIP-MMC5.nes",
+  "source_receipt_path": "build/shared-wwf-pose-1130/receipt.json",
+  "source_receipt_SHA256": "15461a9d260736e0a8963c9af1d637c836877129f6836e254deda37bd0c48764",
+  "source_qualification": {
+    "passed": true,
+    "source_CPU_only": true,
+    "Mesen": false,
+    "parent_SHA256": "b474bf805dd5660fcc48065fcd12cb8481171177e6ba02c974ba9cc3e2b6290a",
+    "candidate_SHA256": "0b731bb8ac16c3b1bc1eaadc618cb4f58e6b0c9d9e18ef22f6f8d211dd586cdf",
+    "runtime_SHA256": "1c2ab5edcb7ab11ca63135bee0f3de9b4b325cba1ff72979ace3e29b93d29864",
+    "extents": [
+      {
+        "offset": 791630,
+        "bytes": 265,
+        "old_SHA256": "e659ea8e2dcf4d529d279ab7d2741f83ffdbb97eb2589cde73b116f041078b11",
+        "new_SHA256": "1c2ab5edcb7ab11ca63135bee0f3de9b4b325cba1ff72979ace3e29b93d29864",
+        "role": "owned compact decoder and existing-key reuse"
+      },
+      {
+        "offset": 794567,
+        "bytes": 3,
+        "old_SHA256": "2b6a5a7c92335ef924bb8f9a1d42d87fb57ba9658f552f60f60f993dbf99382a",
+        "new_SHA256": "c10ddc02e435dfb54291f41912e291134b6e2eaf4b263b8383df06d3b3cb7613",
+        "role": "only native96 external cold map entry"
+      }
+    ],
+    "observer_layout": {
+      "native_bank": 96,
+      "raw_tag": 224,
+      "BuildPose": 46142,
+      "original_MapBodyPage": 46355,
+      "MapBodyPage": 46366,
+      "ColdBody_map_call": 49079,
+      "Graphics": 46065,
+      "DrawBody": 46407
+    },
+    "metadata": {
+      "passed": true,
+      "poses": 195,
+      "facings": 390,
+      "key_classes": 390,
+      "key_offsets": [
+        "0xdd71",
+        "0xdd70",
+        "0xdd72",
+        "0xdd75"
+      ],
+      "every_key_unique": true,
+      "cold_fields_all_zero": true,
+      "minimum_width": 13,
+      "maximum_width": 20,
+      "owned_page_domain": [
+        0,
+        83
+      ],
+      "maximum_cells": 17,
+      "metadata_SHA256": "7d997aadb6b3981111cd8cf89c1fad8695820df22dfb5d11ea1768abe941a3a1",
+      "art_SHA256": "4453a218181ca48678b9d4aae001d52655d2aa05ef9846ee6a5ed4de73087c2d",
+      "A1_SHA256": "841bfe2ba76ff02754a06b30813257707e81b69e2e7a252340ff488c7f7b261a",
+      "C2_SHA256": "4c15e50889a49ed209c192cc6195782637fe4360f9018b71822c1fb2f3967467",
+      "A3_SHA256": "b198cbd7680d8b1715ff77c011e0c320e56e4504ecc2ef75f7526cf2e126b413"
+    },
+    "ingress": {
+      "passed": true,
+      "native96_external_near_calls": [
+        [
+          46120,
+          32,
+          46142
+        ],
+        [
+          46462,
+          32,
+          46142
+        ],
+        [
+          49079,
+          32,
+          46355
+        ]
+      ],
+      "resolver_rows": 36,
+      "no_public_target_to_interior": true,
+      "all128_native_literal_farcall_ingress_census": [],
+      "direct_BuildPose_callers": [
+        "GraphicsB428",
+        "DrawBodyB57E"
+      ],
+      "only_external_map_call": "ColdBodyBFB7",
+      "idle_pages": [
+        62,
+        44,
+        18,
+        31,
+        47,
+        77
+      ],
+      "direct_native96_pose_writer_PCs": [
+        "0xaa8e",
+        "0xb44d",
+        "0xb453",
+        "0xb47b",
+        "0xb4a5",
+        "0xb4aa",
+        "0xb4b1",
+        "0xb4b9",
+        "0xb4be",
+        "0xb4cc",
+        "0xb4da",
+        "0xb4f0",
+        "0xb4fa",
+        "0xb503",
+        "0xb50b"
+      ],
+      "cold_clear": "AA8A: A900 A252 9D2ADD CA 10FA zeros DD2A..DD7C",
+      "no_direct_pose_writer_in_A1_C2_A3": true,
+      "full256_index_reach_writer_PCs": [
+        "0xaa8e",
+        "0xb4cc",
+        "0xb4da",
+        "0xb4f0",
+        "0xb4fa"
+      ],
+      "unrelated_B513_native_alias_banks": [
+        69,
+        95
+      ],
+      "original_source": [
+        "tools/reference/wwf_hogan_runtime_v13.s",
+        "tools/reference/wwf_roster_pose_decoder_v1.s",
+        "tools/audit/join_wwf_roster_bounded_v1.py"
+      ],
+      "ownership": "The69-byte buffer and6 pose fields are cold-zeroed C2 state. BuildPose and the complete constructor clear are the direct packet writers; source movement writes separate PreviousInputDD6F. Metadata cold copying occurs under invalid Ready and reloads the complete C2 template before selected-role metadata. P1 attributes/packets are DE9C..DEBF, not this packet."
+    },
+    "cold_and_Main": {
+      "passed": true,
+      "real_cold_Start_all6roles_both_images": true,
+      "accepted_update_pairs": 324,
+      "rows": [
+        {
+          "name": "HULK HOGAN",
+          "updates": 54,
+          "minimum_saved": 1274,
+          "maximum_saved": 2838,
+          "mean_saved": 2239.0185185185187,
+          "saved_histogram": {
+            "1274": 1,
+            "1418": 1,
+            "1420": 1,
+            "1745": 1,
+            "2074": 3,
+            "2304": 43,
+            "2306": 3,
+            "2838": 1
+          }
+        },
+        {
+          "name": "TED DIBIASE",
+          "updates": 54,
+          "minimum_saved": 1418,
+          "maximum_saved": 2756,
+          "mean_saved": 2634.703703703704,
+          "saved_histogram": {
+            "1418": 1,
+            "1580": 1,
+            "1698": 2,
+            "2304": 3,
+            "2568": 3,
+            "2756": 44
+          }
+        },
+        {
+          "name": "BAM BAM BIGELOW",
+          "updates": 54,
+          "minimum_saved": 1698,
+          "maximum_saved": 3452,
+          "mean_saved": 3089.1111111111113,
+          "saved_histogram": {
+            "1698": 1,
+            "1844": 1,
+            "1990": 1,
+            "2136": 1,
+            "2756": 3,
+            "2988": 3,
+            "3220": 43,
+            "3452": 1
+          }
+        },
+        {
+          "name": "HONKY TONK MAN",
+          "updates": 54,
+          "minimum_saved": 1564,
+          "maximum_saved": 2988,
+          "mean_saved": 2844.259259259259,
+          "saved_histogram": {
+            "1564": 1,
+            "1577": 1,
+            "1844": 1,
+            "1845": 1,
+            "2536": 3,
+            "2560": 3,
+            "2988": 44
+          }
+        },
+        {
+          "name": "RANDY SAVAGE",
+          "updates": 54,
+          "minimum_saved": 1261,
+          "maximum_saved": 2756,
+          "mean_saved": 2595.8333333333335,
+          "saved_histogram": {
+            "1261": 1,
+            "1432": 1,
+            "1564": 1,
+            "1698": 1,
+            "2060": 3,
+            "2332": 3,
+            "2536": 1,
+            "2756": 43
+          }
+        },
+        {
+          "name": "ANDRE THE GIANT",
+          "updates": 54,
+          "minimum_saved": 1420,
+          "maximum_saved": 2552,
+          "mean_saved": 2256.8518518518517,
+          "saved_histogram": {
+            "1420": 3,
+            "1572": 1,
+            "2306": 47,
+            "2552": 3
+          }
+        }
+      ]
+    },
+    "public_standalone_and_invalidation": {
+      "passed": true,
+      "pose_and_clamp_states": 688,
+      "three_worker_pairs_per_state": 2064,
+      "independent_key_invalidations": 24,
+      "all16_cookie_byte_invalidations_all6roles": 96,
+      "standalone_cold_DrawBody": 6,
+      "extra_status_worker_pairs": 60,
+      "interposed_source_group_frame_and_facing_changes": true,
+      "all_buffers_native_maps_ordered_PPU_exact": true,
+      "scope": "Full first-stage matrix completed before the separately qualified constructor and ISR checks; runtime stayed byte-exact throughout."
+    },
+    "interrupts": {
+      "passed": true,
+      "cuts": 257,
+      "vectors": {
+        "NMI": 257,
+        "IRQ": 149,
+        "nestedIRQ": 32
+      },
+      "minimum_ISR_SP": 191,
+      "foreground_live_stack_SMC_ZP_physical_WRAM_and_continuation_exact": true,
+      "private_effects_exactly_match_parent_writes": true,
+      "allowed_audio_private_ranges": [
+        "A1:BFA7..BFB0",
+        "A1:BFF8..BFFD",
+        "C2:C500..C5BF"
+      ],
+      "explicitly_no_ISR_writes_to_pose_buffer_keys_or_metadata": true,
+      "pending_mapper_boundary": "Expected mapping derives only from actual parent ISR port writes. NMI may restore a pending bank switch; IRQ need not touch it.",
+      "native_parent_matched_effect_addresses": [
+        "013A",
+        "7284",
+        "7288",
+        "728C",
+        "72CC",
+        "72D0",
+        "72D4"
+      ]
+    },
+    "mapper_domain": {
+      "passed": true,
+      "cases": 21504,
+      "all84_owned_pages": true,
+      "all256_P": true,
+      "actual_CHR_publication_AXYP_SP_native_SMC_WRAM_maps_PPU_exact": true,
+      "cycles_saved_histogram": {
+        "8": 14848,
+        "14": 4608,
+        "15": 2048
+      }
+    },
+    "constructor_domain": {
+      "passed": true,
+      "cases": 6,
+      "real_constructor_cleared_all_cache_fields": true,
+      "standalone_cold_DrawBody_saved": {
+        "HULK HOGAN": 265,
+        "TED DIBIASE": 319,
+        "BAM BAM BIGELOW": 379,
+        "HONKY TONK MAN": 349,
+        "RANDY SAVAGE": 319,
+        "ANDRE THE GIANT": 266
+      }
+    },
+    "all_unowned_native_CHR_packets_cookies_assets_exact": true,
+    "qualification_execution": "Staged bounded stdout-only checks. Completed324Main/688pose stages retained unchanged; subsequent constructor,mapper and ISR stages separately executed. No runtime byte changed between stages. Aggregate contains no new inferred pass counts.",
+    "reproduce": "check_wwf_pose_reuse_1130.qualify(parent) runs every stage in memory; public functions permit bounded staged runs. No historical outputs needed.",
+    "bindings": {
+      "C:\\Users\\kando\\Documents\\ChatGPT\\SMB Crossover\\tools\\audit\\compose_wwf_pose_reuse_1130.py": "54091bdd4315ca0f8c953bd2a9a935c7001da1f53f911ac59d1c16f7c6b13223",
+      "C:\\Users\\kando\\Documents\\ChatGPT\\SMB Crossover\\tools\\audit\\check_wwf_pose_reuse_1130.py": "cde7c4a1c78d40aa784d9ebe68016c59acca18094783abd6b7e05efae372a7d1",
+      "C:\\Users\\kando\\Documents\\ChatGPT\\SMB Crossover\\tools\\audit\\check_shinobi_shared_epoch_1130.py": "7d9e9d78f51c95f956ca4ebf923e7ab11d8503d17564fe02caf9b0d5e2e9494d",
+      "tools\\reference\\wwf_hogan_runtime_v13.s": "0f5fa995e0314ab86b608412421eecf091c01eae41865d2bcd9b099d9701f377",
+      "tools\\reference\\wwf_roster_pose_decoder_v1.s": "5250ab2c7c3db784f84a547b062508ede85b5351a02cda1af29503fc7b1434bb",
+      "tools\\audit\\join_wwf_roster_bounded_v1.py": "99cd430454b0cbf8791df3d5248041c91b5dabc31dcc30f52b1e37b3de660dbc",
+      "tools\\reference\\wwf_roster_native_support_v1.s": "a93d63ec85fc1e05605a73cd8de8f85db02d33b6a9ef8d025270ed67ec16e5a0",
+      "tools\\reference\\wwf_audio_virtual_read_v2.s": "b432b5d525bdbbbc1a1ebe65bdb0ee9423a2e23f9bec2adee5f6035a6b0b9bf7"
+    }
+  },
+  "private_native": [
+    {
+      "character": "HULK HOGAN",
+      "ROM": "b474bf805dd5660fcc48065fcd12cb8481171177e6ba02c974ba9cc3e2b6290a",
+      "receipt_SHA256": "ee254ed27b22c105aedd31c7a8c98c5cf14dfdcf27ebda07ef829c641e306391",
+      "cadence": {
+        "inclusive_video_frames": 160,
+        "measured_Main": 96,
+        "Main_return_histogram": {
+          "0": 64,
+          "1": 96
+        },
+        "no_controller_read_frames": 112,
+        "native_lag_NMI": 112,
+        "inclusive_Main_costs": {
+          "idle": {
+            "calls": 48,
+            "cycles": 1957219,
+            "maximum": 50194
+          },
+          "right": {
+            "calls": 48,
+            "cycles": 2122839,
+            "maximum": 58791
+          }
+        }
+      }
+    },
+    {
+      "character": "HULK HOGAN",
+      "ROM": "0b731bb8ac16c3b1bc1eaadc618cb4f58e6b0c9d9e18ef22f6f8d211dd586cdf",
+      "receipt_SHA256": "43948ccb9cfec77c7c5509837bb8eaa92b1258feb320b15c40970a89ea68530a",
+      "cadence": {
+        "inclusive_video_frames": 157,
+        "measured_Main": 96,
+        "Main_return_histogram": {
+          "0": 61,
+          "1": 96
+        },
+        "no_controller_read_frames": 109,
+        "native_lag_NMI": 109,
+        "inclusive_Main_costs": {
+          "idle": {
+            "calls": 48,
+            "cycles": 1872115,
+            "maximum": 47830
+          },
+          "right": {
+            "calls": 48,
+            "cycles": 2037794,
+            "maximum": 54639
+          }
+        }
+      }
+    },
+    {
+      "character": "TED DIBIASE",
+      "ROM": "b474bf805dd5660fcc48065fcd12cb8481171177e6ba02c974ba9cc3e2b6290a",
+      "receipt_SHA256": "4fe4493ef815dceef84d4f79fd5882aa5b6d6fb4b7c747211e84b107bf9a403a",
+      "cadence": {
+        "inclusive_video_frames": 161,
+        "measured_Main": 96,
+        "Main_return_histogram": {
+          "0": 65,
+          "1": 96
+        },
+        "no_controller_read_frames": 113,
+        "native_lag_NMI": 113,
+        "inclusive_Main_costs": {
+          "idle": {
+            "calls": 48,
+            "cycles": 1985930,
+            "maximum": 51458
+          },
+          "right": {
+            "calls": 48,
+            "cycles": 2123871,
+            "maximum": 59891
+          }
+        }
+      }
+    },
+    {
+      "character": "TED DIBIASE",
+      "ROM": "0b731bb8ac16c3b1bc1eaadc618cb4f58e6b0c9d9e18ef22f6f8d211dd586cdf",
+      "receipt_SHA256": "6a4a41f74213ab090288b079ffb8e128b141afab464e6fcf946f760e3573c1e4",
+      "cadence": {
+        "inclusive_video_frames": 157,
+        "measured_Main": 96,
+        "Main_return_histogram": {
+          "0": 61,
+          "1": 96
+        },
+        "no_controller_read_frames": 108,
+        "native_lag_NMI": 108,
+        "inclusive_Main_costs": {
+          "idle": {
+            "calls": 48,
+            "cycles": 1880039,
+            "maximum": 48630
+          },
+          "right": {
+            "calls": 48,
+            "cycles": 2032735,
+            "maximum": 57852
+          }
+        }
+      }
+    },
+    {
+      "character": "BAM BAM BIGELOW",
+      "ROM": "b474bf805dd5660fcc48065fcd12cb8481171177e6ba02c974ba9cc3e2b6290a",
+      "receipt_SHA256": "152d68040cf8b1aec033255285b2cd1d8f10f789b68f89b66953c2408a45dd03",
+      "cadence": {
+        "inclusive_video_frames": 168,
+        "measured_Main": 96,
+        "Main_return_histogram": {
+          "0": 72,
+          "1": 96
+        },
+        "no_controller_read_frames": 120,
+        "native_lag_NMI": 120,
+        "inclusive_Main_costs": {
+          "idle": {
+            "calls": 48,
+            "cycles": 2020103,
+            "maximum": 51484
+          },
+          "right": {
+            "calls": 48,
+            "cycles": 2167899,
+            "maximum": 61246
+          }
+        }
+      }
+    },
+    {
+      "character": "BAM BAM BIGELOW",
+      "ROM": "0b731bb8ac16c3b1bc1eaadc618cb4f58e6b0c9d9e18ef22f6f8d211dd586cdf",
+      "receipt_SHA256": "b141796a962aa1b4644a216be742f383191bc908157614678a5adf43ca6b50e3",
+      "cadence": {
+        "inclusive_video_frames": 157,
+        "measured_Main": 96,
+        "Main_return_histogram": {
+          "0": 61,
+          "1": 96
+        },
+        "no_controller_read_frames": 109,
+        "native_lag_NMI": 109,
+        "inclusive_Main_costs": {
+          "idle": {
+            "calls": 48,
+            "cycles": 1887058,
+            "maximum": 48180
+          },
+          "right": {
+            "calls": 48,
+            "cycles": 2048769,
+            "maximum": 58419
+          }
+        }
+      }
+    },
+    {
+      "character": "HONKY TONK MAN",
+      "ROM": "b474bf805dd5660fcc48065fcd12cb8481171177e6ba02c974ba9cc3e2b6290a",
+      "receipt_SHA256": "75a419a53e19feea962f09e7e65f39038dbc3d3b24242af234a54b66ea11194c",
+      "cadence": {
+        "inclusive_video_frames": 158,
+        "measured_Main": 96,
+        "Main_return_histogram": {
+          "0": 62,
+          "1": 96
+        },
+        "no_controller_read_frames": 110,
+        "native_lag_NMI": 110,
+        "inclusive_Main_costs": {
+          "idle": {
+            "calls": 48,
+            "cycles": 1994428,
+            "maximum": 50609
+          },
+          "right": {
+            "calls": 48,
+            "cycles": 2127871,
+            "maximum": 61884
+          }
+        }
+      }
+    },
+    {
+      "character": "HONKY TONK MAN",
+      "ROM": "0b731bb8ac16c3b1bc1eaadc618cb4f58e6b0c9d9e18ef22f6f8d211dd586cdf",
+      "receipt_SHA256": "82fa6044d6ceab32846d118185864dd24d6289c5b24b9edfa13cdedaf46f8e58",
+      "cadence": {
+        "inclusive_video_frames": 156,
+        "measured_Main": 96,
+        "Main_return_histogram": {
+          "0": 60,
+          "1": 96
+        },
+        "no_controller_read_frames": 108,
+        "native_lag_NMI": 108,
+        "inclusive_Main_costs": {
+          "idle": {
+            "calls": 48,
+            "cycles": 1884052,
+            "maximum": 47543
+          },
+          "right": {
+            "calls": 48,
+            "cycles": 2032290,
+            "maximum": 57193
+          }
+        }
+      }
+    },
+    {
+      "character": "RANDY SAVAGE",
+      "ROM": "b474bf805dd5660fcc48065fcd12cb8481171177e6ba02c974ba9cc3e2b6290a",
+      "receipt_SHA256": "92e2935e429add1a047a81dbf6f76090bc1f284f900a4a40e7f0c3a8005e6630",
+      "cadence": {
+        "inclusive_video_frames": 159,
+        "measured_Main": 96,
+        "Main_return_histogram": {
+          "0": 63,
+          "1": 96
+        },
+        "no_controller_read_frames": 109,
+        "native_lag_NMI": 109,
+        "inclusive_Main_costs": {
+          "idle": {
+            "calls": 48,
+            "cycles": 1987425,
+            "maximum": 50557
+          },
+          "right": {
+            "calls": 48,
+            "cycles": 2123667,
+            "maximum": 59557
+          }
+        }
+      }
+    },
+    {
+      "character": "RANDY SAVAGE",
+      "ROM": "0b731bb8ac16c3b1bc1eaadc618cb4f58e6b0c9d9e18ef22f6f8d211dd586cdf",
+      "receipt_SHA256": "dbee89102b67c6eaf546270f653c0ae06afc2bfb4894e841e0d44f52ccb8c440",
+      "cadence": {
+        "inclusive_video_frames": 156,
+        "measured_Main": 96,
+        "Main_return_histogram": {
+          "0": 60,
+          "1": 96
+        },
+        "no_controller_read_frames": 107,
+        "native_lag_NMI": 107,
+        "inclusive_Main_costs": {
+          "idle": {
+            "calls": 48,
+            "cycles": 1885617,
+            "maximum": 47729
+          },
+          "right": {
+            "calls": 48,
+            "cycles": 2032514,
+            "maximum": 57760
+          }
+        }
+      }
+    },
+    {
+      "character": "ANDRE THE GIANT",
+      "ROM": "b474bf805dd5660fcc48065fcd12cb8481171177e6ba02c974ba9cc3e2b6290a",
+      "receipt_SHA256": "48e595210eb03141ce394c24b03f07ef54613f4439ef4f22e37b065074e3927d",
+      "cadence": {
+        "inclusive_video_frames": 157,
+        "measured_Main": 96,
+        "Main_return_histogram": {
+          "0": 61,
+          "1": 96
+        },
+        "no_controller_read_frames": 106,
+        "native_lag_NMI": 106,
+        "inclusive_Main_costs": {
+          "idle": {
+            "calls": 48,
+            "cycles": 1952329,
+            "maximum": 50038
+          },
+          "right": {
+            "calls": 48,
+            "cycles": 2095110,
+            "maximum": 58690
+          }
+        }
+      }
+    },
+    {
+      "character": "ANDRE THE GIANT",
+      "ROM": "0b731bb8ac16c3b1bc1eaadc618cb4f58e6b0c9d9e18ef22f6f8d211dd586cdf",
+      "receipt_SHA256": "cb2e30fd9e015a7b17f62d9156cbcebd62dbc06e068e267eced4324d0bf6f4c7",
+      "cadence": {
+        "inclusive_video_frames": 153,
+        "measured_Main": 96,
+        "Main_return_histogram": {
+          "0": 57,
+          "1": 96
+        },
+        "no_controller_read_frames": 105,
+        "native_lag_NMI": 105,
+        "inclusive_Main_costs": {
+          "idle": {
+            "calls": 48,
+            "cycles": 1867153,
+            "maximum": 47672
+          },
+          "right": {
+            "calls": 48,
+            "cycles": 2015664,
+            "maximum": 54802
+          }
+        }
+      }
+    },
+    {
+      "character": "BASS",
+      "ROM": "b474bf805dd5660fcc48065fcd12cb8481171177e6ba02c974ba9cc3e2b6290a",
+      "receipt_SHA256": "3ed2185365dbf4001c4391801e8e91e566734976302d8c52fa882e3678f017fd",
+      "cadence": {
+        "inclusive_video_frames": 64,
+        "measured_Main": 64,
+        "Main_return_histogram": {
+          "0": 11,
+          "1": 42,
+          "2": 11
+        },
+        "no_controller_read_frames": 7,
+        "native_lag_NMI": 7,
+        "inclusive_Main_costs": {
+          "idle": {
+            "calls": 48,
+            "cycles": 1139057,
+            "maximum": 29005
+          },
+          "right": {
+            "calls": 16,
+            "cycles": 379100,
+            "maximum": 30608
+          }
+        }
+      }
+    },
+    {
+      "character": "BASS",
+      "ROM": "0b731bb8ac16c3b1bc1eaadc618cb4f58e6b0c9d9e18ef22f6f8d211dd586cdf",
+      "receipt_SHA256": "941ddc40d2a65e1ee78c809fce6f55b28d65a302eda65c496a70a912bee53b85",
+      "cadence": {
+        "inclusive_video_frames": 64,
+        "measured_Main": 64,
+        "Main_return_histogram": {
+          "0": 11,
+          "1": 42,
+          "2": 11
+        },
+        "no_controller_read_frames": 7,
+        "native_lag_NMI": 7,
+        "inclusive_Main_costs": {
+          "idle": {
+            "calls": 48,
+            "cycles": 1139057,
+            "maximum": 29005
+          },
+          "right": {
+            "calls": 16,
+            "cycles": 379100,
+            "maximum": 30608
+          }
+        }
+      }
+    },
+    {
+      "character": "FF FIGHTER",
+      "ROM": "b474bf805dd5660fcc48065fcd12cb8481171177e6ba02c974ba9cc3e2b6290a",
+      "receipt_SHA256": "0f028c553a252056f5ba59d8841e7f7cbd277ef3d4f032785404f058b1ddb6ab",
+      "cadence": {
+        "inclusive_video_frames": 96,
+        "measured_Main": 64,
+        "Main_return_histogram": {
+          "0": 32,
+          "1": 64
+        },
+        "no_controller_read_frames": 64,
+        "native_lag_NMI": 64,
+        "inclusive_Main_costs": {
+          "idle": {
+            "calls": 48,
+            "cycles": 1855084,
+            "maximum": 44419
+          },
+          "right": {
+            "calls": 16,
+            "cycles": 617148,
+            "maximum": 43304
+          }
+        }
+      }
+    },
+    {
+      "character": "FF FIGHTER",
+      "ROM": "0b731bb8ac16c3b1bc1eaadc618cb4f58e6b0c9d9e18ef22f6f8d211dd586cdf",
+      "receipt_SHA256": "cd751e114edcfb46d24ea74783b6fb20c87d419276b9f65daf2bff5386c7551e",
+      "cadence": {
+        "inclusive_video_frames": 96,
+        "measured_Main": 64,
+        "Main_return_histogram": {
+          "0": 32,
+          "1": 64
+        },
+        "no_controller_read_frames": 64,
+        "native_lag_NMI": 64,
+        "inclusive_Main_costs": {
+          "idle": {
+            "calls": 48,
+            "cycles": 1855084,
+            "maximum": 44419
+          },
+          "right": {
+            "calls": 16,
+            "cycles": 617148,
+            "maximum": 43304
+          }
+        }
+      }
+    }
+  ],
+  "actual_Downloads": [
+    {
+      "character": "HULK HOGAN",
+      "ROM": "0b731bb8ac16c3b1bc1eaadc618cb4f58e6b0c9d9e18ef22f6f8d211dd586cdf",
+      "receipt_SHA256": "43948ccb9cfec77c7c5509837bb8eaa92b1258feb320b15c40970a89ea68530a",
+      "launch": "actual Downloads",
+      "cadence": {
+        "inclusive_video_frames": 157,
+        "measured_Main": 96,
+        "Main_return_histogram": {
+          "0": 61,
+          "1": 96
+        },
+        "no_controller_read_frames": 109,
+        "native_lag_NMI": 109,
+        "inclusive_Main_costs": {
+          "idle": {
+            "calls": 48,
+            "cycles": 1872115,
+            "maximum": 47830
+          },
+          "right": {
+            "calls": 48,
+            "cycles": 2037794,
+            "maximum": 54639
+          }
+        }
+      }
+    },
+    {
+      "character": "TED DIBIASE",
+      "ROM": "0b731bb8ac16c3b1bc1eaadc618cb4f58e6b0c9d9e18ef22f6f8d211dd586cdf",
+      "receipt_SHA256": "6a4a41f74213ab090288b079ffb8e128b141afab464e6fcf946f760e3573c1e4",
+      "launch": "actual Downloads",
+      "cadence": {
+        "inclusive_video_frames": 157,
+        "measured_Main": 96,
+        "Main_return_histogram": {
+          "0": 61,
+          "1": 96
+        },
+        "no_controller_read_frames": 108,
+        "native_lag_NMI": 108,
+        "inclusive_Main_costs": {
+          "idle": {
+            "calls": 48,
+            "cycles": 1880039,
+            "maximum": 48630
+          },
+          "right": {
+            "calls": 48,
+            "cycles": 2032735,
+            "maximum": 57852
+          }
+        }
+      }
+    },
+    {
+      "character": "BAM BAM BIGELOW",
+      "ROM": "0b731bb8ac16c3b1bc1eaadc618cb4f58e6b0c9d9e18ef22f6f8d211dd586cdf",
+      "receipt_SHA256": "b141796a962aa1b4644a216be742f383191bc908157614678a5adf43ca6b50e3",
+      "launch": "actual Downloads",
+      "cadence": {
+        "inclusive_video_frames": 157,
+        "measured_Main": 96,
+        "Main_return_histogram": {
+          "0": 61,
+          "1": 96
+        },
+        "no_controller_read_frames": 109,
+        "native_lag_NMI": 109,
+        "inclusive_Main_costs": {
+          "idle": {
+            "calls": 48,
+            "cycles": 1887058,
+            "maximum": 48180
+          },
+          "right": {
+            "calls": 48,
+            "cycles": 2048769,
+            "maximum": 58419
+          }
+        }
+      }
+    },
+    {
+      "character": "HONKY TONK MAN",
+      "ROM": "0b731bb8ac16c3b1bc1eaadc618cb4f58e6b0c9d9e18ef22f6f8d211dd586cdf",
+      "receipt_SHA256": "82fa6044d6ceab32846d118185864dd24d6289c5b24b9edfa13cdedaf46f8e58",
+      "launch": "actual Downloads",
+      "cadence": {
+        "inclusive_video_frames": 156,
+        "measured_Main": 96,
+        "Main_return_histogram": {
+          "0": 60,
+          "1": 96
+        },
+        "no_controller_read_frames": 108,
+        "native_lag_NMI": 108,
+        "inclusive_Main_costs": {
+          "idle": {
+            "calls": 48,
+            "cycles": 1884052,
+            "maximum": 47543
+          },
+          "right": {
+            "calls": 48,
+            "cycles": 2032290,
+            "maximum": 57193
+          }
+        }
+      }
+    },
+    {
+      "character": "RANDY SAVAGE",
+      "ROM": "0b731bb8ac16c3b1bc1eaadc618cb4f58e6b0c9d9e18ef22f6f8d211dd586cdf",
+      "receipt_SHA256": "dbee89102b67c6eaf546270f653c0ae06afc2bfb4894e841e0d44f52ccb8c440",
+      "launch": "actual Downloads",
+      "cadence": {
+        "inclusive_video_frames": 156,
+        "measured_Main": 96,
+        "Main_return_histogram": {
+          "0": 60,
+          "1": 96
+        },
+        "no_controller_read_frames": 107,
+        "native_lag_NMI": 107,
+        "inclusive_Main_costs": {
+          "idle": {
+            "calls": 48,
+            "cycles": 1885617,
+            "maximum": 47729
+          },
+          "right": {
+            "calls": 48,
+            "cycles": 2032514,
+            "maximum": 57760
+          }
+        }
+      }
+    },
+    {
+      "character": "ANDRE THE GIANT",
+      "ROM": "0b731bb8ac16c3b1bc1eaadc618cb4f58e6b0c9d9e18ef22f6f8d211dd586cdf",
+      "receipt_SHA256": "cb2e30fd9e015a7b17f62d9156cbcebd62dbc06e068e267eced4324d0bf6f4c7",
+      "launch": "actual Downloads",
+      "cadence": {
+        "inclusive_video_frames": 153,
+        "measured_Main": 96,
+        "Main_return_histogram": {
+          "0": 57,
+          "1": 96
+        },
+        "no_controller_read_frames": 105,
+        "native_lag_NMI": 105,
+        "inclusive_Main_costs": {
+          "idle": {
+            "calls": 48,
+            "cycles": 1867153,
+            "maximum": 47672
+          },
+          "right": {
+            "calls": 48,
+            "cycles": 2015664,
+            "maximum": 54802
+          }
+        }
+      }
+    },
+    {
+      "character": "BASS",
+      "ROM": "0b731bb8ac16c3b1bc1eaadc618cb4f58e6b0c9d9e18ef22f6f8d211dd586cdf",
+      "receipt_SHA256": "941ddc40d2a65e1ee78c809fce6f55b28d65a302eda65c496a70a912bee53b85",
+      "launch": "actual Downloads",
+      "cadence": {
+        "inclusive_video_frames": 64,
+        "measured_Main": 64,
+        "Main_return_histogram": {
+          "0": 11,
+          "1": 42,
+          "2": 11
+        },
+        "no_controller_read_frames": 7,
+        "native_lag_NMI": 7,
+        "inclusive_Main_costs": {
+          "idle": {
+            "calls": 48,
+            "cycles": 1139057,
+            "maximum": 29005
+          },
+          "right": {
+            "calls": 16,
+            "cycles": 379100,
+            "maximum": 30608
+          }
+        }
+      }
+    },
+    {
+      "character": "FF FIGHTER",
+      "ROM": "0b731bb8ac16c3b1bc1eaadc618cb4f58e6b0c9d9e18ef22f6f8d211dd586cdf",
+      "receipt_SHA256": "cd751e114edcfb46d24ea74783b6fb20c87d419276b9f65daf2bff5386c7551e",
+      "launch": "actual Downloads",
+      "cadence": {
+        "inclusive_video_frames": 96,
+        "measured_Main": 64,
+        "Main_return_histogram": {
+          "0": 32,
+          "1": 64
+        },
+        "no_controller_read_frames": 64,
+        "native_lag_NMI": 64,
+        "inclusive_Main_costs": {
+          "idle": {
+            "calls": 48,
+            "cycles": 1855084,
+            "maximum": 44419
+          },
+          "right": {
+            "calls": 16,
+            "cycles": 617148,
+            "maximum": 43304
+          }
+        }
+      }
+    }
+  ],
+  "all_actual_Downloads_receipts_match_private": true,
+  "patch_guard_before_after_clear": true,
+  "installed_bytes_match_tested_candidate": true,
+  "captures": 0,
+  "videos": 0,
+  "backup_copies": 0,
+  "GitHub_releases": 0,
+  "coverage_limit": "Six wrestler cold/opening and standalone pose/mapper/interrupt checks; this is not a new full-roster stage/powerup or lag-free claim.",
+  "remaining_work": "Continue shared far-wrapper transport, NMI/audio overhead and fixed-space/parser research. All4 WWF full header checks remain; no unsafe global commit token was added."
+}
