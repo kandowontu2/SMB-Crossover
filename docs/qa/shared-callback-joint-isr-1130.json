@@ -1,0 +1,1053 @@
+{
+  "passed": true,
+  "parent_SHA256": "dec55fa8880f737880667930f2b5ac7f50b19139554c7d9ebe5ace2a708e9d4e",
+  "candidate_SHA256": "5430f6c5c9e50e5fe0b3d26789430d4c6632a72024c779a814103d93d67ef12b",
+  "source_CPU_only": true,
+  "Mesen": false,
+  "other_three_stages_present_in_both_images": true,
+  "stages": [
+    {
+      "passed": true,
+      "source_CPU_only": true,
+      "Mesen": false,
+      "parent_SHA256": "dec55fa8880f737880667930f2b5ac7f50b19139554c7d9ebe5ace2a708e9d4e",
+      "candidate_SHA256": "5430f6c5c9e50e5fe0b3d26789430d4c6632a72024c779a814103d93d67ef12b",
+      "envelope": "e0",
+      "other_three_stage_SHA256": "be23b3eac0f9bc072ac8ae8297c87f4a8da13f4787ece1d5daddb2ede9569fe7",
+      "no_ROM_copy": true,
+      "outputs": 0,
+      "Main": {
+        "passed": true,
+        "classes": 1,
+        "rows": [
+          {
+            "name": "HULK HOGAN",
+            "tests": [
+              {
+                "phase": "idle",
+                "pad": 0,
+                "updates": 1,
+                "saved_per_Main": 267,
+                "calls": {
+                  "ready": 13,
+                  "ready_E0": 8,
+                  "ready_other": 5
+                }
+              },
+              {
+                "phase": "right",
+                "pad": 1,
+                "updates": 1,
+                "saved_per_Main": 267,
+                "calls": {
+                  "ready": 13,
+                  "ready_E0": 8,
+                  "ready_other": 5
+                }
+              },
+              {
+                "phase": "release",
+                "pad": 0,
+                "updates": 1,
+                "saved_per_Main": 267,
+                "calls": {
+                  "ready": 13,
+                  "ready_E0": 8,
+                  "ready_other": 5
+                }
+              }
+            ]
+          }
+        ],
+        "actual_cold_menu_Start": true,
+        "full_Main_normal_NMI_AXYP_live_stack_all_SMC_global_WRAM_maps_ordered_PPU_exact": true
+      },
+      "interrupts": {
+        "passed": true,
+        "cuts": 32,
+        "vectors": {
+          "irq": 128,
+          "nmi": 128
+        },
+        "E_aliases": [
+          255,
+          247,
+          248,
+          253
+        ],
+        "original_E_normalizations": {},
+        "backup_source_proof": {
+          "passed": true,
+          "fields": [
+            [
+              1,
+              8185
+            ],
+            [
+              1,
+              8188
+            ],
+            [
+              1,
+              8189
+            ]
+          ],
+          "names": [
+            "WfAudioSavedSmc+1 saved argument",
+            "WfAudioSavedSmc+4 returned A",
+            "WfAudioSavedP"
+          ],
+          "actual_writers": [
+            56895,
+            56913
+          ],
+          "sole_private_absolute_readers": [
+            56993,
+            57011
+          ],
+          "SavedP_writer": [
+            3,
+            56935
+          ],
+          "SavedP_reader": [
+            1,
+            49073
+          ],
+          "SavedP_only_NZCV_may_differ": true,
+          "save_restore_source_SHA256": "a93d63ec85fc1e05605a73cd8de8f85db02d33b6a9ef8d025270ed67ec16e5a0",
+          "source_contract": "Original five-field SmcImage saves before native music and restores afterward; each next NMI overwrites before restore."
+        },
+        "individually_tainted_backup_continuations": 22,
+        "observed_SavedP_XOR_hist": {
+          "0": 40,
+          "64": 4
+        },
+        "original_leaf_AXYP_saved_bank_live_stack_SMC_maps_and_application_exact": true,
+        "ordered_PPU_APU_writes_and_ISR_cycle_counts_exact": true,
+        "only_scoped_post_NMI_residues": "Physical1:1FF9 saved argument,1FFC returned A,1FFD SavedP(NZCV only). All-alias local leaf state passes. Only genuine FF contexts are qualified through remaining Main and the next NMI overwrite-before-read lifetime.",
+        "local_leaf_backup_residues": 44
+      },
+      "genuine_FF_full_Main_backup_continuations": 22,
+      "synthetic_alias_continuation_domains": {
+        "253": {
+          "passed": false,
+          "PC": [
+            253,
+            58541
+          ],
+          "SP": 233,
+          "opcode": "0x5b"
+        }
+      },
+      "alias_scope": "All four E aliases retain strict ISR ABI and local leaf equality. Only the genuine FF-seeded Main has a full-Main lifetime claim. Synthetic non-FF continuation negatives are retained above, not opcode exceptions.",
+      "funding_interrupts": {
+        "passed": true,
+        "cuts": 150,
+        "vectors": {
+          "irq": 150,
+          "nmi": 150
+        },
+        "near_far": true,
+        "owners": [
+          "native Mario",
+          "owning Mike16",
+          "authenticated WWF29"
+        ],
+        "exact_matched_AXYP_SMC_WRAM_live_frame_before_interrupt": true,
+        "all_private_saved_slots_strict": true,
+        "no_footers_or_other_state_exceptions": true,
+        "real_vectors_and_unchanged_owning_target_continuations": true
+      },
+      "unsupported_opcodes_trapped_before_execution": true,
+      "bindings": {
+        "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/check_shared_callback_isr_1130.py": "9c02d43e8511e2f4f0b19e0f34bf60b03d2a2b94225dbdb97da6e8150e208ed4",
+        "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/compose_shared_callback_current_1130.py": "7cfbeaae07beacf9c8c42eeaf3fbdeef264dc425867ad9c52b96bd56d9d0bc02",
+        "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/check_mike_draw_return_1130.py": "f717658429b74e9efe52d434640134f3fb2549ac6f164ccfe44652849b08919b",
+        "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/check_shared_e0_ready_exit_1130.py": "2876c69a5b22de49bd15b267988394b0a44d1cf411a7d27f10c126deacdf1209"
+      },
+      "scope": "Changed ISR envelopes with all four stages present, their typed component status-lifetime proofs and real owning continuations. No native cadence or stage-clear claim."
+    },
+    {
+      "passed": true,
+      "source_CPU_only": true,
+      "Mesen": false,
+      "parent_SHA256": "dec55fa8880f737880667930f2b5ac7f50b19139554c7d9ebe5ace2a708e9d4e",
+      "candidate_SHA256": "5430f6c5c9e50e5fe0b3d26789430d4c6632a72024c779a814103d93d67ef12b",
+      "envelope": "fc",
+      "other_three_stage_SHA256": "7ccabec9c47a099af9247e2891c12bd17cfecda12a8dda37c15ad64d78341f77",
+      "no_ROM_copy": true,
+      "outputs": 0,
+      "interrupts": {
+        "passed": true,
+        "real_snapshot_keys": 29,
+        "cuts": 450,
+        "vectors": {
+          "irq": 450,
+          "nmi": 450
+        },
+        "minimum_source_fixture_SP": 219,
+        "temporary_stack_bytes": 2,
+        "proved_WWF_footer_continuations": 27,
+        "SavedP_proof": {
+          "passed": true,
+          "field": [
+            1,
+            8189
+          ],
+          "writer": [
+            3,
+            56935
+          ],
+          "sole_reader": [
+            1,
+            49073
+          ],
+          "reader_bytes": "adfdbf4828ad7707",
+          "NZ_killed_before_native_audio_instruction": true,
+          "live_CVDI_matched": true
+        },
+        "SMC_proof": {
+          "passed": true,
+          "fields": [
+            [
+              1,
+              8186
+            ],
+            [
+              1,
+              8187
+            ],
+            [
+              1,
+              8188
+            ]
+          ],
+          "names": [
+            "WfAudioSavedSmc+2 target low",
+            "+3 target high",
+            "+4 returned A"
+          ],
+          "actual_writers": [
+            [
+              3,
+              56901
+            ],
+            [
+              3,
+              56907
+            ],
+            [
+              3,
+              56913
+            ]
+          ],
+          "sole_private_payload_absolute_readers": [
+            [
+              3,
+              56999
+            ],
+            [
+              3,
+              57005
+            ],
+            [
+              3,
+              57011
+            ]
+          ],
+          "save_sequence_SHA256": "768d27ea1cb180207bbe585b55e0c3b2684a923a6e8deade9f42245fa19c0e6a",
+          "restore_sequence_SHA256": "c7f5384b4be8f5cd78cd9d051c22b826497558d7a83372a3891c763ac2866069",
+          "source": "tools\\reference\\wwf_roster_native_support_v1.s",
+          "source_SHA256": "a93d63ec85fc1e05605a73cd8de8f85db02d33b6a9ef8d025270ed67ec16e5a0",
+          "source_contract": "Authenticated WfAudioAcquiredC saves all five operands before native music; sole WfAudioFinishC restores them. IRQ uses no footer. Next accepted NMI saves before restore.",
+          "limits": "Coherent authenticated WWF private layout and declared source pointer domains; not arbitrary indirect reads or damaged foreign layouts."
+        },
+        "old_cut_live_CVDI_equal": true,
+        "ordered_audio_PPU_and_nonfooter_private_writes_exact": true,
+        "scope": "Reached source-CPU Main/query boundaries, not a universal stack-depth or native cadence claim."
+      },
+      "unsupported_opcodes_trapped_before_execution": true,
+      "bindings": {
+        "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/check_shared_callback_isr_1130.py": "9c02d43e8511e2f4f0b19e0f34bf60b03d2a2b94225dbdb97da6e8150e208ed4",
+        "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/compose_shared_callback_current_1130.py": "7cfbeaae07beacf9c8c42eeaf3fbdeef264dc425867ad9c52b96bd56d9d0bc02",
+        "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/check_mike_draw_return_1130.py": "f717658429b74e9efe52d434640134f3fb2549ac6f164ccfe44652849b08919b",
+        "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/check_shared_fc_key_lookup_1130.py": "4e394927935979baa6a190e693f5d10b59c992aadaa4f4091855ac29d0401367"
+      },
+      "scope": "Changed ISR envelopes with all four stages present, their typed component status-lifetime proofs and real owning continuations. No native cadence or stage-clear claim."
+    },
+    {
+      "passed": true,
+      "source_CPU_only": true,
+      "Mesen": false,
+      "parent_SHA256": "dec55fa8880f737880667930f2b5ac7f50b19139554c7d9ebe5ace2a708e9d4e",
+      "candidate_SHA256": "5430f6c5c9e50e5fe0b3d26789430d4c6632a72024c779a814103d93d67ef12b",
+      "envelope": "c1",
+      "other_three_stage_SHA256": "de5eef54912bb25e6080c279b4f5579c3664b45636ffc7e296124a817ea3c7c2",
+      "no_ROM_copy": true,
+      "outputs": 0,
+      "Main": {
+        "passed": true,
+        "rows": [
+          {
+            "name": "SONIC",
+            "updates": 8,
+            "cycles": [
+              327049,
+              314729
+            ],
+            "saved": 12320,
+            "full_frames": 112,
+            "saved_per_Main": 1540
+          },
+          {
+            "name": "SHINOBI",
+            "updates": 8,
+            "cycles": [
+              243045,
+              236005
+            ],
+            "saved": 7040,
+            "full_frames": 64,
+            "saved_per_Main": 880
+          },
+          {
+            "name": "PRINCE PERSIA",
+            "updates": 8,
+            "cycles": [
+              287900,
+              280860
+            ],
+            "saved": 7040,
+            "full_frames": 64,
+            "saved_per_Main": 880
+          },
+          {
+            "name": "DONKEY KONG JR",
+            "updates": 8,
+            "cycles": [
+              297612,
+              289692
+            ],
+            "saved": 7920,
+            "full_frames": 72,
+            "saved_per_Main": 990
+          },
+          {
+            "name": "BUB",
+            "updates": 8,
+            "cycles": [
+              302854,
+              296694
+            ],
+            "saved": 6160,
+            "full_frames": 56,
+            "saved_per_Main": 770
+          },
+          {
+            "name": "EXCITEBIKE",
+            "updates": 8,
+            "cycles": [
+              283463,
+              273783
+            ],
+            "saved": 9680,
+            "full_frames": 88,
+            "saved_per_Main": 1210
+          }
+        ],
+        "full_state_ordered_PPU_APU_exact": true
+      },
+      "cold": {
+        "passed": true,
+        "rows": [
+          {
+            "owner": 36,
+            "phase": "cold",
+            "map_calls": 13,
+            "mapping_extra_cycles": 156,
+            "branch_reflow_extra_cycles": 1,
+            "extra_cycles": 157,
+            "minimum_SP": 193,
+            "minimum_new_map_call_SP": 200,
+            "minimum_new_map_callee_SP": 194
+          },
+          {
+            "owner": 36,
+            "phase": "warm",
+            "map_calls": 1,
+            "mapping_extra_cycles": 12,
+            "branch_reflow_extra_cycles": 0,
+            "extra_cycles": 12,
+            "minimum_SP": 193,
+            "minimum_new_map_call_SP": 202,
+            "minimum_new_map_callee_SP": 194
+          },
+          {
+            "owner": 0,
+            "phase": "cold",
+            "map_calls": 1,
+            "mapping_extra_cycles": 12,
+            "branch_reflow_extra_cycles": 0,
+            "extra_cycles": 12,
+            "minimum_SP": 200,
+            "minimum_new_map_call_SP": 202,
+            "minimum_new_map_callee_SP": 200
+          },
+          {
+            "owner": 0,
+            "phase": "warm",
+            "map_calls": 1,
+            "mapping_extra_cycles": 12,
+            "branch_reflow_extra_cycles": 0,
+            "extra_cycles": 12,
+            "minimum_SP": 200,
+            "minimum_new_map_call_SP": 202,
+            "minimum_new_map_callee_SP": 200
+          },
+          {
+            "owner": 37,
+            "phase": "Co37_cold",
+            "cycles": [
+              407038,
+              407038
+            ]
+          },
+          {
+            "owner": 38,
+            "phase": "Co37_cold",
+            "cycles": [
+              9682171,
+              9682171
+            ]
+          },
+          {
+            "owner": 39,
+            "phase": "Co37_cold",
+            "cycles": [
+              309701,
+              309701
+            ]
+          },
+          {
+            "owner": 40,
+            "phase": "Co37_cold",
+            "cycles": [
+              364636,
+              364636
+            ]
+          },
+          {
+            "owner": 41,
+            "phase": "Co37_cold",
+            "cycles": [
+              248689,
+              248689
+            ]
+          },
+          {
+            "owner": 42,
+            "phase": "Co37_cold",
+            "cycles": [
+              71813,
+              71813
+            ]
+          },
+          {
+            "owner": 43,
+            "phase": "Co37_cold",
+            "cycles": [
+              477579,
+              477579
+            ]
+          }
+        ],
+        "all_actual_decoded_buffers_PPU_staging_headers_exact": true,
+        "Sh_cold_13_maps_156_mapping_cycles_plus1_branch_cycle": true,
+        "rejected_cold_I0_map_windows_captured": true
+      },
+      "interrupts": {
+        "passed": true,
+        "cuts": 471,
+        "vectors": {
+          "nmi": 471,
+          "irq": 422
+        },
+        "pending_C_port_reconciliations": {
+          "nmi": 27
+        },
+        "pending_C_port_window_vectors": {
+          "nmi": 27,
+          "irq": 23
+        },
+        "pending_windows_IRQ_masked_by_real_I": 4,
+        "IRQ_may_preserve_old_physical_C_until_foreground_port_store": true,
+        "minimum_injected_handler_SP": 173,
+        "protected_page1_last_byte": 378,
+        "minimum_stack_pointer_bound": 123,
+        "live_page1_SMC_R0_AXYP_maps_exact": true,
+        "parent_matched_effects": [
+          [
+            "nmi",
+            "0xde",
+            55
+          ],
+          [
+            "nmi",
+            "0xdf",
+            55
+          ],
+          [
+            "nmi",
+            "0xe1",
+            55
+          ],
+          [
+            "nmi",
+            "0xe3",
+            55
+          ],
+          [
+            "nmi",
+            "0xe4",
+            55
+          ],
+          [
+            "nmi",
+            "0xe9",
+            55
+          ],
+          [
+            "nmi",
+            "0xea",
+            55
+          ],
+          [
+            "nmi",
+            "0xeb",
+            55
+          ],
+          [
+            "nmi",
+            "0x7ce",
+            69
+          ],
+          [
+            "nmi",
+            "0x7cf",
+            69
+          ],
+          [
+            "nmi",
+            "0x7d0",
+            69
+          ],
+          [
+            "nmi",
+            "0x7d1",
+            69
+          ],
+          [
+            "nmi",
+            "0x7d3",
+            69
+          ],
+          [
+            "nmi",
+            "0x7d4",
+            69
+          ],
+          [
+            "nmi",
+            "0x7d5",
+            69
+          ],
+          [
+            "nmi",
+            "0x6f37",
+            55
+          ],
+          [
+            "nmi",
+            "0x6f38",
+            55
+          ],
+          [
+            "nmi",
+            "0x6f39",
+            55
+          ],
+          [
+            "nmi",
+            "0x7282",
+            55
+          ],
+          [
+            "nmi",
+            "0x7283",
+            55
+          ],
+          [
+            "nmi",
+            "0x7284",
+            55
+          ],
+          [
+            "nmi",
+            "0x7285",
+            55
+          ],
+          [
+            "nmi",
+            "0x7286",
+            55
+          ],
+          [
+            "nmi",
+            "0x7287",
+            55
+          ],
+          [
+            "nmi",
+            "0x7288",
+            55
+          ],
+          [
+            "nmi",
+            "0x7289",
+            55
+          ],
+          [
+            "nmi",
+            "0x728a",
+            55
+          ],
+          [
+            "nmi",
+            "0x728b",
+            55
+          ],
+          [
+            "nmi",
+            "0x728e",
+            55
+          ],
+          [
+            "nmi",
+            "0x728f",
+            55
+          ],
+          [
+            "nmi",
+            "0x72ca",
+            55
+          ],
+          [
+            "nmi",
+            "0x72cb",
+            55
+          ],
+          [
+            "nmi",
+            "0x72cc",
+            55
+          ],
+          [
+            "nmi",
+            "0x72cd",
+            55
+          ],
+          [
+            "nmi",
+            "0x72ce",
+            55
+          ],
+          [
+            "nmi",
+            "0x72cf",
+            55
+          ],
+          [
+            "nmi",
+            "0x72d0",
+            55
+          ],
+          [
+            "nmi",
+            "0x72d1",
+            55
+          ],
+          [
+            "nmi",
+            "0x72d2",
+            55
+          ],
+          [
+            "nmi",
+            "0x72d3",
+            55
+          ],
+          [
+            "nmi",
+            "0x72d6",
+            55
+          ],
+          [
+            "nmi",
+            "0x72d7",
+            55
+          ],
+          [
+            "nmi",
+            "0x72da",
+            55
+          ],
+          [
+            "nmi",
+            "0x72e1",
+            55
+          ],
+          [
+            "nmi",
+            "0x72e2",
+            55
+          ],
+          [
+            "nmi",
+            "0x72e5",
+            55
+          ],
+          [
+            "nmi",
+            "0x72e6",
+            55
+          ],
+          [
+            "nmi",
+            "0x730c",
+            55
+          ],
+          [
+            "nmi",
+            "0x730d",
+            55
+          ],
+          [
+            "nmi",
+            "0x730e",
+            55
+          ],
+          [
+            "nmi",
+            "0x730f",
+            55
+          ],
+          [
+            "nmi",
+            "0x7310",
+            55
+          ],
+          [
+            "nmi",
+            "0x7311",
+            55
+          ],
+          [
+            "nmi",
+            "0x7312",
+            55
+          ],
+          [
+            "nmi",
+            "0x7313",
+            55
+          ],
+          [
+            "nmi",
+            "0x7314",
+            55
+          ],
+          [
+            "nmi",
+            "0x7315",
+            55
+          ],
+          [
+            "nmi",
+            "0x7318",
+            55
+          ],
+          [
+            "nmi",
+            "0x7319",
+            55
+          ],
+          [
+            "nmi",
+            "0x731d",
+            55
+          ],
+          [
+            "nmi",
+            "0x731e",
+            55
+          ],
+          [
+            "nmi",
+            "0x7320",
+            55
+          ],
+          [
+            "nmi",
+            "0x7321",
+            55
+          ],
+          [
+            "nmi",
+            "0x7324",
+            343
+          ],
+          [
+            "nmi",
+            "0x7342",
+            55
+          ],
+          [
+            "nmi",
+            "0x7362",
+            55
+          ],
+          [
+            "nmi",
+            "0x7401",
+            55
+          ],
+          [
+            "nmi",
+            "0x7402",
+            55
+          ],
+          [
+            "nmi",
+            "0x7403",
+            55
+          ],
+          [
+            "nmi",
+            "0x7404",
+            55
+          ],
+          [
+            "nmi",
+            "0x7405",
+            55
+          ],
+          [
+            "nmi",
+            "0x7406",
+            55
+          ],
+          [
+            "nmi",
+            "0x7407",
+            55
+          ],
+          [
+            "nmi",
+            "0x7408",
+            55
+          ],
+          [
+            "nmi",
+            "0x7409",
+            55
+          ],
+          [
+            "nmi",
+            "0x740a",
+            55
+          ],
+          [
+            "nmi",
+            "0x740b",
+            55
+          ],
+          [
+            "nmi",
+            "0x740c",
+            55
+          ],
+          [
+            "nmi",
+            "0x740d",
+            55
+          ],
+          [
+            "nmi",
+            "0x740e",
+            55
+          ],
+          [
+            "nmi",
+            "0x740f",
+            55
+          ],
+          [
+            "nmi",
+            "0x7410",
+            55
+          ],
+          [
+            "nmi",
+            "0x7411",
+            55
+          ],
+          [
+            "nmi",
+            "0x7412",
+            55
+          ],
+          [
+            "nmi",
+            "0x7413",
+            55
+          ],
+          [
+            "nmi",
+            "0x7414",
+            55
+          ],
+          [
+            "nmi",
+            "0x7416",
+            55
+          ],
+          [
+            "nmi",
+            "0x7418",
+            55
+          ],
+          [
+            "nmi",
+            "0x7419",
+            55
+          ],
+          [
+            "nmi",
+            "0x741a",
+            55
+          ],
+          [
+            "nmi",
+            "0x741b",
+            55
+          ],
+          [
+            "nmi",
+            "0x741c",
+            55
+          ],
+          [
+            "nmi",
+            "0x741e",
+            55
+          ],
+          [
+            "nmi",
+            "0x7420",
+            55
+          ]
+        ],
+        "only_exact_parent_ISR_writes_carried_into_continuation": true,
+        "software_B_view": "py65 RTI forces software B; all physical status bits remain exact"
+      },
+      "actual_UI_cold": {
+        "passed": true,
+        "actual_menu_Start": true,
+        "added_call_sites": {
+          "43266": 1,
+          "43341": 9,
+          "43426": 1,
+          "43436": 1,
+          "43475": 1
+        },
+        "added_calls": 13,
+        "minimum_actual_added_call_SP": 213,
+        "minimum_actual_added_callee_SP": 211,
+        "extra_hardware_stack_bytes": 2,
+        "interrupts": {
+          "passed": true,
+          "cuts": 50,
+          "vectors": {
+            "nmi": 50
+          },
+          "pending_C_port_reconciliations": {
+            "nmi": 5
+          },
+          "pending_C_port_window_vectors": {
+            "nmi": 5
+          },
+          "pending_windows_IRQ_masked_by_real_I": 5,
+          "IRQ_may_preserve_old_physical_C_until_foreground_port_store": true,
+          "minimum_injected_handler_SP": 190,
+          "protected_page1_last_byte": 378,
+          "minimum_stack_pointer_bound": 123,
+          "live_page1_SMC_R0_AXYP_maps_exact": true,
+          "parent_matched_effects": [
+            [
+              "nmi",
+              "0x7da",
+              50
+            ]
+          ],
+          "only_exact_parent_ISR_writes_carried_into_continuation": true,
+          "software_B_view": "py65 RTI forces software B; all physical status bits remain exact"
+        }
+      },
+      "unsupported_opcodes_trapped_before_execution": true,
+      "bindings": {
+        "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/check_shared_callback_isr_1130.py": "9c02d43e8511e2f4f0b19e0f34bf60b03d2a2b94225dbdb97da6e8150e208ed4",
+        "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/compose_shared_callback_current_1130.py": "7cfbeaae07beacf9c8c42eeaf3fbdeef264dc425867ad9c52b96bd56d9d0bc02",
+        "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/check_mike_draw_return_1130.py": "f717658429b74e9efe52d434640134f3fb2549ac6f164ccfe44652849b08919b",
+        "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/check_shared_c1_frame_unroll_1130.py": "6d4d6b135a2e9e12107490453133d87d1aaa478b173ccc9f9c026648459c4b27"
+      },
+      "scope": "Changed ISR envelopes with all four stages present, their typed component status-lifetime proofs and real owning continuations. No native cadence or stage-clear claim."
+    },
+    {
+      "passed": true,
+      "source_CPU_only": true,
+      "Mesen": false,
+      "parent_SHA256": "dec55fa8880f737880667930f2b5ac7f50b19139554c7d9ebe5ace2a708e9d4e",
+      "candidate_SHA256": "5430f6c5c9e50e5fe0b3d26789430d4c6632a72024c779a814103d93d67ef12b",
+      "envelope": "d5",
+      "other_three_stage_SHA256": "3da326fcf514672826e567c14771c01b06ef9db05238d23ff6111ddc27fd2083",
+      "no_ROM_copy": true,
+      "outputs": 0,
+      "interrupts": {
+        "passed": true,
+        "contexts": 9,
+        "cuts": 291,
+        "vectors": {
+          "irq": 291,
+          "nmi": 291
+        },
+        "minimum_source_fixture_SP": 206,
+        "ordered_APU_PPU_exact": true,
+        "all_RAM_and_audio_state_exact_no_masks": true,
+        "full_Main_continuations_exact": true,
+        "paired_reached_old_cuts_match_live_CVDI_and_shadow_hardware_phase": true,
+        "new_pending_port_gap_explicit": true
+      },
+      "unsupported_opcodes_trapped_before_execution": true,
+      "bindings": {
+        "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/check_shared_callback_isr_1130.py": "9c02d43e8511e2f4f0b19e0f34bf60b03d2a2b94225dbdb97da6e8150e208ed4",
+        "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/compose_shared_callback_current_1130.py": "7cfbeaae07beacf9c8c42eeaf3fbdeef264dc425867ad9c52b96bd56d9d0bc02",
+        "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/check_mike_draw_return_1130.py": "f717658429b74e9efe52d434640134f3fb2549ac6f164ccfe44652849b08919b",
+        "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/check_shared_d5_epoch_inline_1130.py": "ec80d9ff1e624e071707995d999708c636ae30d771e6fe3bdeacad43b435ac4c"
+      },
+      "scope": "Changed ISR envelopes with all four stages present, their typed component status-lifetime proofs and real owning continuations. No native cadence or stage-clear claim."
+    }
+  ],
+  "no_ROM_copies": true,
+  "captures": 0,
+  "outputs": "One aggregate QA record; no case fixtures or build copies retained."
+}
