@@ -1,0 +1,50 @@
+{
+  "priority": "Reduce lag across the roster, shared engine work first. Prince terrain repairs are delivered. The roster is not lag-free.",
+  "installed_nightly_sha256": "b474bf805dd5660fcc48065fcd12cb8481171177e6ba02c974ba9cc3e2b6290a",
+  "team": {
+    "built_in_helpers": 3,
+    "built_in_model": "gpt-6.1-sol",
+    "built_in_reasoning": "xhigh",
+    "extra_local_workers": 2,
+    "local_model": "qwen3.5-codex:9b",
+    "local_runtime": "Existing Ollama installation; no models downloaded",
+    "root_owns_single_Mesen_queue": true,
+    "local_model_tools": "Source search, bounded source reads, actual-ROM disassembly only. No shell, writes, builds, emulator or downloads.",
+    "cloud_cli_attempt": "Two extra ephemeral Sol workers were rejected by the installed CLI provider as an unsupported model. They exited and are not running."
+  },
+  "local_review": {
+    "accepted_game_changes": 0,
+    "first_broad_reports": "Rejected: speculative skips, incomplete source reads and incorrect conclusions. They did not change the ROM.",
+    "followup_work": "Exact source indexes for CV3 fixed-bank gate readers and WWF stack-frame consumers, reviewed by root and handed to the stronger helpers.",
+    "storage": "Superseded local reports are removed after review; two one-file output directories are reused. No capture files or model copies are created."
+  },
+  "actual_Bass_instruction_index": {
+    "scope": "Linked source CPU, actual executed physical tags and PCs, 48 idle plus 16 walking updates; not a native cadence or full-stage pass",
+    "idle_Main_min": 23444,
+    "idle_Main_max": 24298,
+    "idle_NMI_min": 3639,
+    "idle_NMI_max": 5682,
+    "walking_Main_min": 23329,
+    "walking_Main_max": 23773,
+    "idle_actual_far_calls": 4950,
+    "idle_same_bank_calls": 48,
+    "walking_actual_far_calls": 1664,
+    "walking_same_bank_calls": 16,
+    "conclusion": "About 103-104 far calls per update, only one to the already mapped bank. Batching or removing redundant transport is more promising than a same-bank shortcut.",
+    "target_witness": "Actual JSR operand at RAM016B and actual accumulator immediately before the0163 mapper store; mapped tag checked. Prepared targets and stale labels are not used."
+  },
+  "FamilyMainCommit_witness": {
+    "scope": "Actual Hogan cold/menu and eight sampled Main inputs, including normal NMI. Bus reads and writes include indirect/indexed accesses. Unvisited aliases remain unknown.",
+    "B404_observation": "179 sampled executions of INC5FFF read0 and write1, with accumulator255, not1.",
+    "rejected_change": "INC5FFF to STA5FFF is invalid with the actual accumulator. No such change was applied.",
+    "sampled_warm_readers": "E0:A94D reads commit1 four times per Main; BF:B428 writes0 at the end.",
+    "static_reader_caveats": "Native D2:BE11 observes the entire byte with BNE; BE:BEDA consumes bits1-2, and D5:B0BF shifts the byte. Upper bits are not presumed spare. Static operand matches in compressed data are not treated as instructions."
+  },
+  "pending_strong_helper_work": {
+    "wrestler_pose": "Guarded reuse in the existing265-byte native conversion span. All four existing key fields are required. Source qualification is ongoing; no delivery claim yet.",
+    "wrestler_auth": "Four actual AuthC2 checks per Main. Scoped reuse remains unproven; preserve standalone checks and global commit protocol.",
+    "bank_batching": "Auditing existing fixed-bank funding and CV3 gate readers. Executed IRQ timing pads and live attribute tables are not free space."
+  },
+  "storage_snapshot": {"build_bytes": 2931235847, "build_files": 19992},
+  "outputs": {"captures": 0, "videos": 0, "new_model_downloads": 0, "nightly_backups": 0, "releases": 0}
+}
