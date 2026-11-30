@@ -1,0 +1,419 @@
+{
+  "Mesen": false,
+  "actual_Main": {
+    "all_native_SMC_WRAM_maps_PPU_controller_and_NMI_costs_exact": true,
+    "candidate": "0373fa0a4601d6134244e1790663085fee44e6a6d2c1e381dc05997b0a8d2ef6",
+    "ordered_dual_prefix_reads_and_mapper_writes_exact": true,
+    "parent": "f74de388801d1f29021dfac1b99780ea2569e1eb20683ea70cc1d6bca2dfec17",
+    "passed": true,
+    "rows": [
+      {
+        "C_map_counts": [
+          {
+            "calls": 78,
+            "hardware": 3,
+            "shadow": 3
+          }
+        ],
+        "calls": {
+          "epoch": 78,
+          "full_headers": 6,
+          "subroutine_header": 156
+        },
+        "cycles": [
+          250555,
+          247279
+        ],
+        "name": "SONIC",
+        "saved_per_Main": 546.0,
+        "updates": 6
+      },
+      {
+        "C_map_counts": [
+          {
+            "calls": 66,
+            "hardware": 201,
+            "shadow": 201
+          }
+        ],
+        "calls": {
+          "epoch": 66,
+          "full_headers": 6,
+          "subroutine_header": 132
+        },
+        "cycles": [
+          214135,
+          211363
+        ],
+        "name": "PRINCE PERSIA",
+        "saved_per_Main": 462.0,
+        "updates": 6
+      },
+      {
+        "C_map_counts": [
+          {
+            "calls": 72,
+            "hardware": 176,
+            "shadow": 176
+          }
+        ],
+        "calls": {
+          "epoch": 72,
+          "full_headers": 6,
+          "subroutine_header": 144
+        },
+        "cycles": [
+          225508,
+          222484
+        ],
+        "name": "DONKEY KONG JR",
+        "saved_per_Main": 504.0,
+        "updates": 6
+      },
+      {
+        "C_map_counts": [
+          {
+            "calls": 48,
+            "hardware": 240,
+            "shadow": 240
+          }
+        ],
+        "calls": {
+          "epoch": 48,
+          "full_headers": 12,
+          "subroutine_header": 84
+        },
+        "cycles": [
+          180194,
+          178358
+        ],
+        "name": "SHINOBI",
+        "saved_per_Main": 306.0,
+        "updates": 6
+      },
+      {
+        "C_map_counts": [
+          {
+            "calls": 36,
+            "hardware": 4,
+            "shadow": 4
+          }
+        ],
+        "calls": {
+          "epoch": 36,
+          "full_headers": 42,
+          "subroutine_header": 72
+        },
+        "cycles": [
+          224092,
+          222580
+        ],
+        "name": "BUB",
+        "saved_per_Main": 252.0,
+        "updates": 6
+      },
+      {
+        "C_map_counts": [
+          {
+            "calls": 6,
+            "hardware": 9,
+            "shadow": 9
+          }
+        ],
+        "calls": {
+          "epoch": 6,
+          "subroutine_header": 12
+        },
+        "cycles": [
+          87751,
+          87499
+        ],
+        "name": "MINI MARIO",
+        "saved_per_Main": 42.0,
+        "updates": 6
+      },
+      {
+        "C_map_counts": [],
+        "calls": {
+          "full_headers": 66
+        },
+        "cycles": [
+          212868,
+          212868
+        ],
+        "name": "EXCITEBIKE",
+        "saved_per_Main": 0.0,
+        "updates": 6
+      }
+    ]
+  },
+  "all_mapping_prefix_foreground_epoch_and_retire_semantics_preserved": true,
+  "candidate_SHA256": "0373fa0a4601d6134244e1790663085fee44e6a6d2c1e381dc05997b0a8d2ef6",
+  "exact_inverse": true,
+  "files_written": 1,
+  "finite": {
+    "all256_owners_and_full_P_for_admitted_owners": true,
+    "all4x4_base_shadow_hardware_mismatches": true,
+    "cases": 64384,
+    "costs": [
+      {
+        "cases": 640,
+        "delta": -42,
+        "success": false
+      },
+      {
+        "cases": 8128,
+        "delta": -27,
+        "success": false
+      },
+      {
+        "cases": 384,
+        "delta": -12,
+        "success": false
+      },
+      {
+        "cases": 384,
+        "delta": -11,
+        "success": false
+      },
+      {
+        "cases": 54848,
+        "delta": -42,
+        "success": true
+      }
+    ],
+    "every8bit_shadow_and_hardware_value_in_orthogonal_sets": true,
+    "passed": true
+  },
+  "interrupts": {
+    "all_RAM_and_audio_state_exact_no_masks": true,
+    "contexts": 9,
+    "cuts": 291,
+    "full_Main_continuations_exact": true,
+    "minimum_source_fixture_SP": 206,
+    "new_pending_port_gap_explicit": true,
+    "ordered_APU_PPU_exact": true,
+    "paired_reached_old_cuts_match_live_CVDI_and_shadow_hardware_phase": true,
+    "passed": true,
+    "vectors": {
+      "irq": 291,
+      "nmi": 291
+    }
+  },
+  "no_ROM_copy": true,
+  "ownership": {
+    "CHR_and_four_decoded_chunks_manual_far_ingress_excluded": true,
+    "RDA_descriptors": 224,
+    "all_map_operations_unconditional": true,
+    "all_private_CHR_packets_exact": true,
+    "bytewise_RDA_overlaps": [],
+    "changed_bytes": 70,
+    "changed_physical_bank": 85,
+    "exact_existing_lease_sources": [
+      "tools/audit/build_mini_idle_fast.py",
+      "C:\\Users\\kando\\Documents\\ChatGPT\\SMB Crossover\\tools\\audit\\compose_shinobi_shared_epoch_1130.py",
+      "C:\\Users\\kando\\Documents\\ChatGPT\\SMB Crossover\\tools\\audit\\compose_dkjr_sonic_dispatch_1123.py"
+    ],
+    "extents": 4,
+    "first_prefix_inlined": true,
+    "gate_reader_code_header_used": {
+      "CODE": 12,
+      "GATE": 32,
+      "HEADER": 16,
+      "READER": 34
+    },
+    "limits": [
+      "Current typed A-window helper/public/private table domains; arbitrary corrupted indirect jumps are not covered.",
+      "Known sprite/music operand aliases are data, not additional instruction roots.",
+      "No universal native maximum stack-depth, waveform or cadence claim."
+    ],
+    "manual_far": [
+      [
+        33,
+        49126,
+        43228
+      ]
+    ],
+    "near": [
+      [
+        85,
+        43240,
+        47344
+      ],
+      [
+        85,
+        43245,
+        45198
+      ],
+      [
+        85,
+        43255,
+        45186
+      ],
+      [
+        85,
+        43259,
+        45194
+      ],
+      [
+        85,
+        45191,
+        47344
+      ],
+      [
+        85,
+        45232,
+        43228
+      ],
+      [
+        85,
+        45244,
+        43228
+      ],
+      [
+        126,
+        45221,
+        45224
+      ]
+    ],
+    "near_literal_false_aliases": {
+      "DragonPower": "B045 is the operand of B044 LDA$5FD0",
+      "fixed": "90A5 is the SBC#$20 immediate",
+      "foreground": "B0EE is a BEQ operand",
+      "graphics": "A8CB/A8DA belong to CV3_GFX_85",
+      "music": "B93E belongs to ROGUE_AUDIO_PAGES_1; bank57:B3CC is XG_MUSIC_39"
+    },
+    "no_new_RAM_CHR_or_capacity": true,
+    "no_other_native_B8F0_subroutine_ingress": true,
+    "owned_bytes": 98,
+    "passed": true,
+    "port_trampoline_entry": 45226,
+    "public144_no_changed_interior_entry": true,
+    "reader_no_fallthrough": "CPX#41 C1 dominates the SharedEpoch LDA and BCS EpochLoaded; owner40 instead takes BCC EpochLoaded. All256 owners are executed.",
+    "relative": [
+      [
+        43211,
+        43240
+      ],
+      [
+        43226,
+        43228
+      ],
+      [
+        43243,
+        43258
+      ],
+      [
+        43247,
+        43233
+      ],
+      [
+        43248,
+        43258
+      ],
+      [
+        43250,
+        43255
+      ],
+      [
+        43261,
+        43262
+      ],
+      [
+        45125,
+        45222
+      ],
+      [
+        45294,
+        45213
+      ],
+      [
+        47349,
+        47356
+      ],
+      [
+        47354,
+        47357
+      ],
+      [
+        47422,
+        47346
+      ]
+    ],
+    "second_prefix_unique_call_tail_converted": true,
+    "shadow_only_admission": false,
+    "unmodified_authentication_retirement_and_continuations": {
+      "Foreground": {
+        "PC": 45247,
+        "SHA256": "a7069275ca9d20a969e7e3e020a1698c2d982494e66799c4b4515dfc00f6e1f4",
+        "bytes": 62
+      },
+      "Loaded": {
+        "PC": 45235,
+        "SHA256": "fa1625ac36e0ec79e5cf21fcd79a716d208a46fe52a8188c8b38e046fa68ec1a",
+        "bytes": 9
+      },
+      "ShReader": {
+        "PC": 45163,
+        "SHA256": "0aaf4d89aa546496a7212cfedd71853dd21dc71f3e3b9c5c961ff8c25577d3d0",
+        "bytes": 23
+      },
+      "Sonic_code_header_continuation": {
+        "PC": 45186,
+        "SHA256": "4a79c98b052670666740915f1c38d3341d1bb4a007f54382e188b33efdf3def4",
+        "bytes": 2,
+        "tag": 213
+      },
+      "Sonic_restore_continuation": {
+        "PC": 45194,
+        "SHA256": "05243bfb03668f52f4f51ab2d3416feb1cdb677819ef4fb9e3be0835419fc14f",
+        "bytes": 4,
+        "tag": 213
+      },
+      "canonical_veneer": {
+        "PC": 45232,
+        "SHA256": "815e676bdaaae65487ba9f881dbc9b4a2ddae9c3a2cc5355be73c7428205c802",
+        "bytes": 3,
+        "tag": 213
+      },
+      "complete_cookie_checker": {
+        "PC": 44811,
+        "SHA256": "5afc6e51e27eb5252b15c468a29ccaaeab2c712d0aec461459f14e3242790368",
+        "bytes": 68,
+        "tag": 193
+      },
+      "independent_Mini_veneer": {
+        "PC": 45244,
+        "SHA256": "815e676bdaaae65487ba9f881dbc9b4a2ddae9c3a2cc5355be73c7428205c802",
+        "bytes": 3,
+        "tag": 213
+      },
+      "retire": {
+        "PC": 43081,
+        "SHA256": "7638c4253030de07a1b0522530efa9ae82dce7278c1151a8c6b94fecab19a699",
+        "bytes": 54,
+        "tag": 193
+      }
+    }
+  },
+  "parent_SHA256": "f74de388801d1f29021dfac1b99780ea2569e1eb20683ea70cc1d6bca2dfec17",
+  "passed": true,
+  "per_hit_cycles_saved": 42,
+  "scope": "Source CPU and declared peripherals; native cadence, waveform and whole-stage qualification belong to root.",
+  "source_SHA256": {
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/check_shared_a1_admission_1130.py": "bc3c4983bf9094c5c14ad1a669cf925314147d24e454aa90990eb8799dcf8dc3",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/check_shared_d5_epoch_inline_1130.py": "ec80d9ff1e624e071707995d999708c636ae30d771e6fe3bdeacad43b435ac4c",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/check_shared_side_prefix_1130.py": "da1509b10406e78ad810c1baa4e52f0505bd91ff0b4b9e23018beac5440e2a10",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/check_shared_tail_residency_1130.py": "9a2676b6c84750fec6edf603297a29479f6918e6cb912ed8a8e7faeef27ea86c",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/compose_dkjr_sonic_dispatch_1123.py": "33802142bdc90dffeb15bec804b645711fa91b835475343a5ae9a21d98a1594f",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/compose_shared_d5_epoch_inline_1130.py": "6b797c4095c0ad9d8bbd5bf58bc348c32752cfd9b7d14d7b55c4c8a2554847c1",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/compose_shinobi_shared_epoch_1130.py": "cf8a493fb2f36d20209f75ffd5c300f494a87b591f7d63a0bd895ec3b709fb02",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/prince_cold_header_compact_1130.py": "33cbc539276c1cad8e646e86c1dbfd3c2003490bfa79673636233e69e873f8bf",
+    "src/megaman_weapons.s": "c5cf2fcdde115399fbc5f7e27439643c6d39f49c2116403f5a4d97e5029e9dca",
+    "tools/audit/build_mini_idle_fast.py": "19477116411590a8f69ed55e10440c8e58540889d875676e0d522c2b461423d6",
+    "tools/audit/verify_native_relocation.py": "1bab7154bc2e5468e827087d14030a7e30c4d3676db5e775ef15de4d0c34ce11",
+    "tools/reference/dkjr_sonic_dispatch_1123.s": "cf6765c32fb0991eb237f8d5403ab4052e94f2c1ba7c24bd007a0fdc8edf1930",
+    "tools/reference/sonic_current_auth_epoch_1122.s": "cfc53456c07f79b186e952204039105d079dd7b2a8eed69edcc316490ccdf158"
+  },
+  "unsupported_opcode_trap": true
+}

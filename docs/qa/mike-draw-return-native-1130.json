@@ -1,0 +1,314 @@
+{
+  "status": "Delivered and verified from the actual Downloads launch context",
+  "parent_SHA256": "f74de388801d1f29021dfac1b99780ea2569e1eb20683ea70cc1d6bca2dfec17",
+  "candidate_SHA256": "dec55fa8880f737880667930f2b5ac7f50b19139554c7d9ebe5ace2a708e9d4e",
+  "private_qualification_complete": true,
+  "installed": true,
+  "installer_SHA256": "4dbafa6a60504a6014f7b7d4e249e415e48693850f8320432e05eac28bbb2a1d",
+  "source_proof": "docs/qa/mike-draw-return-source-1130.json",
+  "source_proof_SHA256": "e28c21c5fcb8d22dbd960e0b7a5ce515dd822dbdb6361e5236c28f2f575da05d",
+  "problem": "On entering gameplay Mike's draw gate branches beyond PLA/PLP. The later RTS consumes saved A/P as an address; native CPU jams on unsupported02 at physical98:B001. Earlier completed Main calls were title/lives work, not proof that gameplay returned.",
+  "change": {
+    "file_offset": 805498,
+    "old": "26",
+    "new": "24",
+    "old_target": "98:AA91",
+    "new_target": "98:AA8F",
+    "restore": "PLA/PLP",
+    "changed_bytes": 1,
+    "CHR_unchanged": true,
+    "nonzero_Jay_Steve_routes_unchanged": true,
+    "historical_recipe_preserved": true
+  },
+  "negative_native": {
+    "ROM_SHA256": "f74de388801d1f29021dfac1b99780ea2569e1eb20683ea70cc1d6bca2dfec17",
+    "original_opening_receipt": "c4454d29128967bffaa68cda4e0a585f468042479f0b479ee32e82839669ea9a",
+    "gate_probe_receipt": "4f7458cfe676015749cc190644ab01c7cbdb2118906c4e08b889fcd89d60a2cd",
+    "foreground_probe_receipt": "f674984a696714c3c37af5e490e055b730d3c35ce7f2b92590e7a675e4f89c71",
+    "Main_entries": 335,
+    "actual_returns": 334,
+    "last_entry_engine": 7,
+    "terminal_engine": 8,
+    "observed_gameplay_Main": 0,
+    "profile_window_video_frames": 4,
+    "profile_instruction_hits": 119122,
+    "only_executed_PC": "98:B001",
+    "opcode": "02",
+    "captures": 0,
+    "files": 0
+  },
+  "model_gap": "The former source emulator allowed unsupported02 to pass as a no-op. The new checker traps unsupported/KIL instructions before execution, reproduces the original failure on b96 andf74, and passes339968variant/P/SP/AXY pairs plus27corrected Main acrossMike/Jay/Steve. Future Main qualification must use strict_opcodes() rather than accept equal invalid executions.",
+  "private_native": [
+    {
+      "character": "MIKE JONES",
+      "ROM": "dec55fa8880f737880667930f2b5ac7f50b19139554c7d9ebe5ace2a708e9d4e",
+      "receipt_SHA256": "d584a77442ff6f4bd76c209f283daa7247616613716abeae3d6becf5db100f46",
+      "cadence": {
+        "inclusive_video_frames": 64,
+        "measured_Main": 64,
+        "Main_return_histogram": {
+          "1": 64
+        },
+        "no_controller_read_frames": 0,
+        "native_lag_NMI": 0,
+        "inclusive_Main_costs": {
+          "idle": {
+            "calls": 48,
+            "cycles": 997365,
+            "maximum": 21584
+          },
+          "right": {
+            "calls": 16,
+            "cycles": 334313,
+            "maximum": 21331
+          }
+        }
+      }
+    },
+    {
+      "character": "JAY MCCRAY",
+      "ROM": "f74de388801d1f29021dfac1b99780ea2569e1eb20683ea70cc1d6bca2dfec17",
+      "receipt_SHA256": "da7245806644e2ab5aa6129b80a6f2a7135f8b361ded93327e954678bb9893ff",
+      "cadence": {
+        "inclusive_video_frames": 64,
+        "measured_Main": 64,
+        "Main_return_histogram": {
+          "0": 32,
+          "2": 32
+        },
+        "no_controller_read_frames": 32,
+        "native_lag_NMI": 32,
+        "inclusive_Main_costs": {
+          "idle": {
+            "calls": 48,
+            "cycles": 1237438,
+            "maximum": 31834
+          },
+          "right": {
+            "calls": 16,
+            "cycles": 412044,
+            "maximum": 31213
+          }
+        }
+      }
+    },
+    {
+      "character": "JAY MCCRAY",
+      "ROM": "dec55fa8880f737880667930f2b5ac7f50b19139554c7d9ebe5ace2a708e9d4e",
+      "receipt_SHA256": "838d648240cdb61aa2c0b612ac10ebb51a6aa3e1068b0d407d222e5679b6861b",
+      "cadence": {
+        "inclusive_video_frames": 64,
+        "measured_Main": 64,
+        "Main_return_histogram": {
+          "0": 32,
+          "2": 32
+        },
+        "no_controller_read_frames": 32,
+        "native_lag_NMI": 32,
+        "inclusive_Main_costs": {
+          "idle": {
+            "calls": 48,
+            "cycles": 1237438,
+            "maximum": 31834
+          },
+          "right": {
+            "calls": 16,
+            "cycles": 412044,
+            "maximum": 31213
+          }
+        }
+      }
+    },
+    {
+      "character": "STEVE HERMANN",
+      "ROM": "f74de388801d1f29021dfac1b99780ea2569e1eb20683ea70cc1d6bca2dfec17",
+      "receipt_SHA256": "646b1e9efa839cfa310f66f1481b54305197d74914adecb39c999fafcbdd898e",
+      "cadence": {
+        "inclusive_video_frames": 64,
+        "measured_Main": 64,
+        "Main_return_histogram": {
+          "0": 32,
+          "2": 32
+        },
+        "no_controller_read_frames": 32,
+        "native_lag_NMI": 32,
+        "inclusive_Main_costs": {
+          "idle": {
+            "calls": 48,
+            "cycles": 1205173,
+            "maximum": 31147
+          },
+          "right": {
+            "calls": 16,
+            "cycles": 401473,
+            "maximum": 30578
+          }
+        }
+      }
+    },
+    {
+      "character": "STEVE HERMANN",
+      "ROM": "dec55fa8880f737880667930f2b5ac7f50b19139554c7d9ebe5ace2a708e9d4e",
+      "receipt_SHA256": "3e592dddcb3fb02f4b64fe75b143aee8d016db3f3580a0a9ec34fe66799675e8",
+      "cadence": {
+        "inclusive_video_frames": 64,
+        "measured_Main": 64,
+        "Main_return_histogram": {
+          "0": 32,
+          "2": 32
+        },
+        "no_controller_read_frames": 32,
+        "native_lag_NMI": 32,
+        "inclusive_Main_costs": {
+          "idle": {
+            "calls": 48,
+            "cycles": 1205173,
+            "maximum": 31147
+          },
+          "right": {
+            "calls": 16,
+            "cycles": 401473,
+            "maximum": 30578
+          }
+        }
+      }
+    }
+  ],
+  "actual_Downloads": [
+    {
+      "character": "MIKE JONES",
+      "ROM": "dec55fa8880f737880667930f2b5ac7f50b19139554c7d9ebe5ace2a708e9d4e",
+      "receipt_SHA256": "d584a77442ff6f4bd76c209f283daa7247616613716abeae3d6becf5db100f46",
+      "launch": "actual Downloads",
+      "cadence": {
+        "inclusive_video_frames": 64,
+        "measured_Main": 64,
+        "Main_return_histogram": {
+          "1": 64
+        },
+        "no_controller_read_frames": 0,
+        "native_lag_NMI": 0,
+        "inclusive_Main_costs": {
+          "idle": {
+            "calls": 48,
+            "cycles": 997365,
+            "maximum": 21584
+          },
+          "right": {
+            "calls": 16,
+            "cycles": 334313,
+            "maximum": 21331
+          }
+        }
+      },
+      "matches_private_exactly": true
+    },
+    {
+      "character": "JAY MCCRAY",
+      "ROM": "dec55fa8880f737880667930f2b5ac7f50b19139554c7d9ebe5ace2a708e9d4e",
+      "receipt_SHA256": "838d648240cdb61aa2c0b612ac10ebb51a6aa3e1068b0d407d222e5679b6861b",
+      "launch": "actual Downloads",
+      "cadence": {
+        "inclusive_video_frames": 64,
+        "measured_Main": 64,
+        "Main_return_histogram": {
+          "0": 32,
+          "2": 32
+        },
+        "no_controller_read_frames": 32,
+        "native_lag_NMI": 32,
+        "inclusive_Main_costs": {
+          "idle": {
+            "calls": 48,
+            "cycles": 1237438,
+            "maximum": 31834
+          },
+          "right": {
+            "calls": 16,
+            "cycles": 412044,
+            "maximum": 31213
+          }
+        }
+      },
+      "matches_private_exactly": true
+    },
+    {
+      "character": "STEVE HERMANN",
+      "ROM": "dec55fa8880f737880667930f2b5ac7f50b19139554c7d9ebe5ace2a708e9d4e",
+      "receipt_SHA256": "3e592dddcb3fb02f4b64fe75b143aee8d016db3f3580a0a9ec34fe66799675e8",
+      "launch": "actual Downloads",
+      "cadence": {
+        "inclusive_video_frames": 64,
+        "measured_Main": 64,
+        "Main_return_histogram": {
+          "0": 32,
+          "2": 32
+        },
+        "no_controller_read_frames": 32,
+        "native_lag_NMI": 32,
+        "inclusive_Main_costs": {
+          "idle": {
+            "calls": 48,
+            "cycles": 1205173,
+            "maximum": 31147
+          },
+          "right": {
+            "calls": 16,
+            "cycles": 401473,
+            "maximum": 30578
+          }
+        }
+      },
+      "matches_private_exactly": true
+    }
+  ],
+  "bindings": {
+    "tools/audit/install_mike_draw_return_1130.py": "4dbafa6a60504a6014f7b7d4e249e415e48693850f8320432e05eac28bbb2a1d",
+    "tools/audit/run_mike_draw_return_1130.py": "7711a4a5b873e2eca70969f9759d01f3f87b06347d22cc40c14e111a3d10336e",
+    "tools/audit/compose_mike_draw_return_1130.py": "abc5a637e82b09221d5a0925b01fb37d7f0492c5d71a3b3a123393299a0ad403",
+    "tools/audit/check_mike_draw_return_1130.py": "f717658429b74e9efe52d434640134f3fb2549ac6f164ccfe44652849b08919b"
+  },
+  "checks": [
+    {
+      "name": "Both original source KIL failures reproduced",
+      "passed": true
+    },
+    {
+      "name": "339968variant/P/SP/AXY paired cases",
+      "passed": true
+    },
+    {
+      "name": "27corrected Main with strict opcode trap",
+      "passed": true
+    },
+    {
+      "name": "Native Mike starts and moves through empty opening with0misses",
+      "passed": true
+    },
+    {
+      "name": "Paired native Jay/Steve costs and cadence unchanged",
+      "passed": true
+    },
+    {
+      "name": "All three actual Downloads receipt hashes and cadence match private tests",
+      "passed": true
+    },
+    {
+      "name": "Installed and shared candidate bytes match dec55; same-name automatic patch guard clear",
+      "passed": true
+    },
+    {
+      "name": "GitHub releases remain empty",
+      "passed": true
+    }
+  ],
+  "scope": "Controller-only Easy1-1 opening, idle48/Right16, all3 family variants. Source stack/flag domains include the original valid Mike reference. No new full1-1 or all-powerup claim. Broader shared callback optimizations remain private.",
+  "outputs": {
+    "new_ROM_files": 0,
+    "backups": 0,
+    "captures": 0,
+    "videos": 0,
+    "releases": 0
+  },
+  "private_global_candidate": "5430f6c5 four-component successor remains private pending joint source and native qualification; none of those changes are part of this one-byte nightly."
+}

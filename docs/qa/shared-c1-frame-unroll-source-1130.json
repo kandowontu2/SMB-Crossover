@@ -1,0 +1,1425 @@
+{
+  "passed": true,
+  "source_CPU_only": true,
+  "Mesen": false,
+  "installed": false,
+  "outputs": 1,
+  "parent_SHA256": "f74de388801d1f29021dfac1b99780ea2569e1eb20683ea70cc1d6bca2dfec17",
+  "candidate_SHA256": "d8b2c856ec1ca939c63ea91ec9ff7682e51d08e4b33478e412a9ef52038e9c6c",
+  "layout": {
+    "cold": {
+      "instructions": 224,
+      "map_sites": [
+        43266,
+        43344,
+        43432,
+        43445,
+        43487
+      ],
+      "old_bytes": 482,
+      "new_loader_bytes": 467,
+      "lease": [
+        43602,
+        43617
+      ],
+      "labels": {
+        "Reject": 43602,
+        "Foreign": 43610
+      },
+      "lease_bytes": 13,
+      "code_SHA256": "00e1ee5989c863d71da5e15334d9762b83e44ac358851f3808866e204587c8de",
+      "new_RAM": 0,
+      "cold_mapping_extra_cycles": 12
+    },
+    "hot": {
+      "saved_SMC": [
+        354,
+        362,
+        364,
+        365,
+        377
+      ],
+      "old_bytes": 123,
+      "new_bytes": 122,
+      "saved_stack_order_exact": true,
+      "argument_result_operations_44B_exact": true,
+      "hot_saved_cycles_per_full_frame": 110,
+      "source_prefix": "php\n pha\n txa\n pha\n tya\n pha\n lda $7da1\n pha\n lda $0162\n pha\n lda $016a\n pha\n lda $016c\n pha\n lda $016d\n pha\n lda $0179\n pha\n jmp $a743\nPrSharedCall:\n sta $016d\n lda #2\n sta $7da1\n sta $5116\n",
+      "source_restore": " pla\n sta $0179\n pla\n sta $016d\n pla\n sta $016c\n pla\n sta $016a\n pla\n sta $0162\n pla\n sta $7da1\n sta $5116\n pla\n tay\n pla\n tax\n pla\n plp\n rts\n"
+    },
+    "labels": {
+      "PrSharedCall": 43800,
+      "Arguments": 43811,
+      "Result": 43835,
+      "Restore": 43855,
+      "End": 43889
+    },
+    "original_cold_SHA256": "65b1d5fa7d679f04f883930ba5fa0f9ab3a688a6a089c3fcdb7930450414774c",
+    "original_hot_SHA256": "b975c6a0cc674b3fdbc72a15de5bed5bac9eb459a443c3facef8872b6a7056e9",
+    "external_cold_jump": {
+      "old": 43595,
+      "new": 43580
+    },
+    "false_operand_A72A_Jay_status_cookie_retained": true,
+    "assets_tables_cookies_unchanged": true
+  },
+  "scope": "Native65 cold/frame envelopes and six native65 JMP operands only; all headers/auth operations, saved SMC order,44B argument/result operations, assets, CHR, cookies and unowned bytes retained.",
+  "completed_stages": {
+    "ownership": {
+      "ownership": {
+        "passed": true,
+        "hot_direct_ingress": [
+          [
+            42816,
+            43767
+          ],
+          [
+            42893,
+            43794
+          ],
+          [
+            42897,
+            43855
+          ],
+          [
+            43131,
+            43864
+          ],
+          [
+            43656,
+            43767
+          ],
+          [
+            43662,
+            43767
+          ],
+          [
+            43665,
+            43767
+          ],
+          [
+            43668,
+            43767
+          ],
+          [
+            43674,
+            43767
+          ],
+          [
+            43677,
+            43767
+          ],
+          [
+            43680,
+            43767
+          ],
+          [
+            43683,
+            43767
+          ],
+          [
+            43689,
+            43767
+          ],
+          [
+            43692,
+            43767
+          ],
+          [
+            43695,
+            43767
+          ],
+          [
+            43701,
+            43767
+          ],
+          [
+            43704,
+            43767
+          ],
+          [
+            43707,
+            43767
+          ],
+          [
+            43710,
+            43767
+          ],
+          [
+            43713,
+            43767
+          ],
+          [
+            43716,
+            43767
+          ],
+          [
+            43719,
+            43767
+          ],
+          [
+            43722,
+            43767
+          ],
+          [
+            43725,
+            43767
+          ],
+          [
+            43728,
+            43767
+          ],
+          [
+            43731,
+            43767
+          ],
+          [
+            43737,
+            43767
+          ],
+          [
+            43740,
+            43767
+          ],
+          [
+            43743,
+            43767
+          ],
+          [
+            43746,
+            43767
+          ],
+          [
+            43749,
+            43767
+          ],
+          [
+            43752,
+            43767
+          ],
+          [
+            43755,
+            43767
+          ],
+          [
+            43758,
+            43767
+          ],
+          [
+            43761,
+            43767
+          ],
+          [
+            43764,
+            43767
+          ],
+          [
+            45149,
+            43855
+          ]
+        ],
+        "cold_raw_aliases": [
+          [
+            42794,
+            43278
+          ],
+          [
+            44954,
+            43595
+          ]
+        ],
+        "preserved_Jay_cookie_false_JSR_A72A": true,
+        "Jay_cookie_primary_source": "tools/audit/compose_jay_status_size_publication_00bb_1116.py",
+        "Jay_cookie_source_SHA256": "7f1c0eab5a08a7a7e3fbf922aaff1a1c2b8b7513c9c3bd11ed8eee50d01e8d0c",
+        "raw_relative_aliases": [
+          [
+            43963,
+            43880
+          ]
+        ],
+        "preserved_cookie_high_plane_false_BCS_ABBB": true,
+        "cookie_plane_primary_source": "tools/audit/check_sonic_seventh_cold_owner_1110.py",
+        "cookie_plane_source_SHA256": "aa5bbd741efd62d153078aed6ac3c046e616339fe7fcda947c71dd44e66a3e80",
+        "only_external_cold_code_jump_AF9A_retargeted": true,
+        "literal_far_private_interior": [],
+        "Hu144_private_interior": [],
+        "saved_SMC_index_table_and_carriers_cookies_exact": true,
+        "delivered44B_argument_result_operations_exact": true,
+        "foreign_X5_terminator_retained_by_scoped_shim": true,
+        "all_unowned_native_and_CHR_bytes_exact": true
+      }
+    },
+    "blocks": {
+      "blocks": {
+        "passed": true,
+        "cases": {
+          "all_A_all_P_MapC": 65536,
+          "all_P_eight_SP_four_AXY_stack_blocks": 8192
+        },
+        "all_saved_SMC_stack_slot_values_and_write_order_exact": true,
+        "fixed_MapC_full_AXYP_SP_and_port_order_exact": true,
+        "save_only_dead_X_Y_NZC_differ": true,
+        "restore_full_AXYP_SP_exact": true,
+        "restore_saved_cycles": {
+          "51": 8192
+        }
+      }
+    },
+    "finite": {
+      "finite": {
+        "passed": true,
+        "cases": 65536,
+        "all256_owner_bytes_all256_P": true,
+        "inert_service_B08F_both_headers_invalid": true,
+        "full_AXYP_SP_live_stack_SMC_WRAM_mapping_PPU_APU_exact": true,
+        "saved_cycle_histogram": {
+          "102": 63744,
+          "107": 1792
+        }
+      }
+    },
+    "foreign": {
+      "foreign": {
+        "passed": true,
+        "cases": {
+          "MARIO": 512,
+          "BASS": 512,
+          "MINI MARIO": 512,
+          "BURNS": 512,
+          "HULK HOGAN": 512,
+          "FF FIGHTER": 512
+        },
+        "all256_P_two_actual_UI_rows": true,
+        "explicit_X5_or_X4_native_forwarding_and_live_stack_exact": true,
+        "saved_cycle_histogram": {
+          "51": 2560,
+          "110": 512
+        }
+      }
+    },
+    "public": {
+      "public": {
+        "passed": true,
+        "rows": [
+          {
+            "owner": 36,
+            "name": "SHINOBI",
+            "public_rows": 37,
+            "cases": 148
+          },
+          {
+            "owner": 37,
+            "name": "EXCITEBIKE",
+            "public_rows": 37,
+            "cases": 148
+          },
+          {
+            "owner": 38,
+            "name": "PRINCE PERSIA",
+            "public_rows": 37,
+            "cases": 148
+          },
+          {
+            "owner": 39,
+            "name": "BUB",
+            "public_rows": 37,
+            "cases": 148
+          },
+          {
+            "owner": 40,
+            "name": "DONKEY KONG JR",
+            "public_rows": 37,
+            "cases": 148
+          },
+          {
+            "owner": 41,
+            "name": "MINI MARIO",
+            "public_rows": 37,
+            "cases": 148
+          },
+          {
+            "owner": 42,
+            "name": null,
+            "public_rows": 37,
+            "cases": 148
+          },
+          {
+            "owner": 43,
+            "name": "SONIC",
+            "public_rows": 37,
+            "cases": 148
+          }
+        ],
+        "cases": 1184,
+        "actual_37_rows_two_C_views_two_flags_exact": true,
+        "raw42_identity_unasserted": true,
+        "virtual37_not_conflated_with_real_MenuDone": true
+      }
+    },
+    "raw42": {
+      "raw42": {
+        "passed": true,
+        "raw_owner": 42,
+        "Co37_normalized": 5,
+        "menu_identity": "Not asserted",
+        "genuine_cold_packet": true,
+        "actual_public_rows": [
+          1,
+          13
+        ],
+        "cases": 14,
+        "rows": [
+          {
+            "service": 1,
+            "name": "valid_frame1",
+            "full_headers": [
+              1,
+              1
+            ],
+            "epoch": [
+              0,
+              0
+            ]
+          },
+          {
+            "service": 1,
+            "name": "zero_epoch",
+            "full_headers": [
+              1,
+              1
+            ],
+            "epoch": [
+              0,
+              0
+            ]
+          },
+          {
+            "service": 1,
+            "name": "stale_FrameCounter2",
+            "full_headers": [
+              1,
+              1
+            ],
+            "epoch": [
+              0,
+              0
+            ]
+          },
+          {
+            "service": 1,
+            "name": "live_prefix_2_0",
+            "full_headers": [
+              1,
+              1
+            ],
+            "epoch": [
+              0,
+              0
+            ]
+          },
+          {
+            "service": 1,
+            "name": "live_prefix_2_1",
+            "full_headers": [
+              1,
+              1
+            ],
+            "epoch": [
+              0,
+              0
+            ]
+          },
+          {
+            "service": 1,
+            "name": "live_prefix_3_0",
+            "full_headers": [
+              1,
+              1
+            ],
+            "epoch": [
+              0,
+              0
+            ]
+          },
+          {
+            "service": 1,
+            "name": "live_prefix_3_1",
+            "full_headers": [
+              1,
+              1
+            ],
+            "epoch": [
+              0,
+              0
+            ]
+          },
+          {
+            "service": 13,
+            "name": "valid_frame1",
+            "full_headers": [
+              0,
+              0
+            ],
+            "epoch": [
+              0,
+              0
+            ]
+          },
+          {
+            "service": 13,
+            "name": "zero_epoch",
+            "full_headers": [
+              0,
+              0
+            ],
+            "epoch": [
+              0,
+              0
+            ]
+          },
+          {
+            "service": 13,
+            "name": "stale_FrameCounter2",
+            "full_headers": [
+              0,
+              0
+            ],
+            "epoch": [
+              0,
+              0
+            ]
+          },
+          {
+            "service": 13,
+            "name": "live_prefix_2_0",
+            "full_headers": [
+              0,
+              0
+            ],
+            "epoch": [
+              0,
+              0
+            ]
+          },
+          {
+            "service": 13,
+            "name": "live_prefix_2_1",
+            "full_headers": [
+              0,
+              0
+            ],
+            "epoch": [
+              0,
+              0
+            ]
+          },
+          {
+            "service": 13,
+            "name": "live_prefix_3_0",
+            "full_headers": [
+              0,
+              0
+            ],
+            "epoch": [
+              0,
+              0
+            ]
+          },
+          {
+            "service": 13,
+            "name": "live_prefix_3_1",
+            "full_headers": [
+              0,
+              0
+            ],
+            "epoch": [
+              0,
+              0
+            ]
+          }
+        ],
+        "legacy_row13_A7E4_scalar_CLC_bypass_unchanged": true,
+        "full_route_retained_on_valid_zero_stale_and_header_prefix_cases": true,
+        "public_AXYP_live_stack_full_state_exact": true
+      }
+    },
+    "ISR": {
+      "Main": {
+        "passed": true,
+        "rows": [
+          {
+            "name": "SONIC",
+            "updates": 8,
+            "cycles": [
+              333177,
+              320857
+            ],
+            "saved": 12320,
+            "full_frames": 112,
+            "saved_per_Main": 1540
+          },
+          {
+            "name": "SHINOBI",
+            "updates": 8,
+            "cycles": [
+              246453,
+              239413
+            ],
+            "saved": 7040,
+            "full_frames": 64,
+            "saved_per_Main": 880
+          },
+          {
+            "name": "PRINCE PERSIA",
+            "updates": 8,
+            "cycles": [
+              293356,
+              286316
+            ],
+            "saved": 7040,
+            "full_frames": 64,
+            "saved_per_Main": 880
+          },
+          {
+            "name": "DONKEY KONG JR",
+            "updates": 8,
+            "cycles": [
+              303404,
+              295484
+            ],
+            "saved": 7920,
+            "full_frames": 72,
+            "saved_per_Main": 990
+          },
+          {
+            "name": "BUB",
+            "updates": 8,
+            "cycles": [
+              306630,
+              300470
+            ],
+            "saved": 6160,
+            "full_frames": 56,
+            "saved_per_Main": 770
+          },
+          {
+            "name": "EXCITEBIKE",
+            "updates": 8,
+            "cycles": [
+              284423,
+              274743
+            ],
+            "saved": 9680,
+            "full_frames": 88,
+            "saved_per_Main": 1210
+          }
+        ],
+        "full_state_ordered_PPU_APU_exact": true
+      },
+      "cold": {
+        "passed": true,
+        "rows": [
+          {
+            "owner": 36,
+            "phase": "cold",
+            "map_calls": 13,
+            "mapping_extra_cycles": 156,
+            "branch_reflow_extra_cycles": 1,
+            "extra_cycles": 157,
+            "minimum_SP": 193,
+            "minimum_new_map_call_SP": 200,
+            "minimum_new_map_callee_SP": 194
+          },
+          {
+            "owner": 36,
+            "phase": "warm",
+            "map_calls": 1,
+            "mapping_extra_cycles": 12,
+            "branch_reflow_extra_cycles": 0,
+            "extra_cycles": 12,
+            "minimum_SP": 193,
+            "minimum_new_map_call_SP": 202,
+            "minimum_new_map_callee_SP": 194
+          },
+          {
+            "owner": 0,
+            "phase": "cold",
+            "map_calls": 1,
+            "mapping_extra_cycles": 12,
+            "branch_reflow_extra_cycles": 0,
+            "extra_cycles": 12,
+            "minimum_SP": 200,
+            "minimum_new_map_call_SP": 202,
+            "minimum_new_map_callee_SP": 200
+          },
+          {
+            "owner": 0,
+            "phase": "warm",
+            "map_calls": 1,
+            "mapping_extra_cycles": 12,
+            "branch_reflow_extra_cycles": 0,
+            "extra_cycles": 12,
+            "minimum_SP": 200,
+            "minimum_new_map_call_SP": 202,
+            "minimum_new_map_callee_SP": 200
+          },
+          {
+            "owner": 37,
+            "phase": "Co37_cold",
+            "cycles": [
+              407038,
+              407038
+            ]
+          },
+          {
+            "owner": 38,
+            "phase": "Co37_cold",
+            "cycles": [
+              9682171,
+              9682171
+            ]
+          },
+          {
+            "owner": 39,
+            "phase": "Co37_cold",
+            "cycles": [
+              309701,
+              309701
+            ]
+          },
+          {
+            "owner": 40,
+            "phase": "Co37_cold",
+            "cycles": [
+              364636,
+              364636
+            ]
+          },
+          {
+            "owner": 41,
+            "phase": "Co37_cold",
+            "cycles": [
+              248689,
+              248689
+            ]
+          },
+          {
+            "owner": 42,
+            "phase": "Co37_cold",
+            "cycles": [
+              71813,
+              71813
+            ]
+          },
+          {
+            "owner": 43,
+            "phase": "Co37_cold",
+            "cycles": [
+              477579,
+              477579
+            ]
+          }
+        ],
+        "all_actual_decoded_buffers_PPU_staging_headers_exact": true,
+        "Sh_cold_13_maps_156_mapping_cycles_plus1_branch_cycle": true,
+        "rejected_cold_I0_map_windows_captured": true
+      },
+      "interrupts": {
+        "passed": true,
+        "cuts": 493,
+        "vectors": {
+          "nmi": 493,
+          "irq": 444
+        },
+        "pending_C_port_reconciliations": {
+          "nmi": 36
+        },
+        "pending_C_port_window_vectors": {
+          "nmi": 36,
+          "irq": 32
+        },
+        "pending_windows_IRQ_masked_by_real_I": 4,
+        "IRQ_may_preserve_old_physical_C_until_foreground_port_store": true,
+        "minimum_injected_handler_SP": 173,
+        "protected_page1_last_byte": 378,
+        "minimum_stack_pointer_bound": 123,
+        "live_page1_SMC_R0_AXYP_maps_exact": true,
+        "parent_matched_effects": [
+          [
+            "nmi",
+            "0xde",
+            55
+          ],
+          [
+            "nmi",
+            "0xdf",
+            55
+          ],
+          [
+            "nmi",
+            "0xe1",
+            55
+          ],
+          [
+            "nmi",
+            "0xe3",
+            55
+          ],
+          [
+            "nmi",
+            "0xe4",
+            55
+          ],
+          [
+            "nmi",
+            "0xe9",
+            55
+          ],
+          [
+            "nmi",
+            "0xea",
+            55
+          ],
+          [
+            "nmi",
+            "0xeb",
+            55
+          ],
+          [
+            "nmi",
+            "0x7ce",
+            71
+          ],
+          [
+            "nmi",
+            "0x7cf",
+            71
+          ],
+          [
+            "nmi",
+            "0x7d0",
+            71
+          ],
+          [
+            "nmi",
+            "0x7d1",
+            71
+          ],
+          [
+            "nmi",
+            "0x7d3",
+            71
+          ],
+          [
+            "nmi",
+            "0x7d4",
+            71
+          ],
+          [
+            "nmi",
+            "0x7d5",
+            71
+          ],
+          [
+            "nmi",
+            "0x6f37",
+            55
+          ],
+          [
+            "nmi",
+            "0x6f38",
+            55
+          ],
+          [
+            "nmi",
+            "0x6f39",
+            55
+          ],
+          [
+            "nmi",
+            "0x7282",
+            55
+          ],
+          [
+            "nmi",
+            "0x7283",
+            55
+          ],
+          [
+            "nmi",
+            "0x7284",
+            55
+          ],
+          [
+            "nmi",
+            "0x7285",
+            55
+          ],
+          [
+            "nmi",
+            "0x7286",
+            55
+          ],
+          [
+            "nmi",
+            "0x7287",
+            55
+          ],
+          [
+            "nmi",
+            "0x7288",
+            55
+          ],
+          [
+            "nmi",
+            "0x7289",
+            55
+          ],
+          [
+            "nmi",
+            "0x728a",
+            55
+          ],
+          [
+            "nmi",
+            "0x728b",
+            55
+          ],
+          [
+            "nmi",
+            "0x728e",
+            55
+          ],
+          [
+            "nmi",
+            "0x728f",
+            55
+          ],
+          [
+            "nmi",
+            "0x72ca",
+            55
+          ],
+          [
+            "nmi",
+            "0x72cb",
+            55
+          ],
+          [
+            "nmi",
+            "0x72cc",
+            55
+          ],
+          [
+            "nmi",
+            "0x72cd",
+            55
+          ],
+          [
+            "nmi",
+            "0x72ce",
+            55
+          ],
+          [
+            "nmi",
+            "0x72cf",
+            55
+          ],
+          [
+            "nmi",
+            "0x72d0",
+            55
+          ],
+          [
+            "nmi",
+            "0x72d1",
+            55
+          ],
+          [
+            "nmi",
+            "0x72d2",
+            55
+          ],
+          [
+            "nmi",
+            "0x72d3",
+            55
+          ],
+          [
+            "nmi",
+            "0x72d6",
+            55
+          ],
+          [
+            "nmi",
+            "0x72d7",
+            55
+          ],
+          [
+            "nmi",
+            "0x72da",
+            55
+          ],
+          [
+            "nmi",
+            "0x72e1",
+            55
+          ],
+          [
+            "nmi",
+            "0x72e2",
+            55
+          ],
+          [
+            "nmi",
+            "0x72e5",
+            55
+          ],
+          [
+            "nmi",
+            "0x72e6",
+            55
+          ],
+          [
+            "nmi",
+            "0x730c",
+            55
+          ],
+          [
+            "nmi",
+            "0x730d",
+            55
+          ],
+          [
+            "nmi",
+            "0x730e",
+            55
+          ],
+          [
+            "nmi",
+            "0x730f",
+            55
+          ],
+          [
+            "nmi",
+            "0x7310",
+            55
+          ],
+          [
+            "nmi",
+            "0x7311",
+            55
+          ],
+          [
+            "nmi",
+            "0x7312",
+            55
+          ],
+          [
+            "nmi",
+            "0x7313",
+            55
+          ],
+          [
+            "nmi",
+            "0x7314",
+            55
+          ],
+          [
+            "nmi",
+            "0x7315",
+            55
+          ],
+          [
+            "nmi",
+            "0x7318",
+            55
+          ],
+          [
+            "nmi",
+            "0x7319",
+            55
+          ],
+          [
+            "nmi",
+            "0x731d",
+            55
+          ],
+          [
+            "nmi",
+            "0x731e",
+            55
+          ],
+          [
+            "nmi",
+            "0x7320",
+            55
+          ],
+          [
+            "nmi",
+            "0x7321",
+            55
+          ],
+          [
+            "nmi",
+            "0x7324",
+            363
+          ],
+          [
+            "nmi",
+            "0x7342",
+            55
+          ],
+          [
+            "nmi",
+            "0x7362",
+            55
+          ],
+          [
+            "nmi",
+            "0x7401",
+            55
+          ],
+          [
+            "nmi",
+            "0x7402",
+            55
+          ],
+          [
+            "nmi",
+            "0x7403",
+            55
+          ],
+          [
+            "nmi",
+            "0x7404",
+            55
+          ],
+          [
+            "nmi",
+            "0x7405",
+            55
+          ],
+          [
+            "nmi",
+            "0x7406",
+            55
+          ],
+          [
+            "nmi",
+            "0x7407",
+            55
+          ],
+          [
+            "nmi",
+            "0x7408",
+            55
+          ],
+          [
+            "nmi",
+            "0x7409",
+            55
+          ],
+          [
+            "nmi",
+            "0x740a",
+            55
+          ],
+          [
+            "nmi",
+            "0x740b",
+            55
+          ],
+          [
+            "nmi",
+            "0x740c",
+            55
+          ],
+          [
+            "nmi",
+            "0x740d",
+            55
+          ],
+          [
+            "nmi",
+            "0x740e",
+            55
+          ],
+          [
+            "nmi",
+            "0x740f",
+            55
+          ],
+          [
+            "nmi",
+            "0x7410",
+            55
+          ],
+          [
+            "nmi",
+            "0x7411",
+            55
+          ],
+          [
+            "nmi",
+            "0x7412",
+            55
+          ],
+          [
+            "nmi",
+            "0x7413",
+            55
+          ],
+          [
+            "nmi",
+            "0x7414",
+            55
+          ],
+          [
+            "nmi",
+            "0x7416",
+            55
+          ],
+          [
+            "nmi",
+            "0x7418",
+            55
+          ],
+          [
+            "nmi",
+            "0x7419",
+            55
+          ],
+          [
+            "nmi",
+            "0x741a",
+            55
+          ],
+          [
+            "nmi",
+            "0x741b",
+            55
+          ],
+          [
+            "nmi",
+            "0x741c",
+            55
+          ],
+          [
+            "nmi",
+            "0x741e",
+            55
+          ],
+          [
+            "nmi",
+            "0x7420",
+            55
+          ]
+        ],
+        "only_exact_parent_ISR_writes_carried_into_continuation": true,
+        "software_B_view": "py65 RTI forces software B; all physical status bits remain exact"
+      },
+      "faults": {
+        "passed": true,
+        "cases": 540,
+        "full_guards_and_public_results_exact": true,
+        "domains": "15 genuine dispatch snapshots x valid/zero_epoch/pause/timer and all16 cookie bytes in both physical header banks; all540 completed before cold/ISR."
+      }
+    },
+    "UIcold": {
+      "actual_UI_cold": {
+        "passed": true,
+        "actual_menu_Start": true,
+        "added_call_sites": {
+          "43266": 1,
+          "43341": 9,
+          "43426": 1,
+          "43436": 1,
+          "43475": 1
+        },
+        "added_calls": 13,
+        "minimum_actual_added_call_SP": 213,
+        "minimum_actual_added_callee_SP": 211,
+        "extra_hardware_stack_bytes": 2,
+        "interrupts": {
+          "passed": true,
+          "cuts": 50,
+          "vectors": {
+            "nmi": 50
+          },
+          "pending_C_port_reconciliations": {
+            "nmi": 5
+          },
+          "pending_C_port_window_vectors": {
+            "nmi": 5
+          },
+          "pending_windows_IRQ_masked_by_real_I": 5,
+          "IRQ_may_preserve_old_physical_C_until_foreground_port_store": true,
+          "minimum_injected_handler_SP": 190,
+          "protected_page1_last_byte": 378,
+          "minimum_stack_pointer_bound": 123,
+          "live_page1_SMC_R0_AXYP_maps_exact": true,
+          "parent_matched_effects": [
+            [
+              "nmi",
+              "0x7da",
+              50
+            ]
+          ],
+          "only_exact_parent_ISR_writes_carried_into_continuation": true,
+          "software_B_view": "py65 RTI forces software B; all physical status bits remain exact"
+        }
+      }
+    },
+    "ISRdomain": {
+      "ISR_dead_inputs": {
+        "passed": true,
+        "rows": [
+          {
+            "name": "SONIC",
+            "cases": 384,
+            "minimum_handler_SP": 209
+          },
+          {
+            "name": "SHINOBI",
+            "cases": 384,
+            "minimum_handler_SP": 221
+          },
+          {
+            "name": "PRINCE PERSIA",
+            "cases": 384,
+            "minimum_handler_SP": 204
+          },
+          {
+            "name": "DONKEY KONG JR",
+            "cases": 384,
+            "minimum_handler_SP": 204
+          },
+          {
+            "name": "BUB",
+            "cases": 384,
+            "minimum_handler_SP": 204
+          },
+          {
+            "name": "EXCITEBIKE",
+            "cases": 384,
+            "minimum_handler_SP": 204
+          }
+        ],
+        "cases": 2304,
+        "all_NZC_and_four_XY_patterns_at_both_V_D_I_values": true,
+        "no_private_scratch_or_saved_status_normalization": true
+      }
+    },
+    "controls": {
+      "controls": {
+        "passed": true,
+        "rows": [
+          {
+            "name": "MARIO",
+            "updates": 8,
+            "cycles": [
+              131604,
+              131604
+            ],
+            "saved": 0,
+            "full_frames": 0,
+            "saved_per_Main": 0
+          },
+          {
+            "name": "BASS",
+            "updates": 8,
+            "cycles": [
+              192973,
+              192973
+            ],
+            "saved": 0,
+            "full_frames": 0,
+            "saved_per_Main": 0
+          },
+          {
+            "name": "MINI MARIO",
+            "updates": 8,
+            "cycles": [
+              117800,
+              117800
+            ],
+            "saved": 0,
+            "full_frames": 0,
+            "saved_per_Main": 0
+          },
+          {
+            "name": "BURNS",
+            "updates": 8,
+            "cycles": [
+              313434,
+              313434
+            ],
+            "saved": 0,
+            "full_frames": 0,
+            "saved_per_Main": 0
+          },
+          {
+            "name": "HULK HOGAN",
+            "updates": 8,
+            "cycles": [
+              328605,
+              328605
+            ],
+            "saved": 0,
+            "full_frames": 0,
+            "saved_per_Main": 0
+          },
+          {
+            "name": "FF FIGHTER",
+            "updates": 8,
+            "cycles": [
+              370634,
+              370634
+            ],
+            "saved": 0,
+            "full_frames": 0,
+            "saved_per_Main": 0
+          }
+        ],
+        "full_state_ordered_PPU_APU_exact": true
+      }
+    }
+  },
+  "independent_bounded_stages_reused_without_repeating_completed_CPU_matrices": true,
+  "bindings": {
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/check_shared_c1_frame_unroll_1130.py": "6d4d6b135a2e9e12107490453133d87d1aaa478b173ccc9f9c026648459c4b27",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/compose_shared_c1_frame_unroll_1130.py": "4cf11b0dd6791a81e045a04f116b8df536a95830284121e5a8aa9948879f409a",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/check_prince_wall_sweep_1110_v6.py": "77b7d897b57694ed1973d2e5b5fac24369580f91874b9fd4974c56ca364cba32",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/check_shinobi_shared_epoch_1130.py": "7d9e9d78f51c95f956ca4ebf923e7ab11d8503d17564fe02caf9b0d5e2e9494d",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/profile_current_cpu_pages_1130.py": "2d39d18631471696fa7cdd6472ac4aaf94e82af9ebddc4cf77f8d1356c03a963",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/check_shared_header_pair_1130.py": "d4462a3e3b5210ce18bb7c3ea3b2a29b26cfd88fb4c4519a20a1724d05973278",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/verify_native_relocation.py": "1bab7154bc2e5468e827087d14030a7e30c4d3676db5e775ef15de4d0c34ce11",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/check_hogan_current_bounded_v1.py": "3e74e69f50c19e07ba022861c0b0ecb2c590b470c6677f07f172a0ee4ceb2422",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/check_ff_white_mushroom_current_1110.py": "c6c3a7dca9cea3bf4577d5038f74a22261be8989edc1ad87ddd8590d0e581de0",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/profile_sonic_empty_cpu_1110.py": "a20b2704fb44e4a1c15edb0a61a25c887cd21cbee4bdb00448dc366e870b9118",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/profile_roster_empty_draw_1123.py": "17c28a2d9b67c1151cb4d529628edcd74bb4485bd72ed596be7945844eaedbf3",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/run_global_opening_lag_1129.py": "e99c391a9a191408963a7d9c683d9be2e7957a0ce97eaa2cb2a58ce89333c337",
+    "C:/Users/kando/AppData/Local/Programs/Python/Python314/Lib/site-packages/py65/devices/mpu6502.py": "15d93835b4f279b702270d9a0b417938291347ec57cc12d9e0307cd344d381fe",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/arthur_cache_host_controls_v1.py": "5aae51f8142f0c385ff51304a8f5fa05de1828ff6cecf77035db61b994bdfd55",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/reference/shinobi_resident_loader_1101_v1.inc": "de9b6f5afd3f4e1625118186a0c7ac5d84efe38baa6569ffe12850e4398d6de9",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/reference/excitebike_resident_dispatch_1101_v1.inc": "bc4b68a84eaf99b0dda41150d92f908de55fcdffd0a309b7be237de5ea475ae6",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/compose_shared_argument_transport_1130.py": "ad3ce7c83c99484d67df93f636d1358184f462ef749c9b67ee30eee7d4d93cdc",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/check_sonic_seventh_cold_owner_1110.py": "aa5bbd741efd62d153078aed6ac3c046e616339fe7fcda947c71dd44e66a3e80",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/compose_jay_status_size_publication_00bb_1116.py": "7f1c0eab5a08a7a7e3fbf922aaff1a1c2b8b7513c9c3bd11ed8eee50d01e8d0c",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/compose_shared_pointer_delta_1130.py": "eece22f1ed27b7925c671adc16ec71c7e71adf7a596b06f73213e2bb431b2b1c"
+  },
+  "symbol_snapshot_ROM_SHA256": "d0b445a71d6c539804d7c559fafc2c328ebf97ab4e35e8f3273f94ff8a25d01d",
+  "symbols": "Old symbols are address hints; executed physical tags/PCs and exact current byte preimages are authoritative.",
+  "b96_commutation": {
+    "parent_SHA256": "b96c8832f0565e52fb11c137d6ff07072ffca289979ce8a599ca1ac3f22f091f",
+    "candidate_SHA256": "a8c53b5ba517bd81d4e3de2f16654e38bb79d931156c94c42584c635481a5948",
+    "both_orders_and_inverse_exact": true
+  },
+  "storage_before_receipt": {
+    "build_bytes": 2931608986,
+    "build_files": 19998,
+    "build_byte_cap": 5000000000,
+    "build_file_cap": 20000
+  }
+}

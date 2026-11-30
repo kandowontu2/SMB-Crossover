@@ -1,0 +1,1128 @@
+{
+  "passed": true,
+  "parent_SHA256": "b96c8832f0565e52fb11c137d6ff07072ffca289979ce8a599ca1ac3f22f091f",
+  "candidate_SHA256": "cbc483eb7c192e0b84ff1576687338b288439822e9487234315a0997ed51e240",
+  "source_CPU_only": true,
+  "Mesen": false,
+  "component": {
+    "parent_SHA256": "b96c8832f0565e52fb11c137d6ff07072ffca289979ce8a599ca1ac3f22f091f",
+    "candidate_SHA256": "cbc483eb7c192e0b84ff1576687338b288439822e9487234315a0997ed51e240",
+    "hook": [
+      224,
+      47039
+    ],
+    "pieces": [
+      [
+        224,
+        42318,
+        9
+      ],
+      [
+        224,
+        42349,
+        13
+      ],
+      [
+        224,
+        42458,
+        12
+      ]
+    ],
+    "owning_checks_and_target_table_unchanged": true,
+    "only_ready_E0_leaves_shortcut": true,
+    "other_ready_banks_original_SFC_return": true,
+    "helper_existing_frame": "discard resolver SFC return/saved D7/near return; restore original Y/X/arg/P; retain original outer SFC return and saved bank",
+    "original_public_and_Own_entries_fixed": true,
+    "new_RAM": 0,
+    "ROM_writer": false
+  },
+  "scalar": {
+    "passed": true,
+    "ORA_zero_vs_original_LDA_argument_pairs": 32768,
+    "SP_plus5_known_C1_pairs": 31232,
+    "all128_valid_P_bytes": true,
+    "all_A_bytes": true,
+    "SP_low_domain": [
+      0,
+      243
+    ],
+    "branch_carry_proved_zero": true,
+    "decimal_flag_preserved_and_2A03_binary_arithmetic": true
+  },
+  "funding_finite": {
+    "passed": true,
+    "pairs": 6144,
+    "all256_raw_values": true,
+    "near_far": true,
+    "cycle_delta_hist": {
+      "2": 6120,
+      "-2": 24
+    },
+    "fixed_public_and_Own_entries": true,
+    "complete_page1_AXYP_SMC_ZP_WRAM_maps_peripherals_exact": true
+  },
+  "resolver_finite": {
+    "passed": true,
+    "cases": 1152,
+    "services": 36,
+    "valid_variants": 6,
+    "rejected_variants": [
+      6,
+      7
+    ],
+    "cycle_delta_hist": {
+      "-39": 576,
+      "9": 288,
+      "0": 288
+    },
+    "all_targets_before_original_leaf": true,
+    "original_saved_bank_and_entire_live_stack_AXYP_SMC_WRAM_maps_exact": true,
+    "rejected_opaque_NextBank_and_every_original_check_retained": true
+  },
+  "ownership": {
+    "passed": true,
+    "source_rebuilt_Mike_wrappers": [
+      {
+        "name": "JnGraphicsDispatch",
+        "entry": 42304,
+        "Own": 42332,
+        "bytes": 31,
+        "SHA256": "8beb97b17022b08e889a0a5e0f079e5535891e2e6ba3bac9d8cb52d362904f98"
+      },
+      {
+        "name": "JnPortraitDispatch",
+        "entry": 42335,
+        "Own": 42363,
+        "bytes": 31,
+        "SHA256": "54cd742f733eb9fc779e824dade252ff0733e6882650fb326b0a6877c933dfbc"
+      },
+      {
+        "name": "JnInjuryStartDispatch",
+        "entry": 42443,
+        "Own": 42471,
+        "bytes": 31,
+        "SHA256": "d44d1cb752fca25449f5faa4e7a57d188a1bd42ee7840af4d5cbe51f4465fd4f"
+      }
+    ],
+    "D7_router_bytes": 224,
+    "D7_router_source_SHA256": "b43be8d28f39186dd7d02a214d8604cf2e0ffaeaaacf10b07954c39061231d81",
+    "resolver_source_bytes": 177,
+    "only_resolver_SFC_entry": [
+      [
+        87,
+        4307,
+        46999
+      ]
+    ],
+    "near_resolver_entries": [],
+    "required_near_return_B0E1": true,
+    "required_SFC_return_016D_saved_D7": true,
+    "reused_spans": [
+      [
+        42318,
+        42332
+      ],
+      [
+        42349,
+        42363
+      ],
+      [
+        42458,
+        42471
+      ]
+    ],
+    "worker_far_entries": [],
+    "worker_near_entries": [],
+    "resolver_literal_alias": "exact8192B full-0b.bin music data",
+    "raw_worker_literal_patterns": [
+      [
+        9,
+        67,
+        "77a5e0"
+      ],
+      [
+        9,
+        80,
+        "e5a5e0"
+      ],
+      [
+        9,
+        199,
+        "e5a5e0"
+      ],
+      [
+        28,
+        6368,
+        "e1a5e0"
+      ],
+      [
+        28,
+        7971,
+        "e1a5e0"
+      ],
+      [
+        119,
+        2457,
+        "e1a5e0"
+      ],
+      [
+        119,
+        2833,
+        "e1a5e0"
+      ],
+      [
+        120,
+        2457,
+        "e1a5e0"
+      ],
+      [
+        120,
+        2833,
+        "e1a5e0"
+      ],
+      [
+        125,
+        2457,
+        "e1a5e0"
+      ],
+      [
+        125,
+        2833,
+        "e1a5e0"
+      ],
+      [
+        127,
+        2457,
+        "e1a5e0"
+      ],
+      [
+        127,
+        2833,
+        "e1a5e0"
+      ]
+    ],
+    "literal_context": "all end at existing A5 E0 (LDA ZP E0), not a declared tagged call vector",
+    "private4_and_public144_extra_targets": 0,
+    "all224_RDA_views_exclude_bank96": true,
+    "actual_Hogan_four_cached_WRAM_banks_extra_typed_targets": 0,
+    "target_table108_auth_checks_owning_handlers_and_all_CHR_bytes_exact": true,
+    "source_scope": "Declared source/pointer and initialized SFC paths; arbitrary corrupt pointers excluded."
+  },
+  "profiles": {
+    "passed": true,
+    "classes": 19,
+    "rows": [
+      {
+        "name": "HULK HOGAN",
+        "tests": [
+          {
+            "phase": "idle",
+            "pad": 0,
+            "updates": 3,
+            "saved_per_Main": 267.0,
+            "calls": {
+              "ready": 39,
+              "ready_E0": 24,
+              "ready_other": 15
+            }
+          },
+          {
+            "phase": "right",
+            "pad": 1,
+            "updates": 3,
+            "saved_per_Main": 267.0,
+            "calls": {
+              "ready": 39,
+              "ready_E0": 24,
+              "ready_other": 15
+            }
+          },
+          {
+            "phase": "release",
+            "pad": 0,
+            "updates": 3,
+            "saved_per_Main": 267.0,
+            "calls": {
+              "ready": 39,
+              "ready_E0": 24,
+              "ready_other": 15
+            }
+          }
+        ]
+      },
+      {
+        "name": "TED DIBIASE",
+        "tests": [
+          {
+            "phase": "idle",
+            "pad": 0,
+            "updates": 3,
+            "saved_per_Main": 267.0,
+            "calls": {
+              "ready": 39,
+              "ready_E0": 24,
+              "ready_other": 15
+            }
+          },
+          {
+            "phase": "right",
+            "pad": 1,
+            "updates": 3,
+            "saved_per_Main": 267.0,
+            "calls": {
+              "ready": 39,
+              "ready_E0": 24,
+              "ready_other": 15
+            }
+          },
+          {
+            "phase": "release",
+            "pad": 0,
+            "updates": 3,
+            "saved_per_Main": 267.0,
+            "calls": {
+              "ready": 39,
+              "ready_E0": 24,
+              "ready_other": 15
+            }
+          }
+        ]
+      },
+      {
+        "name": "BAM BAM BIGELOW",
+        "tests": [
+          {
+            "phase": "idle",
+            "pad": 0,
+            "updates": 3,
+            "saved_per_Main": 267.0,
+            "calls": {
+              "ready": 39,
+              "ready_E0": 24,
+              "ready_other": 15
+            }
+          },
+          {
+            "phase": "right",
+            "pad": 1,
+            "updates": 3,
+            "saved_per_Main": 267.0,
+            "calls": {
+              "ready": 39,
+              "ready_E0": 24,
+              "ready_other": 15
+            }
+          },
+          {
+            "phase": "release",
+            "pad": 0,
+            "updates": 3,
+            "saved_per_Main": 267.0,
+            "calls": {
+              "ready": 39,
+              "ready_E0": 24,
+              "ready_other": 15
+            }
+          }
+        ]
+      },
+      {
+        "name": "HONKY TONK MAN",
+        "tests": [
+          {
+            "phase": "idle",
+            "pad": 0,
+            "updates": 3,
+            "saved_per_Main": 267.0,
+            "calls": {
+              "ready": 39,
+              "ready_E0": 24,
+              "ready_other": 15
+            }
+          },
+          {
+            "phase": "right",
+            "pad": 1,
+            "updates": 3,
+            "saved_per_Main": 267.0,
+            "calls": {
+              "ready": 39,
+              "ready_E0": 24,
+              "ready_other": 15
+            }
+          },
+          {
+            "phase": "release",
+            "pad": 0,
+            "updates": 3,
+            "saved_per_Main": 267.0,
+            "calls": {
+              "ready": 39,
+              "ready_E0": 24,
+              "ready_other": 15
+            }
+          }
+        ]
+      },
+      {
+        "name": "RANDY SAVAGE",
+        "tests": [
+          {
+            "phase": "idle",
+            "pad": 0,
+            "updates": 3,
+            "saved_per_Main": 267.0,
+            "calls": {
+              "ready": 39,
+              "ready_E0": 24,
+              "ready_other": 15
+            }
+          },
+          {
+            "phase": "right",
+            "pad": 1,
+            "updates": 3,
+            "saved_per_Main": 267.0,
+            "calls": {
+              "ready": 39,
+              "ready_E0": 24,
+              "ready_other": 15
+            }
+          },
+          {
+            "phase": "release",
+            "pad": 0,
+            "updates": 3,
+            "saved_per_Main": 267.0,
+            "calls": {
+              "ready": 39,
+              "ready_E0": 24,
+              "ready_other": 15
+            }
+          }
+        ]
+      },
+      {
+        "name": "ANDRE THE GIANT",
+        "tests": [
+          {
+            "phase": "idle",
+            "pad": 0,
+            "updates": 3,
+            "saved_per_Main": 267.0,
+            "calls": {
+              "ready": 39,
+              "ready_E0": 24,
+              "ready_other": 15
+            }
+          },
+          {
+            "phase": "right",
+            "pad": 1,
+            "updates": 3,
+            "saved_per_Main": 267.0,
+            "calls": {
+              "ready": 39,
+              "ready_E0": 24,
+              "ready_other": 15
+            }
+          },
+          {
+            "phase": "release",
+            "pad": 0,
+            "updates": 3,
+            "saved_per_Main": 267.0,
+            "calls": {
+              "ready": 39,
+              "ready_E0": 24,
+              "ready_other": 15
+            }
+          }
+        ]
+      },
+      {
+        "name": "MIKE JONES",
+        "tests": [
+          {
+            "phase": "idle",
+            "pad": 0,
+            "updates": 3,
+            "saved_per_Main": 2.0,
+            "calls": {
+              "funder_own": 3
+            }
+          },
+          {
+            "phase": "right",
+            "pad": 1,
+            "updates": 3,
+            "saved_per_Main": 2.0,
+            "calls": {
+              "funder_own": 3
+            }
+          },
+          {
+            "phase": "release",
+            "pad": 0,
+            "updates": 3,
+            "saved_per_Main": 2.0,
+            "calls": {
+              "funder_own": 3
+            }
+          }
+        ]
+      },
+      {
+        "name": "JAY MCCRAY",
+        "tests": [
+          {
+            "phase": "idle",
+            "pad": 0,
+            "updates": 3,
+            "saved_per_Main": 2.0,
+            "calls": {
+              "funder_own": 3
+            }
+          },
+          {
+            "phase": "right",
+            "pad": 1,
+            "updates": 3,
+            "saved_per_Main": 2.0,
+            "calls": {
+              "funder_own": 3
+            }
+          },
+          {
+            "phase": "release",
+            "pad": 0,
+            "updates": 3,
+            "saved_per_Main": 2.0,
+            "calls": {
+              "funder_own": 3
+            }
+          }
+        ]
+      },
+      {
+        "name": "STEVE HERMANN",
+        "tests": [
+          {
+            "phase": "idle",
+            "pad": 0,
+            "updates": 3,
+            "saved_per_Main": 2.0,
+            "calls": {
+              "funder_own": 3
+            }
+          },
+          {
+            "phase": "right",
+            "pad": 1,
+            "updates": 3,
+            "saved_per_Main": 2.0,
+            "calls": {
+              "funder_own": 3
+            }
+          },
+          {
+            "phase": "release",
+            "pad": 0,
+            "updates": 3,
+            "saved_per_Main": 2.0,
+            "calls": {
+              "funder_own": 3
+            }
+          }
+        ]
+      },
+      {
+        "name": "MARIO",
+        "tests": [
+          {
+            "phase": "idle",
+            "pad": 0,
+            "updates": 3,
+            "saved_per_Main": 0.0,
+            "calls": {}
+          },
+          {
+            "phase": "right",
+            "pad": 1,
+            "updates": 3,
+            "saved_per_Main": 0.0,
+            "calls": {}
+          },
+          {
+            "phase": "release",
+            "pad": 0,
+            "updates": 3,
+            "saved_per_Main": 0.0,
+            "calls": {}
+          }
+        ]
+      },
+      {
+        "name": "SAMUS ARAN",
+        "tests": [
+          {
+            "phase": "idle",
+            "pad": 0,
+            "updates": 3,
+            "saved_per_Main": 0.0,
+            "calls": {}
+          },
+          {
+            "phase": "right",
+            "pad": 1,
+            "updates": 3,
+            "saved_per_Main": 0.0,
+            "calls": {}
+          },
+          {
+            "phase": "release",
+            "pad": 0,
+            "updates": 3,
+            "saved_per_Main": 0.0,
+            "calls": {}
+          }
+        ]
+      },
+      {
+        "name": "BASS",
+        "tests": [
+          {
+            "phase": "idle",
+            "pad": 0,
+            "updates": 3,
+            "saved_per_Main": 0.0,
+            "calls": {}
+          },
+          {
+            "phase": "right",
+            "pad": 1,
+            "updates": 3,
+            "saved_per_Main": 0.0,
+            "calls": {}
+          },
+          {
+            "phase": "release",
+            "pad": 0,
+            "updates": 3,
+            "saved_per_Main": 0.0,
+            "calls": {}
+          }
+        ]
+      },
+      {
+        "name": "FF FIGHTER",
+        "tests": [
+          {
+            "phase": "idle",
+            "pad": 0,
+            "updates": 3,
+            "saved_per_Main": 0.0,
+            "calls": {}
+          },
+          {
+            "phase": "right",
+            "pad": 1,
+            "updates": 3,
+            "saved_per_Main": 0.0,
+            "calls": {}
+          },
+          {
+            "phase": "release",
+            "pad": 0,
+            "updates": 3,
+            "saved_per_Main": 0.0,
+            "calls": {}
+          }
+        ]
+      },
+      {
+        "name": "PRINCE PERSIA",
+        "tests": [
+          {
+            "phase": "idle",
+            "pad": 0,
+            "updates": 3,
+            "saved_per_Main": 0.0,
+            "calls": {}
+          },
+          {
+            "phase": "right",
+            "pad": 1,
+            "updates": 3,
+            "saved_per_Main": 0.0,
+            "calls": {}
+          },
+          {
+            "phase": "release",
+            "pad": 0,
+            "updates": 3,
+            "saved_per_Main": 0.0,
+            "calls": {}
+          }
+        ]
+      },
+      {
+        "name": "KARNOV",
+        "tests": [
+          {
+            "phase": "idle",
+            "pad": 0,
+            "updates": 3,
+            "saved_per_Main": 0.0,
+            "calls": {}
+          },
+          {
+            "phase": "right",
+            "pad": 1,
+            "updates": 3,
+            "saved_per_Main": 0.0,
+            "calls": {}
+          },
+          {
+            "phase": "release",
+            "pad": 0,
+            "updates": 3,
+            "saved_per_Main": 0.0,
+            "calls": {}
+          }
+        ]
+      },
+      {
+        "name": "RASH",
+        "tests": [
+          {
+            "phase": "idle",
+            "pad": 0,
+            "updates": 3,
+            "saved_per_Main": 0.0,
+            "calls": {}
+          },
+          {
+            "phase": "right",
+            "pad": 1,
+            "updates": 3,
+            "saved_per_Main": 0.0,
+            "calls": {}
+          },
+          {
+            "phase": "release",
+            "pad": 0,
+            "updates": 3,
+            "saved_per_Main": 0.0,
+            "calls": {}
+          }
+        ]
+      },
+      {
+        "name": "BURNS",
+        "tests": [
+          {
+            "phase": "idle",
+            "pad": 0,
+            "updates": 3,
+            "saved_per_Main": 0.0,
+            "calls": {}
+          },
+          {
+            "phase": "right",
+            "pad": 1,
+            "updates": 3,
+            "saved_per_Main": 0.0,
+            "calls": {}
+          },
+          {
+            "phase": "release",
+            "pad": 0,
+            "updates": 3,
+            "saved_per_Main": 0.0,
+            "calls": {}
+          }
+        ]
+      },
+      {
+        "name": "SMB1 BOWSER",
+        "tests": [
+          {
+            "phase": "idle",
+            "pad": 0,
+            "updates": 3,
+            "saved_per_Main": 0.0,
+            "calls": {}
+          },
+          {
+            "phase": "right",
+            "pad": 1,
+            "updates": 3,
+            "saved_per_Main": 0.0,
+            "calls": {}
+          },
+          {
+            "phase": "release",
+            "pad": 0,
+            "updates": 3,
+            "saved_per_Main": 0.0,
+            "calls": {}
+          }
+        ]
+      },
+      {
+        "name": "SMB3 BOWSER",
+        "tests": [
+          {
+            "phase": "idle",
+            "pad": 0,
+            "updates": 3,
+            "saved_per_Main": 0.0,
+            "calls": {}
+          },
+          {
+            "phase": "right",
+            "pad": 1,
+            "updates": 3,
+            "saved_per_Main": 0.0,
+            "calls": {}
+          },
+          {
+            "phase": "release",
+            "pad": 0,
+            "updates": 3,
+            "saved_per_Main": 0.0,
+            "calls": {}
+          }
+        ]
+      }
+    ],
+    "actual_cold_menu_Start": true,
+    "full_Main_normal_NMI_AXYP_live_stack_all_SMC_global_WRAM_maps_ordered_PPU_exact": true
+  },
+  "helper_states": {
+    "passed": true,
+    "cases": 1536,
+    "all128_original_saved_P_bytes": true,
+    "caller_SP": [
+      160,
+      208,
+      241
+    ],
+    "arg_X_Y_seeds": 4,
+    "exact_saved_bank_original_outer_return_word_and_all_live_stack": true,
+    "AXYP_SMC_global_ZP_WRAM_maps_peripherals_exact": true,
+    "cycle_saving_hist": {
+      "39": 1536
+    }
+  },
+  "interrupts": {
+    "passed": true,
+    "cuts": 32,
+    "vectors": {
+      "irq": 128,
+      "nmi": 128
+    },
+    "E_aliases": [
+      255,
+      247,
+      248,
+      253
+    ],
+    "original_E_normalizations": {},
+    "backup_source_proof": {
+      "passed": true,
+      "fields": [
+        [
+          1,
+          8185
+        ],
+        [
+          1,
+          8188
+        ],
+        [
+          1,
+          8189
+        ]
+      ],
+      "names": [
+        "WfAudioSavedSmc+1 saved argument",
+        "WfAudioSavedSmc+4 returned A",
+        "WfAudioSavedP"
+      ],
+      "actual_writers": [
+        56895,
+        56913
+      ],
+      "sole_private_absolute_readers": [
+        56993,
+        57011
+      ],
+      "SavedP_writer": [
+        3,
+        56935
+      ],
+      "SavedP_reader": [
+        1,
+        49073
+      ],
+      "SavedP_only_NZCV_may_differ": true,
+      "save_restore_source_SHA256": "a93d63ec85fc1e05605a73cd8de8f85db02d33b6a9ef8d025270ed67ec16e5a0",
+      "source_contract": "Original five-field SmcImage saves before native music and restores afterward; each next NMI overwrites before restore."
+    },
+    "individually_tainted_backup_continuations": 44,
+    "observed_SavedP_XOR_hist": {
+      "0": 40,
+      "64": 4
+    },
+    "original_leaf_AXYP_saved_bank_live_stack_SMC_maps_and_application_exact": true,
+    "ordered_PPU_APU_writes_and_ISR_cycle_counts_exact": true,
+    "only_scoped_post_NMI_residues": "Physical1:1FF9 saved argument,1FFC returned A,1FFD SavedP(NZCV only); IRQ and remaining Main read none, next NMI first access write, subsequent Main fully exact."
+  },
+  "funding_interrupts": {
+    "passed": true,
+    "cuts": 150,
+    "vectors": {
+      "irq": 150,
+      "nmi": 150
+    },
+    "near_far": true,
+    "owners": [
+      "native Mario",
+      "owning Mike16",
+      "authenticated WWF29"
+    ],
+    "exact_matched_AXYP_SMC_WRAM_live_frame_before_interrupt": true,
+    "all_private_saved_slots_strict": true,
+    "no_footers_or_other_state_exceptions": true,
+    "real_vectors_and_unchanged_owning_target_continuations": true
+  },
+  "current_renderer_composition": {
+    "passed": true,
+    "current_SHA256": "f74de388801d1f29021dfac1b99780ea2569e1eb20683ea70cc1d6bca2dfec17",
+    "combined_SHA256": "13c549acc73ebc1518bbc1cae5b23847a374a80346c78719ded2b97c869485aa",
+    "both_orders_and_inverse_exact": true,
+    "profiles": {
+      "passed": true,
+      "classes": 5,
+      "rows": [
+        {
+          "name": "HULK HOGAN",
+          "tests": [
+            {
+              "phase": "idle",
+              "pad": 0,
+              "updates": 2,
+              "saved_per_Main": 267.0,
+              "calls": {
+                "ready": 26,
+                "ready_E0": 16,
+                "ready_other": 10
+              }
+            },
+            {
+              "phase": "right",
+              "pad": 1,
+              "updates": 2,
+              "saved_per_Main": 267.0,
+              "calls": {
+                "ready": 26,
+                "ready_E0": 16,
+                "ready_other": 10
+              }
+            },
+            {
+              "phase": "release",
+              "pad": 0,
+              "updates": 2,
+              "saved_per_Main": 267.0,
+              "calls": {
+                "ready": 26,
+                "ready_E0": 16,
+                "ready_other": 10
+              }
+            }
+          ]
+        },
+        {
+          "name": "MIKE JONES",
+          "tests": [
+            {
+              "phase": "idle",
+              "pad": 0,
+              "updates": 2,
+              "saved_per_Main": 2.0,
+              "calls": {
+                "funder_own": 2
+              }
+            },
+            {
+              "phase": "right",
+              "pad": 1,
+              "updates": 2,
+              "saved_per_Main": 2.0,
+              "calls": {
+                "funder_own": 2
+              }
+            },
+            {
+              "phase": "release",
+              "pad": 0,
+              "updates": 2,
+              "saved_per_Main": 2.0,
+              "calls": {
+                "funder_own": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "MARIO",
+          "tests": [
+            {
+              "phase": "idle",
+              "pad": 0,
+              "updates": 2,
+              "saved_per_Main": 0.0,
+              "calls": {}
+            },
+            {
+              "phase": "right",
+              "pad": 1,
+              "updates": 2,
+              "saved_per_Main": 0.0,
+              "calls": {}
+            },
+            {
+              "phase": "release",
+              "pad": 0,
+              "updates": 2,
+              "saved_per_Main": 0.0,
+              "calls": {}
+            }
+          ]
+        },
+        {
+          "name": "PRINCE PERSIA",
+          "tests": [
+            {
+              "phase": "idle",
+              "pad": 0,
+              "updates": 2,
+              "saved_per_Main": 0.0,
+              "calls": {}
+            },
+            {
+              "phase": "right",
+              "pad": 1,
+              "updates": 2,
+              "saved_per_Main": 0.0,
+              "calls": {}
+            },
+            {
+              "phase": "release",
+              "pad": 0,
+              "updates": 2,
+              "saved_per_Main": 0.0,
+              "calls": {}
+            }
+          ]
+        },
+        {
+          "name": "KARNOV",
+          "tests": [
+            {
+              "phase": "idle",
+              "pad": 0,
+              "updates": 2,
+              "saved_per_Main": 0.0,
+              "calls": {}
+            },
+            {
+              "phase": "right",
+              "pad": 1,
+              "updates": 2,
+              "saved_per_Main": 0.0,
+              "calls": {}
+            },
+            {
+              "phase": "release",
+              "pad": 0,
+              "updates": 2,
+              "saved_per_Main": 0.0,
+              "calls": {}
+            }
+          ]
+        }
+      ],
+      "actual_cold_menu_Start": true,
+      "full_Main_normal_NMI_AXYP_live_stack_all_SMC_global_WRAM_maps_ordered_PPU_exact": true
+    }
+  },
+  "transport_audit": {
+    "same_bank_leaf_original_SFC_return_and_saved_bank_preserved": true,
+    "removed_per_E0_leaf": [
+      [
+        "CurrentBank145",
+        215
+      ],
+      [
+        "hardware5115",
+        215
+      ],
+      [
+        "CurrentBank145",
+        224
+      ],
+      [
+        "hardware5115",
+        224
+      ]
+    ],
+    "removed_transactions_not_claimed_identical_write_order": true,
+    "final_shadow_hardware_maps_and_SMC_exact": true,
+    "all_public_target_owning_authentication_and_handler_bytes_retained": true,
+    "measured_Hogan_net_cycles_saved_per_Main": 267,
+    "E0_ready_saved": 39,
+    "other_ready_added": 9,
+    "funding_own_saved": 2,
+    "funding_foreign_added": 2,
+    "no_native_cadence_or_full_stage_claim": true
+  },
+  "bindings": {
+    "tools/audit/compose_shared_e0_ready_exit_1130.py": "fe744cc77f16bb55f94110e104a31e32310e1096c99bb90236b770d704edaca3",
+    "tools/audit/check_shared_naked_tail_1130.py": "c148585c4bb545e4b79057aa963c5bccecce51ec7450e59b093b2fc85e917c78",
+    "tools/audit/check_shared_header_pair_1130.py": "d4462a3e3b5210ce18bb7c3ea3b2a29b26cfd88fb4c4519a20a1724d05973278",
+    "tools/audit/check_shared_side_prefix_1130.py": "da1509b10406e78ad810c1baa4e52f0505bd91ff0b4b9e23018beac5440e2a10",
+    "tools/audit/profile_current_cpu_pages_1130.py": "2d39d18631471696fa7cdd6472ac4aaf94e82af9ebddc4cf77f8d1356c03a963",
+    "tools/audit/check_hogan_current_bounded_v1.py": "3e74e69f50c19e07ba022861c0b0ecb2c590b470c6677f07f172a0ee4ceb2422",
+    "tools/audit/check_ff_white_mushroom_current_1110.py": "c6c3a7dca9cea3bf4577d5038f74a22261be8989edc1ad87ddd8590d0e581de0",
+    "tools/audit/profile_sonic_empty_cpu_1110.py": "a20b2704fb44e4a1c15edb0a61a25c887cd21cbee4bdb00448dc366e870b9118",
+    "tools/audit/check_shinobi_shared_epoch_1130.py": "7d9e9d78f51c95f956ca4ebf923e7ab11d8503d17564fe02caf9b0d5e2e9494d",
+    "tools/audit/compose_shared_resolver_tail_1130.py": "ae121935564d60652926b9a0feeb81581da86b2d3d91781333d423931ab396bb",
+    "tools/audit/plan_battletoads_dense_carry_1115.py": "0edfbebe9a6138177050e1960974de2f13e710a2290c8503072da201f2b9ad4f",
+    "tools/audit/check_contra_force_fast_ingress_1122.py": "e630b696fb02f04726fe1e65b847f8f8a79ca5a2bf5d3654e5c6b3015bf94c4b",
+    "tools/audit/check_shared_tail_residency_1130.py": "9a2676b6c84750fec6edf603297a29479f6918e6cb912ed8a8e7faeef27ea86c",
+    "tools/audit/prince_cold_header_compact_1130.py": "33cbc539276c1cad8e646e86c1dbfd3c2003490bfa79673636233e69e873f8bf",
+    "tools/audit/compose_shared_pointer_delta_1130.py": "eece22f1ed27b7925c671adc16ec71c7e71adf7a596b06f73213e2bb431b2b1c",
+    "tools/audit/prince_private_first_1129.py": "9f3375482d6547e9f5497159433328ff49c94e4c59b512fb341fab5f043d6f8b",
+    "tools/audit/check_shared_e0_ready_exit_1130.py": "2876c69a5b22de49bd15b267988394b0a44d1cf411a7d27f10c126deacdf1209",
+    "tools/audit/verify_native_relocation.py": "1bab7154bc2e5468e827087d14030a7e30c4d3676db5e775ef15de4d0c34ce11",
+    "tools/audit/check_shared_nmi_admission_1130.py": "d01a2ff06d825759dac75c1a36148cc4796ed544c438d5b7d9242b42128a5bba",
+    "src/mike_jones_dispatch.s": "39fb29f0fca643dd7dee024ba789eb94990d8df50129a63004417d8310fd889b",
+    "src/mmc5.s": "83a46b7e0900f0bca284fbbb3a4436f583b004bb762f79f3a2358d72131cd8cb",
+    "src/memory.s": "943859a99c781171a5769aec8efbf18921e38a5a87e72262b41bc60997a28119",
+    "tools/reference/wwf_roster_native_support_v1.s": "a93d63ec85fc1e05605a73cd8de8f85db02d33b6a9ef8d025270ed67ec16e5a0",
+    "tools/reference/wwf_hogan_runtime_v13.s": "0f5fa995e0314ab86b608412421eecf091c01eae41865d2bcd9b099d9701f377",
+    "tools/reference/wwf_roster_cold_v1.s": "15e99e607284b82102b118287a7ffa010dcb5f9fa17df1f7abe22a7cf8b321dd",
+    "src/full_roster_music.inc": "da0f0df3531c54316fb4b9b8bc9a30b1ed37ad8c66bb7fa5dd0d00790ef6293f",
+    "audio/full-roster/full-0b.bin": "d7b375aeb6dd4814a1fc65f12bd02178ee004525892d3162fee9bf7916cb5a29",
+    "build/shared-tail-residency-1130/receipt.json": "162f338533600b8c5baf2e326d902c811836d7cc6fe4d6df28d895de5baec2f0",
+    "build/shared-naked-tail-1130/receipt.json": "c278d58b0cb40995fe89ac7e52a9be707e1dc443a1eb05d7f5f18909570c0b96",
+    "build/shared-nmi-admission-1130/receipt.json": "2e7d9ddd4c7d08fba89d20bc9b4f472c822fb349ec4dc59c00b76ab914c0baa6",
+    "build/shared-pointer-delta-1130/receipt.json": "2cdf9d0e82f4966c5a9ed572a0646daefef94b6ec118bf7c45d22b6d75ad6519"
+  },
+  "ROM_copies": 0,
+  "installed": false
+}

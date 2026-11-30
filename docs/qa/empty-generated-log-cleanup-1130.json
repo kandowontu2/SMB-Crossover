@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "purpose": "Remove two empty, superseded compiler logs to leave three file slots for the active shared optimization proofs. No cap was raised.",
+  "deleted": [
+    {
+      "path": "build/sonic-sms-original-1102-v2/assemble.log",
+      "bytes": 0,
+      "SHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "build/sonic-sms-original-1102-v2/link.log",
+      "bytes": 0,
+      "SHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "before": {
+    "build_bytes": 2931597136,
+    "build_files": 19999
+  },
+  "after": {
+    "build_bytes": 2931597136,
+    "build_files": 19997
+  },
+  "scope": "Both literal paths were resolved within this workspace's build directory and rechecked as empty immediately before nonrecursive deletion. Source, symbols, objects, ROMs, existing proof receipts, captures, user files and other processes were retained."
+}
