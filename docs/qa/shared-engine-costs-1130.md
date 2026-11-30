@@ -378,3 +378,35 @@ patch guard is clear. No backup, capture or release asset was created.
 Full source/native bindings are in `shared-runtime-current-native-1130.json`.
 Build was 2,931,278,104 bytes / 19,997 files before the optional one-file FF
 proposal. Further lag work must respect the remaining file headroom.
+
+## Delivered FF heartbeat reuse
+
+Downloads now contains `b474bf805dd5660fcc48065fcd12cb8481171177e6ba02c974ba9cc3e2b6290a`.
+It retains all 43f changes. One full check now precedes the existing validated
+palette tick path; the public tick/force entries remain exact. Sharing an
+identical CF draw setup funds the private nine-byte entry at zero drawing-cost
+change. No new state or update stamp is added.
+
+Qualification passes 8,626 guard cases, 48 public palette cases, 1,536 draw
+gateway cases, 120 complete FF updates, 48 foreign updates and 360 interrupt
+returns/continuations. No header writes occur. The omitted validation removes
+exactly four redundant mapping stores; all retained writes and final maps
+match. The complete old/new mapping-write logs are therefore not identical.
+
+Six paired Mesen profiles and all six matching Downloads reruns pass. Each FF
+class saves exactly 314 cycles per update. Their sampled cadence remains
+64 missed reads over 64 updates/96 video frames. Bass and Hogan retain exact
+sampled costs and cadence. This is a CPU reduction, not a 60 Hz claim.
+See `ff-heartbeat-current-native-1130.json` for bindings. The installed image
+matches; the patch guard is clear; no backups, captures or release assets exist.
+
+## Additional source workers
+
+The built-in pool permits three helpers plus root. Two additional read-only
+agents now use the installed Ollama Qwen3.5-Codex9b model through a bounded
+tool loop. Their only tools are source search/read and actual-ROM disassembly;
+they cannot run commands, edit source, build, launch Mesen or download models.
+Each writes one small report in its own bounded root. Root reviews all findings.
+The three Sol6.1 helpers retain the higher-risk implementation investigations.
+Only root operates Mesen. The local server uses two parallel requests sharing
+existing weights and 8K contexts; no model weights were downloaded or copied.
