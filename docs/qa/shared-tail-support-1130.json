@@ -1,0 +1,650 @@
+{
+  "passed": true,
+  "scope": "Source-only fixed-space funding and admitted E/RDA residency support. No shared-tail candidate delivery or naked-frame qualification claimed.",
+  "installed_ROM": "0b731bb8ac16c3b1bc1eaadc618cb4f58e6b0c9d9e18ef22f6f8d211dd586cdf",
+  "funding_receipt_SHA256": "c727f8ab242fa6885d6cc74022c5361dd0de5f00d099153deac4e75b0e127e06",
+  "residency_receipt_SHA256": "162f338533600b8c5baf2e326d902c811836d7cc6fe4d6df28d895de5baec2f0",
+  "funding": {
+    "passed": true,
+    "parent_SHA256": "0b731bb8ac16c3b1bc1eaadc618cb4f58e6b0c9d9e18ef22f6f8d211dd586cdf",
+    "candidate_SHA256": "6d9d3274ced2257b59bd87812f5f0cdd276fd88e56118b606eb4e630360bd891",
+    "inverse_exact": true,
+    "extents": [
+      {
+        "file_offset": 982565,
+        "bytes": 43,
+        "before_SHA256": "b298a57cebe96cb507d06ccdb08bf91b47e85b4e2e14a6dec653a8161b155306",
+        "after_SHA256": "2965d934229ac4e2f5929d0bfd3d521983cec4082d308e0ea8cf0e337dd71004"
+      },
+      {
+        "file_offset": 990757,
+        "bytes": 43,
+        "before_SHA256": "b298a57cebe96cb507d06ccdb08bf91b47e85b4e2e14a6dec653a8161b155306",
+        "after_SHA256": "2965d934229ac4e2f5929d0bfd3d521983cec4082d308e0ea8cf0e337dd71004"
+      },
+      {
+        "file_offset": 1031717,
+        "bytes": 43,
+        "before_SHA256": "b298a57cebe96cb507d06ccdb08bf91b47e85b4e2e14a6dec653a8161b155306",
+        "after_SHA256": "2965d934229ac4e2f5929d0bfd3d521983cec4082d308e0ea8cf0e337dd71004"
+      },
+      {
+        "file_offset": 1048101,
+        "bytes": 43,
+        "before_SHA256": "b298a57cebe96cb507d06ccdb08bf91b47e85b4e2e14a6dec653a8161b155306",
+        "after_SHA256": "2965d934229ac4e2f5929d0bfd3d521983cec4082d308e0ea8cf0e337dd71004"
+      }
+    ],
+    "source_SHA256": {
+      "tools/audit/compose_shared_dmc_funding_1130.py": "443df134f826b003f49f2b43da0255d201d6adb65a83a20217989c0c495bf0ba",
+      "tools/audit/check_shared_dmc_funding_1130.py": "431fb422a77b3fbb1243cff70b50bfffed33e2a982e9b0356de1f1f7821962da",
+      "tools/audit/check_legacy_ui_weapon_dispatch_1130.py": "2e00155382dc98e74e8aa34dfcf89d6884cd6e35670cf5fffad7e3b22440f0f3",
+      "tools/audit/check_shared_resolver_tail_1130.py": "e152fc6f1836eb707ebaa98772006c9643cff43c16d6d0a9862341b2ea39dbf4",
+      "tools/audit/check_hogan_current_bounded_v1.py": "3e74e69f50c19e07ba022861c0b0ecb2c590b470c6677f07f172a0ee4ceb2422",
+      "tools/audit/check_ff_white_mushroom_current_1110.py": "c6c3a7dca9cea3bf4577d5038f74a22261be8989edc1ad87ddd8590d0e581de0",
+      "tools/audit/check_tmnt_render_oa.py": "32033893e48055adc9a23c661238e9331dd1db856be51b753ba9b6781eb528e4",
+      "tools/audit/verify_native_relocation.py": "1bab7154bc2e5468e827087d14030a7e30c4d3676db5e775ef15de4d0c34ce11",
+      "src/cv3_dmc_gate.inc": "73d5bb34a24301f31a940881c015de338c6ac8afd7ef0e6267468a3a79a59efb",
+      "src/cv3_dmc_complete.s": "106f1fdc4a17c17b3cb56ec763ae4984207cc5b9a2a80122466ca5db32ec7739",
+      "src/roster_audio.s": "1788caf9e2e8c00475456febd6c1ebd75ca4ff5b22e22c7b1da9e9502544b9f5",
+      "src/audio/roster/castlevania.inc": "a7716a856c0f2f1f83c6c3a3ac26af32844fd9832465c1784f389fb0794e5940"
+    },
+    "symbol_snapshot_ROM_SHA256": "d0b445a71d6c539804d7c559fafc2c328ebf97ab4e35e8f3273f94ff8a25d01d",
+    "ownership": {
+      "source_owned_span": [
+        "FE15",
+        "FE40"
+      ],
+      "aliases": [
+        119,
+        120,
+        125,
+        127
+      ],
+      "original_gate_SHA256": "b298a57cebe96cb507d06ccdb08bf91b47e85b4e2e14a6dec653a8161b155306",
+      "genuine_native_caller": [
+        28,
+        "DF8D",
+        "FE15"
+      ],
+      "unchanged_imported_audio_opcode_aliases": 11,
+      "native_far_entries": [],
+      "public144_excludes_gate": true,
+      "RDA224_excludes_all_four_E_aliases": true,
+      "decoded_private4_excludes_gate": true,
+      "caller_status_restore": "DFAC PLP",
+      "caller_A_NZ_overwrite": "27:A443 LDA E2",
+      "original_sample_gap_assertions": "FE11 rates; FE15 gate; FE40 Link sample",
+      "no_new_RAM": true,
+      "SavedC_and_EntryA_writes_retained": true,
+      "lease": [
+        65068,
+        65088
+      ],
+      "private_chunks_SHA256": [
+        "82cdbd9b7da92e75726505ce5eee8a6a14ebbfae62e44c26e2a2bf7afe2ac502",
+        "f111e2298140ff97ccff23659759d6a8db610a2619fc86dbb098298291634d29",
+        "41fb06488732d906be4d526bdb2f14c09348b125947bd7b6bcf6f4406547b3c1",
+        "436023c5b58c2d7c078b26f79340f52bae9222f81409eeba5f20fbdec7bee699"
+      ]
+    },
+    "finite": {
+      "cases": 1944,
+      "cycle_delta_hist": {
+        "0": 1368,
+        "-3": 576
+      },
+      "real_caller_boundary": "Cv3DmcBeforeCv1 through real CvAudioPlay first LDA E2",
+      "all_application_RAM_SMC_APU_AXYP_SP_exact": true
+    },
+    "interrupts": {
+      "captured_contexts": 718,
+      "vectors": {
+        "nmi": 718,
+        "irq": 718
+      },
+      "pending_mapper_and_original_E_reconciliations": {
+        "nmi": 18,
+        "nmi_original_E_normalization": 266
+      },
+      "unchanged_vectors_application_state_and_ordered_bus_writes_exact": true,
+      "foreground_AXYP_SP_live_page1_all33SMC_ACmaps_preserved": true
+    },
+    "funding_only": true,
+    "Ryu_unchanged": true,
+    "helper_not_installed": true,
+    "files_written": 1,
+    "ROM_copies": 0,
+    "Mesen": false,
+    "installed": false,
+    "scope": "Source CPU fixed-gate funding proof; tail-site qualification is a separate component."
+  },
+  "residency": {
+    "passed": true,
+    "parent_SHA256": "0b731bb8ac16c3b1bc1eaadc618cb4f58e6b0c9d9e18ef22f6f8d211dd586cdf",
+    "source_SHA256": {
+      "tools/audit/check_shared_tail_residency_1130.py": "9a2676b6c84750fec6edf603297a29479f6918e6cb912ed8a8e7faeef27ea86c",
+      "tools/audit/compose_shared_dmc_funding_1130.py": "443df134f826b003f49f2b43da0255d201d6adb65a83a20217989c0c495bf0ba",
+      "tools/audit/check_shared_dmc_funding_1130.py": "431fb422a77b3fbb1243cff70b50bfffed33e2a982e9b0356de1f1f7821962da",
+      "tools/audit/check_legacy_ui_weapon_dispatch_1130.py": "2e00155382dc98e74e8aa34dfcf89d6884cd6e35670cf5fffad7e3b22440f0f3",
+      "tools/audit/check_shared_resolver_tail_1130.py": "e152fc6f1836eb707ebaa98772006c9643cff43c16d6d0a9862341b2ea39dbf4",
+      "tools/audit/check_hogan_current_bounded_v1.py": "3e74e69f50c19e07ba022861c0b0ecb2c590b470c6677f07f172a0ee4ceb2422",
+      "src/mmc5.s": "83a46b7e0900f0bca284fbbb3a4436f583b004bb762f79f3a2358d72131cd8cb",
+      "src/reset.s": "e108562a322dfe93c95caec209dd44329bee5ecedc6bd08083f80497f05172f5",
+      "src/cv3_dmc_complete.s": "106f1fdc4a17c17b3cb56ec763ae4984207cc5b9a2a80122466ca5db32ec7739",
+      "src/cv3_dmc_owner.inc": "49a9fcd495ee1feae459c778c744290ed63193201f4d313bf502261c17486c78",
+      "src/smb2_roster_audio.s": "3cf9d257059ecc3d13e3a3175004caa821c6550ae8e96f72668f96669286d59a",
+      "src/smb2_roster_audio_native.inc": "6711bb73c246d2c02b26632207b9df2868c53196bfca1325a6abdfcec80b95e1",
+      "src/smb2_roster_audio_writers.inc": "d47f13f6885c21df410d9713b2e8dcb71e4cd7fce3dd51672a28094c3225d9de",
+      "src/smb2_roster_audio_host_v8.s": "0721c19c00c27141e49a7b80e6be4ea2ac382a3af58bdd6b4c87987db6a0437a",
+      "src/smb2_roster_common_audio_v9.s": "33525b7541e992fe68dddaece7cb484d259f903e38a4cdd5a7b893ac1dbfa05c",
+      "src/rogue_dawn_audio_reader_v6.s": "b7eeab646450b73afb9ab14de6aa1d99127690fc9e1b75bed849f5f0841ce8ca",
+      "src/megaman_physics.s": "263e1df91cfe20c8229e6cf589439c2b995e0a2cfb58a7dde577a6bfa89baae7"
+    },
+    "funding_receipt_SHA256": "c727f8ab242fa6885d6cc74022c5361dd0de5f00d099153deac4e75b0e127e06",
+    "site_set_SHA256": "f951a5fca9dc9369fe74556121bd142d3be7a6e3bd02e83bc04dd4fb0ea3dbd5",
+    "static": {
+      "sites": [
+        {
+          "tag": 214,
+          "pc": 42927,
+          "original_target": 346
+        },
+        {
+          "tag": 206,
+          "pc": 47481,
+          "original_target": 346
+        },
+        {
+          "tag": 221,
+          "pc": 42617,
+          "original_target": 346
+        },
+        {
+          "tag": 206,
+          "pc": 47942,
+          "original_target": 346
+        },
+        {
+          "tag": 221,
+          "pc": 44303,
+          "original_target": 349
+        },
+        {
+          "tag": 191,
+          "pc": 44347,
+          "original_target": 346
+        },
+        {
+          "tag": 206,
+          "pc": 47152,
+          "original_target": 346
+        },
+        {
+          "tag": 194,
+          "pc": 45909,
+          "original_target": 346
+        },
+        {
+          "tag": 205,
+          "pc": 41726,
+          "original_target": 346
+        },
+        {
+          "tag": 218,
+          "pc": 44512,
+          "original_target": 346
+        },
+        {
+          "tag": 205,
+          "pc": 43800,
+          "original_target": 346
+        },
+        {
+          "tag": 221,
+          "pc": 45053,
+          "original_target": 346
+        },
+        {
+          "tag": 194,
+          "pc": 45690,
+          "original_target": 346
+        },
+        {
+          "tag": 217,
+          "pc": 49125,
+          "original_target": 349
+        },
+        {
+          "tag": 217,
+          "pc": 48963,
+          "original_target": 346
+        },
+        {
+          "tag": 252,
+          "pc": 42515,
+          "original_target": 349
+        },
+        {
+          "tag": 224,
+          "pc": 42975,
+          "original_target": 346
+        },
+        {
+          "tag": 218,
+          "pc": 44323,
+          "original_target": 346
+        },
+        {
+          "tag": 217,
+          "pc": 43791,
+          "original_target": 346
+        },
+        {
+          "tag": 194,
+          "pc": 46199,
+          "original_target": 349
+        },
+        {
+          "tag": 194,
+          "pc": 47523,
+          "original_target": 346
+        },
+        {
+          "tag": 207,
+          "pc": 47285,
+          "original_target": 349
+        },
+        {
+          "tag": 206,
+          "pc": 47387,
+          "original_target": 346
+        },
+        {
+          "tag": 223,
+          "pc": 40992,
+          "original_target": 346
+        },
+        {
+          "tag": 252,
+          "pc": 44420,
+          "original_target": 346
+        },
+        {
+          "tag": 206,
+          "pc": 47579,
+          "original_target": 346
+        },
+        {
+          "tag": 221,
+          "pc": 42022,
+          "original_target": 346
+        },
+        {
+          "tag": 224,
+          "pc": 43109,
+          "original_target": 346
+        },
+        {
+          "tag": 218,
+          "pc": 44047,
+          "original_target": 346
+        },
+        {
+          "tag": 217,
+          "pc": 44178,
+          "original_target": 346
+        },
+        {
+          "tag": 129,
+          "pc": 41763,
+          "original_target": 346
+        },
+        {
+          "tag": 194,
+          "pc": 46106,
+          "original_target": 349
+        },
+        {
+          "tag": 200,
+          "pc": 43661,
+          "original_target": 346
+        },
+        {
+          "tag": 148,
+          "pc": 48475,
+          "original_target": 346
+        },
+        {
+          "tag": 194,
+          "pc": 46427,
+          "original_target": 346
+        },
+        {
+          "tag": 132,
+          "pc": 49096,
+          "original_target": 346
+        },
+        {
+          "tag": 206,
+          "pc": 48185,
+          "original_target": 346
+        },
+        {
+          "tag": 193,
+          "pc": 44501,
+          "original_target": 346
+        },
+        {
+          "tag": 190,
+          "pc": 47397,
+          "original_target": 346
+        },
+        {
+          "tag": 209,
+          "pc": 48203,
+          "original_target": 346
+        },
+        {
+          "tag": 215,
+          "pc": 45299,
+          "original_target": 349
+        },
+        {
+          "tag": 161,
+          "pc": 48870,
+          "original_target": 346
+        },
+        {
+          "tag": 217,
+          "pc": 48249,
+          "original_target": 346
+        },
+        {
+          "tag": 214,
+          "pc": 42905,
+          "original_target": 346
+        },
+        {
+          "tag": 221,
+          "pc": 41194,
+          "original_target": 346
+        },
+        {
+          "tag": 194,
+          "pc": 46015,
+          "original_target": 346
+        },
+        {
+          "tag": 194,
+          "pc": 45796,
+          "original_target": 346
+        },
+        {
+          "tag": 194,
+          "pc": 46330,
+          "original_target": 349
+        },
+        {
+          "tag": 190,
+          "pc": 46050,
+          "original_target": 346
+        }
+      ],
+      "changed_operand_bytes": 98,
+      "bytewise_RDA_overlaps": [],
+      "page_crossing_site": "CD:A2FE includes changed byte CD:A300",
+      "RDA_descriptors": 224,
+      "RDA_high_bytes": [
+        175,
+        176,
+        177,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191
+      ],
+      "funding_and_helper_full_FE15_FE40_excluded_in_all4_E_aliases": true,
+      "actual_E_stores": [
+        [
+          74,
+          7043
+        ],
+        [
+          74,
+          7059
+        ],
+        [
+          74,
+          7121
+        ],
+        [
+          74,
+          7179
+        ],
+        [
+          74,
+          7820
+        ],
+        [
+          119,
+          163
+        ],
+        [
+          119,
+          7925
+        ],
+        [
+          120,
+          163
+        ],
+        [
+          120,
+          7925
+        ],
+        [
+          125,
+          163
+        ],
+        [
+          125,
+          7009
+        ],
+        [
+          125,
+          7925
+        ],
+        [
+          127,
+          163
+        ],
+        [
+          127,
+          7925
+        ]
+      ],
+      "writer_domains": {
+        "reset": "FF before SFC copy/use",
+        "CV3_manager": "FD",
+        "CV3_and_SMB2_stop": "FF",
+        "SMB2_start": "PendingBank|80 after fresh lookup"
+      },
+      "SMB2_sample_bank_table": [
+        120,
+        120,
+        120,
+        119,
+        120,
+        120,
+        119,
+        119
+      ],
+      "SMB2_typed_helpers_near_callers": {
+        "47965": [
+          46249
+        ],
+        "47982": [
+          45454,
+          46227,
+          46265,
+          46270,
+          46497,
+          46502,
+          46553,
+          48038
+        ],
+        "48035": [
+          45657,
+          45662,
+          46191,
+          46196,
+          46558
+        ]
+      },
+      "extra_nonwriter_5117_operand": [
+        105,
+        5707,
+        "opaque X5_FULL_MUSIC_05 data"
+      ],
+      "indexed_aliases": [
+        [
+          1,
+          5440,
+          20597,
+          153
+        ],
+        [
+          43,
+          2458,
+          20730,
+          153
+        ],
+        [
+          44,
+          1741,
+          20730,
+          153
+        ],
+        [
+          49,
+          503,
+          20744,
+          153
+        ],
+        [
+          49,
+          1699,
+          20539,
+          157
+        ],
+        [
+          56,
+          1874,
+          20599,
+          157
+        ],
+        [
+          101,
+          1262,
+          20671,
+          157
+        ],
+        [
+          102,
+          5681,
+          20560,
+          157
+        ],
+        [
+          107,
+          4915,
+          20573,
+          157
+        ]
+      ],
+      "indexed_alias_classification": "8 immutable XG/X5 music blobs; 1 exact Samus ProductMid256",
+      "decoded_chunks_SHA256": [
+        "82cdbd9b7da92e75726505ce5eee8a6a14ebbfae62e44c26e2a2bf7afe2ac502",
+        "f111e2298140ff97ccff23659759d6a8db610a2619fc86dbb098298291634d29",
+        "41fb06488732d906be4d526bdb2f14c09348b125947bd7b6bcf6f4406547b3c1",
+        "436023c5b58c2d7c078b26f79340f52bae9222f81409eeba5f20fbdec7bee699"
+      ],
+      "decoded_chunks_no_direct_or_indexed_E_writer": true,
+      "RDA_maps_A_only": "actual C97:C410 reader STA CurrentBank/5115; no 5117",
+      "existing_shared_PendingBank_foreign_aliases_not_assumed_immutable": true
+    },
+    "CPU": {
+      "nonzero_request_masks": 255,
+      "resulting_E_tags": {
+        "247": 19,
+        "248": 236
+      },
+      "Y_range": [
+        1,
+        8
+      ],
+      "stale_PendingBank255_overwritten_before_every_start": true,
+      "captured_contexts": 72,
+      "vectors": {
+        "nmi": 72,
+        "irq": 72
+      },
+      "original_ISR_changes_between_valid_sample_banks": {
+        "nmi": 27,
+        "irq": 0
+      },
+      "PendingBank_and_E_remain_in_admitted_domains": true,
+      "symbol_snapshot_ROM_SHA256": "d0b445a71d6c539804d7c559fafc2c328ebf97ab4e35e8f3273f94ff8a25d01d"
+    },
+    "residency_conclusion": "No E-residency cull among49 under the admitted initialized source paths",
+    "admitted_E_physical_banks": [
+      119,
+      120,
+      125,
+      127
+    ],
+    "assumptions_and_limits": [
+      "Reset selects E127 before copied SFC code is used.",
+      "Normal source buffer/history/block pointers retain their initialized bounds.",
+      "The store census is direct/indexed byte-operand closure, not arbitrary indirect-write proof.",
+      "Decoded chunk census does not rule out arbitrary self-modification or corrupted pointers.",
+      "Opaque music/table byte aliases are classified by existing source ownership, not treated as code.",
+      "No claim that shared PendingBank is globally immutable; fresh typed lookup dominates its start.",
+      "Naked-frame ancestry, standalone entry safety and waveform equivalence belong to the tail component.",
+      "Future mapper writers, new executable payloads or changed ownership require requalification."
+    ],
+    "no_ROM_mutation": true,
+    "ROM_copies": 0,
+    "Mesen": false,
+    "files_written": 1
+  },
+  "outputs": {
+    "candidate_ROM_copies": 0,
+    "captures": 0,
+    "backups": 0,
+    "releases": 0
+  },
+  "cleanup": {
+    "pruned_own_superseded_read_only_reports": [
+      {
+        "path": "build/local-palette-index-1130/report.json",
+        "sha256": "f667a3b0ceaa69b7892b27625491b4217f3b99e2efe6cf136d3f6ea7760d6e47"
+      },
+      {
+        "path": "build/local-weapon-gates-1130/report.json",
+        "sha256": "fd5c875cfaf31b30553089f634858142ad8130d9eaa71e6314035b95d1dacf2e"
+      }
+    ],
+    "scope": "Only the two reviewed local-agent indexes. No unique source or unrelated user files removed."
+  }
+}
