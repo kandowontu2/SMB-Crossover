@@ -328,3 +328,53 @@ passes from Downloads with exact foot144/ground0 through 25 completed updates.
 See `docs/qa/shared-nr-current-native-1130.json` for all bindings. Installed
 bytes match, the patch guard is clear, and no backups, captures or releases
 were created. Significant lag remains; shared drawing/audio work is private.
+
+## Delivered shared drawing, audio and parser work
+
+The Downloads ROM is `43f503d7ded9edaf65a25e4bb882a64e3e8000375d9022d7667f36bdc225ac66`.
+It retains the Nr and Prince repairs and changes 149 native bytes across three
+independently qualified components. No new persistent state or ROM capacity is
+used. The six composition orders and inverse match exactly; all CHR, Prince
+source parts, cookies and the sync lease remain exact.
+
+The shared draw prelude skips a Samus-only bank visit for other owners, saves
+temporary actor indices on the stack and shortens the phase chooser. The final
+shuffle store remains. A proposed store suppression was withdrawn because two
+native producer paths did not prove its input invariant; the final reflow
+matches all 256 phase bytes. Qualification passes 355,584 leaf comparisons,
+31 menu cohorts, 454 occupied draws and 204 interrupt/continuation cases,
+including firebars, lifts, full OAM and the alternate loop.
+
+The audio change turns one existing JSR/RTS tail into JMP while keeping the RTS
+entry and all clears. It saves nine cycles when taken. Its callee has no calls
+or stack reads; 1,590 comparisons, 297 interrupts and eight complete updates
+preserve live stack, mapper and ordered audio effects. Only the discarded free
+return word may differ. No audible-waveform equivalence is claimed.
+
+The parser still runs all six slots, including page, frenzy, vine and spawn
+work. Factoring its first-five admission and proved Y/carry values saves
+60 cycles in an empty update and 48 with one active slot. Qualification passes
+983,040 finite comparisons, 130 interrupts and 116 actual updates; the first
+natural enemy still spawns at update92 and its following active updates match.
+
+Seven native opening profiles pass. Bass misses seven reads instead of eleven
+in the same 64-update opening. Mario, Samus and Mini retain zero. Hogan retains
+the preceding 163-to-160-frame improvement; FF and Prince use fewer cycles
+while their sampled cadence remains unchanged. These heavier families still
+have substantial lag.
+
+With the first natural Goomba visible, all three paired cohorts pass:
+
+| Character | Missed reads, parent / current | Completed draws, parent / current |
+| --- | ---: | ---: |
+| Bass | 24 / 23 | 25 / 25 |
+| Donkey Kong | 7 / 5 | 45 / 46 |
+| Mini Mario | 0 / 0 | 48 / 48 |
+
+Five actual Downloads checks match the private receipts: Hogan, Bass and Mini
+openings; Mini with the visible Goomba; and Prince's moving-right brick landing
+with exact support for 25 completed updates. Installed bytes match and the
+patch guard is clear. No backup, capture or release asset was created.
+Full source/native bindings are in `shared-runtime-current-native-1130.json`.
+Build was 2,931,278,104 bytes / 19,997 files before the optional one-file FF
+proposal. Further lag work must respect the remaining file headroom.
