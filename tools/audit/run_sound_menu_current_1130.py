@@ -111,7 +111,7 @@ function summary:close()end''')
     return text
 
 
-def native(raw, image=None, downloads=False):
+def native(raw, image=None, downloads=False, include_baseline=True):
     base = Current.Cadence.Previous
     timing, work = base.Timing, base.Timing.SHARED
     target, script = work/'candidate.nes', work/'controller.lua'
@@ -119,7 +119,7 @@ def native(raw, image=None, downloads=False):
     guard = base.check(timing.ROM)
     assert guard['ROM_sha256'] == H(raw) and not guard['matching_patch_files']
     base.require_free_workspace(timing.R, timing.ROM, allow_interactive=True)
-    launches = [('installed', raw, timing.ROM)]
+    launches = [('installed', raw, timing.ROM)] if include_baseline or image is None or downloads else []
     if image is not None and not downloads:
         launches.append(('trial', image, target))
     original = script.read_bytes()
