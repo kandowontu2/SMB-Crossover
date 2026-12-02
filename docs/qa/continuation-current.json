@@ -9,7 +9,7 @@
     "verification": "Exact1621 installed directly with no backups. All13 actual Downloads receipts match private:8openings,2full Sonic routes,2Mario/MiniGoomba and37music. Pre/postpatchguards clear. Sonic opening average287.5cycles/update saved; fullroutes3frames shorter each. Openinglag unchanged; broadergoal incomplete.",
     "receipt_SHA256": "55b17a86a675d063a1c1608b57ec1ba629c8c3d05b98162832615ca381bedcbb"
   },
-  "ACTIVE_NATIVE_QUEUE": "Root60417 confirmed running paired SFX-menu batchfirst9/count9 (103cues/9identities) onbaseline1621/trial0cfac. Earlier44732terminal0: first0/count9 all126cues pass with exactAPUtraces/writes/ticks/pixels (onlyNMIcyclesallowedtodiffer). Continue60417samehandle; next18/9,27/10. No captures.",
+  "ACTIVE_NATIVE_QUEUE": "Root89041 confirmed running pairedSFXfirst18/count9 (107cues/9identities) baseline1621/trial0cfac. Previous44732and60417terminal0:126+103=229cues exactAPUtraces/writes/ticks/pixels, onlymaxNMIcyclesexcludedfromequality. Continue89041samehandle; finalbatch27/10=86cues follows. Sharedrunnerfinallyrestoresinstalled1621; no captures.",
   "TEAM": {
     "model": "gpt-6.1-sol",
     "reasoning": "xhigh",
@@ -22,7 +22,7 @@
     "cf_service_decoder": "Audio source/base/currentproofscomplete; allfourcomposers/checkers frozen. Rootownsnative/install. No Mesen fromhelpers."
   },
   "CURRENT_SESSIONS": {
-    "Mesen": "60417: pairedSFXfirst9/count9. Previous126cuesfullymatched.",
+    "Mesen": "89041: pairedSFXfirst18/count9;229of422cuesfullymatched.",
     "shared_callback_source": "480 strict Main pairs/30cohorts and101-name menu alias supplement passed; QA68db14ad. All four changed ISR envelopes passed; QA3f1e544b. Frozen joint Main checker a20f0ba4; ISR9c02d43e.",
     "shared_callback_native": "All30actual Downloads receipts match private:21opening identities,fourGoomba cohorts,fourPrince routes,37-song menu. Dec2 queues7127/74249/87999 all completed0; no captures/files.",
     "source_helpers": "CFfinalbase audio c54source proof; remaining current1621Mario/Mini/Bass/Rogue measurement51356; prince currentSonic/Super measurement. RootsingleMesenqueueidle."
@@ -314,7 +314,7 @@
     "artifact_policy": "Frozen composer/checker retain prototype metadata; completed corrected source and native receipts are qualification authority. Preserve their exact hashes."
   },
   "AUDIO_EMPTY_SFX_1202": {
-    "status": "Source-qualifiedjoint0cfac;8privateopeningspass;126of422pairednativeSFXcuesmatchexact. Next103-cuebatch60417running. NOTinstalled/delivered.",
+    "status": "Sourcequalified0cfac;8privateopeningspassed;229of422pairednativeSFXcuesmatchexact.107-cuebatch89041live. NOTinstalled/delivered.",
     "parent_SHA256": "162150086b92963695fcf40a9b39791d1eaf5744d7d7f0f73c205092086c5216",
     "candidate_SHA256": "0cfac45ac9036a29206896dfd84d770e9d086dfd7d1d6edfe04bc1795986b003",
     "base_source": "docs/qa/shared-empty-sfx-mix-source-1202.json",
@@ -334,16 +334,11 @@
     "native_progress": {
       "completed_first": 0,
       "completed_count": 9,
-      "completed_cues": 126,
+      "completed_cues": 229,
       "baseline_receipt_SHA256": "ad6bc45243a1e3787ed724b1eb9b9230823a37c953cd530cc042ec4b939e2771",
       "trial_receipt_SHA256": "8d9b74792a23ee668f91b8d57ae95a32cf828c1dd1558e4c9587532786542697",
       "compared_fields": "Everyper-cuefieldexceptmax_NMI_cycles;0differences.126baseline/trialresultrowsinrootfunctionsstore audioCurrent1202SfxBatch0Rows.",
       "remaining_batches": [
-        [
-          9,
-          9,
-          103
-        ],
         [
           18,
           9,
@@ -355,7 +350,24 @@
           86
         ]
       ],
-      "live_session": 60417
+      "live_session": 89041,
+      "completed_batches": [
+        {
+          "first": 0,
+          "count": 9,
+          "cues": 126,
+          "baseline_receipt_SHA256": "ad6bc45243a1e3787ed724b1eb9b9230823a37c953cd530cc042ec4b939e2771",
+          "trial_receipt_SHA256": "8d9b74792a23ee668f91b8d57ae95a32cf828c1dd1558e4c9587532786542697"
+        },
+        {
+          "first": 9,
+          "count": 9,
+          "cues": 103,
+          "baseline_receipt_SHA256": "54b4413f6ee7d9da1b1b23901cee2939f9c7702fb0de421d66212955cf74e876",
+          "trial_receipt_SHA256": "95327c5cc6ebe03a1b8d77883c6a8e9c169a6629a3b638727050d40e708bc2d0"
+        }
+      ],
+      "root_stores": "audioCurrent1202SfxBatch0Rows/Batch9Rows holdfullpassedresults; Differences arraysboth empty. Continuecurrent source names/hashes frozen."
     },
     "source_checkpoint": "All5source/helperfiles+base/current/native-bridgeproofs pushed82f22ac3. ImmutableCPU-onlyqualification; native/cadence/fullwaveformacceptance remainsincomplete."
   }
