@@ -1,5 +1,5 @@
 {
-  "status": "Installed; all21 actual Downloads opening receipts match private. Goal paused before additional Downloads route/music checks.",
+  "status": "Delivered and verified: all30 actual Downloads receipts match private (21 openings, four Goomba cohorts, four Prince routes, one37-song menu run).",
   "parent_SHA256": "dec55fa8880f737880667930f2b5ac7f50b19139554c7d9ebe5ace2a708e9d4e",
   "candidate_SHA256": "5430f6c5c9e50e5fe0b3d26789430d4c6632a72024c779a814103d93d67ef12b",
   "composer_SHA256": "7cfbeaae07beacf9c8c42eeaf3fbdeef264dc425867ad9c52b96bd56d9d0bc02",
@@ -3396,6 +3396,74 @@
       "matches_private_exactly": true
     }
   ],
+  "actual_context_checks_1202": {
+    "date": "2026-12-02",
+    "launch": "actual Downloads",
+    "occupied": [
+      {
+        "character": "BASS",
+        "passed": true,
+        "receipt_SHA256": "95621884b2045de93418a2c270642299f0772e3b1498e3c12f8450da3d680dc7",
+        "no_controller_read_frames": 9,
+        "matches_private_exactly": true
+      },
+      {
+        "character": "MINI MARIO",
+        "passed": true,
+        "receipt_SHA256": "9203126225c40d9fc34247e997a3f9b59498d6518bb2e580ebc7b155a34aa71f",
+        "no_controller_read_frames": 0,
+        "matches_private_exactly": true
+      },
+      {
+        "character": "DONKEY KONG",
+        "passed": true,
+        "receipt_SHA256": "e03b5020b873b51a57f0093203fe3f3045bb749568c431e17923e8d08bf41a51",
+        "no_controller_read_frames": 3,
+        "matches_private_exactly": true
+      },
+      {
+        "character": "MARIO",
+        "passed": true,
+        "receipt_SHA256": "e7d9cf2a88b56e4ace6042f291952023e5f1780f02febda8774a1a8cfe25612b",
+        "no_controller_read_frames": 0,
+        "matches_private_exactly": true
+      }
+    ],
+    "Prince": [
+      {
+        "test": "walk-only-both",
+        "passed": true,
+        "receipt_SHA256": "7a099dfb4cdad3fb1501a0767b0b23d0e68f6035d991f26e15610902f80584aa",
+        "matches_private_exactly": true
+      },
+      {
+        "test": "fourth-unarmed",
+        "passed": true,
+        "receipt_SHA256": "b49468617375cac83d1af0ac64733c83c9aa91784bd1ad1867a063c07b621e3c",
+        "matches_private_exactly": true
+      },
+      {
+        "test": "floating-brick-right",
+        "passed": true,
+        "receipt_SHA256": "a448a676e1959924870aacdc44fc1cc9c87ef38adc9b23c90f0068d762981673",
+        "matches_private_exactly": true
+      },
+      {
+        "test": "floating-brick-left",
+        "passed": true,
+        "receipt_SHA256": "edb98ff99d0834763e16633a6e650e4ff85a6fad027c9515c92e8b77d8ee8bf4",
+        "matches_private_exactly": true
+      }
+    ],
+    "music": {
+      "passed": true,
+      "entries": 37,
+      "receipt_SHA256": "aaf4b856d9402b5d31d33ff31d04c972f47bce98c3e56fbd4c0c7ec36a19b897",
+      "matches_private_exactly": true
+    },
+    "captures": 0,
+    "files_written": 0
+  },
   "tradeoffs": [
     "Sunny/Celeste add3 CPU cycles per update for owned code funding; native opening remains64 updates/64 frames/zero missed reads.",
     "C1 Shinobi cold load adds157 cycles once; warm/rejected load adds12, all state retained.",
@@ -3477,7 +3545,7 @@
     "tools/audit/check_shared_callback_isr_1130.py": "9c02d43e8511e2f4f0b19e0f34bf60b03d2a2b94225dbdb97da6e8150e208ed4"
   },
   "remaining_verification": [
-    "Optional actual Downloads repeat of natural-Goomba cohorts, Prince terrain route and sound menu; each already passed privately on identical bytes.",
+    "All planned actual Downloads checks for this change are complete. The declared scope does not certify full-roster stage clears or every powerup.",
     "Further shared lag optimizations remain unfinished; several heavy characters still lag."
   ]
 }
