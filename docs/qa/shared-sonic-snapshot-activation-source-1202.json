@@ -1,0 +1,4247 @@
+{
+  "passed": true,
+  "parent_SHA256": "84cf6c64c37f79eb5e08900e10470b5aaa411f1c4df5e50af0ba7f29a7bad2de",
+  "candidate_SHA256": "d7371ba942f568db52703f04efe8306fc08401dea5dd23f0c506df5c07af4510",
+  "source_CPU_only": true,
+  "Mesen": false,
+  "results": {
+    "primitive": {
+      "passed": true,
+      "all256_P": true,
+      "arbitrary180_live_and184_snapshot_values": true,
+      "constructor_exact_after_BDBB_LDAHaveEpoch": true,
+      "live_stack_and_all_other_memory_exact": true,
+      "activation_sync_bytes": 184,
+      "mutable_bytes": 136,
+      "omitted_equal_bytes": 44,
+      "snapshot_cycles": [
+        [
+          1907,
+          1458
+        ]
+      ],
+      "activation_extra_cycles": [
+        2943
+      ],
+      "original_Restore_cycles": [
+        [
+          2935,
+          2935
+        ]
+      ],
+      "original_Restore_unchanged": true,
+      "equality_not_zero_precondition": true,
+      "strict_pre_step_unknown_KIL_trap": true
+    },
+    "ownership": {
+      "passed": true,
+      "inverse_exact": true,
+      "changed_bytes": 82,
+      "extents": [
+        {
+          "file": 1386711,
+          "bytes": 10,
+          "old_SHA256": "aa1269befb68e52476f0b731ae5cac309ac9e427e4f11f2df69feb4b42e6ca66",
+          "new_SHA256": "f9f9a3038b645d9b417c9c21712570334a795474d3e21c183973e4cd704d2365"
+        },
+        {
+          "file": 1387304,
+          "bytes": 3,
+          "old_SHA256": "03b048d44440d0b55141de5a27890d8a56cc87e7f8772eecd8a3b9669833ef3b",
+          "new_SHA256": "3bebd00ba0f9aa252c96e7556385283e4f975c86ee6a78d5ae2b5b94fab46b29"
+        },
+        {
+          "file": 1391136,
+          "bytes": 33,
+          "old_SHA256": "6e0effb6191ebf28acc78be40d25e373ae7cc689be1c4b5868c2495e6201f34f",
+          "new_SHA256": "e7e3a8d5134a3a3b5a4cac66b8cc3a0a0da3e8de09f2d89aaefc30d84637b416"
+        },
+        {
+          "file": 1391256,
+          "bytes": 39,
+          "old_SHA256": "46e892aedd9d993e117317e4f92961cd2ff9cd0d1d95f9f96d29a02871aae263",
+          "new_SHA256": "9e77e66d7d107778810677173150c711282288e7ea4bc80724c66371da6ac686"
+        },
+        {
+          "file": 1034472,
+          "bytes": 16,
+          "old_SHA256": "bc2f3533f5a0b90e2370c81ba5afab6167ddb0831549fad9e8445c7baa32fb0e",
+          "new_SHA256": "6233f489453fbede85d22db165f78f3dc5392887979b7ab3d85c84511165bbcc"
+        }
+      ],
+      "all_native_except_exact_cookie_unchanged": true,
+      "original_Restore_SaveSMC_public_entries_unchanged": true,
+      "no_external_private_control_read_or_pointer_ingress": true,
+      "native_tagged02_03_far_entries": [],
+      "relative_operand_alias": "DA7C is high byte of JMPB082, not BCS into DA96",
+      "indexed_operand_alias": "D594 is high byte of JMPBD6E followed by JSRD5BC",
+      "bounded_readers": "digits D9F0 indexed0..15 endsD9FF; drops D9FA/B indexed0,2,4,6,8,10 endsDA05",
+      "source_packet_bindings": [
+        {
+          "origin": 40960,
+          "SHA256": "4c4db815eb3c24e7898bbecda0c74bfd1d5ab2a615efafe3a4fb9cd70764b1ff"
+        },
+        {
+          "origin": 53248,
+          "SHA256": "fbc755051eca40715368bc4040b956d83911319462685f5a6475d775e50215c8"
+        },
+        {
+          "origin": 54272,
+          "SHA256": "f5ab5fa4a0178f5cf77bf665c98089a719b51f21c4c7484ed03f5002f76f0210"
+        },
+        {
+          "origin": 55296,
+          "SHA256": "690870a2e6dbf507f9ac52d8d4f40ae8c5888cc3cdeed4ab65c116054b03ad26"
+        }
+      ],
+      "public_D100_38_JMP_rows_exclude_lease": true,
+      "source_scope": "Authenticated current Sonic packet and public loader domains, not arbitrary pointer/SMC corruption."
+    },
+    "Main": {
+      "passed": true,
+      "rows": [
+        {
+          "name": "SONIC",
+          "constructor_Main": 171,
+          "constructor_delta_hist": [
+            [
+              -2494,
+              1
+            ],
+            [
+              0,
+              167
+            ],
+            [
+              449,
+              3
+            ]
+          ],
+          "measured_Main": 29,
+          "saved_hist": [
+            [
+              449,
+              29
+            ]
+          ],
+          "events": {
+            "3:BCC4": 29
+          },
+          "terminal": {
+            "mode": 1,
+            "task": 3,
+            "engine": 8,
+            "x": 59,
+            "y": 130,
+            "state": 2,
+            "lives": 2,
+            "raw": 43,
+            "maps": [
+              254,
+              215,
+              3,
+              255
+            ]
+          },
+          "samples": [
+            {
+              "phase": "idle",
+              "pad": 0,
+              "age": 0
+            },
+            {
+              "phase": "idle",
+              "pad": 0,
+              "age": 1
+            },
+            {
+              "phase": "idle",
+              "pad": 0,
+              "age": 2
+            },
+            {
+              "phase": "idle",
+              "pad": 0,
+              "age": 3
+            },
+            {
+              "phase": "Right",
+              "pad": 1,
+              "age": 0
+            },
+            {
+              "phase": "Right",
+              "pad": 1,
+              "age": 1
+            },
+            {
+              "phase": "Right",
+              "pad": 1,
+              "age": 2
+            },
+            {
+              "phase": "Right",
+              "pad": 1,
+              "age": 3
+            },
+            {
+              "phase": "Right",
+              "pad": 1,
+              "age": 4
+            },
+            {
+              "phase": "Right",
+              "pad": 1,
+              "age": 5
+            },
+            {
+              "phase": "Right+A",
+              "pad": 129,
+              "age": 0
+            },
+            {
+              "phase": "Right+A",
+              "pad": 129,
+              "age": 1
+            },
+            {
+              "phase": "Right+A",
+              "pad": 129,
+              "age": 2
+            },
+            {
+              "phase": "Right+A",
+              "pad": 129,
+              "age": 3
+            },
+            {
+              "phase": "release",
+              "pad": 0,
+              "age": 0
+            },
+            {
+              "phase": "release",
+              "pad": 0,
+              "age": 1
+            },
+            {
+              "phase": "release",
+              "pad": 0,
+              "age": 2
+            },
+            {
+              "phase": "release",
+              "pad": 0,
+              "age": 3
+            },
+            {
+              "phase": "B+Right",
+              "pad": 65,
+              "age": 0
+            },
+            {
+              "phase": "B+Right",
+              "pad": 65,
+              "age": 1
+            },
+            {
+              "phase": "B+Right",
+              "pad": 65,
+              "age": 2
+            },
+            {
+              "phase": "Down",
+              "pad": 4,
+              "age": 0
+            },
+            {
+              "phase": "Down",
+              "pad": 4,
+              "age": 1
+            },
+            {
+              "phase": "Down",
+              "pad": 4,
+              "age": 2
+            },
+            {
+              "phase": "A",
+              "pad": 128,
+              "age": 0
+            },
+            {
+              "phase": "A",
+              "pad": 128,
+              "age": 1
+            },
+            {
+              "phase": "A",
+              "pad": 128,
+              "age": 2
+            },
+            {
+              "phase": "Up",
+              "pad": 8,
+              "age": 0
+            },
+            {
+              "phase": "Up",
+              "pad": 8,
+              "age": 1
+            }
+          ]
+        },
+        {
+          "name": "SUPER SONIC",
+          "constructor_Main": 171,
+          "constructor_delta_hist": [
+            [
+              -2494,
+              1
+            ],
+            [
+              0,
+              167
+            ],
+            [
+              449,
+              3
+            ]
+          ],
+          "measured_Main": 29,
+          "saved_hist": [
+            [
+              449,
+              29
+            ]
+          ],
+          "events": {
+            "3:BCC4": 29
+          },
+          "terminal": {
+            "mode": 1,
+            "task": 3,
+            "engine": 8,
+            "x": 59,
+            "y": 130,
+            "state": 2,
+            "lives": 2,
+            "raw": 43,
+            "maps": [
+              254,
+              215,
+              3,
+              255
+            ]
+          },
+          "samples": [
+            {
+              "phase": "idle",
+              "pad": 0,
+              "age": 0
+            },
+            {
+              "phase": "idle",
+              "pad": 0,
+              "age": 1
+            },
+            {
+              "phase": "idle",
+              "pad": 0,
+              "age": 2
+            },
+            {
+              "phase": "idle",
+              "pad": 0,
+              "age": 3
+            },
+            {
+              "phase": "Right",
+              "pad": 1,
+              "age": 0
+            },
+            {
+              "phase": "Right",
+              "pad": 1,
+              "age": 1
+            },
+            {
+              "phase": "Right",
+              "pad": 1,
+              "age": 2
+            },
+            {
+              "phase": "Right",
+              "pad": 1,
+              "age": 3
+            },
+            {
+              "phase": "Right",
+              "pad": 1,
+              "age": 4
+            },
+            {
+              "phase": "Right",
+              "pad": 1,
+              "age": 5
+            },
+            {
+              "phase": "Right+A",
+              "pad": 129,
+              "age": 0
+            },
+            {
+              "phase": "Right+A",
+              "pad": 129,
+              "age": 1
+            },
+            {
+              "phase": "Right+A",
+              "pad": 129,
+              "age": 2
+            },
+            {
+              "phase": "Right+A",
+              "pad": 129,
+              "age": 3
+            },
+            {
+              "phase": "release",
+              "pad": 0,
+              "age": 0
+            },
+            {
+              "phase": "release",
+              "pad": 0,
+              "age": 1
+            },
+            {
+              "phase": "release",
+              "pad": 0,
+              "age": 2
+            },
+            {
+              "phase": "release",
+              "pad": 0,
+              "age": 3
+            },
+            {
+              "phase": "B+Right",
+              "pad": 65,
+              "age": 0
+            },
+            {
+              "phase": "B+Right",
+              "pad": 65,
+              "age": 1
+            },
+            {
+              "phase": "B+Right",
+              "pad": 65,
+              "age": 2
+            },
+            {
+              "phase": "Down",
+              "pad": 4,
+              "age": 0
+            },
+            {
+              "phase": "Down",
+              "pad": 4,
+              "age": 1
+            },
+            {
+              "phase": "Down",
+              "pad": 4,
+              "age": 2
+            },
+            {
+              "phase": "A",
+              "pad": 128,
+              "age": 0
+            },
+            {
+              "phase": "A",
+              "pad": 128,
+              "age": 1
+            },
+            {
+              "phase": "A",
+              "pad": 128,
+              "age": 2
+            },
+            {
+              "phase": "Up",
+              "pad": 8,
+              "age": 0
+            },
+            {
+              "phase": "Up",
+              "pad": 8,
+              "age": 1
+            }
+          ]
+        },
+        {
+          "name": "MARIO",
+          "constructor_Main": 171,
+          "constructor_delta_hist": [
+            [
+              0,
+              171
+            ]
+          ],
+          "measured_Main": 29,
+          "saved_hist": [
+            [
+              0,
+              29
+            ]
+          ],
+          "events": {},
+          "terminal": {
+            "mode": 1,
+            "task": 3,
+            "engine": 8,
+            "x": 53,
+            "y": 144,
+            "state": 1,
+            "lives": 2,
+            "raw": 0,
+            "maps": [
+              254,
+              215,
+              140,
+              255
+            ]
+          },
+          "samples": [
+            {
+              "phase": "idle",
+              "pad": 0,
+              "age": 0
+            },
+            {
+              "phase": "idle",
+              "pad": 0,
+              "age": 1
+            },
+            {
+              "phase": "idle",
+              "pad": 0,
+              "age": 2
+            },
+            {
+              "phase": "idle",
+              "pad": 0,
+              "age": 3
+            },
+            {
+              "phase": "Right",
+              "pad": 1,
+              "age": 0
+            },
+            {
+              "phase": "Right",
+              "pad": 1,
+              "age": 1
+            },
+            {
+              "phase": "Right",
+              "pad": 1,
+              "age": 2
+            },
+            {
+              "phase": "Right",
+              "pad": 1,
+              "age": 3
+            },
+            {
+              "phase": "Right",
+              "pad": 1,
+              "age": 4
+            },
+            {
+              "phase": "Right",
+              "pad": 1,
+              "age": 5
+            },
+            {
+              "phase": "Right+A",
+              "pad": 129,
+              "age": 0
+            },
+            {
+              "phase": "Right+A",
+              "pad": 129,
+              "age": 1
+            },
+            {
+              "phase": "Right+A",
+              "pad": 129,
+              "age": 2
+            },
+            {
+              "phase": "Right+A",
+              "pad": 129,
+              "age": 3
+            },
+            {
+              "phase": "release",
+              "pad": 0,
+              "age": 0
+            },
+            {
+              "phase": "release",
+              "pad": 0,
+              "age": 1
+            },
+            {
+              "phase": "release",
+              "pad": 0,
+              "age": 2
+            },
+            {
+              "phase": "release",
+              "pad": 0,
+              "age": 3
+            },
+            {
+              "phase": "B+Right",
+              "pad": 65,
+              "age": 0
+            },
+            {
+              "phase": "B+Right",
+              "pad": 65,
+              "age": 1
+            },
+            {
+              "phase": "B+Right",
+              "pad": 65,
+              "age": 2
+            },
+            {
+              "phase": "Down",
+              "pad": 4,
+              "age": 0
+            },
+            {
+              "phase": "Down",
+              "pad": 4,
+              "age": 1
+            },
+            {
+              "phase": "Down",
+              "pad": 4,
+              "age": 2
+            },
+            {
+              "phase": "A",
+              "pad": 128,
+              "age": 0
+            },
+            {
+              "phase": "A",
+              "pad": 128,
+              "age": 1
+            },
+            {
+              "phase": "A",
+              "pad": 128,
+              "age": 2
+            },
+            {
+              "phase": "Up",
+              "pad": 8,
+              "age": 0
+            },
+            {
+              "phase": "Up",
+              "pad": 8,
+              "age": 1
+            }
+          ]
+        },
+        {
+          "name": "BASS",
+          "constructor_Main": 171,
+          "constructor_delta_hist": [
+            [
+              0,
+              171
+            ]
+          ],
+          "measured_Main": 29,
+          "saved_hist": [
+            [
+              0,
+              29
+            ]
+          ],
+          "events": {},
+          "terminal": {
+            "mode": 1,
+            "task": 3,
+            "engine": 8,
+            "x": 51,
+            "y": 134,
+            "state": 1,
+            "lives": 2,
+            "raw": 9,
+            "maps": [
+              254,
+              215,
+              162,
+              255
+            ]
+          },
+          "samples": [
+            {
+              "phase": "idle",
+              "pad": 0,
+              "age": 0
+            },
+            {
+              "phase": "idle",
+              "pad": 0,
+              "age": 1
+            },
+            {
+              "phase": "idle",
+              "pad": 0,
+              "age": 2
+            },
+            {
+              "phase": "idle",
+              "pad": 0,
+              "age": 3
+            },
+            {
+              "phase": "Right",
+              "pad": 1,
+              "age": 0
+            },
+            {
+              "phase": "Right",
+              "pad": 1,
+              "age": 1
+            },
+            {
+              "phase": "Right",
+              "pad": 1,
+              "age": 2
+            },
+            {
+              "phase": "Right",
+              "pad": 1,
+              "age": 3
+            },
+            {
+              "phase": "Right",
+              "pad": 1,
+              "age": 4
+            },
+            {
+              "phase": "Right",
+              "pad": 1,
+              "age": 5
+            },
+            {
+              "phase": "Right+A",
+              "pad": 129,
+              "age": 0
+            },
+            {
+              "phase": "Right+A",
+              "pad": 129,
+              "age": 1
+            },
+            {
+              "phase": "Right+A",
+              "pad": 129,
+              "age": 2
+            },
+            {
+              "phase": "Right+A",
+              "pad": 129,
+              "age": 3
+            },
+            {
+              "phase": "release",
+              "pad": 0,
+              "age": 0
+            },
+            {
+              "phase": "release",
+              "pad": 0,
+              "age": 1
+            },
+            {
+              "phase": "release",
+              "pad": 0,
+              "age": 2
+            },
+            {
+              "phase": "release",
+              "pad": 0,
+              "age": 3
+            },
+            {
+              "phase": "B+Right",
+              "pad": 65,
+              "age": 0
+            },
+            {
+              "phase": "B+Right",
+              "pad": 65,
+              "age": 1
+            },
+            {
+              "phase": "B+Right",
+              "pad": 65,
+              "age": 2
+            },
+            {
+              "phase": "Down",
+              "pad": 4,
+              "age": 0
+            },
+            {
+              "phase": "Down",
+              "pad": 4,
+              "age": 1
+            },
+            {
+              "phase": "Down",
+              "pad": 4,
+              "age": 2
+            },
+            {
+              "phase": "A",
+              "pad": 128,
+              "age": 0
+            },
+            {
+              "phase": "A",
+              "pad": 128,
+              "age": 1
+            },
+            {
+              "phase": "A",
+              "pad": 128,
+              "age": 2
+            },
+            {
+              "phase": "Up",
+              "pad": 8,
+              "age": 0
+            },
+            {
+              "phase": "Up",
+              "pad": 8,
+              "age": 1
+            }
+          ]
+        },
+        {
+          "name": "HULK HOGAN",
+          "constructor_Main": 171,
+          "constructor_delta_hist": [
+            [
+              0,
+              171
+            ]
+          ],
+          "measured_Main": 29,
+          "saved_hist": [
+            [
+              0,
+              29
+            ]
+          ],
+          "events": {},
+          "terminal": {
+            "mode": 1,
+            "task": 3,
+            "engine": 8,
+            "x": 40,
+            "y": 154,
+            "state": 2,
+            "lives": 2,
+            "raw": 29,
+            "maps": [
+              254,
+              215,
+              224,
+              255
+            ]
+          },
+          "samples": [
+            {
+              "phase": "idle",
+              "pad": 0,
+              "age": 0
+            },
+            {
+              "phase": "idle",
+              "pad": 0,
+              "age": 1
+            },
+            {
+              "phase": "idle",
+              "pad": 0,
+              "age": 2
+            },
+            {
+              "phase": "idle",
+              "pad": 0,
+              "age": 3
+            },
+            {
+              "phase": "Right",
+              "pad": 1,
+              "age": 0
+            },
+            {
+              "phase": "Right",
+              "pad": 1,
+              "age": 1
+            },
+            {
+              "phase": "Right",
+              "pad": 1,
+              "age": 2
+            },
+            {
+              "phase": "Right",
+              "pad": 1,
+              "age": 3
+            },
+            {
+              "phase": "Right",
+              "pad": 1,
+              "age": 4
+            },
+            {
+              "phase": "Right",
+              "pad": 1,
+              "age": 5
+            },
+            {
+              "phase": "Right+A",
+              "pad": 129,
+              "age": 0
+            },
+            {
+              "phase": "Right+A",
+              "pad": 129,
+              "age": 1
+            },
+            {
+              "phase": "Right+A",
+              "pad": 129,
+              "age": 2
+            },
+            {
+              "phase": "Right+A",
+              "pad": 129,
+              "age": 3
+            },
+            {
+              "phase": "release",
+              "pad": 0,
+              "age": 0
+            },
+            {
+              "phase": "release",
+              "pad": 0,
+              "age": 1
+            },
+            {
+              "phase": "release",
+              "pad": 0,
+              "age": 2
+            },
+            {
+              "phase": "release",
+              "pad": 0,
+              "age": 3
+            },
+            {
+              "phase": "B+Right",
+              "pad": 65,
+              "age": 0
+            },
+            {
+              "phase": "B+Right",
+              "pad": 65,
+              "age": 1
+            },
+            {
+              "phase": "B+Right",
+              "pad": 65,
+              "age": 2
+            },
+            {
+              "phase": "Down",
+              "pad": 4,
+              "age": 0
+            },
+            {
+              "phase": "Down",
+              "pad": 4,
+              "age": 1
+            },
+            {
+              "phase": "Down",
+              "pad": 4,
+              "age": 2
+            },
+            {
+              "phase": "A",
+              "pad": 128,
+              "age": 0
+            },
+            {
+              "phase": "A",
+              "pad": 128,
+              "age": 1
+            },
+            {
+              "phase": "A",
+              "pad": 128,
+              "age": 2
+            },
+            {
+              "phase": "Up",
+              "pad": 8,
+              "age": 0
+            },
+            {
+              "phase": "Up",
+              "pad": 8,
+              "age": 1
+            }
+          ]
+        },
+        {
+          "name": "FF FIGHTER",
+          "constructor_Main": 171,
+          "constructor_delta_hist": [
+            [
+              0,
+              171
+            ]
+          ],
+          "measured_Main": 29,
+          "saved_hist": [
+            [
+              0,
+              29
+            ]
+          ],
+          "events": {},
+          "terminal": {
+            "mode": 1,
+            "task": 3,
+            "engine": 8,
+            "x": 61,
+            "y": 113,
+            "state": 1,
+            "lives": 2,
+            "raw": 22,
+            "maps": [
+              254,
+              215,
+              221,
+              255
+            ]
+          },
+          "samples": [
+            {
+              "phase": "idle",
+              "pad": 0,
+              "age": 0
+            },
+            {
+              "phase": "idle",
+              "pad": 0,
+              "age": 1
+            },
+            {
+              "phase": "idle",
+              "pad": 0,
+              "age": 2
+            },
+            {
+              "phase": "idle",
+              "pad": 0,
+              "age": 3
+            },
+            {
+              "phase": "Right",
+              "pad": 1,
+              "age": 0
+            },
+            {
+              "phase": "Right",
+              "pad": 1,
+              "age": 1
+            },
+            {
+              "phase": "Right",
+              "pad": 1,
+              "age": 2
+            },
+            {
+              "phase": "Right",
+              "pad": 1,
+              "age": 3
+            },
+            {
+              "phase": "Right",
+              "pad": 1,
+              "age": 4
+            },
+            {
+              "phase": "Right",
+              "pad": 1,
+              "age": 5
+            },
+            {
+              "phase": "Right+A",
+              "pad": 129,
+              "age": 0
+            },
+            {
+              "phase": "Right+A",
+              "pad": 129,
+              "age": 1
+            },
+            {
+              "phase": "Right+A",
+              "pad": 129,
+              "age": 2
+            },
+            {
+              "phase": "Right+A",
+              "pad": 129,
+              "age": 3
+            },
+            {
+              "phase": "release",
+              "pad": 0,
+              "age": 0
+            },
+            {
+              "phase": "release",
+              "pad": 0,
+              "age": 1
+            },
+            {
+              "phase": "release",
+              "pad": 0,
+              "age": 2
+            },
+            {
+              "phase": "release",
+              "pad": 0,
+              "age": 3
+            },
+            {
+              "phase": "B+Right",
+              "pad": 65,
+              "age": 0
+            },
+            {
+              "phase": "B+Right",
+              "pad": 65,
+              "age": 1
+            },
+            {
+              "phase": "B+Right",
+              "pad": 65,
+              "age": 2
+            },
+            {
+              "phase": "Down",
+              "pad": 4,
+              "age": 0
+            },
+            {
+              "phase": "Down",
+              "pad": 4,
+              "age": 1
+            },
+            {
+              "phase": "Down",
+              "pad": 4,
+              "age": 2
+            },
+            {
+              "phase": "A",
+              "pad": 128,
+              "age": 0
+            },
+            {
+              "phase": "A",
+              "pad": 128,
+              "age": 1
+            },
+            {
+              "phase": "A",
+              "pad": 128,
+              "age": 2
+            },
+            {
+              "phase": "Up",
+              "pad": 8,
+              "age": 0
+            },
+            {
+              "phase": "Up",
+              "pad": 8,
+              "age": 1
+            }
+          ]
+        },
+        {
+          "name": "PRINCE PERSIA",
+          "constructor_Main": 171,
+          "constructor_delta_hist": [
+            [
+              0,
+              171
+            ]
+          ],
+          "measured_Main": 29,
+          "saved_hist": [
+            [
+              0,
+              29
+            ]
+          ],
+          "events": {
+            "3:BCC4": 29,
+            "3:BEBB": 58
+          },
+          "terminal": {
+            "mode": 1,
+            "task": 3,
+            "engine": 8,
+            "x": 62,
+            "y": 176,
+            "state": 0,
+            "lives": 2,
+            "raw": 38,
+            "maps": [
+              254,
+              215,
+              201,
+              255
+            ]
+          },
+          "samples": [
+            {
+              "phase": "idle",
+              "pad": 0,
+              "age": 0
+            },
+            {
+              "phase": "idle",
+              "pad": 0,
+              "age": 1
+            },
+            {
+              "phase": "idle",
+              "pad": 0,
+              "age": 2
+            },
+            {
+              "phase": "idle",
+              "pad": 0,
+              "age": 3
+            },
+            {
+              "phase": "Right",
+              "pad": 1,
+              "age": 0
+            },
+            {
+              "phase": "Right",
+              "pad": 1,
+              "age": 1
+            },
+            {
+              "phase": "Right",
+              "pad": 1,
+              "age": 2
+            },
+            {
+              "phase": "Right",
+              "pad": 1,
+              "age": 3
+            },
+            {
+              "phase": "Right",
+              "pad": 1,
+              "age": 4
+            },
+            {
+              "phase": "Right",
+              "pad": 1,
+              "age": 5
+            },
+            {
+              "phase": "Right+A",
+              "pad": 129,
+              "age": 0
+            },
+            {
+              "phase": "Right+A",
+              "pad": 129,
+              "age": 1
+            },
+            {
+              "phase": "Right+A",
+              "pad": 129,
+              "age": 2
+            },
+            {
+              "phase": "Right+A",
+              "pad": 129,
+              "age": 3
+            },
+            {
+              "phase": "release",
+              "pad": 0,
+              "age": 0
+            },
+            {
+              "phase": "release",
+              "pad": 0,
+              "age": 1
+            },
+            {
+              "phase": "release",
+              "pad": 0,
+              "age": 2
+            },
+            {
+              "phase": "release",
+              "pad": 0,
+              "age": 3
+            },
+            {
+              "phase": "B+Right",
+              "pad": 65,
+              "age": 0
+            },
+            {
+              "phase": "B+Right",
+              "pad": 65,
+              "age": 1
+            },
+            {
+              "phase": "B+Right",
+              "pad": 65,
+              "age": 2
+            },
+            {
+              "phase": "Down",
+              "pad": 4,
+              "age": 0
+            },
+            {
+              "phase": "Down",
+              "pad": 4,
+              "age": 1
+            },
+            {
+              "phase": "Down",
+              "pad": 4,
+              "age": 2
+            },
+            {
+              "phase": "A",
+              "pad": 128,
+              "age": 0
+            },
+            {
+              "phase": "A",
+              "pad": 128,
+              "age": 1
+            },
+            {
+              "phase": "A",
+              "pad": 128,
+              "age": 2
+            },
+            {
+              "phase": "Up",
+              "pad": 8,
+              "age": 0
+            },
+            {
+              "phase": "Up",
+              "pad": 8,
+              "age": 1
+            }
+          ]
+        },
+        {
+          "name": "MINI MARIO",
+          "constructor_Main": 171,
+          "constructor_delta_hist": [
+            [
+              0,
+              171
+            ]
+          ],
+          "measured_Main": 29,
+          "saved_hist": [
+            [
+              0,
+              29
+            ]
+          ],
+          "events": {},
+          "terminal": {
+            "mode": 1,
+            "task": 3,
+            "engine": 8,
+            "x": 44,
+            "y": 176,
+            "state": 0,
+            "lives": 2,
+            "raw": 41,
+            "maps": [
+              254,
+              215,
+              9,
+              255
+            ]
+          },
+          "samples": [
+            {
+              "phase": "idle",
+              "pad": 0,
+              "age": 0
+            },
+            {
+              "phase": "idle",
+              "pad": 0,
+              "age": 1
+            },
+            {
+              "phase": "idle",
+              "pad": 0,
+              "age": 2
+            },
+            {
+              "phase": "idle",
+              "pad": 0,
+              "age": 3
+            },
+            {
+              "phase": "Right",
+              "pad": 1,
+              "age": 0
+            },
+            {
+              "phase": "Right",
+              "pad": 1,
+              "age": 1
+            },
+            {
+              "phase": "Right",
+              "pad": 1,
+              "age": 2
+            },
+            {
+              "phase": "Right",
+              "pad": 1,
+              "age": 3
+            },
+            {
+              "phase": "Right",
+              "pad": 1,
+              "age": 4
+            },
+            {
+              "phase": "Right",
+              "pad": 1,
+              "age": 5
+            },
+            {
+              "phase": "Right+A",
+              "pad": 129,
+              "age": 0
+            },
+            {
+              "phase": "Right+A",
+              "pad": 129,
+              "age": 1
+            },
+            {
+              "phase": "Right+A",
+              "pad": 129,
+              "age": 2
+            },
+            {
+              "phase": "Right+A",
+              "pad": 129,
+              "age": 3
+            },
+            {
+              "phase": "release",
+              "pad": 0,
+              "age": 0
+            },
+            {
+              "phase": "release",
+              "pad": 0,
+              "age": 1
+            },
+            {
+              "phase": "release",
+              "pad": 0,
+              "age": 2
+            },
+            {
+              "phase": "release",
+              "pad": 0,
+              "age": 3
+            },
+            {
+              "phase": "B+Right",
+              "pad": 65,
+              "age": 0
+            },
+            {
+              "phase": "B+Right",
+              "pad": 65,
+              "age": 1
+            },
+            {
+              "phase": "B+Right",
+              "pad": 65,
+              "age": 2
+            },
+            {
+              "phase": "Down",
+              "pad": 4,
+              "age": 0
+            },
+            {
+              "phase": "Down",
+              "pad": 4,
+              "age": 1
+            },
+            {
+              "phase": "Down",
+              "pad": 4,
+              "age": 2
+            },
+            {
+              "phase": "A",
+              "pad": 128,
+              "age": 0
+            },
+            {
+              "phase": "A",
+              "pad": 128,
+              "age": 1
+            },
+            {
+              "phase": "A",
+              "pad": 128,
+              "age": 2
+            },
+            {
+              "phase": "Up",
+              "pad": 8,
+              "age": 0
+            },
+            {
+              "phase": "Up",
+              "pad": 8,
+              "age": 1
+            }
+          ]
+        }
+      ],
+      "paired_Main": 232,
+      "constructor_Main": 1368,
+      "exact_AXYP_live_stack_all_physical_state_maps_OAM_IO": true,
+      "retained_non_snapshot_WRAM_write_order": true,
+      "footer_masks": 0
+    },
+    "headers": {
+      "passed": true,
+      "cases": 64,
+      "counts": {
+        "both16byte_headers_twoP": 64
+      },
+      "cold_readback_faults": [
+        {
+          "bank": 3,
+          "offset": 7367,
+          "headers_unpublished": true,
+          "public_ABI_maps_exact": true,
+          "private_execution": false
+        },
+        {
+          "bank": 3,
+          "offset": 7376,
+          "headers_unpublished": true,
+          "public_ABI_maps_exact": true,
+          "private_execution": false
+        },
+        {
+          "bank": 3,
+          "offset": 7960,
+          "headers_unpublished": true,
+          "public_ABI_maps_exact": true,
+          "private_execution": false
+        },
+        {
+          "bank": 3,
+          "offset": 7962,
+          "headers_unpublished": true,
+          "public_ABI_maps_exact": true,
+          "private_execution": false
+        },
+        {
+          "bank": 2,
+          "offset": 6672,
+          "headers_unpublished": true,
+          "public_ABI_maps_exact": true,
+          "private_execution": false
+        },
+        {
+          "bank": 2,
+          "offset": 6704,
+          "headers_unpublished": true,
+          "public_ABI_maps_exact": true,
+          "private_execution": false
+        },
+        {
+          "bank": 2,
+          "offset": 6792,
+          "headers_unpublished": true,
+          "public_ABI_maps_exact": true,
+          "private_execution": false
+        },
+        {
+          "bank": 2,
+          "offset": 6830,
+          "headers_unpublished": true,
+          "public_ABI_maps_exact": true,
+          "private_execution": false
+        }
+      ],
+      "header_error_bits_preserved_by_cookie_relative_XOR": true,
+      "rejected_header_physical_WRAM_unchanged": true,
+      "header_rejection_full_state_IO_AXYP_exact": true,
+      "cold_scope": "Changed-interval destination readback rejection/ABI/maps/no-private-execution. New payload byte constants are not mislabeled equal PPU-buffer contents.",
+      "no_footer_or_stored_SP_masks": true,
+      "strict_opcodes": true
+    },
+    "interrupts": {
+      "passed": true,
+      "rows": [
+        {
+          "name": "SONIC",
+          "cuts": 97
+        },
+        {
+          "name": "SUPER SONIC",
+          "cuts": 97
+        }
+      ],
+      "vectors": {
+        "irq:255": 194,
+        "nmi:255": 194,
+        "nmi:0": 194
+      },
+      "completed_interrupt_cases": 582,
+      "exact_foreground_AXYP_live_stack_SMC_maps_and_vector_IO_cycles": true,
+      "completed_actual_Main_and_next_NMI_Main_exact": true,
+      "only_real_FF_Main_chains": true,
+      "includes_sync_indices_179_128_127_1_0": true,
+      "normal_and_busy_NMI": true,
+      "no_footer_or_stored_SP_masks": true,
+      "strict_opcodes": true
+    },
+    "independent_ingress": {
+      "passed": true,
+      "parent_SHA256": "84cf6c64c37f79eb5e08900e10470b5aaa411f1c4df5e50af0ba7f29a7bad2de",
+      "candidate_SHA256": "d7371ba942f568db52703f04efe8306fc08401dea5dd23f0c506df5c07af4510",
+      "code_lease_bytes": 82,
+      "constructor_hook_bytes": 3,
+      "source_CPU_only": true,
+      "local_control": [
+        [
+          "kernel",
+          48324,
+          76,
+          55824
+        ]
+      ],
+      "local_relative": [
+        [
+          "feedback",
+          55851,
+          16,
+          55826
+        ],
+        [
+          "feedback",
+          55932,
+          176,
+          55958
+        ]
+      ],
+      "local_word_patterns": [
+        [
+          "kernel",
+          47710,
+          55840
+        ],
+        [
+          "kernel",
+          48325,
+          55824
+        ]
+      ],
+      "indexed_patterns": [
+        [
+          "ring",
+          54676,
+          189,
+          48160
+        ],
+        [
+          "feedback",
+          55406,
+          189,
+          55792
+        ],
+        [
+          "feedback",
+          55420,
+          189,
+          55792
+        ],
+        [
+          "feedback",
+          55681,
+          189,
+          55803
+        ],
+        [
+          "feedback",
+          55687,
+          189,
+          55802
+        ]
+      ],
+      "source_8C_pointer_domains": [
+        {
+          "table": "ShapeLo",
+          "entries": 188,
+          "min": 43455,
+          "max": 44895,
+          "max_with_full_Y": 45150
+        },
+        {
+          "table": "AnimationLo",
+          "entries": 26,
+          "min": 45459,
+          "max": 45824,
+          "max_with_full_Y": 46079
+        }
+      ],
+      "native_constant_RAM23_far_lease_entries": [],
+      "public144_lease_targets": [],
+      "Sonic38_service_targets": [
+        48489,
+        48497,
+        48499,
+        48506,
+        48977,
+        49075,
+        53484,
+        53850,
+        53993,
+        54005,
+        54017,
+        54032,
+        54140,
+        54861,
+        54921,
+        55311
+      ],
+      "fixed_absolute_reader_patterns": [],
+      "fixed_indexed_patterns": [
+        [
+          119,
+          3380,
+          189,
+          48773
+        ],
+        [
+          120,
+          3380,
+          189,
+          48773
+        ],
+        [
+          125,
+          3380,
+          189,
+          48773
+        ],
+        [
+          125,
+          7678,
+          157,
+          56420
+        ],
+        [
+          126,
+          7208,
+          157,
+          47528
+        ],
+        [
+          126,
+          7437,
+          157,
+          56461
+        ],
+        [
+          126,
+          7602,
+          190,
+          48854
+        ],
+        [
+          126,
+          7900,
+          249,
+          55693
+        ],
+        [
+          127,
+          3380,
+          189,
+          48773
+        ],
+        [
+          127,
+          7678,
+          157,
+          56420
+        ]
+      ],
+      "fixed_near_patterns": [
+        [
+          126,
+          5182,
+          32,
+          47636
+        ]
+      ],
+      "RDA224_cookie_byte_page_views": [],
+      "loop_contract": "FIRST exits XFF/N1 so BMI is unconditional and same-page. SECOND SEC enters unchanged SaveSMC. Sync DEX/TXA/BNE copies179..0, then falls into SaveSMC. All preserve Y/CV; final SaveSMC retains XFF. Constructor A/NZ is killed byBDBB LDAHaveEpoch afterBF1B RTS.",
+      "copied_unique_indices": 136,
+      "transfers": 138,
+      "duplicate_indices": [
+        174,
+        175
+      ],
+      "constructor_metadata_dependency": "D03A/B descriptively advertises BEBB but no38 service row calls it. Separate check_shared_sonic44_lifecycle_1202.py must bind cold-only directory verification, the sole BDB8 literal call/BDBB overwrite, firstSnapshot activation and ISR/borrower lifetime.",
+      "mapped_scope": "Coherent authenticated Sonic A=WRAM3/C=WRAM2 plus declared source/native/public pointer domains. Other native A/C code retains its own physical mappings; fixed genuine A-alias BA14 is Bill HeadAdmission on the preexisting A80 owner path. No new mapping or public target is added.",
+      "indirect_limits": "Read8C uses exact shape/animation pointer tables. ReadAE is limited to the declared source16-row/native-world query domain. This helper does not prove arbitrary corrupted pointers, every dynamically synthesized mapper/control target, or foreign data-owner histories; lifecycle/host-write/ISR proofs are separate dependencies.",
+      "source_SHA256": {
+        "tools/audit/check_shared_sonic_snapshot_ingress_1202.py": "33fcd7a4f10901309f46887934befd0adcf9de32c96e7c3594bd06e8dc018788",
+        "tools/audit/compose_shared_sonic_snapshot_activation_1202.py": "8ea995c89741933b20e3e2b1db7f0c418b1cf00d6f11389428e3805bc7f9e711",
+        "tools/audit/check_shared_tail_residency_1130.py": "9a2676b6c84750fec6edf603297a29479f6918e6cb912ed8a8e7faeef27ea86c",
+        "tools/reference/sonic_sms_relocated_core_1110.py": "f031aad8dfac2b9586df81f303a6b9464db6941095321af23e791a579562b10d",
+        "build/sonic-original-composed-frame-1110/component.s": "f73192961c4fccab1cdc42c3c9ca10d05373accbd16611b7d883ddb2842a228d",
+        "tools/reference/sonic_sms_ring_adapter_1110.s": "14a3e78cf0c33088a0e94fb78ef9672b24f1dc33826b8d99f7b89152830fc017",
+        "tools/reference/sonic_sms_ring_contact_1110.s": "1b924a9b6af0d90d7e93780bfa8ae98c4ed8796a4ab13b59c97cd8b0b994d02c",
+        "tools/reference/sonic_drop_projection_1110.s": "63e240c51ed9df833d8450fe6b217215b740ac840da8479bde28340ef1b68fb4",
+        "tools/reference/sonic_sms_fast_snapshot_1111.s": "4278adc6b91b83c3bcd730b42fa378314c0bc86894d80ee90a44f7d232809742",
+        "tools/reference/sonic_sms_native_frame_bridge_1110.py": "4fbb240d75f90f66e7c4e968930913bda72097655234469dd0fe6c297e5cbcce",
+        "tools/reference/sonic_sms_native_host_services_1110.py": "5aa1f018d1628fd9703cf7eec964a8c4c99c7db0e70e50423f4be783b3401d90",
+        "src/expanded.s": "1cadce22870e899b8e3d107612fd464d9e7295d53ed269aaca4348a3609b9421",
+        "src/metasprite_engine.s": "f328cab1c2a649317e0dbebe6c6dc892b27e105046acc0207e1c6a3ceaf00ebe",
+        "src/bill_source_body.s": "3d8185919ca710b9f88205aca6e97a21c25196744e762bc0558dea5567fe100d",
+        "src/megaman_environment.s": "456fa1b64b45701ad937adba5ce00800457fe4d0eb83fbd10c3c96f47e2cefd4",
+        "audio/bass/water-shield.dmc": "cbf0342504483d0bd6129095a506aa3ba58326952b37faf95f083d75ebc1fd75"
+      },
+      "Mesen": false,
+      "ROM_copies": 0,
+      "files_written": 0
+    },
+    "lifecycle_borrowers": {
+      "passed": true,
+      "source_CPU_only": true,
+      "Mesen": false,
+      "ROM_copies": 0,
+      "captures": 0,
+      "images": {
+        "parent": {
+          "bindings": {
+            "ROM_SHA256": "84cf6c64c37f79eb5e08900e10470b5aaa411f1c4df5e50af0ba7f29a7bad2de",
+            "kernel_SHA256": "4c4db815eb3c24e7898bbecda0c74bfd1d5ab2a615efafe3a4fb9cd70764b1ff",
+            "complete13_page_packet_SHA256": "f3b091ef889ed6652f0b7870c17e448710a7440556f53a21d722b3ffed4d435a",
+            "cookie": "a72b01f3b091ef889ed6652f0b7870c1",
+            "linked_symbol_tables_SHA256": "10174c5f91d8c806e6ceac86eccecea5c964a307ea6cc817fe0019b083cadd69",
+            "source_SHA256": {
+              "tools/audit/check_shared_sonic44_lifecycle_1202.py": "8625b13d5b0e675b8275d0ad5443c1e44ac6b5468da414a2775dda9e924d7fa6",
+              "tools/audit/check_shared_callback_joint_1130.py": "a20f0ba4ab8a1a8b395fbc077591e96142597a3f2131b68999cce4e261c6fd91",
+              "tools/audit/check_mike_draw_return_1130.py": "f717658429b74e9efe52d434640134f3fb2549ac6f164ccfe44652849b08919b",
+              "tools/audit/profile_current_cpu_pages_1130.py": "2d39d18631471696fa7cdd6472ac4aaf94e82af9ebddc4cf77f8d1356c03a963",
+              "tools/audit/check_hogan_current_bounded_v1.py": "3e74e69f50c19e07ba022861c0b0ecb2c590b470c6677f07f172a0ee4ceb2422",
+              "tools/audit/audit_bub_menu_frontend_1102_v1.py": "6e83ff0caf6dab9088eb2936fddea78eccc78ba3fb8ca0a1d6ab3f3861f35304",
+              "tools/audit/check_shared_header_pair_1130.py": "d4462a3e3b5210ce18bb7c3ea3b2a29b26cfd88fb4c4519a20a1724d05973278",
+              "tools/audit/compose_sonic_original_motion_1122.py": "88d658ab8e08cf8202bb15ec1838cd996bbbfd317f9b992d272a640697233214",
+              "tools/audit/arthur_cache_host_controls_v1.py": "5aae51f8142f0c385ff51304a8f5fa05de1828ff6cecf77035db61b994bdfd55",
+              "tools/reference/sonic_shared_audio_1110.s": "7f90dacb40743a5d5db9183fca7da71469d821fe2f12dd3cc674a73f4d1e3333",
+              "tools/audit/check_sonic_shared_audio_1110.py": "b6a60217f191787a3d28a6c0477bcf90ecf9a2e9d5dce2f6ebd79b99145bc086",
+              "tools/reference/sonic_sms_compact_cold_worker_1110.py": "9be550fe16764fd0eeef3f429d453883fc26edf1d8f4710423eebc8d04939bd2",
+              "tools/audit/compose_shared_nmi_admission_1130.py": "6ff87ff5ed51a1c0b14ab34d1bac307c079ea8b0e25237709fe6fec3c1834834",
+              "tools/audit/inspect_shared_header_pair_1130.py": "73db7a73f0812ec152b2f77b88f08bf150a4952ad8c37e304710a653d2e751ab",
+              "tools/reference/sonic_public_admission_1110.s": "90f4fb8d341aaae8af0b9d0252271dea4a40e7b8d33558b92f87fc6bc72da607",
+              "tools/reference/sonic_sms_native_host_services_1110.py": "5aa1f018d1628fd9703cf7eec964a8c4c99c7db0e70e50423f4be783b3401d90",
+              "tools/reference/sonic_sms_native_frame_bridge_1110.py": "4fbb240d75f90f66e7c4e968930913bda72097655234469dd0fe6c297e5cbcce",
+              "tools/reference/wwf_roster_native_support_v1.s": "a93d63ec85fc1e05605a73cd8de8f85db02d33b6a9ef8d025270ed67ec16e5a0",
+              "tools/reference/wwf_first_hogan_owner_v2.s": "a1ae07bdb41d0b038256b1cdbea83576df77be5c8716151af536b9c9e0897b55",
+              "tools/reference/contra_force_loader_checkpoint_v1.s": "1c07823764509f4b4da8d6d68fdd3c58ba7c59f73100c8567f0b7b83ef29b2d6",
+              "tools/audit/arthur_cache_loader.s": "511628d4cac6050de3c71097a1791289e5b660f6c2b16495e0cd8e91213a8373",
+              "tools/audit/quickman_wram_loader_v4.s": "a64d95601bc70deb6e5d6e2fd6d08a70f426804485404ca5e0dfbd640685db0f",
+              "tools/audit/ff_wram_loader_v3.s": "04d9c4fbefcde81373392f22824ace0b8414e35401cf21b3944954d9e6ca20c1",
+              "src/reset.s": "e108562a322dfe93c95caec209dd44329bee5ecedc6bd08083f80497f05172f5",
+              "src/sound_test.s": "9ddf8dc1b1fb29cbc4a0ccf5e5643775979192b4d667e40a1cfaee1e96d5d7d3",
+              "src/roster_audio.s": "1788caf9e2e8c00475456febd6c1ebd75ca4ff5b22e22c7b1da9e9502544b9f5",
+              "tools/audit/compose_shared_sonic_snapshot_activation_1202.py": "8ea995c89741933b20e3e2b1db7f0c418b1cf00d6f11389428e3805bc7f9e711",
+              "tools/audit/verify_native_relocation.py": "1bab7154bc2e5468e827087d14030a7e30c4d3676db5e775ef15de4d0c34ce11",
+              "C:/Users/kando/AppData/Local/Programs/Python/Python314/Lib/site-packages/py65/devices/mpu6502.py": "15d93835b4f279b702270d9a0b417938291347ec57cc12d9e0307cd344d381fe"
+            },
+            "source_contracts": [
+              "tools/reference/sonic_public_admission_1110.s",
+              "tools/reference/sonic_sms_native_host_services_1110.py",
+              "tools/reference/sonic_sms_native_frame_bridge_1110.py",
+              "tools/reference/wwf_roster_native_support_v1.s",
+              "tools/reference/wwf_first_hogan_owner_v2.s",
+              "tools/reference/contra_force_loader_checkpoint_v1.s",
+              "tools/audit/arthur_cache_loader.s",
+              "tools/audit/quickman_wram_loader_v4.s",
+              "tools/audit/ff_wram_loader_v3.s",
+              "src/reset.s",
+              "src/sound_test.s",
+              "src/roster_audio.s"
+            ],
+            "foreign_writer_gate_contract": "Selected43 public C1 admits only the Sonic full-cookie services; native D7 rejects43. Foreign motor ownership and invalidate-before-overwrite are required. Source references document CF/WF/Arthur/Quick/FF gates; this helper independently executes the common-owner foreign transition only."
+          },
+          "lifecycle": {
+            "passed": true,
+            "cold_HostMain_returns": 4,
+            "cold_constructed_returns": [
+              {
+                "entry_Ready": 0,
+                "entry_HaveEpoch": 0,
+                "stop": [
+                  366,
+                  212
+                ],
+                "constructed": true,
+                "snapshot_stores": 184,
+                "real_save_pending": null,
+                "real_save_returns": [
+                  {
+                    "entry_SP": 202,
+                    "stores": 184,
+                    "first_store": [
+                      2,
+                      55829,
+                      556
+                    ],
+                    "after_ctor": true,
+                    "return_PC": 48076,
+                    "return_SP": 204
+                  }
+                ],
+                "real_proof_recorded": true,
+                "AXYP_SP_PC": [
+                  128,
+                  0,
+                  0,
+                  51,
+                  212,
+                  366
+                ],
+                "first_snapshot_any": [
+                  2,
+                  55829
+                ]
+              }
+            ],
+            "Fresh_then_Main_return": {
+              "entry_Ready": 0,
+              "entry_HaveEpoch": 0,
+              "stop": [
+                366,
+                206
+              ],
+              "constructed": true,
+              "snapshot_stores": 184,
+              "real_save_pending": null,
+              "real_save_returns": [
+                {
+                  "entry_SP": 196,
+                  "stores": 184,
+                  "first_store": [
+                    2,
+                    55829,
+                    556
+                  ],
+                  "after_ctor": true,
+                  "return_PC": 48076,
+                  "return_SP": 198
+                }
+              ],
+              "real_proof_recorded": true,
+              "AXYP_SP_PC": [
+                128,
+                0,
+                0,
+                51,
+                206,
+                366
+              ],
+              "first_snapshot_any": [
+                2,
+                55829
+              ]
+            },
+            "valid_header_Fresh_transient": [
+              [
+                "Fresh",
+                2,
+                54671,
+                281,
+                0,
+                0,
+                1,
+                true
+              ]
+            ],
+            "Ready_contract": "Ready0 implies HaveEpoch0 at genuine HostMain entry/Fresh return; adjacent Fresh stores have a non-consumed transient.",
+            "ISR_cuts": [
+              {
+                "site": [
+                  2,
+                  54671
+                ],
+                "kind": "IRQ",
+                "NmiDisable_entry": 0,
+                "NmiDisable_after": 0,
+                "Snapshot_reads": 0,
+                "public_or_Restore_consumers": 0,
+                "private_WRAM_writes": 0
+              },
+              {
+                "site": [
+                  2,
+                  54671
+                ],
+                "kind": "NMI",
+                "NmiDisable_entry": 0,
+                "NmiDisable_after": 255,
+                "Snapshot_reads": 0,
+                "public_or_Restore_consumers": 0,
+                "private_WRAM_writes": 0
+              },
+              {
+                "site": [
+                  3,
+                  48918
+                ],
+                "kind": "IRQ",
+                "NmiDisable_entry": 255,
+                "NmiDisable_after": 255,
+                "Snapshot_reads": 0,
+                "public_or_Restore_consumers": 0,
+                "private_WRAM_writes": 0
+              },
+              {
+                "site": [
+                  3,
+                  48918
+                ],
+                "kind": "NMI",
+                "NmiDisable_entry": 255,
+                "NmiDisable_after": 255,
+                "Snapshot_reads": 0,
+                "public_or_Restore_consumers": 0,
+                "private_WRAM_writes": 0
+              },
+              {
+                "site": [
+                  3,
+                  48920
+                ],
+                "kind": "IRQ",
+                "NmiDisable_entry": 255,
+                "NmiDisable_after": 255,
+                "Snapshot_reads": 0,
+                "public_or_Restore_consumers": 0,
+                "private_WRAM_writes": 0
+              },
+              {
+                "site": [
+                  3,
+                  48920
+                ],
+                "kind": "NMI",
+                "NmiDisable_entry": 255,
+                "NmiDisable_after": 255,
+                "Snapshot_reads": 0,
+                "public_or_Restore_consumers": 0,
+                "private_WRAM_writes": 0
+              }
+            ],
+            "metadata_constructor": 48827,
+            "metadata_D03A_D03B_reads": [
+              [
+                "cold",
+                251,
+                44980,
+                209,
+                4154,
+                false,
+                1
+              ],
+              [
+                "cold",
+                251,
+                44980,
+                209,
+                4155,
+                false,
+                1
+              ]
+            ],
+            "kernel_literal_constructor_calls": [
+              [
+                48568,
+                32
+              ]
+            ],
+            "constructor_not_in_38_service_rows": true,
+            "metadata_contract": "D03A/B is an offline descriptor. Observed reads are cold byte readback only; source HostMain calls BEBB literally. Literal census alone is not a complete indexed/indirect reader proof.",
+            "first_real_BCC4_SaveFrame_completed_before_constructed_HostMain_return": true,
+            "real_SaveFrame_expected_writes": 184,
+            "real_SaveFrame_ctor_return_controls": [
+              {
+                "phase": "cold",
+                "expected_stores": 184,
+                "activation_and_real_snapshot_stores": 184,
+                "activation_snapshot_stores": 0,
+                "real_snapshot_stores": 184,
+                "real_SaveFrame_returns": [
+                  {
+                    "entry_SP": 202,
+                    "stores": 184,
+                    "first_store": [
+                      2,
+                      55829,
+                      556
+                    ],
+                    "after_ctor": true,
+                    "return_PC": 48076,
+                    "return_SP": 204
+                  }
+                ]
+              },
+              {
+                "phase": "post_Fresh_Main",
+                "expected_stores": 184,
+                "activation_and_real_snapshot_stores": 184,
+                "activation_snapshot_stores": 0,
+                "real_snapshot_stores": 184,
+                "real_SaveFrame_returns": [
+                  {
+                    "entry_SP": 196,
+                    "stores": 184,
+                    "first_store": [
+                      2,
+                      55829,
+                      556
+                    ],
+                    "after_ctor": true,
+                    "return_PC": 48076,
+                    "return_SP": 198
+                  }
+                ]
+              },
+              {
+                "phase": "ctor_or_Fresh_ISR",
+                "expected_stores": 184,
+                "activation_and_real_snapshot_stores": 184,
+                "activation_snapshot_stores": 0,
+                "real_snapshot_stores": 184,
+                "real_SaveFrame_returns": [
+                  {
+                    "entry_SP": 202,
+                    "stores": 184,
+                    "first_store": [
+                      2,
+                      55829,
+                      556
+                    ],
+                    "after_ctor": true,
+                    "return_PC": 48076,
+                    "return_SP": 204
+                  }
+                ]
+              },
+              {
+                "phase": "ctor_or_Fresh_ISR",
+                "expected_stores": 184,
+                "activation_and_real_snapshot_stores": 184,
+                "activation_snapshot_stores": 0,
+                "real_snapshot_stores": 184,
+                "real_SaveFrame_returns": [
+                  {
+                    "entry_SP": 202,
+                    "stores": 184,
+                    "first_store": [
+                      2,
+                      55829,
+                      556
+                    ],
+                    "after_ctor": true,
+                    "return_PC": 48076,
+                    "return_SP": 204
+                  }
+                ]
+              },
+              {
+                "phase": "ctor_or_Fresh_ISR",
+                "expected_stores": 184,
+                "activation_and_real_snapshot_stores": 184,
+                "activation_snapshot_stores": 0,
+                "real_snapshot_stores": 184,
+                "real_SaveFrame_returns": [
+                  {
+                    "entry_SP": 202,
+                    "stores": 184,
+                    "first_store": [
+                      2,
+                      55829,
+                      556
+                    ],
+                    "after_ctor": true,
+                    "return_PC": 48076,
+                    "return_SP": 204
+                  }
+                ]
+              },
+              {
+                "phase": "ctor_or_Fresh_ISR",
+                "expected_stores": 184,
+                "activation_and_real_snapshot_stores": 184,
+                "activation_snapshot_stores": 0,
+                "real_snapshot_stores": 184,
+                "real_SaveFrame_returns": [
+                  {
+                    "entry_SP": 202,
+                    "stores": 184,
+                    "first_store": [
+                      2,
+                      55829,
+                      556
+                    ],
+                    "after_ctor": true,
+                    "return_PC": 48076,
+                    "return_SP": 204
+                  }
+                ]
+              }
+            ],
+            "activation_sync_is_not_counted_as_real_SaveFrame": true
+          },
+          "borrowers": {
+            "passed": true,
+            "sound_hero_kind_cases": 74,
+            "sound_NMI_ticks": 148,
+            "gameplay_normal_and_lag_NMIs": 2,
+            "physical_RAM2_writes": 0,
+            "temporary_selected_owners": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              43
+            ],
+            "RAM2_RAM3_mapper_borrows": [
+              [
+                "game_NMI",
+                43,
+                255,
+                58375,
+                20758,
+                3,
+                2
+              ],
+              [
+                "sound_menu",
+                43,
+                255,
+                58375,
+                20758,
+                3,
+                148
+              ],
+              [
+                "sound_menu",
+                1,
+                194,
+                41038,
+                20758,
+                3,
+                8
+              ]
+            ],
+            "scope": "All37 heroes, music/SFX kind, cue index0, two ticks, then stop. Not all tracks/cues or arbitrary audio states."
+          },
+          "pending_NMI": {
+            "passed": true,
+            "cases": 16,
+            "rows": [
+              [
+                0,
+                false,
+                2,
+                2,
+                1807
+              ],
+              [
+                0,
+                false,
+                3,
+                3,
+                1807
+              ],
+              [
+                0,
+                false,
+                2,
+                3,
+                1807
+              ],
+              [
+                0,
+                false,
+                3,
+                2,
+                1807
+              ],
+              [
+                0,
+                true,
+                2,
+                2,
+                743
+              ],
+              [
+                0,
+                true,
+                3,
+                3,
+                743
+              ],
+              [
+                0,
+                true,
+                2,
+                3,
+                743
+              ],
+              [
+                0,
+                true,
+                3,
+                2,
+                743
+              ],
+              [
+                25,
+                false,
+                2,
+                2,
+                2526
+              ],
+              [
+                25,
+                false,
+                3,
+                3,
+                2526
+              ],
+              [
+                25,
+                false,
+                2,
+                3,
+                2526
+              ],
+              [
+                25,
+                false,
+                3,
+                2,
+                2526
+              ],
+              [
+                25,
+                true,
+                2,
+                2,
+                1477
+              ],
+              [
+                25,
+                true,
+                3,
+                3,
+                1477
+              ],
+              [
+                25,
+                true,
+                2,
+                3,
+                1477
+              ],
+              [
+                25,
+                true,
+                3,
+                2,
+                1477
+              ]
+            ],
+            "physical_RAM2_writes": 0,
+            "scope": "Directed previous25 full-retirement and software/hardware C-map gaps; no whole-Main continuation claim."
+          },
+          "foreign_transition": {
+            "passed": true,
+            "directed_foreign_owner": 37,
+            "low_state_writes": 4488,
+            "all_after_Sonic_header_invalidation": true,
+            "Sonic_reload_zeroes_both_domains": true,
+            "scope": "Actual current C1:B013 forced-blank scene path; not controller-driven menu switching or every foreign loader."
+          }
+        },
+        "candidate": {
+          "bindings": {
+            "ROM_SHA256": "d7371ba942f568db52703f04efe8306fc08401dea5dd23f0c506df5c07af4510",
+            "kernel_SHA256": "7a996073af54dcaf88eabd3f8c279210c8ca91519a6bab7e95602c9a26db8761",
+            "complete13_page_packet_SHA256": "98167db2c5b20c06ad40826f9f845b0b7ce9b8c2d314a49ae7a33ff235d722fb",
+            "cookie": "a72b0198167db2c5b20c06ad40826f9f",
+            "linked_symbol_tables_SHA256": "10174c5f91d8c806e6ceac86eccecea5c964a307ea6cc817fe0019b083cadd69",
+            "source_SHA256": {
+              "tools/audit/check_shared_sonic44_lifecycle_1202.py": "8625b13d5b0e675b8275d0ad5443c1e44ac6b5468da414a2775dda9e924d7fa6",
+              "tools/audit/check_shared_callback_joint_1130.py": "a20f0ba4ab8a1a8b395fbc077591e96142597a3f2131b68999cce4e261c6fd91",
+              "tools/audit/check_mike_draw_return_1130.py": "f717658429b74e9efe52d434640134f3fb2549ac6f164ccfe44652849b08919b",
+              "tools/audit/profile_current_cpu_pages_1130.py": "2d39d18631471696fa7cdd6472ac4aaf94e82af9ebddc4cf77f8d1356c03a963",
+              "tools/audit/check_hogan_current_bounded_v1.py": "3e74e69f50c19e07ba022861c0b0ecb2c590b470c6677f07f172a0ee4ceb2422",
+              "tools/audit/audit_bub_menu_frontend_1102_v1.py": "6e83ff0caf6dab9088eb2936fddea78eccc78ba3fb8ca0a1d6ab3f3861f35304",
+              "tools/audit/check_shared_header_pair_1130.py": "d4462a3e3b5210ce18bb7c3ea3b2a29b26cfd88fb4c4519a20a1724d05973278",
+              "tools/audit/compose_sonic_original_motion_1122.py": "88d658ab8e08cf8202bb15ec1838cd996bbbfd317f9b992d272a640697233214",
+              "tools/audit/arthur_cache_host_controls_v1.py": "5aae51f8142f0c385ff51304a8f5fa05de1828ff6cecf77035db61b994bdfd55",
+              "tools/reference/sonic_shared_audio_1110.s": "7f90dacb40743a5d5db9183fca7da71469d821fe2f12dd3cc674a73f4d1e3333",
+              "tools/audit/check_sonic_shared_audio_1110.py": "b6a60217f191787a3d28a6c0477bcf90ecf9a2e9d5dce2f6ebd79b99145bc086",
+              "tools/reference/sonic_sms_compact_cold_worker_1110.py": "9be550fe16764fd0eeef3f429d453883fc26edf1d8f4710423eebc8d04939bd2",
+              "tools/audit/compose_shared_nmi_admission_1130.py": "6ff87ff5ed51a1c0b14ab34d1bac307c079ea8b0e25237709fe6fec3c1834834",
+              "tools/audit/inspect_shared_header_pair_1130.py": "73db7a73f0812ec152b2f77b88f08bf150a4952ad8c37e304710a653d2e751ab",
+              "tools/reference/sonic_public_admission_1110.s": "90f4fb8d341aaae8af0b9d0252271dea4a40e7b8d33558b92f87fc6bc72da607",
+              "tools/reference/sonic_sms_native_host_services_1110.py": "5aa1f018d1628fd9703cf7eec964a8c4c99c7db0e70e50423f4be783b3401d90",
+              "tools/reference/sonic_sms_native_frame_bridge_1110.py": "4fbb240d75f90f66e7c4e968930913bda72097655234469dd0fe6c297e5cbcce",
+              "tools/reference/wwf_roster_native_support_v1.s": "a93d63ec85fc1e05605a73cd8de8f85db02d33b6a9ef8d025270ed67ec16e5a0",
+              "tools/reference/wwf_first_hogan_owner_v2.s": "a1ae07bdb41d0b038256b1cdbea83576df77be5c8716151af536b9c9e0897b55",
+              "tools/reference/contra_force_loader_checkpoint_v1.s": "1c07823764509f4b4da8d6d68fdd3c58ba7c59f73100c8567f0b7b83ef29b2d6",
+              "tools/audit/arthur_cache_loader.s": "511628d4cac6050de3c71097a1791289e5b660f6c2b16495e0cd8e91213a8373",
+              "tools/audit/quickman_wram_loader_v4.s": "a64d95601bc70deb6e5d6e2fd6d08a70f426804485404ca5e0dfbd640685db0f",
+              "tools/audit/ff_wram_loader_v3.s": "04d9c4fbefcde81373392f22824ace0b8414e35401cf21b3944954d9e6ca20c1",
+              "src/reset.s": "e108562a322dfe93c95caec209dd44329bee5ecedc6bd08083f80497f05172f5",
+              "src/sound_test.s": "9ddf8dc1b1fb29cbc4a0ccf5e5643775979192b4d667e40a1cfaee1e96d5d7d3",
+              "src/roster_audio.s": "1788caf9e2e8c00475456febd6c1ebd75ca4ff5b22e22c7b1da9e9502544b9f5",
+              "tools/audit/compose_shared_sonic_snapshot_activation_1202.py": "8ea995c89741933b20e3e2b1db7f0c418b1cf00d6f11389428e3805bc7f9e711",
+              "tools/audit/verify_native_relocation.py": "1bab7154bc2e5468e827087d14030a7e30c4d3676db5e775ef15de4d0c34ce11",
+              "C:/Users/kando/AppData/Local/Programs/Python/Python314/Lib/site-packages/py65/devices/mpu6502.py": "15d93835b4f279b702270d9a0b417938291347ec57cc12d9e0307cd344d381fe"
+            },
+            "source_contracts": [
+              "tools/reference/sonic_public_admission_1110.s",
+              "tools/reference/sonic_sms_native_host_services_1110.py",
+              "tools/reference/sonic_sms_native_frame_bridge_1110.py",
+              "tools/reference/wwf_roster_native_support_v1.s",
+              "tools/reference/wwf_first_hogan_owner_v2.s",
+              "tools/reference/contra_force_loader_checkpoint_v1.s",
+              "tools/audit/arthur_cache_loader.s",
+              "tools/audit/quickman_wram_loader_v4.s",
+              "tools/audit/ff_wram_loader_v3.s",
+              "src/reset.s",
+              "src/sound_test.s",
+              "src/roster_audio.s"
+            ],
+            "foreign_writer_gate_contract": "Selected43 public C1 admits only the Sonic full-cookie services; native D7 rejects43. Foreign motor ownership and invalidate-before-overwrite are required. Source references document CF/WF/Arthur/Quick/FF gates; this helper independently executes the common-owner foreign transition only."
+          },
+          "lifecycle": {
+            "passed": true,
+            "cold_HostMain_returns": 4,
+            "cold_constructed_returns": [
+              {
+                "entry_Ready": 0,
+                "entry_HaveEpoch": 0,
+                "stop": [
+                  366,
+                  212
+                ],
+                "constructed": true,
+                "snapshot_stores": 326,
+                "real_save_pending": null,
+                "real_save_returns": [
+                  {
+                    "entry_SP": 202,
+                    "stores": 142,
+                    "first_store": [
+                      2,
+                      55829,
+                      533
+                    ],
+                    "after_ctor": true,
+                    "return_PC": 48076,
+                    "return_SP": 204
+                  }
+                ],
+                "real_proof_recorded": true,
+                "AXYP_SP_PC": [
+                  128,
+                  0,
+                  0,
+                  51,
+                  212,
+                  366
+                ],
+                "first_snapshot_any": [
+                  3,
+                  48331
+                ]
+              }
+            ],
+            "Fresh_then_Main_return": {
+              "entry_Ready": 0,
+              "entry_HaveEpoch": 0,
+              "stop": [
+                366,
+                206
+              ],
+              "constructed": true,
+              "snapshot_stores": 326,
+              "real_save_pending": null,
+              "real_save_returns": [
+                {
+                  "entry_SP": 196,
+                  "stores": 142,
+                  "first_store": [
+                    2,
+                    55829,
+                    533
+                  ],
+                  "after_ctor": true,
+                  "return_PC": 48076,
+                  "return_SP": 198
+                }
+              ],
+              "real_proof_recorded": true,
+              "AXYP_SP_PC": [
+                128,
+                0,
+                0,
+                51,
+                206,
+                366
+              ],
+              "first_snapshot_any": [
+                3,
+                48331
+              ]
+            },
+            "valid_header_Fresh_transient": [
+              [
+                "Fresh",
+                2,
+                54671,
+                281,
+                0,
+                0,
+                1,
+                true
+              ]
+            ],
+            "Ready_contract": "Ready0 implies HaveEpoch0 at genuine HostMain entry/Fresh return; adjacent Fresh stores have a non-consumed transient.",
+            "ISR_cuts": [
+              {
+                "site": [
+                  2,
+                  54671
+                ],
+                "kind": "IRQ",
+                "NmiDisable_entry": 0,
+                "NmiDisable_after": 0,
+                "Snapshot_reads": 0,
+                "public_or_Restore_consumers": 0,
+                "private_WRAM_writes": 0
+              },
+              {
+                "site": [
+                  2,
+                  54671
+                ],
+                "kind": "NMI",
+                "NmiDisable_entry": 0,
+                "NmiDisable_after": 255,
+                "Snapshot_reads": 0,
+                "public_or_Restore_consumers": 0,
+                "private_WRAM_writes": 0
+              },
+              {
+                "site": [
+                  3,
+                  48918
+                ],
+                "kind": "IRQ",
+                "NmiDisable_entry": 255,
+                "NmiDisable_after": 255,
+                "Snapshot_reads": 0,
+                "public_or_Restore_consumers": 0,
+                "private_WRAM_writes": 0
+              },
+              {
+                "site": [
+                  3,
+                  48918
+                ],
+                "kind": "NMI",
+                "NmiDisable_entry": 255,
+                "NmiDisable_after": 255,
+                "Snapshot_reads": 0,
+                "public_or_Restore_consumers": 0,
+                "private_WRAM_writes": 0
+              },
+              {
+                "site": [
+                  3,
+                  48920
+                ],
+                "kind": "IRQ",
+                "NmiDisable_entry": 255,
+                "NmiDisable_after": 255,
+                "Snapshot_reads": 0,
+                "public_or_Restore_consumers": 0,
+                "private_WRAM_writes": 0
+              },
+              {
+                "site": [
+                  3,
+                  48920
+                ],
+                "kind": "NMI",
+                "NmiDisable_entry": 255,
+                "NmiDisable_after": 255,
+                "Snapshot_reads": 0,
+                "public_or_Restore_consumers": 0,
+                "private_WRAM_writes": 0
+              }
+            ],
+            "metadata_constructor": 48827,
+            "metadata_D03A_D03B_reads": [
+              [
+                "cold",
+                251,
+                44980,
+                209,
+                4154,
+                false,
+                1
+              ],
+              [
+                "cold",
+                251,
+                44980,
+                209,
+                4155,
+                false,
+                1
+              ]
+            ],
+            "kernel_literal_constructor_calls": [
+              [
+                48568,
+                32
+              ]
+            ],
+            "constructor_not_in_38_service_rows": true,
+            "metadata_contract": "D03A/B is an offline descriptor. Observed reads are cold byte readback only; source HostMain calls BEBB literally. Literal census alone is not a complete indexed/indirect reader proof.",
+            "first_real_BCC4_SaveFrame_completed_before_constructed_HostMain_return": true,
+            "real_SaveFrame_expected_writes": 142,
+            "real_SaveFrame_ctor_return_controls": [
+              {
+                "phase": "cold",
+                "expected_stores": 142,
+                "activation_and_real_snapshot_stores": 326,
+                "activation_snapshot_stores": 184,
+                "real_snapshot_stores": 142,
+                "real_SaveFrame_returns": [
+                  {
+                    "entry_SP": 202,
+                    "stores": 142,
+                    "first_store": [
+                      2,
+                      55829,
+                      533
+                    ],
+                    "after_ctor": true,
+                    "return_PC": 48076,
+                    "return_SP": 204
+                  }
+                ]
+              },
+              {
+                "phase": "post_Fresh_Main",
+                "expected_stores": 142,
+                "activation_and_real_snapshot_stores": 326,
+                "activation_snapshot_stores": 184,
+                "real_snapshot_stores": 142,
+                "real_SaveFrame_returns": [
+                  {
+                    "entry_SP": 196,
+                    "stores": 142,
+                    "first_store": [
+                      2,
+                      55829,
+                      533
+                    ],
+                    "after_ctor": true,
+                    "return_PC": 48076,
+                    "return_SP": 198
+                  }
+                ]
+              },
+              {
+                "phase": "ctor_or_Fresh_ISR",
+                "expected_stores": 142,
+                "activation_and_real_snapshot_stores": 326,
+                "activation_snapshot_stores": 184,
+                "real_snapshot_stores": 142,
+                "real_SaveFrame_returns": [
+                  {
+                    "entry_SP": 202,
+                    "stores": 142,
+                    "first_store": [
+                      2,
+                      55829,
+                      533
+                    ],
+                    "after_ctor": true,
+                    "return_PC": 48076,
+                    "return_SP": 204
+                  }
+                ]
+              },
+              {
+                "phase": "ctor_or_Fresh_ISR",
+                "expected_stores": 142,
+                "activation_and_real_snapshot_stores": 326,
+                "activation_snapshot_stores": 184,
+                "real_snapshot_stores": 142,
+                "real_SaveFrame_returns": [
+                  {
+                    "entry_SP": 202,
+                    "stores": 142,
+                    "first_store": [
+                      2,
+                      55829,
+                      533
+                    ],
+                    "after_ctor": true,
+                    "return_PC": 48076,
+                    "return_SP": 204
+                  }
+                ]
+              },
+              {
+                "phase": "ctor_or_Fresh_ISR",
+                "expected_stores": 142,
+                "activation_and_real_snapshot_stores": 326,
+                "activation_snapshot_stores": 184,
+                "real_snapshot_stores": 142,
+                "real_SaveFrame_returns": [
+                  {
+                    "entry_SP": 202,
+                    "stores": 142,
+                    "first_store": [
+                      2,
+                      55829,
+                      533
+                    ],
+                    "after_ctor": true,
+                    "return_PC": 48076,
+                    "return_SP": 204
+                  }
+                ]
+              },
+              {
+                "phase": "ctor_or_Fresh_ISR",
+                "expected_stores": 142,
+                "activation_and_real_snapshot_stores": 326,
+                "activation_snapshot_stores": 184,
+                "real_snapshot_stores": 142,
+                "real_SaveFrame_returns": [
+                  {
+                    "entry_SP": 202,
+                    "stores": 142,
+                    "first_store": [
+                      2,
+                      55829,
+                      533
+                    ],
+                    "after_ctor": true,
+                    "return_PC": 48076,
+                    "return_SP": 204
+                  }
+                ]
+              }
+            ],
+            "activation_sync_is_not_counted_as_real_SaveFrame": true
+          },
+          "borrowers": {
+            "passed": true,
+            "sound_hero_kind_cases": 74,
+            "sound_NMI_ticks": 148,
+            "gameplay_normal_and_lag_NMIs": 2,
+            "physical_RAM2_writes": 0,
+            "temporary_selected_owners": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              43
+            ],
+            "RAM2_RAM3_mapper_borrows": [
+              [
+                "game_NMI",
+                43,
+                255,
+                58375,
+                20758,
+                3,
+                2
+              ],
+              [
+                "sound_menu",
+                43,
+                255,
+                58375,
+                20758,
+                3,
+                148
+              ],
+              [
+                "sound_menu",
+                1,
+                194,
+                41038,
+                20758,
+                3,
+                8
+              ]
+            ],
+            "scope": "All37 heroes, music/SFX kind, cue index0, two ticks, then stop. Not all tracks/cues or arbitrary audio states."
+          },
+          "pending_NMI": {
+            "passed": true,
+            "cases": 16,
+            "rows": [
+              [
+                0,
+                false,
+                2,
+                2,
+                1807
+              ],
+              [
+                0,
+                false,
+                3,
+                3,
+                1807
+              ],
+              [
+                0,
+                false,
+                2,
+                3,
+                1807
+              ],
+              [
+                0,
+                false,
+                3,
+                2,
+                1807
+              ],
+              [
+                0,
+                true,
+                2,
+                2,
+                743
+              ],
+              [
+                0,
+                true,
+                3,
+                3,
+                743
+              ],
+              [
+                0,
+                true,
+                2,
+                3,
+                743
+              ],
+              [
+                0,
+                true,
+                3,
+                2,
+                743
+              ],
+              [
+                25,
+                false,
+                2,
+                2,
+                2526
+              ],
+              [
+                25,
+                false,
+                3,
+                3,
+                2526
+              ],
+              [
+                25,
+                false,
+                2,
+                3,
+                2526
+              ],
+              [
+                25,
+                false,
+                3,
+                2,
+                2526
+              ],
+              [
+                25,
+                true,
+                2,
+                2,
+                1477
+              ],
+              [
+                25,
+                true,
+                3,
+                3,
+                1477
+              ],
+              [
+                25,
+                true,
+                2,
+                3,
+                1477
+              ],
+              [
+                25,
+                true,
+                3,
+                2,
+                1477
+              ]
+            ],
+            "physical_RAM2_writes": 0,
+            "scope": "Directed previous25 full-retirement and software/hardware C-map gaps; no whole-Main continuation claim."
+          },
+          "foreign_transition": {
+            "passed": true,
+            "directed_foreign_owner": 37,
+            "low_state_writes": 4488,
+            "all_after_Sonic_header_invalidation": true,
+            "Sonic_reload_zeroes_both_domains": true,
+            "scope": "Actual current C1:B013 forced-blank scene path; not controller-driven menu switching or every foreign loader."
+          }
+        }
+      },
+      "strict_unknown_and_KIL_guard": true,
+      "stage_reuse": {
+        "previous_receipt_SHA256": "c0c4e245175936a9e2ffe8dd4fe5ea42b378eebe3ccc825c25f199e15db2477c",
+        "previous_checker_SHA256": "c596f506f1df65be3e11fb20ea384b8ac1ea3dbffabc4d2b7af17b5300011105",
+        "reused_stages": [
+          "borrowers",
+          "pending_NMI",
+          "foreign_transition"
+        ],
+        "exact_original_function_class_and_top_level_AST": true,
+        "no_new_top_level_dependency_rebinding": true,
+        "all_other_dependencies_exact": true,
+        "original_AST_SHA256": {
+          "top:1": "356e6775028bc09e699d8b986887aaebc5e3e8e414a507fe911e3ba7da1264d9",
+          "top:2": "f0f8efc58da939cb5ff4e4496324f7833df197bbf0cff9bb8f65df2f530254f9",
+          "top:3": "a510406c1fa6f159ec004f4ead0d836747696bf4154e0a5daee8abdfbd9829f0",
+          "top:4": "0a2048ef5f409122b51c2989c97dd4e292aec84722c92d07265e85bb16aea7b8",
+          "top:5": "211ee42757705c7e350e70e36b762987a737f5e9c268f2a343e2dbfcb8fbea75",
+          "top:6": "59051b17634cdcb5a576ceb58fdc0a4e5652ed3b60d66667e92ddefd931abeca",
+          "top:7": "f7252e3c1dbe1d5edf1f34c020a58a05b55f706b2c1d9479eae91f9a9d4be275",
+          "top:8": "4337bb2ad9c9b8e6d80fa1b5afcef1e5d4531beaa533830f57d17fa8c1fbfed0",
+          "top:9": "a625653a6e7d06922417f5350035cd4bafc2d1fa69d78566f6e2cd3ec2818878",
+          "top:10": "8502e989877a1a7a83ef0e69679e74a48e6ecb04310832b736c70a51912be7e9",
+          "top:11": "7979384da6fdff989222ee695a5e9fa9a43329b7d86d2b61b5aee5c0ac1bc3be",
+          "top:12": "2115dab317b462cd99b00ea45a0a06aaeb074c775dd5153e2d5ba2dc7417ca7a",
+          "top:13": "1cc64b06c6930514c9b22e39fe02821b6448afa4baead29e89a82355ddb9c4e8",
+          "top:14": "e9e513810c17f54fb9509f3fdd3003b21678e1763f3e4e5e896c20e5ca85374d",
+          "top:15": "aadd0be130352db0b8bf9f139276238ad9c1f9045380a2a3720366c9a5a8e4fd",
+          "top:16": "eb67b86d8336566540b409ba0c32fef8180787e1035c7c48620cda0a25220996",
+          "top:17": "54984a8c5ee3afca40c43588fccd6a196361c5bd0f3a143eae021f3097225f2c",
+          "top:18": "911beb304bb9d3dd5ef1161386592714b62f2ef43e1152487f357d60c04cd08b",
+          "top:19": "18109d023098274fd61968359f50b6ea8f1c191efbbf1917b9e6fc9bcd738597",
+          "top:20": "fe136c5e1971317ee7cf0ded89fdeafeb0801cb5d4a37cf43b6f5c7ca4d97c25",
+          "top:21": "be45b82b6d2dd2bb0f635f259faf1231c6c4af57d8d37447a8df65fb0cbe9108",
+          "top:22": "bf19f6fe528f8469c7810d332f89b3a581ef355657088e485d96e170eb176001",
+          "top:23": "c7bf457262f09aea41433ce9325b209a1b494dc2ec726f271257ca8223d1926a",
+          "definition:digest": "21d8a89596629f71df9d71b206509064d2c15dbd466f68c9f628eeb312d0232b",
+          "definition:point": "361993223a114dec7c858559ef2a6a4ef7f697fb10a487f3021a9f1368402ad5",
+          "definition:valid": "f636474e40c19f4533f083d20c6d97e33b57c2a2f20305c70bd4d2d6c7334750",
+          "definition:invariant": "9a39f7657027227776723f29d1005371c47c17da634cda0a6a02565361d358ba",
+          "definition:ProbeBus": "601223fa22c93b9ff734d89b0ec38dd9932cfcf9fadb94a2fddacedeee9325e6",
+          "definition:ProbeCPU": "2ca0d10da84526f7e1bf3c35baf8ce3503581627cc3c79df8e85f4185f4311f1",
+          "definition:context": "f31eb61a6aadb55a3b9158a68287895039d8049f00d04114d2b5757e680d131c",
+          "definition:run": "7fe7691a47b1ddd711c5fd8ea2ba9a12ca09fe765942b2404e39126602b10b2d",
+          "definition:call": "9fc2f44697fe6366d628b8e7f0cb434f96359f90613ca39d1439d7016bd7859f",
+          "definition:public": "059f43d446c52ad855dc83ba10d0ae9a5888aa2baf45288f387544cf5c903486",
+          "definition:nmi": "5fa78e1a659432cc5058b714d688c02105bde9c03dc5ec33a06260d0dd982507",
+          "definition:borrowers": "cad2b18b9beb9e486628d90bac1d23d811e7339a4c7a5e05dcd5f0976ea3f725",
+          "definition:pending_nmi": "73d30d5f362ca0b1297ae644d6c85709adf791455938c759423a763d77d451b8",
+          "definition:lifecycle": "970ccd07a482f1387f169a9a5fc2d352672269fedb8621a26f782bd2e5bc57aa",
+          "definition:foreign_transition": "766e0d4363916583ab2402abd0f25d7c3571d64aaa53b8455ce98d343538bad7",
+          "definition:bindings": "176ca5ebffd0694a7694c5b2bbe3216f0f484287b7fa5bb3a359896015410655"
+        }
+      },
+      "qualified_complete_writer_invariant": false,
+      "unclosed_edges": [
+        "Combine with the component packet indexed/indirect writer closure and independent constructor/extent ingress review.",
+        "Literal constructor census and observed metadata reads alone do not prove every possible indexed/indirect reader.",
+        "Foreign loader contracts are source-bound references; only the common-owner transition is independently executed here.",
+        "Sound coverage is cue0/two ticks per hero/kind; no all-cue or arbitrary audio-state extrapolation.",
+        "Detached/internal entries and corrupted pointer/SMC states are outside the real public ownership contract."
+      ]
+    },
+    "packet_writers": {
+      "passed": true,
+      "parent_SHA256": "84cf6c64c37f79eb5e08900e10470b5aaa411f1c4df5e50af0ba7f29a7bad2de",
+      "candidate_SHA256": "d7371ba942f568db52703f04efe8306fc08401dea5dd23f0c506df5c07af4510",
+      "omitted_offsets": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127
+      ],
+      "writer_domains": [
+        {
+          "image": "parent",
+          "domain": "Live44",
+          "pc": 42628,
+          "base": 49265,
+          "indices": [
+            0,
+            3
+          ],
+          "touched_omitted": 0,
+          "role": "bounded outside Live44"
+        },
+        {
+          "image": "parent",
+          "domain": "Live44",
+          "pc": 42636,
+          "base": 49266,
+          "indices": [
+            0,
+            3
+          ],
+          "touched_omitted": 0,
+          "role": "bounded outside Live44"
+        },
+        {
+          "image": "parent",
+          "domain": "Live44",
+          "pc": 42712,
+          "base": 49184,
+          "indices": [
+            0,
+            64
+          ],
+          "touched_omitted": 0,
+          "role": "bounded outside Live44"
+        },
+        {
+          "image": "parent",
+          "domain": "Live44",
+          "pc": 42721,
+          "base": 49185,
+          "indices": [
+            0,
+            64
+          ],
+          "touched_omitted": 0,
+          "role": "bounded outside Live44"
+        },
+        {
+          "image": "parent",
+          "domain": "Live44",
+          "pc": 42730,
+          "base": 49186,
+          "indices": [
+            0,
+            64
+          ],
+          "touched_omitted": 0,
+          "role": "bounded outside Live44"
+        },
+        {
+          "image": "parent",
+          "domain": "Live44",
+          "pc": 47955,
+          "base": 49265,
+          "indices": [
+            0,
+            3
+          ],
+          "touched_omitted": 0,
+          "role": "bounded outside Live44"
+        },
+        {
+          "image": "parent",
+          "domain": "Live44",
+          "pc": 47961,
+          "base": 49266,
+          "indices": [
+            0,
+            3
+          ],
+          "touched_omitted": 0,
+          "role": "bounded outside Live44"
+        },
+        {
+          "image": "parent",
+          "domain": "Live44",
+          "pc": 48360,
+          "base": 49152,
+          "indices": [
+            0,
+            179
+          ],
+          "touched_omitted": 44,
+          "role": "equality-preserving RestoreFrame"
+        },
+        {
+          "image": "parent",
+          "domain": "Live44",
+          "pc": 48441,
+          "base": 49264,
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "touched_omitted": 0,
+          "role": "bounded outside Live44"
+        },
+        {
+          "image": "parent",
+          "domain": "Live44",
+          "pc": 54999,
+          "base": 49184,
+          "indices": [
+            0,
+            1,
+            2
+          ],
+          "touched_omitted": 0,
+          "role": "bounded outside Live44"
+        },
+        {
+          "image": "parent",
+          "domain": "Live44",
+          "pc": 55005,
+          "base": 49248,
+          "indices": [
+            0,
+            1,
+            2
+          ],
+          "touched_omitted": 0,
+          "role": "bounded outside Live44"
+        },
+        {
+          "image": "parent",
+          "domain": "Snapshot44",
+          "pc": 46490,
+          "base": 49412,
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "touched_omitted": 0,
+          "role": "PointRead clear17..0 outside snapshot"
+        },
+        {
+          "image": "parent",
+          "domain": "Snapshot44",
+          "pc": 48329,
+          "base": 49664,
+          "indices": [],
+          "touched_omitted": 0,
+          "role": "unreachable old loop residue; Ingress proves no entry"
+        },
+        {
+          "image": "parent",
+          "domain": "Snapshot44",
+          "pc": 55829,
+          "base": 49664,
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44
+          ],
+          "touched_omitted": 33,
+          "role": "old full180 snapshot"
+        },
+        {
+          "image": "parent",
+          "domain": "Snapshot44",
+          "pc": 55835,
+          "base": 49709,
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44
+          ],
+          "touched_omitted": 3,
+          "role": "old full180 snapshot"
+        },
+        {
+          "image": "parent",
+          "domain": "Snapshot44",
+          "pc": 55841,
+          "base": 49754,
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44
+          ],
+          "touched_omitted": 8,
+          "role": "old full180 snapshot"
+        },
+        {
+          "image": "candidate",
+          "domain": "Live44",
+          "pc": 42628,
+          "base": 49265,
+          "indices": [
+            0,
+            3
+          ],
+          "touched_omitted": 0,
+          "role": "bounded outside Live44"
+        },
+        {
+          "image": "candidate",
+          "domain": "Live44",
+          "pc": 42636,
+          "base": 49266,
+          "indices": [
+            0,
+            3
+          ],
+          "touched_omitted": 0,
+          "role": "bounded outside Live44"
+        },
+        {
+          "image": "candidate",
+          "domain": "Live44",
+          "pc": 42712,
+          "base": 49184,
+          "indices": [
+            0,
+            64
+          ],
+          "touched_omitted": 0,
+          "role": "bounded outside Live44"
+        },
+        {
+          "image": "candidate",
+          "domain": "Live44",
+          "pc": 42721,
+          "base": 49185,
+          "indices": [
+            0,
+            64
+          ],
+          "touched_omitted": 0,
+          "role": "bounded outside Live44"
+        },
+        {
+          "image": "candidate",
+          "domain": "Live44",
+          "pc": 42730,
+          "base": 49186,
+          "indices": [
+            0,
+            64
+          ],
+          "touched_omitted": 0,
+          "role": "bounded outside Live44"
+        },
+        {
+          "image": "candidate",
+          "domain": "Live44",
+          "pc": 47955,
+          "base": 49265,
+          "indices": [
+            0,
+            3
+          ],
+          "touched_omitted": 0,
+          "role": "bounded outside Live44"
+        },
+        {
+          "image": "candidate",
+          "domain": "Live44",
+          "pc": 47961,
+          "base": 49266,
+          "indices": [
+            0,
+            3
+          ],
+          "touched_omitted": 0,
+          "role": "bounded outside Live44"
+        },
+        {
+          "image": "candidate",
+          "domain": "Live44",
+          "pc": 48360,
+          "base": 49152,
+          "indices": [
+            0,
+            179
+          ],
+          "touched_omitted": 44,
+          "role": "equality-preserving RestoreFrame"
+        },
+        {
+          "image": "candidate",
+          "domain": "Live44",
+          "pc": 48441,
+          "base": 49264,
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "touched_omitted": 0,
+          "role": "bounded outside Live44"
+        },
+        {
+          "image": "candidate",
+          "domain": "Live44",
+          "pc": 54999,
+          "base": 49184,
+          "indices": [
+            0,
+            1,
+            2
+          ],
+          "touched_omitted": 0,
+          "role": "bounded outside Live44"
+        },
+        {
+          "image": "candidate",
+          "domain": "Live44",
+          "pc": 55005,
+          "base": 49248,
+          "indices": [
+            0,
+            1,
+            2
+          ],
+          "touched_omitted": 0,
+          "role": "bounded outside Live44"
+        },
+        {
+          "image": "candidate",
+          "domain": "Snapshot44",
+          "pc": 46490,
+          "base": 49412,
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "touched_omitted": 0,
+          "role": "PointRead clear17..0 outside snapshot"
+        },
+        {
+          "image": "candidate",
+          "domain": "Snapshot44",
+          "pc": 48331,
+          "base": 49664,
+          "indices": [
+            0,
+            179
+          ],
+          "touched_omitted": 44,
+          "role": "activation-only complete synchronization"
+        },
+        {
+          "image": "candidate",
+          "domain": "Snapshot44",
+          "pc": 55829,
+          "base": 49680,
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "touched_omitted": 0,
+          "role": "partial snapshot outside omitted bytes"
+        },
+        {
+          "image": "candidate",
+          "domain": "Snapshot44",
+          "pc": 55835,
+          "base": 49696,
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "touched_omitted": 0,
+          "role": "partial snapshot outside omitted bytes"
+        },
+        {
+          "image": "candidate",
+          "domain": "Snapshot44",
+          "pc": 55949,
+          "base": 49712,
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ],
+          "touched_omitted": 0,
+          "role": "partial snapshot outside omitted bytes"
+        },
+        {
+          "image": "candidate",
+          "domain": "Snapshot44",
+          "pc": 55955,
+          "base": 49736,
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ],
+          "touched_omitted": 0,
+          "role": "partial snapshot outside omitted bytes"
+        },
+        {
+          "image": "candidate",
+          "domain": "Snapshot44",
+          "pc": 55961,
+          "base": 49760,
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ],
+          "touched_omitted": 0,
+          "role": "partial snapshot outside omitted bytes"
+        }
+      ],
+      "core_contact_bounds": {
+        "all_state_operand_sites": 634,
+        "distinct_state_bytes": 99,
+        "last_state_byte": 49331,
+        "indexed_sites": [
+          {
+            "pc": 42490,
+            "op": "LDA",
+            "mode": "aby",
+            "base": 49265,
+            "indices": [
+              0,
+              3
+            ]
+          },
+          {
+            "pc": 42499,
+            "op": "LDA",
+            "mode": "aby",
+            "base": 49266,
+            "indices": [
+              0,
+              3
+            ]
+          },
+          {
+            "pc": 42628,
+            "op": "STA",
+            "mode": "aby",
+            "base": 49265,
+            "indices": [
+              0,
+              3
+            ]
+          },
+          {
+            "pc": 42636,
+            "op": "STA",
+            "mode": "aby",
+            "base": 49266,
+            "indices": [
+              0,
+              3
+            ]
+          },
+          {
+            "pc": 42706,
+            "op": "LDA",
+            "mode": "abx",
+            "base": 49184,
+            "indices": [
+              0,
+              64
+            ]
+          },
+          {
+            "pc": 42712,
+            "op": "STA",
+            "mode": "abx",
+            "base": 49184,
+            "indices": [
+              0,
+              64
+            ]
+          },
+          {
+            "pc": 42715,
+            "op": "LDA",
+            "mode": "abx",
+            "base": 49185,
+            "indices": [
+              0,
+              64
+            ]
+          },
+          {
+            "pc": 42721,
+            "op": "STA",
+            "mode": "abx",
+            "base": 49185,
+            "indices": [
+              0,
+              64
+            ]
+          },
+          {
+            "pc": 42724,
+            "op": "LDA",
+            "mode": "abx",
+            "base": 49186,
+            "indices": [
+              0,
+              64
+            ]
+          },
+          {
+            "pc": 42730,
+            "op": "STA",
+            "mode": "abx",
+            "base": 49186,
+            "indices": [
+              0,
+              64
+            ]
+          }
+        ],
+        "proposed_unused_context_half_open": [
+          49332,
+          49340
+        ],
+        "valid_source_pointer_domains": "carrier shape/animation tables and source fixtureC800..D7FF only",
+        "no_host_ZP": true,
+        "no_lifetime_grant": true
+      },
+      "indexed_WPositionIndex_values": [
+        0,
+        3
+      ],
+      "actual_indirect_packet_store": [
+        53872,
+        3
+      ],
+      "indirect_raw_patterns": [
+        [
+          "kernel",
+          42494,
+          129
+        ],
+        [
+          "kernel",
+          42626,
+          129
+        ],
+        [
+          "kernel",
+          42965,
+          129
+        ],
+        [
+          "kernel",
+          42976,
+          129
+        ],
+        [
+          "kernel",
+          43010,
+          129
+        ],
+        [
+          "kernel",
+          43026,
+          129
+        ],
+        [
+          "kernel",
+          44946,
+          145
+        ],
+        [
+          "kernel",
+          45099,
+          145
+        ],
+        [
+          "kernel",
+          45104,
+          145
+        ],
+        [
+          "kernel",
+          45138,
+          145
+        ],
+        [
+          "kernel",
+          45143,
+          145
+        ],
+        [
+          "kernel",
+          46199,
+          129
+        ],
+        [
+          "kernel",
+          47231,
+          129
+        ],
+        [
+          "kernel",
+          48588,
+          129
+        ],
+        [
+          "metadata",
+          53872,
+          145
+        ]
+      ],
+      "indirect_cold_destination_half_open": [
+        [
+          40960,
+          49120
+        ],
+        [
+          54272,
+          56320
+        ]
+      ],
+      "indirect_cold_entry_ABI": "C=WRAM2,A=WRAM3,forcedblank/SEI,headers invalid. Therefore A000 code writes target RAM3 and D400..DBFF writes RAM2 offsets1400..1BFF; neither Live44 nor Snapshot44/Ready/HaveEpoch.",
+      "Ready_literal_writers": [
+        {
+          "pc": 48915,
+          "value": 1,
+          "role": "constructor"
+        },
+        {
+          "pc": 54671,
+          "value": 0,
+          "role": "Fresh"
+        }
+      ],
+      "HaveEpoch_literal_writers": [
+        {
+          "pc": 48494,
+          "value": 0
+        },
+        {
+          "pc": 48514,
+          "value": 0
+        },
+        {
+          "pc": 48531,
+          "value": 0
+        },
+        {
+          "pc": 48592,
+          "value": 1
+        },
+        {
+          "pc": 48980,
+          "value": 0
+        }
+      ],
+      "Fresh_contract": "BD69 JMPD58A; RingClear thenLDA0/STAReady0/JMPBD6E; STAHaveEpoch0 beforeSEC/RTS. Ready0/Have1 may be transient insideFresh; no HostMain ISR reentry is assumed.",
+      "induction": "Activation copies arbitrary Live44 to Snapshot44. Ordinary packet writers cannot change either omitted domain; unchanged Restore copies equal Snapshot44 to Live44. Ready0 Fresh forces the constructor sync before the next source snapshot. This proves the packet part given the external contracts below, not a standalone global invariant.",
+      "external_obligations": [
+        "Native/foreign valid-Sonic physicalRAM2 writer and mapper/borrower closure, including callbacks/IRQ/NMI.",
+        "Authenticated cold A=3/C=2 entry and no arbitrary interior/control-pointer entry.",
+        "First snapshot after constructor completion, supported service entry domains and no asynchronous HostMain reentry duringFresh/sync."
+      ],
+      "source_CPU_only": true,
+      "Mesen": false,
+      "ROM_copies": 0,
+      "files_written": 0,
+      "source_SHA256": {
+        "tools/audit/check_shared_sonic44_packet_writers_1202.py": "edc0fc113bffa2af699de4c2bbd1aaccb5b13c58f7473a045f23872c06d3781b",
+        "tools/audit/compose_shared_sonic_snapshot_activation_1202.py": "8ea995c89741933b20e3e2b1db7f0c418b1cf00d6f11389428e3805bc7f9e711",
+        "tools/audit/check_shared_sonic_snapshot_ingress_1202.py": "33fcd7a4f10901309f46887934befd0adcf9de32c96e7c3594bd06e8dc018788",
+        "tools/reference/sonic_sms_relocated_core_1110.py": "f031aad8dfac2b9586df81f303a6b9464db6941095321af23e791a579562b10d",
+        "build/sonic-original-composed-frame-1110/component.s": "f73192961c4fccab1cdc42c3c9ca10d05373accbd16611b7d883ddb2842a228d",
+        "tools/reference/sonic_sms_native_shape_contact_1110.py": "ceea5507300f07bbe1da0339a109af90067ac1b37c8a0f92d6b2488c8ec9c602",
+        "tools/reference/sonic_sms_native_sweep_witness_1110.py": "03b737cd008af3996860a2a0d34b99db02df1de85f846e003640e201e104f5ce",
+        "tools/reference/sonic_sms_native_swept_selector_1110.py": "78dc428d23a4898d10d7462a0d9645bbf3cd9c975213e6364e7699494c3e7c00",
+        "tools/reference/sonic_sms_native_frame_bridge_1110.py": "4fbb240d75f90f66e7c4e968930913bda72097655234469dd0fe6c297e5cbcce",
+        "tools/reference/sonic_sms_native_point_read_1110.py": "fc135d40cb35d115d4854db00b29943b57ee9a454b7cff58f65e2a2e6ddf8eff",
+        "tools/reference/sonic_sms_native_host_services_1110.py": "5aa1f018d1628fd9703cf7eec964a8c4c99c7db0e70e50423f4be783b3401d90",
+        "tools/reference/sonic_sms_ring_contact_1110.s": "1b924a9b6af0d90d7e93780bfa8ae98c4ed8796a4ab13b59c97cd8b0b994d02c",
+        "tools/reference/sonic_sms_ring_live_1110.py": "c86e7879346387dc62e715a84d1e0bb40f3ffd4005436fe13bc081063bdfc57a",
+        "tools/reference/sonic_sms_ring_feedback_1110.py": "7d79ea99c9b6dcc03c409fbc98612aacf81047d8b311f02adb411c2a8ab2924e",
+        "tools/audit/prepare_mini_owner_payload_1103_v19.py": "f077029bf8980496f7ed265a9d4de2c372319f9c3f56e1fd69bc9361fce5e2ed"
+      }
+    }
+  },
+  "bindings": {
+    "tools/reference/sonic_sms_ring_feedback_1110.s": "a4f478629d2fd1e9897d629d74473f5e9b75f98e9b8f30334934878e3b116575",
+    "tools/audit/audit_bub_menu_frontend_1102_v1.py": "6e83ff0caf6dab9088eb2936fddea78eccc78ba3fb8ca0a1d6ab3f3861f35304",
+    "tools/reference/sonic_sms_fast_snapshot_1111.s": "4278adc6b91b83c3bcd730b42fa378314c0bc86894d80ee90a44f7d232809742",
+    "tools/audit/check_hogan_current_bounded_v1.py": "3e74e69f50c19e07ba022861c0b0ecb2c590b470c6677f07f172a0ee4ceb2422",
+    "tools/audit/scan_roster_strict_main_1130.py": "35aac90a5288c8c532dfbc06edfe409e7c98b203315449f5a7212850f1786a07",
+    "tools/reference/sonic_sms_native_frame_bridge_1110.py": "4fbb240d75f90f66e7c4e968930913bda72097655234469dd0fe6c297e5cbcce",
+    "tools/audit/check_shared_callback_joint_1130.py": "a20f0ba4ab8a1a8b395fbc077591e96142597a3f2131b68999cce4e261c6fd91",
+    "tools/audit/check_shared_sonic_snapshot_activation_1202.py": "7041cdccdaafeb4012f44062fb04d1602c764109e7f700cdd2f19e9e74f5d242",
+    "tools/audit/compose_shared_sonic_snapshot_activation_1202.py": "8ea995c89741933b20e3e2b1db7f0c418b1cf00d6f11389428e3805bc7f9e711",
+    "tools/audit/check_ff_white_mushroom_current_1110.py": "c6c3a7dca9cea3bf4577d5038f74a22261be8989edc1ad87ddd8590d0e581de0",
+    "tools/reference/sonic_sms_ring_live_1110.s": "dd0ea067ef83f2fd1df36381261557c3ef7834f4df4ccf2ed9ab059322dbd4ee",
+    "tools/reference/sonic_sms_native_host_services_1110.py": "5aa1f018d1628fd9703cf7eec964a8c4c99c7db0e70e50423f4be783b3401d90",
+    "tools/audit/assess_dkjr_menu_current_1103_v11.py": "2eb15571a8fc5f0312df32b94993eb37cea8eaa2ebb07c1c36d039fe14f1490d",
+    "tools/audit/check_mike_draw_return_1130.py": "f717658429b74e9efe52d434640134f3fb2549ac6f164ccfe44652849b08919b",
+    "tools/audit/profile_current_cpu_pages_1130.py": "2d39d18631471696fa7cdd6472ac4aaf94e82af9ebddc4cf77f8d1356c03a963",
+    "tools/audit/check_shared_header_pair_1130.py": "d4462a3e3b5210ce18bb7c3ea3b2a29b26cfd88fb4c4519a20a1724d05973278",
+    "tools/reference/sonic_current_auth_epoch_1122.s": "cfc53456c07f79b186e952204039105d079dd7b2a8eed69edcc316490ccdf158",
+    "tools/audit/arthur_cache_host_controls_v1.py": "5aae51f8142f0c385ff51304a8f5fa05de1828ff6cecf77035db61b994bdfd55",
+    "tools/reference/sonic_drop_projection_1110.s": "63e240c51ed9df833d8450fe6b217215b740ac840da8479bde28340ef1b68fb4",
+    "tools/audit/profile_sonic_empty_cpu_1110.py": "a20b2704fb44e4a1c15edb0a61a25c887cd21cbee4bdb00448dc366e870b9118",
+    "tools/audit/check_shared_sonic_snapshot_ingress_1202.py": "33fcd7a4f10901309f46887934befd0adcf9de32c96e7c3594bd06e8dc018788",
+    "tools/audit/check_shared_tail_residency_1130.py": "9a2676b6c84750fec6edf603297a29479f6918e6cb912ed8a8e7faeef27ea86c",
+    "tools/reference/sonic_sms_relocated_core_1110.py": "f031aad8dfac2b9586df81f303a6b9464db6941095321af23e791a579562b10d",
+    "build/sonic-original-composed-frame-1110/component.s": "f73192961c4fccab1cdc42c3c9ca10d05373accbd16611b7d883ddb2842a228d",
+    "tools/reference/sonic_sms_ring_adapter_1110.s": "14a3e78cf0c33088a0e94fb78ef9672b24f1dc33826b8d99f7b89152830fc017",
+    "tools/reference/sonic_sms_ring_contact_1110.s": "1b924a9b6af0d90d7e93780bfa8ae98c4ed8796a4ab13b59c97cd8b0b994d02c",
+    "src/expanded.s": "1cadce22870e899b8e3d107612fd464d9e7295d53ed269aaca4348a3609b9421",
+    "src/metasprite_engine.s": "f328cab1c2a649317e0dbebe6c6dc892b27e105046acc0207e1c6a3ceaf00ebe",
+    "src/bill_source_body.s": "3d8185919ca710b9f88205aca6e97a21c25196744e762bc0558dea5567fe100d",
+    "src/megaman_environment.s": "456fa1b64b45701ad937adba5ce00800457fe4d0eb83fbd10c3c96f47e2cefd4",
+    "audio/bass/water-shield.dmc": "cbf0342504483d0bd6129095a506aa3ba58326952b37faf95f083d75ebc1fd75",
+    "tools/audit/check_shared_sonic44_lifecycle_1202.py": "8625b13d5b0e675b8275d0ad5443c1e44ac6b5468da414a2775dda9e924d7fa6",
+    "tools/audit/compose_sonic_original_motion_1122.py": "88d658ab8e08cf8202bb15ec1838cd996bbbfd317f9b992d272a640697233214",
+    "tools/reference/sonic_shared_audio_1110.s": "7f90dacb40743a5d5db9183fca7da71469d821fe2f12dd3cc674a73f4d1e3333",
+    "tools/audit/check_sonic_shared_audio_1110.py": "b6a60217f191787a3d28a6c0477bcf90ecf9a2e9d5dce2f6ebd79b99145bc086",
+    "tools/reference/sonic_sms_compact_cold_worker_1110.py": "9be550fe16764fd0eeef3f429d453883fc26edf1d8f4710423eebc8d04939bd2",
+    "tools/audit/compose_shared_nmi_admission_1130.py": "6ff87ff5ed51a1c0b14ab34d1bac307c079ea8b0e25237709fe6fec3c1834834",
+    "tools/audit/inspect_shared_header_pair_1130.py": "73db7a73f0812ec152b2f77b88f08bf150a4952ad8c37e304710a653d2e751ab",
+    "tools/reference/sonic_public_admission_1110.s": "90f4fb8d341aaae8af0b9d0252271dea4a40e7b8d33558b92f87fc6bc72da607",
+    "tools/reference/wwf_roster_native_support_v1.s": "a93d63ec85fc1e05605a73cd8de8f85db02d33b6a9ef8d025270ed67ec16e5a0",
+    "tools/reference/wwf_first_hogan_owner_v2.s": "a1ae07bdb41d0b038256b1cdbea83576df77be5c8716151af536b9c9e0897b55",
+    "tools/reference/contra_force_loader_checkpoint_v1.s": "1c07823764509f4b4da8d6d68fdd3c58ba7c59f73100c8567f0b7b83ef29b2d6",
+    "tools/audit/arthur_cache_loader.s": "511628d4cac6050de3c71097a1791289e5b660f6c2b16495e0cd8e91213a8373",
+    "tools/audit/quickman_wram_loader_v4.s": "a64d95601bc70deb6e5d6e2fd6d08a70f426804485404ca5e0dfbd640685db0f",
+    "tools/audit/ff_wram_loader_v3.s": "04d9c4fbefcde81373392f22824ace0b8414e35401cf21b3944954d9e6ca20c1",
+    "src/reset.s": "e108562a322dfe93c95caec209dd44329bee5ecedc6bd08083f80497f05172f5",
+    "src/sound_test.s": "9ddf8dc1b1fb29cbc4a0ccf5e5643775979192b4d667e40a1cfaee1e96d5d7d3",
+    "src/roster_audio.s": "1788caf9e2e8c00475456febd6c1ebd75ca4ff5b22e22c7b1da9e9502544b9f5",
+    "tools/audit/verify_native_relocation.py": "1bab7154bc2e5468e827087d14030a7e30c4d3676db5e775ef15de4d0c34ce11",
+    "C:/Users/kando/AppData/Local/Programs/Python/Python314/Lib/site-packages/py65/devices/mpu6502.py": "15d93835b4f279b702270d9a0b417938291347ec57cc12d9e0307cd344d381fe",
+    "tools/audit/check_shared_sonic44_packet_writers_1202.py": "edc0fc113bffa2af699de4c2bbd1aaccb5b13c58f7473a045f23872c06d3781b",
+    "tools/reference/sonic_sms_native_shape_contact_1110.py": "ceea5507300f07bbe1da0339a109af90067ac1b37c8a0f92d6b2488c8ec9c602",
+    "tools/reference/sonic_sms_native_sweep_witness_1110.py": "03b737cd008af3996860a2a0d34b99db02df1de85f846e003640e201e104f5ce",
+    "tools/reference/sonic_sms_native_swept_selector_1110.py": "78dc428d23a4898d10d7462a0d9645bbf3cd9c975213e6364e7699494c3e7c00",
+    "tools/reference/sonic_sms_native_point_read_1110.py": "fc135d40cb35d115d4854db00b29943b57ee9a454b7cff58f65e2a2e6ddf8eff",
+    "tools/reference/sonic_sms_ring_live_1110.py": "c86e7879346387dc62e715a84d1e0bb40f3ffd4005436fe13bc081063bdfc57a",
+    "tools/reference/sonic_sms_ring_feedback_1110.py": "7d79ea99c9b6dcc03c409fbc98612aacf81047d8b311f02adb411c2a8ab2924e",
+    "tools/audit/prepare_mini_owner_payload_1103_v19.py": "f077029bf8980496f7ed265a9d4de2c372319f9c3f56e1fd69bc9361fce5e2ed",
+    "docs/qa/shared-sonic44-lifecycle-source-1202.json": "a7a27f0abd12777192dbc4c8a6dd9f4dc96a5bcc614b0be62de468699974ecd0"
+  },
+  "function_AST": {
+    "parent": "4df5057ca0e633e77b69c39dbace6a5b38408b3a6bd4ade7b24cc2b8e5262a79",
+    "run": "f3c2ce529e24b236b242f9af00b24e61c1aa77222a1451791c9f0382378ce12b",
+    "primitive": "73b99d4c8faf7870b788e2fc472970c70263ce15580b2bf123865ac50c25bf61",
+    "ownership": "7a271168755e5608f0c1c1f7a90967d3381698891433a66b2157614e6cb76a81",
+    "state": "dd707e900f734b60d8d26e5ff485ab897024d15e9e6d4ce227d022a4877d7043",
+    "digest": "7576d443a8e797d3f0455abfe76adc8ed4a8ede5d77c6188a128d5500a49ce05",
+    "equal": "2a2e416047d176fba67149eeb2747cb0e1060edb9ce93a6b59553b526c2ef41b",
+    "Trace": "4ab4be57eccf42fe1d6f2d1fcecbd45c2cd124e4b382be9967883f4b2b18d2ed",
+    "main_profiles": "108c7a56c57f64b8db95809677c157939541f02993b71337776c338630af55e6",
+    "loaded_state": "199cf752749514a7226794d8311dc7afa03b25f15be2ebdd4471b84c9697173e",
+    "public": "1e243e7ff804be1e4e68330fae10406b323979ec6dd33ee3c50bbf1d804f03b5",
+    "header_negatives": "e7c2027024332a12f9b1e40d90676096ac3be26053d2c98a6c801d762fc70195",
+    "clone_logs": "38cdb3ca563b99a8f697564d26e0ee2c6114be82d24e9c841b181fe58a2190df",
+    "interrupt_contract": "c11cf23a47e0169e6aaa4c91f1c43ade8bd73aacf8ee2b1e2c36acd056834a5c",
+    "interrupts": "a323ade5d87edc12a1a6b9e816452b64c91274719aa20a7a737081c09ab73a15",
+    "bindings": "1db014edad8e4244e61eee7faa81824eb2d0abacd3c9283472c3883c13b19b82",
+    "function_AST": "1f8f5faf99342cd1d50c51106dfb10a5f0d93c30513f8c2b15c9765acdeeb95c",
+    "proof_sources": "9539a4d5d26a8752b3c70a568c44dcfbc3c1ab0ed3eed8ae5ff3843e1b9e0040",
+    "adopt_stage": "7f71d40c6e234510690e79660b0db335f2687dc8e004a212a5e2fbede1f4dbd6",
+    "qualify_all": "202b2181a70c9a3089f238cc45b8b5565aa7f65b28ee74764cb2d7dca99db16a",
+    "qualify": "e3faa51f16749b3102e4b5e14e6d8695ef7870ac7ca5d89a32aebf40bb485621",
+    "main": "bee53f5ef626aae4fbe31aebb123d0b84d3b416cc74e61bf18dab48f00a82c47"
+  },
+  "reused_completed_stages": [
+    {
+      "stage": "main",
+      "executed_checker_SHA256": "ace63a64086fb1a7a68db624143f9917e426a93e116306ab28a5901d59307861",
+      "executable_function_AST": {
+        "state": "dd707e900f734b60d8d26e5ff485ab897024d15e9e6d4ce227d022a4877d7043",
+        "digest": "7576d443a8e797d3f0455abfe76adc8ed4a8ede5d77c6188a128d5500a49ce05",
+        "equal": "2a2e416047d176fba67149eeb2747cb0e1060edb9ce93a6b59553b526c2ef41b",
+        "Trace": "4ab4be57eccf42fe1d6f2d1fcecbd45c2cd124e4b382be9967883f4b2b18d2ed",
+        "main_profiles": "108c7a56c57f64b8db95809677c157939541f02993b71337776c338630af55e6"
+      },
+      "same_component_and_other_dependencies": true
+    },
+    {
+      "stage": "main",
+      "executed_checker_SHA256": "ab56ebae8990f764d36ef897dbb997309b74b4abc8efacf9e043780751193cce",
+      "executable_function_AST": {
+        "state": "dd707e900f734b60d8d26e5ff485ab897024d15e9e6d4ce227d022a4877d7043",
+        "digest": "7576d443a8e797d3f0455abfe76adc8ed4a8ede5d77c6188a128d5500a49ce05",
+        "equal": "2a2e416047d176fba67149eeb2747cb0e1060edb9ce93a6b59553b526c2ef41b",
+        "Trace": "4ab4be57eccf42fe1d6f2d1fcecbd45c2cd124e4b382be9967883f4b2b18d2ed",
+        "main_profiles": "108c7a56c57f64b8db95809677c157939541f02993b71337776c338630af55e6"
+      },
+      "same_component_and_other_dependencies": true
+    },
+    {
+      "stage": "headers",
+      "executed_checker_SHA256": "ab56ebae8990f764d36ef897dbb997309b74b4abc8efacf9e043780751193cce",
+      "executable_function_AST": {
+        "loaded_state": "199cf752749514a7226794d8311dc7afa03b25f15be2ebdd4471b84c9697173e",
+        "public": "1e243e7ff804be1e4e68330fae10406b323979ec6dd33ee3c50bbf1d804f03b5",
+        "header_negatives": "e7c2027024332a12f9b1e40d90676096ac3be26053d2c98a6c801d762fc70195"
+      },
+      "same_component_and_other_dependencies": true
+    },
+    {
+      "stage": "ISR",
+      "executed_checker_SHA256": "ab56ebae8990f764d36ef897dbb997309b74b4abc8efacf9e043780751193cce",
+      "executable_function_AST": {
+        "run": "f3c2ce529e24b236b242f9af00b24e61c1aa77222a1451791c9f0382378ce12b",
+        "state": "dd707e900f734b60d8d26e5ff485ab897024d15e9e6d4ce227d022a4877d7043",
+        "equal": "2a2e416047d176fba67149eeb2747cb0e1060edb9ce93a6b59553b526c2ef41b",
+        "Trace": "4ab4be57eccf42fe1d6f2d1fcecbd45c2cd124e4b382be9967883f4b2b18d2ed",
+        "clone_logs": "38cdb3ca563b99a8f697564d26e0ee2c6114be82d24e9c841b181fe58a2190df",
+        "interrupt_contract": "c11cf23a47e0169e6aaa4c91f1c43ade8bd73aacf8ee2b1e2c36acd056834a5c",
+        "interrupts": "a323ade5d87edc12a1a6b9e816452b64c91274719aa20a7a737081c09ab73a15"
+      },
+      "same_component_and_other_dependencies": true
+    },
+    {
+      "stage": "lifecycle_borrowers",
+      "retained_receipt": "docs\\qa\\shared-sonic44-lifecycle-source-1202.json",
+      "receipt_SHA256": "a7a27f0abd12777192dbc4c8a6dd9f4dc96a5bcc614b0be62de468699974ecd0",
+      "executed_helper_SHA256": "8625b13d5b0e675b8275d0ad5443c1e44ac6b5468da414a2775dda9e924d7fa6",
+      "all_declared_dependencies_rechecked": true
+    }
+  ],
+  "source_reproduction": "qualify_all(parent) reproduces every stage without supplied completed records.",
+  "qualified_complete_writer_invariant": true,
+  "equality_induction": {
+    "base": "At genuine activation the same-size BF18 hook preserves PlayerSize and copies arbitrary live180+SMC4 to snapshot. Stable Ready0 implies HaveEpoch0; first genuine BCC4/BBCC snapshot completes before constructed HostMain return.",
+    "step": "The packet writer graph changes no omitted live44 except original Restore, and no omitted snapshot44 except activation. Restore writes their equal saved values. Native/public/foreign borrowers preserve the valid-header lifetime or invalidate before replacement.",
+    "concurrency": "Ctor/Fresh sequential Ready/HaveEpoch transient states are not stable callback contracts. Native IRQ/NMI has no Snapshot consumer there; actual rewritten-boundary cuts restore foreground and complete Main/next Main exactly.",
+    "scope": "Real authenticated public-entry and source-owned pointer/mapper graph. Arbitrary corrupt indirect pointers/SMC, detached internal entries and arbitrary audio cue/state exploration are not admitted."
+  },
+  "explicit_cost": {
+    "steady_Sonic_Main_saved": 449,
+    "activation_sync_extra": 2943,
+    "first_activation_Main_extra": 2494,
+    "amortization_Main": 7,
+    "foreign_measured_Main_delta": 0,
+    "original_Restore_cycles": 2935
+  },
+  "footer_or_stored_SP_masks": 0,
+  "files_written": 1,
+  "ROM_copies": 0,
+  "captures": 0,
+  "scope": "Source CPU proof only. No native cadence, full1-1, all-powerup or all-audio-cue claim."
+}
