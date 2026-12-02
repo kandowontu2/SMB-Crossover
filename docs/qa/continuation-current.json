@@ -9,7 +9,7 @@
     "verification": "Exact1621 installed directly with no backups. All13 actual Downloads receipts match private:8openings,2full Sonic routes,2Mario/MiniGoomba and37music. Pre/postpatchguards clear. Sonic opening average287.5cycles/update saved; fullroutes3frames shorter each. Openinglag unchanged; broadergoal incomplete.",
     "receipt_SHA256": "55b17a86a675d063a1c1608b57ec1ba629c8c3d05b98162832615ca381bedcbb"
   },
-  "ACTIVE_NATIVE_QUEUE": "Root44732 confirmed running paired SFX-menu batchfirst0/count9 (126cues/9identities) on installed1621 andprivateaudio0cfac. Continue samehandle; neverrestart solely onobservationtimeout. Nextbatches9/9,18/9,27/10. Sharedslot temporarily holdsowned0cfac iftrialactive; runnerfinallyrestores1621 andscript. No captures.",
+  "ACTIVE_NATIVE_QUEUE": "Root60417 confirmed running paired SFX-menu batchfirst9/count9 (103cues/9identities) onbaseline1621/trial0cfac. Earlier44732terminal0: first0/count9 all126cues pass with exactAPUtraces/writes/ticks/pixels (onlyNMIcyclesallowedtodiffer). Continue60417samehandle; next18/9,27/10. No captures.",
   "TEAM": {
     "model": "gpt-6.1-sol",
     "reasoning": "xhigh",
@@ -22,7 +22,7 @@
     "cf_service_decoder": "Audio source/base/currentproofscomplete; allfourcomposers/checkers frozen. Rootownsnative/install. No Mesen fromhelpers."
   },
   "CURRENT_SESSIONS": {
-    "Mesen": "44732: pairedfirst0/count9 nativeSFXmenu (baseline1621/trial0cfac).",
+    "Mesen": "60417: pairedSFXfirst9/count9. Previous126cuesfullymatched.",
     "shared_callback_source": "480 strict Main pairs/30cohorts and101-name menu alias supplement passed; QA68db14ad. All four changed ISR envelopes passed; QA3f1e544b. Frozen joint Main checker a20f0ba4; ISR9c02d43e.",
     "shared_callback_native": "All30actual Downloads receipts match private:21opening identities,fourGoomba cohorts,fourPrince routes,37-song menu. Dec2 queues7127/74249/87999 all completed0; no captures/files.",
     "source_helpers": "CFfinalbase audio c54source proof; remaining current1621Mario/Mini/Bass/Rogue measurement51356; prince currentSonic/Super measurement. RootsingleMesenqueueidle."
@@ -80,7 +80,7 @@
     "docs/qa/shared-nr-current-native-1130.json",
     "docs/qa/lag-worker-coordination-1130.json"
   ],
-  "GOAL_STATUS": "Active. Thisturnmadeprogress: qualified/installed/Downloadsverified/pushedSonic1621, addedSFXregressioncoverage, andsource-qualifiedaudiojointpendingnative. Fulloriginal101-roster/1-1/every-powerup objective remainsincomplete.",
+  "GOAL_STATUS": "Active. Thisgoalturnmadeprogress: deliveredandpushedverifiedSonic1621; audiojointsource-qualifiedandprivate8openings/126SFXcuespassed, withspecificnextnativebatchlive. Fulloriginalroster/1-1/every-powerup objective remainsincomplete.",
   "DELIVERED_SHARED_TAIL_AUDIO_1130": {
     "candidate_SHA256": "61357f1e5ba59f6ec2fe34ebb1e4d0e59d774bd4966971826104bd562a6d9dab",
     "parent_SHA256": "0b731bb8ac16c3b1bc1eaadc618cb4f58e6b0c9d9e18ef22f6f8d211dd586cdf",
@@ -159,7 +159,7 @@
     "actual_launches": 14,
     "measured": "Bass first-Goomba missedreads15\u21929; Mini/Mario0retained. Lower CPU for many families; Sonic/FF/Hogan openinglag unchanged."
   },
-  "SOURCE_PUSH": "Verified runtime/source/native QA pushed: Sonic epoch1621 in0bb0c74784cfaa3ee2e0be7beedbe84e67e65495; regressioncontrollers3d2f2a43; priorFFd629d704. Later QA-only commits may follow. Releases remain empty; no privatecandidate ROM/patch assets published.",
+  "SOURCE_PUSH": "VerifiedSonic1621 runtime/nativeQA0bb0c747; audio source-onlyqualification checkpoint82f22ac3; progressb6ae0674 andregressioncontrollers3d2f2a43. Allpushed. Audio0cfac remainsprivate/notinstalled; releasesempty, noROM/patchpublished.",
   "STRICT_OPCODE_REQUIREMENT": "Historical Mike AA69 branch skipped PLA/PLP; RTS returned to 98:B001 opcode02 KIL. 335 Main entries / 334 returns were title/lives, not gameplay. Old py65 allowed opcode02 as no-op. New whole-Main proofs must use strict_opcodes() in check_mike_draw_return_1130.py; equal invalid execution cannot pass.",
   "DELIVERED_MIKE_RETURN_1130": {
     "candidate_SHA256": "dec55fa8880f737880667930f2b5ac7f50b19139554c7d9ebe5ace2a708e9d4e",
@@ -314,7 +314,7 @@
     "artifact_policy": "Frozen composer/checker retain prototype metadata; completed corrected source and native receipts are qualification authority. Preserve their exact hashes."
   },
   "AUDIO_EMPTY_SFX_1202": {
-    "status": "Source-qualifiedcurrentjoint0cfac;8privateopeningspassed. Paired422-cue nativeSFXcomparisoninprogress. NOTinstalled/delivered.",
+    "status": "Source-qualifiedjoint0cfac;8privateopeningspass;126of422pairednativeSFXcuesmatchexact. Next103-cuebatch60417running. NOTinstalled/delivered.",
     "parent_SHA256": "162150086b92963695fcf40a9b39791d1eaf5744d7d7f0f73c205092086c5216",
     "candidate_SHA256": "0cfac45ac9036a29206896dfd84d770e9d086dfd7d1d6edfe04bc1795986b003",
     "base_source": "docs/qa/shared-empty-sfx-mix-source-1202.json",
@@ -330,6 +330,33 @@
     "preparation_SHA256": "4b6c3a4d94ae821a48d1f657e4cb382707258d4aceb87e7a8e76a8f8c35fa320",
     "native_plan": "Compareall422SFXcues in4paired batches (0,9),(9,9),(18,9),(27,10):percueAPUtrace/writes/pixels/ticks mustpreservebehavior; maxNMIcyclesmaychange. Then37music andmeaningfulnaturalSFXcontexts. BuildnativeQAbeforeinstallation; actualDownloadschecksmandatory. No newvideos/screenshots.",
     "costs": "QuietguestNMI76saved; pulse40extra; pause48measured/50conservativecomplete; directmode0Tick11extra; mixercanbe2cycles slower. No universal gain/cadenceclaim.",
-    "domain": "Originalnon-nestedAudioUpdate contract, also requiredbyexistingWWF/RogueglobalSMCbackups; no arbitraryhardwareNMI-overrun/reentryclaim. Publicmixednormal/lagNMIinterleavingpreservedwithvolatileOwnerreads."
+    "domain": "Originalnon-nestedAudioUpdate contract, also requiredbyexistingWWF/RogueglobalSMCbackups; no arbitraryhardwareNMI-overrun/reentryclaim. Publicmixednormal/lagNMIinterleavingpreservedwithvolatileOwnerreads.",
+    "native_progress": {
+      "completed_first": 0,
+      "completed_count": 9,
+      "completed_cues": 126,
+      "baseline_receipt_SHA256": "ad6bc45243a1e3787ed724b1eb9b9230823a37c953cd530cc042ec4b939e2771",
+      "trial_receipt_SHA256": "8d9b74792a23ee668f91b8d57ae95a32cf828c1dd1558e4c9587532786542697",
+      "compared_fields": "Everyper-cuefieldexceptmax_NMI_cycles;0differences.126baseline/trialresultrowsinrootfunctionsstore audioCurrent1202SfxBatch0Rows.",
+      "remaining_batches": [
+        [
+          9,
+          9,
+          103
+        ],
+        [
+          18,
+          9,
+          107
+        ],
+        [
+          27,
+          10,
+          86
+        ]
+      ],
+      "live_session": 60417
+    },
+    "source_checkpoint": "All5source/helperfiles+base/current/native-bridgeproofs pushed82f22ac3. ImmutableCPU-onlyqualification; native/cadence/fullwaveformacceptance remainsincomplete."
   }
 }
