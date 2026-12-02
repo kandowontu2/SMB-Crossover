@@ -1,0 +1,2066 @@
+{
+  "passed": true,
+  "stage": "all",
+  "complete_source_qualification": true,
+  "parent_SHA256": "d553bc2e838f9fd86cf50fdc1d17ca6444d3925660260a8afc0cd8aa70e34992",
+  "candidate_SHA256": "162150086b92963695fcf40a9b39791d1eaf5744d7d7f0f73c205092086c5216",
+  "source_CPU_only": true,
+  "Mesen": false,
+  "result": {
+    "ownership": {
+      "passed": true,
+      "exact_inverse": true,
+      "FF_both_orders_and_disjoint": true,
+      "extents": [
+        {
+          "file": 1034472,
+          "bytes": 16,
+          "old_SHA256": "6233f489453fbede85d22db165f78f3dc5392887979b7ab3d85c84511165bbcc",
+          "new_SHA256": "c63f2402adfaad380b30be431aab2d513080bf369098ed7370220de696abd0fc"
+        },
+        {
+          "file": 1391242,
+          "bytes": 3,
+          "old_SHA256": "09fb49b62cd515603d55b8831d1c022c8ec63ec6b2895ed1f0bb959e46262d7d",
+          "new_SHA256": "154b113085a764513b47234c30e37a36dd2fb3de42aef80ba4b567670abfd507"
+        },
+        {
+          "file": 1391295,
+          "bytes": 148,
+          "old_SHA256": "b0883db6a4d742caa0d111a0b067c4e966d09eab650e889b1836de04b259988f",
+          "new_SHA256": "28e8110bd52df1b8bcfdeb4580174a37cf6f3e133697179bb731d8503447573b"
+        }
+      ],
+      "worker_bytes": 148,
+      "all_old_epoch_predicates_misses_and_stamp_exact": true,
+      "no_new_RAM_cache_or_native_code": true,
+      "all_native_except_full_Sonic_cookie_exact": true
+    },
+    "lifecycle": {
+      "passed": true,
+      "rows": [
+        {
+          "name": "SONIC",
+          "event": "Fresh",
+          "following_Main": 4,
+          "fast_calls": [
+            13,
+            13,
+            13,
+            13
+          ]
+        },
+        {
+          "name": "SONIC",
+          "event": "Powerup",
+          "following_Main": 4,
+          "fast_calls": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "SONIC",
+          "event": "Death",
+          "following_Main": 4,
+          "fast_calls": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "SONIC",
+          "event": "Scene",
+          "following_Main": 4,
+          "fast_calls": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "SUPER SONIC",
+          "event": "Fresh",
+          "following_Main": 4,
+          "fast_calls": [
+            13,
+            13,
+            13,
+            13
+          ]
+        },
+        {
+          "name": "SUPER SONIC",
+          "event": "Powerup",
+          "following_Main": 4,
+          "fast_calls": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "SUPER SONIC",
+          "event": "Death",
+          "following_Main": 4,
+          "fast_calls": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "SUPER SONIC",
+          "event": "Scene",
+          "following_Main": 4,
+          "fast_calls": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "source_callbacks_not_natural_pickups": true,
+      "exact_callback_and_following_Main_state": true,
+      "footer_masks": 0
+    },
+    "faults": {
+      "passed": true,
+      "cases": 560,
+      "groups": {
+        "valid": 1,
+        "field": 13,
+        "header": 32,
+        "P": 256,
+        "A": 256,
+        "clock": 2
+      },
+      "new_minus_old_cycles": {
+        "-23": 542,
+        "0": 16,
+        "69": 1,
+        "77": 1
+      },
+      "all256_Co_P_and_A": true,
+      "all32_header_bytes": true,
+      "poison_semantics": "Exact baseline cached/full-auth behavior, not a new unconditional rejection policy.",
+      "old_Ready_HaveEpoch_engine_pause_timer_epoch_and_wrap_misses_preserved": true,
+      "known_loaded_cookie_error_bits_exact": true,
+      "footer_masks": 0
+    },
+    "main": {
+      "passed": true,
+      "rows": [
+        {
+          "name": "SONIC",
+          "samples": [
+            {
+              "pad": 0,
+              "saved": 299,
+              "fast_calls": 13
+            },
+            {
+              "pad": 0,
+              "saved": 299,
+              "fast_calls": 13
+            },
+            {
+              "pad": 1,
+              "saved": 299,
+              "fast_calls": 13
+            },
+            {
+              "pad": 1,
+              "saved": 299,
+              "fast_calls": 13
+            },
+            {
+              "pad": 129,
+              "saved": 299,
+              "fast_calls": 13
+            },
+            {
+              "pad": 129,
+              "saved": 299,
+              "fast_calls": 13
+            },
+            {
+              "pad": 0,
+              "saved": 299,
+              "fast_calls": 13
+            },
+            {
+              "pad": 64,
+              "saved": 299,
+              "fast_calls": 13
+            },
+            {
+              "pad": 0,
+              "saved": 299,
+              "fast_calls": 13
+            }
+          ]
+        },
+        {
+          "name": "SUPER SONIC",
+          "samples": [
+            {
+              "pad": 0,
+              "saved": 299,
+              "fast_calls": 13
+            },
+            {
+              "pad": 0,
+              "saved": 299,
+              "fast_calls": 13
+            },
+            {
+              "pad": 1,
+              "saved": 299,
+              "fast_calls": 13
+            },
+            {
+              "pad": 1,
+              "saved": 299,
+              "fast_calls": 13
+            },
+            {
+              "pad": 129,
+              "saved": 299,
+              "fast_calls": 13
+            },
+            {
+              "pad": 129,
+              "saved": 299,
+              "fast_calls": 13
+            },
+            {
+              "pad": 0,
+              "saved": 299,
+              "fast_calls": 13
+            },
+            {
+              "pad": 64,
+              "saved": 299,
+              "fast_calls": 13
+            },
+            {
+              "pad": 0,
+              "saved": 299,
+              "fast_calls": 13
+            }
+          ]
+        },
+        {
+          "name": "MARIO",
+          "samples": [
+            {
+              "pad": 0,
+              "saved": 0,
+              "fast_calls": 0
+            },
+            {
+              "pad": 0,
+              "saved": 0,
+              "fast_calls": 0
+            },
+            {
+              "pad": 1,
+              "saved": 0,
+              "fast_calls": 0
+            },
+            {
+              "pad": 1,
+              "saved": 0,
+              "fast_calls": 0
+            },
+            {
+              "pad": 129,
+              "saved": 0,
+              "fast_calls": 0
+            },
+            {
+              "pad": 129,
+              "saved": 0,
+              "fast_calls": 0
+            },
+            {
+              "pad": 0,
+              "saved": 0,
+              "fast_calls": 0
+            },
+            {
+              "pad": 64,
+              "saved": 0,
+              "fast_calls": 0
+            },
+            {
+              "pad": 0,
+              "saved": 0,
+              "fast_calls": 0
+            }
+          ]
+        },
+        {
+          "name": "FF FIGHTER",
+          "samples": [
+            {
+              "pad": 0,
+              "saved": 0,
+              "fast_calls": 0
+            },
+            {
+              "pad": 0,
+              "saved": 0,
+              "fast_calls": 0
+            },
+            {
+              "pad": 1,
+              "saved": 0,
+              "fast_calls": 0
+            },
+            {
+              "pad": 1,
+              "saved": 0,
+              "fast_calls": 0
+            },
+            {
+              "pad": 129,
+              "saved": 0,
+              "fast_calls": 0
+            },
+            {
+              "pad": 129,
+              "saved": 0,
+              "fast_calls": 0
+            },
+            {
+              "pad": 0,
+              "saved": 0,
+              "fast_calls": 0
+            },
+            {
+              "pad": 64,
+              "saved": 0,
+              "fast_calls": 0
+            },
+            {
+              "pad": 0,
+              "saved": 0,
+              "fast_calls": 0
+            }
+          ]
+        }
+      ],
+      "paired_Main": 36,
+      "genuine_cold_menu_Start": true,
+      "exact_AXYP_stack_state_WRAM_OAM_IO": true,
+      "each_changed_mapper_transaction_audited": true,
+      "footer_masks": 0
+    },
+    "ISR": {
+      "passed": true,
+      "cases": 220,
+      "rows": [
+        [
+          "SONIC",
+          "IRQ",
+          55983,
+          120
+        ],
+        [
+          "SONIC",
+          "IRQ",
+          55985,
+          120
+        ],
+        [
+          "SONIC",
+          "IRQ",
+          55990,
+          120
+        ],
+        [
+          "SONIC",
+          "IRQ",
+          55991,
+          120
+        ],
+        [
+          "SONIC",
+          "IRQ",
+          55994,
+          120
+        ],
+        [
+          "SONIC",
+          "IRQ",
+          55996,
+          120
+        ],
+        [
+          "SONIC",
+          "IRQ",
+          55998,
+          120
+        ],
+        [
+          "SONIC",
+          "IRQ",
+          56001,
+          120
+        ],
+        [
+          "SONIC",
+          "IRQ",
+          56003,
+          120
+        ],
+        [
+          "SONIC",
+          "IRQ",
+          56005,
+          120
+        ],
+        [
+          "SONIC",
+          "IRQ",
+          56008,
+          120
+        ],
+        [
+          "SONIC",
+          "IRQ",
+          56010,
+          120
+        ],
+        [
+          "SONIC",
+          "IRQ",
+          56012,
+          120
+        ],
+        [
+          "SONIC",
+          "IRQ",
+          56020,
+          120
+        ],
+        [
+          "SONIC",
+          "IRQ",
+          56022,
+          120
+        ],
+        [
+          "SONIC",
+          "IRQ",
+          56025,
+          120
+        ],
+        [
+          "SONIC",
+          "IRQ",
+          56028,
+          120
+        ],
+        [
+          "SONIC",
+          "IRQ",
+          56031,
+          120
+        ],
+        [
+          "SONIC",
+          "IRQ",
+          56033,
+          120
+        ],
+        [
+          "SONIC",
+          "IRQ",
+          56035,
+          120
+        ],
+        [
+          "SONIC",
+          "IRQ",
+          56038,
+          120
+        ],
+        [
+          "SONIC",
+          "IRQ",
+          56040,
+          120
+        ],
+        [
+          "SONIC",
+          "IRQ",
+          56042,
+          120
+        ],
+        [
+          "SONIC",
+          "IRQ",
+          56045,
+          120
+        ],
+        [
+          "SONIC",
+          "IRQ",
+          56048,
+          120
+        ],
+        [
+          "SONIC",
+          "IRQ",
+          56050,
+          120
+        ],
+        [
+          "SONIC",
+          "IRQ",
+          56053,
+          120
+        ],
+        [
+          "SONIC",
+          "IRQ",
+          56055,
+          120
+        ],
+        [
+          "SONIC",
+          "IRQ",
+          56058,
+          120
+        ],
+        [
+          "SONIC",
+          "IRQ",
+          56061,
+          120
+        ],
+        [
+          "SONIC",
+          "IRQ",
+          56064,
+          120
+        ],
+        [
+          "SONIC",
+          "IRQ",
+          56067,
+          120
+        ],
+        [
+          "SONIC",
+          "IRQ",
+          56070,
+          120
+        ],
+        [
+          "SONIC",
+          "IRQ",
+          56072,
+          120
+        ],
+        [
+          "SONIC",
+          "IRQ",
+          56075,
+          120
+        ],
+        [
+          "SONIC",
+          "IRQ",
+          56077,
+          120
+        ],
+        [
+          "SONIC",
+          "IRQ",
+          56080,
+          120
+        ],
+        [
+          "SONIC",
+          "IRQ",
+          56082,
+          120
+        ],
+        [
+          "SONIC",
+          "IRQ",
+          56085,
+          120
+        ],
+        [
+          "SONIC",
+          "IRQ",
+          56087,
+          120
+        ],
+        [
+          "SONIC",
+          "IRQ",
+          56090,
+          120
+        ],
+        [
+          "SONIC",
+          "IRQ",
+          56092,
+          120
+        ],
+        [
+          "SONIC",
+          "IRQ",
+          56095,
+          120
+        ],
+        [
+          "SONIC",
+          "IRQ",
+          56096,
+          120
+        ],
+        [
+          "SONIC",
+          "IRQ",
+          56097,
+          120
+        ],
+        [
+          "SONIC",
+          "IRQ",
+          56098,
+          120
+        ],
+        [
+          "SONIC",
+          "IRQ",
+          56099,
+          120
+        ],
+        [
+          "SONIC",
+          "IRQ",
+          56100,
+          120
+        ],
+        [
+          "SONIC",
+          "IRQ",
+          56103,
+          120
+        ],
+        [
+          "SONIC",
+          "IRQ",
+          56104,
+          120
+        ],
+        [
+          "SONIC",
+          "IRQ",
+          56107,
+          120
+        ],
+        [
+          "SONIC",
+          "IRQ",
+          56110,
+          120
+        ],
+        [
+          "SONIC",
+          "IRQ",
+          56111,
+          120
+        ],
+        [
+          "SONIC",
+          "IRQ",
+          56112,
+          120
+        ],
+        [
+          "SONIC",
+          "IRQ",
+          56115,
+          120
+        ],
+        [
+          "SONIC",
+          "NMI",
+          55983,
+          743
+        ],
+        [
+          "SONIC",
+          "NMI",
+          55985,
+          743
+        ],
+        [
+          "SONIC",
+          "NMI",
+          55990,
+          743
+        ],
+        [
+          "SONIC",
+          "NMI",
+          55991,
+          743
+        ],
+        [
+          "SONIC",
+          "NMI",
+          55994,
+          743
+        ],
+        [
+          "SONIC",
+          "NMI",
+          55996,
+          743
+        ],
+        [
+          "SONIC",
+          "NMI",
+          55998,
+          743
+        ],
+        [
+          "SONIC",
+          "NMI",
+          56001,
+          743
+        ],
+        [
+          "SONIC",
+          "NMI",
+          56003,
+          743
+        ],
+        [
+          "SONIC",
+          "NMI",
+          56005,
+          743
+        ],
+        [
+          "SONIC",
+          "NMI",
+          56008,
+          743
+        ],
+        [
+          "SONIC",
+          "NMI",
+          56010,
+          743
+        ],
+        [
+          "SONIC",
+          "NMI",
+          56012,
+          743
+        ],
+        [
+          "SONIC",
+          "NMI",
+          56020,
+          743
+        ],
+        [
+          "SONIC",
+          "NMI",
+          56022,
+          743
+        ],
+        [
+          "SONIC",
+          "NMI",
+          56025,
+          743
+        ],
+        [
+          "SONIC",
+          "NMI",
+          56028,
+          743
+        ],
+        [
+          "SONIC",
+          "NMI",
+          56031,
+          743
+        ],
+        [
+          "SONIC",
+          "NMI",
+          56033,
+          743
+        ],
+        [
+          "SONIC",
+          "NMI",
+          56035,
+          743
+        ],
+        [
+          "SONIC",
+          "NMI",
+          56038,
+          743
+        ],
+        [
+          "SONIC",
+          "NMI",
+          56040,
+          743
+        ],
+        [
+          "SONIC",
+          "NMI",
+          56042,
+          743
+        ],
+        [
+          "SONIC",
+          "NMI",
+          56045,
+          743
+        ],
+        [
+          "SONIC",
+          "NMI",
+          56048,
+          743
+        ],
+        [
+          "SONIC",
+          "NMI",
+          56050,
+          743
+        ],
+        [
+          "SONIC",
+          "NMI",
+          56053,
+          743
+        ],
+        [
+          "SONIC",
+          "NMI",
+          56055,
+          743
+        ],
+        [
+          "SONIC",
+          "NMI",
+          56058,
+          743
+        ],
+        [
+          "SONIC",
+          "NMI",
+          56061,
+          743
+        ],
+        [
+          "SONIC",
+          "NMI",
+          56064,
+          743
+        ],
+        [
+          "SONIC",
+          "NMI",
+          56067,
+          743
+        ],
+        [
+          "SONIC",
+          "NMI",
+          56070,
+          743
+        ],
+        [
+          "SONIC",
+          "NMI",
+          56072,
+          743
+        ],
+        [
+          "SONIC",
+          "NMI",
+          56075,
+          743
+        ],
+        [
+          "SONIC",
+          "NMI",
+          56077,
+          743
+        ],
+        [
+          "SONIC",
+          "NMI",
+          56080,
+          743
+        ],
+        [
+          "SONIC",
+          "NMI",
+          56082,
+          743
+        ],
+        [
+          "SONIC",
+          "NMI",
+          56085,
+          743
+        ],
+        [
+          "SONIC",
+          "NMI",
+          56087,
+          743
+        ],
+        [
+          "SONIC",
+          "NMI",
+          56090,
+          743
+        ],
+        [
+          "SONIC",
+          "NMI",
+          56092,
+          743
+        ],
+        [
+          "SONIC",
+          "NMI",
+          56095,
+          743
+        ],
+        [
+          "SONIC",
+          "NMI",
+          56096,
+          743
+        ],
+        [
+          "SONIC",
+          "NMI",
+          56097,
+          743
+        ],
+        [
+          "SONIC",
+          "NMI",
+          56098,
+          743
+        ],
+        [
+          "SONIC",
+          "NMI",
+          56099,
+          743
+        ],
+        [
+          "SONIC",
+          "NMI",
+          56100,
+          743
+        ],
+        [
+          "SONIC",
+          "NMI",
+          56103,
+          743
+        ],
+        [
+          "SONIC",
+          "NMI",
+          56104,
+          743
+        ],
+        [
+          "SONIC",
+          "NMI",
+          56107,
+          743
+        ],
+        [
+          "SONIC",
+          "NMI",
+          56110,
+          743
+        ],
+        [
+          "SONIC",
+          "NMI",
+          56111,
+          743
+        ],
+        [
+          "SONIC",
+          "NMI",
+          56112,
+          743
+        ],
+        [
+          "SONIC",
+          "NMI",
+          56115,
+          743
+        ],
+        [
+          "SUPER SONIC",
+          "IRQ",
+          55983,
+          120
+        ],
+        [
+          "SUPER SONIC",
+          "IRQ",
+          55985,
+          120
+        ],
+        [
+          "SUPER SONIC",
+          "IRQ",
+          55990,
+          120
+        ],
+        [
+          "SUPER SONIC",
+          "IRQ",
+          55991,
+          120
+        ],
+        [
+          "SUPER SONIC",
+          "IRQ",
+          55994,
+          120
+        ],
+        [
+          "SUPER SONIC",
+          "IRQ",
+          55996,
+          120
+        ],
+        [
+          "SUPER SONIC",
+          "IRQ",
+          55998,
+          120
+        ],
+        [
+          "SUPER SONIC",
+          "IRQ",
+          56001,
+          120
+        ],
+        [
+          "SUPER SONIC",
+          "IRQ",
+          56003,
+          120
+        ],
+        [
+          "SUPER SONIC",
+          "IRQ",
+          56005,
+          120
+        ],
+        [
+          "SUPER SONIC",
+          "IRQ",
+          56008,
+          120
+        ],
+        [
+          "SUPER SONIC",
+          "IRQ",
+          56010,
+          120
+        ],
+        [
+          "SUPER SONIC",
+          "IRQ",
+          56012,
+          120
+        ],
+        [
+          "SUPER SONIC",
+          "IRQ",
+          56020,
+          120
+        ],
+        [
+          "SUPER SONIC",
+          "IRQ",
+          56022,
+          120
+        ],
+        [
+          "SUPER SONIC",
+          "IRQ",
+          56025,
+          120
+        ],
+        [
+          "SUPER SONIC",
+          "IRQ",
+          56028,
+          120
+        ],
+        [
+          "SUPER SONIC",
+          "IRQ",
+          56031,
+          120
+        ],
+        [
+          "SUPER SONIC",
+          "IRQ",
+          56033,
+          120
+        ],
+        [
+          "SUPER SONIC",
+          "IRQ",
+          56035,
+          120
+        ],
+        [
+          "SUPER SONIC",
+          "IRQ",
+          56038,
+          120
+        ],
+        [
+          "SUPER SONIC",
+          "IRQ",
+          56040,
+          120
+        ],
+        [
+          "SUPER SONIC",
+          "IRQ",
+          56042,
+          120
+        ],
+        [
+          "SUPER SONIC",
+          "IRQ",
+          56045,
+          120
+        ],
+        [
+          "SUPER SONIC",
+          "IRQ",
+          56048,
+          120
+        ],
+        [
+          "SUPER SONIC",
+          "IRQ",
+          56050,
+          120
+        ],
+        [
+          "SUPER SONIC",
+          "IRQ",
+          56053,
+          120
+        ],
+        [
+          "SUPER SONIC",
+          "IRQ",
+          56055,
+          120
+        ],
+        [
+          "SUPER SONIC",
+          "IRQ",
+          56058,
+          120
+        ],
+        [
+          "SUPER SONIC",
+          "IRQ",
+          56061,
+          120
+        ],
+        [
+          "SUPER SONIC",
+          "IRQ",
+          56064,
+          120
+        ],
+        [
+          "SUPER SONIC",
+          "IRQ",
+          56067,
+          120
+        ],
+        [
+          "SUPER SONIC",
+          "IRQ",
+          56070,
+          120
+        ],
+        [
+          "SUPER SONIC",
+          "IRQ",
+          56072,
+          120
+        ],
+        [
+          "SUPER SONIC",
+          "IRQ",
+          56075,
+          120
+        ],
+        [
+          "SUPER SONIC",
+          "IRQ",
+          56077,
+          120
+        ],
+        [
+          "SUPER SONIC",
+          "IRQ",
+          56080,
+          120
+        ],
+        [
+          "SUPER SONIC",
+          "IRQ",
+          56082,
+          120
+        ],
+        [
+          "SUPER SONIC",
+          "IRQ",
+          56085,
+          120
+        ],
+        [
+          "SUPER SONIC",
+          "IRQ",
+          56087,
+          120
+        ],
+        [
+          "SUPER SONIC",
+          "IRQ",
+          56090,
+          120
+        ],
+        [
+          "SUPER SONIC",
+          "IRQ",
+          56092,
+          120
+        ],
+        [
+          "SUPER SONIC",
+          "IRQ",
+          56095,
+          120
+        ],
+        [
+          "SUPER SONIC",
+          "IRQ",
+          56096,
+          120
+        ],
+        [
+          "SUPER SONIC",
+          "IRQ",
+          56097,
+          120
+        ],
+        [
+          "SUPER SONIC",
+          "IRQ",
+          56098,
+          120
+        ],
+        [
+          "SUPER SONIC",
+          "IRQ",
+          56099,
+          120
+        ],
+        [
+          "SUPER SONIC",
+          "IRQ",
+          56100,
+          120
+        ],
+        [
+          "SUPER SONIC",
+          "IRQ",
+          56103,
+          120
+        ],
+        [
+          "SUPER SONIC",
+          "IRQ",
+          56104,
+          120
+        ],
+        [
+          "SUPER SONIC",
+          "IRQ",
+          56107,
+          120
+        ],
+        [
+          "SUPER SONIC",
+          "IRQ",
+          56110,
+          120
+        ],
+        [
+          "SUPER SONIC",
+          "IRQ",
+          56111,
+          120
+        ],
+        [
+          "SUPER SONIC",
+          "IRQ",
+          56112,
+          120
+        ],
+        [
+          "SUPER SONIC",
+          "IRQ",
+          56115,
+          120
+        ],
+        [
+          "SUPER SONIC",
+          "NMI",
+          55983,
+          743
+        ],
+        [
+          "SUPER SONIC",
+          "NMI",
+          55985,
+          743
+        ],
+        [
+          "SUPER SONIC",
+          "NMI",
+          55990,
+          743
+        ],
+        [
+          "SUPER SONIC",
+          "NMI",
+          55991,
+          743
+        ],
+        [
+          "SUPER SONIC",
+          "NMI",
+          55994,
+          743
+        ],
+        [
+          "SUPER SONIC",
+          "NMI",
+          55996,
+          743
+        ],
+        [
+          "SUPER SONIC",
+          "NMI",
+          55998,
+          743
+        ],
+        [
+          "SUPER SONIC",
+          "NMI",
+          56001,
+          743
+        ],
+        [
+          "SUPER SONIC",
+          "NMI",
+          56003,
+          743
+        ],
+        [
+          "SUPER SONIC",
+          "NMI",
+          56005,
+          743
+        ],
+        [
+          "SUPER SONIC",
+          "NMI",
+          56008,
+          743
+        ],
+        [
+          "SUPER SONIC",
+          "NMI",
+          56010,
+          743
+        ],
+        [
+          "SUPER SONIC",
+          "NMI",
+          56012,
+          743
+        ],
+        [
+          "SUPER SONIC",
+          "NMI",
+          56020,
+          743
+        ],
+        [
+          "SUPER SONIC",
+          "NMI",
+          56022,
+          743
+        ],
+        [
+          "SUPER SONIC",
+          "NMI",
+          56025,
+          743
+        ],
+        [
+          "SUPER SONIC",
+          "NMI",
+          56028,
+          743
+        ],
+        [
+          "SUPER SONIC",
+          "NMI",
+          56031,
+          743
+        ],
+        [
+          "SUPER SONIC",
+          "NMI",
+          56033,
+          743
+        ],
+        [
+          "SUPER SONIC",
+          "NMI",
+          56035,
+          743
+        ],
+        [
+          "SUPER SONIC",
+          "NMI",
+          56038,
+          743
+        ],
+        [
+          "SUPER SONIC",
+          "NMI",
+          56040,
+          743
+        ],
+        [
+          "SUPER SONIC",
+          "NMI",
+          56042,
+          743
+        ],
+        [
+          "SUPER SONIC",
+          "NMI",
+          56045,
+          743
+        ],
+        [
+          "SUPER SONIC",
+          "NMI",
+          56048,
+          743
+        ],
+        [
+          "SUPER SONIC",
+          "NMI",
+          56050,
+          743
+        ],
+        [
+          "SUPER SONIC",
+          "NMI",
+          56053,
+          743
+        ],
+        [
+          "SUPER SONIC",
+          "NMI",
+          56055,
+          743
+        ],
+        [
+          "SUPER SONIC",
+          "NMI",
+          56058,
+          743
+        ],
+        [
+          "SUPER SONIC",
+          "NMI",
+          56061,
+          743
+        ],
+        [
+          "SUPER SONIC",
+          "NMI",
+          56064,
+          743
+        ],
+        [
+          "SUPER SONIC",
+          "NMI",
+          56067,
+          743
+        ],
+        [
+          "SUPER SONIC",
+          "NMI",
+          56070,
+          743
+        ],
+        [
+          "SUPER SONIC",
+          "NMI",
+          56072,
+          743
+        ],
+        [
+          "SUPER SONIC",
+          "NMI",
+          56075,
+          743
+        ],
+        [
+          "SUPER SONIC",
+          "NMI",
+          56077,
+          743
+        ],
+        [
+          "SUPER SONIC",
+          "NMI",
+          56080,
+          743
+        ],
+        [
+          "SUPER SONIC",
+          "NMI",
+          56082,
+          743
+        ],
+        [
+          "SUPER SONIC",
+          "NMI",
+          56085,
+          743
+        ],
+        [
+          "SUPER SONIC",
+          "NMI",
+          56087,
+          743
+        ],
+        [
+          "SUPER SONIC",
+          "NMI",
+          56090,
+          743
+        ],
+        [
+          "SUPER SONIC",
+          "NMI",
+          56092,
+          743
+        ],
+        [
+          "SUPER SONIC",
+          "NMI",
+          56095,
+          743
+        ],
+        [
+          "SUPER SONIC",
+          "NMI",
+          56096,
+          743
+        ],
+        [
+          "SUPER SONIC",
+          "NMI",
+          56097,
+          743
+        ],
+        [
+          "SUPER SONIC",
+          "NMI",
+          56098,
+          743
+        ],
+        [
+          "SUPER SONIC",
+          "NMI",
+          56099,
+          743
+        ],
+        [
+          "SUPER SONIC",
+          "NMI",
+          56100,
+          743
+        ],
+        [
+          "SUPER SONIC",
+          "NMI",
+          56103,
+          743
+        ],
+        [
+          "SUPER SONIC",
+          "NMI",
+          56104,
+          743
+        ],
+        [
+          "SUPER SONIC",
+          "NMI",
+          56107,
+          743
+        ],
+        [
+          "SUPER SONIC",
+          "NMI",
+          56110,
+          743
+        ],
+        [
+          "SUPER SONIC",
+          "NMI",
+          56111,
+          743
+        ],
+        [
+          "SUPER SONIC",
+          "NMI",
+          56112,
+          743
+        ],
+        [
+          "SUPER SONIC",
+          "NMI",
+          56115,
+          743
+        ]
+      ],
+      "all55_executed_instruction_boundaries": true,
+      "current_Main_and_next_real_NMI_Main_exact": true,
+      "footer_or_stored_SP_masks": 0,
+      "local_P_comparison_excludes_only_nonphysical_B_bit": true,
+      "normal_public_worker_reachability_is_separate_review": true
+    },
+    "review": {
+      "passed": true,
+      "parent_SHA256": "d553bc2e838f9fd86cf50fdc1d17ca6444d3925660260a8afc0cd8aa70e34992",
+      "candidate_SHA256": "162150086b92963695fcf40a9b39791d1eaf5744d7d7f0f73c205092086c5216",
+      "source_CPU_only": true,
+      "source_review": {
+        "passed": true,
+        "tight_lease": [
+          2,
+          55983,
+          56131
+        ],
+        "packet_near_relative_word_absolute_refs": [],
+        "indexed_leads": [
+          [
+            "feedback",
+            55406,
+            189,
+            55792
+          ],
+          [
+            "feedback",
+            55420,
+            189,
+            55792
+          ],
+          [
+            "feedback",
+            55681,
+            189,
+            55803
+          ],
+          [
+            "feedback",
+            55687,
+            189,
+            55802
+          ]
+        ],
+        "indexed_source_bound_max": 55813,
+        "native_fixed_aliases": "FE23 DAF7 after unconditionalC=FD; FE85CA DB09 after unconditionalC=C4.",
+        "genuine_C1_call": "A738 LDA D5 / A73A JSR015A / A73D JMPA7D5",
+        "preceding_Sonic_path": "A75B highB0; normalize/pushnonzerooffset<114; A773 STY016C=B0; A776 JMPA738.",
+        "implied_fields": "With realC1 ancestry, D5/targetB0B0/016D return follow unchanged SFC and no intervening transport writer. IRQ/NMI must restore transport.",
+        "normal_publication": "GameLoop firstarmsFF. Sonic RdsMainGateEnd clears5FFF beforeSTA0139=0. BusyNMI skips normal decrement; ordinary audio AND1 cannot setbit0.",
+        "fixed_RDA_cookie_views": [],
+        "limits": "Declared Main/publicCo paths and source pointer ranges. No arbitrary corruptedstack/pointer proof, no artificial normal-ready fast admission, no claim every other publicAPI obeys a new mutex."
+      },
+      "normal_ready_seeds": [
+        {
+          "name": "SONIC",
+          "NmiDisable": 0,
+          "busy": 0,
+          "original_markers": [
+            1,
+            215
+          ],
+          "frame": 170
+        },
+        {
+          "name": "SUPER SONIC",
+          "NmiDisable": 0,
+          "busy": 0,
+          "original_markers": [
+            1,
+            215
+          ],
+          "frame": 170
+        }
+      ],
+      "normal_public": {
+        "passed": true,
+        "cases": 912,
+        "cohorts": [
+          {
+            "name": "SONIC",
+            "cases": 456,
+            "success_hook_hits": 0,
+            "end_scope_disable": [
+              [
+                0,
+                0
+              ]
+            ]
+          },
+          {
+            "name": "SUPER SONIC",
+            "cases": 456,
+            "success_hook_hits": 0,
+            "end_scope_disable": [
+              [
+                0,
+                0
+              ]
+            ]
+          }
+        ],
+        "all38_rows_three_P_previous0_or25": true,
+        "actual_and_explicit8352_stale_stack": true,
+        "no_busy_or_NmiDisable_input_rewrite": true,
+        "complete_public_AXYP_SP_liveframe_state_and_ordered_IO_exact": true,
+        "cold_parent_and_candidate_have_actual_own_cookie": true,
+        "changed_code_and_exact_cookie_identity_only_normalized": true
+      },
+      "normal_fallback_NMI": {
+        "passed": true,
+        "pairs": 44,
+        "sites": [
+          [
+            2,
+            55872
+          ],
+          [
+            2,
+            55875
+          ],
+          [
+            2,
+            55877
+          ],
+          [
+            2,
+            55933
+          ],
+          [
+            2,
+            55934
+          ],
+          [
+            193,
+            42808
+          ],
+          [
+            193,
+            42873
+          ],
+          [
+            193,
+            42965
+          ],
+          [
+            193,
+            43121
+          ],
+          [
+            213,
+            43228
+          ],
+          [
+            213,
+            45232
+          ]
+        ],
+        "previous0_and25_both_forms": true,
+        "naturally0_guard_at_every_injected_normal_NMI": true,
+        "stale8352_stack_retained": true,
+        "foreground_AXYP_liveframe_SMC_maps_and_complete_public_return_exact": true,
+        "all_changed_mapper_transactions_absent_on_public_miss": true,
+        "no_fast_worker_normal_NMI_claim": true
+      },
+      "no_fast_worker_normal_NMI_inference": true,
+      "Mesen": false,
+      "ROM_copies": 0,
+      "output_files": 0,
+      "source_SHA256": {
+        "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/check_shared_sonic_epoch_exit_review_1202.py": "6981c88e0625ce10d43b997295eb4f4cc3ac4cf90f085bcd10415a39cf84ae3b",
+        "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/compose_shared_sonic_epoch_exit_1202.py": "a019592b8852f00613f0bc25df63066e1594dc603b22484f7aaba344b3498b71",
+        "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/compose_shared_sonic_snapshot_activation_1202.py": "8ea995c89741933b20e3e2b1db7f0c418b1cf00d6f11389428e3805bc7f9e711",
+        "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/compose_shared_d5_epoch_inline_1130.py": "6b797c4095c0ad9d8bbd5bf58bc348c32752cfd9b7d14d7b55c4c8a2554847c1",
+        "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/check_shared_callback_joint_1130.py": "a20f0ba4ab8a1a8b395fbc077591e96142597a3f2131b68999cce4e261c6fd91",
+        "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/check_shared_header_pair_1130.py": "d4462a3e3b5210ce18bb7c3ea3b2a29b26cfd88fb4c4519a20a1724d05973278",
+        "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/profile_current_cpu_pages_1130.py": "2d39d18631471696fa7cdd6472ac4aaf94e82af9ebddc4cf77f8d1356c03a963",
+        "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/check_hogan_current_bounded_v1.py": "3e74e69f50c19e07ba022861c0b0ecb2c590b470c6677f07f172a0ee4ceb2422",
+        "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/check_ff_white_mushroom_current_1110.py": "c6c3a7dca9cea3bf4577d5038f74a22261be8989edc1ad87ddd8590d0e581de0",
+        "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/profile_sonic_empty_cpu_1110.py": "a20b2704fb44e4a1c15edb0a61a25c887cd21cbee4bdb00448dc366e870b9118",
+        "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/check_shared_tail_residency_1130.py": "9a2676b6c84750fec6edf603297a29479f6918e6cb912ed8a8e7faeef27ea86c",
+        "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/compose_shared_dmc_funding_1130.py": "443df134f826b003f49f2b43da0255d201d6adb65a83a20217989c0c495bf0ba",
+        "C:/Users/kando/Documents/ChatGPT/SMB Crossover/src/game.s": "ce537bee52525815762b89d5e2a432aa10140bbadac28560344f18cf4c367dd6",
+        "C:/Users/kando/Documents/ChatGPT/SMB Crossover/src/reset.s": "e108562a322dfe93c95caec209dd44329bee5ecedc6bd08083f80497f05172f5",
+        "C:/Users/kando/Documents/ChatGPT/SMB Crossover/src/rogue_dawn_audio_scheduler_hooks_v5.s": "c43ef9c72fb1f553807106e7d42cf6f156719dc61b8bcf2416c5eda599b2bdf5",
+        "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/reference/sonic_shared_audio_1110.s": "7f90dacb40743a5d5db9183fca7da71469d821fe2f12dd3cc674a73f4d1e3333",
+        "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/reference/sonic_current_auth_epoch_1122.s": "cfc53456c07f79b186e952204039105d079dd7b2a8eed69edcc316490ccdf158",
+        "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/reference/sonic_sms_ring_adapter_1110.s": "14a3e78cf0c33088a0e94fb78ef9672b24f1dc33826b8d99f7b89152830fc017",
+        "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/reference/sonic_sms_ring_contact_1110.s": "1b924a9b6af0d90d7e93780bfa8ae98c4ed8796a4ab13b59c97cd8b0b994d02c",
+        "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/reference/sonic_drop_projection_1110.s": "63e240c51ed9df833d8450fe6b217215b740ac840da8479bde28340ef1b68fb4"
+      }
+    }
+  },
+  "bindings": {
+    "C:/Users/kando/AppData/Local/Programs/Python/Python314/Lib/site-packages/py65/devices/mpu6502.py": "15d93835b4f279b702270d9a0b417938291347ec57cc12d9e0307cd344d381fe",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/docs/qa/shared-sonic-snapshot-activation-source-1202.json": "b93631f69e552c9143570673555015874fa1d71f612a8fd01b4b3c6087a4f631",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/src/guest_powerups.s": "a8b224149a36df6df96c181b87d9a8ee226eefcba541c732a5cb91fa3b6275df",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/src/memory.s": "943859a99c781171a5769aec8efbf18921e38a5a87e72262b41bc60997a28119",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/src/mmc5.s": "83a46b7e0900f0bca284fbbb3a4436f583b004bb762f79f3a2358d72131cd8cb",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/check_ff_white_mushroom_current_1110.py": "c6c3a7dca9cea3bf4577d5038f74a22261be8989edc1ad87ddd8590d0e581de0",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/check_hogan_current_bounded_v1.py": "3e74e69f50c19e07ba022861c0b0ecb2c590b470c6677f07f172a0ee4ceb2422",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/check_mike_draw_return_1130.py": "f717658429b74e9efe52d434640134f3fb2549ac6f164ccfe44652849b08919b",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/check_shared_callback_joint_1130.py": "a20f0ba4ab8a1a8b395fbc077591e96142597a3f2131b68999cce4e261c6fd91",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/check_shared_header_pair_1130.py": "d4462a3e3b5210ce18bb7c3ea3b2a29b26cfd88fb4c4519a20a1724d05973278",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/check_shared_sonic_epoch_exit_1202.py": "ac820c0d8134ff7083ccdf24d3332a72dd87eb55af88d917ac1754f9b12c9360",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/check_shared_sonic_snapshot_ingress_1202.py": "33fcd7a4f10901309f46887934befd0adcf9de32c96e7c3594bd06e8dc018788",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/check_tmnt_render_oa.py": "32033893e48055adc9a23c661238e9331dd1db856be51b753ba9b6781eb528e4",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/compose_shared_d5_epoch_inline_1130.py": "6b797c4095c0ad9d8bbd5bf58bc348c32752cfd9b7d14d7b55c4c8a2554847c1",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/compose_shared_ff_four_lane_auth_1202.py": "50ff132d8c75614d9d11e2a7232f7883002f32143e2be1a200f76998f91d26aa",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/compose_shared_sonic_epoch_exit_1202.py": "a019592b8852f00613f0bc25df63066e1594dc603b22484f7aaba344b3498b71",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/compose_shared_sonic_snapshot_activation_1202.py": "8ea995c89741933b20e3e2b1db7f0c418b1cf00d6f11389428e3805bc7f9e711",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/profile_current_cpu_pages_1130.py": "2d39d18631471696fa7cdd6472ac4aaf94e82af9ebddc4cf77f8d1356c03a963",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/scan_roster_strict_main_1130.py": "35aac90a5288c8c532dfbc06edfe409e7c98b203315449f5a7212850f1786a07",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/verify_native_relocation.py": "1bab7154bc2e5468e827087d14030a7e30c4d3676db5e775ef15de4d0c34ce11",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/reference/sonic_current_auth_epoch_1122.s": "cfc53456c07f79b186e952204039105d079dd7b2a8eed69edcc316490ccdf158",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/reference/sonic_sms_compact_cold_worker_1110.py": "9be550fe16764fd0eeef3f429d453883fc26edf1d8f4710423eebc8d04939bd2",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/check_shared_sonic_epoch_exit_review_1202.py": "6981c88e0625ce10d43b997295eb4f4cc3ac4cf90f085bcd10415a39cf84ae3b",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/profile_sonic_empty_cpu_1110.py": "a20b2704fb44e4a1c15edb0a61a25c887cd21cbee4bdb00448dc366e870b9118",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/check_shared_tail_residency_1130.py": "9a2676b6c84750fec6edf603297a29479f6918e6cb912ed8a8e7faeef27ea86c",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/compose_shared_dmc_funding_1130.py": "443df134f826b003f49f2b43da0255d201d6adb65a83a20217989c0c495bf0ba",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/src/game.s": "ce537bee52525815762b89d5e2a432aa10140bbadac28560344f18cf4c367dd6",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/src/reset.s": "e108562a322dfe93c95caec209dd44329bee5ecedc6bd08083f80497f05172f5",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/src/rogue_dawn_audio_scheduler_hooks_v5.s": "c43ef9c72fb1f553807106e7d42cf6f156719dc61b8bcf2416c5eda599b2bdf5",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/reference/sonic_shared_audio_1110.s": "7f90dacb40743a5d5db9183fca7da71469d821fe2f12dd3cc674a73f4d1e3333",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/reference/sonic_sms_ring_adapter_1110.s": "14a3e78cf0c33088a0e94fb78ef9672b24f1dc33826b8d99f7b89152830fc017",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/reference/sonic_sms_ring_contact_1110.s": "1b924a9b6af0d90d7e93780bfa8ae98c4ed8796a4ab13b59c97cd8b0b994d02c",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/reference/sonic_drop_projection_1110.s": "63e240c51ed9df833d8450fe6b217215b740ac840da8479bde28340ef1b68fb4"
+  },
+  "stage_provenance": {
+    "lifecycle": {
+      "C:/Users/kando/AppData/Local/Programs/Python/Python314/Lib/site-packages/py65/devices/mpu6502.py": "15d93835b4f279b702270d9a0b417938291347ec57cc12d9e0307cd344d381fe",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/docs/qa/shared-sonic-snapshot-activation-source-1202.json": "b93631f69e552c9143570673555015874fa1d71f612a8fd01b4b3c6087a4f631",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/src/guest_powerups.s": "a8b224149a36df6df96c181b87d9a8ee226eefcba541c732a5cb91fa3b6275df",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/src/memory.s": "943859a99c781171a5769aec8efbf18921e38a5a87e72262b41bc60997a28119",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/src/mmc5.s": "83a46b7e0900f0bca284fbbb3a4436f583b004bb762f79f3a2358d72131cd8cb",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/check_ff_white_mushroom_current_1110.py": "c6c3a7dca9cea3bf4577d5038f74a22261be8989edc1ad87ddd8590d0e581de0",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/check_hogan_current_bounded_v1.py": "3e74e69f50c19e07ba022861c0b0ecb2c590b470c6677f07f172a0ee4ceb2422",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/check_mike_draw_return_1130.py": "f717658429b74e9efe52d434640134f3fb2549ac6f164ccfe44652849b08919b",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/check_shared_callback_joint_1130.py": "a20f0ba4ab8a1a8b395fbc077591e96142597a3f2131b68999cce4e261c6fd91",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/check_shared_header_pair_1130.py": "d4462a3e3b5210ce18bb7c3ea3b2a29b26cfd88fb4c4519a20a1724d05973278",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/check_shared_sonic_epoch_exit_1202.py": "ac820c0d8134ff7083ccdf24d3332a72dd87eb55af88d917ac1754f9b12c9360",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/check_shared_sonic_snapshot_ingress_1202.py": "33fcd7a4f10901309f46887934befd0adcf9de32c96e7c3594bd06e8dc018788",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/check_tmnt_render_oa.py": "32033893e48055adc9a23c661238e9331dd1db856be51b753ba9b6781eb528e4",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/compose_shared_d5_epoch_inline_1130.py": "6b797c4095c0ad9d8bbd5bf58bc348c32752cfd9b7d14d7b55c4c8a2554847c1",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/compose_shared_ff_four_lane_auth_1202.py": "50ff132d8c75614d9d11e2a7232f7883002f32143e2be1a200f76998f91d26aa",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/compose_shared_sonic_epoch_exit_1202.py": "a019592b8852f00613f0bc25df63066e1594dc603b22484f7aaba344b3498b71",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/compose_shared_sonic_snapshot_activation_1202.py": "8ea995c89741933b20e3e2b1db7f0c418b1cf00d6f11389428e3805bc7f9e711",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/profile_current_cpu_pages_1130.py": "2d39d18631471696fa7cdd6472ac4aaf94e82af9ebddc4cf77f8d1356c03a963",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/scan_roster_strict_main_1130.py": "35aac90a5288c8c532dfbc06edfe409e7c98b203315449f5a7212850f1786a07",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/verify_native_relocation.py": "1bab7154bc2e5468e827087d14030a7e30c4d3676db5e775ef15de4d0c34ce11",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/reference/sonic_current_auth_epoch_1122.s": "cfc53456c07f79b186e952204039105d079dd7b2a8eed69edcc316490ccdf158",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/reference/sonic_sms_compact_cold_worker_1110.py": "9be550fe16764fd0eeef3f429d453883fc26edf1d8f4710423eebc8d04939bd2"
+    },
+    "faults": {
+      "C:/Users/kando/AppData/Local/Programs/Python/Python314/Lib/site-packages/py65/devices/mpu6502.py": "15d93835b4f279b702270d9a0b417938291347ec57cc12d9e0307cd344d381fe",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/docs/qa/shared-sonic-snapshot-activation-source-1202.json": "b93631f69e552c9143570673555015874fa1d71f612a8fd01b4b3c6087a4f631",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/src/guest_powerups.s": "a8b224149a36df6df96c181b87d9a8ee226eefcba541c732a5cb91fa3b6275df",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/src/memory.s": "943859a99c781171a5769aec8efbf18921e38a5a87e72262b41bc60997a28119",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/src/mmc5.s": "83a46b7e0900f0bca284fbbb3a4436f583b004bb762f79f3a2358d72131cd8cb",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/check_ff_white_mushroom_current_1110.py": "c6c3a7dca9cea3bf4577d5038f74a22261be8989edc1ad87ddd8590d0e581de0",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/check_hogan_current_bounded_v1.py": "3e74e69f50c19e07ba022861c0b0ecb2c590b470c6677f07f172a0ee4ceb2422",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/check_mike_draw_return_1130.py": "f717658429b74e9efe52d434640134f3fb2549ac6f164ccfe44652849b08919b",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/check_shared_callback_joint_1130.py": "a20f0ba4ab8a1a8b395fbc077591e96142597a3f2131b68999cce4e261c6fd91",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/check_shared_header_pair_1130.py": "d4462a3e3b5210ce18bb7c3ea3b2a29b26cfd88fb4c4519a20a1724d05973278",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/check_shared_sonic_epoch_exit_1202.py": "ac820c0d8134ff7083ccdf24d3332a72dd87eb55af88d917ac1754f9b12c9360",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/check_shared_sonic_snapshot_ingress_1202.py": "33fcd7a4f10901309f46887934befd0adcf9de32c96e7c3594bd06e8dc018788",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/check_tmnt_render_oa.py": "32033893e48055adc9a23c661238e9331dd1db856be51b753ba9b6781eb528e4",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/compose_shared_d5_epoch_inline_1130.py": "6b797c4095c0ad9d8bbd5bf58bc348c32752cfd9b7d14d7b55c4c8a2554847c1",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/compose_shared_ff_four_lane_auth_1202.py": "50ff132d8c75614d9d11e2a7232f7883002f32143e2be1a200f76998f91d26aa",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/compose_shared_sonic_epoch_exit_1202.py": "a019592b8852f00613f0bc25df63066e1594dc603b22484f7aaba344b3498b71",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/compose_shared_sonic_snapshot_activation_1202.py": "8ea995c89741933b20e3e2b1db7f0c418b1cf00d6f11389428e3805bc7f9e711",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/profile_current_cpu_pages_1130.py": "2d39d18631471696fa7cdd6472ac4aaf94e82af9ebddc4cf77f8d1356c03a963",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/scan_roster_strict_main_1130.py": "35aac90a5288c8c532dfbc06edfe409e7c98b203315449f5a7212850f1786a07",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/verify_native_relocation.py": "1bab7154bc2e5468e827087d14030a7e30c4d3676db5e775ef15de4d0c34ce11",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/reference/sonic_current_auth_epoch_1122.s": "cfc53456c07f79b186e952204039105d079dd7b2a8eed69edcc316490ccdf158",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/reference/sonic_sms_compact_cold_worker_1110.py": "9be550fe16764fd0eeef3f429d453883fc26edf1d8f4710423eebc8d04939bd2"
+    },
+    "main": {
+      "C:/Users/kando/AppData/Local/Programs/Python/Python314/Lib/site-packages/py65/devices/mpu6502.py": "15d93835b4f279b702270d9a0b417938291347ec57cc12d9e0307cd344d381fe",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/docs/qa/shared-sonic-snapshot-activation-source-1202.json": "b93631f69e552c9143570673555015874fa1d71f612a8fd01b4b3c6087a4f631",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/src/guest_powerups.s": "a8b224149a36df6df96c181b87d9a8ee226eefcba541c732a5cb91fa3b6275df",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/src/memory.s": "943859a99c781171a5769aec8efbf18921e38a5a87e72262b41bc60997a28119",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/src/mmc5.s": "83a46b7e0900f0bca284fbbb3a4436f583b004bb762f79f3a2358d72131cd8cb",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/check_ff_white_mushroom_current_1110.py": "c6c3a7dca9cea3bf4577d5038f74a22261be8989edc1ad87ddd8590d0e581de0",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/check_hogan_current_bounded_v1.py": "3e74e69f50c19e07ba022861c0b0ecb2c590b470c6677f07f172a0ee4ceb2422",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/check_mike_draw_return_1130.py": "f717658429b74e9efe52d434640134f3fb2549ac6f164ccfe44652849b08919b",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/check_shared_callback_joint_1130.py": "a20f0ba4ab8a1a8b395fbc077591e96142597a3f2131b68999cce4e261c6fd91",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/check_shared_header_pair_1130.py": "d4462a3e3b5210ce18bb7c3ea3b2a29b26cfd88fb4c4519a20a1724d05973278",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/check_shared_sonic_epoch_exit_1202.py": "ac820c0d8134ff7083ccdf24d3332a72dd87eb55af88d917ac1754f9b12c9360",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/check_shared_sonic_snapshot_ingress_1202.py": "33fcd7a4f10901309f46887934befd0adcf9de32c96e7c3594bd06e8dc018788",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/check_tmnt_render_oa.py": "32033893e48055adc9a23c661238e9331dd1db856be51b753ba9b6781eb528e4",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/compose_shared_d5_epoch_inline_1130.py": "6b797c4095c0ad9d8bbd5bf58bc348c32752cfd9b7d14d7b55c4c8a2554847c1",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/compose_shared_ff_four_lane_auth_1202.py": "50ff132d8c75614d9d11e2a7232f7883002f32143e2be1a200f76998f91d26aa",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/compose_shared_sonic_epoch_exit_1202.py": "a019592b8852f00613f0bc25df63066e1594dc603b22484f7aaba344b3498b71",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/compose_shared_sonic_snapshot_activation_1202.py": "8ea995c89741933b20e3e2b1db7f0c418b1cf00d6f11389428e3805bc7f9e711",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/profile_current_cpu_pages_1130.py": "2d39d18631471696fa7cdd6472ac4aaf94e82af9ebddc4cf77f8d1356c03a963",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/scan_roster_strict_main_1130.py": "35aac90a5288c8c532dfbc06edfe409e7c98b203315449f5a7212850f1786a07",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/verify_native_relocation.py": "1bab7154bc2e5468e827087d14030a7e30c4d3676db5e775ef15de4d0c34ce11",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/reference/sonic_current_auth_epoch_1122.s": "cfc53456c07f79b186e952204039105d079dd7b2a8eed69edcc316490ccdf158",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/reference/sonic_sms_compact_cold_worker_1110.py": "9be550fe16764fd0eeef3f429d453883fc26edf1d8f4710423eebc8d04939bd2"
+    },
+    "ISR": {
+      "C:/Users/kando/AppData/Local/Programs/Python/Python314/Lib/site-packages/py65/devices/mpu6502.py": "15d93835b4f279b702270d9a0b417938291347ec57cc12d9e0307cd344d381fe",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/docs/qa/shared-sonic-snapshot-activation-source-1202.json": "b93631f69e552c9143570673555015874fa1d71f612a8fd01b4b3c6087a4f631",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/src/guest_powerups.s": "a8b224149a36df6df96c181b87d9a8ee226eefcba541c732a5cb91fa3b6275df",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/src/memory.s": "943859a99c781171a5769aec8efbf18921e38a5a87e72262b41bc60997a28119",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/src/mmc5.s": "83a46b7e0900f0bca284fbbb3a4436f583b004bb762f79f3a2358d72131cd8cb",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/check_ff_white_mushroom_current_1110.py": "c6c3a7dca9cea3bf4577d5038f74a22261be8989edc1ad87ddd8590d0e581de0",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/check_hogan_current_bounded_v1.py": "3e74e69f50c19e07ba022861c0b0ecb2c590b470c6677f07f172a0ee4ceb2422",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/check_mike_draw_return_1130.py": "f717658429b74e9efe52d434640134f3fb2549ac6f164ccfe44652849b08919b",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/check_shared_callback_joint_1130.py": "a20f0ba4ab8a1a8b395fbc077591e96142597a3f2131b68999cce4e261c6fd91",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/check_shared_header_pair_1130.py": "d4462a3e3b5210ce18bb7c3ea3b2a29b26cfd88fb4c4519a20a1724d05973278",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/check_shared_sonic_epoch_exit_1202.py": "ac820c0d8134ff7083ccdf24d3332a72dd87eb55af88d917ac1754f9b12c9360",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/check_shared_sonic_snapshot_ingress_1202.py": "33fcd7a4f10901309f46887934befd0adcf9de32c96e7c3594bd06e8dc018788",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/check_tmnt_render_oa.py": "32033893e48055adc9a23c661238e9331dd1db856be51b753ba9b6781eb528e4",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/compose_shared_d5_epoch_inline_1130.py": "6b797c4095c0ad9d8bbd5bf58bc348c32752cfd9b7d14d7b55c4c8a2554847c1",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/compose_shared_ff_four_lane_auth_1202.py": "50ff132d8c75614d9d11e2a7232f7883002f32143e2be1a200f76998f91d26aa",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/compose_shared_sonic_epoch_exit_1202.py": "a019592b8852f00613f0bc25df63066e1594dc603b22484f7aaba344b3498b71",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/compose_shared_sonic_snapshot_activation_1202.py": "8ea995c89741933b20e3e2b1db7f0c418b1cf00d6f11389428e3805bc7f9e711",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/profile_current_cpu_pages_1130.py": "2d39d18631471696fa7cdd6472ac4aaf94e82af9ebddc4cf77f8d1356c03a963",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/scan_roster_strict_main_1130.py": "35aac90a5288c8c532dfbc06edfe409e7c98b203315449f5a7212850f1786a07",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/verify_native_relocation.py": "1bab7154bc2e5468e827087d14030a7e30c4d3676db5e775ef15de4d0c34ce11",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/reference/sonic_current_auth_epoch_1122.s": "cfc53456c07f79b186e952204039105d079dd7b2a8eed69edcc316490ccdf158",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/reference/sonic_sms_compact_cold_worker_1110.py": "9be550fe16764fd0eeef3f429d453883fc26edf1d8f4710423eebc8d04939bd2"
+    },
+    "review": {
+      "C:/Users/kando/AppData/Local/Programs/Python/Python314/Lib/site-packages/py65/devices/mpu6502.py": "15d93835b4f279b702270d9a0b417938291347ec57cc12d9e0307cd344d381fe",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/docs/qa/shared-sonic-snapshot-activation-source-1202.json": "b93631f69e552c9143570673555015874fa1d71f612a8fd01b4b3c6087a4f631",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/src/guest_powerups.s": "a8b224149a36df6df96c181b87d9a8ee226eefcba541c732a5cb91fa3b6275df",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/src/memory.s": "943859a99c781171a5769aec8efbf18921e38a5a87e72262b41bc60997a28119",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/src/mmc5.s": "83a46b7e0900f0bca284fbbb3a4436f583b004bb762f79f3a2358d72131cd8cb",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/check_ff_white_mushroom_current_1110.py": "c6c3a7dca9cea3bf4577d5038f74a22261be8989edc1ad87ddd8590d0e581de0",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/check_hogan_current_bounded_v1.py": "3e74e69f50c19e07ba022861c0b0ecb2c590b470c6677f07f172a0ee4ceb2422",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/check_mike_draw_return_1130.py": "f717658429b74e9efe52d434640134f3fb2549ac6f164ccfe44652849b08919b",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/check_shared_callback_joint_1130.py": "a20f0ba4ab8a1a8b395fbc077591e96142597a3f2131b68999cce4e261c6fd91",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/check_shared_header_pair_1130.py": "d4462a3e3b5210ce18bb7c3ea3b2a29b26cfd88fb4c4519a20a1724d05973278",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/check_shared_sonic_epoch_exit_1202.py": "ac820c0d8134ff7083ccdf24d3332a72dd87eb55af88d917ac1754f9b12c9360",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/check_shared_sonic_snapshot_ingress_1202.py": "33fcd7a4f10901309f46887934befd0adcf9de32c96e7c3594bd06e8dc018788",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/check_tmnt_render_oa.py": "32033893e48055adc9a23c661238e9331dd1db856be51b753ba9b6781eb528e4",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/compose_shared_d5_epoch_inline_1130.py": "6b797c4095c0ad9d8bbd5bf58bc348c32752cfd9b7d14d7b55c4c8a2554847c1",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/compose_shared_ff_four_lane_auth_1202.py": "50ff132d8c75614d9d11e2a7232f7883002f32143e2be1a200f76998f91d26aa",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/compose_shared_sonic_epoch_exit_1202.py": "a019592b8852f00613f0bc25df63066e1594dc603b22484f7aaba344b3498b71",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/compose_shared_sonic_snapshot_activation_1202.py": "8ea995c89741933b20e3e2b1db7f0c418b1cf00d6f11389428e3805bc7f9e711",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/profile_current_cpu_pages_1130.py": "2d39d18631471696fa7cdd6472ac4aaf94e82af9ebddc4cf77f8d1356c03a963",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/scan_roster_strict_main_1130.py": "35aac90a5288c8c532dfbc06edfe409e7c98b203315449f5a7212850f1786a07",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/verify_native_relocation.py": "1bab7154bc2e5468e827087d14030a7e30c4d3676db5e775ef15de4d0c34ce11",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/reference/sonic_current_auth_epoch_1122.s": "cfc53456c07f79b186e952204039105d079dd7b2a8eed69edcc316490ccdf158",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/reference/sonic_sms_compact_cold_worker_1110.py": "9be550fe16764fd0eeef3f429d453883fc26edf1d8f4710423eebc8d04939bd2",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/check_shared_sonic_epoch_exit_review_1202.py": "6981c88e0625ce10d43b997295eb4f4cc3ac4cf90f085bcd10415a39cf84ae3b",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/profile_sonic_empty_cpu_1110.py": "a20b2704fb44e4a1c15edb0a61a25c887cd21cbee4bdb00448dc366e870b9118",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/check_shared_tail_residency_1130.py": "9a2676b6c84750fec6edf603297a29479f6918e6cb912ed8a8e7faeef27ea86c",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/compose_shared_dmc_funding_1130.py": "443df134f826b003f49f2b43da0255d201d6adb65a83a20217989c0c495bf0ba",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/src/game.s": "ce537bee52525815762b89d5e2a432aa10140bbadac28560344f18cf4c367dd6",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/src/reset.s": "e108562a322dfe93c95caec209dd44329bee5ecedc6bd08083f80497f05172f5",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/src/rogue_dawn_audio_scheduler_hooks_v5.s": "c43ef9c72fb1f553807106e7d42cf6f156719dc61b8bcf2416c5eda599b2bdf5",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/reference/sonic_shared_audio_1110.s": "7f90dacb40743a5d5db9183fca7da71469d821fe2f12dd3cc674a73f4d1e3333",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/reference/sonic_sms_ring_adapter_1110.s": "14a3e78cf0c33088a0e94fb78ef9672b24f1dc33826b8d99f7b89152830fc017",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/reference/sonic_sms_ring_contact_1110.s": "1b924a9b6af0d90d7e93780bfa8ae98c4ed8796a4ab13b59c97cd8b0b994d02c",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/reference/sonic_drop_projection_1110.s": "63e240c51ed9df833d8450fe6b217215b740ac840da8479bde28340ef1b68fb4"
+    }
+  },
+  "inherited_indexed_range_checker_SHA256": "33fcd7a4f10901309f46887934befd0adcf9de32c96e7c3594bd06e8dc018788",
+  "native_reserved_0100_013f_explicit": true,
+  "superseded_unaccepted_aggregate": {
+    "SHA256": "eb79c3fbe332669d226ab806944db822653537fc7641d0bcfea4f2b28eaba669",
+    "reason": "Inherited comparator omitted native0100..013F. No runtime bytes changed."
+  },
+  "footer_or_stored_SP_masks": 0,
+  "files_written": 1,
+  "ROM_copies": 0,
+  "scope": "Source CPU only; no native cadence/full-route or delivery claim. Native tests require the complete all-stage proof."
+}
