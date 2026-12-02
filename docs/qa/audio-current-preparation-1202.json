@@ -1,0 +1,263 @@
+{
+  "passed": true,
+  "Mesen": true,
+  "source_CPU_only": false,
+  "scope": "Current1621 native Hogan/Rogue opening baselines plus112 paired source-CPU Main/audio measurements for joint0cfac. These are integration/preparation records, not completed audio source qualification or native candidate acceptance.",
+  "baselines": [
+    {
+      "character": "HULK HOGAN",
+      "ROM": "162150086b92963695fcf40a9b39791d1eaf5744d7d7f0f73c205092086c5216",
+      "receipt_SHA256": "d92dd056528402ff4bc4a691173a5e419e2d48a9cf8b666637aab4654abf45bc",
+      "launch": "actual Downloads",
+      "cadence": {
+        "inclusive_video_frames": 144,
+        "measured_Main": 96,
+        "Main_return_histogram": {
+          "0": 48,
+          "1": 96
+        },
+        "no_controller_read_frames": 96,
+        "native_lag_NMI": 96,
+        "inclusive_Main_costs": {
+          "idle": {
+            "calls": 48,
+            "cycles": 1763971,
+            "maximum": 45383
+          },
+          "right": {
+            "calls": 48,
+            "cycles": 1890162,
+            "maximum": 52962
+          }
+        }
+      }
+    },
+    {
+      "character": "ROGUE DAWN",
+      "ROM": "162150086b92963695fcf40a9b39791d1eaf5744d7d7f0f73c205092086c5216",
+      "receipt_SHA256": "0e4f7a7d48506fd2a126c8b533e8f87bade9ccc6cf4406c08dea8bbc17189053",
+      "launch": "actual Downloads",
+      "cadence": {
+        "inclusive_video_frames": 75,
+        "measured_Main": 64,
+        "Main_return_histogram": {
+          "0": 32,
+          "1": 22,
+          "2": 21
+        },
+        "no_controller_read_frames": 43,
+        "native_lag_NMI": 43,
+        "inclusive_Main_costs": {
+          "idle": {
+            "calls": 48,
+            "cycles": 1218148,
+            "maximum": 33589
+          },
+          "right": {
+            "calls": 16,
+            "cycles": 468798,
+            "maximum": 33073
+          }
+        }
+      }
+    }
+  ],
+  "current_audio_measures": [
+    {
+      "passed": true,
+      "parent_SHA256": "162150086b92963695fcf40a9b39791d1eaf5744d7d7f0f73c205092086c5216",
+      "candidate_SHA256": "0cfac45ac9036a29206896dfd84d770e9d086dfd7d1d6edfe04bc1795986b003",
+      "names": [
+        "MARIO",
+        "MINI MARIO",
+        "BASS",
+        "ROGUE DAWN"
+      ],
+      "paired_Main": 56,
+      "rows": [
+        {
+          "name": "MARIO",
+          "updates": 14,
+          "cycle_saving_histogram": {
+            "0": 14
+          },
+          "actual_Main_cycles": 213406,
+          "first_idle_NMI": [
+            1337,
+            1337
+          ]
+        },
+        {
+          "name": "MINI MARIO",
+          "updates": 14,
+          "cycle_saving_histogram": {
+            "0": 1,
+            "16": 1,
+            "17": 1,
+            "24": 1,
+            "25": 1,
+            "76": 7,
+            "-40": 2
+          },
+          "actual_Main_cycles": 188816,
+          "first_idle_NMI": [
+            4139,
+            4063
+          ]
+        },
+        {
+          "name": "BASS",
+          "updates": 14,
+          "cycle_saving_histogram": {
+            "0": 1,
+            "9": 1,
+            "16": 1,
+            "17": 1,
+            "24": 1,
+            "76": 8,
+            "-40": 1
+          },
+          "actual_Main_cycles": 290950,
+          "first_idle_NMI": [
+            4576,
+            4500
+          ]
+        },
+        {
+          "name": "ROGUE DAWN",
+          "updates": 14,
+          "cycle_saving_histogram": {
+            "0": 1,
+            "8": 2,
+            "24": 2,
+            "25": 2,
+            "76": 5,
+            "-40": 1,
+            "-9": 1
+          },
+          "actual_Main_cycles": 298295,
+          "first_idle_NMI": [
+            8056,
+            7980
+          ]
+        }
+      ],
+      "bindings_SHA256": "f982dfe0dfd87a9a2d6478606399eecfe3d485d273b1fe0925e3c731847681d2",
+      "minimum_reached_SP": 186,
+      "separate_cold_menu_Start_images": 8,
+      "exact_AXYP_PC_SP_0100_017A_live_stack_all_private_RAM_ordered_IO_PPU_OAM": true,
+      "Main_cycles_unchanged": true,
+      "source_CPU_only": true,
+      "Mesen": false,
+      "ROM_copies": 0,
+      "output_files": 0
+    },
+    {
+      "passed": true,
+      "parent_SHA256": "162150086b92963695fcf40a9b39791d1eaf5744d7d7f0f73c205092086c5216",
+      "candidate_SHA256": "0cfac45ac9036a29206896dfd84d770e9d086dfd7d1d6edfe04bc1795986b003",
+      "names": [
+        "SONIC",
+        "SUPER SONIC"
+      ],
+      "paired_Main": 28,
+      "rows": [
+        {
+          "name": "SONIC",
+          "updates": 14,
+          "cycle_saving_histogram": {
+            "0": 14
+          },
+          "actual_Main_cycles": 492394,
+          "first_idle_NMI": [
+            1807,
+            1807
+          ]
+        },
+        {
+          "name": "SUPER SONIC",
+          "updates": 14,
+          "cycle_saving_histogram": {
+            "0": 14
+          },
+          "actual_Main_cycles": 492394,
+          "first_idle_NMI": [
+            1807,
+            1807
+          ]
+        }
+      ],
+      "bindings_SHA256": "f982dfe0dfd87a9a2d6478606399eecfe3d485d273b1fe0925e3c731847681d2",
+      "minimum_reached_SP": 202,
+      "separate_cold_menu_Start_images": 4,
+      "exact_AXYP_PC_SP_0100_017A_live_stack_all_private_RAM_ordered_IO_PPU_OAM": true,
+      "Main_cycles_unchanged": true,
+      "source_CPU_only": true,
+      "Mesen": false,
+      "ROM_copies": 0,
+      "output_files": 0
+    },
+    {
+      "passed": true,
+      "parent_SHA256": "162150086b92963695fcf40a9b39791d1eaf5744d7d7f0f73c205092086c5216",
+      "candidate_SHA256": "0cfac45ac9036a29206896dfd84d770e9d086dfd7d1d6edfe04bc1795986b003",
+      "names": [
+        "HULK HOGAN",
+        "FF FIGHTER"
+      ],
+      "paired_Main": 28,
+      "rows": [
+        {
+          "name": "HULK HOGAN",
+          "updates": 14,
+          "cycle_saving_histogram": {
+            "0": 1,
+            "9": 1,
+            "10": 1,
+            "24": 1,
+            "25": 1,
+            "76": 7,
+            "-40": 2
+          },
+          "actual_Main_cycles": 526093,
+          "first_idle_NMI": [
+            4201,
+            4125
+          ]
+        },
+        {
+          "name": "FF FIGHTER",
+          "updates": 14,
+          "cycle_saving_histogram": {
+            "0": 1,
+            "16": 1,
+            "17": 1,
+            "24": 1,
+            "25": 1,
+            "76": 7,
+            "-40": 2
+          },
+          "actual_Main_cycles": 577193,
+          "first_idle_NMI": [
+            4362,
+            4286
+          ]
+        }
+      ],
+      "bindings_SHA256": "f982dfe0dfd87a9a2d6478606399eecfe3d485d273b1fe0925e3c731847681d2",
+      "minimum_reached_SP": 194,
+      "separate_cold_menu_Start_images": 4,
+      "exact_AXYP_PC_SP_0100_017A_live_stack_all_private_RAM_ordered_IO_PPU_OAM": true,
+      "Main_cycles_unchanged": true,
+      "source_CPU_only": true,
+      "Mesen": false,
+      "ROM_copies": 0,
+      "output_files": 0
+    }
+  ],
+  "parent_native_QA": "docs/qa/shared-sonic-epoch-current-native-1202.json",
+  "captures": 0,
+  "videos": 0,
+  "ROM_copies": 0,
+  "parent_native_QA_SHA256": "55b17a86a675d063a1c1608b57ec1ba629c8c3d05b98162832615ca381bedcbb"
+}
