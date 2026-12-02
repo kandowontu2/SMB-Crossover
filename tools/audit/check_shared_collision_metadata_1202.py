@@ -298,6 +298,147 @@ def callbacks(raw,image=None,names=('SONIC','SUPER SONIC','FF FIGHTER','FF WHITE
   footer_masks=0,page1_masks=0,output_files=0,Mesen=False)
 
 
+def stage_protocols():
+ """Retain executed-stage identities across this receipt-only append."""
+ import ast
+ tree=ast.parse(Path(__file__).read_text())
+ groups={
+  'finite':{'peek','point','entry','equal_boundary','finite'},
+  'mains':{'peek','point','MainTrace','mains'},
+  'callbacks':{'peek','point','equal_boundary','MainTrace','run','owning_boundary',
+   'callback_stop','endpoint','callback_pair','detached_seed','callbacks'}}
+ expected={
+  'finite':'9064e7f43f910f36771b1522969cde6166ad72e742ce6e6ec684449e29135f11',
+  'mains':'d274426d9688c05977aa89bfab6cff28f6391a6fa9719afd3cc9c236031cb2a2',
+  'callbacks':'74d0fedc2e51100c510be95162dd8049467115d269eaaa2693ed7edaaccf1116'}
+ imports=[n for n in tree.body if isinstance(n,(ast.Import,ast.ImportFrom))]
+ digest=lambda nodes:H(ast.dump(ast.Module(body=nodes,type_ignores=[]),include_attributes=False).encode())
+ for kind,names in groups.items():
+  nodes=imports+[n for n in tree.body if isinstance(n,(ast.FunctionDef,ast.ClassDef))and n.name in names]
+  assert digest(nodes)==expected[kind],('Executed stage protocol changed',kind)
+ constants=[n for n in tree.body if isinstance(n,ast.Assign)and any(
+  isinstance(v,ast.Name)and v.id in{'N','W','H','ROM','IGNORED'}
+  for target in n.targets for v in ast.walk(target))]
+ constant_hash=digest(constants)
+ assert constant_hash=='071eee4a3cf2c3e820c89fc17a04bb5b79efb3482b67b87f4cd8740a985b4a2a'
+ return dict(passed=True,used_function_import_AST=expected,original_constants_AST=constant_hash,
+  executed_finite_checker_SHA256='1daee6f80366199b65f4f5368e980b0a27c3051357906c2d5a6e6106015d1f4d',
+  executed_Main_part1_checker_SHA256='fbc2f160d5f92760ea7dc294e2291f49c0ed96b1c1f6bd75d999b83a565f17d2',
+  executed_Main_part2_checker_SHA256='d1cd31a6c29efc75eb03689e5ada4adecb464c931a8352dca0f0a5000ae70a96',
+  executed_callback_checker_SHA256='0142350df1572a9a29e0f8cf65497856a74a92973f95e45162096d2f2aa1a70c',
+  current_checker_SHA256=H(Path(__file__).read_bytes()),model_cases_rerun=0)
+
+
+def make_receipt(raw,stages,ISR,review):
+ """Merge durable completed stages; never rerun the CPU matrices here.
+
+ stages is the full durable primary checkpoint. ISR is the union of the two
+ owners' original completed stage lists; review is the frozen independent
+ ingress result. Original execution bindings stay inside every stage.
+ """
+ import check_shared_collision_metadata_isr_protocol_1202 as Protocol
+ import check_shared_collision_metadata_ingress_1202 as Review
+ import compose_shared_empty_sfx_mix_current_1202 as Audio
+ root=Path(__file__).resolve().parents[2]
+ raw=bytes(raw);image=C.compose(raw)
+ assert H(raw)==C.CURRENT_PARENT and H(image)==C.CURRENT_CANDIDATE
+ assert H(Path(C.__file__).read_bytes())==Review.COMPOSER
+ assert C.inverse(image,raw)==raw
+ protocol=stage_protocols();original=stages['stages']
+ assert stages['parent_SHA256']==H(raw)and stages['candidate_SHA256']==H(image)
+ old_protocol=stages['stage_protocols']
+ assert old_protocol['verified_current_used_function_import_AST']==protocol['used_function_import_AST']
+ assert old_protocol['original_module_constants_AST']==protocol['original_constants_AST']
+ assert old_protocol['executed_composer_SHA256']==Review.COMPOSER
+ for kind in('flags','arguments'):
+  r=original[kind]
+  assert r['passed']and r['stage']==kind and r['cases']==131072 and r['owner_range']==[0,256]
+  assert(r['parent_SHA256'],r['candidate_SHA256'])==(H(raw),H(image))
+  assert r['AXYP_PC_SP_all_native_0100_013F_all_transport_0140_017A_live_page1_native_scratch_WRAM_maps_peripherals_exact']
+  assert sum(q['cases']for q in r['cycle_saving_histogram'])==131072
+  assert sum(q['calls']for q in r['targets'])==131072
+ main_parts=original['Main_parts'];main_rows=[r for part in main_parts for r in part['rows']]
+ callback_parts=original['callback_parts'];callback_rows=[r for part in callback_parts for r in part['rows']]
+ assert len(main_rows)==len({r['name']for r in main_rows})==26
+ assert sum(r['updates']for r in main_rows)==156
+ assert sum(part['paired_Main']for part in main_parts)==156
+ for part in main_parts:
+  assert part['passed']and(part['parent_SHA256'],part['candidate_SHA256'])==(H(raw),H(image))
+  assert part['exact_AXYP_PC_SP_native_0100_013F_transport_0140_017A_live_stack_all_private_RAM_ordered_IO_PPU_OAM']
+ for r in main_rows:
+  assert r['updates']==6 and sum(r['saved_cycle_histogram'].values())==6
+  assert r['Main_cycles'][0]-r['Main_cycles'][1]==sum(int(k)*n for k,n in r['saved_cycle_histogram'].items())
+  assert not r['dead_stack_history_difference_addresses']
+ assert len(callback_rows)==len({r['name']for r in callback_rows})==23
+ assert sum(r['pairs']for r in callback_rows)==sum(p['cases']for p in callback_parts)==1518
+ for part in callback_parts:
+  assert part['passed']and(part['parent_SHA256'],part['candidate_SHA256'])==(H(raw),H(image))
+  assert part['native0100_013F_alltransport_live_page1_all_privateRAM_retained_IO_exact']
+  assert part['dead_history_read_before_overwrite']==part['footer_masks']==part['page1_masks']==0
+ assert sum(p['complete_Main_next_NMI_Main_continuations']for p in callback_parts)==43
+ assert sum(p['detached_public_next_NMI_Main_continuations']for p in callback_parts)==3
+ expected_ISR={r['name']for r in callback_rows}-{'MINI MARIO','VIC VIPER'}
+ isr_rows=[r for stage in ISR for r in stage['rows']]
+ assert len(isr_rows)==len({r['name']for r in isr_rows})==21
+ assert{r['name']for r in isr_rows}==expected_ISR
+ assert sum(r['cases']for r in isr_rows)==1524
+ rebindings=[Protocol.rebind_stage(stage)for stage in ISR]
+ for stage in ISR:
+  assert(stage['parent_SHA256'],stage['candidate_SHA256'])==(H(raw),H(image))
+  assert stage['real_Main_frames_only']and stage['no_NmiDisable_or_Main_marker_mutation']
+  assert stage['exact_ISR_foreground_AXYP_live_stack_all_transport_maps']
+  assert stage['every_byte_exact_after_next_normal_NMI_complete_Main']
+  assert stage['native_0100_013F_and_0140_017A_always_paired_exact']
+  assert stage['mirror_normalized_dead_history_read_before_overwrite']==stage['blanket_footer_masks']==0
+  assert sum(stage['vectors'].values())==sum(r['cases']for r in stage['rows'])
+ vectors={k:sum(stage['vectors'].get(k,0)for stage in ISR)for k in('irq','nmi')}
+ assert vectors==dict(irq=762,nmi=762)
+ assert review['passed']and review['source_CPU_only']and not review['Mesen']
+ assert(review['parent_SHA256'],review['candidate_SHA256'])==(H(raw),H(image))
+ assert review['full_skipped_FC_guard']and review['seven_suffixes_same_STA_low_hi_bank_and_tail']
+ assert review['native_external_interiors']==review['public144_private4_RDA224_interiors']==[]
+ assert H(Path(Review.__file__).read_bytes())=='0ce54e21e7e2948691741c0eac147f7a33e9573e1140974bcccd99d0ee46608c'
+ bindings={}
+ primary=Path(__file__).resolve().relative_to(root).as_posix()
+ for group in[stages['source_SHA256'],review['bindings']]+[r['bindings']for r in ISR]:
+  for filename,digest in group.items():
+   actual=H((root/filename).read_bytes())
+   if filename==primary:
+    assert digest in(protocol['executed_callback_checker_SHA256'],protocol['current_checker_SHA256'])
+   else:assert actual==digest,('Completed dependency changed',filename)
+   assert filename not in bindings or bindings[filename]==actual
+   bindings[filename]=actual
+ for module in(Protocol,Prefix,Prefix.Q,Prefix.Q.Shared,Audio,Audio.Component,Audio.Epoch):
+  path=Path(module.__file__).resolve();filename=path.relative_to(root).as_posix()
+  bindings[filename]=H(path.read_bytes())
+ # Exact two-order composition over source1621 and current audio0cfac.
+ base=Audio.inverse(raw);alone=C.compose(base)
+ assert H(base)==C.PARENT and H(alone)==C.CANDIDATE
+ assert image==Audio.Component.transform(alone)==C.transform(Audio.compose(base))
+ assert Audio.Component.inverse(image,expected_parent=C.CANDIDATE)==alone
+ assert C.inverse(Audio.Component.inverse(image),base)==base
+ assert C.inverse(image,raw)==raw
+ own={i for at,before,after in C.static_extents()for i in range(at,at+len(before))}
+ audio={i for at,before,after in Audio.Component.static_extents()for i in range(at,at+len(before))}
+ assert not own&audio and len(own)==222
+ assert all(a==b or i in own for i,(a,b)in enumerate(zip(raw,image)))
+ assert raw[1048592:]==image[1048592:],'All CHR/packed character bytes exact'
+ return dict(passed=True,source_CPU_only=True,native_qualified=False,Mesen=False,ROM_copies=0,
+  parent_SHA256=H(raw),candidate_SHA256=H(image),source_SHA256=bindings,bindings=bindings,
+  stages=original,stage_protocols=protocol,ISR_stages=ISR,ISR_primary_rebindings=rebindings,
+  independent_review=review,completed_counts=dict(finite=262144,Main=156,Main_cohorts=26,
+   callbacks=1518,callback_cohorts=23,ISR_vectors=1524,ISR_cohorts=21,ISR_vectors_by_kind=vectors),
+  composition=dict(source_parent_SHA256=H(base),source_candidate_SHA256=H(alone),
+   both_audio_orders_and_both_inverses_exact=True,owned_native_bytes=222,overlap_bytes=0,
+   complete_CHR_and_private_character_packets_unchanged=True),
+  retained_stage_recovery=stages.get('recovery',{}),
+  named_WWF_transients=dict(observed_only_HULK_HOGAN=True,physical_RAM1_offsets=['1FFA','1FFB'],
+   source_bound_restore_only_consumers=True,next_normal_NMI_overwrites_before_only_read=True,
+   all_private_RAM_exact_after_next_normal_NMI_complete_Main=True,no_P_waiver=True),
+  blanket_footer_masks=0,page1_masks=0,
+  scope='Native collision metadata transport only. Original owning/auth/retirement services, actors, physics, renderer, loaders and packets remain. IRQ/busy-NMI proof uses genuine Main frames and the existing non-nested audio contract. Header-fault returns may retain unread dead CPU-stack history; no application/footer/native-global mask. No native cadence, every-powerup or full-stage claim.')
+
+
 if __name__=='__main__':
  p=argparse.ArgumentParser(description=__doc__)
  p.add_argument('--stage',choices=('flags','arguments','mains','callbacks'),required=True)

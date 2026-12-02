@@ -1,0 +1,1660 @@
+{
+  "passed": false,
+  "qualification_complete": false,
+  "source_CPU_only": true,
+  "Mesen": false,
+  "parent_SHA256": "0cfac45ac9036a29206896dfd84d770e9d086dfd7d1d6edfe04bc1795986b003",
+  "candidate_SHA256": "fa6f40db424c2999b37823461e02111f6e84bb275b919df56e1a4c9cdfcfa7a7",
+  "stages": [
+    {
+      "passed": true,
+      "source_CPU_only": true,
+      "Mesen": false,
+      "parent_SHA256": "0cfac45ac9036a29206896dfd84d770e9d086dfd7d1d6edfe04bc1795986b003",
+      "candidate_SHA256": "fa6f40db424c2999b37823461e02111f6e84bb275b919df56e1a4c9cdfcfa7a7",
+      "bindings": {
+        "tools/audit/check_shared_collision_metadata_isr_1202.py": "999a73e87064d00b628f100a50ed93688b50929821ece5a8a02e012b062137c6",
+        "tools/audit/check_shared_collision_metadata_1202.py": "0142350df1572a9a29e0f8cf65497856a74a92973f95e45162096d2f2aa1a70c",
+        "tools/audit/compose_shared_collision_metadata_1202.py": "de0f6a71f6b2a45a2b249ef1ed1690e070e1bdb100e164fb6d2a55ee6455c3b9",
+        "tools/audit/check_shared_collision_metadata_ingress_1202.py": "0ce54e21e7e2948691741c0eac147f7a33e9573e1140974bcccd99d0ee46608c",
+        "tools/audit/check_shared_callback_joint_1130.py": "a20f0ba4ab8a1a8b395fbc077591e96142597a3f2131b68999cce4e261c6fd91",
+        "tools/audit/profile_current_cpu_pages_1130.py": "2d39d18631471696fa7cdd6472ac4aaf94e82af9ebddc4cf77f8d1356c03a963",
+        "tools/audit/check_shared_header_pair_1130.py": "d4462a3e3b5210ce18bb7c3ea3b2a29b26cfd88fb4c4519a20a1724d05973278",
+        "tools/audit/check_shared_a1_admission_1130.py": "bc3c4983bf9094c5c14ad1a669cf925314147d24e454aa90990eb8799dcf8dc3",
+        "tools/audit/check_shared_e0_ready_exit_1130.py": "2876c69a5b22de49bd15b267988394b0a44d1cf411a7d27f10c126deacdf1209",
+        "tools/audit/check_hogan_current_bounded_v1.py": "3e74e69f50c19e07ba022861c0b0ecb2c590b470c6677f07f172a0ee4ceb2422",
+        "tools/audit/check_ff_white_mushroom_current_1110.py": "c6c3a7dca9cea3bf4577d5038f74a22261be8989edc1ad87ddd8590d0e581de0",
+        "tools/audit/profile_sonic_empty_cpu_1110.py": "a20b2704fb44e4a1c15edb0a61a25c887cd21cbee4bdb00448dc366e870b9118",
+        "tools/audit/check_mike_draw_return_1130.py": "f717658429b74e9efe52d434640134f3fb2549ac6f164ccfe44652849b08919b",
+        "tools/audit/assess_dkjr_menu_current_1103_v11.py": "2eb15571a8fc5f0312df32b94993eb37cea8eaa2ebb07c1c36d039fe14f1490d",
+        "tools/audit/audit_bub_menu_frontend_1102_v1.py": "6e83ff0caf6dab9088eb2936fddea78eccc78ba3fb8ca0a1d6ab3f3861f35304",
+        "tools/reference/wwf_roster_native_support_v1.s": "a93d63ec85fc1e05605a73cd8de8f85db02d33b6a9ef8d025270ed67ec16e5a0",
+        "src/reset.s": "e108562a322dfe93c95caec209dd44329bee5ecedc6bd08083f80497f05172f5"
+      },
+      "names": [
+        "HULK HOGAN"
+      ],
+      "rows": [
+        {
+          "name": "HULK HOGAN",
+          "cases": 86,
+          "vectors": {
+            "irq": 43,
+            "nmi": 43
+          },
+          "queries": [
+            {
+              "pc": "0xb2e7",
+              "changed_instruction_cuts": 16,
+              "vectors": 32
+            },
+            {
+              "pc": "0xb20c",
+              "changed_instruction_cuts": 27,
+              "vectors": 54
+            }
+          ],
+          "named_backup_continuations": {
+            "(1, '0x1ffa')": 8,
+            "(1, '0x1ffb')": 4
+          },
+          "remaining_unread_dead": []
+        }
+      ],
+      "skipped": [],
+      "vectors": {
+        "irq": 43,
+        "nmi": 43
+      },
+      "changed_PC_flag_classes": 43,
+      "real_Main_frames_only": true,
+      "no_NmiDisable_or_Main_marker_mutation": true,
+      "exact_ISR_foreground_AXYP_live_stack_all_transport_maps": true,
+      "exact_callback_and_Main_except_individually_proved_dead_WWF_publications": true,
+      "every_byte_exact_after_next_normal_NMI_complete_Main": true,
+      "native_0100_013F_and_0140_017A_always_paired_exact": true,
+      "mirror_normalized_dead_history_read_before_overwrite": 0,
+      "named_publication_source_proof": {
+        "transport": {
+          "passed": true,
+          "fields": [
+            [
+              1,
+              8186
+            ],
+            [
+              1,
+              8187
+            ],
+            [
+              1,
+              8188
+            ]
+          ],
+          "names": [
+            "WfAudioSavedSmc+2 target low",
+            "+3 target high",
+            "+4 returned A"
+          ],
+          "actual_writers": [
+            [
+              3,
+              56901
+            ],
+            [
+              3,
+              56907
+            ],
+            [
+              3,
+              56913
+            ]
+          ],
+          "sole_private_payload_absolute_readers": [
+            [
+              3,
+              56999
+            ],
+            [
+              3,
+              57005
+            ],
+            [
+              3,
+              57011
+            ]
+          ],
+          "save_sequence_SHA256": "768d27ea1cb180207bbe585b55e0c3b2684a923a6e8deade9f42245fa19c0e6a",
+          "restore_sequence_SHA256": "c7f5384b4be8f5cd78cd9d051c22b826497558d7a83372a3891c763ac2866069",
+          "source": "tools\\reference\\wwf_roster_native_support_v1.s",
+          "source_SHA256": "a93d63ec85fc1e05605a73cd8de8f85db02d33b6a9ef8d025270ed67ec16e5a0",
+          "source_contract": "Authenticated WfAudioAcquiredC saves all five operands before native music; sole WfAudioFinishC restores them. IRQ uses no footer. Next accepted NMI saves before restore.",
+          "limits": "Coherent authenticated WWF private layout and declared source pointer domains; not arbitrary indirect reads or damaged foreign layouts."
+        },
+        "status": {
+          "passed": true,
+          "fields": [
+            [
+              1,
+              8185
+            ],
+            [
+              1,
+              8188
+            ],
+            [
+              1,
+              8189
+            ]
+          ],
+          "names": [
+            "WfAudioSavedSmc+1 saved argument",
+            "WfAudioSavedSmc+4 returned A",
+            "WfAudioSavedP"
+          ],
+          "actual_writers": [
+            56895,
+            56913
+          ],
+          "sole_private_absolute_readers": [
+            56993,
+            57011
+          ],
+          "SavedP_writer": [
+            3,
+            56935
+          ],
+          "SavedP_reader": [
+            1,
+            49073
+          ],
+          "SavedP_only_NZCV_may_differ": true,
+          "save_restore_source_SHA256": "a93d63ec85fc1e05605a73cd8de8f85db02d33b6a9ef8d025270ed67ec16e5a0",
+          "source_contract": "Original five-field SmcImage saves before native music and restores afterward; each next NMI overwrites before restore."
+        }
+      },
+      "blanket_footer_masks": 0,
+      "output_files": 0,
+      "scope": "IRQ only at genuinely unmasked changed-C2/reused-suffix cuts; busy NMI at real captured Main cuts. Existing non-nested NMI contract. No fabricated normal-ready Main interleaving, hardware cadence or stage-clear claim."
+    },
+    {
+      "passed": true,
+      "source_CPU_only": true,
+      "Mesen": false,
+      "parent_SHA256": "0cfac45ac9036a29206896dfd84d770e9d086dfd7d1d6edfe04bc1795986b003",
+      "candidate_SHA256": "fa6f40db424c2999b37823461e02111f6e84bb275b919df56e1a4c9cdfcfa7a7",
+      "bindings": {
+        "tools/audit/check_shared_collision_metadata_isr_1202.py": "999a73e87064d00b628f100a50ed93688b50929821ece5a8a02e012b062137c6",
+        "tools/audit/check_shared_collision_metadata_1202.py": "0142350df1572a9a29e0f8cf65497856a74a92973f95e45162096d2f2aa1a70c",
+        "tools/audit/compose_shared_collision_metadata_1202.py": "de0f6a71f6b2a45a2b249ef1ed1690e070e1bdb100e164fb6d2a55ee6455c3b9",
+        "tools/audit/check_shared_collision_metadata_ingress_1202.py": "0ce54e21e7e2948691741c0eac147f7a33e9573e1140974bcccd99d0ee46608c",
+        "tools/audit/check_shared_callback_joint_1130.py": "a20f0ba4ab8a1a8b395fbc077591e96142597a3f2131b68999cce4e261c6fd91",
+        "tools/audit/profile_current_cpu_pages_1130.py": "2d39d18631471696fa7cdd6472ac4aaf94e82af9ebddc4cf77f8d1356c03a963",
+        "tools/audit/check_shared_header_pair_1130.py": "d4462a3e3b5210ce18bb7c3ea3b2a29b26cfd88fb4c4519a20a1724d05973278",
+        "tools/audit/check_shared_a1_admission_1130.py": "bc3c4983bf9094c5c14ad1a669cf925314147d24e454aa90990eb8799dcf8dc3",
+        "tools/audit/check_shared_e0_ready_exit_1130.py": "2876c69a5b22de49bd15b267988394b0a44d1cf411a7d27f10c126deacdf1209",
+        "tools/audit/check_hogan_current_bounded_v1.py": "3e74e69f50c19e07ba022861c0b0ecb2c590b470c6677f07f172a0ee4ceb2422",
+        "tools/audit/check_ff_white_mushroom_current_1110.py": "c6c3a7dca9cea3bf4577d5038f74a22261be8989edc1ad87ddd8590d0e581de0",
+        "tools/audit/profile_sonic_empty_cpu_1110.py": "a20b2704fb44e4a1c15edb0a61a25c887cd21cbee4bdb00448dc366e870b9118",
+        "tools/audit/check_mike_draw_return_1130.py": "f717658429b74e9efe52d434640134f3fb2549ac6f164ccfe44652849b08919b",
+        "tools/audit/assess_dkjr_menu_current_1103_v11.py": "2eb15571a8fc5f0312df32b94993eb37cea8eaa2ebb07c1c36d039fe14f1490d",
+        "tools/audit/audit_bub_menu_frontend_1102_v1.py": "6e83ff0caf6dab9088eb2936fddea78eccc78ba3fb8ca0a1d6ab3f3861f35304",
+        "tools/reference/wwf_roster_native_support_v1.s": "a93d63ec85fc1e05605a73cd8de8f85db02d33b6a9ef8d025270ed67ec16e5a0",
+        "src/reset.s": "e108562a322dfe93c95caec209dd44329bee5ecedc6bd08083f80497f05172f5"
+      },
+      "names": [
+        "FF FIGHTER",
+        "SONIC",
+        "MARIO"
+      ],
+      "rows": [
+        {
+          "name": "FF FIGHTER",
+          "cases": 70,
+          "vectors": {
+            "irq": 35,
+            "nmi": 35
+          },
+          "queries": [
+            {
+              "pc": "0xb2e7",
+              "changed_instruction_cuts": 12,
+              "vectors": 24
+            },
+            {
+              "pc": "0xb20c",
+              "changed_instruction_cuts": 23,
+              "vectors": 46
+            }
+          ],
+          "named_backup_continuations": {},
+          "remaining_unread_dead": []
+        },
+        {
+          "name": "SONIC",
+          "cases": 86,
+          "vectors": {
+            "irq": 43,
+            "nmi": 43
+          },
+          "queries": [
+            {
+              "pc": "0xb2e7",
+              "changed_instruction_cuts": 16,
+              "vectors": 32
+            },
+            {
+              "pc": "0xb20c",
+              "changed_instruction_cuts": 27,
+              "vectors": 54
+            }
+          ],
+          "named_backup_continuations": {},
+          "remaining_unread_dead": []
+        }
+      ],
+      "skipped": [
+        {
+          "name": "MARIO",
+          "reason": "No actual Main Hot query; no detached/Main scope was fabricated"
+        }
+      ],
+      "vectors": {
+        "irq": 78,
+        "nmi": 78
+      },
+      "changed_PC_flag_classes": 43,
+      "real_Main_frames_only": true,
+      "no_NmiDisable_or_Main_marker_mutation": true,
+      "exact_ISR_foreground_AXYP_live_stack_all_transport_maps": true,
+      "exact_callback_and_Main_except_individually_proved_dead_WWF_publications": true,
+      "every_byte_exact_after_next_normal_NMI_complete_Main": true,
+      "native_0100_013F_and_0140_017A_always_paired_exact": true,
+      "mirror_normalized_dead_history_read_before_overwrite": 0,
+      "named_publication_source_proof": null,
+      "blanket_footer_masks": 0,
+      "output_files": 0,
+      "scope": "IRQ only at genuinely unmasked changed-C2/reused-suffix cuts; busy NMI at real captured Main cuts. Existing non-nested NMI contract. No fabricated normal-ready Main interleaving, hardware cadence or stage-clear claim."
+    },
+    {
+      "passed": true,
+      "source_CPU_only": true,
+      "Mesen": false,
+      "parent_SHA256": "0cfac45ac9036a29206896dfd84d770e9d086dfd7d1d6edfe04bc1795986b003",
+      "candidate_SHA256": "fa6f40db424c2999b37823461e02111f6e84bb275b919df56e1a4c9cdfcfa7a7",
+      "bindings": {
+        "tools/audit/check_shared_collision_metadata_isr_1202.py": "999a73e87064d00b628f100a50ed93688b50929821ece5a8a02e012b062137c6",
+        "tools/audit/check_shared_collision_metadata_1202.py": "0142350df1572a9a29e0f8cf65497856a74a92973f95e45162096d2f2aa1a70c",
+        "tools/audit/compose_shared_collision_metadata_1202.py": "de0f6a71f6b2a45a2b249ef1ed1690e070e1bdb100e164fb6d2a55ee6455c3b9",
+        "tools/audit/check_shared_collision_metadata_ingress_1202.py": "0ce54e21e7e2948691741c0eac147f7a33e9573e1140974bcccd99d0ee46608c",
+        "tools/audit/check_shared_callback_joint_1130.py": "a20f0ba4ab8a1a8b395fbc077591e96142597a3f2131b68999cce4e261c6fd91",
+        "tools/audit/profile_current_cpu_pages_1130.py": "2d39d18631471696fa7cdd6472ac4aaf94e82af9ebddc4cf77f8d1356c03a963",
+        "tools/audit/check_shared_header_pair_1130.py": "d4462a3e3b5210ce18bb7c3ea3b2a29b26cfd88fb4c4519a20a1724d05973278",
+        "tools/audit/check_shared_a1_admission_1130.py": "bc3c4983bf9094c5c14ad1a669cf925314147d24e454aa90990eb8799dcf8dc3",
+        "tools/audit/check_shared_e0_ready_exit_1130.py": "2876c69a5b22de49bd15b267988394b0a44d1cf411a7d27f10c126deacdf1209",
+        "tools/audit/check_hogan_current_bounded_v1.py": "3e74e69f50c19e07ba022861c0b0ecb2c590b470c6677f07f172a0ee4ceb2422",
+        "tools/audit/check_ff_white_mushroom_current_1110.py": "c6c3a7dca9cea3bf4577d5038f74a22261be8989edc1ad87ddd8590d0e581de0",
+        "tools/audit/profile_sonic_empty_cpu_1110.py": "a20b2704fb44e4a1c15edb0a61a25c887cd21cbee4bdb00448dc366e870b9118",
+        "tools/audit/check_mike_draw_return_1130.py": "f717658429b74e9efe52d434640134f3fb2549ac6f164ccfe44652849b08919b",
+        "tools/audit/assess_dkjr_menu_current_1103_v11.py": "2eb15571a8fc5f0312df32b94993eb37cea8eaa2ebb07c1c36d039fe14f1490d",
+        "tools/audit/audit_bub_menu_frontend_1102_v1.py": "6e83ff0caf6dab9088eb2936fddea78eccc78ba3fb8ca0a1d6ab3f3861f35304",
+        "tools/reference/wwf_roster_native_support_v1.s": "a93d63ec85fc1e05605a73cd8de8f85db02d33b6a9ef8d025270ed67ec16e5a0",
+        "src/reset.s": "e108562a322dfe93c95caec209dd44329bee5ecedc6bd08083f80497f05172f5"
+      },
+      "names": [
+        "SUPER SONIC"
+      ],
+      "rows": [
+        {
+          "name": "SUPER SONIC",
+          "cases": 86,
+          "vectors": {
+            "irq": 43,
+            "nmi": 43
+          },
+          "queries": [
+            {
+              "pc": "0xb2e7",
+              "changed_instruction_cuts": 16,
+              "vectors": 32
+            },
+            {
+              "pc": "0xb20c",
+              "changed_instruction_cuts": 27,
+              "vectors": 54
+            }
+          ],
+          "named_backup_continuations": {},
+          "remaining_unread_dead": []
+        }
+      ],
+      "skipped": [],
+      "vectors": {
+        "irq": 43,
+        "nmi": 43
+      },
+      "changed_PC_flag_classes": 43,
+      "real_Main_frames_only": true,
+      "no_NmiDisable_or_Main_marker_mutation": true,
+      "exact_ISR_foreground_AXYP_live_stack_all_transport_maps": true,
+      "exact_callback_and_Main_except_individually_proved_dead_WWF_publications": true,
+      "every_byte_exact_after_next_normal_NMI_complete_Main": true,
+      "native_0100_013F_and_0140_017A_always_paired_exact": true,
+      "mirror_normalized_dead_history_read_before_overwrite": 0,
+      "named_publication_source_proof": null,
+      "blanket_footer_masks": 0,
+      "output_files": 0,
+      "scope": "IRQ only at genuinely unmasked changed-C2/reused-suffix cuts; busy NMI at real captured Main cuts. Existing non-nested NMI contract. No fabricated normal-ready Main interleaving, hardware cadence or stage-clear claim."
+    },
+    {
+      "passed": true,
+      "source_CPU_only": true,
+      "Mesen": false,
+      "parent_SHA256": "0cfac45ac9036a29206896dfd84d770e9d086dfd7d1d6edfe04bc1795986b003",
+      "candidate_SHA256": "fa6f40db424c2999b37823461e02111f6e84bb275b919df56e1a4c9cdfcfa7a7",
+      "bindings": {
+        "tools/audit/check_shared_collision_metadata_isr_1202.py": "999a73e87064d00b628f100a50ed93688b50929821ece5a8a02e012b062137c6",
+        "tools/audit/check_shared_collision_metadata_1202.py": "0142350df1572a9a29e0f8cf65497856a74a92973f95e45162096d2f2aa1a70c",
+        "tools/audit/compose_shared_collision_metadata_1202.py": "de0f6a71f6b2a45a2b249ef1ed1690e070e1bdb100e164fb6d2a55ee6455c3b9",
+        "tools/audit/check_shared_collision_metadata_ingress_1202.py": "0ce54e21e7e2948691741c0eac147f7a33e9573e1140974bcccd99d0ee46608c",
+        "tools/audit/check_shared_callback_joint_1130.py": "a20f0ba4ab8a1a8b395fbc077591e96142597a3f2131b68999cce4e261c6fd91",
+        "tools/audit/profile_current_cpu_pages_1130.py": "2d39d18631471696fa7cdd6472ac4aaf94e82af9ebddc4cf77f8d1356c03a963",
+        "tools/audit/check_shared_header_pair_1130.py": "d4462a3e3b5210ce18bb7c3ea3b2a29b26cfd88fb4c4519a20a1724d05973278",
+        "tools/audit/check_shared_a1_admission_1130.py": "bc3c4983bf9094c5c14ad1a669cf925314147d24e454aa90990eb8799dcf8dc3",
+        "tools/audit/check_shared_e0_ready_exit_1130.py": "2876c69a5b22de49bd15b267988394b0a44d1cf411a7d27f10c126deacdf1209",
+        "tools/audit/check_hogan_current_bounded_v1.py": "3e74e69f50c19e07ba022861c0b0ecb2c590b470c6677f07f172a0ee4ceb2422",
+        "tools/audit/check_ff_white_mushroom_current_1110.py": "c6c3a7dca9cea3bf4577d5038f74a22261be8989edc1ad87ddd8590d0e581de0",
+        "tools/audit/profile_sonic_empty_cpu_1110.py": "a20b2704fb44e4a1c15edb0a61a25c887cd21cbee4bdb00448dc366e870b9118",
+        "tools/audit/check_mike_draw_return_1130.py": "f717658429b74e9efe52d434640134f3fb2549ac6f164ccfe44652849b08919b",
+        "tools/audit/assess_dkjr_menu_current_1103_v11.py": "2eb15571a8fc5f0312df32b94993eb37cea8eaa2ebb07c1c36d039fe14f1490d",
+        "tools/audit/audit_bub_menu_frontend_1102_v1.py": "6e83ff0caf6dab9088eb2936fddea78eccc78ba3fb8ca0a1d6ab3f3861f35304",
+        "tools/reference/wwf_roster_native_support_v1.s": "a93d63ec85fc1e05605a73cd8de8f85db02d33b6a9ef8d025270ed67ec16e5a0",
+        "src/reset.s": "e108562a322dfe93c95caec209dd44329bee5ecedc6bd08083f80497f05172f5"
+      },
+      "names": [
+        "PRINCE PERSIA"
+      ],
+      "rows": [
+        {
+          "name": "PRINCE PERSIA",
+          "cases": 86,
+          "vectors": {
+            "irq": 43,
+            "nmi": 43
+          },
+          "queries": [
+            {
+              "pc": "0xb2e7",
+              "changed_instruction_cuts": 16,
+              "vectors": 32
+            },
+            {
+              "pc": "0xb20c",
+              "changed_instruction_cuts": 27,
+              "vectors": 54
+            }
+          ],
+          "named_backup_continuations": {},
+          "remaining_unread_dead": []
+        }
+      ],
+      "skipped": [],
+      "vectors": {
+        "irq": 43,
+        "nmi": 43
+      },
+      "changed_PC_flag_classes": 43,
+      "real_Main_frames_only": true,
+      "no_NmiDisable_or_Main_marker_mutation": true,
+      "exact_ISR_foreground_AXYP_live_stack_all_transport_maps": true,
+      "exact_callback_and_Main_except_individually_proved_dead_WWF_publications": true,
+      "every_byte_exact_after_next_normal_NMI_complete_Main": true,
+      "native_0100_013F_and_0140_017A_always_paired_exact": true,
+      "mirror_normalized_dead_history_read_before_overwrite": 0,
+      "named_publication_source_proof": null,
+      "blanket_footer_masks": 0,
+      "output_files": 0,
+      "scope": "IRQ only at genuinely unmasked changed-C2/reused-suffix cuts; busy NMI at real captured Main cuts. Existing non-nested NMI contract. No fabricated normal-ready Main interleaving, hardware cadence or stage-clear claim."
+    },
+    {
+      "passed": true,
+      "source_CPU_only": true,
+      "Mesen": false,
+      "parent_SHA256": "0cfac45ac9036a29206896dfd84d770e9d086dfd7d1d6edfe04bc1795986b003",
+      "candidate_SHA256": "fa6f40db424c2999b37823461e02111f6e84bb275b919df56e1a4c9cdfcfa7a7",
+      "bindings": {
+        "tools/audit/check_shared_collision_metadata_isr_1202.py": "999a73e87064d00b628f100a50ed93688b50929821ece5a8a02e012b062137c6",
+        "tools/audit/check_shared_collision_metadata_1202.py": "0142350df1572a9a29e0f8cf65497856a74a92973f95e45162096d2f2aa1a70c",
+        "tools/audit/compose_shared_collision_metadata_1202.py": "de0f6a71f6b2a45a2b249ef1ed1690e070e1bdb100e164fb6d2a55ee6455c3b9",
+        "tools/audit/check_shared_collision_metadata_ingress_1202.py": "0ce54e21e7e2948691741c0eac147f7a33e9573e1140974bcccd99d0ee46608c",
+        "tools/audit/check_shared_callback_joint_1130.py": "a20f0ba4ab8a1a8b395fbc077591e96142597a3f2131b68999cce4e261c6fd91",
+        "tools/audit/profile_current_cpu_pages_1130.py": "2d39d18631471696fa7cdd6472ac4aaf94e82af9ebddc4cf77f8d1356c03a963",
+        "tools/audit/check_shared_header_pair_1130.py": "d4462a3e3b5210ce18bb7c3ea3b2a29b26cfd88fb4c4519a20a1724d05973278",
+        "tools/audit/check_shared_a1_admission_1130.py": "bc3c4983bf9094c5c14ad1a669cf925314147d24e454aa90990eb8799dcf8dc3",
+        "tools/audit/check_shared_e0_ready_exit_1130.py": "2876c69a5b22de49bd15b267988394b0a44d1cf411a7d27f10c126deacdf1209",
+        "tools/audit/check_hogan_current_bounded_v1.py": "3e74e69f50c19e07ba022861c0b0ecb2c590b470c6677f07f172a0ee4ceb2422",
+        "tools/audit/check_ff_white_mushroom_current_1110.py": "c6c3a7dca9cea3bf4577d5038f74a22261be8989edc1ad87ddd8590d0e581de0",
+        "tools/audit/profile_sonic_empty_cpu_1110.py": "a20b2704fb44e4a1c15edb0a61a25c887cd21cbee4bdb00448dc366e870b9118",
+        "tools/audit/check_mike_draw_return_1130.py": "f717658429b74e9efe52d434640134f3fb2549ac6f164ccfe44652849b08919b",
+        "tools/audit/assess_dkjr_menu_current_1103_v11.py": "2eb15571a8fc5f0312df32b94993eb37cea8eaa2ebb07c1c36d039fe14f1490d",
+        "tools/audit/audit_bub_menu_frontend_1102_v1.py": "6e83ff0caf6dab9088eb2936fddea78eccc78ba3fb8ca0a1d6ab3f3861f35304",
+        "tools/reference/wwf_roster_native_support_v1.s": "a93d63ec85fc1e05605a73cd8de8f85db02d33b6a9ef8d025270ed67ec16e5a0",
+        "src/reset.s": "e108562a322dfe93c95caec209dd44329bee5ecedc6bd08083f80497f05172f5"
+      },
+      "names": [
+        "DONKEY KONG JR"
+      ],
+      "rows": [
+        {
+          "name": "DONKEY KONG JR",
+          "cases": 86,
+          "vectors": {
+            "irq": 43,
+            "nmi": 43
+          },
+          "queries": [
+            {
+              "pc": "0xb2e7",
+              "changed_instruction_cuts": 16,
+              "vectors": 32
+            },
+            {
+              "pc": "0xb20c",
+              "changed_instruction_cuts": 27,
+              "vectors": 54
+            }
+          ],
+          "named_backup_continuations": {},
+          "remaining_unread_dead": []
+        }
+      ],
+      "skipped": [],
+      "vectors": {
+        "irq": 43,
+        "nmi": 43
+      },
+      "changed_PC_flag_classes": 43,
+      "real_Main_frames_only": true,
+      "no_NmiDisable_or_Main_marker_mutation": true,
+      "exact_ISR_foreground_AXYP_live_stack_all_transport_maps": true,
+      "exact_callback_and_Main_except_individually_proved_dead_WWF_publications": true,
+      "every_byte_exact_after_next_normal_NMI_complete_Main": true,
+      "native_0100_013F_and_0140_017A_always_paired_exact": true,
+      "mirror_normalized_dead_history_read_before_overwrite": 0,
+      "named_publication_source_proof": null,
+      "blanket_footer_masks": 0,
+      "output_files": 0,
+      "scope": "IRQ only at genuinely unmasked changed-C2/reused-suffix cuts; busy NMI at real captured Main cuts. Existing non-nested NMI contract. No fabricated normal-ready Main interleaving, hardware cadence or stage-clear claim."
+    },
+    {
+      "passed": true,
+      "source_CPU_only": true,
+      "Mesen": false,
+      "parent_SHA256": "0cfac45ac9036a29206896dfd84d770e9d086dfd7d1d6edfe04bc1795986b003",
+      "candidate_SHA256": "fa6f40db424c2999b37823461e02111f6e84bb275b919df56e1a4c9cdfcfa7a7",
+      "bindings": {
+        "tools/audit/check_shared_collision_metadata_isr_1202.py": "999a73e87064d00b628f100a50ed93688b50929821ece5a8a02e012b062137c6",
+        "tools/audit/check_shared_collision_metadata_1202.py": "0142350df1572a9a29e0f8cf65497856a74a92973f95e45162096d2f2aa1a70c",
+        "tools/audit/compose_shared_collision_metadata_1202.py": "de0f6a71f6b2a45a2b249ef1ed1690e070e1bdb100e164fb6d2a55ee6455c3b9",
+        "tools/audit/check_shared_collision_metadata_ingress_1202.py": "0ce54e21e7e2948691741c0eac147f7a33e9573e1140974bcccd99d0ee46608c",
+        "tools/audit/check_shared_callback_joint_1130.py": "a20f0ba4ab8a1a8b395fbc077591e96142597a3f2131b68999cce4e261c6fd91",
+        "tools/audit/profile_current_cpu_pages_1130.py": "2d39d18631471696fa7cdd6472ac4aaf94e82af9ebddc4cf77f8d1356c03a963",
+        "tools/audit/check_shared_header_pair_1130.py": "d4462a3e3b5210ce18bb7c3ea3b2a29b26cfd88fb4c4519a20a1724d05973278",
+        "tools/audit/check_shared_a1_admission_1130.py": "bc3c4983bf9094c5c14ad1a669cf925314147d24e454aa90990eb8799dcf8dc3",
+        "tools/audit/check_shared_e0_ready_exit_1130.py": "2876c69a5b22de49bd15b267988394b0a44d1cf411a7d27f10c126deacdf1209",
+        "tools/audit/check_hogan_current_bounded_v1.py": "3e74e69f50c19e07ba022861c0b0ecb2c590b470c6677f07f172a0ee4ceb2422",
+        "tools/audit/check_ff_white_mushroom_current_1110.py": "c6c3a7dca9cea3bf4577d5038f74a22261be8989edc1ad87ddd8590d0e581de0",
+        "tools/audit/profile_sonic_empty_cpu_1110.py": "a20b2704fb44e4a1c15edb0a61a25c887cd21cbee4bdb00448dc366e870b9118",
+        "tools/audit/check_mike_draw_return_1130.py": "f717658429b74e9efe52d434640134f3fb2549ac6f164ccfe44652849b08919b",
+        "tools/audit/assess_dkjr_menu_current_1103_v11.py": "2eb15571a8fc5f0312df32b94993eb37cea8eaa2ebb07c1c36d039fe14f1490d",
+        "tools/audit/audit_bub_menu_frontend_1102_v1.py": "6e83ff0caf6dab9088eb2936fddea78eccc78ba3fb8ca0a1d6ab3f3861f35304",
+        "tools/reference/wwf_roster_native_support_v1.s": "a93d63ec85fc1e05605a73cd8de8f85db02d33b6a9ef8d025270ed67ec16e5a0",
+        "src/reset.s": "e108562a322dfe93c95caec209dd44329bee5ecedc6bd08083f80497f05172f5"
+      },
+      "names": [
+        "SHINOBI"
+      ],
+      "rows": [
+        {
+          "name": "SHINOBI",
+          "cases": 86,
+          "vectors": {
+            "irq": 43,
+            "nmi": 43
+          },
+          "queries": [
+            {
+              "pc": "0xb2e7",
+              "changed_instruction_cuts": 16,
+              "vectors": 32
+            },
+            {
+              "pc": "0xb20c",
+              "changed_instruction_cuts": 27,
+              "vectors": 54
+            }
+          ],
+          "named_backup_continuations": {},
+          "remaining_unread_dead": []
+        }
+      ],
+      "skipped": [],
+      "vectors": {
+        "irq": 43,
+        "nmi": 43
+      },
+      "changed_PC_flag_classes": 43,
+      "real_Main_frames_only": true,
+      "no_NmiDisable_or_Main_marker_mutation": true,
+      "exact_ISR_foreground_AXYP_live_stack_all_transport_maps": true,
+      "exact_callback_and_Main_except_individually_proved_dead_WWF_publications": true,
+      "every_byte_exact_after_next_normal_NMI_complete_Main": true,
+      "native_0100_013F_and_0140_017A_always_paired_exact": true,
+      "mirror_normalized_dead_history_read_before_overwrite": 0,
+      "named_publication_source_proof": null,
+      "blanket_footer_masks": 0,
+      "output_files": 0,
+      "scope": "IRQ only at genuinely unmasked changed-C2/reused-suffix cuts; busy NMI at real captured Main cuts. Existing non-nested NMI contract. No fabricated normal-ready Main interleaving, hardware cadence or stage-clear claim."
+    },
+    {
+      "passed": true,
+      "source_CPU_only": true,
+      "Mesen": false,
+      "parent_SHA256": "0cfac45ac9036a29206896dfd84d770e9d086dfd7d1d6edfe04bc1795986b003",
+      "candidate_SHA256": "fa6f40db424c2999b37823461e02111f6e84bb275b919df56e1a4c9cdfcfa7a7",
+      "bindings": {
+        "tools/audit/check_shared_collision_metadata_isr_1202.py": "999a73e87064d00b628f100a50ed93688b50929821ece5a8a02e012b062137c6",
+        "tools/audit/check_shared_collision_metadata_1202.py": "0142350df1572a9a29e0f8cf65497856a74a92973f95e45162096d2f2aa1a70c",
+        "tools/audit/compose_shared_collision_metadata_1202.py": "de0f6a71f6b2a45a2b249ef1ed1690e070e1bdb100e164fb6d2a55ee6455c3b9",
+        "tools/audit/check_shared_collision_metadata_ingress_1202.py": "0ce54e21e7e2948691741c0eac147f7a33e9573e1140974bcccd99d0ee46608c",
+        "tools/audit/check_shared_callback_joint_1130.py": "a20f0ba4ab8a1a8b395fbc077591e96142597a3f2131b68999cce4e261c6fd91",
+        "tools/audit/profile_current_cpu_pages_1130.py": "2d39d18631471696fa7cdd6472ac4aaf94e82af9ebddc4cf77f8d1356c03a963",
+        "tools/audit/check_shared_header_pair_1130.py": "d4462a3e3b5210ce18bb7c3ea3b2a29b26cfd88fb4c4519a20a1724d05973278",
+        "tools/audit/check_shared_a1_admission_1130.py": "bc3c4983bf9094c5c14ad1a669cf925314147d24e454aa90990eb8799dcf8dc3",
+        "tools/audit/check_shared_e0_ready_exit_1130.py": "2876c69a5b22de49bd15b267988394b0a44d1cf411a7d27f10c126deacdf1209",
+        "tools/audit/check_hogan_current_bounded_v1.py": "3e74e69f50c19e07ba022861c0b0ecb2c590b470c6677f07f172a0ee4ceb2422",
+        "tools/audit/check_ff_white_mushroom_current_1110.py": "c6c3a7dca9cea3bf4577d5038f74a22261be8989edc1ad87ddd8590d0e581de0",
+        "tools/audit/profile_sonic_empty_cpu_1110.py": "a20b2704fb44e4a1c15edb0a61a25c887cd21cbee4bdb00448dc366e870b9118",
+        "tools/audit/check_mike_draw_return_1130.py": "f717658429b74e9efe52d434640134f3fb2549ac6f164ccfe44652849b08919b",
+        "tools/audit/assess_dkjr_menu_current_1103_v11.py": "2eb15571a8fc5f0312df32b94993eb37cea8eaa2ebb07c1c36d039fe14f1490d",
+        "tools/audit/audit_bub_menu_frontend_1102_v1.py": "6e83ff0caf6dab9088eb2936fddea78eccc78ba3fb8ca0a1d6ab3f3861f35304",
+        "tools/reference/wwf_roster_native_support_v1.s": "a93d63ec85fc1e05605a73cd8de8f85db02d33b6a9ef8d025270ed67ec16e5a0",
+        "src/reset.s": "e108562a322dfe93c95caec209dd44329bee5ecedc6bd08083f80497f05172f5"
+      },
+      "names": [
+        "GETSU FUMA"
+      ],
+      "rows": [
+        {
+          "name": "GETSU FUMA",
+          "cases": 86,
+          "vectors": {
+            "irq": 43,
+            "nmi": 43
+          },
+          "queries": [
+            {
+              "pc": "0xb2e7",
+              "changed_instruction_cuts": 16,
+              "vectors": 32
+            },
+            {
+              "pc": "0xb20c",
+              "changed_instruction_cuts": 27,
+              "vectors": 54
+            }
+          ],
+          "named_backup_continuations": {},
+          "remaining_unread_dead": []
+        }
+      ],
+      "skipped": [],
+      "vectors": {
+        "irq": 43,
+        "nmi": 43
+      },
+      "changed_PC_flag_classes": 43,
+      "real_Main_frames_only": true,
+      "no_NmiDisable_or_Main_marker_mutation": true,
+      "exact_ISR_foreground_AXYP_live_stack_all_transport_maps": true,
+      "exact_callback_and_Main_except_individually_proved_dead_WWF_publications": true,
+      "every_byte_exact_after_next_normal_NMI_complete_Main": true,
+      "native_0100_013F_and_0140_017A_always_paired_exact": true,
+      "mirror_normalized_dead_history_read_before_overwrite": 0,
+      "named_publication_source_proof": null,
+      "blanket_footer_masks": 0,
+      "output_files": 0,
+      "scope": "IRQ only at genuinely unmasked changed-C2/reused-suffix cuts; busy NMI at real captured Main cuts. Existing non-nested NMI contract. No fabricated normal-ready Main interleaving, hardware cadence or stage-clear claim."
+    },
+    {
+      "passed": true,
+      "source_CPU_only": true,
+      "Mesen": false,
+      "parent_SHA256": "0cfac45ac9036a29206896dfd84d770e9d086dfd7d1d6edfe04bc1795986b003",
+      "candidate_SHA256": "fa6f40db424c2999b37823461e02111f6e84bb275b919df56e1a4c9cdfcfa7a7",
+      "bindings": {
+        "tools/audit/check_shared_collision_metadata_isr_1202.py": "999a73e87064d00b628f100a50ed93688b50929821ece5a8a02e012b062137c6",
+        "tools/audit/check_shared_collision_metadata_1202.py": "0142350df1572a9a29e0f8cf65497856a74a92973f95e45162096d2f2aa1a70c",
+        "tools/audit/compose_shared_collision_metadata_1202.py": "de0f6a71f6b2a45a2b249ef1ed1690e070e1bdb100e164fb6d2a55ee6455c3b9",
+        "tools/audit/check_shared_collision_metadata_ingress_1202.py": "0ce54e21e7e2948691741c0eac147f7a33e9573e1140974bcccd99d0ee46608c",
+        "tools/audit/check_shared_callback_joint_1130.py": "a20f0ba4ab8a1a8b395fbc077591e96142597a3f2131b68999cce4e261c6fd91",
+        "tools/audit/profile_current_cpu_pages_1130.py": "2d39d18631471696fa7cdd6472ac4aaf94e82af9ebddc4cf77f8d1356c03a963",
+        "tools/audit/check_shared_header_pair_1130.py": "d4462a3e3b5210ce18bb7c3ea3b2a29b26cfd88fb4c4519a20a1724d05973278",
+        "tools/audit/check_shared_a1_admission_1130.py": "bc3c4983bf9094c5c14ad1a669cf925314147d24e454aa90990eb8799dcf8dc3",
+        "tools/audit/check_shared_e0_ready_exit_1130.py": "2876c69a5b22de49bd15b267988394b0a44d1cf411a7d27f10c126deacdf1209",
+        "tools/audit/check_hogan_current_bounded_v1.py": "3e74e69f50c19e07ba022861c0b0ecb2c590b470c6677f07f172a0ee4ceb2422",
+        "tools/audit/check_ff_white_mushroom_current_1110.py": "c6c3a7dca9cea3bf4577d5038f74a22261be8989edc1ad87ddd8590d0e581de0",
+        "tools/audit/profile_sonic_empty_cpu_1110.py": "a20b2704fb44e4a1c15edb0a61a25c887cd21cbee4bdb00448dc366e870b9118",
+        "tools/audit/check_mike_draw_return_1130.py": "f717658429b74e9efe52d434640134f3fb2549ac6f164ccfe44652849b08919b",
+        "tools/audit/assess_dkjr_menu_current_1103_v11.py": "2eb15571a8fc5f0312df32b94993eb37cea8eaa2ebb07c1c36d039fe14f1490d",
+        "tools/audit/audit_bub_menu_frontend_1102_v1.py": "6e83ff0caf6dab9088eb2936fddea78eccc78ba3fb8ca0a1d6ab3f3861f35304",
+        "tools/reference/wwf_roster_native_support_v1.s": "a93d63ec85fc1e05605a73cd8de8f85db02d33b6a9ef8d025270ed67ec16e5a0",
+        "src/reset.s": "e108562a322dfe93c95caec209dd44329bee5ecedc6bd08083f80497f05172f5"
+      },
+      "names": [
+        "EXCITEBIKE"
+      ],
+      "rows": [
+        {
+          "name": "EXCITEBIKE",
+          "cases": 86,
+          "vectors": {
+            "irq": 43,
+            "nmi": 43
+          },
+          "queries": [
+            {
+              "pc": "0xb2e7",
+              "changed_instruction_cuts": 16,
+              "vectors": 32
+            },
+            {
+              "pc": "0xb20c",
+              "changed_instruction_cuts": 27,
+              "vectors": 54
+            }
+          ],
+          "named_backup_continuations": {},
+          "remaining_unread_dead": []
+        }
+      ],
+      "skipped": [],
+      "vectors": {
+        "irq": 43,
+        "nmi": 43
+      },
+      "changed_PC_flag_classes": 43,
+      "real_Main_frames_only": true,
+      "no_NmiDisable_or_Main_marker_mutation": true,
+      "exact_ISR_foreground_AXYP_live_stack_all_transport_maps": true,
+      "exact_callback_and_Main_except_individually_proved_dead_WWF_publications": true,
+      "every_byte_exact_after_next_normal_NMI_complete_Main": true,
+      "native_0100_013F_and_0140_017A_always_paired_exact": true,
+      "mirror_normalized_dead_history_read_before_overwrite": 0,
+      "named_publication_source_proof": null,
+      "blanket_footer_masks": 0,
+      "output_files": 0,
+      "scope": "IRQ only at genuinely unmasked changed-C2/reused-suffix cuts; busy NMI at real captured Main cuts. Existing non-nested NMI contract. No fabricated normal-ready Main interleaving, hardware cadence or stage-clear claim."
+    },
+    {
+      "passed": true,
+      "source_CPU_only": true,
+      "Mesen": false,
+      "parent_SHA256": "0cfac45ac9036a29206896dfd84d770e9d086dfd7d1d6edfe04bc1795986b003",
+      "candidate_SHA256": "fa6f40db424c2999b37823461e02111f6e84bb275b919df56e1a4c9cdfcfa7a7",
+      "bindings": {
+        "tools/audit/check_shared_collision_metadata_isr_1202.py": "999a73e87064d00b628f100a50ed93688b50929821ece5a8a02e012b062137c6",
+        "tools/audit/check_shared_collision_metadata_1202.py": "0142350df1572a9a29e0f8cf65497856a74a92973f95e45162096d2f2aa1a70c",
+        "tools/audit/compose_shared_collision_metadata_1202.py": "de0f6a71f6b2a45a2b249ef1ed1690e070e1bdb100e164fb6d2a55ee6455c3b9",
+        "tools/audit/check_shared_collision_metadata_ingress_1202.py": "0ce54e21e7e2948691741c0eac147f7a33e9573e1140974bcccd99d0ee46608c",
+        "tools/audit/check_shared_callback_joint_1130.py": "a20f0ba4ab8a1a8b395fbc077591e96142597a3f2131b68999cce4e261c6fd91",
+        "tools/audit/profile_current_cpu_pages_1130.py": "2d39d18631471696fa7cdd6472ac4aaf94e82af9ebddc4cf77f8d1356c03a963",
+        "tools/audit/check_shared_header_pair_1130.py": "d4462a3e3b5210ce18bb7c3ea3b2a29b26cfd88fb4c4519a20a1724d05973278",
+        "tools/audit/check_shared_a1_admission_1130.py": "bc3c4983bf9094c5c14ad1a669cf925314147d24e454aa90990eb8799dcf8dc3",
+        "tools/audit/check_shared_e0_ready_exit_1130.py": "2876c69a5b22de49bd15b267988394b0a44d1cf411a7d27f10c126deacdf1209",
+        "tools/audit/check_hogan_current_bounded_v1.py": "3e74e69f50c19e07ba022861c0b0ecb2c590b470c6677f07f172a0ee4ceb2422",
+        "tools/audit/check_ff_white_mushroom_current_1110.py": "c6c3a7dca9cea3bf4577d5038f74a22261be8989edc1ad87ddd8590d0e581de0",
+        "tools/audit/profile_sonic_empty_cpu_1110.py": "a20b2704fb44e4a1c15edb0a61a25c887cd21cbee4bdb00448dc366e870b9118",
+        "tools/audit/check_mike_draw_return_1130.py": "f717658429b74e9efe52d434640134f3fb2549ac6f164ccfe44652849b08919b",
+        "tools/audit/assess_dkjr_menu_current_1103_v11.py": "2eb15571a8fc5f0312df32b94993eb37cea8eaa2ebb07c1c36d039fe14f1490d",
+        "tools/audit/audit_bub_menu_frontend_1102_v1.py": "6e83ff0caf6dab9088eb2936fddea78eccc78ba3fb8ca0a1d6ab3f3861f35304",
+        "tools/reference/wwf_roster_native_support_v1.s": "a93d63ec85fc1e05605a73cd8de8f85db02d33b6a9ef8d025270ed67ec16e5a0",
+        "src/reset.s": "e108562a322dfe93c95caec209dd44329bee5ecedc6bd08083f80497f05172f5"
+      },
+      "names": [
+        "BUB"
+      ],
+      "rows": [
+        {
+          "name": "BUB",
+          "cases": 86,
+          "vectors": {
+            "irq": 43,
+            "nmi": 43
+          },
+          "queries": [
+            {
+              "pc": "0xb2e7",
+              "changed_instruction_cuts": 16,
+              "vectors": 32
+            },
+            {
+              "pc": "0xb20c",
+              "changed_instruction_cuts": 27,
+              "vectors": 54
+            }
+          ],
+          "named_backup_continuations": {},
+          "remaining_unread_dead": []
+        }
+      ],
+      "skipped": [],
+      "vectors": {
+        "irq": 43,
+        "nmi": 43
+      },
+      "changed_PC_flag_classes": 43,
+      "real_Main_frames_only": true,
+      "no_NmiDisable_or_Main_marker_mutation": true,
+      "exact_ISR_foreground_AXYP_live_stack_all_transport_maps": true,
+      "exact_callback_and_Main_except_individually_proved_dead_WWF_publications": true,
+      "every_byte_exact_after_next_normal_NMI_complete_Main": true,
+      "native_0100_013F_and_0140_017A_always_paired_exact": true,
+      "mirror_normalized_dead_history_read_before_overwrite": 0,
+      "named_publication_source_proof": null,
+      "blanket_footer_masks": 0,
+      "output_files": 0,
+      "scope": "IRQ only at genuinely unmasked changed-C2/reused-suffix cuts; busy NMI at real captured Main cuts. Existing non-nested NMI contract. No fabricated normal-ready Main interleaving, hardware cadence or stage-clear claim."
+    },
+    {
+      "passed": true,
+      "source_CPU_only": true,
+      "Mesen": false,
+      "parent_SHA256": "0cfac45ac9036a29206896dfd84d770e9d086dfd7d1d6edfe04bc1795986b003",
+      "candidate_SHA256": "fa6f40db424c2999b37823461e02111f6e84bb275b919df56e1a4c9cdfcfa7a7",
+      "bindings": {
+        "tools/audit/check_shared_collision_metadata_isr_1202.py": "999a73e87064d00b628f100a50ed93688b50929821ece5a8a02e012b062137c6",
+        "tools/audit/check_shared_collision_metadata_1202.py": "0142350df1572a9a29e0f8cf65497856a74a92973f95e45162096d2f2aa1a70c",
+        "tools/audit/compose_shared_collision_metadata_1202.py": "de0f6a71f6b2a45a2b249ef1ed1690e070e1bdb100e164fb6d2a55ee6455c3b9",
+        "tools/audit/check_shared_collision_metadata_ingress_1202.py": "0ce54e21e7e2948691741c0eac147f7a33e9573e1140974bcccd99d0ee46608c",
+        "tools/audit/check_shared_callback_joint_1130.py": "a20f0ba4ab8a1a8b395fbc077591e96142597a3f2131b68999cce4e261c6fd91",
+        "tools/audit/profile_current_cpu_pages_1130.py": "2d39d18631471696fa7cdd6472ac4aaf94e82af9ebddc4cf77f8d1356c03a963",
+        "tools/audit/check_shared_header_pair_1130.py": "d4462a3e3b5210ce18bb7c3ea3b2a29b26cfd88fb4c4519a20a1724d05973278",
+        "tools/audit/check_shared_a1_admission_1130.py": "bc3c4983bf9094c5c14ad1a669cf925314147d24e454aa90990eb8799dcf8dc3",
+        "tools/audit/check_shared_e0_ready_exit_1130.py": "2876c69a5b22de49bd15b267988394b0a44d1cf411a7d27f10c126deacdf1209",
+        "tools/audit/check_hogan_current_bounded_v1.py": "3e74e69f50c19e07ba022861c0b0ecb2c590b470c6677f07f172a0ee4ceb2422",
+        "tools/audit/check_ff_white_mushroom_current_1110.py": "c6c3a7dca9cea3bf4577d5038f74a22261be8989edc1ad87ddd8590d0e581de0",
+        "tools/audit/profile_sonic_empty_cpu_1110.py": "a20b2704fb44e4a1c15edb0a61a25c887cd21cbee4bdb00448dc366e870b9118",
+        "tools/audit/check_mike_draw_return_1130.py": "f717658429b74e9efe52d434640134f3fb2549ac6f164ccfe44652849b08919b",
+        "tools/audit/assess_dkjr_menu_current_1103_v11.py": "2eb15571a8fc5f0312df32b94993eb37cea8eaa2ebb07c1c36d039fe14f1490d",
+        "tools/audit/audit_bub_menu_frontend_1102_v1.py": "6e83ff0caf6dab9088eb2936fddea78eccc78ba3fb8ca0a1d6ab3f3861f35304",
+        "tools/reference/wwf_roster_native_support_v1.s": "a93d63ec85fc1e05605a73cd8de8f85db02d33b6a9ef8d025270ed67ec16e5a0",
+        "src/reset.s": "e108562a322dfe93c95caec209dd44329bee5ecedc6bd08083f80497f05172f5"
+      },
+      "names": [
+        "FF WHITE MAGE"
+      ],
+      "rows": [
+        {
+          "name": "FF WHITE MAGE",
+          "cases": 70,
+          "vectors": {
+            "irq": 35,
+            "nmi": 35
+          },
+          "queries": [
+            {
+              "pc": "0xb2e7",
+              "changed_instruction_cuts": 12,
+              "vectors": 24
+            },
+            {
+              "pc": "0xb20c",
+              "changed_instruction_cuts": 23,
+              "vectors": 46
+            }
+          ],
+          "named_backup_continuations": {},
+          "remaining_unread_dead": []
+        }
+      ],
+      "skipped": [],
+      "vectors": {
+        "irq": 35,
+        "nmi": 35
+      },
+      "changed_PC_flag_classes": 35,
+      "real_Main_frames_only": true,
+      "no_NmiDisable_or_Main_marker_mutation": true,
+      "exact_ISR_foreground_AXYP_live_stack_all_transport_maps": true,
+      "exact_callback_and_Main_except_individually_proved_dead_WWF_publications": true,
+      "every_byte_exact_after_next_normal_NMI_complete_Main": true,
+      "native_0100_013F_and_0140_017A_always_paired_exact": true,
+      "mirror_normalized_dead_history_read_before_overwrite": 0,
+      "named_publication_source_proof": null,
+      "blanket_footer_masks": 0,
+      "output_files": 0,
+      "scope": "IRQ only at genuinely unmasked changed-C2/reused-suffix cuts; busy NMI at real captured Main cuts. Existing non-nested NMI contract. No fabricated normal-ready Main interleaving, hardware cadence or stage-clear claim."
+    },
+    {
+      "passed": true,
+      "source_CPU_only": true,
+      "Mesen": false,
+      "parent_SHA256": "0cfac45ac9036a29206896dfd84d770e9d086dfd7d1d6edfe04bc1795986b003",
+      "candidate_SHA256": "fa6f40db424c2999b37823461e02111f6e84bb275b919df56e1a4c9cdfcfa7a7",
+      "bindings": {
+        "tools/audit/check_shared_collision_metadata_isr_1202.py": "999a73e87064d00b628f100a50ed93688b50929821ece5a8a02e012b062137c6",
+        "tools/audit/check_shared_collision_metadata_1202.py": "0142350df1572a9a29e0f8cf65497856a74a92973f95e45162096d2f2aa1a70c",
+        "tools/audit/compose_shared_collision_metadata_1202.py": "de0f6a71f6b2a45a2b249ef1ed1690e070e1bdb100e164fb6d2a55ee6455c3b9",
+        "tools/audit/check_shared_collision_metadata_ingress_1202.py": "0ce54e21e7e2948691741c0eac147f7a33e9573e1140974bcccd99d0ee46608c",
+        "tools/audit/check_shared_callback_joint_1130.py": "a20f0ba4ab8a1a8b395fbc077591e96142597a3f2131b68999cce4e261c6fd91",
+        "tools/audit/profile_current_cpu_pages_1130.py": "2d39d18631471696fa7cdd6472ac4aaf94e82af9ebddc4cf77f8d1356c03a963",
+        "tools/audit/check_shared_header_pair_1130.py": "d4462a3e3b5210ce18bb7c3ea3b2a29b26cfd88fb4c4519a20a1724d05973278",
+        "tools/audit/check_shared_a1_admission_1130.py": "bc3c4983bf9094c5c14ad1a669cf925314147d24e454aa90990eb8799dcf8dc3",
+        "tools/audit/check_shared_e0_ready_exit_1130.py": "2876c69a5b22de49bd15b267988394b0a44d1cf411a7d27f10c126deacdf1209",
+        "tools/audit/check_hogan_current_bounded_v1.py": "3e74e69f50c19e07ba022861c0b0ecb2c590b470c6677f07f172a0ee4ceb2422",
+        "tools/audit/check_ff_white_mushroom_current_1110.py": "c6c3a7dca9cea3bf4577d5038f74a22261be8989edc1ad87ddd8590d0e581de0",
+        "tools/audit/profile_sonic_empty_cpu_1110.py": "a20b2704fb44e4a1c15edb0a61a25c887cd21cbee4bdb00448dc366e870b9118",
+        "tools/audit/check_mike_draw_return_1130.py": "f717658429b74e9efe52d434640134f3fb2549ac6f164ccfe44652849b08919b",
+        "tools/audit/assess_dkjr_menu_current_1103_v11.py": "2eb15571a8fc5f0312df32b94993eb37cea8eaa2ebb07c1c36d039fe14f1490d",
+        "tools/audit/audit_bub_menu_frontend_1102_v1.py": "6e83ff0caf6dab9088eb2936fddea78eccc78ba3fb8ca0a1d6ab3f3861f35304",
+        "tools/reference/wwf_roster_native_support_v1.s": "a93d63ec85fc1e05605a73cd8de8f85db02d33b6a9ef8d025270ed67ec16e5a0",
+        "src/reset.s": "e108562a322dfe93c95caec209dd44329bee5ecedc6bd08083f80497f05172f5"
+      },
+      "names": [
+        "FF BLACK MAGE"
+      ],
+      "rows": [
+        {
+          "name": "FF BLACK MAGE",
+          "cases": 70,
+          "vectors": {
+            "irq": 35,
+            "nmi": 35
+          },
+          "queries": [
+            {
+              "pc": "0xb2e7",
+              "changed_instruction_cuts": 12,
+              "vectors": 24
+            },
+            {
+              "pc": "0xb20c",
+              "changed_instruction_cuts": 23,
+              "vectors": 46
+            }
+          ],
+          "named_backup_continuations": {},
+          "remaining_unread_dead": []
+        }
+      ],
+      "skipped": [],
+      "vectors": {
+        "irq": 35,
+        "nmi": 35
+      },
+      "changed_PC_flag_classes": 35,
+      "real_Main_frames_only": true,
+      "no_NmiDisable_or_Main_marker_mutation": true,
+      "exact_ISR_foreground_AXYP_live_stack_all_transport_maps": true,
+      "exact_callback_and_Main_except_individually_proved_dead_WWF_publications": true,
+      "every_byte_exact_after_next_normal_NMI_complete_Main": true,
+      "native_0100_013F_and_0140_017A_always_paired_exact": true,
+      "mirror_normalized_dead_history_read_before_overwrite": 0,
+      "named_publication_source_proof": null,
+      "blanket_footer_masks": 0,
+      "output_files": 0,
+      "scope": "IRQ only at genuinely unmasked changed-C2/reused-suffix cuts; busy NMI at real captured Main cuts. Existing non-nested NMI contract. No fabricated normal-ready Main interleaving, hardware cadence or stage-clear claim."
+    },
+    {
+      "passed": true,
+      "source_CPU_only": true,
+      "Mesen": false,
+      "parent_SHA256": "0cfac45ac9036a29206896dfd84d770e9d086dfd7d1d6edfe04bc1795986b003",
+      "candidate_SHA256": "fa6f40db424c2999b37823461e02111f6e84bb275b919df56e1a4c9cdfcfa7a7",
+      "bindings": {
+        "tools/audit/check_shared_collision_metadata_isr_1202.py": "999a73e87064d00b628f100a50ed93688b50929821ece5a8a02e012b062137c6",
+        "tools/audit/check_shared_collision_metadata_1202.py": "0142350df1572a9a29e0f8cf65497856a74a92973f95e45162096d2f2aa1a70c",
+        "tools/audit/compose_shared_collision_metadata_1202.py": "de0f6a71f6b2a45a2b249ef1ed1690e070e1bdb100e164fb6d2a55ee6455c3b9",
+        "tools/audit/check_shared_collision_metadata_ingress_1202.py": "0ce54e21e7e2948691741c0eac147f7a33e9573e1140974bcccd99d0ee46608c",
+        "tools/audit/check_shared_callback_joint_1130.py": "a20f0ba4ab8a1a8b395fbc077591e96142597a3f2131b68999cce4e261c6fd91",
+        "tools/audit/profile_current_cpu_pages_1130.py": "2d39d18631471696fa7cdd6472ac4aaf94e82af9ebddc4cf77f8d1356c03a963",
+        "tools/audit/check_shared_header_pair_1130.py": "d4462a3e3b5210ce18bb7c3ea3b2a29b26cfd88fb4c4519a20a1724d05973278",
+        "tools/audit/check_shared_a1_admission_1130.py": "bc3c4983bf9094c5c14ad1a669cf925314147d24e454aa90990eb8799dcf8dc3",
+        "tools/audit/check_shared_e0_ready_exit_1130.py": "2876c69a5b22de49bd15b267988394b0a44d1cf411a7d27f10c126deacdf1209",
+        "tools/audit/check_hogan_current_bounded_v1.py": "3e74e69f50c19e07ba022861c0b0ecb2c590b470c6677f07f172a0ee4ceb2422",
+        "tools/audit/check_ff_white_mushroom_current_1110.py": "c6c3a7dca9cea3bf4577d5038f74a22261be8989edc1ad87ddd8590d0e581de0",
+        "tools/audit/profile_sonic_empty_cpu_1110.py": "a20b2704fb44e4a1c15edb0a61a25c887cd21cbee4bdb00448dc366e870b9118",
+        "tools/audit/check_mike_draw_return_1130.py": "f717658429b74e9efe52d434640134f3fb2549ac6f164ccfe44652849b08919b",
+        "tools/audit/assess_dkjr_menu_current_1103_v11.py": "2eb15571a8fc5f0312df32b94993eb37cea8eaa2ebb07c1c36d039fe14f1490d",
+        "tools/audit/audit_bub_menu_frontend_1102_v1.py": "6e83ff0caf6dab9088eb2936fddea78eccc78ba3fb8ca0a1d6ab3f3861f35304",
+        "tools/reference/wwf_roster_native_support_v1.s": "a93d63ec85fc1e05605a73cd8de8f85db02d33b6a9ef8d025270ed67ec16e5a0",
+        "src/reset.s": "e108562a322dfe93c95caec209dd44329bee5ecedc6bd08083f80497f05172f5"
+      },
+      "names": [
+        "FF THIEF"
+      ],
+      "rows": [
+        {
+          "name": "FF THIEF",
+          "cases": 70,
+          "vectors": {
+            "irq": 35,
+            "nmi": 35
+          },
+          "queries": [
+            {
+              "pc": "0xb2e7",
+              "changed_instruction_cuts": 12,
+              "vectors": 24
+            },
+            {
+              "pc": "0xb20c",
+              "changed_instruction_cuts": 23,
+              "vectors": 46
+            }
+          ],
+          "named_backup_continuations": {},
+          "remaining_unread_dead": []
+        }
+      ],
+      "skipped": [],
+      "vectors": {
+        "irq": 35,
+        "nmi": 35
+      },
+      "changed_PC_flag_classes": 35,
+      "real_Main_frames_only": true,
+      "no_NmiDisable_or_Main_marker_mutation": true,
+      "exact_ISR_foreground_AXYP_live_stack_all_transport_maps": true,
+      "exact_callback_and_Main_except_individually_proved_dead_WWF_publications": true,
+      "every_byte_exact_after_next_normal_NMI_complete_Main": true,
+      "native_0100_013F_and_0140_017A_always_paired_exact": true,
+      "mirror_normalized_dead_history_read_before_overwrite": 0,
+      "named_publication_source_proof": null,
+      "blanket_footer_masks": 0,
+      "output_files": 0,
+      "scope": "IRQ only at genuinely unmasked changed-C2/reused-suffix cuts; busy NMI at real captured Main cuts. Existing non-nested NMI contract. No fabricated normal-ready Main interleaving, hardware cadence or stage-clear claim."
+    }
+  ],
+  "independent_review": {
+    "passed": true,
+    "source_CPU_only": true,
+    "Mesen": false,
+    "files_written": 0,
+    "parent_SHA256": "0cfac45ac9036a29206896dfd84d770e9d086dfd7d1d6edfe04bc1795986b003",
+    "candidate_SHA256": "fa6f40db424c2999b37823461e02111f6e84bb275b919df56e1a4c9cdfcfa7a7",
+    "bindings": {
+      "tools/audit/check_shared_collision_metadata_ingress_1202.py": "0ce54e21e7e2948691741c0eac147f7a33e9573e1140974bcccd99d0ee46608c",
+      "tools/audit/compose_shared_collision_metadata_1202.py": "de0f6a71f6b2a45a2b249ef1ed1690e070e1bdb100e164fb6d2a55ee6455c3b9",
+      "tools/audit/check_shared_callback_joint_1130.py": "a20f0ba4ab8a1a8b395fbc077591e96142597a3f2131b68999cce4e261c6fd91",
+      "tools/audit/check_shared_nmi_admission_1130.py": "d01a2ff06d825759dac75c1a36148cc4796ed544c438d5b7d9242b42128a5bba",
+      "tools/audit/check_shared_tail_residency_1130.py": "9a2676b6c84750fec6edf603297a29479f6918e6cb912ed8a8e7faeef27ea86c",
+      "tools/audit/prince_cold_header_compact_1130.py": "33cbc539276c1cad8e646e86c1dbfd3c2003490bfa79673636233e69e873f8bf",
+      "tools/audit/profile_current_cpu_pages_1130.py": "2d39d18631471696fa7cdd6472ac4aaf94e82af9ebddc4cf77f8d1356c03a963",
+      "tools/audit/check_hogan_current_bounded_v1.py": "3e74e69f50c19e07ba022861c0b0ecb2c590b470c6677f07f172a0ee4ceb2422",
+      "tools/audit/check_ff_white_mushroom_current_1110.py": "c6c3a7dca9cea3bf4577d5038f74a22261be8989edc1ad87ddd8590d0e581de0",
+      "tools/audit/profile_sonic_empty_cpu_1110.py": "a20b2704fb44e4a1c15edb0a61a25c887cd21cbee4bdb00448dc366e870b9118",
+      "tools/audit/check_mike_draw_return_1130.py": "f717658429b74e9efe52d434640134f3fb2549ac6f164ccfe44652849b08919b",
+      "tools/audit/assess_dkjr_menu_current_1103_v11.py": "2eb15571a8fc5f0312df32b94993eb37cea8eaa2ebb07c1c36d039fe14f1490d",
+      "tools/audit/audit_bub_menu_frontend_1102_v1.py": "6e83ff0caf6dab9088eb2936fddea78eccc78ba3fb8ca0a1d6ab3f3861f35304",
+      "src/hot_collision_gate.s": "955c171f71566083ee7fbc9a21f58773800a32847fbfeb14357d539337652acc",
+      "src/new_roster_dispatch.s": "6c2c413607f44bc563eb9e15d7f1816f13df35d373a3cf145e2e0e4c65a16156",
+      "src/roll_dispatch.s": "a7acee4cee355aedf9c6c0396d09b9ec5d211bc2c202e088e3488128463af3f2",
+      "src/sound_test.s": "9ddf8dc1b1fb29cbc4a0ccf5e5643775979192b4d667e40a1cfaee1e96d5d7d3",
+      "src/reset.s": "e108562a322dfe93c95caec209dd44329bee5ecedc6bd08083f80497f05172f5",
+      "src/character_select.s": "405bc5250be8dee5133460d961af489babbb505bff6deb3032d7af1ac42e8a42",
+      "src/menu_vram_budget.s": "b5ffa2f59e0e5c417e5e7d4a270dfa62f53edcd18f202418eacd0a655d8fd237",
+      "src/megaman_physics.s": "263e1df91cfe20c8229e6cf589439c2b995e0a2cfb58a7dde577a6bfa89baae7",
+      "src/darkwing_weapons.s": "269311d3d475170e37ab9263b2f4fe2a1b97c7ab4fc40c4b5ea94e637fcfc0eb",
+      "src/river_city_combat.s": "9caaaf7e905faca19687b85b4fbbe08623afa14eec70bb7fde1e19949b74e9cd",
+      "src/bass_source_sfx.s": "4af2bee3f92c84f6d053c455528d0c8ba290f21ed5f882a0db0e32699f1a3f5f",
+      "tools/reference/smb3plus_peach_float_1031_v3.s": "4ef3377103541ccc8c1c460b5498c03ceb8ddcef072be421804af9bbb103f157",
+      "tools/audit/prepare_current_quick_cold_v7.py": "4841712d80eec7906dc79aa2104d1c22b2b9db669a928ad061ae70a34636f3d5",
+      "audio/expanded/playlist-0e.bin": "5bdec18546477fe60d4d9a9d80376bb976e063e71bd3569d3fbd7600fe6569c3",
+      "audio/expanded/playlist-0f.bin": "25317bcab5051b96443136fcc40748d1af8bd881bb3c15640a41294ddbc7294a",
+      "audio/expanded/playlist-10.bin": "a8d1acb3d4a3cbed4d0c561b038cc5ceba4e9f9047b65c7f65b6bcdd33bddcfd",
+      "audio/full-roster/full-0c.bin": "225563133451826ddbcbc9aac2755709840f2149d4b1bab837cc62944eb04413",
+      "audio/full-roster/full-0d.bin": "d6a45e36e667ec3321b68b4d6ae82d32f38d37bc04fd36e770900760014477d2"
+    },
+    "symbol_SHA256": "0187b1f4f4a23ccb9f7d076dc31ffa501c7e25699e49f2431267ad836b944523",
+    "segments_SHA256": "923a3796f1b594a87603440c711beb9980c4e6b5131548a35eee493704202cb3",
+    "full_skipped_FC_guard": true,
+    "seven_suffixes_same_STA_low_hi_bank_and_tail": true,
+    "FF22": "Exact-ID only; prior Nr/Roll/Mac/low-owner selectors reject22; unchanged CF12/13 remains owning/auth entry.",
+    "native_external_interiors": [],
+    "native_internal_old_jumps": [
+      [
+        66,
+        45621,
+        76,
+        45779
+      ],
+      [
+        66,
+        45628,
+        76,
+        45779
+      ]
+    ],
+    "public144_private4_RDA224_interiors": [],
+    "absolute_reader_operand_alias": [
+      [
+        66,
+        44273,
+        173,
+        45725
+      ]
+    ],
+    "indexed_leads": [
+      [
+        66,
+        44786,
+        185,
+        45604
+      ],
+      [
+        66,
+        48097,
+        61,
+        45501
+      ],
+      [
+        66,
+        48209,
+        121,
+        45501
+      ],
+      [
+        66,
+        48316,
+        188,
+        45501
+      ],
+      [
+        66,
+        48544,
+        188,
+        45501
+      ],
+      [
+        66,
+        48618,
+        189,
+        45501
+      ],
+      [
+        125,
+        65017,
+        217,
+        45386
+      ],
+      [
+        126,
+        32876,
+        153,
+        45513
+      ],
+      [
+        127,
+        65017,
+        217,
+        45386
+      ]
+    ],
+    "C_window_leads": [
+      [
+        1,
+        45266,
+        32,
+        53881
+      ],
+      [
+        26,
+        42376,
+        32,
+        53801
+      ],
+      [
+        26,
+        42730,
+        32,
+        53801
+      ],
+      [
+        26,
+        47610,
+        32,
+        53801
+      ],
+      [
+        26,
+        48652,
+        32,
+        53801
+      ],
+      [
+        26,
+        49017,
+        32,
+        53801
+      ],
+      [
+        53,
+        45066,
+        108,
+        53790
+      ],
+      [
+        53,
+        48566,
+        108,
+        53790
+      ],
+      [
+        54,
+        47652,
+        76,
+        53842
+      ],
+      [
+        55,
+        43624,
+        32,
+        53863
+      ],
+      [
+        63,
+        45564,
+        32,
+        53844
+      ],
+      [
+        63,
+        45572,
+        76,
+        53899
+      ],
+      [
+        63,
+        45606,
+        76,
+        53899
+      ],
+      [
+        63,
+        45623,
+        76,
+        53899
+      ],
+      [
+        63,
+        45640,
+        32,
+        53899
+      ],
+      [
+        63,
+        45649,
+        76,
+        53844
+      ],
+      [
+        63,
+        45727,
+        32,
+        53844
+      ],
+      [
+        63,
+        45745,
+        32,
+        53880
+      ],
+      [
+        63,
+        45799,
+        32,
+        53844
+      ],
+      [
+        63,
+        45811,
+        32,
+        53880
+      ],
+      [
+        63,
+        45850,
+        32,
+        53880
+      ],
+      [
+        63,
+        45932,
+        32,
+        53899
+      ],
+      [
+        63,
+        45940,
+        32,
+        53844
+      ],
+      [
+        63,
+        45959,
+        32,
+        53899
+      ],
+      [
+        63,
+        45968,
+        32,
+        53880
+      ],
+      [
+        63,
+        48878,
+        32,
+        53801
+      ],
+      [
+        63,
+        49001,
+        76,
+        53801
+      ],
+      [
+        63,
+        49101,
+        32,
+        53818
+      ],
+      [
+        67,
+        43334,
+        108,
+        53929
+      ],
+      [
+        81,
+        43555,
+        108,
+        53792
+      ],
+      [
+        85,
+        45328,
+        76,
+        53905
+      ],
+      [
+        85,
+        45331,
+        76,
+        53915
+      ],
+      [
+        85,
+        45337,
+        76,
+        53814
+      ],
+      [
+        85,
+        45536,
+        32,
+        53778
+      ],
+      [
+        85,
+        45564,
+        32,
+        53778
+      ],
+      [
+        85,
+        45717,
+        76,
+        53814
+      ],
+      [
+        91,
+        45387,
+        32,
+        53836
+      ],
+      [
+        91,
+        45486,
+        32,
+        53880
+      ],
+      [
+        112,
+        42451,
+        76,
+        54040
+      ],
+      [
+        112,
+        46368,
+        76,
+        54040
+      ],
+      [
+        112,
+        48862,
+        76,
+        54040
+      ],
+      [
+        113,
+        41778,
+        32,
+        53854
+      ],
+      [
+        113,
+        46313,
+        32,
+        53854
+      ]
+    ],
+    "actual_caller": [
+      {
+        "PC": 45799,
+        "SP": 235,
+        "AXYP": [
+          29,
+          0,
+          0,
+          49
+        ],
+        "live": "6d01812da16d01c5a3836d01d75283bd82003be3",
+        "caller": [
+          [
+            226,
+            44865,
+            233
+          ],
+          [
+            226,
+            44868,
+            233
+          ],
+          [
+            226,
+            44871,
+            233
+          ],
+          [
+            226,
+            44874,
+            233
+          ],
+          [
+            226,
+            44877,
+            233
+          ],
+          [
+            226,
+            44880,
+            233
+          ],
+          [
+            226,
+            44881,
+            234
+          ],
+          [
+            226,
+            44882,
+            234
+          ],
+          [
+            226,
+            44883,
+            235
+          ],
+          [
+            226,
+            44884,
+            236
+          ],
+          [
+            226,
+            44885,
+            237
+          ],
+          [
+            -1,
+            353,
+            237
+          ],
+          [
+            -1,
+            355,
+            237
+          ],
+          [
+            -1,
+            358,
+            237
+          ],
+          [
+            -1,
+            361,
+            237
+          ],
+          [
+            -1,
+            363,
+            237
+          ]
+        ]
+      },
+      {
+        "PC": 45580,
+        "SP": 230,
+        "AXYP": [
+          29,
+          0,
+          0,
+          49
+        ],
+        "live": "6d0194919b6d018149a16d01c5a3836d01d75283bd82003be3",
+        "caller": [
+          [
+            226,
+            44865,
+            228
+          ],
+          [
+            226,
+            44868,
+            228
+          ],
+          [
+            226,
+            44871,
+            228
+          ],
+          [
+            226,
+            44874,
+            228
+          ],
+          [
+            226,
+            44877,
+            228
+          ],
+          [
+            226,
+            44880,
+            228
+          ],
+          [
+            226,
+            44881,
+            229
+          ],
+          [
+            226,
+            44882,
+            229
+          ],
+          [
+            226,
+            44883,
+            230
+          ],
+          [
+            226,
+            44884,
+            231
+          ],
+          [
+            226,
+            44885,
+            232
+          ],
+          [
+            -1,
+            353,
+            232
+          ],
+          [
+            -1,
+            355,
+            232
+          ],
+          [
+            -1,
+            358,
+            232
+          ],
+          [
+            -1,
+            361,
+            232
+          ],
+          [
+            -1,
+            363,
+            232
+          ]
+        ]
+      }
+    ],
+    "owner_stability": "IRQ writes no6002. SoundTest voice substitution is nested within NMI and restores owner before foreground resumes; no ordinary foreground writer runs concurrently.",
+    "C_alias_contract": "ProductLo/menu/music/DPCM data and operand overlaps; Arthur hosts use their owned C63 view, Dragon C85 and Peach C91 retain same-C calls. No arbitrary corrupt pointer/mapper admission.",
+    "dead_stack": "No blanket page1 mask:0100..013F are native globals;0140..017A transport; true live stack includes Main marker01F9/FA at the observed SPs. Dropped retired prefix history is below CF-entry SP. Full callback/next-Main/IRQ/NMI liveness belongs to the primary checker, not this source review.",
+    "mirror_watch_requirement": "Primary liveness observers must normalize native RAM0..1FFF read/write keys with &7FF, or establish the narrower actual reachable operand/indirect domain. This review does not turn the flat model into a hardware-mirror proof.",
+    "limitations": [
+      "No duplicate finite/whole-callback/ISR matrix was run here.",
+      "Linked data/mapper domains are used; historical menu/DPCM assets were not freshly rebuilt.",
+      "Existing non-nested audio/NMI contract retained."
+    ]
+  },
+  "protocol": {
+    "passed": true,
+    "executed_primary_SHA256": "0142350df1572a9a29e0f8cf65497856a74a92973f95e45162096d2f2aa1a70c",
+    "current_primary_SHA256": "0142350df1572a9a29e0f8cf65497856a74a92973f95e45162096d2f2aa1a70c",
+    "ISR_SHA256": "999a73e87064d00b628f100a50ed93688b50929821ece5a8a02e012b062137c6",
+    "protocol_SHA256": "2b73ef3df44043658612a5f6f094ebe33338ad8ed104649e0cea4f34952a2a5e",
+    "functions": [
+      "MainTrace",
+      "callback_stop",
+      "endpoint",
+      "equal_boundary",
+      "owning_boundary",
+      "peek",
+      "point",
+      "run"
+    ],
+    "transitive_imports_and_constants_included": true,
+    "model_cases_rerun": 0,
+    "source_CPU_only": true,
+    "Mesen": false,
+    "output_files": 0
+  },
+  "completed_vectors": 1054,
+  "vectors": {
+    "irq": 527,
+    "nmi": 527
+  },
+  "completed_names": [
+    "HULK HOGAN",
+    "FF FIGHTER",
+    "SONIC",
+    "SUPER SONIC",
+    "PRINCE PERSIA",
+    "DONKEY KONG JR",
+    "SHINOBI",
+    "GETSU FUMA",
+    "EXCITEBIKE",
+    "BUB",
+    "FF WHITE MAGE",
+    "FF BLACK MAGE",
+    "FF THIEF"
+  ],
+  "skipped_names": [
+    "MARIO"
+  ],
+  "recovery": {
+    "source": "Reconstructed from retained observed exit-0 aggregate stdout and exact current frozen dependency revalidation. No completed ISR matrix was rerun.",
+    "original_raw_stdout_file_retained": false,
+    "known_passed_sessions": [
+      94900,
+      63509
+    ],
+    "lost_unread_session": 76391,
+    "lost_unread_names": [
+      "SUPER SONIC",
+      "PRINCE PERSIA",
+      "DONKEY KONG JR"
+    ],
+    "lost_unread_is_unqualified": true,
+    "fresh_rerun_names": [
+      "SUPER SONIC",
+      "PRINCE PERSIA",
+      "DONKEY KONG JR",
+      "SHINOBI",
+      "GETSU FUMA",
+      "EXCITEBIKE",
+      "BUB",
+      "FF WHITE MAGE",
+      "FF BLACK MAGE",
+      "FF THIEF"
+    ]
+  },
+  "pending_owned_names": [],
+  "pending_other_owner_names": [
+    "BASS",
+    "ROLL",
+    "KIRBY",
+    "CHIP",
+    "LITTLE MAC",
+    "MIKE JONES",
+    "SMB3 MARIO",
+    "LEONARDO"
+  ],
+  "scope": "Completed ISR subset only. Transient source-dead WWF target-backup bytes1FFA/B may differ until individually witnessed overwrite; complete next normal NMI/Main exact. No native, cadence, stage-clear, unread-stage or full-component qualification claim.",
+  "owned_qualification_complete": true,
+  "ownership_transfers": [
+    {
+      "names": [
+        "FF WHITE MAGE",
+        "FF BLACK MAGE",
+        "FF THIEF"
+      ],
+      "source_owner": "prince_walkoff",
+      "new_owner": "remaining",
+      "reason": "Explicit delegation after confirmation these cohorts had not started; active low-funder job excluded"
+    }
+  ]
+}
