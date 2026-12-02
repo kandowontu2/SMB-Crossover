@@ -1,0 +1,644 @@
+{
+  "Mesen": false,
+  "ROM_copies": 0,
+  "benefit": "20cycles/full valid auth; four FF classes save340/Main in48 current-parent pairs. Global controls exactcost. Cold-only load saves8220.",
+  "candidate_SHA256": "d553bc2e838f9fd86cf50fdc1d17ca6444d3925660260a8afc0cd8aa70e34992",
+  "captures": 0,
+  "commutation": {
+    "Sonic_native_private_cookie_extents_disjoint": true,
+    "both_inverses_byte_exact": true,
+    "both_orders_byte_exact": true,
+    "candidate_SHA256": "d553bc2e838f9fd86cf50fdc1d17ca6444d3925660260a8afc0cd8aa70e34992",
+    "nativeBE_SHA256": "f257c398e0fced1cc1f0999453dddf8984e9ef33f58d23ebf034107e883e89a5",
+    "nativeBE_identical_to_reference": true,
+    "parent_SHA256": "d7371ba942f568db52703f04efe8306fc08401dea5dd23f0c506df5c07af4510",
+    "passed": true,
+    "reference_candidate_SHA256": "06ad910b83f2e5d9f41c7248ad1671580c45b8ed75d213578c9d75ca19495dc0",
+    "reference_parent_SHA256": "84cf6c64c37f79eb5e08900e10470b5aaa411f1c4df5e50af0ba7f29a7bad2de",
+    "source_SHA256": {
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/compose_shared_sonic_snapshot_activation_1202.py": "8ea995c89741933b20e3e2b1db7f0c418b1cf00d6f11389428e3805bc7f9e711"
+    }
+  },
+  "current_parent_actual_Main": {
+    "all_native_SMC_WRAM_maps_PPU_controller_exact": true,
+    "cohorts": [
+      {
+        "cycles": [
+          267563,
+          265523
+        ],
+        "name": "FF FIGHTER",
+        "owning_calls": {
+          "A1": 24,
+          "D9": 24,
+          "TankCheck": 12
+        },
+        "saved_per_Main": 340,
+        "updates": 6
+      },
+      {
+        "cycles": [
+          271097,
+          269057
+        ],
+        "name": "FF WHITE MAGE",
+        "owning_calls": {
+          "A1": 24,
+          "D9": 24,
+          "TankCheck": 12
+        },
+        "saved_per_Main": 340,
+        "updates": 6
+      },
+      {
+        "cycles": [
+          270977,
+          268937
+        ],
+        "name": "FF BLACK MAGE",
+        "owning_calls": {
+          "A1": 24,
+          "D9": 24,
+          "TankCheck": 12
+        },
+        "saved_per_Main": 340,
+        "updates": 6
+      },
+      {
+        "cycles": [
+          271127,
+          269087
+        ],
+        "name": "FF THIEF",
+        "owning_calls": {
+          "A1": 24,
+          "D9": 24,
+          "TankCheck": 12
+        },
+        "saved_per_Main": 340,
+        "updates": 6
+      },
+      {
+        "cycles": [
+          133658,
+          133658
+        ],
+        "name": "BASS",
+        "owning_calls": {
+          "A1": 24,
+          "TankCheck": 12,
+          "native": 24
+        },
+        "saved_per_Main": 0,
+        "updates": 6
+      },
+      {
+        "cycles": [
+          97556,
+          97556
+        ],
+        "name": "MARIO",
+        "owning_calls": {
+          "A1": 24,
+          "TankCheck": 42,
+          "native": 24
+        },
+        "saved_per_Main": 0,
+        "updates": 6
+      },
+      {
+        "cycles": [
+          116733,
+          116733
+        ],
+        "name": "SAMUS ARAN",
+        "owning_calls": {
+          "A1": 24,
+          "TankCheck": 12,
+          "native": 24
+        },
+        "saved_per_Main": 0,
+        "updates": 6
+      },
+      {
+        "cycles": [
+          203173,
+          203173
+        ],
+        "name": "PRINCE PERSIA",
+        "owning_calls": {
+          "A1": 24,
+          "DkEpoch": 66,
+          "PrinceEpoch": 66,
+          "TankCheck": 12,
+          "native": 24
+        },
+        "saved_per_Main": 0,
+        "updates": 6
+      }
+    ],
+    "complete_Main_AXYP_PC_SP_live_stack_exact": true,
+    "complete_Main_pairs": 48,
+    "passed": true
+  },
+  "current_parent_hot_interrupts": {
+    "actual_Main_instruction_cuts": 49,
+    "auth_cut_NmiDisable_FF_in_every_actual_Main": true,
+    "each_vector_restores_foreground": true,
+    "no_footer_or_return_status_waiver": true,
+    "normal_NMI_at_actual_published_Main_endpoint": true,
+    "old_reached_same_P_unavailable": 0,
+    "passed": true,
+    "resumed_complete_Main_AXYP_SP_live_stack_SMC_WRAM_maps_PPU_exact": true,
+    "source_guard": "src/game.s GameLoop armsFF; PauseSkip publishes0. No synthetic normal NMI inside protected Main.",
+    "vectors": {
+      "IRQ": 49,
+      "busy_NMI": 49,
+      "normal_NMI_completed_Main": 1
+    }
+  },
+  "current_parent_public_normal_interrupts": {
+    "all16_valid_cookie_bytes_checked": true,
+    "exact_complete_public_return_AXYP_liveframe_SMC_WRAM_maps_PPU": true,
+    "guard_unchanged_from_genuine_completed_Main": true,
+    "no_footer_or_status_waiver": true,
+    "normal_NMI_pairs": 41,
+    "old_reached_same_P_unavailable": 0,
+    "passed": true,
+    "real_SFC_and_exported_auth_entry": true,
+    "scope": "Standalone exported-auth ABI with naturally0 NmiDisable; covers possible public/menu users without claiming an observed menu overlap or excluding legal normal-NMI callers."
+  },
+  "exact_inverse": true,
+  "independent_MapPage": {
+    "AXYP_SP_after_LDX4_exact": true,
+    "MapPage_cycles_saved": 2,
+    "MapPage_pairs": 12288,
+    "Mesen": false,
+    "ROM_copies": 0,
+    "bindings": {
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/check_ff_header_pair_1124.py": "047bc5a750ab22a12108a6a467879015b6318f10cdbb60fe6cefc15c75e800bd",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/check_mike_draw_return_1130.py": "f717658429b74e9efe52d434640134f3fb2549ac6f164ccfe44652849b08919b",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/check_shared_ff_map_page_1202.py": "f74737b9dca5da1a0db9230319f653f7e66feddaf06ab553e49d27e80672a4f3",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/compose_shared_ff_four_lane_auth_1202.py": "50ff132d8c75614d9d11e2a7232f7883002f32143e2be1a200f76998f91d26aa",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/ff_wram_loader_v3.s": "04d9c4fbefcde81373392f22824ace0b8414e35401cf21b3944954d9e6ca20c1",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/reference/sonic_sms_compact_cold_worker_1110.py": "9be550fe16764fd0eeef3f429d453883fc26edf1d8f4710423eebc8d04939bd2"
+    },
+    "candidate_SHA256": "06ad910b83f2e5d9f41c7248ad1671580c45b8ed75d213578c9d75ca19495dc0",
+    "cold_branch_review": "Shared first-four rejection target reaches original reject leaf; both new unconditionalBNEs follow ORA1/STA and cannot seeZ1.",
+    "entry_review": {
+      "classification": "BE calls are sole scene Load and two private Map callers. Other leads are unchanged same-bank JMPs in physical78/84, not BE ownership.",
+      "raw_C_alias_control_leads": [],
+      "raw_absolute_control_leads": [
+        [
+          62,
+          43547,
+          32,
+          43630
+        ],
+        [
+          62,
+          43742,
+          32,
+          43907
+        ],
+        [
+          62,
+          43767,
+          32,
+          43907
+        ],
+        [
+          78,
+          43609,
+          76,
+          43630
+        ],
+        [
+          84,
+          43848,
+          76,
+          43907
+        ],
+        [
+          84,
+          43855,
+          76,
+          43907
+        ],
+        [
+          84,
+          43902,
+          76,
+          43907
+        ]
+      ],
+      "remaining_scope": "The owning checker must separately close relocated interior/relative/table/indirect/data-reader domains."
+    },
+    "files_written": 0,
+    "ordered_PPU_mapper_IO_values_and_instruction_cycle_anchors_exact": true,
+    "parent_SHA256": "84cf6c64c37f79eb5e08900e10470b5aaa411f1c4df5e50af0ba7f29a7bad2de",
+    "passed": true,
+    "read_buffer_address_latch_exact": true,
+    "real_callers": {
+      "new_load": {
+        "calls": [
+          43746,
+          43771
+        ],
+        "continuations": [
+          43749,
+          43774
+        ]
+      },
+      "old_load": {
+        "calls": [
+          43742,
+          43767
+        ],
+        "continuations": [
+          43745,
+          43770
+        ]
+      }
+    },
+    "return_NZ_different_cases": 9216,
+    "scope": "Independent privateMapPage PPU/flag proof and direct-entry census; not complete cold-loader/ISR or whole-envelope ingress qualification.",
+    "source_CPU_only": true,
+    "transient_flag_contract": "OnlyNZ differs atMap RTS; both private callers immediatelyLDX4. Cold callers are afterSEI and negativeNmiDisable guard. No full-public-ABI claim atRTS."
+  },
+  "output_files": 1,
+  "outputs": [
+    "receipt.json"
+  ],
+  "ownership": {
+    "CHR_packets_unchanged": true,
+    "RDA224_nativeBE_pages": [],
+    "assembled_instruction_boundaries": 147,
+    "asset_source_SHA256": {
+      "src/audio/metroid/bank4.inc": "4828bb7ac5f27cc150a63ac5eaca87e8626335e7b78284837e106bcf0fc17196",
+      "src/dragon_power_native.inc": "76a01fdf3192dd68dc0cbd1cf1ca3086588aca53862d9ba7a913ee323539553b"
+    },
+    "changed_bytes": 334,
+    "external_relative_edges": [],
+    "internal_near_edges": [
+      [
+        62,
+        43657,
+        76,
+        43874
+      ],
+      [
+        62,
+        43665,
+        76,
+        43874
+      ],
+      [
+        62,
+        43675,
+        76,
+        43874
+      ],
+      [
+        62,
+        43683,
+        76,
+        43874
+      ],
+      [
+        62,
+        43691,
+        76,
+        43874
+      ],
+      [
+        62,
+        43699,
+        76,
+        43862
+      ],
+      [
+        62,
+        43742,
+        32,
+        43907
+      ],
+      [
+        62,
+        43767,
+        32,
+        43907
+      ],
+      [
+        62,
+        43818,
+        76,
+        43835
+      ],
+      [
+        62,
+        43859,
+        76,
+        43883
+      ],
+      [
+        62,
+        43871,
+        76,
+        43883
+      ]
+    ],
+    "limits": "Actual source-linked entries, tagged/public/private tables and RDA descriptor domains; not arbitrary corrupt pointers or a new public MapPage ABI.",
+    "original_source_cold_SHA256": "0851bb7317ae713aadb0846a96dbda807e83939090b1a1eec2dcb0a4af2a01e3",
+    "owned_envelope": [
+      190,
+      43565,
+      379
+    ],
+    "passed": true,
+    "preserved_entries": [
+      "FwCheck AA2D",
+      "trusted AA2F",
+      "B48E seam",
+      "BFF5 restore",
+      "FwRetire ABA8"
+    ],
+    "public144_and_private4_cold_entries": 0,
+    "raw_data_triples": [
+      [
+        17,
+        551,
+        "b7aabe"
+      ],
+      [
+        86,
+        2122,
+        "9aaabe"
+      ]
+    ],
+    "raw_false_reader_patterns": [
+      [
+        126,
+        164,
+        "3da0aa"
+      ],
+      [
+        126,
+        1645,
+        "bec9aa"
+      ]
+    ],
+    "sole_external_private_near": [
+      190,
+      43547,
+      43630
+    ],
+    "tagged_far_macros": [],
+    "triple_classification": [
+      "17:0227 is byte data in source-exact MetroidAudio4 prefix131C",
+      "86:084A is DragonPower action word AA9A followed by low byte BE of AABE"
+    ]
+  },
+  "parent_SHA256": "d7371ba942f568db52703f04efe8306fc08401dea5dd23f0c506df5c07af4510",
+  "passed": true,
+  "reference_candidate_SHA256": "06ad910b83f2e5d9f41c7248ad1671580c45b8ed75d213578c9d75ca19495dc0",
+  "reference_nativeBE_tests": {
+    "capture": {
+      "cold_AXYP_maps_WRAM_PPU_exact": true,
+      "new_entry": 43646,
+      "old_entry": 43630,
+      "passed": true,
+      "private_JSR": [
+        190,
+        43547
+      ],
+      "real_return": [
+        43550,
+        188
+      ]
+    },
+    "cold_guards": {
+      "all_foreign_owners_all256_warm_P": true,
+      "cases": 560,
+      "groups": {
+        "cold": 304,
+        "warm": 256
+      },
+      "guards_and_AXYP_scratch_maps_exact": true,
+      "passed": true
+    },
+    "cold_success": {
+      "all16_cookie_bytes_published_after_verify": true,
+      "bytes_copied": 8192,
+      "bytes_verified": 8192,
+      "cycles": [
+        265219,
+        256999
+      ],
+      "ordered_private_writes_PPU_and_full_return_exact": true,
+      "passed": true,
+      "saved": 8220
+    },
+    "header_bus": {
+      "all_actual_mapper_transactions_and_AXYP_exact": true,
+      "cases": 925,
+      "coherent_C_maps": 132,
+      "cycle_delta_hist": {
+        "-20": 394,
+        "-40": 138,
+        "0": 255,
+        "20": 138
+      },
+      "mismatch_pairs": [
+        [
+          3,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          156,
+          3
+        ],
+        [
+          3,
+          156
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          255,
+          0
+        ]
+      ],
+      "passed": true
+    },
+    "loader_interrupts": {
+      "IRQ_only_where_I_clear": true,
+      "busy_NMI_cold_envelope": true,
+      "candidate_instruction_cuts": 434,
+      "exact_AXYP_liveframe_SMC_maps_and_full_loader_continuation": true,
+      "no_footer_or_status_difference_waiver": true,
+      "passed": true,
+      "vectors": [
+        {
+          "cases": 161,
+          "mode": "cold",
+          "vector": "nmi"
+        },
+        {
+          "cases": 59,
+          "mode": "cold",
+          "vector": "irq"
+        },
+        {
+          "cases": 91,
+          "mode": "warm",
+          "vector": "nmi"
+        },
+        {
+          "cases": 91,
+          "mode": "warm",
+          "vector": "irq"
+        },
+        {
+          "cases": 38,
+          "mode": "reject",
+          "vector": "nmi"
+        },
+        {
+          "cases": 38,
+          "mode": "reject",
+          "vector": "irq"
+        },
+        {
+          "cases": 144,
+          "mode": "failed",
+          "vector": "nmi"
+        },
+        {
+          "cases": 59,
+          "mode": "failed",
+          "vector": "irq"
+        }
+      ]
+    },
+    "primitive": {
+      "all16_bytes_255_corruptions": true,
+      "all255_foreign_owners": true,
+      "all256_statuses": true,
+      "cases": 4591,
+      "passed": true,
+      "strict_unsupported_opcode_guard": true,
+      "successful_cycles": [
+        288,
+        268
+      ]
+    },
+    "readback_faults": {
+      "all8192_destination_bytes": true,
+      "cases": 8192,
+      "exact_fault_return_AXYP_live_stack_maps_PPU_WRAM": true,
+      "fixture_protocol": "Unpoisoned genuine verification stream; two cloned suffixes per byte; no fixture files.",
+      "passed": true,
+      "suffix_cycle_hist": {
+        "538": 16384
+      },
+      "validity_invalidated": true
+    }
+  },
+  "reference_parent_SHA256": "84cf6c64c37f79eb5e08900e10470b5aaa411f1c4df5e50af0ba7f29a7bad2de",
+  "scope": "Source CPU and declared buses/callers; no native cadence, full1-1 or music acceptance claim. No arbitrary damaged-pointer proof.",
+  "source_CPU_only": true,
+  "source_SHA256": {
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/src/audio/metroid/bank4.inc": "4828bb7ac5f27cc150a63ac5eaca87e8626335e7b78284837e106bcf0fc17196",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/src/dragon_power_native.inc": "76a01fdf3192dd68dc0cbd1cf1ca3086588aca53862d9ba7a913ee323539553b",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/src/game.s": "ce537bee52525815762b89d5e2a432aa10140bbadac28560344f18cf4c367dd6",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/audit_current_menu_indicators_1102_v1.py": "f4ad503921a3a87f64b522e77412bcd8012b22e9e568e0916f69e15661304e7b",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/check_ff_header_pair_1124.py": "047bc5a750ab22a12108a6a467879015b6318f10cdbb60fe6cefc15c75e800bd",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/check_ff_white_mushroom_current_1110.py": "c6c3a7dca9cea3bf4577d5038f74a22261be8989edc1ad87ddd8590d0e581de0",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/check_hogan_current_bounded_v1.py": "3e74e69f50c19e07ba022861c0b0ecb2c590b470c6677f07f172a0ee4ceb2422",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/check_legacy_ui_weapon_dispatch_1130.py": "2e00155382dc98e74e8aa34dfcf89d6884cd6e35670cf5fffad7e3b22440f0f3",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/check_mike_draw_return_1130.py": "f717658429b74e9efe52d434640134f3fb2549ac6f164ccfe44652849b08919b",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/check_shared_a1_admission_1130.py": "bc3c4983bf9094c5c14ad1a669cf925314147d24e454aa90990eb8799dcf8dc3",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/check_shared_callback_joint_1130.py": "a20f0ba4ab8a1a8b395fbc077591e96142597a3f2131b68999cce4e261c6fd91",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/check_shared_ff_four_lane_auth_1202.py": "82767ff9c7023fd27f500bdfc2868f1f6d682a2292db4d802379853858d96f58",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/check_shared_ff_map_page_1202.py": "f74737b9dca5da1a0db9230319f653f7e66feddaf06ab553e49d27e80672a4f3",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/check_shared_header_pair_1130.py": "d4462a3e3b5210ce18bb7c3ea3b2a29b26cfd88fb4c4519a20a1724d05973278",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/check_shared_side_c1_forward_1202.py": "5bdbfa6f34fef61877e24602f13447fd973441889710bda7976084d74ab1fab6",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/check_shared_side_prefix_1130.py": "da1509b10406e78ad810c1baa4e52f0505bd91ff0b4b9e23018beac5440e2a10",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/check_shared_tail_residency_1130.py": "9a2676b6c84750fec6edf603297a29479f6918e6cb912ed8a8e7faeef27ea86c",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/compose_ff_validation_1130.py": "81a9d0fc3ccd2fe782f03e9e36e8f804677a7a008fd893ed30255ad5d0615785",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/compose_shared_ff_four_lane_auth_1202.py": "50ff132d8c75614d9d11e2a7232f7883002f32143e2be1a200f76998f91d26aa",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/compose_shared_sonic_snapshot_activation_1202.py": "8ea995c89741933b20e3e2b1db7f0c418b1cf00d6f11389428e3805bc7f9e711",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/ff_wram_loader_v3.s": "04d9c4fbefcde81373392f22824ace0b8414e35401cf21b3944954d9e6ca20c1",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/prince_cold_header_compact_1130.py": "33cbc539276c1cad8e646e86c1dbfd3c2003490bfa79673636233e69e873f8bf",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/profile_current_cpu_pages_1130.py": "2d39d18631471696fa7cdd6472ac4aaf94e82af9ebddc4cf77f8d1356c03a963",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/profile_sonic_empty_cpu_1110.py": "a20b2704fb44e4a1c15edb0a61a25c887cd21cbee4bdb00448dc366e870b9118",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/verify_native_relocation.py": "1bab7154bc2e5468e827087d14030a7e30c4d3676db5e775ef15de4d0c34ce11",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/reference/sonic_sms_compact_cold_worker_1110.py": "9be550fe16764fd0eeef3f429d453883fc26edf1d8f4710423eebc8d04939bd2"
+  },
+  "stage_provenance": {
+    "all_tests_strict_unsupported_KIL_guard": true,
+    "dependencies": "Final dependency bindings are verified unchanged at consolidation; the frozen composer/nativeBE preimages and other frozen imported test models were unchanged during the staged tests.",
+    "final_added_functions": "Current-parent hot/public ISR and metadata were added after the initial matrices; their successful staged function ASTs are separately bound.",
+    "fixture_corrections": "Cold ISR pairing strengthened to include actual ordered PPU prefix; complete434-cut matrix rerun. Impossible normalNMI gameplay guard assumption replaced by actual busy Main cuts plus naturally0 standalone publicAuth. No runtime change, footer waiver, or returned-P mask.",
+    "initial_executed_checker_SHA256": "4bcf4a3056e265c992e328dadfacc16e8dd59a0d1372942e62d7ed500e127f94",
+    "initial_stages": [
+      "primitive4591",
+      "genuinecold",
+      "coldguards560",
+      "readback8192"
+    ],
+    "preserved_protocol_snapshot_SHA256": "b5126a414b6e339b6c06251f7d26fc166933d858a00a8aa8be6ae6bdb7076e4f",
+    "preserved_protocol_snapshot_function_AST_SHA256": {
+      "actual_Main": "8a2bd27196dfcd32dc59d746ee8efdf561ef3ca3647b810fdcbd47408ca537bf",
+      "capture_cold": "d7cc455fc2b556f3f399fcfb579b381b54c7dad75c907e5def7fb4442a829ba8",
+      "cold_faults": "5774a8007abde12016799f4ce7db472f8cfb58c886d3c11173f478dea60c9326",
+      "cold_guards": "c865ea5a4ccd434e60556c8f7b4dde790910a6acf96e33860ee5de515226a1be",
+      "cold_success": "100c8ee9315b8afacbf8df97537b82345000195978fa1be75946802eb05e97d1",
+      "collect_isr": "272de645c59999a125f253d53af9bf07322f2a2e396e9fcad86dad51e544241f",
+      "commutation": "39a9963a80f3d2aa50bd70207e2edafd9f12042f173af03fcb293dbf13dd9075",
+      "endpoint": "61283d6b6a0d1d5cb07f23cd436b961e05a3cb201ed56c7e6fe85b68c45c699e",
+      "header_bus": "35b958e5cf32a1a32397f3df714ef5c7aa57ad4ed0423ae147dffb4eade69ce5",
+      "hot_interrupts": "cd1ccfe19f8c7f2d53b514c57c24fbc6ec3f32287e8dcae7e297ed7f6a1f44fe",
+      "interrupt_pair": "14635e6c7c155b641cf148a6402c31263d11e37cfe8d49e8afc6142b16fcebfe",
+      "isr_view": "84ce9982092b8813c12bf65cbfbe8c1a568608206b7a36b78e7ff4a8c539edc2",
+      "loader_interrupts": "e4c4369d0751c4343c64aed11f6f8fbe4ece7b4693cb515203354b0ab6d948ec",
+      "main": "7d6b9aa4ea778934fec1a7a79833273027094a840e254c21746da1974bd6c85a",
+      "ownership": "0eff22ce9ea804e19ce2f765340bbe6aafb5950c826115a7b60c9cdf2c3827ce",
+      "parent": "424adced305e4dfbd9e1d65660bd901f295909a786d4f811638959ef9a0a410e",
+      "primitives": "4d367c7e3275267a9aa16e3aaf02da9408b21c36736577ff6a27aacf75628655",
+      "regs": "46532f23192095c46bba332d502203711935724731edb8e053c1af28097debd1",
+      "return_to": "64968e67edd3b291f85f78d9e442c4fa70662672ee7ff2ca78c6a62550e42f5f",
+      "run": "e8b531c823c38bc9b989b20bef4131bdbb6dd8cd2da4c71498a4802f847edf78"
+    },
+    "protocol": "Completed bounded stdout stages consolidated without re-running passed matrices. Every test function AST is retained and checked against the final module. No claim that earlier stages ran the final whole-file source hash.",
+    "snapshot_note": "The later snapshot was taken during source-only staged work; it is a retained protocol snapshot, not asserted as every stage's complete launch file. The executed test function bodies listed in tested_function_AST_SHA256 are unchanged."
+  },
+  "tested_function_AST_SHA256": {
+    "actual_Main": "8a2bd27196dfcd32dc59d746ee8efdf561ef3ca3647b810fdcbd47408ca537bf",
+    "capture_cold": "d7cc455fc2b556f3f399fcfb579b381b54c7dad75c907e5def7fb4442a829ba8",
+    "cold_faults": "5774a8007abde12016799f4ce7db472f8cfb58c886d3c11173f478dea60c9326",
+    "cold_guards": "c865ea5a4ccd434e60556c8f7b4dde790910a6acf96e33860ee5de515226a1be",
+    "cold_success": "100c8ee9315b8afacbf8df97537b82345000195978fa1be75946802eb05e97d1",
+    "collect_isr": "272de645c59999a125f253d53af9bf07322f2a2e396e9fcad86dad51e544241f",
+    "endpoint": "61283d6b6a0d1d5cb07f23cd436b961e05a3cb201ed56c7e6fe85b68c45c699e",
+    "header_bus": "35b958e5cf32a1a32397f3df714ef5c7aa57ad4ed0423ae147dffb4eade69ce5",
+    "hot_interrupts": "344bbbccd59cf1c3a34745ca1b2c9d9e54522a32dc6362094381a58b233ae6f1",
+    "interrupt_pair": "14635e6c7c155b641cf148a6402c31263d11e37cfe8d49e8afc6142b16fcebfe",
+    "isr_view": "84ce9982092b8813c12bf65cbfbe8c1a568608206b7a36b78e7ff4a8c539edc2",
+    "loader_interrupts": "e4c4369d0751c4343c64aed11f6f8fbe4ece7b4693cb515203354b0ab6d948ec",
+    "ownership": "0eff22ce9ea804e19ce2f765340bbe6aafb5950c826115a7b60c9cdf2c3827ce",
+    "primitives": "4d367c7e3275267a9aa16e3aaf02da9408b21c36736577ff6a27aacf75628655",
+    "public_normal_interrupts": "68f4b4a68e58549cd2929a3f423684c4ed6dbd1ede180ef9c70939dc118ed160",
+    "regs": "46532f23192095c46bba332d502203711935724731edb8e053c1af28097debd1",
+    "return_to": "64968e67edd3b291f85f78d9e442c4fa70662672ee7ff2ca78c6a62550e42f5f",
+    "run": "e8b531c823c38bc9b989b20bef4131bdbb6dd8cd2da4c71498a4802f847edf78"
+  },
+  "tradeoffs": "Malformed headers may reject at a different byte and take -40..+20cycles; every16-byte acceptance/return result is exact. MapPage transientNZ differs until both immediateLDX4 callers."
+}
