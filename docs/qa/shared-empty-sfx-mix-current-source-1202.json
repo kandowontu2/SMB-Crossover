@@ -1,0 +1,571 @@
+{
+  "passed": true,
+  "source_CPU_only": true,
+  "native_qualified": false,
+  "Mesen": false,
+  "ROM_copies": 0,
+  "parent_SHA256": "162150086b92963695fcf40a9b39791d1eaf5744d7d7f0f73c205092086c5216",
+  "candidate_SHA256": "0cfac45ac9036a29206896dfd84d770e9d086dfd7d1d6edfe04bc1795986b003",
+  "bindings": {
+    "parent_SHA256": "162150086b92963695fcf40a9b39791d1eaf5744d7d7f0f73c205092086c5216",
+    "candidate_SHA256": "0cfac45ac9036a29206896dfd84d770e9d086dfd7d1d6edfe04bc1795986b003",
+    "sources": {
+      "tools/audit/check_shared_empty_sfx_mix_1202.py": "0ce3fc4de4659f7b91ccd178b42b3635a0f5a26a0f57855f7164b5d3be362e68",
+      "tools/audit/compose_shared_empty_sfx_mix_1202.py": "4c165b659e9195a7da27b62e2f38153360ed25dd43ce8143f4525576c9802310",
+      "tools/audit/check_shared_callback_joint_1130.py": "a20f0ba4ab8a1a8b395fbc077591e96142597a3f2131b68999cce4e261c6fd91",
+      "tools/audit/check_mike_draw_return_1130.py": "f717658429b74e9efe52d434640134f3fb2549ac6f164ccfe44652849b08919b",
+      "tools/audit/profile_current_cpu_pages_1130.py": "2d39d18631471696fa7cdd6472ac4aaf94e82af9ebddc4cf77f8d1356c03a963",
+      "tools/audit/check_hogan_current_bounded_v1.py": "3e74e69f50c19e07ba022861c0b0ecb2c590b470c6677f07f172a0ee4ceb2422",
+      "tools/audit/check_ff_white_mushroom_current_1110.py": "c6c3a7dca9cea3bf4577d5038f74a22261be8989edc1ad87ddd8590d0e581de0",
+      "tools/audit/profile_sonic_empty_cpu_1110.py": "a20b2704fb44e4a1c15edb0a61a25c887cd21cbee4bdb00448dc366e870b9118",
+      "tools/audit/check_shared_header_pair_1130.py": "d4462a3e3b5210ce18bb7c3ea3b2a29b26cfd88fb4c4519a20a1724d05973278",
+      "tools/audit/check_shared_tail_residency_1130.py": "9a2676b6c84750fec6edf603297a29479f6918e6cb912ed8a8e7faeef27ea86c",
+      "tools/audit/check_shared_mix_owner_interleave_1202.py": "b593b6da694a30eb7029082fef50424cd04122cb9240dbdd06a50a6ac976e62e",
+      "tools/audit/check_shared_nmi_admission_1130.py": "d01a2ff06d825759dac75c1a36148cc4796ed544c438d5b7d9242b42128a5bba",
+      "tools/audit/compose_shared_nmi_admission_1130.py": "6ff87ff5ed51a1c0b14ab34d1bac307c079ea8b0e25237709fe6fec3c1834834",
+      "tools/audit/compose_shared_dmc_funding_1130.py": "443df134f826b003f49f2b43da0255d201d6adb65a83a20217989c0c495bf0ba",
+      "tools/audit/scan_roster_strict_main_1130.py": "35aac90a5288c8c532dfbc06edfe409e7c98b203315449f5a7212850f1786a07",
+      "tools/audit/assess_dkjr_menu_current_1103_v11.py": "2eb15571a8fc5f0312df32b94993eb37cea8eaa2ebb07c1c36d039fe14f1490d",
+      "tools/audit/audit_bub_menu_frontend_1102_v1.py": "6e83ff0caf6dab9088eb2936fddea78eccc78ba3fb8ca0a1d6ab3f3861f35304",
+      "tools/audit/arthur_cache_host_controls_v1.py": "5aae51f8142f0c385ff51304a8f5fa05de1828ff6cecf77035db61b994bdfd55",
+      "tools/audit/verify_native_relocation.py": "1bab7154bc2e5468e827087d14030a7e30c4d3676db5e775ef15de4d0c34ce11",
+      "tools/audit/check_tmnt_render_oa.py": "32033893e48055adc9a23c661238e9331dd1db856be51b753ba9b6781eb528e4",
+      "src/guest_audio.s": "c916cc7a9836aa8b7d0e94849acc16ab51bcce0da39a8cffabe76ac0de34eb91",
+      "src/mmc5_sfx.s": "cb815214d58003865a7e14033e121fc07d6c40ee6e12ab4bc5ee1778959d6d15",
+      "src/music_drivers/vanilla_sfx.s": "d687d13e64ab3410e516e1d93ce8a2e8378e2f54fb16502dbbf05a0767b0b821",
+      "src/music_drivers/audio.s": "ff7478f835b65d5f38182f501e9d15e4dedb49b1a31a978cdae9ee9c4fb652e5",
+      "src/sound_test.s": "9ddf8dc1b1fb29cbc4a0ccf5e5643775979192b4d667e40a1cfaee1e96d5d7d3",
+      "src/sound_test_tables.inc": "14e194fb40efab9af952184d4ecebdd8eff5f81368b369e2278f60a580e60843",
+      "src/rogue_dawn_audio_scheduler_hooks_v5.s": "c43ef9c72fb1f553807106e7d42cf6f156719dc61b8bcf2416c5eda599b2bdf5",
+      "src/smb2_roster_common_audio_v9.s": "33525b7541e992fe68dddaece7cb484d259f903e38a4cdd5a7b893ac1dbfa05c",
+      "tools/reference/guest_audio_quiet_tick_1110.s": "8ce6532315c1145e8a7c6793591ca9f5c46d60fe56e0e19b4d1d15ced9b62b81",
+      "build/generated/guest-audio/shared-sfx.inc": "6701ddfa622c826541354809d45342cc32cc02517c913cc72b32a84bda675bf4",
+      "src/reset.s": "e108562a322dfe93c95caec209dd44329bee5ecedc6bd08083f80497f05172f5",
+      "tools/reference/wwf_roster_native_support_v1.s": "a93d63ec85fc1e05605a73cd8de8f85db02d33b6a9ef8d025270ed67ec16e5a0"
+    },
+    "symbols_SHA256": "0187b1f4f4a23ccb9f7d076dc31ffa501c7e25699e49f2431267ad836b944523",
+    "segments_SHA256": "923a3796f1b594a87603440c711beb9980c4e6b5131548a35eee493704202cb3",
+    "bank9D_parent_SHA256": "b1b068f60ccc07c5f6d99b4122aca505bc1660089b0900be4b53eab08964fedf",
+    "source_fields": {
+      "GuestMixMask": 29406,
+      "GuestMixOwner": 29412,
+      "GuestMixValue": 29411,
+      "GuestMixChanged": 29408,
+      "GuestFxApu": 29330,
+      "GuestNativeApu": 29314,
+      "GuestApuLast": 29386,
+      "GuestFxDirty": 29370,
+      "GuestNativeDirty": 29354,
+      "GuestMixRegister": 29410,
+      "GuestMixChannel": 29409,
+      "PauseModeFlag": 1991,
+      "PauseSoundQueue": 256,
+      "Square1SoundQueue": 261,
+      "Square2SoundQueue": 260,
+      "NoiseSoundQueue": 259,
+      "Square1SoundBuffer": 342,
+      "Square2SoundBuffer": 343,
+      "NoiseSoundBuffer": 345,
+      "OperMode": 1905
+    },
+    "current_sources": {
+      "tools/audit/check_shared_empty_sfx_mix_current_1202.py": "494a7c2a4515f8568e193b56a6ce977f87038fa1a9ec5620e388a5d5dc9184ce",
+      "tools/audit/compose_shared_empty_sfx_mix_current_1202.py": "effa7cf594b2a2510dc9b981af62e99384f6e481476f2cf7e28cade1d07ff215",
+      "tools/audit/compose_shared_sonic_epoch_exit_1202.py": "a019592b8852f00613f0bc25df63066e1594dc603b22484f7aaba344b3498b71"
+    }
+  },
+  "component_proof": {
+    "path": "docs/qa/shared-empty-sfx-mix-source-1202.json",
+    "SHA256": "10ce8119713398fb8358ef873fb7b1452dc5c264e719b5296e31eb9ce41b684b",
+    "parent_SHA256": "d553bc2e838f9fd86cf50fdc1d17ca6444d3925660260a8afc0cd8aa70e34992",
+    "candidate_SHA256": "c54ba09457b398056f353411fbb06db8ec4a50f4fe846b7d0f41ec58a24c4935",
+    "reused_stages": [
+      "finite primitives",
+      "19-cohort full Main/NMI",
+      "all37/allSFX source menu",
+      "changed-instruction IRQ and public/foreground NMI"
+    ],
+    "reuse_reason": "Exact frozen checker/composer/dependencies and byte-identical full9D parent/candidate banks; current epoch occupies disjoint private extents. Current-parent representative continuations independently rerun below."
+  },
+  "disjoint_extents": true,
+  "both_composition_and_inverse_orders_exact": true,
+  "current_parent_measures": [
+    {
+      "passed": true,
+      "parent_SHA256": "162150086b92963695fcf40a9b39791d1eaf5744d7d7f0f73c205092086c5216",
+      "candidate_SHA256": "0cfac45ac9036a29206896dfd84d770e9d086dfd7d1d6edfe04bc1795986b003",
+      "names": [
+        "MARIO",
+        "MINI MARIO",
+        "BASS",
+        "ROGUE DAWN"
+      ],
+      "paired_Main": 56,
+      "rows": [
+        {
+          "name": "MARIO",
+          "updates": 14,
+          "cycle_saving_histogram": {
+            "0": 14
+          },
+          "actual_Main_cycles": 213406,
+          "first_idle_NMI": [
+            1337,
+            1337
+          ]
+        },
+        {
+          "name": "MINI MARIO",
+          "updates": 14,
+          "cycle_saving_histogram": {
+            "0": 1,
+            "16": 1,
+            "17": 1,
+            "24": 1,
+            "25": 1,
+            "76": 7,
+            "-40": 2
+          },
+          "actual_Main_cycles": 188816,
+          "first_idle_NMI": [
+            4139,
+            4063
+          ]
+        },
+        {
+          "name": "BASS",
+          "updates": 14,
+          "cycle_saving_histogram": {
+            "0": 1,
+            "9": 1,
+            "16": 1,
+            "17": 1,
+            "24": 1,
+            "76": 8,
+            "-40": 1
+          },
+          "actual_Main_cycles": 290950,
+          "first_idle_NMI": [
+            4576,
+            4500
+          ]
+        },
+        {
+          "name": "ROGUE DAWN",
+          "updates": 14,
+          "cycle_saving_histogram": {
+            "0": 1,
+            "8": 2,
+            "24": 2,
+            "25": 2,
+            "76": 5,
+            "-40": 1,
+            "-9": 1
+          },
+          "actual_Main_cycles": 298295,
+          "first_idle_NMI": [
+            8056,
+            7980
+          ]
+        }
+      ],
+      "bindings_SHA256": "f982dfe0dfd87a9a2d6478606399eecfe3d485d273b1fe0925e3c731847681d2",
+      "minimum_reached_SP": 186,
+      "separate_cold_menu_Start_images": 8,
+      "exact_AXYP_PC_SP_0100_017A_live_stack_all_private_RAM_ordered_IO_PPU_OAM": true,
+      "Main_cycles_unchanged": true,
+      "source_CPU_only": true,
+      "Mesen": false,
+      "ROM_copies": 0,
+      "output_files": 0
+    },
+    {
+      "passed": true,
+      "parent_SHA256": "162150086b92963695fcf40a9b39791d1eaf5744d7d7f0f73c205092086c5216",
+      "candidate_SHA256": "0cfac45ac9036a29206896dfd84d770e9d086dfd7d1d6edfe04bc1795986b003",
+      "names": [
+        "SONIC",
+        "SUPER SONIC"
+      ],
+      "paired_Main": 28,
+      "rows": [
+        {
+          "name": "SONIC",
+          "updates": 14,
+          "cycle_saving_histogram": {
+            "0": 14
+          },
+          "actual_Main_cycles": 492394,
+          "first_idle_NMI": [
+            1807,
+            1807
+          ]
+        },
+        {
+          "name": "SUPER SONIC",
+          "updates": 14,
+          "cycle_saving_histogram": {
+            "0": 14
+          },
+          "actual_Main_cycles": 492394,
+          "first_idle_NMI": [
+            1807,
+            1807
+          ]
+        }
+      ],
+      "bindings_SHA256": "f982dfe0dfd87a9a2d6478606399eecfe3d485d273b1fe0925e3c731847681d2",
+      "minimum_reached_SP": 202,
+      "separate_cold_menu_Start_images": 4,
+      "exact_AXYP_PC_SP_0100_017A_live_stack_all_private_RAM_ordered_IO_PPU_OAM": true,
+      "Main_cycles_unchanged": true,
+      "source_CPU_only": true,
+      "Mesen": false,
+      "ROM_copies": 0,
+      "output_files": 0
+    },
+    {
+      "passed": true,
+      "parent_SHA256": "162150086b92963695fcf40a9b39791d1eaf5744d7d7f0f73c205092086c5216",
+      "candidate_SHA256": "0cfac45ac9036a29206896dfd84d770e9d086dfd7d1d6edfe04bc1795986b003",
+      "names": [
+        "HULK HOGAN",
+        "FF FIGHTER"
+      ],
+      "paired_Main": 28,
+      "rows": [
+        {
+          "name": "HULK HOGAN",
+          "updates": 14,
+          "cycle_saving_histogram": {
+            "0": 1,
+            "9": 1,
+            "10": 1,
+            "24": 1,
+            "25": 1,
+            "76": 7,
+            "-40": 2
+          },
+          "actual_Main_cycles": 526093,
+          "first_idle_NMI": [
+            4201,
+            4125
+          ]
+        },
+        {
+          "name": "FF FIGHTER",
+          "updates": 14,
+          "cycle_saving_histogram": {
+            "0": 1,
+            "16": 1,
+            "17": 1,
+            "24": 1,
+            "25": 1,
+            "76": 7,
+            "-40": 2
+          },
+          "actual_Main_cycles": 577193,
+          "first_idle_NMI": [
+            4362,
+            4286
+          ]
+        }
+      ],
+      "bindings_SHA256": "f982dfe0dfd87a9a2d6478606399eecfe3d485d273b1fe0925e3c731847681d2",
+      "minimum_reached_SP": 194,
+      "separate_cold_menu_Start_images": 4,
+      "exact_AXYP_PC_SP_0100_017A_live_stack_all_private_RAM_ordered_IO_PPU_OAM": true,
+      "Main_cycles_unchanged": true,
+      "source_CPU_only": true,
+      "Mesen": false,
+      "ROM_copies": 0,
+      "output_files": 0
+    }
+  ],
+  "current_parent_paired_Main": 112,
+  "current_parent_ingress": {
+    "passed": true,
+    "frozen_outer_AudioUpdate_ingress": {
+      "passed": true,
+      "native_near_AudioUpdate_calls": [
+        [
+          5,
+          6235
+        ],
+        [
+          119,
+          885
+        ],
+        [
+          119,
+          1018
+        ],
+        [
+          120,
+          885
+        ],
+        [
+          120,
+          1018
+        ],
+        [
+          125,
+          885
+        ],
+        [
+          125,
+          1018
+        ],
+        [
+          127,
+          885
+        ],
+        [
+          127,
+          1018
+        ]
+      ],
+      "native_near_probe_calls": [
+        [
+          125,
+          4198
+        ],
+        [
+          127,
+          4198
+        ]
+      ],
+      "native_literal_farcall_entries": [],
+      "unrelated_bank_local_far_target_aliases": [
+        [
+          22,
+          6847,
+          48313,
+          153
+        ]
+      ],
+      "public144_excludes_both_entries": true,
+      "actual_AudioUpdate_callers": [
+        "FF:E375 lagNMI",
+        "FF:E3FA normalNMI",
+        "85:B85B nested SoundTestAudioTick"
+      ],
+      "mirrors": [
+        119,
+        120,
+        125,
+        127
+      ],
+      "Wf_probe_present_in_mirrors": [
+        125,
+        127
+      ],
+      "admitted_I0_windows": [
+        "FF:E36C CLI when lag and rendering on",
+        "FF:E3E1 CLI when sprite0 HUD IRQ armed"
+      ],
+      "atomic_returns_I1": "Original WfAudioProbe SEI; owning finish SEI; fixed Full entry SEI retained",
+      "shared_clock_owners": [
+        26,
+        32
+      ],
+      "S2_selected_or_previous_owner": 25,
+      "all_these_cohorts_retain_full_original_route": true,
+      "source": [
+        "tools/reference/wwf_roster_native_support_v1.s",
+        "src/smb2_roster_common_audio_v9.s",
+        "src/rogue_dawn_audio_scheduler_hooks_v5.s",
+        "src/sound_test.s",
+        "src/reset.s"
+      ]
+    },
+    "Finish_near_call_bytes": [
+      [
+        84,
+        482,
+        32,
+        42220
+      ],
+      [
+        119,
+        4299,
+        32,
+        42220
+      ],
+      [
+        120,
+        4299,
+        32,
+        42220
+      ],
+      [
+        125,
+        4299,
+        32,
+        42220
+      ],
+      [
+        127,
+        4201,
+        32,
+        42220
+      ]
+    ],
+    "FinishTick_far_emitter": [
+      [
+        62,
+        49007
+      ]
+    ],
+    "guard_admission": "A532 is inside existing non-nested outer AudioUpdate: native normal/lagNMI aliases and synchronous SoundTestAudioTick only. FinishA4EC via fixedF069/F0CB or WWF C-window finish; RogueBE:BF6F alone enters TickA520. CA calls originalA000 and then retainedA58E directly, bypassing guard. Native IRQ68B touches no SFX queue/buffer.",
+    "concurrency_scope": "Original non-nested AudioUpdate contract, also required by existing global WWF/Rogue SMC backups. No arbitrary second-NMI/overrun reentry into a running AudioUpdate is qualified; no genuine foreground guard entry is admitted by the frozen source graph.",
+    "retained_relative_entry": [
+      [
+        42377,
+        42382
+      ]
+    ],
+    "retained_far_entry": [
+      [
+        74,
+        49133,
+        42382
+      ]
+    ],
+    "SFC_operand_aliases": 115,
+    "fixed_SBC_operand_alias": [
+      254,
+      38093
+    ],
+    "RDA_224_descriptor_exclusions": true,
+    "public144_exclusions": true,
+    "SFX_reachable_decoded_instructions": 363,
+    "SFX_indexed_ROM_readers": [
+      [
+        41083,
+        41920,
+        42175
+      ],
+      [
+        41091,
+        41919,
+        42174
+      ],
+      [
+        41317,
+        41113,
+        41368
+      ],
+      [
+        41550,
+        41417,
+        41672
+      ],
+      [
+        41707,
+        41411,
+        41666
+      ],
+      [
+        41753,
+        41445,
+        41700
+      ],
+      [
+        41791,
+        41763,
+        42018
+      ],
+      [
+        41794,
+        41903,
+        42158
+      ],
+      [
+        41866,
+        41870,
+        42125
+      ]
+    ],
+    "public_SFX_and_all_private_bytes_unchanged": true,
+    "mode0_guard": "Actual A532 call is retargeted; helper explicitly tests OperMode and JMPs original A000 for zero, independent of cold/header/pause/menu/public caller ancestry.",
+    "admitted_entries": "Existing A589 branch and CA:BFED far emitter retain A58E and exact arbitrary-array ABI; new A8F5 is reached only by replaced A532 JSR.",
+    "scope": "Admitted compiled source and real mapper paths, not arbitrary synthesized/corrupted indirect pointers; runtime probes trap changed-code data reads and candidate padding execution."
+  },
+  "current_parent_Owner8_NMI": {
+    "passed": true,
+    "parent_SHA256": "162150086b92963695fcf40a9b39791d1eaf5744d7d7f0f73c205092086c5216",
+    "candidate_SHA256": "0cfac45ac9036a29206896dfd84d770e9d086dfd7d1d6edfe04bc1795986b003",
+    "real_cold_Bass_normal_ready_seed": true,
+    "cut": [
+      157,
+      42387
+    ],
+    "before_NMI_owner": 0,
+    "normal_NMI_restores_foreground": true,
+    "post_NMI_owner": 8,
+    "rows": [
+      {
+        "regs": [
+          4,
+          15,
+          3,
+          121,
+          224,
+          23296
+        ],
+        "post_NMI": {
+          "owner": 8,
+          "mask": 8,
+          "NmiDisable": 255
+        },
+        "APU": "000000007908fd008100fd0000000000",
+        "ApuLast": "000000007908fd0081fffd0000ff0000",
+        "APU_write_count": 17
+      },
+      {
+        "regs": [
+          4,
+          15,
+          3,
+          121,
+          224,
+          23296
+        ],
+        "post_NMI": {
+          "owner": 8,
+          "mask": 8,
+          "NmiDisable": 255
+        },
+        "APU": "000000007908fd008100fd0000000000",
+        "ApuLast": "000000007908fd0081fffd0000ff0000",
+        "APU_write_count": 17
+      }
+    ],
+    "differences": [],
+    "exact_complete_public_state_IO": true,
+    "source_CPU_only": true,
+    "ROM_copies": 0,
+    "Mesen": false,
+    "output_files": 0,
+    "scope": "Standalone public mixed-entry normal-NMI stress; no observed foreground gameplay or nested-overrun timing claim.",
+    "source_SHA256": {
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/check_shared_mix_owner_interleave_1202.py": "b593b6da694a30eb7029082fef50424cd04122cb9240dbdd06a50a6ac976e62e",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/compose_shared_empty_sfx_mix_1202.py": "4c165b659e9195a7da27b62e2f38153360ed25dd43ce8143f4525576c9802310",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/check_shared_callback_joint_1130.py": "a20f0ba4ab8a1a8b395fbc077591e96142597a3f2131b68999cce4e261c6fd91",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/check_shared_header_pair_1130.py": "d4462a3e3b5210ce18bb7c3ea3b2a29b26cfd88fb4c4519a20a1724d05973278",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/profile_current_cpu_pages_1130.py": "2d39d18631471696fa7cdd6472ac4aaf94e82af9ebddc4cf77f8d1356c03a963",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/check_hogan_current_bounded_v1.py": "3e74e69f50c19e07ba022861c0b0ecb2c590b470c6677f07f172a0ee4ceb2422",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/check_ff_white_mushroom_current_1110.py": "c6c3a7dca9cea3bf4577d5038f74a22261be8989edc1ad87ddd8590d0e581de0",
+      "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/profile_sonic_empty_cpu_1110.py": "a20b2704fb44e4a1c15edb0a61a25c887cd21cbee4bdb00448dc366e870b9118"
+    }
+  },
+  "non_nested_scope": "Original non-nested AudioUpdate contract, also required by existing global WWF/Rogue SMC backups. No arbitrary second-NMI/overrun reentry into a running AudioUpdate is qualified; no genuine foreground guard entry is admitted by the frozen source graph.",
+  "footer_masks_used": 0,
+  "quiet_guest_NMI_cycles_saved": 76,
+  "active_helper_extra_cycles": 40,
+  "pause_helper_extra_cycles": 48,
+  "mode0_direct_Tick_extra_cycles": 11,
+  "conservative_complete_callback_extra_cycles": 50,
+  "scope": "Actual1621 parent and exact0cfac joint source proof. No native waveform/cadence, nested-overrun or full-campaign claim."
+}

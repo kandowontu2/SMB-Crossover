@@ -1,0 +1,5244 @@
+{
+  "passed": true,
+  "source_CPU_only": true,
+  "native_qualified": false,
+  "Mesen": false,
+  "ROM_copies": 0,
+  "captures": 0,
+  "parent_SHA256": "d553bc2e838f9fd86cf50fdc1d17ca6444d3925660260a8afc0cd8aa70e34992",
+  "candidate_SHA256": "c54ba09457b398056f353411fbb06db8ec4a50f4fe846b7d0f41ec58a24c4935",
+  "bindings": {
+    "parent_SHA256": "d553bc2e838f9fd86cf50fdc1d17ca6444d3925660260a8afc0cd8aa70e34992",
+    "candidate_SHA256": "c54ba09457b398056f353411fbb06db8ec4a50f4fe846b7d0f41ec58a24c4935",
+    "sources": {
+      "tools/audit/check_shared_empty_sfx_mix_1202.py": "0ce3fc4de4659f7b91ccd178b42b3635a0f5a26a0f57855f7164b5d3be362e68",
+      "tools/audit/compose_shared_empty_sfx_mix_1202.py": "4c165b659e9195a7da27b62e2f38153360ed25dd43ce8143f4525576c9802310",
+      "tools/audit/check_shared_callback_joint_1130.py": "a20f0ba4ab8a1a8b395fbc077591e96142597a3f2131b68999cce4e261c6fd91",
+      "tools/audit/check_mike_draw_return_1130.py": "f717658429b74e9efe52d434640134f3fb2549ac6f164ccfe44652849b08919b",
+      "tools/audit/profile_current_cpu_pages_1130.py": "2d39d18631471696fa7cdd6472ac4aaf94e82af9ebddc4cf77f8d1356c03a963",
+      "tools/audit/check_hogan_current_bounded_v1.py": "3e74e69f50c19e07ba022861c0b0ecb2c590b470c6677f07f172a0ee4ceb2422",
+      "tools/audit/check_ff_white_mushroom_current_1110.py": "c6c3a7dca9cea3bf4577d5038f74a22261be8989edc1ad87ddd8590d0e581de0",
+      "tools/audit/profile_sonic_empty_cpu_1110.py": "a20b2704fb44e4a1c15edb0a61a25c887cd21cbee4bdb00448dc366e870b9118",
+      "tools/audit/check_shared_header_pair_1130.py": "d4462a3e3b5210ce18bb7c3ea3b2a29b26cfd88fb4c4519a20a1724d05973278",
+      "tools/audit/check_shared_tail_residency_1130.py": "9a2676b6c84750fec6edf603297a29479f6918e6cb912ed8a8e7faeef27ea86c",
+      "tools/audit/check_shared_mix_owner_interleave_1202.py": "b593b6da694a30eb7029082fef50424cd04122cb9240dbdd06a50a6ac976e62e",
+      "tools/audit/check_shared_nmi_admission_1130.py": "d01a2ff06d825759dac75c1a36148cc4796ed544c438d5b7d9242b42128a5bba",
+      "tools/audit/compose_shared_nmi_admission_1130.py": "6ff87ff5ed51a1c0b14ab34d1bac307c079ea8b0e25237709fe6fec3c1834834",
+      "tools/audit/compose_shared_dmc_funding_1130.py": "443df134f826b003f49f2b43da0255d201d6adb65a83a20217989c0c495bf0ba",
+      "tools/audit/scan_roster_strict_main_1130.py": "35aac90a5288c8c532dfbc06edfe409e7c98b203315449f5a7212850f1786a07",
+      "tools/audit/assess_dkjr_menu_current_1103_v11.py": "2eb15571a8fc5f0312df32b94993eb37cea8eaa2ebb07c1c36d039fe14f1490d",
+      "tools/audit/audit_bub_menu_frontend_1102_v1.py": "6e83ff0caf6dab9088eb2936fddea78eccc78ba3fb8ca0a1d6ab3f3861f35304",
+      "tools/audit/arthur_cache_host_controls_v1.py": "5aae51f8142f0c385ff51304a8f5fa05de1828ff6cecf77035db61b994bdfd55",
+      "tools/audit/verify_native_relocation.py": "1bab7154bc2e5468e827087d14030a7e30c4d3676db5e775ef15de4d0c34ce11",
+      "tools/audit/check_tmnt_render_oa.py": "32033893e48055adc9a23c661238e9331dd1db856be51b753ba9b6781eb528e4",
+      "src/guest_audio.s": "c916cc7a9836aa8b7d0e94849acc16ab51bcce0da39a8cffabe76ac0de34eb91",
+      "src/mmc5_sfx.s": "cb815214d58003865a7e14033e121fc07d6c40ee6e12ab4bc5ee1778959d6d15",
+      "src/music_drivers/vanilla_sfx.s": "d687d13e64ab3410e516e1d93ce8a2e8378e2f54fb16502dbbf05a0767b0b821",
+      "src/music_drivers/audio.s": "ff7478f835b65d5f38182f501e9d15e4dedb49b1a31a978cdae9ee9c4fb652e5",
+      "src/sound_test.s": "9ddf8dc1b1fb29cbc4a0ccf5e5643775979192b4d667e40a1cfaee1e96d5d7d3",
+      "src/sound_test_tables.inc": "14e194fb40efab9af952184d4ecebdd8eff5f81368b369e2278f60a580e60843",
+      "src/rogue_dawn_audio_scheduler_hooks_v5.s": "c43ef9c72fb1f553807106e7d42cf6f156719dc61b8bcf2416c5eda599b2bdf5",
+      "src/smb2_roster_common_audio_v9.s": "33525b7541e992fe68dddaece7cb484d259f903e38a4cdd5a7b893ac1dbfa05c",
+      "tools/reference/guest_audio_quiet_tick_1110.s": "8ce6532315c1145e8a7c6793591ca9f5c46d60fe56e0e19b4d1d15ced9b62b81",
+      "build/generated/guest-audio/shared-sfx.inc": "6701ddfa622c826541354809d45342cc32cc02517c913cc72b32a84bda675bf4",
+      "src/reset.s": "e108562a322dfe93c95caec209dd44329bee5ecedc6bd08083f80497f05172f5",
+      "tools/reference/wwf_roster_native_support_v1.s": "a93d63ec85fc1e05605a73cd8de8f85db02d33b6a9ef8d025270ed67ec16e5a0"
+    },
+    "symbols_SHA256": "0187b1f4f4a23ccb9f7d076dc31ffa501c7e25699e49f2431267ad836b944523",
+    "segments_SHA256": "923a3796f1b594a87603440c711beb9980c4e6b5131548a35eee493704202cb3",
+    "bank9D_parent_SHA256": "b1b068f60ccc07c5f6d99b4122aca505bc1660089b0900be4b53eab08964fedf",
+    "source_fields": {
+      "GuestMixMask": 29406,
+      "GuestMixOwner": 29412,
+      "GuestMixValue": 29411,
+      "GuestMixChanged": 29408,
+      "GuestFxApu": 29330,
+      "GuestNativeApu": 29314,
+      "GuestApuLast": 29386,
+      "GuestFxDirty": 29370,
+      "GuestNativeDirty": 29354,
+      "GuestMixRegister": 29410,
+      "GuestMixChannel": 29409,
+      "PauseModeFlag": 1991,
+      "PauseSoundQueue": 256,
+      "Square1SoundQueue": 261,
+      "Square2SoundQueue": 260,
+      "NoiseSoundQueue": 259,
+      "Square1SoundBuffer": 342,
+      "Square2SoundBuffer": 343,
+      "NoiseSoundBuffer": 345,
+      "OperMode": 1905
+    }
+  },
+  "stages": {
+    "ingress": {
+      "passed": true,
+      "frozen_outer_AudioUpdate_ingress": {
+        "passed": true,
+        "native_near_AudioUpdate_calls": [
+          [
+            5,
+            6235
+          ],
+          [
+            119,
+            885
+          ],
+          [
+            119,
+            1018
+          ],
+          [
+            120,
+            885
+          ],
+          [
+            120,
+            1018
+          ],
+          [
+            125,
+            885
+          ],
+          [
+            125,
+            1018
+          ],
+          [
+            127,
+            885
+          ],
+          [
+            127,
+            1018
+          ]
+        ],
+        "native_near_probe_calls": [
+          [
+            125,
+            4198
+          ],
+          [
+            127,
+            4198
+          ]
+        ],
+        "native_literal_farcall_entries": [],
+        "unrelated_bank_local_far_target_aliases": [
+          [
+            22,
+            6847,
+            48313,
+            153
+          ]
+        ],
+        "public144_excludes_both_entries": true,
+        "actual_AudioUpdate_callers": [
+          "FF:E375 lagNMI",
+          "FF:E3FA normalNMI",
+          "85:B85B nested SoundTestAudioTick"
+        ],
+        "mirrors": [
+          119,
+          120,
+          125,
+          127
+        ],
+        "Wf_probe_present_in_mirrors": [
+          125,
+          127
+        ],
+        "admitted_I0_windows": [
+          "FF:E36C CLI when lag and rendering on",
+          "FF:E3E1 CLI when sprite0 HUD IRQ armed"
+        ],
+        "atomic_returns_I1": "Original WfAudioProbe SEI; owning finish SEI; fixed Full entry SEI retained",
+        "shared_clock_owners": [
+          26,
+          32
+        ],
+        "S2_selected_or_previous_owner": 25,
+        "all_these_cohorts_retain_full_original_route": true,
+        "source": [
+          "tools/reference/wwf_roster_native_support_v1.s",
+          "src/smb2_roster_common_audio_v9.s",
+          "src/rogue_dawn_audio_scheduler_hooks_v5.s",
+          "src/sound_test.s",
+          "src/reset.s"
+        ]
+      },
+      "Finish_near_call_bytes": [
+        [
+          84,
+          482,
+          32,
+          42220
+        ],
+        [
+          119,
+          4299,
+          32,
+          42220
+        ],
+        [
+          120,
+          4299,
+          32,
+          42220
+        ],
+        [
+          125,
+          4299,
+          32,
+          42220
+        ],
+        [
+          127,
+          4201,
+          32,
+          42220
+        ]
+      ],
+      "FinishTick_far_emitter": [
+        [
+          62,
+          49007
+        ]
+      ],
+      "guard_admission": "A532 is inside existing non-nested outer AudioUpdate: native normal/lagNMI aliases and synchronous SoundTestAudioTick only. FinishA4EC via fixedF069/F0CB or WWF C-window finish; RogueBE:BF6F alone enters TickA520. CA calls originalA000 and then retainedA58E directly, bypassing guard. Native IRQ68B touches no SFX queue/buffer.",
+      "concurrency_scope": "Original non-nested AudioUpdate contract, also required by existing global WWF/Rogue SMC backups. No arbitrary second-NMI/overrun reentry into a running AudioUpdate is qualified; no genuine foreground guard entry is admitted by the frozen source graph.",
+      "retained_relative_entry": [
+        [
+          42377,
+          42382
+        ]
+      ],
+      "retained_far_entry": [
+        [
+          74,
+          49133,
+          42382
+        ]
+      ],
+      "SFC_operand_aliases": 115,
+      "fixed_SBC_operand_alias": [
+        254,
+        38093
+      ],
+      "RDA_224_descriptor_exclusions": true,
+      "public144_exclusions": true,
+      "SFX_reachable_decoded_instructions": 363,
+      "SFX_indexed_ROM_readers": [
+        [
+          41083,
+          41920,
+          42175
+        ],
+        [
+          41091,
+          41919,
+          42174
+        ],
+        [
+          41317,
+          41113,
+          41368
+        ],
+        [
+          41550,
+          41417,
+          41672
+        ],
+        [
+          41707,
+          41411,
+          41666
+        ],
+        [
+          41753,
+          41445,
+          41700
+        ],
+        [
+          41791,
+          41763,
+          42018
+        ],
+        [
+          41794,
+          41903,
+          42158
+        ],
+        [
+          41866,
+          41870,
+          42125
+        ]
+      ],
+      "public_SFX_and_all_private_bytes_unchanged": true,
+      "mode0_guard": "Actual A532 call is retargeted; helper explicitly tests OperMode and JMPs original A000 for zero, independent of cold/header/pause/menu/public caller ancestry.",
+      "admitted_entries": "Existing A589 branch and CA:BFED far emitter retain A58E and exact arbitrary-array ABI; new A8F5 is reached only by replaced A532 JSR.",
+      "scope": "Admitted compiled source and real mapper paths, not arbitrary synthesized/corrupted indirect pointers; runtime probes trap changed-code data reads and candidate padding execution."
+    },
+    "primitives": {
+      "mixed": {
+        "passed": true,
+        "cases": 6144,
+        "all256P": true,
+        "arbitrary_native_FX_last_and_dirty_arrays": true,
+        "all256mask_values": true,
+        "ordered_hardware_and_complete_native_RAM_exact": true,
+        "cycle_saving_histogram": {
+          "-2": 1,
+          "-1": 7,
+          "0": 14,
+          "6": 4,
+          "7": 49,
+          "8": 127,
+          "9": 7,
+          "14": 19,
+          "15": 181,
+          "16": 418,
+          "17": 56,
+          "18": 2,
+          "22": 43,
+          "23": 341,
+          "24": 791,
+          "25": 184,
+          "26": 5,
+          "30": 50,
+          "31": 424,
+          "32": 940,
+          "33": 263,
+          "34": 16,
+          "38": 46,
+          "39": 293,
+          "40": 721,
+          "41": 242,
+          "42": 23,
+          "43": 1,
+          "46": 21,
+          "47": 146,
+          "48": 352,
+          "49": 130,
+          "50": 11,
+          "54": 5,
+          "55": 33,
+          "56": 107,
+          "57": 44,
+          "58": 5,
+          "63": 3,
+          "64": 12,
+          "65": 4,
+          "66": 3
+        }
+      },
+      "SFX": {
+        "passed": true,
+        "fast_cases": 65280,
+        "slow_cases": 16384,
+        "all256P": true,
+        "all256pause_queue_bytes": true,
+        "all_seven_controls_independently_nonzero": true,
+        "complete_native_RAM_AXYP_live_stack_and_ordered_hardware_exact": true,
+        "only_primitive_dead_stack_cells": "The two old internal-handler JSR return cells below actual SP; all0140..017A checked.",
+        "cycle_saving_histogram": {
+          "-48": 256,
+          "-40": 16128,
+          "-11": 256,
+          "76": 65280
+        },
+        "worst_extra_cycles": 48,
+        "mode0_allP_cases": 256,
+        "mode0_guard_retained": true,
+        "contract": "Existing call at9D:A532 only; public9D:A000 unchanged. Explicit mode0 fallback preserves arbitrary title/callback input as well."
+      },
+      "complete_Finish": {
+        "passed": true,
+        "cases": 3072,
+        "all16_previous_masks": true,
+        "eight_valid_queue_patterns": true,
+        "clean_dirty_unchanged_changed_title_pause_pausecue_and_direct_mode0_Tick": true,
+        "exact_complete_native_RAM_AXYP_live_stack_and_ordered_hardware": true,
+        "only_omitted_stack_cells": "Old internal SFX-handler JSR cells01DB/DC, dead at actual224 return; all0140..017A exact.",
+        "cycle_saving_histogram": {
+          "-48": 64,
+          "-40": 1024,
+          "-11": 512,
+          "0": 1024,
+          "23": 160,
+          "25": 160,
+          "76": 96,
+          "139": 16,
+          "141": 16
+        },
+        "measured_maximum_extra_cycles": 48
+      }
+    },
+    "mains": {
+      "passed": true,
+      "rows": [
+        {
+          "name": "MARIO",
+          "updates": 14,
+          "samples": [
+            {
+              "phase": "idle",
+              "age": 0,
+              "Main": 16317,
+              "NMI": [
+                1337,
+                1337
+              ],
+              "saved": 0,
+              "calls": {}
+            },
+            {
+              "phase": "idle",
+              "age": 1,
+              "Main": 16271,
+              "NMI": [
+                1337,
+                1337
+              ],
+              "saved": 0,
+              "calls": {}
+            },
+            {
+              "phase": "Right",
+              "age": 0,
+              "Main": 16069,
+              "NMI": [
+                1333,
+                1333
+              ],
+              "saved": 0,
+              "calls": {}
+            },
+            {
+              "phase": "Right",
+              "age": 1,
+              "Main": 16006,
+              "NMI": [
+                1844,
+                1844
+              ],
+              "saved": 0,
+              "calls": {}
+            },
+            {
+              "phase": "fireball",
+              "age": 0,
+              "Main": 16319,
+              "NMI": [
+                1376,
+                1376
+              ],
+              "saved": 0,
+              "calls": {}
+            },
+            {
+              "phase": "coin",
+              "age": 0,
+              "Main": 16574,
+              "NMI": [
+                1348,
+                1348
+              ],
+              "saved": 0,
+              "calls": {}
+            },
+            {
+              "phase": "brick",
+              "age": 0,
+              "Main": 16323,
+              "NMI": [
+                1466,
+                1466
+              ],
+              "saved": 0,
+              "calls": {}
+            },
+            {
+              "phase": "held_effects",
+              "age": 0,
+              "Main": 16277,
+              "NMI": [
+                1340,
+                1340
+              ],
+              "saved": 0,
+              "calls": {}
+            },
+            {
+              "phase": "held_effects",
+              "age": 1,
+              "Main": 16322,
+              "NMI": [
+                1293,
+                1293
+              ],
+              "saved": 0,
+              "calls": {}
+            },
+            {
+              "phase": "held_effects",
+              "age": 2,
+              "Main": 16271,
+              "NMI": [
+                1316,
+                1316
+              ],
+              "saved": 0,
+              "calls": {}
+            },
+            {
+              "phase": "pause",
+              "age": 0,
+              "Main": 1752,
+              "NMI": [
+                1298,
+                1298
+              ],
+              "saved": 0,
+              "calls": {}
+            },
+            {
+              "phase": "resume",
+              "age": 0,
+              "Main": 16317,
+              "NMI": [
+                1316,
+                1316
+              ],
+              "saved": 0,
+              "calls": {}
+            },
+            {
+              "phase": "release",
+              "age": 0,
+              "Main": 16271,
+              "NMI": [
+                1421,
+                1421
+              ],
+              "saved": 0,
+              "calls": {}
+            },
+            {
+              "phase": "release",
+              "age": 1,
+              "Main": 16317,
+              "NMI": [
+                1316,
+                1316
+              ],
+              "saved": 0,
+              "calls": {}
+            }
+          ]
+        },
+        {
+          "name": "BASS",
+          "updates": 14,
+          "samples": [
+            {
+              "phase": "idle",
+              "age": 0,
+              "Main": 22231,
+              "NMI": [
+                4576,
+                4500
+              ],
+              "saved": 76,
+              "calls": {
+                "guard": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "idle",
+              "age": 1,
+              "Main": 22185,
+              "NMI": [
+                4138,
+                4062
+              ],
+              "saved": 76,
+              "calls": {
+                "guard": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "Right",
+              "age": 0,
+              "Main": 22321,
+              "NMI": [
+                4065,
+                3989
+              ],
+              "saved": 76,
+              "calls": {
+                "guard": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "Right",
+              "age": 1,
+              "Main": 22210,
+              "NMI": [
+                4273,
+                4197
+              ],
+              "saved": 76,
+              "calls": {
+                "guard": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "fireball",
+              "age": 0,
+              "Main": 22226,
+              "NMI": [
+                4141,
+                4065
+              ],
+              "saved": 76,
+              "calls": {
+                "guard": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "coin",
+              "age": 0,
+              "Main": 22485,
+              "NMI": [
+                5103,
+                5143
+              ],
+              "saved": -40,
+              "calls": {
+                "guard": 1,
+                "SFX": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "brick",
+              "age": 0,
+              "Main": 22234,
+              "NMI": [
+                5366,
+                5357
+              ],
+              "saved": 9,
+              "calls": {
+                "guard": 1,
+                "SFX": 1,
+                "mixed": 1
+              }
+            },
+            {
+              "phase": "held_effects",
+              "age": 0,
+              "Main": 22180,
+              "NMI": [
+                4782,
+                4765
+              ],
+              "saved": 17,
+              "calls": {
+                "guard": 1,
+                "SFX": 1,
+                "mixed": 1
+              }
+            },
+            {
+              "phase": "held_effects",
+              "age": 1,
+              "Main": 22241,
+              "NMI": [
+                4957,
+                4941
+              ],
+              "saved": 16,
+              "calls": {
+                "guard": 1,
+                "SFX": 1,
+                "mixed": 1
+              }
+            },
+            {
+              "phase": "held_effects",
+              "age": 2,
+              "Main": 22177,
+              "NMI": [
+                4709,
+                4685
+              ],
+              "saved": 24,
+              "calls": {
+                "guard": 1,
+                "SFX": 1,
+                "mixed": 1
+              }
+            },
+            {
+              "phase": "pause",
+              "age": 0,
+              "Main": 1821,
+              "NMI": [
+                1857,
+                1857
+              ],
+              "saved": 0,
+              "calls": {}
+            },
+            {
+              "phase": "resume",
+              "age": 0,
+              "Main": 22231,
+              "NMI": [
+                5599,
+                5523
+              ],
+              "saved": 76,
+              "calls": {
+                "guard": 1,
+                "mixed": 1
+              }
+            },
+            {
+              "phase": "release",
+              "age": 0,
+              "Main": 22177,
+              "NMI": [
+                4179,
+                4103
+              ],
+              "saved": 76,
+              "calls": {
+                "guard": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "release",
+              "age": 1,
+              "Main": 22231,
+              "NMI": [
+                4283,
+                4207
+              ],
+              "saved": 76,
+              "calls": {
+                "guard": 1,
+                "NativeFlush": 1
+              }
+            }
+          ]
+        },
+        {
+          "name": "SAMUS ARAN",
+          "updates": 14,
+          "samples": [
+            {
+              "phase": "idle",
+              "age": 0,
+              "Main": 19439,
+              "NMI": [
+                3888,
+                3812
+              ],
+              "saved": 76,
+              "calls": {
+                "guard": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "idle",
+              "age": 1,
+              "Main": 19393,
+              "NMI": [
+                3894,
+                3818
+              ],
+              "saved": 76,
+              "calls": {
+                "guard": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "Right",
+              "age": 0,
+              "Main": 19392,
+              "NMI": [
+                3874,
+                3798
+              ],
+              "saved": 76,
+              "calls": {
+                "guard": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "Right",
+              "age": 1,
+              "Main": 19349,
+              "NMI": [
+                4093,
+                4017
+              ],
+              "saved": 76,
+              "calls": {
+                "guard": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "fireball",
+              "age": 0,
+              "Main": 19463,
+              "NMI": [
+                3854,
+                3778
+              ],
+              "saved": 76,
+              "calls": {
+                "guard": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "coin",
+              "age": 0,
+              "Main": 19697,
+              "NMI": [
+                4365,
+                4405
+              ],
+              "saved": -40,
+              "calls": {
+                "guard": 1,
+                "SFX": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "brick",
+              "age": 0,
+              "Main": 19439,
+              "NMI": [
+                4618,
+                4593
+              ],
+              "saved": 25,
+              "calls": {
+                "guard": 1,
+                "SFX": 1,
+                "mixed": 1
+              }
+            },
+            {
+              "phase": "held_effects",
+              "age": 0,
+              "Main": 19393,
+              "NMI": [
+                4483,
+                4458
+              ],
+              "saved": 25,
+              "calls": {
+                "guard": 1,
+                "SFX": 1,
+                "mixed": 1
+              }
+            },
+            {
+              "phase": "held_effects",
+              "age": 1,
+              "Main": 19438,
+              "NMI": [
+                4467,
+                4443
+              ],
+              "saved": 24,
+              "calls": {
+                "guard": 1,
+                "SFX": 1,
+                "mixed": 1
+              }
+            },
+            {
+              "phase": "held_effects",
+              "age": 2,
+              "Main": 19394,
+              "NMI": [
+                4504,
+                4480
+              ],
+              "saved": 24,
+              "calls": {
+                "guard": 1,
+                "SFX": 1,
+                "mixed": 1
+              }
+            },
+            {
+              "phase": "pause",
+              "age": 0,
+              "Main": 1732,
+              "NMI": [
+                1865,
+                1865
+              ],
+              "saved": 0,
+              "calls": {}
+            },
+            {
+              "phase": "resume",
+              "age": 0,
+              "Main": 19440,
+              "NMI": [
+                4191,
+                4115
+              ],
+              "saved": 76,
+              "calls": {
+                "guard": 1,
+                "mixed": 1
+              }
+            },
+            {
+              "phase": "release",
+              "age": 0,
+              "Main": 19400,
+              "NMI": [
+                3854,
+                3778
+              ],
+              "saved": 76,
+              "calls": {
+                "guard": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "release",
+              "age": 1,
+              "Main": 19439,
+              "NMI": [
+                3854,
+                3778
+              ],
+              "saved": 76,
+              "calls": {
+                "guard": 1,
+                "NativeFlush": 1
+              }
+            }
+          ]
+        },
+        {
+          "name": "ROGUE DAWN",
+          "updates": 14,
+          "samples": [
+            {
+              "phase": "idle",
+              "age": 0,
+              "Main": 21998,
+              "NMI": [
+                8056,
+                7980
+              ],
+              "saved": 76,
+              "calls": {
+                "guard": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "idle",
+              "age": 1,
+              "Main": 22833,
+              "NMI": [
+                8045,
+                7969
+              ],
+              "saved": 76,
+              "calls": {
+                "guard": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "Right",
+              "age": 0,
+              "Main": 23060,
+              "NMI": [
+                9253,
+                9177
+              ],
+              "saved": 76,
+              "calls": {
+                "guard": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "Right",
+              "age": 1,
+              "Main": 22933,
+              "NMI": [
+                8048,
+                7972
+              ],
+              "saved": 76,
+              "calls": {
+                "guard": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "fireball",
+              "age": 0,
+              "Main": 23071,
+              "NMI": [
+                8037,
+                7961
+              ],
+              "saved": 76,
+              "calls": {
+                "guard": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "coin",
+              "age": 0,
+              "Main": 23058,
+              "NMI": [
+                8321,
+                8361
+              ],
+              "saved": -40,
+              "calls": {
+                "guard": 1,
+                "SFX": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "brick",
+              "age": 0,
+              "Main": 22855,
+              "NMI": [
+                8843,
+                8818
+              ],
+              "saved": 25,
+              "calls": {
+                "guard": 1,
+                "SFX": 1,
+                "mixed": 1
+              }
+            },
+            {
+              "phase": "held_effects",
+              "age": 0,
+              "Main": 22809,
+              "NMI": [
+                8673,
+                8648
+              ],
+              "saved": 25,
+              "calls": {
+                "guard": 1,
+                "SFX": 1,
+                "mixed": 1
+              }
+            },
+            {
+              "phase": "held_effects",
+              "age": 1,
+              "Main": 22854,
+              "NMI": [
+                8640,
+                8632
+              ],
+              "saved": 8,
+              "calls": {
+                "guard": 1,
+                "SFX": 1,
+                "mixed": 1
+              }
+            },
+            {
+              "phase": "held_effects",
+              "age": 2,
+              "Main": 22862,
+              "NMI": [
+                8695,
+                8671
+              ],
+              "saved": 24,
+              "calls": {
+                "guard": 1,
+                "SFX": 1,
+                "mixed": 1
+              }
+            },
+            {
+              "phase": "pause",
+              "age": 0,
+              "Main": 1443,
+              "NMI": [
+                3045,
+                3045
+              ],
+              "saved": 0,
+              "calls": {
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "resume",
+              "age": 0,
+              "Main": 22855,
+              "NMI": [
+                11942,
+                11951
+              ],
+              "saved": -9,
+              "calls": {
+                "guard": 1,
+                "SFX": 1,
+                "mixed": 1
+              }
+            },
+            {
+              "phase": "release",
+              "age": 0,
+              "Main": 22809,
+              "NMI": [
+                8673,
+                8665
+              ],
+              "saved": 8,
+              "calls": {
+                "guard": 1,
+                "SFX": 1,
+                "mixed": 1
+              }
+            },
+            {
+              "phase": "release",
+              "age": 1,
+              "Main": 22855,
+              "NMI": [
+                8644,
+                8620
+              ],
+              "saved": 24,
+              "calls": {
+                "guard": 1,
+                "SFX": 1,
+                "mixed": 1
+              }
+            }
+          ]
+        },
+        {
+          "name": "MINI MARIO",
+          "updates": 14,
+          "samples": [
+            {
+              "phase": "idle",
+              "age": 0,
+              "Main": 14312,
+              "NMI": [
+                4139,
+                4063
+              ],
+              "saved": 76,
+              "calls": {
+                "guard": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "idle",
+              "age": 1,
+              "Main": 14262,
+              "NMI": [
+                3367,
+                3291
+              ],
+              "saved": 76,
+              "calls": {
+                "guard": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "Right",
+              "age": 0,
+              "Main": 15028,
+              "NMI": [
+                4483,
+                4407
+              ],
+              "saved": 76,
+              "calls": {
+                "guard": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "Right",
+              "age": 1,
+              "Main": 14957,
+              "NMI": [
+                3367,
+                3291
+              ],
+              "saved": 76,
+              "calls": {
+                "guard": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "fireball",
+              "age": 0,
+              "Main": 14364,
+              "NMI": [
+                4979,
+                5019
+              ],
+              "saved": -40,
+              "calls": {
+                "guard": 1,
+                "SFX": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "coin",
+              "age": 0,
+              "Main": 14594,
+              "NMI": [
+                4306,
+                4346
+              ],
+              "saved": -40,
+              "calls": {
+                "guard": 1,
+                "SFX": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "brick",
+              "age": 0,
+              "Main": 14312,
+              "NMI": [
+                5416,
+                5399
+              ],
+              "saved": 17,
+              "calls": {
+                "guard": 1,
+                "SFX": 1,
+                "mixed": 1
+              }
+            },
+            {
+              "phase": "held_effects",
+              "age": 0,
+              "Main": 14262,
+              "NMI": [
+                4689,
+                4664
+              ],
+              "saved": 25,
+              "calls": {
+                "guard": 1,
+                "SFX": 1,
+                "mixed": 1
+              }
+            },
+            {
+              "phase": "held_effects",
+              "age": 1,
+              "Main": 14311,
+              "NMI": [
+                5118,
+                5102
+              ],
+              "saved": 16,
+              "calls": {
+                "guard": 1,
+                "SFX": 1,
+                "mixed": 1
+              }
+            },
+            {
+              "phase": "held_effects",
+              "age": 2,
+              "Main": 14262,
+              "NMI": [
+                4425,
+                4401
+              ],
+              "saved": 24,
+              "calls": {
+                "guard": 1,
+                "SFX": 1,
+                "mixed": 1
+              }
+            },
+            {
+              "phase": "pause",
+              "age": 0,
+              "Main": 1245,
+              "NMI": [
+                2200,
+                2200
+              ],
+              "saved": 0,
+              "calls": {}
+            },
+            {
+              "phase": "resume",
+              "age": 0,
+              "Main": 14312,
+              "NMI": [
+                5537,
+                5461
+              ],
+              "saved": 76,
+              "calls": {
+                "guard": 1,
+                "mixed": 1
+              }
+            },
+            {
+              "phase": "release",
+              "age": 0,
+              "Main": 14262,
+              "NMI": [
+                3690,
+                3614
+              ],
+              "saved": 76,
+              "calls": {
+                "guard": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "release",
+              "age": 1,
+              "Main": 14333,
+              "NMI": [
+                3748,
+                3672
+              ],
+              "saved": 76,
+              "calls": {
+                "guard": 1,
+                "NativeFlush": 1
+              }
+            }
+          ]
+        },
+        {
+          "name": "SONIC",
+          "updates": 14,
+          "samples": [
+            {
+              "phase": "idle",
+              "age": 0,
+              "Main": 37886,
+              "NMI": [
+                1807,
+                1807
+              ],
+              "saved": 0,
+              "calls": {}
+            },
+            {
+              "phase": "idle",
+              "age": 1,
+              "Main": 38086,
+              "NMI": [
+                1807,
+                1807
+              ],
+              "saved": 0,
+              "calls": {}
+            },
+            {
+              "phase": "Right",
+              "age": 0,
+              "Main": 37919,
+              "NMI": [
+                1803,
+                1803
+              ],
+              "saved": 0,
+              "calls": {}
+            },
+            {
+              "phase": "Right",
+              "age": 1,
+              "Main": 38103,
+              "NMI": [
+                2314,
+                2314
+              ],
+              "saved": 0,
+              "calls": {}
+            },
+            {
+              "phase": "fireball",
+              "age": 0,
+              "Main": 37964,
+              "NMI": [
+                1846,
+                1846
+              ],
+              "saved": 0,
+              "calls": {}
+            },
+            {
+              "phase": "coin",
+              "age": 0,
+              "Main": 38445,
+              "NMI": [
+                1818,
+                1818
+              ],
+              "saved": 0,
+              "calls": {}
+            },
+            {
+              "phase": "brick",
+              "age": 0,
+              "Main": 37959,
+              "NMI": [
+                1936,
+                1936
+              ],
+              "saved": 0,
+              "calls": {}
+            },
+            {
+              "phase": "held_effects",
+              "age": 0,
+              "Main": 38151,
+              "NMI": [
+                1810,
+                1810
+              ],
+              "saved": 0,
+              "calls": {}
+            },
+            {
+              "phase": "held_effects",
+              "age": 1,
+              "Main": 37811,
+              "NMI": [
+                1763,
+                1763
+              ],
+              "saved": 0,
+              "calls": {}
+            },
+            {
+              "phase": "held_effects",
+              "age": 2,
+              "Main": 38086,
+              "NMI": [
+                1786,
+                1786
+              ],
+              "saved": 0,
+              "calls": {}
+            },
+            {
+              "phase": "pause",
+              "age": 0,
+              "Main": 2005,
+              "NMI": [
+                1768,
+                1768
+              ],
+              "saved": 0,
+              "calls": {}
+            },
+            {
+              "phase": "resume",
+              "age": 0,
+              "Main": 37894,
+              "NMI": [
+                1327,
+                1327
+              ],
+              "saved": 0,
+              "calls": {}
+            },
+            {
+              "phase": "release",
+              "age": 0,
+              "Main": 38078,
+              "NMI": [
+                1891,
+                1891
+              ],
+              "saved": 0,
+              "calls": {}
+            },
+            {
+              "phase": "release",
+              "age": 1,
+              "Main": 37894,
+              "NMI": [
+                1786,
+                1786
+              ],
+              "saved": 0,
+              "calls": {}
+            }
+          ]
+        },
+        {
+          "name": "HULK HOGAN",
+          "updates": 14,
+          "samples": [
+            {
+              "phase": "idle",
+              "age": 0,
+              "Main": 40338,
+              "NMI": [
+                4201,
+                4125
+              ],
+              "saved": 76,
+              "calls": {
+                "WWFauth": 1,
+                "WWFtick": 1,
+                "guard": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "idle",
+              "age": 1,
+              "Main": 40289,
+              "NMI": [
+                4418,
+                4342
+              ],
+              "saved": 76,
+              "calls": {
+                "WWFauth": 1,
+                "WWFtick": 1,
+                "guard": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "Right",
+              "age": 0,
+              "Main": 40325,
+              "NMI": [
+                3927,
+                3851
+              ],
+              "saved": 76,
+              "calls": {
+                "WWFauth": 1,
+                "WWFtick": 1,
+                "guard": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "Right",
+              "age": 1,
+              "Main": 40284,
+              "NMI": [
+                4203,
+                4127
+              ],
+              "saved": 76,
+              "calls": {
+                "WWFauth": 1,
+                "WWFtick": 1,
+                "guard": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "fireball",
+              "age": 0,
+              "Main": 40338,
+              "NMI": [
+                4487,
+                4527
+              ],
+              "saved": -40,
+              "calls": {
+                "WWFauth": 1,
+                "WWFtick": 1,
+                "guard": 1,
+                "SFX": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "coin",
+              "age": 0,
+              "Main": 40581,
+              "NMI": [
+                4866,
+                4906
+              ],
+              "saved": -40,
+              "calls": {
+                "WWFauth": 1,
+                "WWFtick": 1,
+                "guard": 1,
+                "SFX": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "brick",
+              "age": 0,
+              "Main": 40338,
+              "NMI": [
+                5339,
+                5329
+              ],
+              "saved": 10,
+              "calls": {
+                "WWFauth": 1,
+                "WWFtick": 1,
+                "guard": 1,
+                "SFX": 1,
+                "mixed": 1
+              }
+            },
+            {
+              "phase": "held_effects",
+              "age": 0,
+              "Main": 40297,
+              "NMI": [
+                4969,
+                4944
+              ],
+              "saved": 25,
+              "calls": {
+                "WWFauth": 1,
+                "WWFtick": 1,
+                "guard": 1,
+                "SFX": 1,
+                "mixed": 1
+              }
+            },
+            {
+              "phase": "held_effects",
+              "age": 1,
+              "Main": 40329,
+              "NMI": [
+                4948,
+                4924
+              ],
+              "saved": 24,
+              "calls": {
+                "WWFauth": 1,
+                "WWFtick": 1,
+                "guard": 1,
+                "SFX": 1,
+                "mixed": 1
+              }
+            },
+            {
+              "phase": "held_effects",
+              "age": 2,
+              "Main": 40292,
+              "NMI": [
+                5218,
+                5209
+              ],
+              "saved": 9,
+              "calls": {
+                "WWFauth": 1,
+                "WWFtick": 1,
+                "guard": 1,
+                "SFX": 1,
+                "mixed": 1
+              }
+            },
+            {
+              "phase": "pause",
+              "age": 0,
+              "Main": 1709,
+              "NMI": [
+                2809,
+                2809
+              ],
+              "saved": 0,
+              "calls": {
+                "WWFauth": 1
+              }
+            },
+            {
+              "phase": "resume",
+              "age": 0,
+              "Main": 40338,
+              "NMI": [
+                3387,
+                3311
+              ],
+              "saved": 76,
+              "calls": {
+                "WWFauth": 1,
+                "WWFtick": 1,
+                "guard": 1,
+                "mixed": 1
+              }
+            },
+            {
+              "phase": "release",
+              "age": 0,
+              "Main": 40284,
+              "NMI": [
+                3927,
+                3851
+              ],
+              "saved": 76,
+              "calls": {
+                "WWFauth": 1,
+                "WWFtick": 1,
+                "guard": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "release",
+              "age": 1,
+              "Main": 40351,
+              "NMI": [
+                4201,
+                4125
+              ],
+              "saved": 76,
+              "calls": {
+                "WWFauth": 1,
+                "WWFtick": 1,
+                "guard": 1,
+                "NativeFlush": 1
+              }
+            }
+          ]
+        },
+        {
+          "name": "TED DIBIASE",
+          "updates": 14,
+          "samples": [
+            {
+              "phase": "idle",
+              "age": 0,
+              "Main": 40636,
+              "NMI": [
+                4177,
+                4101
+              ],
+              "saved": 76,
+              "calls": {
+                "WWFauth": 1,
+                "WWFtick": 1,
+                "guard": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "idle",
+              "age": 1,
+              "Main": 40595,
+              "NMI": [
+                4618,
+                4542
+              ],
+              "saved": 76,
+              "calls": {
+                "WWFauth": 1,
+                "WWFtick": 1,
+                "guard": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "Right",
+              "age": 0,
+              "Main": 40615,
+              "NMI": [
+                3927,
+                3851
+              ],
+              "saved": 76,
+              "calls": {
+                "WWFauth": 1,
+                "WWFtick": 1,
+                "guard": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "Right",
+              "age": 1,
+              "Main": 40582,
+              "NMI": [
+                4177,
+                4101
+              ],
+              "saved": 76,
+              "calls": {
+                "WWFauth": 1,
+                "WWFtick": 1,
+                "guard": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "fireball",
+              "age": 0,
+              "Main": 40628,
+              "NMI": [
+                4487,
+                4527
+              ],
+              "saved": -40,
+              "calls": {
+                "WWFauth": 1,
+                "WWFtick": 1,
+                "guard": 1,
+                "SFX": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "coin",
+              "age": 0,
+              "Main": 40887,
+              "NMI": [
+                4866,
+                4906
+              ],
+              "saved": -40,
+              "calls": {
+                "WWFauth": 1,
+                "WWFtick": 1,
+                "guard": 1,
+                "SFX": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "brick",
+              "age": 0,
+              "Main": 40636,
+              "NMI": [
+                5323,
+                5313
+              ],
+              "saved": 10,
+              "calls": {
+                "WWFauth": 1,
+                "WWFtick": 1,
+                "guard": 1,
+                "SFX": 1,
+                "mixed": 1
+              }
+            },
+            {
+              "phase": "held_effects",
+              "age": 0,
+              "Main": 40587,
+              "NMI": [
+                4969,
+                4944
+              ],
+              "saved": 25,
+              "calls": {
+                "WWFauth": 1,
+                "WWFtick": 1,
+                "guard": 1,
+                "SFX": 1,
+                "mixed": 1
+              }
+            },
+            {
+              "phase": "held_effects",
+              "age": 1,
+              "Main": 40635,
+              "NMI": [
+                4948,
+                4924
+              ],
+              "saved": 24,
+              "calls": {
+                "WWFauth": 1,
+                "WWFtick": 1,
+                "guard": 1,
+                "SFX": 1,
+                "mixed": 1
+              }
+            },
+            {
+              "phase": "held_effects",
+              "age": 2,
+              "Main": 40582,
+              "NMI": [
+                5166,
+                5157
+              ],
+              "saved": 9,
+              "calls": {
+                "WWFauth": 1,
+                "WWFtick": 1,
+                "guard": 1,
+                "SFX": 1,
+                "mixed": 1
+              }
+            },
+            {
+              "phase": "pause",
+              "age": 0,
+              "Main": 1709,
+              "NMI": [
+                2809,
+                2809
+              ],
+              "saved": 0,
+              "calls": {
+                "WWFauth": 1
+              }
+            },
+            {
+              "phase": "resume",
+              "age": 0,
+              "Main": 40636,
+              "NMI": [
+                3387,
+                3311
+              ],
+              "saved": 76,
+              "calls": {
+                "WWFauth": 1,
+                "WWFtick": 1,
+                "guard": 1,
+                "mixed": 1
+              }
+            },
+            {
+              "phase": "release",
+              "age": 0,
+              "Main": 40582,
+              "NMI": [
+                3927,
+                3851
+              ],
+              "saved": 76,
+              "calls": {
+                "WWFauth": 1,
+                "WWFtick": 1,
+                "guard": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "release",
+              "age": 1,
+              "Main": 40649,
+              "NMI": [
+                4175,
+                4099
+              ],
+              "saved": 76,
+              "calls": {
+                "WWFauth": 1,
+                "WWFtick": 1,
+                "guard": 1,
+                "NativeFlush": 1
+              }
+            }
+          ]
+        },
+        {
+          "name": "BAM BAM BIGELOW",
+          "updates": 14,
+          "samples": [
+            {
+              "phase": "idle",
+              "age": 0,
+              "Main": 40944,
+              "NMI": [
+                4177,
+                4101
+              ],
+              "saved": 76,
+              "calls": {
+                "WWFauth": 1,
+                "WWFtick": 1,
+                "guard": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "idle",
+              "age": 1,
+              "Main": 40895,
+              "NMI": [
+                4423,
+                4347
+              ],
+              "saved": 76,
+              "calls": {
+                "WWFauth": 1,
+                "WWFtick": 1,
+                "guard": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "Right",
+              "age": 0,
+              "Main": 40923,
+              "NMI": [
+                3927,
+                3851
+              ],
+              "saved": 76,
+              "calls": {
+                "WWFauth": 1,
+                "WWFtick": 1,
+                "guard": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "Right",
+              "age": 1,
+              "Main": 40890,
+              "NMI": [
+                4199,
+                4123
+              ],
+              "saved": 76,
+              "calls": {
+                "WWFauth": 1,
+                "WWFtick": 1,
+                "guard": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "fireball",
+              "age": 0,
+              "Main": 40936,
+              "NMI": [
+                4487,
+                4527
+              ],
+              "saved": -40,
+              "calls": {
+                "WWFauth": 1,
+                "WWFtick": 1,
+                "guard": 1,
+                "SFX": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "coin",
+              "age": 0,
+              "Main": 41187,
+              "NMI": [
+                4866,
+                4906
+              ],
+              "saved": -40,
+              "calls": {
+                "WWFauth": 1,
+                "WWFtick": 1,
+                "guard": 1,
+                "SFX": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "brick",
+              "age": 0,
+              "Main": 40944,
+              "NMI": [
+                5317,
+                5307
+              ],
+              "saved": 10,
+              "calls": {
+                "WWFauth": 1,
+                "WWFtick": 1,
+                "guard": 1,
+                "SFX": 1,
+                "mixed": 1
+              }
+            },
+            {
+              "phase": "held_effects",
+              "age": 0,
+              "Main": 40895,
+              "NMI": [
+                4969,
+                4944
+              ],
+              "saved": 25,
+              "calls": {
+                "WWFauth": 1,
+                "WWFtick": 1,
+                "guard": 1,
+                "SFX": 1,
+                "mixed": 1
+              }
+            },
+            {
+              "phase": "held_effects",
+              "age": 1,
+              "Main": 40943,
+              "NMI": [
+                4948,
+                4924
+              ],
+              "saved": 24,
+              "calls": {
+                "WWFauth": 1,
+                "WWFtick": 1,
+                "guard": 1,
+                "SFX": 1,
+                "mixed": 1
+              }
+            },
+            {
+              "phase": "held_effects",
+              "age": 2,
+              "Main": 40890,
+              "NMI": [
+                5216,
+                5207
+              ],
+              "saved": 9,
+              "calls": {
+                "WWFauth": 1,
+                "WWFtick": 1,
+                "guard": 1,
+                "SFX": 1,
+                "mixed": 1
+              }
+            },
+            {
+              "phase": "pause",
+              "age": 0,
+              "Main": 1709,
+              "NMI": [
+                2809,
+                2809
+              ],
+              "saved": 0,
+              "calls": {
+                "WWFauth": 1
+              }
+            },
+            {
+              "phase": "resume",
+              "age": 0,
+              "Main": 40936,
+              "NMI": [
+                3387,
+                3311
+              ],
+              "saved": 76,
+              "calls": {
+                "WWFauth": 1,
+                "WWFtick": 1,
+                "guard": 1,
+                "mixed": 1
+              }
+            },
+            {
+              "phase": "release",
+              "age": 0,
+              "Main": 40898,
+              "NMI": [
+                3927,
+                3851
+              ],
+              "saved": 76,
+              "calls": {
+                "WWFauth": 1,
+                "WWFtick": 1,
+                "guard": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "release",
+              "age": 1,
+              "Main": 40949,
+              "NMI": [
+                4177,
+                4101
+              ],
+              "saved": 76,
+              "calls": {
+                "WWFauth": 1,
+                "WWFtick": 1,
+                "guard": 1,
+                "NativeFlush": 1
+              }
+            }
+          ]
+        },
+        {
+          "name": "HONKY TONK MAN",
+          "updates": 14,
+          "samples": [
+            {
+              "phase": "idle",
+              "age": 0,
+              "Main": 40791,
+              "NMI": [
+                3860,
+                3784
+              ],
+              "saved": 76,
+              "calls": {
+                "WWFauth": 1,
+                "WWFtick": 1,
+                "guard": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "idle",
+              "age": 1,
+              "Main": 40742,
+              "NMI": [
+                3647,
+                3571
+              ],
+              "saved": 76,
+              "calls": {
+                "WWFauth": 1,
+                "WWFtick": 1,
+                "guard": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "Right",
+              "age": 0,
+              "Main": 40778,
+              "NMI": [
+                3860,
+                3784
+              ],
+              "saved": 76,
+              "calls": {
+                "WWFauth": 1,
+                "WWFtick": 1,
+                "guard": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "Right",
+              "age": 1,
+              "Main": 40729,
+              "NMI": [
+                4020,
+                3944
+              ],
+              "saved": 76,
+              "calls": {
+                "WWFauth": 1,
+                "WWFtick": 1,
+                "guard": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "fireball",
+              "age": 0,
+              "Main": 40791,
+              "NMI": [
+                6036,
+                6076
+              ],
+              "saved": -40,
+              "calls": {
+                "WWFauth": 1,
+                "WWFtick": 1,
+                "guard": 1,
+                "SFX": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "coin",
+              "age": 0,
+              "Main": 41034,
+              "NMI": [
+                4799,
+                4839
+              ],
+              "saved": -40,
+              "calls": {
+                "WWFauth": 1,
+                "WWFtick": 1,
+                "guard": 1,
+                "SFX": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "brick",
+              "age": 0,
+              "Main": 40791,
+              "NMI": [
+                5049,
+                5024
+              ],
+              "saved": 25,
+              "calls": {
+                "WWFauth": 1,
+                "WWFtick": 1,
+                "guard": 1,
+                "SFX": 1,
+                "mixed": 1
+              }
+            },
+            {
+              "phase": "held_effects",
+              "age": 0,
+              "Main": 40750,
+              "NMI": [
+                4969,
+                4944
+              ],
+              "saved": 25,
+              "calls": {
+                "WWFauth": 1,
+                "WWFtick": 1,
+                "guard": 1,
+                "SFX": 1,
+                "mixed": 1
+              }
+            },
+            {
+              "phase": "held_effects",
+              "age": 1,
+              "Main": 40782,
+              "NMI": [
+                5035,
+                5027
+              ],
+              "saved": 8,
+              "calls": {
+                "WWFauth": 1,
+                "WWFtick": 1,
+                "guard": 1,
+                "SFX": 1,
+                "mixed": 1
+              }
+            },
+            {
+              "phase": "held_effects",
+              "age": 2,
+              "Main": 40745,
+              "NMI": [
+                4918,
+                4894
+              ],
+              "saved": 24,
+              "calls": {
+                "WWFauth": 1,
+                "WWFtick": 1,
+                "guard": 1,
+                "SFX": 1,
+                "mixed": 1
+              }
+            },
+            {
+              "phase": "pause",
+              "age": 0,
+              "Main": 1709,
+              "NMI": [
+                2809,
+                2809
+              ],
+              "saved": 0,
+              "calls": {
+                "WWFauth": 1
+              }
+            },
+            {
+              "phase": "resume",
+              "age": 0,
+              "Main": 40783,
+              "NMI": [
+                3387,
+                3311
+              ],
+              "saved": 76,
+              "calls": {
+                "WWFauth": 1,
+                "WWFtick": 1,
+                "guard": 1,
+                "mixed": 1
+              }
+            },
+            {
+              "phase": "release",
+              "age": 0,
+              "Main": 40745,
+              "NMI": [
+                3860,
+                3784
+              ],
+              "saved": 76,
+              "calls": {
+                "WWFauth": 1,
+                "WWFtick": 1,
+                "guard": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "release",
+              "age": 1,
+              "Main": 40796,
+              "NMI": [
+                4018,
+                3942
+              ],
+              "saved": 76,
+              "calls": {
+                "WWFauth": 1,
+                "WWFtick": 1,
+                "guard": 1,
+                "NativeFlush": 1
+              }
+            }
+          ]
+        },
+        {
+          "name": "RANDY SAVAGE",
+          "updates": 14,
+          "samples": [
+            {
+              "phase": "idle",
+              "age": 0,
+              "Main": 40638,
+              "NMI": [
+                3927,
+                3851
+              ],
+              "saved": 76,
+              "calls": {
+                "WWFauth": 1,
+                "WWFtick": 1,
+                "guard": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "idle",
+              "age": 1,
+              "Main": 40597,
+              "NMI": [
+                4203,
+                4127
+              ],
+              "saved": 76,
+              "calls": {
+                "WWFauth": 1,
+                "WWFtick": 1,
+                "guard": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "Right",
+              "age": 0,
+              "Main": 40617,
+              "NMI": [
+                3647,
+                3571
+              ],
+              "saved": 76,
+              "calls": {
+                "WWFauth": 1,
+                "WWFtick": 1,
+                "guard": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "Right",
+              "age": 1,
+              "Main": 40584,
+              "NMI": [
+                3927,
+                3851
+              ],
+              "saved": 76,
+              "calls": {
+                "WWFauth": 1,
+                "WWFtick": 1,
+                "guard": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "fireball",
+              "age": 0,
+              "Main": 40630,
+              "NMI": [
+                5041,
+                5081
+              ],
+              "saved": -40,
+              "calls": {
+                "WWFauth": 1,
+                "WWFtick": 1,
+                "guard": 1,
+                "SFX": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "coin",
+              "age": 0,
+              "Main": 40889,
+              "NMI": [
+                4866,
+                4906
+              ],
+              "saved": -40,
+              "calls": {
+                "WWFauth": 1,
+                "WWFtick": 1,
+                "guard": 1,
+                "SFX": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "brick",
+              "age": 0,
+              "Main": 40638,
+              "NMI": [
+                4828,
+                4803
+              ],
+              "saved": 25,
+              "calls": {
+                "WWFauth": 1,
+                "WWFtick": 1,
+                "guard": 1,
+                "SFX": 1,
+                "mixed": 1
+              }
+            },
+            {
+              "phase": "held_effects",
+              "age": 0,
+              "Main": 40589,
+              "NMI": [
+                5482,
+                5472
+              ],
+              "saved": 10,
+              "calls": {
+                "WWFauth": 1,
+                "WWFtick": 1,
+                "guard": 1,
+                "SFX": 1,
+                "mixed": 1
+              }
+            },
+            {
+              "phase": "held_effects",
+              "age": 1,
+              "Main": 40637,
+              "NMI": [
+                4948,
+                4924
+              ],
+              "saved": 24,
+              "calls": {
+                "WWFauth": 1,
+                "WWFtick": 1,
+                "guard": 1,
+                "SFX": 1,
+                "mixed": 1
+              }
+            },
+            {
+              "phase": "held_effects",
+              "age": 2,
+              "Main": 40584,
+              "NMI": [
+                5216,
+                5207
+              ],
+              "saved": 9,
+              "calls": {
+                "WWFauth": 1,
+                "WWFtick": 1,
+                "guard": 1,
+                "SFX": 1,
+                "mixed": 1
+              }
+            },
+            {
+              "phase": "pause",
+              "age": 0,
+              "Main": 1709,
+              "NMI": [
+                2809,
+                2809
+              ],
+              "saved": 0,
+              "calls": {
+                "WWFauth": 1
+              }
+            },
+            {
+              "phase": "resume",
+              "age": 0,
+              "Main": 40638,
+              "NMI": [
+                3758,
+                3682
+              ],
+              "saved": 76,
+              "calls": {
+                "WWFauth": 1,
+                "WWFtick": 1,
+                "guard": 1,
+                "mixed": 1
+              }
+            },
+            {
+              "phase": "release",
+              "age": 0,
+              "Main": 40584,
+              "NMI": [
+                3927,
+                3851
+              ],
+              "saved": 76,
+              "calls": {
+                "WWFauth": 1,
+                "WWFtick": 1,
+                "guard": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "release",
+              "age": 1,
+              "Main": 40651,
+              "NMI": [
+                4203,
+                4127
+              ],
+              "saved": 76,
+              "calls": {
+                "WWFauth": 1,
+                "WWFtick": 1,
+                "guard": 1,
+                "NativeFlush": 1
+              }
+            }
+          ]
+        },
+        {
+          "name": "ANDRE THE GIANT",
+          "updates": 14,
+          "samples": [
+            {
+              "phase": "idle",
+              "age": 0,
+              "Main": 40338,
+              "NMI": [
+                3886,
+                3810
+              ],
+              "saved": 76,
+              "calls": {
+                "WWFauth": 1,
+                "WWFtick": 1,
+                "guard": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "idle",
+              "age": 1,
+              "Main": 40289,
+              "NMI": [
+                4425,
+                4349
+              ],
+              "saved": 76,
+              "calls": {
+                "WWFauth": 1,
+                "WWFtick": 1,
+                "guard": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "Right",
+              "age": 0,
+              "Main": 40325,
+              "NMI": [
+                3793,
+                3717
+              ],
+              "saved": 76,
+              "calls": {
+                "WWFauth": 1,
+                "WWFtick": 1,
+                "guard": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "Right",
+              "age": 1,
+              "Main": 40284,
+              "NMI": [
+                3858,
+                3782
+              ],
+              "saved": 76,
+              "calls": {
+                "WWFauth": 1,
+                "WWFtick": 1,
+                "guard": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "fireball",
+              "age": 0,
+              "Main": 40338,
+              "NMI": [
+                4487,
+                4527
+              ],
+              "saved": -40,
+              "calls": {
+                "WWFauth": 1,
+                "WWFtick": 1,
+                "guard": 1,
+                "SFX": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "coin",
+              "age": 0,
+              "Main": 40581,
+              "NMI": [
+                4732,
+                4772
+              ],
+              "saved": -40,
+              "calls": {
+                "WWFauth": 1,
+                "WWFtick": 1,
+                "guard": 1,
+                "SFX": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "brick",
+              "age": 0,
+              "Main": 40338,
+              "NMI": [
+                5050,
+                5033
+              ],
+              "saved": 17,
+              "calls": {
+                "WWFauth": 1,
+                "WWFtick": 1,
+                "guard": 1,
+                "SFX": 1,
+                "mixed": 1
+              }
+            },
+            {
+              "phase": "held_effects",
+              "age": 0,
+              "Main": 40297,
+              "NMI": [
+                4969,
+                4944
+              ],
+              "saved": 25,
+              "calls": {
+                "WWFauth": 1,
+                "WWFtick": 1,
+                "guard": 1,
+                "SFX": 1,
+                "mixed": 1
+              }
+            },
+            {
+              "phase": "held_effects",
+              "age": 1,
+              "Main": 40329,
+              "NMI": [
+                4814,
+                4790
+              ],
+              "saved": 24,
+              "calls": {
+                "WWFauth": 1,
+                "WWFtick": 1,
+                "guard": 1,
+                "SFX": 1,
+                "mixed": 1
+              }
+            },
+            {
+              "phase": "held_effects",
+              "age": 2,
+              "Main": 40292,
+              "NMI": [
+                4903,
+                4887
+              ],
+              "saved": 16,
+              "calls": {
+                "WWFauth": 1,
+                "WWFtick": 1,
+                "guard": 1,
+                "SFX": 1,
+                "mixed": 1
+              }
+            },
+            {
+              "phase": "pause",
+              "age": 0,
+              "Main": 1709,
+              "NMI": [
+                2809,
+                2809
+              ],
+              "saved": 0,
+              "calls": {
+                "WWFauth": 1
+              }
+            },
+            {
+              "phase": "resume",
+              "age": 0,
+              "Main": 40338,
+              "NMI": [
+                3387,
+                3311
+              ],
+              "saved": 76,
+              "calls": {
+                "WWFauth": 1,
+                "WWFtick": 1,
+                "guard": 1,
+                "mixed": 1
+              }
+            },
+            {
+              "phase": "release",
+              "age": 0,
+              "Main": 40284,
+              "NMI": [
+                3793,
+                3717
+              ],
+              "saved": 76,
+              "calls": {
+                "WWFauth": 1,
+                "WWFtick": 1,
+                "guard": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "release",
+              "age": 1,
+              "Main": 40351,
+              "NMI": [
+                3886,
+                3810
+              ],
+              "saved": 76,
+              "calls": {
+                "WWFauth": 1,
+                "WWFtick": 1,
+                "guard": 1,
+                "NativeFlush": 1
+              }
+            }
+          ]
+        },
+        {
+          "name": "FF FIGHTER",
+          "updates": 14,
+          "samples": [
+            {
+              "phase": "idle",
+              "age": 0,
+              "Main": 44210,
+              "NMI": [
+                4362,
+                4286
+              ],
+              "saved": 76,
+              "calls": {
+                "guard": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "idle",
+              "age": 1,
+              "Main": 44119,
+              "NMI": [
+                3590,
+                3514
+              ],
+              "saved": 76,
+              "calls": {
+                "guard": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "Right",
+              "age": 0,
+              "Main": 44280,
+              "NMI": [
+                4706,
+                4630
+              ],
+              "saved": 76,
+              "calls": {
+                "guard": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "Right",
+              "age": 1,
+              "Main": 44263,
+              "NMI": [
+                3590,
+                3514
+              ],
+              "saved": 76,
+              "calls": {
+                "guard": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "fireball",
+              "age": 0,
+              "Main": 44214,
+              "NMI": [
+                5202,
+                5242
+              ],
+              "saved": -40,
+              "calls": {
+                "guard": 1,
+                "SFX": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "coin",
+              "age": 0,
+              "Main": 44437,
+              "NMI": [
+                4529,
+                4569
+              ],
+              "saved": -40,
+              "calls": {
+                "guard": 1,
+                "SFX": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "brick",
+              "age": 0,
+              "Main": 44225,
+              "NMI": [
+                5639,
+                5622
+              ],
+              "saved": 17,
+              "calls": {
+                "guard": 1,
+                "SFX": 1,
+                "mixed": 1
+              }
+            },
+            {
+              "phase": "held_effects",
+              "age": 0,
+              "Main": 44149,
+              "NMI": [
+                4912,
+                4887
+              ],
+              "saved": 25,
+              "calls": {
+                "guard": 1,
+                "SFX": 1,
+                "mixed": 1
+              }
+            },
+            {
+              "phase": "held_effects",
+              "age": 1,
+              "Main": 44260,
+              "NMI": [
+                5341,
+                5325
+              ],
+              "saved": 16,
+              "calls": {
+                "guard": 1,
+                "SFX": 1,
+                "mixed": 1
+              }
+            },
+            {
+              "phase": "held_effects",
+              "age": 2,
+              "Main": 44160,
+              "NMI": [
+                4648,
+                4624
+              ],
+              "saved": 24,
+              "calls": {
+                "guard": 1,
+                "SFX": 1,
+                "mixed": 1
+              }
+            },
+            {
+              "phase": "pause",
+              "age": 0,
+              "Main": 2190,
+              "NMI": [
+                2423,
+                2423
+              ],
+              "saved": 0,
+              "calls": {}
+            },
+            {
+              "phase": "resume",
+              "age": 0,
+              "Main": 44236,
+              "NMI": [
+                5719,
+                5643
+              ],
+              "saved": 76,
+              "calls": {
+                "guard": 1,
+                "mixed": 1
+              }
+            },
+            {
+              "phase": "release",
+              "age": 0,
+              "Main": 44162,
+              "NMI": [
+                3913,
+                3837
+              ],
+              "saved": 76,
+              "calls": {
+                "guard": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "release",
+              "age": 1,
+              "Main": 44288,
+              "NMI": [
+                3971,
+                3895
+              ],
+              "saved": 76,
+              "calls": {
+                "guard": 1,
+                "NativeFlush": 1
+              }
+            }
+          ]
+        },
+        {
+          "name": "FF WHITE MAGE",
+          "updates": 14,
+          "samples": [
+            {
+              "phase": "idle",
+              "age": 0,
+              "Main": 44791,
+              "NMI": [
+                4362,
+                4286
+              ],
+              "saved": 76,
+              "calls": {
+                "guard": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "idle",
+              "age": 1,
+              "Main": 44716,
+              "NMI": [
+                3590,
+                3514
+              ],
+              "saved": 76,
+              "calls": {
+                "guard": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "Right",
+              "age": 0,
+              "Main": 44869,
+              "NMI": [
+                4706,
+                4630
+              ],
+              "saved": 76,
+              "calls": {
+                "guard": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "Right",
+              "age": 1,
+              "Main": 44844,
+              "NMI": [
+                3590,
+                3514
+              ],
+              "saved": 76,
+              "calls": {
+                "guard": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "fireball",
+              "age": 0,
+              "Main": 44803,
+              "NMI": [
+                5202,
+                5242
+              ],
+              "saved": -40,
+              "calls": {
+                "guard": 1,
+                "SFX": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "coin",
+              "age": 0,
+              "Main": 45034,
+              "NMI": [
+                4529,
+                4569
+              ],
+              "saved": -40,
+              "calls": {
+                "guard": 1,
+                "SFX": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "brick",
+              "age": 0,
+              "Main": 44806,
+              "NMI": [
+                5639,
+                5622
+              ],
+              "saved": 17,
+              "calls": {
+                "guard": 1,
+                "SFX": 1,
+                "mixed": 1
+              }
+            },
+            {
+              "phase": "held_effects",
+              "age": 0,
+              "Main": 44738,
+              "NMI": [
+                4912,
+                4887
+              ],
+              "saved": 25,
+              "calls": {
+                "guard": 1,
+                "SFX": 1,
+                "mixed": 1
+              }
+            },
+            {
+              "phase": "held_effects",
+              "age": 1,
+              "Main": 44849,
+              "NMI": [
+                5341,
+                5325
+              ],
+              "saved": 16,
+              "calls": {
+                "guard": 1,
+                "SFX": 1,
+                "mixed": 1
+              }
+            },
+            {
+              "phase": "held_effects",
+              "age": 2,
+              "Main": 44749,
+              "NMI": [
+                4648,
+                4624
+              ],
+              "saved": 24,
+              "calls": {
+                "guard": 1,
+                "SFX": 1,
+                "mixed": 1
+              }
+            },
+            {
+              "phase": "pause",
+              "age": 0,
+              "Main": 2190,
+              "NMI": [
+                2423,
+                2423
+              ],
+              "saved": 0,
+              "calls": {}
+            },
+            {
+              "phase": "resume",
+              "age": 0,
+              "Main": 44825,
+              "NMI": [
+                5719,
+                5643
+              ],
+              "saved": 76,
+              "calls": {
+                "guard": 1,
+                "mixed": 1
+              }
+            },
+            {
+              "phase": "release",
+              "age": 0,
+              "Main": 44751,
+              "NMI": [
+                3913,
+                3837
+              ],
+              "saved": 76,
+              "calls": {
+                "guard": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "release",
+              "age": 1,
+              "Main": 44877,
+              "NMI": [
+                3971,
+                3895
+              ],
+              "saved": 76,
+              "calls": {
+                "guard": 1,
+                "NativeFlush": 1
+              }
+            }
+          ]
+        },
+        {
+          "name": "FF BLACK MAGE",
+          "updates": 14,
+          "samples": [
+            {
+              "phase": "idle",
+              "age": 0,
+              "Main": 44771,
+              "NMI": [
+                4362,
+                4286
+              ],
+              "saved": 76,
+              "calls": {
+                "guard": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "idle",
+              "age": 1,
+              "Main": 44696,
+              "NMI": [
+                3590,
+                3514
+              ],
+              "saved": 76,
+              "calls": {
+                "guard": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "Right",
+              "age": 0,
+              "Main": 44849,
+              "NMI": [
+                4706,
+                4630
+              ],
+              "saved": 76,
+              "calls": {
+                "guard": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "Right",
+              "age": 1,
+              "Main": 44824,
+              "NMI": [
+                3590,
+                3514
+              ],
+              "saved": 76,
+              "calls": {
+                "guard": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "fireball",
+              "age": 0,
+              "Main": 44783,
+              "NMI": [
+                5202,
+                5242
+              ],
+              "saved": -40,
+              "calls": {
+                "guard": 1,
+                "SFX": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "coin",
+              "age": 0,
+              "Main": 45014,
+              "NMI": [
+                4529,
+                4569
+              ],
+              "saved": -40,
+              "calls": {
+                "guard": 1,
+                "SFX": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "brick",
+              "age": 0,
+              "Main": 44786,
+              "NMI": [
+                5639,
+                5622
+              ],
+              "saved": 17,
+              "calls": {
+                "guard": 1,
+                "SFX": 1,
+                "mixed": 1
+              }
+            },
+            {
+              "phase": "held_effects",
+              "age": 0,
+              "Main": 44718,
+              "NMI": [
+                4912,
+                4887
+              ],
+              "saved": 25,
+              "calls": {
+                "guard": 1,
+                "SFX": 1,
+                "mixed": 1
+              }
+            },
+            {
+              "phase": "held_effects",
+              "age": 1,
+              "Main": 44829,
+              "NMI": [
+                5341,
+                5325
+              ],
+              "saved": 16,
+              "calls": {
+                "guard": 1,
+                "SFX": 1,
+                "mixed": 1
+              }
+            },
+            {
+              "phase": "held_effects",
+              "age": 2,
+              "Main": 44729,
+              "NMI": [
+                4648,
+                4624
+              ],
+              "saved": 24,
+              "calls": {
+                "guard": 1,
+                "SFX": 1,
+                "mixed": 1
+              }
+            },
+            {
+              "phase": "pause",
+              "age": 0,
+              "Main": 2190,
+              "NMI": [
+                2423,
+                2423
+              ],
+              "saved": 0,
+              "calls": {}
+            },
+            {
+              "phase": "resume",
+              "age": 0,
+              "Main": 44805,
+              "NMI": [
+                5719,
+                5643
+              ],
+              "saved": 76,
+              "calls": {
+                "guard": 1,
+                "mixed": 1
+              }
+            },
+            {
+              "phase": "release",
+              "age": 0,
+              "Main": 44731,
+              "NMI": [
+                3913,
+                3837
+              ],
+              "saved": 76,
+              "calls": {
+                "guard": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "release",
+              "age": 1,
+              "Main": 44857,
+              "NMI": [
+                3971,
+                3895
+              ],
+              "saved": 76,
+              "calls": {
+                "guard": 1,
+                "NativeFlush": 1
+              }
+            }
+          ]
+        },
+        {
+          "name": "FF THIEF",
+          "updates": 14,
+          "samples": [
+            {
+              "phase": "idle",
+              "age": 0,
+              "Main": 44796,
+              "NMI": [
+                4362,
+                4286
+              ],
+              "saved": 76,
+              "calls": {
+                "guard": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "idle",
+              "age": 1,
+              "Main": 44721,
+              "NMI": [
+                3590,
+                3514
+              ],
+              "saved": 76,
+              "calls": {
+                "guard": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "Right",
+              "age": 0,
+              "Main": 44874,
+              "NMI": [
+                4706,
+                4630
+              ],
+              "saved": 76,
+              "calls": {
+                "guard": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "Right",
+              "age": 1,
+              "Main": 44849,
+              "NMI": [
+                3590,
+                3514
+              ],
+              "saved": 76,
+              "calls": {
+                "guard": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "fireball",
+              "age": 0,
+              "Main": 44808,
+              "NMI": [
+                5202,
+                5242
+              ],
+              "saved": -40,
+              "calls": {
+                "guard": 1,
+                "SFX": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "coin",
+              "age": 0,
+              "Main": 45039,
+              "NMI": [
+                4529,
+                4569
+              ],
+              "saved": -40,
+              "calls": {
+                "guard": 1,
+                "SFX": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "brick",
+              "age": 0,
+              "Main": 44811,
+              "NMI": [
+                5639,
+                5622
+              ],
+              "saved": 17,
+              "calls": {
+                "guard": 1,
+                "SFX": 1,
+                "mixed": 1
+              }
+            },
+            {
+              "phase": "held_effects",
+              "age": 0,
+              "Main": 44743,
+              "NMI": [
+                4912,
+                4887
+              ],
+              "saved": 25,
+              "calls": {
+                "guard": 1,
+                "SFX": 1,
+                "mixed": 1
+              }
+            },
+            {
+              "phase": "held_effects",
+              "age": 1,
+              "Main": 44854,
+              "NMI": [
+                5341,
+                5325
+              ],
+              "saved": 16,
+              "calls": {
+                "guard": 1,
+                "SFX": 1,
+                "mixed": 1
+              }
+            },
+            {
+              "phase": "held_effects",
+              "age": 2,
+              "Main": 44754,
+              "NMI": [
+                4648,
+                4624
+              ],
+              "saved": 24,
+              "calls": {
+                "guard": 1,
+                "SFX": 1,
+                "mixed": 1
+              }
+            },
+            {
+              "phase": "pause",
+              "age": 0,
+              "Main": 2190,
+              "NMI": [
+                2423,
+                2423
+              ],
+              "saved": 0,
+              "calls": {}
+            },
+            {
+              "phase": "resume",
+              "age": 0,
+              "Main": 44830,
+              "NMI": [
+                5719,
+                5643
+              ],
+              "saved": 76,
+              "calls": {
+                "guard": 1,
+                "mixed": 1
+              }
+            },
+            {
+              "phase": "release",
+              "age": 0,
+              "Main": 44756,
+              "NMI": [
+                3913,
+                3837
+              ],
+              "saved": 76,
+              "calls": {
+                "guard": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "release",
+              "age": 1,
+              "Main": 44882,
+              "NMI": [
+                3971,
+                3895
+              ],
+              "saved": 76,
+              "calls": {
+                "guard": 1,
+                "NativeFlush": 1
+              }
+            }
+          ]
+        },
+        {
+          "name": "SHINOBI",
+          "updates": 14,
+          "samples": [
+            {
+              "phase": "idle",
+              "age": 0,
+              "Main": 28513,
+              "NMI": [
+                3728,
+                3652
+              ],
+              "saved": 76,
+              "calls": {
+                "guard": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "idle",
+              "age": 1,
+              "Main": 28459,
+              "NMI": [
+                2956,
+                2880
+              ],
+              "saved": 76,
+              "calls": {
+                "guard": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "Right",
+              "age": 0,
+              "Main": 29206,
+              "NMI": [
+                4072,
+                3996
+              ],
+              "saved": 76,
+              "calls": {
+                "guard": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "Right",
+              "age": 1,
+              "Main": 29123,
+              "NMI": [
+                2956,
+                2880
+              ],
+              "saved": 76,
+              "calls": {
+                "guard": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "fireball",
+              "age": 0,
+              "Main": 28505,
+              "NMI": [
+                4568,
+                4608
+              ],
+              "saved": -40,
+              "calls": {
+                "guard": 1,
+                "SFX": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "coin",
+              "age": 0,
+              "Main": 28756,
+              "NMI": [
+                3895,
+                3935
+              ],
+              "saved": -40,
+              "calls": {
+                "guard": 1,
+                "SFX": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "brick",
+              "age": 0,
+              "Main": 28513,
+              "NMI": [
+                5005,
+                4988
+              ],
+              "saved": 17,
+              "calls": {
+                "guard": 1,
+                "SFX": 1,
+                "mixed": 1
+              }
+            },
+            {
+              "phase": "held_effects",
+              "age": 0,
+              "Main": 28459,
+              "NMI": [
+                4278,
+                4253
+              ],
+              "saved": 25,
+              "calls": {
+                "guard": 1,
+                "SFX": 1,
+                "mixed": 1
+              }
+            },
+            {
+              "phase": "held_effects",
+              "age": 1,
+              "Main": 28504,
+              "NMI": [
+                4707,
+                4691
+              ],
+              "saved": 16,
+              "calls": {
+                "guard": 1,
+                "SFX": 1,
+                "mixed": 1
+              }
+            },
+            {
+              "phase": "held_effects",
+              "age": 2,
+              "Main": 28459,
+              "NMI": [
+                4014,
+                3990
+              ],
+              "saved": 24,
+              "calls": {
+                "guard": 1,
+                "SFX": 1,
+                "mixed": 1
+              }
+            },
+            {
+              "phase": "pause",
+              "age": 0,
+              "Main": 2612,
+              "NMI": [
+                1789,
+                1789
+              ],
+              "saved": 0,
+              "calls": {}
+            },
+            {
+              "phase": "resume",
+              "age": 0,
+              "Main": 28505,
+              "NMI": [
+                5537,
+                5461
+              ],
+              "saved": 76,
+              "calls": {
+                "guard": 1,
+                "mixed": 1
+              }
+            },
+            {
+              "phase": "release",
+              "age": 0,
+              "Main": 28459,
+              "NMI": [
+                3279,
+                3203
+              ],
+              "saved": 76,
+              "calls": {
+                "guard": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "release",
+              "age": 1,
+              "Main": 28513,
+              "NMI": [
+                3337,
+                3261
+              ],
+              "saved": 76,
+              "calls": {
+                "guard": 1,
+                "NativeFlush": 1
+              }
+            }
+          ]
+        },
+        {
+          "name": "BUB",
+          "updates": 14,
+          "samples": [
+            {
+              "phase": "idle",
+              "age": 0,
+              "Main": 35256,
+              "NMI": [
+                4172,
+                4096
+              ],
+              "saved": 76,
+              "calls": {
+                "guard": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "idle",
+              "age": 1,
+              "Main": 35202,
+              "NMI": [
+                3400,
+                3324
+              ],
+              "saved": 76,
+              "calls": {
+                "guard": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "Right",
+              "age": 0,
+              "Main": 35850,
+              "NMI": [
+                4516,
+                4440
+              ],
+              "saved": 76,
+              "calls": {
+                "guard": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "Right",
+              "age": 1,
+              "Main": 35698,
+              "NMI": [
+                3400,
+                3324
+              ],
+              "saved": 76,
+              "calls": {
+                "guard": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "fireball",
+              "age": 0,
+              "Main": 35268,
+              "NMI": [
+                5012,
+                5052
+              ],
+              "saved": -40,
+              "calls": {
+                "guard": 1,
+                "SFX": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "coin",
+              "age": 0,
+              "Main": 35472,
+              "NMI": [
+                4339,
+                4379
+              ],
+              "saved": -40,
+              "calls": {
+                "guard": 1,
+                "SFX": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "brick",
+              "age": 0,
+              "Main": 35255,
+              "NMI": [
+                5449,
+                5432
+              ],
+              "saved": 17,
+              "calls": {
+                "guard": 1,
+                "SFX": 1,
+                "mixed": 1
+              }
+            },
+            {
+              "phase": "held_effects",
+              "age": 0,
+              "Main": 35165,
+              "NMI": [
+                4722,
+                4697
+              ],
+              "saved": 25,
+              "calls": {
+                "guard": 1,
+                "SFX": 1,
+                "mixed": 1
+              }
+            },
+            {
+              "phase": "held_effects",
+              "age": 1,
+              "Main": 35267,
+              "NMI": [
+                5151,
+                5135
+              ],
+              "saved": 16,
+              "calls": {
+                "guard": 1,
+                "SFX": 1,
+                "mixed": 1
+              }
+            },
+            {
+              "phase": "held_effects",
+              "age": 2,
+              "Main": 35204,
+              "NMI": [
+                4458,
+                4434
+              ],
+              "saved": 24,
+              "calls": {
+                "guard": 1,
+                "SFX": 1,
+                "mixed": 1
+              }
+            },
+            {
+              "phase": "pause",
+              "age": 0,
+              "Main": 1485,
+              "NMI": [
+                2233,
+                2233
+              ],
+              "saved": 0,
+              "calls": {}
+            },
+            {
+              "phase": "resume",
+              "age": 0,
+              "Main": 35258,
+              "NMI": [
+                5537,
+                5461
+              ],
+              "saved": 76,
+              "calls": {
+                "guard": 1,
+                "mixed": 1
+              }
+            },
+            {
+              "phase": "release",
+              "age": 0,
+              "Main": 35214,
+              "NMI": [
+                3723,
+                3647
+              ],
+              "saved": 76,
+              "calls": {
+                "guard": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "release",
+              "age": 1,
+              "Main": 35219,
+              "NMI": [
+                3781,
+                3705
+              ],
+              "saved": 76,
+              "calls": {
+                "guard": 1,
+                "NativeFlush": 1
+              }
+            }
+          ]
+        },
+        {
+          "name": "PRINCE PERSIA",
+          "updates": 14,
+          "samples": [
+            {
+              "phase": "idle",
+              "age": 0,
+              "Main": 31634,
+              "NMI": [
+                4172,
+                4096
+              ],
+              "saved": 76,
+              "calls": {
+                "guard": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "idle",
+              "age": 1,
+              "Main": 30646,
+              "NMI": [
+                3400,
+                3324
+              ],
+              "saved": 76,
+              "calls": {
+                "guard": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "Right",
+              "age": 0,
+              "Main": 41536,
+              "NMI": [
+                4516,
+                4440
+              ],
+              "saved": 76,
+              "calls": {
+                "guard": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "Right",
+              "age": 1,
+              "Main": 37095,
+              "NMI": [
+                3400,
+                3324
+              ],
+              "saved": 76,
+              "calls": {
+                "guard": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "fireball",
+              "age": 0,
+              "Main": 31319,
+              "NMI": [
+                5012,
+                5052
+              ],
+              "saved": -40,
+              "calls": {
+                "guard": 1,
+                "SFX": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "coin",
+              "age": 0,
+              "Main": 30943,
+              "NMI": [
+                4339,
+                4379
+              ],
+              "saved": -40,
+              "calls": {
+                "guard": 1,
+                "SFX": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "brick",
+              "age": 0,
+              "Main": 38576,
+              "NMI": [
+                5449,
+                5432
+              ],
+              "saved": 17,
+              "calls": {
+                "guard": 1,
+                "SFX": 1,
+                "mixed": 1
+              }
+            },
+            {
+              "phase": "held_effects",
+              "age": 0,
+              "Main": 36968,
+              "NMI": [
+                4722,
+                4697
+              ],
+              "saved": 25,
+              "calls": {
+                "guard": 1,
+                "SFX": 1,
+                "mixed": 1
+              }
+            },
+            {
+              "phase": "held_effects",
+              "age": 1,
+              "Main": 31078,
+              "NMI": [
+                5151,
+                5135
+              ],
+              "saved": 16,
+              "calls": {
+                "guard": 1,
+                "SFX": 1,
+                "mixed": 1
+              }
+            },
+            {
+              "phase": "held_effects",
+              "age": 2,
+              "Main": 30640,
+              "NMI": [
+                4458,
+                4434
+              ],
+              "saved": 24,
+              "calls": {
+                "guard": 1,
+                "SFX": 1,
+                "mixed": 1
+              }
+            },
+            {
+              "phase": "pause",
+              "age": 0,
+              "Main": 1485,
+              "NMI": [
+                2233,
+                2233
+              ],
+              "saved": 0,
+              "calls": {}
+            },
+            {
+              "phase": "resume",
+              "age": 0,
+              "Main": 38562,
+              "NMI": [
+                5537,
+                5461
+              ],
+              "saved": 76,
+              "calls": {
+                "guard": 1,
+                "mixed": 1
+              }
+            },
+            {
+              "phase": "release",
+              "age": 0,
+              "Main": 36970,
+              "NMI": [
+                3723,
+                3647
+              ],
+              "saved": 76,
+              "calls": {
+                "guard": 1,
+                "NativeFlush": 1
+              }
+            },
+            {
+              "phase": "release",
+              "age": 1,
+              "Main": 31079,
+              "NMI": [
+                3781,
+                3705
+              ],
+              "saved": 76,
+              "calls": {
+                "guard": 1,
+                "NativeFlush": 1
+              }
+            }
+          ]
+        }
+      ],
+      "paired_Main": 266,
+      "separate_cold_menu_Start_images": 38,
+      "minimum_reached_SP": 174,
+      "all0140_017A_and_true_live_stack_exact": true,
+      "complete_private_RAM_no_footer_masks": true,
+      "AXYP_PC_SP_maps_ordered_IO_PPU_OAM_and_private_writes_exact": true
+    },
+    "sound": {
+      "passed": true,
+      "rows": [],
+      "paired_Main": 0,
+      "separate_cold_menu_Start_images": 0,
+      "sound": [
+        {
+          "hero": 0,
+          "SFX_cues": 9,
+          "music_cues": 1,
+          "ticks": 2,
+          "cycle_saving_histogram": {
+            "0": 20
+          }
+        },
+        {
+          "hero": 1,
+          "SFX_cues": 9,
+          "music_cues": 1,
+          "ticks": 2,
+          "cycle_saving_histogram": {
+            "0": 2,
+            "-40": 17,
+            "25": 1
+          }
+        },
+        {
+          "hero": 2,
+          "SFX_cues": 21,
+          "music_cues": 1,
+          "ticks": 2,
+          "cycle_saving_histogram": {
+            "76": 36,
+            "-40": 7,
+            "25": 1
+          }
+        },
+        {
+          "hero": 3,
+          "SFX_cues": 21,
+          "music_cues": 1,
+          "ticks": 2,
+          "cycle_saving_histogram": {
+            "76": 36,
+            "-40": 7,
+            "25": 1
+          }
+        },
+        {
+          "hero": 4,
+          "SFX_cues": 18,
+          "music_cues": 1,
+          "ticks": 2,
+          "cycle_saving_histogram": {
+            "76": 26,
+            "-40": 11,
+            "25": 1
+          }
+        },
+        {
+          "hero": 5,
+          "SFX_cues": 13,
+          "music_cues": 1,
+          "ticks": 2,
+          "cycle_saving_histogram": {
+            "76": 20,
+            "-40": 7,
+            "25": 1
+          }
+        },
+        {
+          "hero": 6,
+          "SFX_cues": 13,
+          "music_cues": 1,
+          "ticks": 2,
+          "cycle_saving_histogram": {
+            "76": 20,
+            "-40": 7,
+            "25": 1
+          }
+        },
+        {
+          "hero": 7,
+          "SFX_cues": 11,
+          "music_cues": 1,
+          "ticks": 2,
+          "cycle_saving_histogram": {
+            "76": 16,
+            "-40": 7,
+            "25": 1
+          }
+        },
+        {
+          "hero": 8,
+          "SFX_cues": 11,
+          "music_cues": 1,
+          "ticks": 2,
+          "cycle_saving_histogram": {
+            "76": 16,
+            "-40": 7,
+            "25": 1
+          }
+        },
+        {
+          "hero": 9,
+          "SFX_cues": 12,
+          "music_cues": 1,
+          "ticks": 2,
+          "cycle_saving_histogram": {
+            "76": 18,
+            "-40": 7,
+            "25": 1
+          }
+        },
+        {
+          "hero": 10,
+          "SFX_cues": 10,
+          "music_cues": 1,
+          "ticks": 2,
+          "cycle_saving_histogram": {
+            "76": 14,
+            "-40": 7,
+            "25": 1
+          }
+        },
+        {
+          "hero": 11,
+          "SFX_cues": 11,
+          "music_cues": 1,
+          "ticks": 2,
+          "cycle_saving_histogram": {
+            "76": 16,
+            "-40": 7,
+            "25": 1
+          }
+        },
+        {
+          "hero": 12,
+          "SFX_cues": 10,
+          "music_cues": 1,
+          "ticks": 2,
+          "cycle_saving_histogram": {
+            "76": 14,
+            "-40": 7,
+            "25": 1
+          }
+        },
+        {
+          "hero": 13,
+          "SFX_cues": 9,
+          "music_cues": 1,
+          "ticks": 2,
+          "cycle_saving_histogram": {
+            "76": 2,
+            "-40": 17,
+            "25": 1
+          }
+        },
+        {
+          "hero": 14,
+          "SFX_cues": 9,
+          "music_cues": 1,
+          "ticks": 2,
+          "cycle_saving_histogram": {
+            "76": 2,
+            "-40": 17,
+            "25": 1
+          }
+        },
+        {
+          "hero": 15,
+          "SFX_cues": 9,
+          "music_cues": 1,
+          "ticks": 2,
+          "cycle_saving_histogram": {
+            "76": 2,
+            "-40": 17,
+            "25": 1
+          }
+        },
+        {
+          "hero": 16,
+          "SFX_cues": 9,
+          "music_cues": 1,
+          "ticks": 2,
+          "cycle_saving_histogram": {
+            "76": 2,
+            "-40": 17,
+            "25": 1
+          }
+        },
+        {
+          "hero": 17,
+          "SFX_cues": 24,
+          "music_cues": 1,
+          "ticks": 2,
+          "cycle_saving_histogram": {
+            "76": 42,
+            "-40": 7,
+            "25": 1
+          }
+        },
+        {
+          "hero": 18,
+          "SFX_cues": 24,
+          "music_cues": 1,
+          "ticks": 2,
+          "cycle_saving_histogram": {
+            "76": 42,
+            "-40": 7,
+            "25": 1
+          }
+        },
+        {
+          "hero": 19,
+          "SFX_cues": 15,
+          "music_cues": 1,
+          "ticks": 2,
+          "cycle_saving_histogram": {
+            "76": 16,
+            "-40": 15,
+            "25": 1
+          }
+        },
+        {
+          "hero": 20,
+          "SFX_cues": 14,
+          "music_cues": 1,
+          "ticks": 2,
+          "cycle_saving_histogram": {
+            "76": 12,
+            "-40": 17,
+            "25": 1
+          }
+        },
+        {
+          "hero": 21,
+          "SFX_cues": 9,
+          "music_cues": 1,
+          "ticks": 2,
+          "cycle_saving_histogram": {
+            "76": 2,
+            "-40": 17,
+            "25": 1
+          }
+        },
+        {
+          "hero": 22,
+          "SFX_cues": 9,
+          "music_cues": 1,
+          "ticks": 2,
+          "cycle_saving_histogram": {
+            "76": 2,
+            "-40": 17,
+            "25": 1
+          }
+        },
+        {
+          "hero": 23,
+          "SFX_cues": 9,
+          "music_cues": 1,
+          "ticks": 2,
+          "cycle_saving_histogram": {
+            "76": 2,
+            "-40": 17,
+            "25": 1
+          }
+        },
+        {
+          "hero": 24,
+          "SFX_cues": 9,
+          "music_cues": 1,
+          "ticks": 2,
+          "cycle_saving_histogram": {
+            "76": 2,
+            "-40": 17,
+            "25": 1
+          }
+        },
+        {
+          "hero": 25,
+          "SFX_cues": 9,
+          "music_cues": 1,
+          "ticks": 2,
+          "cycle_saving_histogram": {
+            "76": 2,
+            "-40": 17,
+            "25": 1
+          }
+        },
+        {
+          "hero": 26,
+          "SFX_cues": 9,
+          "music_cues": 1,
+          "ticks": 2,
+          "cycle_saving_histogram": {
+            "76": 2,
+            "-40": 17,
+            "25": 1
+          }
+        },
+        {
+          "hero": 27,
+          "SFX_cues": 9,
+          "music_cues": 1,
+          "ticks": 2,
+          "cycle_saving_histogram": {
+            "76": 2,
+            "-40": 17,
+            "25": 1
+          }
+        },
+        {
+          "hero": 28,
+          "SFX_cues": 9,
+          "music_cues": 1,
+          "ticks": 2,
+          "cycle_saving_histogram": {
+            "76": 2,
+            "-40": 17,
+            "25": 1
+          }
+        },
+        {
+          "hero": 29,
+          "SFX_cues": 8,
+          "music_cues": 1,
+          "ticks": 2,
+          "cycle_saving_histogram": {
+            "76": 2,
+            "-40": 15,
+            "25": 1
+          }
+        },
+        {
+          "hero": 30,
+          "SFX_cues": 8,
+          "music_cues": 1,
+          "ticks": 2,
+          "cycle_saving_histogram": {
+            "76": 2,
+            "-40": 15,
+            "25": 1
+          }
+        },
+        {
+          "hero": 31,
+          "SFX_cues": 8,
+          "music_cues": 1,
+          "ticks": 2,
+          "cycle_saving_histogram": {
+            "76": 2,
+            "-40": 15,
+            "25": 1
+          }
+        },
+        {
+          "hero": 32,
+          "SFX_cues": 8,
+          "music_cues": 1,
+          "ticks": 2,
+          "cycle_saving_histogram": {
+            "76": 2,
+            "-40": 15,
+            "25": 1
+          }
+        },
+        {
+          "hero": 33,
+          "SFX_cues": 9,
+          "music_cues": 1,
+          "ticks": 2,
+          "cycle_saving_histogram": {
+            "76": 2,
+            "-40": 17,
+            "25": 1
+          }
+        },
+        {
+          "hero": 34,
+          "SFX_cues": 9,
+          "music_cues": 1,
+          "ticks": 2,
+          "cycle_saving_histogram": {
+            "76": 2,
+            "-40": 17,
+            "25": 1
+          }
+        },
+        {
+          "hero": 35,
+          "SFX_cues": 9,
+          "music_cues": 1,
+          "ticks": 2,
+          "cycle_saving_histogram": {
+            "76": 2,
+            "-40": 17,
+            "25": 1
+          }
+        },
+        {
+          "hero": 36,
+          "SFX_cues": 9,
+          "music_cues": 1,
+          "ticks": 2,
+          "cycle_saving_histogram": {
+            "76": 2,
+            "-40": 17,
+            "25": 1
+          }
+        }
+      ],
+      "minimum_reached_SP": 175,
+      "all0140_017A_and_true_live_stack_exact": true,
+      "complete_private_RAM_no_footer_masks": true,
+      "AXYP_PC_SP_maps_ordered_IO_PPU_OAM_and_private_writes_exact": true,
+      "SoundTest_scope": "Every source-table SFX cue for37 heroes; music cue0 only; two ticks then stop/reset. Not every music track, sustained SFX lifetime or native audio output."
+    },
+    "interrupts": {
+      "passed": true,
+      "independent_Owner8_NMI": {
+        "passed": true,
+        "parent_SHA256": "d553bc2e838f9fd86cf50fdc1d17ca6444d3925660260a8afc0cd8aa70e34992",
+        "candidate_SHA256": "c54ba09457b398056f353411fbb06db8ec4a50f4fe846b7d0f41ec58a24c4935",
+        "real_cold_Bass_normal_ready_seed": true,
+        "cut": [
+          157,
+          42387
+        ],
+        "before_NMI_owner": 0,
+        "normal_NMI_restores_foreground": true,
+        "post_NMI_owner": 8,
+        "rows": [
+          {
+            "regs": [
+              4,
+              15,
+              3,
+              121,
+              224,
+              23296
+            ],
+            "post_NMI": {
+              "owner": 8,
+              "mask": 8,
+              "NmiDisable": 255
+            },
+            "APU": "000000007908fd008100fd0000000000",
+            "ApuLast": "000000007908fd0081fffd0000ff0000",
+            "APU_write_count": 17
+          },
+          {
+            "regs": [
+              4,
+              15,
+              3,
+              121,
+              224,
+              23296
+            ],
+            "post_NMI": {
+              "owner": 8,
+              "mask": 8,
+              "NmiDisable": 255
+            },
+            "APU": "000000007908fd008100fd0000000000",
+            "ApuLast": "000000007908fd0081fffd0000ff0000",
+            "APU_write_count": 17
+          }
+        ],
+        "differences": [],
+        "exact_complete_public_state_IO": true,
+        "source_CPU_only": true,
+        "ROM_copies": 0,
+        "Mesen": false,
+        "output_files": 0,
+        "scope": "Standalone public mixed-entry normal-NMI stress; no observed foreground gameplay or nested-overrun timing claim.",
+        "source_SHA256": {
+          "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/check_shared_mix_owner_interleave_1202.py": "b593b6da694a30eb7029082fef50424cd04122cb9240dbdd06a50a6ac976e62e",
+          "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/compose_shared_empty_sfx_mix_1202.py": "4c165b659e9195a7da27b62e2f38153360ed25dd43ce8143f4525576c9802310",
+          "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/check_shared_callback_joint_1130.py": "a20f0ba4ab8a1a8b395fbc077591e96142597a3f2131b68999cce4e261c6fd91",
+          "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/check_shared_header_pair_1130.py": "d4462a3e3b5210ce18bb7c3ea3b2a29b26cfd88fb4c4519a20a1724d05973278",
+          "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/profile_current_cpu_pages_1130.py": "2d39d18631471696fa7cdd6472ac4aaf94e82af9ebddc4cf77f8d1356c03a963",
+          "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/check_hogan_current_bounded_v1.py": "3e74e69f50c19e07ba022861c0b0ecb2c590b470c6677f07f172a0ee4ceb2422",
+          "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/check_ff_white_mushroom_current_1110.py": "c6c3a7dca9cea3bf4577d5038f74a22261be8989edc1ad87ddd8590d0e581de0",
+          "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/profile_sonic_empty_cpu_1110.py": "a20b2704fb44e4a1c15edb0a61a25c887cd21cbee4bdb00448dc366e870b9118"
+        }
+      },
+      "public_mixed_callback_NMI": {
+        "passed": true,
+        "retained_instruction_cuts": 215,
+        "vectors": {
+          "normal": 215,
+          "lag": 215
+        },
+        "minimum_ISR_SP": 193,
+        "all28_volatile_Owner_loads_retained": true,
+        "deleted_only_eight_LDAChanged_AND0_BNE_triplets": true,
+        "semantic_cut_map_SHA256": "057e0168ab7d0a6768cc3dad4c0dcbd94b5480ad61f875286e6a78b95728ffb9",
+        "explicit_A593_NMI_returns_Owner8": true,
+        "all_native_RAM_0100_017A_private_RAM_live_stack_and_ordered_IO_exact": true,
+        "scope": "Public9D:A58E far callback on genuine Bass audio state with directed valid shared noise; normal+lag NMI at every reached retained mixer instruction, then exact public return. No nonreentrancy exclusion."
+      },
+      "IRQ_source_SHA256": "8af1e8156ac2ae750a69466fd0437f18d089645a0df552b01f02345b8a3e55b9",
+      "IRQ_reads": [
+        3,
+        311,
+        312,
+        20996
+      ],
+      "IRQ_writes": [
+        311,
+        8197,
+        8198,
+        20776
+      ],
+      "audio_rows": [
+        {
+          "name": "HULK HOGAN",
+          "control": "quiet",
+          "cuts": 17,
+          "old_hardware_phases": 6
+        },
+        {
+          "name": "HULK HOGAN",
+          "control": "noise",
+          "cuts": 224,
+          "old_hardware_phases": 9
+        },
+        {
+          "name": "HULK HOGAN",
+          "control": "pause1",
+          "cuts": 15,
+          "old_hardware_phases": 9
+        },
+        {
+          "name": "SAMUS ARAN",
+          "control": "noise",
+          "cuts": 229,
+          "old_hardware_phases": 7
+        },
+        {
+          "name": "ROGUE DAWN",
+          "control": "noise",
+          "cuts": 228,
+          "old_hardware_phases": 7
+        }
+      ],
+      "foreground": [
+        {
+          "name": "HULK HOGAN",
+          "cut": "deepest",
+          "PC": [
+            224,
+            43318
+          ],
+          "SP": 197,
+          "NmiDisable": 255
+        },
+        {
+          "name": "HULK HOGAN",
+          "cut": "('pendingA', 141)",
+          "PC": [
+            -1,
+            358
+          ],
+          "SP": 215,
+          "NmiDisable": 255
+        },
+        {
+          "name": "HULK HOGAN",
+          "cut": "('pendingC', 141, False, True)",
+          "PC": [
+            224,
+            43395
+          ],
+          "SP": 199,
+          "NmiDisable": 255
+        },
+        {
+          "name": "HULK HOGAN",
+          "cut": "('pendingC', 141, True, False)",
+          "PC": [
+            224,
+            47433
+          ],
+          "SP": 205,
+          "NmiDisable": 255
+        },
+        {
+          "name": "HULK HOGAN",
+          "cut": "('pendingC', 169, True, True)",
+          "PC": [
+            188,
+            46961
+          ],
+          "SP": 225,
+          "NmiDisable": 255
+        },
+        {
+          "name": "HULK HOGAN",
+          "cut": "('pendingC', 141, True, True)",
+          "PC": [
+            254,
+            32965
+          ],
+          "SP": 223,
+          "NmiDisable": 255
+        },
+        {
+          "name": "HULK HOGAN",
+          "cut": "public0",
+          "PC": [
+            191,
+            46128
+          ],
+          "SP": 247,
+          "NmiDisable": 0
+        },
+        {
+          "name": "BASS",
+          "cut": "deepest",
+          "PC": [
+            154,
+            45180
+          ],
+          "SP": 220,
+          "NmiDisable": 255
+        },
+        {
+          "name": "BASS",
+          "cut": "('pendingA', 141)",
+          "PC": [
+            -1,
+            358
+          ],
+          "SP": 222,
+          "NmiDisable": 255
+        },
+        {
+          "name": "BASS",
+          "cut": "('pendingC', 169, True, True)",
+          "PC": [
+            188,
+            46961
+          ],
+          "SP": 227,
+          "NmiDisable": 255
+        },
+        {
+          "name": "BASS",
+          "cut": "('pendingC', 141, True, True)",
+          "PC": [
+            254,
+            32965
+          ],
+          "SP": 225,
+          "NmiDisable": 255
+        },
+        {
+          "name": "BASS",
+          "cut": "public0",
+          "PC": [
+            191,
+            46128
+          ],
+          "SP": 247,
+          "NmiDisable": 0
+        },
+        {
+          "name": "SAMUS ARAN",
+          "cut": "deepest",
+          "PC": [
+            254,
+            38288
+          ],
+          "SP": 218,
+          "NmiDisable": 255
+        },
+        {
+          "name": "SAMUS ARAN",
+          "cut": "('pendingA', 141)",
+          "PC": [
+            -1,
+            358
+          ],
+          "SP": 222,
+          "NmiDisable": 255
+        },
+        {
+          "name": "SAMUS ARAN",
+          "cut": "public0",
+          "PC": [
+            191,
+            46128
+          ],
+          "SP": 247,
+          "NmiDisable": 0
+        },
+        {
+          "name": "SONIC",
+          "cut": "deepest",
+          "PC": [
+            3,
+            48324
+          ],
+          "SP": 202,
+          "NmiDisable": 255
+        },
+        {
+          "name": "SONIC",
+          "cut": "('pendingA', 141)",
+          "PC": [
+            -1,
+            358
+          ],
+          "SP": 208,
+          "NmiDisable": 255
+        },
+        {
+          "name": "SONIC",
+          "cut": "('pendingC', 142, False, False)",
+          "PC": [
+            193,
+            44844
+          ],
+          "SP": 207,
+          "NmiDisable": 255
+        },
+        {
+          "name": "SONIC",
+          "cut": "('pendingC', 141, False, False)",
+          "PC": [
+            213,
+            43237
+          ],
+          "SP": 205,
+          "NmiDisable": 255
+        },
+        {
+          "name": "SONIC",
+          "cut": "('pendingC', 76, False, False)",
+          "PC": [
+            213,
+            45191
+          ],
+          "SP": 205,
+          "NmiDisable": 255
+        },
+        {
+          "name": "SONIC",
+          "cut": "('pendingC', 169, True, False)",
+          "PC": [
+            188,
+            46961
+          ],
+          "SP": 227,
+          "NmiDisable": 255
+        },
+        {
+          "name": "SONIC",
+          "cut": "('pendingC', 141, True, False)",
+          "PC": [
+            188,
+            46963
+          ],
+          "SP": 227,
+          "NmiDisable": 255
+        },
+        {
+          "name": "SONIC",
+          "cut": "('pendingC', 141, False, True)",
+          "PC": [
+            254,
+            32965
+          ],
+          "SP": 225,
+          "NmiDisable": 255
+        },
+        {
+          "name": "SONIC",
+          "cut": "public0",
+          "PC": [
+            191,
+            46128
+          ],
+          "SP": 247,
+          "NmiDisable": 0
+        },
+        {
+          "name": "FF FIGHTER",
+          "cut": "deepest",
+          "PC": [
+            132,
+            42426
+          ],
+          "SP": 205,
+          "NmiDisable": 255
+        },
+        {
+          "name": "FF FIGHTER",
+          "cut": "('pendingA', 141)",
+          "PC": [
+            -1,
+            358
+          ],
+          "SP": 207,
+          "NmiDisable": 255
+        },
+        {
+          "name": "FF FIGHTER",
+          "cut": "('pendingC', 141, False, True)",
+          "PC": [
+            190,
+            43585
+          ],
+          "SP": 215,
+          "NmiDisable": 255
+        },
+        {
+          "name": "FF FIGHTER",
+          "cut": "('pendingC', 141, True, False)",
+          "PC": [
+            190,
+            49144
+          ],
+          "SP": 216,
+          "NmiDisable": 255
+        },
+        {
+          "name": "FF FIGHTER",
+          "cut": "('pendingC', 169, True, True)",
+          "PC": [
+            188,
+            46961
+          ],
+          "SP": 225,
+          "NmiDisable": 255
+        },
+        {
+          "name": "FF FIGHTER",
+          "cut": "('pendingC', 141, True, True)",
+          "PC": [
+            254,
+            32965
+          ],
+          "SP": 223,
+          "NmiDisable": 255
+        },
+        {
+          "name": "FF FIGHTER",
+          "cut": "public0",
+          "PC": [
+            191,
+            46128
+          ],
+          "SP": 247,
+          "NmiDisable": 0
+        }
+      ],
+      "vectors": {
+        "IRQ": 713,
+        "foreground_nmi": 31,
+        "foreground_irq": 31
+      },
+      "minimum_observed_source_SP": 174,
+      "all0140_017A_and_true_live_stack_exact": true,
+      "all33_SMC_exact": true,
+      "all_private_RAM_and_ordered_IO_exact": true,
+      "footer_masks": 0,
+      "scope": "IRQ at every reached changed-code instruction in five genuine audio contexts; old cuts match exact ordered hardware prefix/maps/PPU phase. Normal/lag NMI and IRQ at genuine deepest/pending-map/normal-admission foreground cuts, with whole NMI or Main return. No arbitrary NMI reentry into a running NMI."
+    }
+  },
+  "footer_masks_used": 0,
+  "strict_unsupported_and_KIL_trap": true,
+  "active_effect_maximum_helper_extra_cycles": 48,
+  "conservative_complete_callback_extra_cycles": 50,
+  "conservative_bound": "Maximum helper48 plus observed arbitrary-mixer page-crossing extra2; complete Finish matrix measured maximum48.",
+  "typed_guard": "Existing GuestAudioFinish call only; public SFX entry unchanged; explicit mode0 slow path retained.",
+  "staged_receipt": "Single aggregate accumulated only with exact parent/candidate/checker/composer/dependency bytes; every stage independently bounded; no AST-only reuse."
+}
