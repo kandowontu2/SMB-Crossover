@@ -1,0 +1,412 @@
+{
+  "passed": true,
+  "Mesen": true,
+  "source_CPU_only": false,
+  "candidate_installed": false,
+  "scope": "Regression harness qualification only. Installed d553 full-route baselines for both Sonic forms and nine Mario SFX cues passed; 422-cue groups and candidate1621 route controllers are compiled only. No native1621, all-422 playback or universal lag claim.",
+  "epoch_controller_compile": {
+    "passed": true,
+    "source_compile_only": true,
+    "Mesen": false,
+    "outputs": 0,
+    "adapter_SHA256": "ce7e9ae730e04e43683de5ba48eebc2dfe6ae10a37a070a96cd53fc1df83f03e",
+    "baseline_controllers_byte_exact": true,
+    "original_assertions_inputs_and_body_unchanged": true,
+    "controllers": [
+      {
+        "ROM": "d553bc2e838f9fd86cf50fdc1d17ca6444d3925660260a8afc0cd8aa70e34992",
+        "form": "sonic",
+        "route": "smoke",
+        "script_SHA256": "aa81424a3cb591a2265891e9aae0416fff42069e6ce50168862e669fc732abe4",
+        "bytes": 13909
+      },
+      {
+        "ROM": "162150086b92963695fcf40a9b39791d1eaf5744d7d7f0f73c205092086c5216",
+        "form": "sonic",
+        "route": "smoke",
+        "script_SHA256": "ea5c9d1e83ecb2d1a705dd54f6fd71335d87c88faf66076003d6a45c94c0f4b6",
+        "bytes": 13909
+      },
+      {
+        "ROM": "d553bc2e838f9fd86cf50fdc1d17ca6444d3925660260a8afc0cd8aa70e34992",
+        "form": "super",
+        "route": "smoke",
+        "script_SHA256": "0676ec812a9b5cfd3c9023774be21261462847026f38b23ee69a6b5a4563bbc2",
+        "bytes": 13915
+      },
+      {
+        "ROM": "162150086b92963695fcf40a9b39791d1eaf5744d7d7f0f73c205092086c5216",
+        "form": "super",
+        "route": "smoke",
+        "script_SHA256": "e4536518fd8af6e4254e617c880751b045e3da38ea69c7564017a40ebe8ebbc6",
+        "bytes": 13915
+      },
+      {
+        "ROM": "d553bc2e838f9fd86cf50fdc1d17ca6444d3925660260a8afc0cd8aa70e34992",
+        "form": "sonic",
+        "route": "full",
+        "script_SHA256": "251e539b12fd02891f040343fb267e6b4b430ad1f610db65205b5de516d2648a",
+        "bytes": 20777
+      },
+      {
+        "ROM": "162150086b92963695fcf40a9b39791d1eaf5744d7d7f0f73c205092086c5216",
+        "form": "sonic",
+        "route": "full",
+        "script_SHA256": "ab5c84f6218a179049b34188b64332b6380fa4c8ca181cfe69936318b095c8e1",
+        "bytes": 20777
+      },
+      {
+        "ROM": "d553bc2e838f9fd86cf50fdc1d17ca6444d3925660260a8afc0cd8aa70e34992",
+        "form": "super",
+        "route": "full",
+        "script_SHA256": "593841d486dffa9e44aa50af058bf401cc5b576c8dbf8354ed5ad7c0302ef9ad",
+        "bytes": 20783
+      },
+      {
+        "ROM": "162150086b92963695fcf40a9b39791d1eaf5744d7d7f0f73c205092086c5216",
+        "form": "super",
+        "route": "full",
+        "script_SHA256": "36ba2223e9e304998f4fa5aafce8ebc4b82daaafa1a7dd266c1516757ab0d949",
+        "bytes": 20783
+      }
+    ],
+    "body_SHA256": {
+      "smoke": "80a278b2288f5a089f94d5ff193823a754384c1cfe015921f8fb983cc1184389",
+      "full": "d08553aa0eec7c6c676c76d0df74a433ca14c124e6157b1c4a2ae62d8fea2dc4"
+    }
+  },
+  "sfx_controller_compile": {
+    "passed": true,
+    "source_compile_only": true,
+    "Mesen": false,
+    "ROM": "d553bc2e838f9fd86cf50fdc1d17ca6444d3925660260a8afc0cd8aa70e34992",
+    "adapter_SHA256": "d6cf61dd58ec3692710c9bdde4801727058ffcc3f88b3fb23cc245dc7038bf93",
+    "records": [
+      {
+        "first": 0,
+        "count": 9,
+        "cues": 126,
+        "script_SHA256": "5be39632ed62fa045bc7912505e7a44340f83026ce9b6381b894e45213a947dc"
+      },
+      {
+        "first": 9,
+        "count": 9,
+        "cues": 103,
+        "script_SHA256": "c28da5d1eb74f2e47e3d9c6082025862c12261e56e7e955ef102352b16054b9a"
+      },
+      {
+        "first": 18,
+        "count": 9,
+        "cues": 107,
+        "script_SHA256": "0ea5a2b9b96843b019e9676c1225ab8758877519f319123d1e926a3e226b5004"
+      },
+      {
+        "first": 27,
+        "count": 10,
+        "cues": 86,
+        "script_SHA256": "0bff4d64fa26bb4c387528e7c3826afda4f5b25a9bfeb8f8e75652945e4a0587"
+      }
+    ],
+    "outputs": 0
+  },
+  "full_route_baselines": [
+    {
+      "form": "sonic",
+      "ROM": "d553bc2e838f9fd86cf50fdc1d17ca6444d3925660260a8afc0cd8aa70e34992",
+      "receipt_SHA256": "c5a3b5dd681c6c2546f9efd62888809e27b66f5f425ca0a446f323feb3d36171",
+      "script_SHA256": "251e539b12fd02891f040343fb267e6b4b430ad1f610db65205b5de516d2648a",
+      "passed": true,
+      "Main": 3286,
+      "physical_frames": 4938,
+      "native_spin_defeats": 4,
+      "grounded_1_2_returns": 25,
+      "terminal": {
+        "alternate": 3,
+        "area": 0,
+        "area_type": 2,
+        "camera": 0,
+        "charge": 0,
+        "cue": 0,
+        "engine": 8,
+        "flags": 128,
+        "foot": 53312,
+        "frame": 4938,
+        "frame_status": 0,
+        "height": 32,
+        "hurt": 0,
+        "input": 0,
+        "level": 1,
+        "lives": 2,
+        "mode": 1,
+        "motor": 1786,
+        "native_state": 0,
+        "previous_pad": 0,
+        "ready": 1,
+        "selected": 43,
+        "source_flags": 128,
+        "source_tick": 250,
+        "state": 0,
+        "status": 0,
+        "sx": 10240,
+        "sy": 45120,
+        "task": 3,
+        "vx": 0,
+        "vy": 0,
+        "width": 24,
+        "world": 0,
+        "x": 40,
+        "y": 176,
+        "yhigh": 1
+      }
+    },
+    {
+      "form": "super",
+      "ROM": "d553bc2e838f9fd86cf50fdc1d17ca6444d3925660260a8afc0cd8aa70e34992",
+      "receipt_SHA256": "3bb46f63ef1e9334634c4920350fb9aaac5daec8df3160cb48d9448cfd33ddff",
+      "script_SHA256": "593841d486dffa9e44aa50af058bf401cc5b576c8dbf8354ed5ad7c0302ef9ad",
+      "passed": true,
+      "Main": 3307,
+      "physical_frames": 4958,
+      "native_spin_defeats": 4,
+      "grounded_1_2_returns": 25,
+      "terminal": {
+        "alternate": 4,
+        "area": 0,
+        "area_type": 2,
+        "camera": 0,
+        "charge": 0,
+        "cue": 0,
+        "engine": 8,
+        "flags": 128,
+        "foot": 53312,
+        "frame": 4958,
+        "frame_status": 0,
+        "height": 32,
+        "hurt": 0,
+        "input": 0,
+        "level": 1,
+        "lives": 2,
+        "mode": 1,
+        "motor": 1786,
+        "native_state": 0,
+        "previous_pad": 0,
+        "ready": 1,
+        "selected": 43,
+        "source_flags": 128,
+        "source_tick": 250,
+        "state": 0,
+        "status": 0,
+        "sx": 10240,
+        "sy": 45120,
+        "task": 3,
+        "vx": 0,
+        "vy": 0,
+        "width": 24,
+        "world": 0,
+        "x": 40,
+        "y": 176,
+        "yhigh": 1
+      }
+    }
+  ],
+  "sfx_pilot": {
+    "version": "baseline",
+    "ROM": "d553bc2e838f9fd86cf50fdc1d17ca6444d3925660260a8afc0cd8aa70e34992",
+    "first": 0,
+    "count": 1,
+    "adapter_SHA256": "d6cf61dd58ec3692710c9bdde4801727058ffcc3f88b3fb23cc245dc7038bf93",
+    "script_SHA256": "02dfc223056dbba7ea7107f010ebfe05abcdf91f2a03bb8307072bd6dc6774f4",
+    "receipt_SHA256": "c7da4967687a0b82b4703f14e9be3beb5a65cb204195e9a6321b2304857e9a92",
+    "receipt": {
+      "ROM_SHA256": "d553bc2e838f9fd86cf50fdc1d17ca6444d3925660260a8afc0cd8aa70e34992",
+      "captures": 0,
+      "characters": 1,
+      "controller_only": true,
+      "cues": 9,
+      "files_written": 0,
+      "first": 0,
+      "passed": true,
+      "physical_frames": 1158,
+      "reason": "SFX batch completed",
+      "results": [
+        {
+          "APU_trace": 2904910966,
+          "APU_writes": 480,
+          "IRQ_calls": 0,
+          "character": "MARIO",
+          "index": 0,
+          "kind": 1,
+          "max_NMI_cycles": 3425,
+          "nmis": 93,
+          "pixel_hash": 2710602181,
+          "static_checks": 3,
+          "ticks": 93,
+          "value": 128,
+          "visible_scroll_writes": 0
+        },
+        {
+          "APU_trace": 3439026517,
+          "APU_writes": 476,
+          "IRQ_calls": 0,
+          "character": "MARIO",
+          "index": 1,
+          "kind": 7,
+          "max_NMI_cycles": 3469,
+          "nmis": 93,
+          "pixel_hash": 876784581,
+          "static_checks": 3,
+          "ticks": 93,
+          "value": 1,
+          "visible_scroll_writes": 0
+        },
+        {
+          "APU_trace": 3878011698,
+          "APU_writes": 490,
+          "IRQ_calls": 0,
+          "character": "MARIO",
+          "index": 2,
+          "kind": 1,
+          "max_NMI_cycles": 3437,
+          "nmis": 93,
+          "pixel_hash": 1938779589,
+          "static_checks": 3,
+          "ticks": 93,
+          "value": 8,
+          "visible_scroll_writes": 0
+        },
+        {
+          "APU_trace": 3834440798,
+          "APU_writes": 496,
+          "IRQ_calls": 0,
+          "character": "MARIO",
+          "index": 3,
+          "kind": 1,
+          "max_NMI_cycles": 3392,
+          "nmis": 93,
+          "pixel_hash": 2211299781,
+          "static_checks": 3,
+          "ticks": 93,
+          "value": 16,
+          "visible_scroll_writes": 0
+        },
+        {
+          "APU_trace": 898256064,
+          "APU_writes": 477,
+          "IRQ_calls": 0,
+          "character": "MARIO",
+          "index": 4,
+          "kind": 1,
+          "max_NMI_cycles": 3434,
+          "nmis": 93,
+          "pixel_hash": 2364713413,
+          "static_checks": 3,
+          "ticks": 93,
+          "value": 2,
+          "visible_scroll_writes": 0
+        },
+        {
+          "APU_trace": 2652407315,
+          "APU_writes": 519,
+          "IRQ_calls": 0,
+          "character": "MARIO",
+          "index": 5,
+          "kind": 3,
+          "max_NMI_cycles": 3352,
+          "nmis": 93,
+          "pixel_hash": 977190853,
+          "static_checks": 3,
+          "ticks": 93,
+          "value": 1,
+          "visible_scroll_writes": 0
+        },
+        {
+          "APU_trace": 1608074200,
+          "APU_writes": 477,
+          "IRQ_calls": 0,
+          "character": "MARIO",
+          "index": 6,
+          "kind": 2,
+          "max_NMI_cycles": 3428,
+          "nmis": 93,
+          "pixel_hash": 2626842053,
+          "static_checks": 3,
+          "ticks": 93,
+          "value": 1,
+          "visible_scroll_writes": 0
+        },
+        {
+          "APU_trace": 2588162789,
+          "APU_writes": 550,
+          "IRQ_calls": 0,
+          "character": "MARIO",
+          "index": 7,
+          "kind": 2,
+          "max_NMI_cycles": 3421,
+          "nmis": 93,
+          "pixel_hash": 2213287877,
+          "static_checks": 3,
+          "ticks": 93,
+          "value": 2,
+          "visible_scroll_writes": 0
+        },
+        {
+          "APU_trace": 3401418213,
+          "APU_writes": 496,
+          "IRQ_calls": 0,
+          "character": "MARIO",
+          "index": 8,
+          "kind": 2,
+          "max_NMI_cycles": 3505,
+          "nmis": 93,
+          "pixel_hash": 1781312453,
+          "static_checks": 3,
+          "ticks": 93,
+          "value": 64,
+          "visible_scroll_writes": 0
+        }
+      ],
+      "scope": "Audio Test menu cue dispatch, register trace, physical-NMI cadence and static pixels for exposed identities; no audibility or full-waveform claim."
+    }
+  },
+  "prototype_compile_provenance": {
+    "module": "compose_shared_sonic_epoch_exit_1202",
+    "executed_source_SHA256": "a019592b8852f00613f0bc25df63066e1594dc603b22484f7aaba344b3498b71",
+    "runtime_qualified": false,
+    "ROM": "162150086b92963695fcf40a9b39791d1eaf5744d7d7f0f73c205092086c5216"
+  },
+  "checks": [
+    {
+      "name": "Both installed Sonic full routes and original baseline controllers match byte-exact",
+      "passed": true
+    },
+    {
+      "name": "Nine Mario SFX menu cues: tick cadence, static pixels, register trace capture and stop/return controls",
+      "passed": true
+    },
+    {
+      "name": "All eight parent/candidate Sonic controllers compile with original gameplay body",
+      "passed": true
+    },
+    {
+      "name": "Four SFX batches compile for all422 exposed cues within16000-frame bounds",
+      "passed": true
+    }
+  ],
+  "storage": {
+    "captures": 0,
+    "videos": 0,
+    "extra_ROM_files": 0,
+    "emulator_slot_files": 2,
+    "receipt_files": 1
+  },
+  "bindings": {
+    "tools/audit/run_sonic_epoch_routes_1202.py": "ce7e9ae730e04e43683de5ba48eebc2dfe6ae10a37a070a96cd53fc1df83f03e",
+    "tools/audit/run_sonic_snapshot_routes_1202.py": "d420ef2bf505e4c53074e96a64456ed27ace0de628f8e11502a7420e0833755b",
+    "tools/audit/run_sfx_menu_current_1202.py": "d6cf61dd58ec3692710c9bdde4801727058ffcc3f88b3fb23cc245dc7038bf93",
+    "tools/audit/run_sound_menu_current_1130.py": "87164556dab1683eeee6f00008e1885af8bcba027c193aafd64bab0c176a992d",
+    "tools/audit/music_test_regression_native_v1.lua": "cb04b2ffc74d82667f5f3cc96978f4569448b1b6d82a0aa1244dc03508c22253",
+    "src/sound_test.s": "9ddf8dc1b1fb29cbc4a0ccf5e5643775979192b4d667e40a1cfaee1e96d5d7d3",
+    "src/sound_test_tables.inc": "14e194fb40efab9af952184d4ecebdd8eff5f81368b369e2278f60a580e60843",
+    "docs/qa/shared-ff-four-lane-current-native-1202.json": "c0f0acce25dd5d2441d0c2182475b183d15dee04a010e6b37144ab0545254f57"
+  }
+}
