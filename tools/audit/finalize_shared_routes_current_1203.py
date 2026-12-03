@@ -48,9 +48,19 @@ def merge(value, bindings):
 def checker(stage):
     source = stage['executed_checker_source']
     digest = stage['executed_checker_SHA256']
-    assert H(source.encode()) == digest
     assert digest in stage['bindings'].values(), 'Executed checker must be an exact live source binding'
     assert stage['result']['passed']
+    if H(source.encode()) == digest:
+        return {}
+    # The initial immutable frontend receipt saved read_text(), which applies
+    # universal-newline decoding to its CRLF source. Bind this one exact raw
+    # file and exact archived text; no historical code/AST substitution.
+    assert digest == 'f31627a28498e53b41663d63910255217ad44de0768874d56a85b6b85ee63de4'
+    assert H(source.encode()) == '2f0c057ce7dac16a66d4a80f5ac3c95ce7cbdeb55a374d45a10e466753e8c8f3'
+    path = ROOT / 'tools/audit/check_shared_ff_hot_draw_frontend_1203.py'
+    assert H(path.read_bytes()) == digest and path.read_text() == source
+    return dict(raw_source_SHA256=digest, archived_read_text_SHA256=H(source.encode()),
+                relation='Exact current raw source and its universal-newline read_text snapshot; no code change')
 
 
 def draw_stages(data):
@@ -65,9 +75,11 @@ def draw_stages(data):
         required.update(prefix + name for name in FF)
     required.update('ISR_foreign_prefix_' + name for name in ('RASH', 'SONIC', 'PRINCE_PERSIA', 'HULK_HOGAN'))
     assert set(stages) == required
-    cells = set()
+    cells, snapshot_bridges = set(), {}
     for name, stage in stages.items():
-        checker(stage)
+        bridge = checker(stage)
+        if bridge:
+            snapshot_bridges[name] = bridge
         result = stage['result']
         current = name.startswith('Current696_')
         assert result['parent_SHA256'] == (C.PARENT if current else data['parent_SHA256'])
@@ -90,7 +102,8 @@ def draw_stages(data):
     return dict(accepted_stages=len(stages), frontend_cases=262144, admission_cases=2304,
                 full_callback_pairs=1128, base_Main_pairs=336, current_Main_pairs=112,
                 prefix_ISR_vectors=312, pending_SFC_ISR_vectors=480, foreign_ISR_vectors=354,
-                observed_retired_cells=sorted(cells), future_reader_scope='Initialized source-valid nonwrapped canonical SFC frames; original unread lists retained')
+                observed_retired_cells=sorted(cells), checker_snapshot_bridges=snapshot_bridges,
+                future_reader_scope='Initialized source-valid nonwrapped canonical SFC frames; original unread lists retained')
 
 
 def finalize():

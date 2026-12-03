@@ -1,7 +1,7 @@
 {
-  "CURRENT_PRIORITY": "Continue global lag reduction. Verified Downloads nightly remains 696eef4e. The next joint movement/draw candidate is ddfd9faa; it has not been installed or run in Mesen. All 112 fresh joint Main comparisons passed. Individual component source checks are finishing; root then owns the single native baseline/private/Downloads queue. Keep releases empty and preserve the storage caps.",
+  "CURRENT_PRIORITY": "Continue global lag reduction. Joint movement/draw ddfd9faa is delivered and fully verified:30private plus30actual Downloads groups match exactly,2534bindings and installed/shared bytes pass, final patch guard clear. Native savings are479.5–482cycles/update for seven high owners and180.5 for fourFF classes; fallback penalties up to32cycles add no sampled lag. Lag counts remain unchanged, so larger shared work is still required. Next concrete leads: internal FF header-check lifetime and common SFC transport. Keep releases empty and storage capped.",
   "JOINT_ROUTES_WORK_1203": {
-    "status": "Unqualified source candidate; no nightly update claimed",
+    "status": "Delivered and fully verified; final native QA8360fcd7",
     "parent_SHA256": "696eef4ed674ed2a5e86d94e5d11b2bc0d84531e3ec1af8dbc18091e78134f43",
     "candidate_SHA256": "ddfd9faae3921f72f1f1027df7abc594b6fb17bbf05eb5c9d82404000567d4c0",
     "composer": "tools/audit/compose_shared_routes_current_1203.py",
@@ -9,7 +9,15 @@
     "joint_receipt_SHA256": "61525908e6e2171aeb6a9005028615e8a7264bdadc75814ddc437636b8fbba55",
     "joint_checks": "28 actual source Main pairs each for Sonic, FF Fighter, Hulk Hogan and Mini Mario. Complete state and ordered I/O match except the exact component-owned removed mapper writes. Final genuine cold Main is checked; no whole-cold ordered-I/O claim.",
     "source_cycles_saved_per_Main": {"Sonic": 482, "FF Fighter": 380, "Hulk Hogan": -14, "Mini Mario": -32},
-    "remaining": "Seal individual D6 and FF direct-draw proofs, including pending SFC interrupt phases and future-stack reader scope; bind joint proof; run native parent, private and actual Downloads comparisons before claiming delivery.",
+    "remaining": "This component is delivered:all60candidate groups passed and actual/private receipt+script hashes match. Continue larger shared lag optimizations. Unsupported generic Sonic enemy-control failure is preserved and excluded; Prince/Sonic have opening coverage only in this comparison. No full-stage/all-roster/all-powerup/lag-free claim.",
+    "source_proof": {
+      "path": "docs/qa/shared-routes-current-source-1203.json",
+      "SHA256": "3384635db32040f783dea8bc67165e78ebfdb317788e193d336724272a02fb6c",
+      "bindings": 2527,
+      "movement": "docs/qa/shared-d6-movement-current-source-1203.json, SHA1bd358e7:378 component/current Main pairs,11264 finite pairs,3270 supported and724 unsupported callback cases,730 key/read bridge cases,1512 ISR vectors.",
+      "draw": "docs/qa/shared-ff-hot-draw-checkpoint-1203.json, SHA6ec6201f:37 accepted stages,262144 frontend cases,2304 admission cases,1128 callback pairs,448 component/current Main pairs,1146 ISR vectors; all42 observed retired cells covered by the fresh source reader gate.",
+      "review": "Independent helper review found no concrete blocker in joint composition, exact I/O normalization, final source binding and the corrected strict native baseline reader. Native observations remain distinct from source-model timings."
+    },
     "native_adapter": "tools/audit/run_shared_routes_native_1203.py",
     "native_parent_baseline": {
       "path": "docs/qa/shared-routes-parent-baselines-1203.ndjson",
@@ -18,18 +26,26 @@
       "scope": "Actual installed 696 idle/walk openings. First batch retained 17 valid runs then failed before launching Ryu because the controller name was RYU; the exact failed-end record is preserved. A second batch passed all five remaining identities using RYU HAYABUSA. The strict baseline reader validates both batches and every native receipt.",
       "finding": "Mini Mario has zero idle/walk lag frames here. Sonic, FF classes, Prince and other higher-cost characters still have lag. Candidate has not run in Mesen yet."
     },
-    "storage": "Promote completed receipts by moving them. Root removed the two obsolete native queue files after exact hash checks and regenerated only candidate.nes (exact installed 696 bytes) and a generated controller placeholder through the bounded runner. Build is at its 20,000-file cap until a completed component receipt is promoted. No videos, captures, backups or releases."
+    "native_final": {"path": "docs/qa/shared-routes-current-native-1203.json", "SHA256": "8360fcd720397052f913a41ac98343127c4705b9736b11b86f9c2d463fc7286f", "checks": 60, "bindings": 2534, "private_journal_SHA256": "656443e4035b0716367748529ec68fd021d016e19cb4c120c24480ec38dd25e8", "Downloads_journal_SHA256": "79cc5a697e7ee407ad6c6e81b7d527575efb2504034a7c0aafdd231e7aa58bf9"},
+    "storage": "Completed receipts were moved into Docs; generated build copies were removed. Final delivery check:build2,931,531,805bytes/19,997files, below5GB/20,000caps. Shared native queue contains only candidate.nes (exact installed ddfd bytes) and its generated controller. No videos, captures, backups or releases. A new small FF lifetime source study may add one owned receipt."
   },
   "CURRENT_NIGHTLY": {
-    "sha256": "696eef4ed674ed2a5e86d94e5d11b2bc0d84531e3ec1af8dbc18091e78134f43",
-    "parent_sha256": "7380136e0f7a03008a8fda03f189d2dbb05dca685ad77f8206bf7533038fc06a",
+    "sha256": "ddfd9faae3921f72f1f1027df7abc594b6fb17bbf05eb5c9d82404000567d4c0",
+    "parent_sha256": "696eef4ed674ed2a5e86d94e5d11b2bc0d84531e3ec1af8dbc18091e78134f43",
     "path": "C:/Users/kando/Downloads/SMB-Crossover-Latest-WIP-MMC5.nes",
-    "receipt_path": "docs/qa/shared-wwf-scan-current-native-1203.json",
-    "composer": "tools/audit/compose_shared_wwf_scan_current_1203.py",
-    "verification": "All21 private and21 actual Downloads groups pass:12 opening identities and9 natural-Goomba controls per context. Actual/private receipt and script hashes match. Source4b319f2f, finalQAca72e6d2; all2476 bindings and installed/shared bytes verified. Pre/post/final patch guards clear. Wrestler idle savings447–506 cycles/update and right savings451–495; lag96to96. Six other controls have zero new cost. No full-stage/all-roster/all-powerup/lag-free claim.",
-    "receipt_SHA256": "ca72e6d2c270b2bcc99d9ca7b66be5f14de2644be6eadaffcd86e19fea3dfc6f"
+    "receipt_path": "docs/qa/shared-routes-current-native-1203.json",
+    "composer": "tools/audit/compose_shared_routes_current_1203.py",
+    "verification": "All30private and30actual Downloads groups pass:22opening identities and8supported natural-Goomba controls per context; actual/private receipt and script hashes match. Source3384635d, finalQA8360fcd7;2534bindings and installed/shared bytes verified. Pre/post/final patch guards clear. Native high-owner idle/walk averages save479.5–482cycles; fourFF classes180.5. Fallback penalties up to32cycles add no sampled lag. Lag counts unchanged. Sonic unsupported enemy control preserved/excluded; Sonic/Prince opening tests pass. No full-stage/all-roster/all-powerup/lag-free claim.",
+    "receipt_SHA256": "8360fcd720397052f913a41ac98343127c4705b9736b11b86f9c2d463fc7286f"
   },
-  "ACTIVE_NATIVE_QUEUE": "Idle after joint-route parent baselines: first5764 ended at prelaunch RYU lookup after17 valid receipts; corrected five-name batch23052 ended0. All22 parent opening receipts validate (baselineSHA6ae6bd1c). Installed/shared696 bytes and final patch guard are unchanged. D6/FFhotdraw candidate has not run in Mesen. No captures, backups or releases.",
+  "ACTIVE_NATIVE_QUEUE": "Idle after verified ddfd delivery. Actual opening30437 and enemy18337 terminal0; privateopening35137 and eight parent/eightcandidate controls78463 terminal0; installer98985 terminal0. FinalQA8360fcd7 has60matchingchecks/2534bindings; installed/shared bytes and finalpatchguard pass. Unsupported Sonic parent control63029 failure is preserved separately; exact complete passed-opening reuse is bound. No captures, backups or releases.",
+  "NEXT_LARGER_SHARED_WORK_1203": {
+    "implemented": false,
+    "FF_auth_lifetime": "Remaining is turning a concrete read-only writer census into one small source checker/receipt. Expected16-byte key is BE:AF0E:a716000c01ec0e521c7648ffcfc9a9ba. Actual physicalRAM3 header writers are own loader BE:AACD/AAEA/AB1A/AB22/AB32 and invalidatorABD5; BE:BFE8 targets physicalRAM2 and is not a header writer. Ordinary selected22 Guest/Video/nativeaux graphs and IRQ/audio contain no header/key writers under the initialized nonnested source scope. Previous-owner727D==25 retirement/full fallback is outside this proposed scope and keeps full checks.",
+    "FF_auth_candidate_shape": "No lease/RAM/runtime exists yet. Proposed new internal-only typed entries inside post-UI GameCore may reuse only a successful header-equality check. Keep public/cold/API/load/retire guards and Ready/engine/epoch/gameplay predicates. Retain old C5116 save/map/restore pair on cache hits to avoid new mapper normalization. Revoke before every load/invalidate/replacement and logicalMain end. Dedicated declared RAM, exact boundary hooks, internal entry table and ABI/ISR/fault qualification are still required. Arbitrary unsignalled mid-interval header corruption cannot preserve old per-call fault detection without rereading; it is not silently accepted as equivalent.",
+    "common_SFC_findings": "Prince fresh strict source profiles on696 (16warm then one idleMain each) reached117 Sonic,110 Hogan,114 Prince SFC leaf calls; only1same-tag call/Main. Ordinary wrapper exclusive cost53cycles. No concrete generic9–10cycle reduction preserves AXYP,nesting,CurrentBank/5115 and SMC effects. FC accepted-key path reaches5/Main at149exclusive cycles each; deliveredD6 removes movement, leaving4, below1000gross cycles. Source-only facts, no new native saving/candidate. Final D5/C1 inspection is finishing; do not restart tiny forwarding studies as a larger optimization.",
+    "storage": "One new helper output root build/ff-auth-lifetime-source-1203, bounded max-files1; no CPU matrices, extracted trees or extra Mesen queue. Move the finished receipt to Docs. Root owns native queue."
+  },
   "CURRENT_SHARED_PARSER_DESCENDANT": {
     "composer": "tools/audit/compose_shared_parser_current_1203.py",
     "parent": "bd1a355db91d080870f31685ba5391e953784792b4ad38e82ad733d810a4ddd6",
@@ -41,11 +57,11 @@
     "reasoning": "xhigh",
     "built_in_helpers": 3,
     "root_owns_single_Mesen_queue": true,
-    "prince_walkoff": "Completed WWF source proof and independent2470-binding publication review. Now owns D6d018 finite/callback/Main work:11264 prefix pairs,306 Main pairs/17 identities; high owners save477, control costs explicit. Prince/DK callback-domain job32013 active. Sole aggregate build/shared-wwf-side-study-1203/receipt.json. No Mesen.",
-    "remaining": "Completed WWF ISR/stack, FF118 ingress5c7e and frame-lease feasibility review. Now owns D6 ISR/static/future-stack support: Sonic49cuts/98vectors passed; Super/Prince/DK74496 and stack3631 active. Coree7cc9b73 frozen. New retired union requires explicit1C5..1E9 proof; unread1C5..1CA observation remains literal. Sole future aggregate build/shared-wwf-side-return-1203. No Mesen.",
+    "prince_walkoff": "D6 source qualification complete/frozen at docs/qa/shared-d6-movement-current-source-1203.json SHA1bd358e7; all primary/ISR checkpoints promoted and build copies removed. Now investigating larger common-SFC transport savings read-only, excluding the FF auth lease. No Mesen or new runtime candidate.",
+    "remaining": "D6 ISR/future-stack/mapper proof sealed at af93ac52; joint112 Main review passed. Now owns a small read-only FF auth-lifetime checker/receipt in build/ff-auth-lifetime-source-1203 (one file), no runtime lease or RAM allocation. Ordinary initialized post-UI FF scope must exclude previous-owner727D==25 retirement/full fallback until separately proven. No Mesen.",
     "scrooge_pogo": "Unavailable at resume; prior370B C2 draft handed to cf_service_decoder. No accepted new decoder runtime yet.",
     "local_workers": "Two prior Qwen workers are idle. Their speculative ROM proposals were rejected; accepted changes0. Do not imply five productive implementation agents. No new model downloads.",
-    "cf_service_decoder": "FFhotdrawf893 parent738:262144 frontend,2304 oldFC-prefix and1128 full callback pairs passed; full public cookie gate retained. Fresh ingress5c7e/stack4fbe recorded; final observed retired union1CE..1E1 must be freshly covered with ISR. Main4FF+8controls and changed-cut ISR next. Sole aggregate build/shared-ff-window-once-1203/receipt.json SHA10cf108b at last update. No Mesen."
+    "cf_service_decoder": "FF direct-draw37-stage proof sealed at docs/qa/shared-ff-hot-draw-checkpoint-1203.json SHA6ec6201f; final42-cell reader gate passed with exact peer actor-index clause. Independently reviewed joint finalizer, strict two-batch baseline, and exact passed-opening reuse after unsupported Sonic parent control; no concrete blocker. Idle, no workers/output/Mesen."
   },
   "CURRENT_SESSIONS": {
     "Mesen": "Idle after all42 scan696 private/actual groups passed. FinalQAca72e6d2; installed/shared696 byte identity and final patch guard verified. No captures/videos/backups/extraROMs/releases.",
