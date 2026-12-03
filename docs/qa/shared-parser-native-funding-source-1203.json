@@ -1,0 +1,994 @@
+{
+  "passed": true,
+  "source_CPU_only": true,
+  "Mesen": false,
+  "ROM_files": 0,
+  "parent_SHA256": "a6bfa900428b902a968fe2dc504d8810395d9b3748f16d7fde3084b7715ae6e0",
+  "candidate_SHA256": "73e96075c77fffd8c0da13a3e224f06401ae973b536c0d2969e3a5930cd01a0c",
+  "proposal": {
+    "parent_SHA256": "a6bfa900428b902a968fe2dc504d8810395d9b3748f16d7fde3084b7715ae6e0",
+    "candidate_SHA256": "73e96075c77fffd8c0da13a3e224f06401ae973b536c0d2969e3a5930cd01a0c",
+    "qualified": false,
+    "parser_gateway_present": false,
+    "fixed_bridge_bytes": 31,
+    "relocated_clear_bytes": 17,
+    "no_RAM_CHR_or_new_ROM_file": true,
+    "pending": "Source ingress, actual Bill/terrain callbacks and interrupts; row0F intermediate-offset store lifetime and full joint composition."
+  },
+  "stages": {
+    "callback_BILL RIZER": {
+      "name": "BILL RIZER",
+      "raw": 3,
+      "entry_AXYP_SP": [
+        0,
+        0,
+        57,
+        51,
+        238,
+        58828
+      ],
+      "NmiDisable": 255,
+      "caller_return": "native1:A176",
+      "cycles": [
+        321,
+        296
+      ],
+      "saved": 25,
+      "independent_cold_Main": [
+        {
+          "phase": "idle",
+          "cycles": [
+            19594,
+            19569
+          ],
+          "saved": 25
+        },
+        {
+          "phase": "Right",
+          "cycles": [
+            19648,
+            19623
+          ],
+          "saved": 25
+        },
+        {
+          "phase": "Right+A",
+          "cycles": [
+            19328,
+            19303
+          ],
+          "saved": 25
+        },
+        {
+          "phase": "release",
+          "cycles": [
+            19118,
+            19093
+          ],
+          "saved": 25
+        }
+      ],
+      "dead_history": {
+        "tracked": [
+          "01E5",
+          "01E6",
+          "01E7",
+          "01E8",
+          "01E9",
+          "01EA",
+          "01EB",
+          "01EC"
+        ],
+        "read_before_overwrite": 0,
+        "overwritten_before_read": [
+          "01E5",
+          "01E6",
+          "01E7",
+          "01E8",
+          "01E9",
+          "01EA",
+          "01EB",
+          "01EC"
+        ],
+        "remaining_unread": [],
+        "events": 2090
+      }
+    },
+    "callback_LANCE BEAN": {
+      "name": "LANCE BEAN",
+      "raw": 3,
+      "entry_AXYP_SP": [
+        0,
+        0,
+        57,
+        51,
+        238,
+        58828
+      ],
+      "NmiDisable": 255,
+      "caller_return": "native1:A176",
+      "cycles": [
+        321,
+        296
+      ],
+      "saved": 25,
+      "independent_cold_Main": [
+        {
+          "phase": "idle",
+          "cycles": [
+            19746,
+            19721
+          ],
+          "saved": 25
+        },
+        {
+          "phase": "Right",
+          "cycles": [
+            19698,
+            19673
+          ],
+          "saved": 25
+        },
+        {
+          "phase": "Right+A",
+          "cycles": [
+            19399,
+            19374
+          ],
+          "saved": 25
+        },
+        {
+          "phase": "release",
+          "cycles": [
+            19189,
+            19164
+          ],
+          "saved": 25
+        }
+      ],
+      "dead_history": {
+        "tracked": [
+          "01E5",
+          "01E6",
+          "01E7",
+          "01E8",
+          "01E9",
+          "01EA",
+          "01EB",
+          "01EC"
+        ],
+        "read_before_overwrite": 0,
+        "overwritten_before_read": [
+          "01E5",
+          "01E6",
+          "01E7",
+          "01E8",
+          "01E9",
+          "01EA",
+          "01EB",
+          "01EC"
+        ],
+        "remaining_unread": [],
+        "events": 2090
+      }
+    },
+    "callback_MARIO": {
+      "name": "MARIO",
+      "raw": 0,
+      "entry_AXYP_SP": [
+        0,
+        0,
+        20,
+        51,
+        238,
+        58828
+      ],
+      "NmiDisable": 255,
+      "caller_return": "native1:A176",
+      "cycles": [
+        299,
+        291
+      ],
+      "saved": 8,
+      "independent_cold_Main": [
+        {
+          "phase": "idle",
+          "cycles": [
+            16317,
+            16309
+          ],
+          "saved": 8
+        },
+        {
+          "phase": "Right",
+          "cycles": [
+            16023,
+            16015
+          ],
+          "saved": 8
+        },
+        {
+          "phase": "Right+A",
+          "cycles": [
+            16358,
+            16350
+          ],
+          "saved": 8
+        },
+        {
+          "phase": "release",
+          "cycles": [
+            16055,
+            16047
+          ],
+          "saved": 8
+        }
+      ],
+      "dead_history": {
+        "tracked": [],
+        "read_before_overwrite": 0,
+        "overwritten_before_read": [],
+        "remaining_unread": [],
+        "events": 0
+      }
+    },
+    "callback_MINI MARIO": {
+      "name": "MINI MARIO",
+      "raw": 41,
+      "entry_AXYP_SP": [
+        0,
+        0,
+        20,
+        51,
+        238,
+        58828
+      ],
+      "NmiDisable": 255,
+      "caller_return": "native1:A176",
+      "cycles": [
+        159,
+        151
+      ],
+      "saved": 8,
+      "independent_cold_Main": [
+        {
+          "phase": "idle",
+          "cycles": [
+            14312,
+            14304
+          ],
+          "saved": 8
+        },
+        {
+          "phase": "Right",
+          "cycles": [
+            14978,
+            14970
+          ],
+          "saved": 8
+        },
+        {
+          "phase": "Right+A",
+          "cycles": [
+            15056,
+            15048
+          ],
+          "saved": 8
+        },
+        {
+          "phase": "release",
+          "cycles": [
+            14890,
+            14882
+          ],
+          "saved": 8
+        }
+      ],
+      "dead_history": {
+        "tracked": [],
+        "read_before_overwrite": 0,
+        "overwritten_before_read": [],
+        "remaining_unread": [],
+        "events": 0
+      }
+    },
+    "callback_HULK HOGAN": {
+      "name": "HULK HOGAN",
+      "raw": 29,
+      "entry_AXYP_SP": [
+        0,
+        0,
+        6,
+        51,
+        238,
+        58828
+      ],
+      "NmiDisable": 255,
+      "caller_return": "native1:A176",
+      "cycles": [
+        291,
+        283
+      ],
+      "saved": 8,
+      "independent_cold_Main": [
+        {
+          "phase": "idle",
+          "cycles": [
+            39034,
+            39026
+          ],
+          "saved": 8
+        },
+        {
+          "phase": "Right",
+          "cycles": [
+            38972,
+            38964
+          ],
+          "saved": 8
+        },
+        {
+          "phase": "Right+A",
+          "cycles": [
+            39110,
+            39102
+          ],
+          "saved": 8
+        },
+        {
+          "phase": "release",
+          "cycles": [
+            38944,
+            38936
+          ],
+          "saved": 8
+        }
+      ],
+      "dead_history": {
+        "tracked": [],
+        "read_before_overwrite": 0,
+        "overwritten_before_read": [],
+        "remaining_unread": [],
+        "events": 0
+      }
+    },
+    "callback_SONIC": {
+      "name": "SONIC",
+      "raw": 43,
+      "entry_AXYP_SP": [
+        0,
+        0,
+        6,
+        50,
+        238,
+        58828
+      ],
+      "NmiDisable": 255,
+      "caller_return": "native1:A176",
+      "cycles": [
+        291,
+        283
+      ],
+      "saved": 8,
+      "independent_cold_Main": [
+        {
+          "phase": "idle",
+          "cycles": [
+            37181,
+            37173
+          ],
+          "saved": 8
+        },
+        {
+          "phase": "Right",
+          "cycles": [
+            37406,
+            37398
+          ],
+          "saved": 8
+        },
+        {
+          "phase": "Right+A",
+          "cycles": [
+            37536,
+            37528
+          ],
+          "saved": 8
+        },
+        {
+          "phase": "release",
+          "cycles": [
+            37587,
+            37579
+          ],
+          "saved": 8
+        }
+      ],
+      "dead_history": {
+        "tracked": [],
+        "read_before_overwrite": 0,
+        "overwritten_before_read": [],
+        "remaining_unread": [],
+        "events": 0
+      }
+    },
+    "callback_PRINCE PERSIA": {
+      "name": "PRINCE PERSIA",
+      "raw": 38,
+      "entry_AXYP_SP": [
+        0,
+        0,
+        57,
+        51,
+        238,
+        58828
+      ],
+      "NmiDisable": 255,
+      "caller_return": "native1:A176",
+      "cycles": [
+        291,
+        283
+      ],
+      "saved": 8,
+      "independent_cold_Main": [
+        {
+          "phase": "idle",
+          "cycles": [
+            31228,
+            31220
+          ],
+          "saved": 8
+        },
+        {
+          "phase": "Right",
+          "cycles": [
+            30344,
+            30336
+          ],
+          "saved": 8
+        },
+        {
+          "phase": "Right+A",
+          "cycles": [
+            38327,
+            38319
+          ],
+          "saved": 8
+        },
+        {
+          "phase": "release",
+          "cycles": [
+            36559,
+            36551
+          ],
+          "saved": 8
+        }
+      ],
+      "dead_history": {
+        "tracked": [],
+        "read_before_overwrite": 0,
+        "overwritten_before_read": [],
+        "remaining_unread": [],
+        "events": 0
+      }
+    },
+    "bridge_isr_BILL RIZER": {
+      "passed": true,
+      "name": "BILL RIZER",
+      "cut_pairs": 88,
+      "new_cuts": 81,
+      "old_removed_cuts": 7,
+      "vectors": {
+        "irq": 88,
+        "nmi": 88
+      },
+      "dead_history": [
+        "01D0",
+        "01D1",
+        "01D2",
+        "01D3",
+        "01D4",
+        "01D5",
+        "01D6",
+        "01D7",
+        "01D8",
+        "01D9",
+        "01DA",
+        "01DB",
+        "01DC",
+        "01DD",
+        "01DE",
+        "01DF",
+        "01E0",
+        "01E1",
+        "01E2",
+        "01E3",
+        "01E4",
+        "01E5",
+        "01E6",
+        "01E7",
+        "01E8",
+        "01E9",
+        "01EA",
+        "01EB",
+        "01EC",
+        "01ED",
+        "01EE",
+        "01EF"
+      ],
+      "read_before_overwrite": 0,
+      "native0100_017A_all_SMC_liveframe_WRAM_IO_nextMain_exact": true,
+      "B_bit_RTI_architecture_normalization_only": true,
+      "blanket_masks": 0
+    },
+    "bridge_isr_LANCE BEAN": {
+      "passed": true,
+      "name": "LANCE BEAN",
+      "cut_pairs": 88,
+      "new_cuts": 81,
+      "old_removed_cuts": 7,
+      "vectors": {
+        "irq": 88,
+        "nmi": 88
+      },
+      "dead_history": [
+        "01D0",
+        "01D1",
+        "01D2",
+        "01D3",
+        "01D4",
+        "01D5",
+        "01D6",
+        "01D7",
+        "01D8",
+        "01D9",
+        "01DA",
+        "01DB",
+        "01DC",
+        "01DD",
+        "01DE",
+        "01DF",
+        "01E0",
+        "01E1",
+        "01E2",
+        "01E3",
+        "01E4",
+        "01E5",
+        "01E6",
+        "01E7",
+        "01E8",
+        "01E9",
+        "01EA",
+        "01EB",
+        "01EC",
+        "01ED",
+        "01EE",
+        "01EF"
+      ],
+      "read_before_overwrite": 0,
+      "native0100_017A_all_SMC_liveframe_WRAM_IO_nextMain_exact": true,
+      "B_bit_RTI_architecture_normalization_only": true,
+      "blanket_masks": 0
+    },
+    "clear_alias_127": {
+      "passed": true,
+      "E_alias": 127,
+      "cuts": 106,
+      "vectors": {
+        "irq": 106,
+        "nmi": 106
+      },
+      "actual_column_entry_AXYP_SP": [
+        0,
+        0,
+        192,
+        51,
+        233,
+        37003
+      ],
+      "NmiDisable": 255,
+      "cycles": [
+        349,
+        349
+      ],
+      "whole17B_original_branch_offsets_and_stores_exact": true,
+      "source_API_alias_supplement_not_natural_DMC_sample": true,
+      "genuine_cold_Main_column_inputs": true,
+      "dead_history": [
+        "01E6",
+        "01E7"
+      ],
+      "read_before_overwrite": 0,
+      "all_native_0100_017A_SMC_liveframe_WRAM_IO_nextMain_exact": true
+    },
+    "clear_alias_119": {
+      "passed": true,
+      "E_alias": 119,
+      "cuts": 106,
+      "vectors": {
+        "irq": 106,
+        "nmi": 106
+      },
+      "actual_column_entry_AXYP_SP": [
+        0,
+        0,
+        192,
+        51,
+        233,
+        37003
+      ],
+      "NmiDisable": 255,
+      "cycles": [
+        349,
+        349
+      ],
+      "whole17B_original_branch_offsets_and_stores_exact": true,
+      "source_API_alias_supplement_not_natural_DMC_sample": true,
+      "genuine_cold_Main_column_inputs": true,
+      "dead_history": [
+        "01E6",
+        "01E7"
+      ],
+      "read_before_overwrite": 0,
+      "all_native_0100_017A_SMC_liveframe_WRAM_IO_nextMain_exact": true
+    },
+    "clear_alias_120": {
+      "passed": true,
+      "E_alias": 120,
+      "cuts": 106,
+      "vectors": {
+        "irq": 106,
+        "nmi": 106
+      },
+      "actual_column_entry_AXYP_SP": [
+        0,
+        0,
+        192,
+        51,
+        233,
+        37003
+      ],
+      "NmiDisable": 255,
+      "cycles": [
+        349,
+        349
+      ],
+      "whole17B_original_branch_offsets_and_stores_exact": true,
+      "source_API_alias_supplement_not_natural_DMC_sample": true,
+      "genuine_cold_Main_column_inputs": true,
+      "dead_history": [
+        "01E6",
+        "01E7"
+      ],
+      "read_before_overwrite": 0,
+      "all_native_0100_017A_SMC_liveframe_WRAM_IO_nextMain_exact": true
+    },
+    "clear_alias_125": {
+      "passed": true,
+      "E_alias": 125,
+      "cuts": 106,
+      "vectors": {
+        "irq": 106,
+        "nmi": 106
+      },
+      "actual_column_entry_AXYP_SP": [
+        0,
+        0,
+        192,
+        51,
+        233,
+        37003
+      ],
+      "NmiDisable": 255,
+      "cycles": [
+        349,
+        349
+      ],
+      "whole17B_original_branch_offsets_and_stores_exact": true,
+      "source_API_alias_supplement_not_natural_DMC_sample": true,
+      "genuine_cold_Main_column_inputs": true,
+      "dead_history": [
+        "01E6",
+        "01E7"
+      ],
+      "read_before_overwrite": 0,
+      "all_native_0100_017A_SMC_liveframe_WRAM_IO_nextMain_exact": true
+    },
+    "bridge_isr_MARIO": {
+      "passed": true,
+      "name": "MARIO",
+      "cut_pairs": 12,
+      "new_cuts": 10,
+      "old_removed_cuts": 2,
+      "vectors": {
+        "irq": 12,
+        "nmi": 12
+      },
+      "dead_history": [],
+      "read_before_overwrite": 0,
+      "native0100_017A_all_SMC_liveframe_WRAM_IO_nextMain_exact": true,
+      "B_bit_RTI_architecture_normalization_only": true,
+      "blanket_masks": 0
+    },
+    "bridge_isr_MINI MARIO": {
+      "passed": true,
+      "name": "MINI MARIO",
+      "cut_pairs": 12,
+      "new_cuts": 10,
+      "old_removed_cuts": 2,
+      "vectors": {
+        "irq": 12,
+        "nmi": 12
+      },
+      "dead_history": [],
+      "read_before_overwrite": 0,
+      "native0100_017A_all_SMC_liveframe_WRAM_IO_nextMain_exact": true,
+      "B_bit_RTI_architecture_normalization_only": true,
+      "blanket_masks": 0
+    },
+    "bridge_isr_HULK HOGAN": {
+      "passed": true,
+      "name": "HULK HOGAN",
+      "cut_pairs": 12,
+      "new_cuts": 10,
+      "old_removed_cuts": 2,
+      "vectors": {
+        "irq": 12,
+        "nmi": 12
+      },
+      "dead_history": [],
+      "read_before_overwrite": 0,
+      "native0100_017A_all_SMC_liveframe_WRAM_IO_nextMain_exact": true,
+      "B_bit_RTI_architecture_normalization_only": true,
+      "blanket_masks": 0
+    },
+    "bridge_isr_SONIC": {
+      "passed": true,
+      "name": "SONIC",
+      "cut_pairs": 12,
+      "new_cuts": 10,
+      "old_removed_cuts": 2,
+      "vectors": {
+        "irq": 12,
+        "nmi": 12
+      },
+      "dead_history": [],
+      "read_before_overwrite": 0,
+      "native0100_017A_all_SMC_liveframe_WRAM_IO_nextMain_exact": true,
+      "B_bit_RTI_architecture_normalization_only": true,
+      "blanket_masks": 0
+    },
+    "bridge_isr_PRINCE PERSIA": {
+      "passed": true,
+      "name": "PRINCE PERSIA",
+      "cut_pairs": 12,
+      "new_cuts": 10,
+      "old_removed_cuts": 2,
+      "vectors": {
+        "irq": 12,
+        "nmi": 12
+      },
+      "dead_history": [],
+      "read_before_overwrite": 0,
+      "native0100_017A_all_SMC_liveframe_WRAM_IO_nextMain_exact": true,
+      "B_bit_RTI_architecture_normalization_only": true,
+      "blanket_masks": 0
+    }
+  },
+  "source_SHA256": {
+    "tools/audit/check_shared_parser_native_funding_1203.py": "ce02a7c803a8a52b213c41227fb7bd7f2ec524a80d2e5efd199e6fc29a44b1aa",
+    "tools/audit/compose_shared_parser_native_funding_1203.py": "47ed2f0b6960610f0769450da6905a74d17362377d674705fcdb1ce3373eadcc",
+    "tools/audit/check_shared_empty_sfx_mix_1202.py": "0ce3fc4de4659f7b91ccd178b42b3635a0f5a26a0f57855f7164b5d3be362e68",
+    "tools/audit/check_shared_callback_joint_1130.py": "a20f0ba4ab8a1a8b395fbc077591e96142597a3f2131b68999cce4e261c6fd91",
+    "tools/audit/check_shared_header_pair_1130.py": "d4462a3e3b5210ce18bb7c3ea3b2a29b26cfd88fb4c4519a20a1724d05973278",
+    "tools/audit/profile_current_cpu_pages_1130.py": "2d39d18631471696fa7cdd6472ac4aaf94e82af9ebddc4cf77f8d1356c03a963",
+    "tools/audit/check_shared_tail_residency_1130.py": "9a2676b6c84750fec6edf603297a29479f6918e6cb912ed8a8e7faeef27ea86c",
+    "tools/audit/prince_cold_header_compact_1130.py": "33cbc539276c1cad8e646e86c1dbfd3c2003490bfa79673636233e69e873f8bf",
+    "tools/audit/check_hogan_current_bounded_v1.py": "3e74e69f50c19e07ba022861c0b0ecb2c590b470c6677f07f172a0ee4ceb2422",
+    "tools/audit/check_ff_white_mushroom_current_1110.py": "c6c3a7dca9cea3bf4577d5038f74a22261be8989edc1ad87ddd8590d0e581de0",
+    "tools/audit/profile_sonic_empty_cpu_1110.py": "a20b2704fb44e4a1c15edb0a61a25c887cd21cbee4bdb00448dc366e870b9118",
+    "tools/audit/check_mike_draw_return_1130.py": "f717658429b74e9efe52d434640134f3fb2549ac6f164ccfe44652849b08919b",
+    "src/player.s": "2fdb1b643956ccd1d220311f3e17bf4c4b84868de546871b4ca05a0f64a5ef6f",
+    "src/megaman_environment.s": "456fa1b64b45701ad937adba5ce00800457fe4d0eb83fbd10c3c96f47e2cefd4",
+    "src/megaman_physics.s": "263e1df91cfe20c8229e6cf589439c2b995e0a2cfb58a7dde577a6bfa89baae7",
+    "src/bill_source_body.s": "3d8185919ca710b9f88205aca6e97a21c25196744e762bc0558dea5567fe100d",
+    "tools/reference/native_parser_paired_shadow_1110.s": "e546f01d4aee526dc4e39b0f56f6044c03d8bd2e3279f931e3cb697d9611d757",
+    "tools/audit/prepare_thomas_natural_host_1031_v3.py": "f75a9757b9c8ec7d77301f983cbb732583c37772ec66cd059690d191fb91d4ed",
+    "tools/audit/compose_smb2_postbg_mirror_1113.py": "415ca42d6efe1023a56c147a2d1dc0c8e32c75c98fef31b9f1a54e0fb71b7647",
+    "docs/qa/allocations/smb2-postbg-mirrors-1113.json": "51cc906ffbb81f478639425aed5d7ea446980f345797eae85b936602db153d92",
+    "src/smb2_roster_audio_writers.inc": "d47f13f6885c21df410d9713b2e8dcb71e4cd7fce3dd51672a28094c3225d9de",
+    "tools/audit/check_shared_parser_native_ingress_1203.py": "0e61d4ae3727b64fc45c30fc42f188b4c3bae1180a8c7fe9295a4a4b428b5a8f",
+    "audio/expanded/playlist-08.bin": "d6f5c490d2015c8c597af11d131b83e02a2f5f943c6e150083a3190e90924533",
+    "tools/audit/audit_current_menu_indicators_1102_v1.py": "f4ad503921a3a87f64b522e77412bcd8012b22e9e568e0916f69e15661304e7b",
+    "tools/audit/assess_dkjr_menu_current_1103_v11.py": "2eb15571a8fc5f0312df32b94993eb37cea8eaa2ebb07c1c36d039fe14f1490d",
+    "tools/audit/audit_bub_menu_frontend_1102_v1.py": "6e83ff0caf6dab9088eb2936fddea78eccc78ba3fb8ca0a1d6ab3f3861f35304",
+    "tools/audit/run_global_opening_lag_1129.py": "e99c391a9a191408963a7d9c683d9be2e7957a0ce97eaa2cb2a58ce89333c337",
+    "tools/audit/run_roster_empty_cadence_current_1123.py": "51466e889be4cf0f37a5bdc0fce2b7c70184fab4f5068e4c31aeb9dfed42bb8e",
+    "tools/audit/run_roster_empty_cadence_1122.py": "fdb9a23cc67dac7e911db4bd1be3afbc0ffab832f1f8c38b6b670c789f95f5fc",
+    "tools/audit/scan_roster_strict_main_1130.py": "35aac90a5288c8c532dfbc06edfe409e7c98b203315449f5a7212850f1786a07",
+    "tools/audit/finalize_shared_parser_native_funding_1203.py": "54b630e1312c0a8707218a38dc7bdab37004981abecb59a3abacec61ebf816d8",
+    "tools/audit/verify_native_relocation.py": "1bab7154bc2e5468e827087d14030a7e30c4d3676db5e775ef15de4d0c34ce11"
+  },
+  "source_funder_qualified": true,
+  "captures": 0,
+  "scope": "Only fixed31B post-BG bridge plus byte-identical17B terrainClear relocation. Parser front/gateway, BBgetter and batchworker require their separate proofs.",
+  "native_runtime_composer_unchanged": true,
+  "parser_gateway_present": false,
+  "source_CPU_summary": {
+    "bridge_callbacks": 7,
+    "independent_cold_Main": 28,
+    "IRQ": 660,
+    "busy_NMI": 660,
+    "source_API_Clear_aliases": 4,
+    "complete_actual_caller_currentMain_nextNormalNMI_Main": true,
+    "all_native_0100_017A_all_SMC_liveframes_full_WRAM_ordered_maps_IO_exact": true,
+    "mirror_normalized_dead_history_read_before_overwrite": 0,
+    "blanket_masks": 0
+  },
+  "ingress_review": {
+    "passed": true,
+    "source_ingress_only": true,
+    "parent_SHA256": "a6bfa900428b902a968fe2dc504d8810395d9b3748f16d7fde3084b7715ae6e0",
+    "candidate_SHA256": "73e96075c77fffd8c0da13a3e224f06401ae973b536c0d2969e3a5930cd01a0c",
+    "actual_bridge_caller": [
+      1,
+      41331,
+      41334
+    ],
+    "actual_clear_caller": [
+      126,
+      37003,
+      37006
+    ],
+    "bridge49_SHA256": "496d063b486ebe5858784a53b2f06d0890eab5e65de02b7aac40405f9241ec5a",
+    "compact31_SHA256": "a6a5d1f84a4bc5800050f0599f02eb3bef7ab3a1613cc4699c3bfbaf1d4a3526",
+    "fixed_aliases": [
+      119,
+      120,
+      125,
+      127
+    ],
+    "E5117_writer_count": 14,
+    "false_near_lead": "Physical47:A5DD is immutable playlist-08 bytes, not JSR.",
+    "external_relative_public144_private4_control_interiors": [],
+    "RDA224_page5": [],
+    "SMB2_DMC_samples": [
+      {
+        "bit": 0,
+        "bank": 120,
+        "half_open": [
+          61760,
+          62833
+        ],
+        "SHA256": "de917edd5b963b6b21997e8d49ba5569da6bcb4459af0d60d9bb42145d6886fc"
+      },
+      {
+        "bit": 1,
+        "bank": 120,
+        "half_open": [
+          62848,
+          63169
+        ],
+        "SHA256": "6b150d5448215fe1ffc12c8beb25b60413d28f92b4a4df2a70ff4b40c4bd819c"
+      },
+      {
+        "bit": 2,
+        "bank": 120,
+        "half_open": [
+          63552,
+          63809
+        ],
+        "SHA256": "dbb4925fb8836a546449dd3cf38f9d2bf09f29ecd0781c6b9f28e85886b03360"
+      },
+      {
+        "bit": 3,
+        "bank": 119,
+        "half_open": [
+          64128,
+          65025
+        ],
+        "SHA256": "ca5370551364d00bb3ceb0ff113a2a133849a206bf1ef9a79cb005cb660b5f49"
+      },
+      {
+        "bit": 4,
+        "bank": 120,
+        "half_open": [
+          63872,
+          65025
+        ],
+        "SHA256": "7d216dcaf170a81df0ad11ce69c97523871c343258c31d293d8351f83fb108d7"
+      },
+      {
+        "bit": 5,
+        "bank": 120,
+        "half_open": [
+          62848,
+          63489
+        ],
+        "SHA256": "9f384e357155f53049e0e047b18318f91901bbd89d56dd700dd481d2c23154ea"
+      },
+      {
+        "bit": 6,
+        "bank": 119,
+        "half_open": [
+          63104,
+          64065
+        ],
+        "SHA256": "db513fb4ed8fe697552cec2d9e1583e0bb59536aaecbb4b9bea8b9f7f5ad8b14"
+      },
+      {
+        "bit": 7,
+        "bank": 119,
+        "half_open": [
+          61760,
+          63041
+        ],
+        "SHA256": "27aa7471cbc7f04024037e4171070ac4e3fe582d4b0522da6cbc152bbfd16f7d"
+      }
+    ],
+    "all_private_packets_metadata_cookies_and_CHR_exact": true,
+    "clear17_relocated_byte_exact": true,
+    "BillBodyCall_E5FD_entry_18B_exact": true,
+    "ABI": "Project saves entryP/A/X/Y; incomingA is only saved/restored, all functional use starts withLDAPlayerX. CachePrevious has no frame-relative read. Caller callback and changed4Bshallower Project/ISR are a separate CPU stage.",
+    "grant": "The1113 allocation grants only its historical6operand repair; this component requires a new explicit49B\u00d74 source lease and qualification, not padding ownership inferred from it.",
+    "limits": [
+      "Admitted current source/caller/mapper and published descriptor domains; arbitrary corrupted/synthesized pointers or new executable packets are excluded.",
+      "No arbitrary normal-ready invocation of the busyMain bridge is fabricated; the CPU checker records actualND and marker state.",
+      "Byte-identical Clear alias fixtures are source supplements, not natural active-DMC-controller routes."
+    ],
+    "source_SHA256": {
+      "tools/audit/check_shared_parser_native_ingress_1203.py": "0e61d4ae3727b64fc45c30fc42f188b4c3bae1180a8c7fe9295a4a4b428b5a8f",
+      "tools/audit/compose_shared_parser_native_funding_1203.py": "47ed2f0b6960610f0769450da6905a74d17362377d674705fcdb1ce3373eadcc",
+      "tools/audit/check_shared_tail_residency_1130.py": "9a2676b6c84750fec6edf603297a29479f6918e6cb912ed8a8e7faeef27ea86c",
+      "tools/audit/prince_cold_header_compact_1130.py": "33cbc539276c1cad8e646e86c1dbfd3c2003490bfa79673636233e69e873f8bf",
+      "tools/audit/profile_current_cpu_pages_1130.py": "2d39d18631471696fa7cdd6472ac4aaf94e82af9ebddc4cf77f8d1356c03a963",
+      "src/player.s": "2fdb1b643956ccd1d220311f3e17bf4c4b84868de546871b4ca05a0f64a5ef6f",
+      "src/bill_source_body.s": "3d8185919ca710b9f88205aca6e97a21c25196744e762bc0558dea5567fe100d",
+      "tools/reference/native_parser_paired_shadow_1110.s": "e546f01d4aee526dc4e39b0f56f6044c03d8bd2e3279f931e3cb697d9611d757",
+      "tools/audit/compose_smb2_postbg_mirror_1113.py": "415ca42d6efe1023a56c147a2d1dc0c8e32c75c98fef31b9f1a54e0fb71b7647",
+      "tools/audit/prepare_thomas_natural_host_1031_v3.py": "f75a9757b9c8ec7d77301f983cbb732583c37772ec66cd059690d191fb91d4ed",
+      "docs/qa/allocations/smb2-postbg-mirrors-1113.json": "51cc906ffbb81f478639425aed5d7ea446980f345797eae85b936602db153d92",
+      "src/smb2_roster_audio_writers.inc": "d47f13f6885c21df410d9713b2e8dcb71e4cd7fce3dd51672a28094c3225d9de",
+      "audio/expanded/playlist-08.bin": "d6f5c490d2015c8c597af11d131b83e02a2f5f943c6e150083a3190e90924533"
+    }
+  },
+  "canonical_inverse_to_exact_parent": true,
+  "exact_native_extents": [
+    {
+      "offset": 976348,
+      "bytes": 49,
+      "old_SHA256": "496d063b486ebe5858784a53b2f06d0890eab5e65de02b7aac40405f9241ec5a",
+      "new_SHA256": "f231e0151908b590c4480ad0e9bd3dfaa6a3160004c13b38921cce84603dd858"
+    },
+    {
+      "offset": 984540,
+      "bytes": 49,
+      "old_SHA256": "496d063b486ebe5858784a53b2f06d0890eab5e65de02b7aac40405f9241ec5a",
+      "new_SHA256": "f231e0151908b590c4480ad0e9bd3dfaa6a3160004c13b38921cce84603dd858"
+    },
+    {
+      "offset": 1025500,
+      "bytes": 49,
+      "old_SHA256": "496d063b486ebe5858784a53b2f06d0890eab5e65de02b7aac40405f9241ec5a",
+      "new_SHA256": "f231e0151908b590c4480ad0e9bd3dfaa6a3160004c13b38921cce84603dd858"
+    },
+    {
+      "offset": 1041884,
+      "bytes": 49,
+      "old_SHA256": "496d063b486ebe5858784a53b2f06d0890eab5e65de02b7aac40405f9241ec5a",
+      "new_SHA256": "f231e0151908b590c4480ad0e9bd3dfaa6a3160004c13b38921cce84603dd858"
+    },
+    {
+      "offset": 1036443,
+      "bytes": 3,
+      "old_SHA256": "1aa682ab8aa55d861dcf373e49c4a0d9f1b90b3b5b7a8b1a2fde489c9ee78417",
+      "new_SHA256": "53170d5d7d1fd82b8ebbe99f83ae10f9711d1dba942f0747dbd7abda406a550b"
+    },
+    {
+      "offset": 24557,
+      "bytes": 17,
+      "old_SHA256": "c45d0eb723d82ba697b631743c16cc3feafad46ae4af9cc33ab2c3148ad1fb78",
+      "new_SHA256": "5924f88b19cd43d61e6bbba030826f40f29346085e62bde52b5ab07be2552bc8"
+    }
+  ]
+}
