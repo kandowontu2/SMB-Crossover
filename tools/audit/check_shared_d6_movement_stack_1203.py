@@ -17,7 +17,7 @@ C,T=Q.C,Q.T
 ROOT=Q.ROOT
 H=lambda b:sha256(b).hexdigest()
 STACK_PIN='f4f55f37d8aa958d843f222150d697d6e2199bd95a953b181c8eba4363b19820'
-CELLS=tuple(range(0x1c5,0x1ea))
+CELLS=tuple(range(0x1a5,0x1ea))
 
 
 def qualify(raw,candidate=None,cells=CELLS):
@@ -39,8 +39,26 @@ def qualify(raw,candidate=None,cells=CELLS):
  exec(compile(derived,str(Path(__file__).resolve())+'::actual_D6_cells','exec'),namespace)
  census=namespace['frame_census']();assert not census['direct_pending_reads']
  bundle=T.W.Symbols.bundle()
+ indexed=next(n for n in tree.body if isinstance(n,ast.FunctionDef)and n.name=='indexed_data')
+ assign=next(n for n in indexed.body if isinstance(n,ast.Assign)and any(isinstance(t,ast.Name)and t.id=='bounds'for t in n.targets))
+ indexed.body.insert(indexed.body.index(assign)+1,ast.parse("bounds.update({'Enemy_Y_Position':5,'SprObject_Y_Position':24,'Player_Y_Position':24,'Block_Y_HighPos':3,'Misc_Y_HighPos':8,'$be':5,'$bd':6,'$00bd':6})").body[0])
+ indexed_tree=ast.fix_missing_locations(ast.Module(body=[indexed],type_ignores=[]))
+ indexed_namespace=dict(vars(S),CELLS=cells)
+ exec(compile(indexed_tree,str(Path(__file__).resolve())+'::typed_native_object_indices','exec'),indexed_namespace)
+ memory_source=(ROOT/'src/memory.s').read_text();common=(ROOT/'src/common.s').read_text()
+ assert 'SprObject_Y_Position := Player_Y_Position'in memory_source
+ declared=[('Player_Y_Position',1),('Enemy_Y_Position',6),('Fireball_Y_Position',2),('Block_Y_Position',4),('Misc_Y_Position',9),('Bubble_Y_Position',3)]
+ for name,count in declared:assert f'RESERVE_ZP {name}, {count}'in memory_source
+ assert 'RESERVE_ZP Block_Y_HighPos, 4'in memory_source and 'RESERVE_ZP Misc_Y_HighPos, 9'in memory_source
+ assert sum(n for name,n in declared)==25
+ assert '.byte $07, $16, $0d'in common and 'adc ObjOffsetData,y'in common
+ assert 'lda #$09'in common and 'adc R0'in common and 'ldx ObjectOffset'in common
+ offscreen=(ROOT/'tools/reference/native_enemy_offscreen_edge_1110.s').read_text()
+ mini=(ROOT/'tools/reference/mini_native_descriptor_1110.s').read_text()
+ assert 'cpx #6\n    bcs Native'in offscreen and 'inx\n    stx $07\n    lda $bd,x'in offscreen
+ assert 'cpy #7\n    bcs Native'in mini and 'lda $00bd,y'in mini
  with patch.object(S,'CELLS',cells):
-  frames=S.special_frames(raw,census);arrays=S.indexed_data(bundle,census);pointers=S.pointer_complement(raw)
+  frames=S.special_frames(raw,census);arrays=indexed_namespace['indexed_data'](bundle,census);pointers=S.pointer_complement(raw)
  assert frames['passed']and arrays['passed']and pointers['passed']
  allocations=sorted(set((int(r['start'],0),int(r['size'],0))for r in bundle['segs'].values()
   if r.get('name')in('"SHORTRAM"','"SMCCODE"')))
@@ -87,6 +105,11 @@ def qualify(raw,candidate=None,cells=CELLS):
   source_frame_readers=len(census['frame_readers']),source_live_copy_loops=frames,
   bounded_data_arrays=arrays,initialized_pointer_RDA_VRAM_and_transition_domains=pointers,
   derived_frame_census_AST_SHA256=H(ast.dump(derived,include_attributes=False).encode()),
+  derived_object_array_AST_SHA256=H(ast.dump(indexed_tree,include_attributes=False).encode()),
+  additional_native_object_bounds=dict(declared_Y_arrays=declared,total_slots=25,
+   SprObject_index_maximum=24,Enemy_index_maximum=5,
+   raw_BD_BE_readers='Exact CPX6 offscreen worker (X0..5 before increment, X1..6 after); exact CPY7 Mini descriptor (Y0..6).',
+   source_contract='Only initialized native player/enemy/fireball/block/misc/bubble object domains. Enemy slot APIs0..5; generic sprite-object offsets0..24, including declared block/misc/bubble translated indices. Z2 native Player_Y_Position indexed motion is an admitted player/object slot, not arbitrary X. No corrupt raw index is admitted.'),
   actual_new_selector_heads=seen,new_selector_operands=reads,new_explicit_page1_data_readers=[],
   induction='Each queried cell is below actualSP when treated as retired. PHA/PHP/JSR/IRQ/NMI allocate by writing before loweringSP; valid pop/return and TSX frame peeks consume live cells. The two bounded live-copy loops, source-owned array bounds, initialized indirect/RDA/VRAM domains and fresh-frame TXS restoration are explicitly retained. No first data read can consume a retired value without intervening allocation/write.',
   limits='Source-valid initialized nonwrapped stack/indices/pointers and actual caller graph. No arbitrary corrupt pointer, raw private interior or stale detached frame is admitted. New selector PHA/PHP/PLA/PLP are ordinary matched live-frame operations, not general SP-indexed data access.',
