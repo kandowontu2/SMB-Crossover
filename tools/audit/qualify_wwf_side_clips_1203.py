@@ -55,6 +55,17 @@ def qualify(proof, proof_path, private_path, downloads_path=None):
     parent, candidate = proof['parent_SHA256'], proof['candidate_SHA256']
     before, bindings = read(BASELINE, parent, candidate, baseline=True)
     private, pb = read(private_path, parent, candidate, proof_path)
+    # Compare the same controller-driven gameplay endpoints. Timing/cost totals
+    # remain measurements, rather than substitutes for these state checks.
+    fields = ('x', 'y', 'raw', 'cycle', 'power', 'lives', 'engine', 'enemies', 'ticks')
+    for name in NAMES:
+        prior, trial = before[name]['receipt'], private[name]['receipt']
+        assert prior['primary_Legacy_calls'] == trial['primary_Legacy_calls'], name
+        for a, b in zip(prior['phases'], trial['phases'], strict=True):
+            assert a['name'] == b['name']
+            for edge in ('before', 'after'):
+                assert {k: a[edge][k] for k in fields} == {k: b[edge][k] for k in fields}, (name, a['name'], edge)
+        assert {k: prior['terminal'][k] for k in fields} == {k: trial['terminal'][k] for k in fields}, name
     for name, digest in pb.items():
         assert name not in bindings or bindings[name] == digest
         bindings[name] = digest

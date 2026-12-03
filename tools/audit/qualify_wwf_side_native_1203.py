@@ -18,7 +18,7 @@ H=lambda data:sha256(data).hexdigest()
 def read(path,proof,proof_path,downloads=False):
     raw=path.read_bytes();assert raw.endswith(b'\n'),'Incomplete final record'
     rows=[json.loads(line)for line in raw.splitlines()]
-    header=None;cases={};bindings={};errors=[];adapter=False;ended=True;count=0;seen=set()
+    header=None;cases={};bindings={};errors=[];adapter=False;ended=True;count=0;seen=set();run_cases=set()
     for row in rows:
         if row['kind']=='adapter':
             assert ended
@@ -29,7 +29,7 @@ def read(path,proof,proof_path,downloads=False):
             adapter=True
         elif row['kind']=='begin':
             assert adapter and ended
-            adapter=False;ended=False;count=0;seen=set()
+            adapter=False;ended=False;count=0;seen=set();run_cases=set()
             header=row;assert not row['baseline']and row['Downloads']==downloads
             assert row['phase']in('openings','occupied')and len(row['characters'])==len(set(row['characters']))
             assert row['parent_SHA256']==(proof['candidate_SHA256']if downloads else proof['parent_SHA256'])
@@ -47,6 +47,9 @@ def read(path,proof,proof_path,downloads=False):
             assert row['passed']and row['receipt']['passed']and not row['images']and not row['outputs_written']
             assert row['receipt']['character']in header['characters'];seen.add(row['receipt']['character'])
             assert row['receipt']['ROM_SHA256']==row['ROM_SHA256']
+            run_key=(row['ROM_SHA256'],row['receipt']['character'])
+            assert run_key not in run_cases,('Duplicate native cohort',run_key)
+            run_cases.add(run_key)
             if row['ROM_SHA256']!=proof['candidate_SHA256']:
                 assert not downloads and row['phase']=='occupied'and row['ROM_SHA256']==proof['parent_SHA256']
                 assert Path(row['launch_path']).resolve()==Path('C:/Users/kando/Downloads/SMB-Crossover-Latest-WIP-MMC5.nes').resolve()
@@ -61,9 +64,14 @@ def read(path,proof,proof_path,downloads=False):
             if row['passed']:
                 assert seen==set(header['characters'])
                 assert count==len(header['characters'])*(2 if header['phase']=='occupied'and not downloads else 1)
+                images={proof['candidate_SHA256']}
+                if header['phase']=='occupied'and not downloads:images.add(proof['parent_SHA256'])
+                assert run_cases=={(digest,name)for digest in images for name in header['characters']}
             else:
                 assert 'Get-CimInstance Win32_Process'in row['error']and row['error'].startswith("CalledProcessError(1, ['powershell'")
                 errors.append(row)
+        else:
+            raise AssertionError(('Unknown native journal record',row['kind']))
     expected={'openings/'+n for n in NAMES}|{'occupied/'+n for n in OCCUPIED}
     assert set(cases)==expected,sorted(expected-set(cases))
     assert rows[-1]['kind']=='end'and rows[-1]['passed']
@@ -91,13 +99,33 @@ def baseline_receipts(parent):
     return before
 
 
+def baseline_bindings():
+    rows=[json.loads(line)for line in BASELINE.read_bytes().splitlines()]
+    adapter,header=rows[:2]
+    assert adapter['kind']=='adapter'and header['kind']=='begin'
+    assert adapter['adapter']=='run_wwf_side_parent_baseline_1203.py'
+    result=dict(header['sources'])
+    result['tools/audit/'+adapter['adapter']]=adapter['adapter_SHA256']
+    component='tools/audit/compose_shared_parser_current_1203.py'
+    assert result[component]==adapter['component_SHA256']
+    assert all(H((ROOT/name).read_bytes())==digest for name,digest in result.items())
+    return result
+
+
 def qualify(proof_path,private_path,private_clips_path,downloads_path=None,downloads_clips_path=None):
     proof=json.loads(proof_path.read_text());assert proof['passed']and proof['source_CPU_only']and not proof['Mesen']
     private,bindings,errors=read(private_path,proof,proof_path)
     source_bindings=proof.get('bindings',proof.get('source_SHA256'))
     assert source_bindings
-    bindings=json.loads(PARENT_QA.read_text())['bindings']|source_bindings|bindings
+    journal_bindings=bindings;bindings={}
+    for source in(json.loads(PARENT_QA.read_text())['bindings'],source_bindings,journal_bindings):
+        for name,digest in source.items():
+            assert name not in bindings or bindings[name]==digest,('Conflicting source binding',name)
+            bindings[name]=digest
     before=baseline_receipts(proof['parent_SHA256'])
+    for name,digest in baseline_bindings().items():
+        assert name not in bindings or bindings[name]==digest
+        bindings[name]=digest
     costs=[]
     for name in NAMES:
         a=before[name];b=private['openings/'+name]['receipt']
