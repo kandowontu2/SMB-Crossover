@@ -16,14 +16,19 @@ H=lambda data:sha256(data).hexdigest()
 def read(path,proof,proof_path,downloads=False):
     raw=path.read_bytes();assert raw.endswith(b'\n'),'Incomplete final record'
     rows=[json.loads(line)for line in raw.splitlines()]
-    header=None;cases={};bindings={};errors=[]
+    header=None;cases={};bindings={};errors=[];adapter=False;ended=True;count=0;seen=set()
     for row in rows:
         if row['kind']=='adapter':
+            assert ended
             name=row['adapter'];assert name=='run_ff_side_native_1202.py'
             bindings['tools/audit/'+name]=row['adapter_SHA256']
             assert H((ROOT/'tools/audit'/name).read_bytes())==row['adapter_SHA256']
+            adapter=True
         elif row['kind']=='begin':
+            assert adapter and ended
+            adapter=False;ended=False;count=0;seen=set()
             header=row;assert not row['baseline']and row['Downloads']==downloads
+            assert row['phase']in('openings','occupied')and len(row['characters'])==len(set(row['characters']))
             assert row['parent_SHA256']==(proof['candidate_SHA256']if downloads else proof['parent_SHA256'])
             assert row['image_SHA256']==proof['candidate_SHA256']
             assert Path(row['proof']).resolve()==proof_path.resolve()
@@ -33,30 +38,61 @@ def read(path,proof,proof_path,downloads=False):
                 assert H((ROOT/name).read_bytes())==digest
                 bindings[name]=digest
         elif row['kind']=='native_result':
-            assert header and row['phase']==header['phase']
-            if row['ROM_SHA256']!=proof['candidate_SHA256']:continue
+            assert header and not ended and row['phase']==header['phase']
+            count+=1;assert row['index']==count
+            assert H(json.dumps(row['receipt'],sort_keys=True).encode())==row['receipt_SHA256'],'Receipt content/hash mismatch'
             assert row['passed']and row['receipt']['passed']and not row['images']and not row['outputs_written']
-            assert row['receipt']['ROM_SHA256']==proof['candidate_SHA256']
+            assert row['receipt']['character']in header['characters'];seen.add(row['receipt']['character'])
+            assert row['receipt']['ROM_SHA256']==row['ROM_SHA256']
+            if row['ROM_SHA256']!=proof['candidate_SHA256']:
+                assert not downloads and row['phase']=='occupied'and row['ROM_SHA256']==proof['parent_SHA256']
+                assert Path(row['launch_path']).resolve()==Path('C:/Users/kando/Downloads/SMB-Crossover-Latest-WIP-MMC5.nes').resolve()
+                continue
             expected=Path('C:/Users/kando/Downloads/SMB-Crossover-Latest-WIP-MMC5.nes')if downloads else ROOT/'build/smb2-flag-native-1113/candidate.nes'
             assert Path(row['launch_path']).resolve()==expected.resolve()
             key=row['phase']+'/'+row['receipt']['character'];assert key not in cases,key
             cases[key]=row
-        elif row['kind']=='end'and not row['passed']:
-            assert 'Get-CimInstance Win32_Process'in row['error']and row['error'].startswith("CalledProcessError(1, ['powershell'")
-            errors.append(row)
+        elif row['kind']=='end':
+            assert header and not ended and row['phase']==header['phase']and row['native_results']==count
+            ended=True
+            if row['passed']:
+                assert seen==set(header['characters'])
+                assert count==len(header['characters'])*(2 if header['phase']=='occupied'and not downloads else 1)
+            else:
+                assert 'Get-CimInstance Win32_Process'in row['error']and row['error'].startswith("CalledProcessError(1, ['powershell'")
+                errors.append(row)
     expected={'openings/'+n for n in NAMES}|{'occupied/'+n for n in OCCUPIED}
     assert set(cases)==expected,sorted(expected-set(cases))
     assert rows[-1]['kind']=='end'and rows[-1]['passed']
     return cases,bindings,errors
 
 
+def baseline_receipts(parent):
+    rows=[json.loads(line)for line in BASELINE.read_bytes().splitlines()]
+    assert len(rows)==len(NAMES)+3 and rows[0]['kind']=='adapter'and rows[1]['kind']=='begin'
+    header=rows[1]
+    assert header['baseline']and not header['Downloads']and header['phase']=='openings'
+    assert header['parent_SHA256']==header['image_SHA256']==parent
+    assert tuple(header['characters'])==NAMES
+    before={}
+    for index,row in enumerate(rows[2:-1],1):
+        assert row['kind']=='native_result'and row['phase']=='openings'and row['index']==index
+        assert row['passed']and row['receipt']['passed']and not row['images']and not row['outputs_written']
+        assert row['ROM_SHA256']==row['receipt']['ROM_SHA256']==parent
+        assert H(json.dumps(row['receipt'],sort_keys=True).encode())==row['receipt_SHA256']
+        assert Path(row['launch_path']).resolve()==Path('C:/Users/kando/Downloads/SMB-Crossover-Latest-WIP-MMC5.nes').resolve()
+        name=row['receipt']['character'];assert name in NAMES and name not in before
+        before[name]=row['receipt']
+    assert rows[-1]['kind']=='end'and rows[-1]['phase']=='openings'and rows[-1]['passed']and rows[-1]['native_results']==len(NAMES)
+    assert set(before)==set(NAMES)
+    return before
+
+
 def qualify(proof_path,private_path,downloads_path=None):
     proof=json.loads(proof_path.read_text());assert proof['passed']and proof['source_CPU_only']and not proof['Mesen']
     private,bindings,errors=read(private_path,proof,proof_path)
     bindings=json.loads(PARENT_QA.read_text())['bindings']|proof['bindings']|bindings
-    baseline=[json.loads(line)for line in BASELINE.read_bytes().splitlines()]
-    before={x['receipt']['character']:x['receipt']for x in baseline if x['kind']=='native_result'}
-    assert set(before)==set(NAMES)
+    before=baseline_receipts(proof['parent_SHA256'])
     costs=[]
     for name in NAMES:
         a=before[name];b=private['openings/'+name]['receipt']
