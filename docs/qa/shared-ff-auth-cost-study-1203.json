@@ -1,0 +1,174 @@
+{
+  "source_CPU_only": true,
+  "Mesen": false,
+  "ROM_copies": 0,
+  "output_files": 1,
+  "input_SHA256": "a40030f3404651d74c82eaf23aa67103395b9f9b546e37883866ec8dab04600f",
+  "BEBank_SHA256": "9c1964be0c8fb66807dfb1c9d3ab86b37c0197248a76fa4464ae0997f3281325",
+  "rows": [
+    {
+      "name": "FF FIGHTER",
+      "phase": "idle",
+      "Main": 42458,
+      "NMI": 4286,
+      "completed_checks": 17,
+      "check_cycles": {
+        "268": 6,
+        "262": 11
+      },
+      "entry_counts": {
+        "AA2D": 6,
+        "AA2F": 11
+      },
+      "full16_checks": 17,
+      "exclusive_native_check_cycles": 4490,
+      "immutable_ROM_compare_cycles": 1088,
+      "loop_branch_cycles": 187,
+      "unqualified_immediate_unroll_gross_saving": 731
+    },
+    {
+      "name": "FF FIGHTER",
+      "phase": "Right",
+      "Main": 42434,
+      "NMI": 3514,
+      "completed_checks": 17,
+      "check_cycles": {
+        "268": 6,
+        "262": 11
+      },
+      "entry_counts": {
+        "AA2D": 6,
+        "AA2F": 11
+      },
+      "full16_checks": 17,
+      "exclusive_native_check_cycles": 4490,
+      "immutable_ROM_compare_cycles": 1088,
+      "loop_branch_cycles": 187,
+      "unqualified_immediate_unroll_gross_saving": 731
+    },
+    {
+      "name": "FF WHITE MAGE",
+      "phase": "idle",
+      "Main": 43039,
+      "NMI": 4286,
+      "completed_checks": 17,
+      "check_cycles": {
+        "268": 6,
+        "262": 11
+      },
+      "entry_counts": {
+        "AA2D": 6,
+        "AA2F": 11
+      },
+      "full16_checks": 17,
+      "exclusive_native_check_cycles": 4490,
+      "immutable_ROM_compare_cycles": 1088,
+      "loop_branch_cycles": 187,
+      "unqualified_immediate_unroll_gross_saving": 731
+    },
+    {
+      "name": "FF WHITE MAGE",
+      "phase": "Right",
+      "Main": 43031,
+      "NMI": 3514,
+      "completed_checks": 17,
+      "check_cycles": {
+        "268": 6,
+        "262": 11
+      },
+      "entry_counts": {
+        "AA2D": 6,
+        "AA2F": 11
+      },
+      "full16_checks": 17,
+      "exclusive_native_check_cycles": 4490,
+      "immutable_ROM_compare_cycles": 1088,
+      "loop_branch_cycles": 187,
+      "unqualified_immediate_unroll_gross_saving": 731
+    },
+    {
+      "name": "FF BLACK MAGE",
+      "phase": "idle",
+      "Main": 43019,
+      "NMI": 4286,
+      "completed_checks": 17,
+      "check_cycles": {
+        "268": 6,
+        "262": 11
+      },
+      "entry_counts": {
+        "AA2D": 6,
+        "AA2F": 11
+      },
+      "full16_checks": 17,
+      "exclusive_native_check_cycles": 4490,
+      "immutable_ROM_compare_cycles": 1088,
+      "loop_branch_cycles": 187,
+      "unqualified_immediate_unroll_gross_saving": 731
+    },
+    {
+      "name": "FF BLACK MAGE",
+      "phase": "Right",
+      "Main": 43011,
+      "NMI": 3514,
+      "completed_checks": 17,
+      "check_cycles": {
+        "268": 6,
+        "262": 11
+      },
+      "entry_counts": {
+        "AA2D": 6,
+        "AA2F": 11
+      },
+      "full16_checks": 17,
+      "exclusive_native_check_cycles": 4490,
+      "immutable_ROM_compare_cycles": 1088,
+      "loop_branch_cycles": 187,
+      "unqualified_immediate_unroll_gross_saving": 731
+    },
+    {
+      "name": "FF THIEF",
+      "phase": "idle",
+      "Main": 43044,
+      "NMI": 4286,
+      "completed_checks": 17,
+      "check_cycles": {
+        "268": 6,
+        "262": 11
+      },
+      "entry_counts": {
+        "AA2D": 6,
+        "AA2F": 11
+      },
+      "full16_checks": 17,
+      "exclusive_native_check_cycles": 4490,
+      "immutable_ROM_compare_cycles": 1088,
+      "loop_branch_cycles": 187,
+      "unqualified_immediate_unroll_gross_saving": 731
+    },
+    {
+      "name": "FF THIEF",
+      "phase": "Right",
+      "Main": 43036,
+      "NMI": 3514,
+      "completed_checks": 17,
+      "check_cycles": {
+        "268": 6,
+        "262": 11
+      },
+      "entry_counts": {
+        "AA2D": 6,
+        "AA2F": 11
+      },
+      "full16_checks": 17,
+      "exclusive_native_check_cycles": 4490,
+      "immutable_ROM_compare_cycles": 1088,
+      "loop_branch_cycles": 187,
+      "unqualified_immediate_unroll_gross_saving": 731
+    }
+  ],
+  "rewrite_or_funding_qualified": false,
+  "proposed_math": "Keep16volatile-header-readorder and X3..0/DEX evolution. Replace16immutableROM CMPabsX with CMPimm (32cycles), remove four BPLs (11cycles). Gross43/successful check; approximately81 additional bytes. No guards removed and no implementation here.",
+  "source_SHA256": "d06aa320b9c0281ebe6426755250110b504efc8850f642610c36d088a1bb3e7e",
+  "disposition": "Measured/unqualified; no credible byte funding, smaller than acceptedFFside1308. No runtime candidate."
+}

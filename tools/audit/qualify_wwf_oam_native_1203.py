@@ -16,11 +16,12 @@ H=lambda data:sha256(data).hexdigest()
 def read(path,proof,proof_path,downloads=False):
     raw=path.read_bytes();assert raw.endswith(b'\n'),'Incomplete final record'
     rows=[json.loads(line)for line in raw.splitlines()]
-    header=None;cases={};bindings={};errors=[];adapter=False;ended=True;count=0;seen=set()
+    header=None;cases={};bindings={};errors=[];adapter=False;ended=True;count=0;seen=set();adapter_name=None
     for row in rows:
         if row['kind']=='adapter':
             assert ended
-            name=row['adapter'];assert name=='run_wwf_oam_native_1203.py'
+            name=row['adapter'];assert name in('run_wwf_oam_native_1203.py','run_wwf_oam_occupied_native_1203.py')
+            adapter_name=name
             bindings['tools/audit/'+name]=row['adapter_SHA256']
             assert H((ROOT/'tools/audit'/name).read_bytes())==row['adapter_SHA256']
             assert H((ROOT/'tools/audit/compose_shared_wwf_oam_tag_current_1203.py').read_bytes())==row['component_SHA256']
@@ -30,6 +31,7 @@ def read(path,proof,proof_path,downloads=False):
             adapter=False;ended=False;count=0;seen=set()
             header=row;assert not row['baseline']and row['Downloads']==downloads
             assert row['phase']in('openings','occupied')and len(row['characters'])==len(set(row['characters']))
+            if adapter_name=='run_wwf_oam_occupied_native_1203.py':assert row['phase']=='occupied'
             assert row['parent_SHA256']==(proof['candidate_SHA256']if downloads else proof['parent_SHA256'])
             assert row['image_SHA256']==proof['candidate_SHA256']
             assert Path(row['proof']).resolve()==proof_path.resolve()
@@ -60,7 +62,9 @@ def read(path,proof,proof_path,downloads=False):
                 assert seen==set(header['characters'])
                 assert count==len(header['characters'])*(2 if header['phase']=='occupied'and not downloads else 1)
             else:
-                assert 'Get-CimInstance Win32_Process'in row['error']and row['error'].startswith("CalledProcessError(1, ['powershell'")
+                fixture_failure=(row['error']=="AssertionError('and active()and ticks<64')"and count==0
+                    and row['phase']=='occupied'and adapter_name=='run_wwf_oam_native_1203.py'and not downloads)
+                assert fixture_failure or('Get-CimInstance Win32_Process'in row['error']and row['error'].startswith("CalledProcessError(1, ['powershell'"))
                 errors.append(row)
     expected={'openings/'+n for n in NAMES}|{'occupied/'+n for n in OCCUPIED}
     assert set(cases)==expected,sorted(expected-set(cases))
@@ -118,7 +122,9 @@ def qualify(proof_path,private_path,downloads_path=None):
         actual_Downloads_verified=bool(downloads_path),downloads_verification_pending=not bool(downloads_path),
         parent_SHA256=proof['parent_SHA256'],candidate_SHA256=proof['candidate_SHA256'],
         source_proof=str(proof_path.resolve().relative_to(ROOT)).replace('\\','/'),source_proof_SHA256=H(proof_path.read_bytes()),
-        bindings=bindings,checks=checks,opening_cost_comparisons=costs,external_guard_interruptions=errors,
+        bindings=bindings,checks=checks,opening_cost_comparisons=costs,
+        external_guard_interruptions=[r for r in errors if r['error'].startswith('CalledProcessError')],
+        fixture_setup_interruptions=[r for r in errors if r['error'].startswith('AssertionError')],
         scope='Eleven Easy1-1 natural opening identities and natural-Goomba controls for all six wrestlers plus Mario/Mini. No full1-1/all101/all-powerup/lag-free claim.',
         captures=0,videos=0,extra_ROM_files=0,releases=0)
 
