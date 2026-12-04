@@ -1,0 +1,3973 @@
+{
+  "Mesen": false,
+  "ROM_files": 0,
+  "actual_song_roots": 66,
+  "authored_orphan_proof": {
+    "actual_current_pointer_records_into_playlist": 52,
+    "original_playlist_stream_segments": 54,
+    "passed": true,
+    "reason": "Capture/builder iterates all playlist types, including LT_PIPE_BONUS, but runtime tables contain seven explicitly named areas and seven events, omitting that separate role. The complete authored segment walk matches every original source asset byte and only these two segments lack a current root.",
+    "unused_authored_track_bytes": 17144,
+    "unused_authored_tracks": [
+      {
+        "SHA256": "566f0742da5ae23039d70b706617e4392e2a25a48385a2a6608e19b0f5c98d0c",
+        "bytes": 8578,
+        "capture": "bass-16",
+        "file_half_open": [
+          354187,
+          362765
+        ],
+        "segment": "intro",
+        "source_role": "LT_PIPE_BONUS",
+        "source_song": "SngSolarMan",
+        "source_track": 16,
+        "terminal": 255
+      },
+      {
+        "SHA256": "259af52f8ab09bc19ed7c09a8f5b48946e5ca3550e7a76eb68ed9679570123ca",
+        "bytes": 8566,
+        "capture": "ryu-14",
+        "file_half_open": [
+          414781,
+          423347
+        ],
+        "segment": "intro",
+        "source_role": "LT_PIPE_BONUS",
+        "source_song": "SngInformationAndCoercionCustcene",
+        "source_track": 14,
+        "terminal": 255
+      }
+    ]
+  },
+  "bindings": {
+    "audio/expanded/playlist-00.bin": "aa0255fbe0cb5d317473a07ce309597483dcbb0fd69a0a0c71bb734779b67e2c",
+    "audio/expanded/playlist-01.bin": "3fb0baa9508de20ebcb7e697e45d79b0bf4ad561e6094c5be06095fb11b7d137",
+    "audio/expanded/playlist-02.bin": "52ce92af4ec31c31d701be1748d7a390db90ea7e1bbdd3d48694b4c3b67d3b50",
+    "audio/expanded/playlist-03.bin": "83ab7abfb17d7f56925f81da24811a7c07b57f4ee22a354b6c5f60ad224e187a",
+    "audio/expanded/playlist-04.bin": "cd1b48cffb8744a341d443af449608cdf44c1cb4902e2b5122e4af84bc8e0263",
+    "audio/expanded/playlist-05.bin": "ac67da831ba342c380c0c285df7bdc5c46c87542d448093a39ff768379a924e5",
+    "audio/expanded/playlist-06.bin": "1ca538cdcc7d7bd1a9a6064c2889a582e6d410cfe8a34f9938af6975404b449b",
+    "audio/expanded/playlist-07.bin": "9143d2b47cd8a65b3d05e9afa25a6db00c6321581f214bd43bad2f44b12605b7",
+    "audio/expanded/playlist-08.bin": "d6f5c490d2015c8c597af11d131b83e02a2f5f943c6e150083a3190e90924533",
+    "audio/expanded/playlist-09.bin": "888473cd9d55ec2551a103d72d743493b86483ee89244f9ded7ea4c09d9be677",
+    "audio/expanded/playlist-0a.bin": "5e41a76258fc7136ecab83d004a2dd24693f5df075e14f87920f51269e276e3e",
+    "audio/expanded/playlist-0b.bin": "fcab6bd4a89a60d98f46f93c75081656de80aade224e8e5c2f31860bfc92948b",
+    "audio/expanded/playlist-0c.bin": "058dd43f4291b503dcafd51dcbf7d9c52b69c0ddc8cd5a67621f37e3ae50b53b",
+    "audio/expanded/playlist-0d.bin": "f34978025d43ae07713cbb799b6d835edaad3cf0788d97174f8b6851b6b445cc",
+    "audio/expanded/playlist-0e.bin": "5bdec18546477fe60d4d9a9d80376bb976e063e71bd3569d3fbd7600fe6569c3",
+    "audio/expanded/playlist-0f.bin": "25317bcab5051b96443136fcc40748d1af8bd881bb3c15640a41294ddbc7294a",
+    "audio/expanded/playlist-10.bin": "a8d1acb3d4a3cbed4d0c561b038cc5ceba4e9f9047b65c7f65b6bcdd33bddcfd",
+    "audio/expanded/playlist-11.bin": "dbe84d5bde0f82bd71186bb24c32b34a8cb1af8b42cf9ad1976064ad81d9103e",
+    "audio/expanded/playlist-12.bin": "214a51c7cead72c3512e10837ef4c5525e6511312a3c674459d87728712b0073",
+    "audio/expanded/playlist-13.bin": "1832069a60ce90d8b80d182a21ac77efb3d2cc48938f09d9f7dad6fd543a4848",
+    "audio/expanded/scrooge-intro.bin": "96d83327ce96926ce2d5402b39a8dbed398aa360114fbd933f941741c3bedf75",
+    "audio/expanded/scrooge-loop.bin": "ae333a8392e69b9abef1b7243fab744c3bcada0d3780d9d429af21cb2d1ba46a",
+    "audio/full-roster/full-00.bin": "0188e92bb0d838ff1afa9d51745418e0b919ab29fb060ce9c799cf5b321b802e",
+    "audio/full-roster/full-01.bin": "8ae432c35a6e192beb53441960d2fcec7c76f3e107f51ada6dd0effa1fa7ec47",
+    "audio/full-roster/full-02.bin": "2a737e6e65489541cf787ef2c92e5092bbaf071c8d79142cd4094ac4d5049298",
+    "audio/full-roster/full-03.bin": "46bf6f1b4ce9f6d3f097b74a0301cf1a537b7be953cabfa8c7e52f16d64752de",
+    "audio/full-roster/full-04.bin": "07381bc04dc7009fd315de08e24b0666c91aa21cceab85b9903e3bb3699337b5",
+    "audio/full-roster/full-05.bin": "74592191b177130b078b2b3d24b72e26466f39678f62d8631775476f1a8d2725",
+    "audio/full-roster/full-06.bin": "b92e003a07b2b57b4cce69a9a4e1cf873c27b79e07fce230556e3f444a428826",
+    "audio/full-roster/full-07.bin": "f293790a3052708305cb4b54b48ff06cb092c7af3865a1a431e37c31e8609a87",
+    "audio/full-roster/full-08.bin": "029642bdfa32655ed383de5dbe069df100c4453e6508a26b32729f051fe81fc0",
+    "audio/full-roster/full-09.bin": "f22848f0602ac8196d389c35e7bb7224b5e98af3e40149aaeaf01547ad5a4596",
+    "audio/full-roster/full-0a.bin": "5e41eb7c02b9adc75ee1ea885391315afd0c56d98c409c4490540c2df84c1bec",
+    "audio/full-roster/full-0b.bin": "d7b375aeb6dd4814a1fc65f12bd02178ee004525892d3162fee9bf7916cb5a29",
+    "audio/full-roster/full-0c.bin": "225563133451826ddbcbc9aac2755709840f2149d4b1bab837cc62944eb04413",
+    "audio/full-roster/full-0d.bin": "d6a45e36e667ec3321b68b4d6ae82d32f38d37bc04fd36e770900760014477d2",
+    "audio/full-roster/full-0e.bin": "32aa98c0ea931af782405380d5a859b0a810390e76e12b946ef1ddf784792945",
+    "audio/full-roster/full-0f.bin": "2d4a79f0b42a2b0be51d4dcb43c10df9c366d7f49b946d3e5088a3187d1ec6a5",
+    "docs/qa/character-music-audit-components-1203.json": "d730f44f0ff67a543cd5afbe886f2d27d4f4f7695b41b8102724e81cd15e4866",
+    "docs/reference/expanded-playlist-encoding.json": "48166e237bce473e28917d29cb373396aceaab835ab0da6028f737e045ff00d1",
+    "docs/reference/expanded-playlist.json": "a1306d41ab1ce0c61106c4f6de8edbb7943b4f860b7eae1ff2e6da4d9b01bf1f",
+    "smb1base-mmc5-expanded.cfg": "b989e48529095c3fa0b40bdc88fb503c9028b166fa23b2e1b5cbf843aa3b1071",
+    "src/bass_source_sfx.s": "4af2bee3f92c84f6d053c455528d0c8ba290f21ed5f882a0db0e32699f1a3f5f",
+    "src/cv3_dmc_complete.s": "106f1fdc4a17c17b3cb56ec763ae4984207cc5b9a2a80122466ca5db32ec7739",
+    "src/cv3_dmc_owner.inc": "49a9fcd495ee1feae459c778c744290ed63193201f4d313bf502261c17486c78",
+    "src/expanded.s": "1cadce22870e899b8e3d107612fd464d9e7295d53ed269aaca4348a3609b9421",
+    "src/expanded_audio.s": "39600ed73bcc08c66b7d4c726a8f398c8470d70d72ce865091c94733b72e5422",
+    "src/expanded_music.inc": "84b2a68104a685e0596bcafa8415c307142f78d6285e9de0f8f798dadf53f6d9",
+    "src/full_roster_music.inc": "da0f0df3531c54316fb4b9b8bc9a30b1ed37ad8c66bb7fa5dd0d00790ef6293f",
+    "src/gradius_audio.s": "6e78720d80de735f9d85afe2cf4c4205bde1c197018b0e7ed9af7ded080a1f58",
+    "src/mmc5.s": "83a46b7e0900f0bca284fbbb3a4436f583b004bb762f79f3a2358d72131cd8cb",
+    "src/music_drivers/audio.s": "ff7478f835b65d5f38182f501e9d15e4dedb49b1a31a978cdae9ee9c4fb652e5",
+    "src/player_outlines.s": "f3b7d0f34dbf5e42ab60112c43c5ce4aecd4480aa62f53975715eafe0c225326",
+    "src/remaining_audio.s": "6f5db043fcb9f9e066dbef962c42271e92e68eb4dc393fed55a8d620a8d113ff",
+    "src/rogue_dawn_audio_reader_v6.s": "b7eeab646450b73afb9ab14de6aa1d99127690fc9e1b75bed849f5f0841ce8ca",
+    "src/samus.s": "0b39ad7ad53161dc92d086d1256e9cabce8155bf78265c9d60216844856eba5b",
+    "src/smb2_roster_audio.s": "3cf9d257059ecc3d13e3a3175004caa821c6550ae8e96f72668f96669286d59a",
+    "src/smb2_roster_audio_writers.inc": "d47f13f6885c21df410d9713b2e8dcb71e4cd7fce3dd51672a28094c3225d9de",
+    "src/sound_test.s": "9ddf8dc1b1fb29cbc4a0ccf5e5643775979192b4d667e40a1cfaee1e96d5d7d3",
+    "tools/audit/check_shared_ff_body_readers_1203.py": "b3f03f10eb92283de74ef4c855a1fbdcfd0d8b9e278d57b86fd9ed01a6ab3c4d",
+    "tools/audit/check_shared_ff_gate_funding_readers_1203.py": "8308d3136dc205ca3a9c5a970df0803196748a9d49241cd14cd025ecc07d5575",
+    "tools/audit/check_shared_ff_hot_draw_ingress_1203.py": "5c7e7a4c9c8c66949de21759dbb7602ff040d6a2884cba6f4246cd0052b56195",
+    "tools/audit/check_shared_tail_residency_1130.py": "9a2676b6c84750fec6edf603297a29479f6918e6cb912ed8a8e7faeef27ea86c",
+    "tools/audit/compose_shared_ff_frame_cache_1203.py": "1afc8376d2bad04b469ea49c0db26f97406fc49cc057d5a6458b18f57c4cdaeb",
+    "tools/audit/prince_cold_header_compact_1130.py": "33cbc539276c1cad8e646e86c1dbfd3c2003490bfa79673636233e69e873f8bf",
+    "tools/audit/prove_native_audio_frame_token_1110_v1.py": "dfb269e33dac64e871c95060710dfe51a654344dbaffa6f982a1a2614d971606",
+    "tools/audit/study_music_storage_repack_1203.py": "fd262f5801bd90492aa4f2d82d5974c148fcbde9e741004dfa268811e7631c88",
+    "tools/reference/build_new_roster_audio.py": "69b674cdf86795c60f29041e09ab61f2d1f466affac58834a7fe5a1451b9f237",
+    "tools/reference/build_playlist_audio.py": "a8d285ac62f34823ec4aa531efff51f9c4dafe625939b2d68316ccddd6b6135f",
+    "tools/reference/native_audio_frame_token_1110_v1.s": "06993f5174a4cdd23503e90f2cdf4c45ff49b4ee4979b0badd57ff76f6481f0d"
+  },
+  "declared_source_asset_bytes": 287181,
+  "decoder_contract": {
+    "RawByte": "A000..BFFF, wraps C000\u2192A000 and advances physicalROM bank",
+    "exact_decoded_tokens_preserved": true,
+    "flag_group_tokens": 8,
+    "history_bytes": 2048,
+    "immutable_macro_records": "C38 C4B0..<C858; unchanged,222 typedrecords/32entryboundedstack",
+    "match_distance_half_open": [
+      1,
+      2049
+    ],
+    "match_lengths_half_open": [
+      3,
+      35
+    ],
+    "no_added_RAM_or_decoder_required_for_repack": true,
+    "root_retarget_records": 66,
+    "special_ground": "Root39 retains735B compressed frameIDs +369B indexed voice data. The following28B are non-FF residual source bytes, NOT presumed padding. Indexed BA2B/BAC0/BB18 readers remain fixed; no relocation grant."
+  },
+  "elapsed_seconds": 9.22,
+  "new_same_codec_bytes": 262849,
+  "occupied_auxiliary_bytes": 369,
+  "parent_SHA256": "4163414fb60303723f4f65940bf4605416d84728b5ab646ddd35ef9209708a7d",
+  "passed": true,
+  "qualified_runtime_funding_lease": false,
+  "records": [
+    {
+      "PC": "B14E",
+      "bank": 58,
+      "codec": "legacy",
+      "decoded_SHA256": "b4ada8453650d53d1cc1e2a8ead642fcf0e6a19342ffd90a91c25d52aa65944c",
+      "decoded_alias_of": null,
+      "decoded_token_bytes": 106,
+      "encoded_alias_of": null,
+      "file_half_open": [
+        479582,
+        479667
+      ],
+      "frames": 43,
+      "id": 0,
+      "old_SHA256": "539ac28319ce6359528e222ff47d6c934dd2cf4109994400b439594c4770adf7",
+      "old_compressed_bytes": 85,
+      "optimal_same_codec_bytes": 85,
+      "owned_auxiliary_bytes": 0,
+      "repacked_SHA256": "539ac28319ce6359528e222ff47d6c934dd2cf4109994400b439594c4770adf7",
+      "savings": 0,
+      "terminal": 28,
+      "top_level_commands": 61,
+      "uses": [
+        {
+          "family": 6,
+          "role": 0,
+          "table": 0
+        },
+        {
+          "family": 6,
+          "role": 1,
+          "table": 0
+        },
+        {
+          "family": 6,
+          "role": 2,
+          "table": 0
+        },
+        {
+          "family": 6,
+          "role": 3,
+          "table": 0
+        },
+        {
+          "family": 6,
+          "role": 4,
+          "table": 0
+        },
+        {
+          "family": 6,
+          "role": 5,
+          "table": 0
+        },
+        {
+          "family": 6,
+          "role": 6,
+          "table": 0
+        },
+        {
+          "family": 6,
+          "role": 6,
+          "table": 2
+        },
+        {
+          "family": 12,
+          "role": 6,
+          "table": 2
+        }
+      ]
+    },
+    {
+      "PC": "B6DA",
+      "bank": 57,
+      "codec": "legacy",
+      "decoded_SHA256": "ca37f500da5ebec1915165039bd0c60dac6f402be778a42e40342149882ecb95",
+      "decoded_alias_of": null,
+      "decoded_token_bytes": 232,
+      "encoded_alias_of": null,
+      "file_half_open": [
+        472810,
+        472924
+      ],
+      "frames": 0,
+      "id": 1,
+      "old_SHA256": "1e31a4dc08be728a9b74a94a95fbd7aee9562b3a684da6b39830d43a18d5ea27",
+      "old_compressed_bytes": 114,
+      "optimal_same_codec_bytes": 114,
+      "owned_auxiliary_bytes": 0,
+      "repacked_SHA256": "1e31a4dc08be728a9b74a94a95fbd7aee9562b3a684da6b39830d43a18d5ea27",
+      "savings": 0,
+      "terminal": 28,
+      "top_level_commands": 158,
+      "uses": [
+        {
+          "family": 7,
+          "role": 0,
+          "table": 0
+        }
+      ]
+    },
+    {
+      "PC": "A123",
+      "bank": 58,
+      "codec": "legacy",
+      "decoded_SHA256": "1cb27db22eca69cf47c222390eccd55b7ffa3c17202bc00e38b118aed43e5646",
+      "decoded_alias_of": null,
+      "decoded_token_bytes": 36,
+      "encoded_alias_of": null,
+      "file_half_open": [
+        475443,
+        475484
+      ],
+      "frames": 0,
+      "id": 2,
+      "old_SHA256": "d7bd5f759e4556ef063be5c3a44f95e4203664056cfca5f7bfe5eecc1f523096",
+      "old_compressed_bytes": 41,
+      "optimal_same_codec_bytes": 41,
+      "owned_auxiliary_bytes": 0,
+      "repacked_SHA256": "d7bd5f759e4556ef063be5c3a44f95e4203664056cfca5f7bfe5eecc1f523096",
+      "savings": 0,
+      "terminal": 28,
+      "top_level_commands": 20,
+      "uses": [
+        {
+          "family": 7,
+          "role": 1,
+          "table": 0
+        }
+      ]
+    },
+    {
+      "PC": "BBB8",
+      "bank": 57,
+      "codec": "legacy",
+      "decoded_SHA256": "8c2230182bbddb2e5f54678d6ff4a2f74ca4166663f208e6619a95e396ef37ab",
+      "decoded_alias_of": null,
+      "decoded_token_bytes": 31,
+      "encoded_alias_of": null,
+      "file_half_open": [
+        474056,
+        474091
+      ],
+      "frames": 0,
+      "id": 3,
+      "old_SHA256": "c495997e04840dfcb063ce79d13b6a5f23bb715a5d042e7b3ae1298e72ed4992",
+      "old_compressed_bytes": 35,
+      "optimal_same_codec_bytes": 35,
+      "owned_auxiliary_bytes": 0,
+      "repacked_SHA256": "c495997e04840dfcb063ce79d13b6a5f23bb715a5d042e7b3ae1298e72ed4992",
+      "savings": 0,
+      "terminal": 28,
+      "top_level_commands": 17,
+      "uses": [
+        {
+          "family": 7,
+          "role": 2,
+          "table": 0
+        }
+      ]
+    },
+    {
+      "PC": "A40C",
+      "bank": 58,
+      "codec": "legacy",
+      "decoded_SHA256": "0efe7abccb401cea171bc10500b15ad50ca92f99e388bad6121640f3757fc355",
+      "decoded_alias_of": null,
+      "decoded_token_bytes": 34,
+      "encoded_alias_of": null,
+      "file_half_open": [
+        476188,
+        476227
+      ],
+      "frames": 0,
+      "id": 4,
+      "old_SHA256": "8332ac98e60f8b9f63c391f29bf8d2bb1b64ec74d9e13eae0c0767f462af21de",
+      "old_compressed_bytes": 39,
+      "optimal_same_codec_bytes": 39,
+      "owned_auxiliary_bytes": 0,
+      "repacked_SHA256": "8332ac98e60f8b9f63c391f29bf8d2bb1b64ec74d9e13eae0c0767f462af21de",
+      "savings": 0,
+      "terminal": 28,
+      "top_level_commands": 18,
+      "uses": [
+        {
+          "family": 7,
+          "role": 3,
+          "table": 0
+        }
+      ]
+    },
+    {
+      "PC": "AC9E",
+      "bank": 58,
+      "codec": "legacy",
+      "decoded_SHA256": "645a758411c458f10f5718c63703e47ac80d7868355031a9394f413e3ad2e512",
+      "decoded_alias_of": null,
+      "decoded_token_bytes": 34,
+      "encoded_alias_of": null,
+      "file_half_open": [
+        478382,
+        478421
+      ],
+      "frames": 0,
+      "id": 5,
+      "old_SHA256": "c8340f9e17decb1cde747b6b230487bb4bf01f8cdf34955921686429d72ed84f",
+      "old_compressed_bytes": 39,
+      "optimal_same_codec_bytes": 39,
+      "owned_auxiliary_bytes": 0,
+      "repacked_SHA256": "c8340f9e17decb1cde747b6b230487bb4bf01f8cdf34955921686429d72ed84f",
+      "savings": 0,
+      "terminal": 28,
+      "top_level_commands": 18,
+      "uses": [
+        {
+          "family": 7,
+          "role": 4,
+          "table": 0
+        }
+      ]
+    },
+    {
+      "PC": "AE36",
+      "bank": 58,
+      "codec": "legacy",
+      "decoded_SHA256": "93f14049c89f5791337d3a1626f389f951477b7cc5c6a601cd2e54ea6ca0d3fd",
+      "decoded_alias_of": null,
+      "decoded_token_bytes": 34,
+      "encoded_alias_of": null,
+      "file_half_open": [
+        478790,
+        478829
+      ],
+      "frames": 0,
+      "id": 6,
+      "old_SHA256": "b0813b3b974cea3cefc5642fdfccfa53919988ecc5cfa1f340d9b7bb02d85f19",
+      "old_compressed_bytes": 39,
+      "optimal_same_codec_bytes": 39,
+      "owned_auxiliary_bytes": 0,
+      "repacked_SHA256": "b0813b3b974cea3cefc5642fdfccfa53919988ecc5cfa1f340d9b7bb02d85f19",
+      "savings": 0,
+      "terminal": 28,
+      "top_level_commands": 18,
+      "uses": [
+        {
+          "family": 7,
+          "role": 5,
+          "table": 0
+        }
+      ]
+    },
+    {
+      "PC": "AF81",
+      "bank": 58,
+      "codec": "legacy",
+      "decoded_SHA256": "56b813b7c26c2a137c40136551d4073c5fa6b0abb886333f5da009b3a19e11cd",
+      "decoded_alias_of": null,
+      "decoded_token_bytes": 34,
+      "encoded_alias_of": null,
+      "file_half_open": [
+        479121,
+        479160
+      ],
+      "frames": 0,
+      "id": 7,
+      "old_SHA256": "7cdb45b9d70dad8a04aa36d45abadf35c29ab3cdb751ac7087359d577d072afb",
+      "old_compressed_bytes": 39,
+      "optimal_same_codec_bytes": 39,
+      "owned_auxiliary_bytes": 0,
+      "repacked_SHA256": "7cdb45b9d70dad8a04aa36d45abadf35c29ab3cdb751ac7087359d577d072afb",
+      "savings": 0,
+      "terminal": 28,
+      "top_level_commands": 18,
+      "uses": [
+        {
+          "family": 7,
+          "role": 6,
+          "table": 0
+        },
+        {
+          "family": 7,
+          "role": 6,
+          "table": 2
+        }
+      ]
+    },
+    {
+      "PC": "B86C",
+      "bank": 58,
+      "codec": "legacy",
+      "decoded_SHA256": "d133d08324be121292c144f256f7e265ae9fa7fcce2c332704db877dbca6aac2",
+      "decoded_alias_of": null,
+      "decoded_token_bytes": 4,
+      "encoded_alias_of": null,
+      "file_half_open": [
+        481404,
+        481409
+      ],
+      "frames": 1,
+      "id": 8,
+      "old_SHA256": "065d9d42f0bc561a53a2c0d97693655b62ba340b6d7b5d25501a351cd79a2250",
+      "old_compressed_bytes": 5,
+      "optimal_same_codec_bytes": 5,
+      "owned_auxiliary_bytes": 0,
+      "repacked_SHA256": "065d9d42f0bc561a53a2c0d97693655b62ba340b6d7b5d25501a351cd79a2250",
+      "savings": 0,
+      "terminal": 255,
+      "top_level_commands": 3,
+      "uses": [
+        {
+          "family": 8,
+          "role": 0,
+          "table": 0
+        },
+        {
+          "family": 8,
+          "role": 1,
+          "table": 0
+        },
+        {
+          "family": 8,
+          "role": 2,
+          "table": 0
+        },
+        {
+          "family": 8,
+          "role": 3,
+          "table": 0
+        },
+        {
+          "family": 8,
+          "role": 4,
+          "table": 0
+        },
+        {
+          "family": 8,
+          "role": 5,
+          "table": 0
+        },
+        {
+          "family": 8,
+          "role": 6,
+          "table": 0
+        },
+        {
+          "family": 10,
+          "role": 6,
+          "table": 0
+        },
+        {
+          "family": 8,
+          "role": 0,
+          "table": 1
+        },
+        {
+          "family": 8,
+          "role": 1,
+          "table": 1
+        },
+        {
+          "family": 8,
+          "role": 2,
+          "table": 1
+        },
+        {
+          "family": 8,
+          "role": 3,
+          "table": 1
+        },
+        {
+          "family": 8,
+          "role": 4,
+          "table": 1
+        },
+        {
+          "family": 8,
+          "role": 5,
+          "table": 1
+        },
+        {
+          "family": 8,
+          "role": 6,
+          "table": 1
+        },
+        {
+          "family": 10,
+          "role": 6,
+          "table": 1
+        },
+        {
+          "family": 8,
+          "role": 0,
+          "table": 2
+        },
+        {
+          "family": 8,
+          "role": 1,
+          "table": 2
+        },
+        {
+          "family": 8,
+          "role": 2,
+          "table": 2
+        },
+        {
+          "family": 8,
+          "role": 3,
+          "table": 2
+        },
+        {
+          "family": 8,
+          "role": 4,
+          "table": 2
+        },
+        {
+          "family": 8,
+          "role": 5,
+          "table": 2
+        },
+        {
+          "family": 8,
+          "role": 6,
+          "table": 2
+        },
+        {
+          "family": 9,
+          "role": 0,
+          "table": 2
+        },
+        {
+          "family": 11,
+          "role": 0,
+          "table": 2
+        },
+        {
+          "family": 8,
+          "role": 0,
+          "table": 3
+        },
+        {
+          "family": 8,
+          "role": 1,
+          "table": 3
+        },
+        {
+          "family": 8,
+          "role": 2,
+          "table": 3
+        },
+        {
+          "family": 8,
+          "role": 3,
+          "table": 3
+        },
+        {
+          "family": 8,
+          "role": 4,
+          "table": 3
+        },
+        {
+          "family": 8,
+          "role": 5,
+          "table": 3
+        },
+        {
+          "family": 8,
+          "role": 6,
+          "table": 3
+        },
+        {
+          "family": 9,
+          "role": 0,
+          "table": 3
+        },
+        {
+          "family": 11,
+          "role": 0,
+          "table": 3
+        }
+      ]
+    },
+    {
+      "PC": "A000",
+      "bank": 39,
+      "codec": "legacy",
+      "decoded_SHA256": "5fed3221f0b0fffc763a497e2ffefdd7d2706ea86268b2ff0cb3e50b6ad8807b",
+      "decoded_alias_of": null,
+      "decoded_token_bytes": 22348,
+      "encoded_alias_of": null,
+      "file_half_open": [
+        319504,
+        329628
+      ],
+      "frames": 397,
+      "id": 9,
+      "old_SHA256": "5c62feef58c7439dfdb5e944e1cc6dbc9d1e4def131126fb435b35f9c420e5df",
+      "old_compressed_bytes": 10124,
+      "optimal_same_codec_bytes": 9898,
+      "owned_auxiliary_bytes": 0,
+      "repacked_SHA256": "39634568ca445e61bb76f91cc4047b4caecfea4d27527c700fe9c9165d7fc33d",
+      "savings": 226,
+      "terminal": 255,
+      "top_level_commands": 13981,
+      "uses": [
+        {
+          "family": 9,
+          "role": 0,
+          "table": 0
+        },
+        {
+          "family": 9,
+          "role": 0,
+          "table": 1
+        }
+      ]
+    },
+    {
+      "PC": "B0E4",
+      "bank": 41,
+      "codec": "legacy",
+      "decoded_SHA256": "f3781c9f0b53de5ccc8d61294d461aa414a561d7a08cfb52ef59da9156582ab1",
+      "decoded_alias_of": null,
+      "decoded_token_bytes": 13329,
+      "encoded_alias_of": null,
+      "file_half_open": [
+        340212,
+        346153
+      ],
+      "frames": 183,
+      "id": 10,
+      "old_SHA256": "58a88a2377a2ddba4d83cfe108a101f3889b5c44568421e545ebea52e32a969a",
+      "old_compressed_bytes": 5941,
+      "optimal_same_codec_bytes": 5831,
+      "owned_auxiliary_bytes": 0,
+      "repacked_SHA256": "ca24468d49439a6930a0a972fb35a55e2057f4a9ce3b442b3554041e5747b4c8",
+      "savings": 110,
+      "terminal": 255,
+      "top_level_commands": 9405,
+      "uses": [
+        {
+          "family": 9,
+          "role": 1,
+          "table": 0
+        },
+        {
+          "family": 9,
+          "role": 1,
+          "table": 1
+        }
+      ]
+    },
+    {
+      "PC": "A78C",
+      "bank": 40,
+      "codec": "legacy",
+      "decoded_SHA256": "35c742def04da734b4e0843a9717ce6065af8f16c927e59b6c789d1858eef243",
+      "decoded_alias_of": null,
+      "decoded_token_bytes": 21634,
+      "encoded_alias_of": null,
+      "file_half_open": [
+        329628,
+        340212
+      ],
+      "frames": 525,
+      "id": 11,
+      "old_SHA256": "d32a1c20a5d8c266bc76d68cd40418d4e4cfb14d2e4cfc2d2e547f2e77feb566",
+      "old_compressed_bytes": 10584,
+      "optimal_same_codec_bytes": 10438,
+      "owned_auxiliary_bytes": 0,
+      "repacked_SHA256": "3ae42b1a5b8e738daeac9b039790d562823d8289d7f89d3821f19bb0aed519a7",
+      "savings": 146,
+      "terminal": 255,
+      "top_level_commands": 13689,
+      "uses": [
+        {
+          "family": 9,
+          "role": 2,
+          "table": 0
+        },
+        {
+          "family": 9,
+          "role": 2,
+          "table": 1
+        }
+      ]
+    },
+    {
+      "PC": "A819",
+      "bank": 42,
+      "codec": "legacy",
+      "decoded_SHA256": "6e46b48da5f185decc2ed731fe8f0c0fc2bc6068451e7d9774a3138db300eed9",
+      "decoded_alias_of": null,
+      "decoded_token_bytes": 16845,
+      "encoded_alias_of": null,
+      "file_half_open": [
+        346153,
+        354187
+      ],
+      "frames": 85,
+      "id": 12,
+      "old_SHA256": "1ad810a95695f8642c59476451677335344b0ee857d9ce721c01329a148690fb",
+      "old_compressed_bytes": 8034,
+      "optimal_same_codec_bytes": 7814,
+      "owned_auxiliary_bytes": 0,
+      "repacked_SHA256": "4653878c5d0c6ccd88f043679862049735b21d3231de15a61c8bfc938b4d4d80",
+      "savings": 220,
+      "terminal": 255,
+      "top_level_commands": 11379,
+      "uses": [
+        {
+          "family": 9,
+          "role": 3,
+          "table": 0
+        },
+        {
+          "family": 9,
+          "role": 3,
+          "table": 1
+        }
+      ]
+    },
+    {
+      "PC": "A8FD",
+      "bank": 44,
+      "codec": "legacy",
+      "decoded_SHA256": "a99214e1dd08ca0937a8f941e08ea17a91bbbfe7b6db1bd4c794824ab816a2e9",
+      "decoded_alias_of": null,
+      "decoded_token_bytes": 18426,
+      "encoded_alias_of": null,
+      "file_half_open": [
+        362765,
+        368125
+      ],
+      "frames": 51,
+      "id": 13,
+      "old_SHA256": "da938e78d016dcff7505a5cea2aa02eb18078da8ef52fe674b3328982711146e",
+      "old_compressed_bytes": 5360,
+      "optimal_same_codec_bytes": 5255,
+      "owned_auxiliary_bytes": 0,
+      "repacked_SHA256": "0b8af1a44408b3d0a61334639b1f931cfd2ea9214568bf9fb7bcbb95ab7fa1a7",
+      "savings": 105,
+      "terminal": 255,
+      "top_level_commands": 12218,
+      "uses": [
+        {
+          "family": 9,
+          "role": 4,
+          "table": 0
+        },
+        {
+          "family": 9,
+          "role": 4,
+          "table": 1
+        }
+      ]
+    },
+    {
+      "PC": "BDED",
+      "bank": 44,
+      "codec": "legacy",
+      "decoded_SHA256": "2d23de69baf1d916d4c7bfc583bd5c87858bf6db8aab22ae15ef5e97f7fc58ff",
+      "decoded_alias_of": null,
+      "decoded_token_bytes": 19957,
+      "encoded_alias_of": null,
+      "file_half_open": [
+        368125,
+        373004
+      ],
+      "frames": 500,
+      "id": 14,
+      "old_SHA256": "2fed3a77d7459bad60afbef502b919f8ae4f5d2db5cd6be0da9a0213260ec15b",
+      "old_compressed_bytes": 4879,
+      "optimal_same_codec_bytes": 4798,
+      "owned_auxiliary_bytes": 0,
+      "repacked_SHA256": "07e33a3a1626f9586d814774d70260ea1db2c983b22c632db373a7dcce73d2e4",
+      "savings": 81,
+      "terminal": 255,
+      "top_level_commands": 12780,
+      "uses": [
+        {
+          "family": 9,
+          "role": 5,
+          "table": 0
+        },
+        {
+          "family": 9,
+          "role": 5,
+          "table": 1
+        }
+      ]
+    },
+    {
+      "PC": "B0FC",
+      "bank": 45,
+      "codec": "legacy",
+      "decoded_SHA256": "1549510f771c5e3320b3d671009f872317ec458456637ac0c460aa795a6214c4",
+      "decoded_alias_of": null,
+      "decoded_token_bytes": 18938,
+      "encoded_alias_of": null,
+      "file_half_open": [
+        373004,
+        378698
+      ],
+      "frames": 278,
+      "id": 15,
+      "old_SHA256": "27e4def8ce8b86eba41e22a4437b0028a2d90b406a7aa20d2fb8d849ae6d1524",
+      "old_compressed_bytes": 5694,
+      "optimal_same_codec_bytes": 5568,
+      "owned_auxiliary_bytes": 0,
+      "repacked_SHA256": "4c2b7f65235437091eea0f3e2411d062a3f04e764e70178fe56317d5ff9bab9e",
+      "savings": 126,
+      "terminal": 255,
+      "top_level_commands": 12774,
+      "uses": [
+        {
+          "family": 9,
+          "role": 6,
+          "table": 0
+        },
+        {
+          "family": 9,
+          "role": 6,
+          "table": 1
+        }
+      ]
+    },
+    {
+      "PC": "B71A",
+      "bank": 47,
+      "codec": "legacy",
+      "decoded_SHA256": "7ddbc9c35883934a24de9ee70088602f0413fe7aeac880b80a294e34c65cfe9c",
+      "decoded_alias_of": null,
+      "decoded_token_bytes": 20195,
+      "encoded_alias_of": null,
+      "file_half_open": [
+        390954,
+        396143
+      ],
+      "frames": 18,
+      "id": 16,
+      "old_SHA256": "2cd6cc9601fcefbd8460d204c2b6a05a7c86d66eed1629d4daa360f90817193a",
+      "old_compressed_bytes": 5189,
+      "optimal_same_codec_bytes": 5026,
+      "owned_auxiliary_bytes": 0,
+      "repacked_SHA256": "adf627b43dd924ed1c2f154fa41362ccb0aa5c88f2f08b42e6431c0af6ba54b6",
+      "savings": 163,
+      "terminal": 255,
+      "top_level_commands": 13058,
+      "uses": [
+        {
+          "family": 10,
+          "role": 0,
+          "table": 0
+        },
+        {
+          "family": 10,
+          "role": 0,
+          "table": 1
+        }
+      ]
+    },
+    {
+      "PC": "A0C4",
+      "bank": 49,
+      "codec": "legacy",
+      "decoded_SHA256": "acc54115cca3e186bed08c586bb7b6a6983e8302a1ac89da1c59b14b8af6f8d6",
+      "decoded_alias_of": null,
+      "decoded_token_bytes": 22785,
+      "encoded_alias_of": null,
+      "file_half_open": [
+        401620,
+        407384
+      ],
+      "frames": 19,
+      "id": 17,
+      "old_SHA256": "9ab269f2b49c4e6b232428bfbec4dd3648a8582f4f19dfc4d680463973340066",
+      "old_compressed_bytes": 5764,
+      "optimal_same_codec_bytes": 5664,
+      "owned_auxiliary_bytes": 0,
+      "repacked_SHA256": "64d3b3e146e14c50de33f0d415c8f036a2ecc349dd9b3cba2c6db2b22ddcc508",
+      "savings": 100,
+      "terminal": 255,
+      "top_level_commands": 14645,
+      "uses": [
+        {
+          "family": 10,
+          "role": 1,
+          "table": 0
+        },
+        {
+          "family": 10,
+          "role": 1,
+          "table": 1
+        }
+      ]
+    },
+    {
+      "PC": "AB5F",
+      "bank": 48,
+      "codec": "legacy",
+      "decoded_SHA256": "ef14df5fe48c77d8551ac008e36e1ec1d1ce61b036eb692a977be4c3770f1119",
+      "decoded_alias_of": null,
+      "decoded_token_bytes": 18749,
+      "encoded_alias_of": null,
+      "file_half_open": [
+        396143,
+        401620
+      ],
+      "frames": 16,
+      "id": 18,
+      "old_SHA256": "fec4a121712dc52a65f61f7ae896d427bb16aadb56605bc1b0e50424849b91cc",
+      "old_compressed_bytes": 5477,
+      "optimal_same_codec_bytes": 5382,
+      "owned_auxiliary_bytes": 0,
+      "repacked_SHA256": "24d27aaf46c801f3cb81d1fde835f3895d64ccc9f96333ade14be274ba19e6ab",
+      "savings": 95,
+      "terminal": 255,
+      "top_level_commands": 12297,
+      "uses": [
+        {
+          "family": 10,
+          "role": 2,
+          "table": 0
+        },
+        {
+          "family": 10,
+          "role": 2,
+          "table": 1
+        }
+      ]
+    },
+    {
+      "PC": "B748",
+      "bank": 49,
+      "codec": "legacy",
+      "decoded_SHA256": "7cf7ee5c8c8f2a5ff1ffe8674d9a5995c337d42f808836de9c98e0448ca12f6d",
+      "decoded_alias_of": null,
+      "decoded_token_bytes": 24040,
+      "encoded_alias_of": null,
+      "file_half_open": [
+        407384,
+        414781
+      ],
+      "frames": 17,
+      "id": 19,
+      "old_SHA256": "eff78e231651d487ddbd06603625c9503379e3cbd11d2965643e441d31cb1100",
+      "old_compressed_bytes": 7397,
+      "optimal_same_codec_bytes": 7224,
+      "owned_auxiliary_bytes": 0,
+      "repacked_SHA256": "87c8b423546059fac48e78e533dc1c497e22fc7c366973614296f85550fdcdc8",
+      "savings": 173,
+      "terminal": 255,
+      "top_level_commands": 14861,
+      "uses": [
+        {
+          "family": 10,
+          "role": 3,
+          "table": 0
+        },
+        {
+          "family": 10,
+          "role": 3,
+          "table": 1
+        }
+      ]
+    },
+    {
+      "PC": "B5A3",
+      "bank": 51,
+      "codec": "legacy",
+      "decoded_SHA256": "e1a3cbe9d7cc3969605a8af6eb020a4b52021852eb6a9ace577089e0a59af059",
+      "decoded_alias_of": null,
+      "decoded_token_bytes": 19900,
+      "encoded_alias_of": null,
+      "file_half_open": [
+        423347,
+        428152
+      ],
+      "frames": 15,
+      "id": 20,
+      "old_SHA256": "319fd92525e2cbb904182b60286fc6df40545d71c5256034e54202595ab9fcdc",
+      "old_compressed_bytes": 4805,
+      "optimal_same_codec_bytes": 4714,
+      "owned_auxiliary_bytes": 0,
+      "repacked_SHA256": "a8012054206f7809c8b7bbe7af9d8d99fd918f6d4feef33186af858331453ea1",
+      "savings": 91,
+      "terminal": 255,
+      "top_level_commands": 12801,
+      "uses": [
+        {
+          "family": 10,
+          "role": 4,
+          "table": 0
+        },
+        {
+          "family": 10,
+          "role": 4,
+          "table": 1
+        }
+      ]
+    },
+    {
+      "PC": "A868",
+      "bank": 52,
+      "codec": "legacy",
+      "decoded_SHA256": "9e665ea4a8bdb51946cf5bb22b945a8a01716c662ff2828a154b3a4915458c3a",
+      "decoded_alias_of": null,
+      "decoded_token_bytes": 13687,
+      "encoded_alias_of": null,
+      "file_half_open": [
+        428152,
+        430323
+      ],
+      "frames": 263,
+      "id": 21,
+      "old_SHA256": "3dbac3746a6a17086ab6ba77ffe437860af05af5c716bcb1088ab1a5091fff9a",
+      "old_compressed_bytes": 2171,
+      "optimal_same_codec_bytes": 2140,
+      "owned_auxiliary_bytes": 0,
+      "repacked_SHA256": "0e105b1ff65bd032b1d939bd9f694de65fbf4e2ca824456a756e8f919ce5f68a",
+      "savings": 31,
+      "terminal": 28,
+      "top_level_commands": 8604,
+      "uses": [
+        {
+          "family": 10,
+          "role": 5,
+          "table": 0
+        }
+      ]
+    },
+    {
+      "PC": "AB94",
+      "bank": 53,
+      "codec": "legacy",
+      "decoded_SHA256": "f32f3af5ee9a298379d82272d5f035828cf991edb9dca56311baa26824549471",
+      "decoded_alias_of": null,
+      "decoded_token_bytes": 19754,
+      "encoded_alias_of": null,
+      "file_half_open": [
+        437156,
+        441808
+      ],
+      "frames": 2783,
+      "id": 22,
+      "old_SHA256": "1f0ab0a6efe64abe76a31dc34a8310430a7189747f6dbfeacbe82b29085db8ba",
+      "old_compressed_bytes": 4652,
+      "optimal_same_codec_bytes": 4564,
+      "owned_auxiliary_bytes": 0,
+      "repacked_SHA256": "7759a1673acce75d36be1da4e46d492e26ba3ec9059cb33c2d4a6bb5ee7f43ed",
+      "savings": 88,
+      "terminal": 255,
+      "top_level_commands": 12469,
+      "uses": [
+        {
+          "family": 11,
+          "role": 0,
+          "table": 0
+        },
+        {
+          "family": 11,
+          "role": 0,
+          "table": 1
+        }
+      ]
+    },
+    {
+      "PC": "ACD6",
+      "bank": 54,
+      "codec": "legacy",
+      "decoded_SHA256": "e058d2b549285c352900fa59d3ef4816f0a1ac3837f70f0483cdbeeadfcc9134",
+      "decoded_alias_of": null,
+      "decoded_token_bytes": 16324,
+      "encoded_alias_of": null,
+      "file_half_open": [
+        445670,
+        452797
+      ],
+      "frames": 1096,
+      "id": 23,
+      "old_SHA256": "0089bd07a4c6641ae92edd248235b6bc4029daf87f0873a5daff5b07e890aede",
+      "old_compressed_bytes": 7127,
+      "optimal_same_codec_bytes": 6947,
+      "owned_auxiliary_bytes": 0,
+      "repacked_SHA256": "be912900f864ff79f789b5f9bd631c8df2817de98917977a154b972bfd664a0c",
+      "savings": 180,
+      "terminal": 255,
+      "top_level_commands": 10432,
+      "uses": [
+        {
+          "family": 11,
+          "role": 1,
+          "table": 0
+        },
+        {
+          "family": 11,
+          "role": 1,
+          "table": 1
+        }
+      ]
+    },
+    {
+      "PC": "BDC0",
+      "bank": 53,
+      "codec": "legacy",
+      "decoded_SHA256": "6128cb4bacc09cf2fba6b8f7662d62a312271ac967def438b19439026111f533",
+      "decoded_alias_of": null,
+      "decoded_token_bytes": 16910,
+      "encoded_alias_of": null,
+      "file_half_open": [
+        441808,
+        445670
+      ],
+      "frames": 1269,
+      "id": 24,
+      "old_SHA256": "ad69d035c7b8245e05b4d906acb79596811f4905da84a264e18cf8e689a06a7d",
+      "old_compressed_bytes": 3862,
+      "optimal_same_codec_bytes": 3718,
+      "owned_auxiliary_bytes": 0,
+      "repacked_SHA256": "82a8fa154d259e9e862bc9bec3c4a940e64a9be3e60d707572798e37752782d9",
+      "savings": 144,
+      "terminal": 255,
+      "top_level_commands": 11533,
+      "uses": [
+        {
+          "family": 11,
+          "role": 2,
+          "table": 0
+        },
+        {
+          "family": 11,
+          "role": 2,
+          "table": 1
+        }
+      ]
+    },
+    {
+      "PC": "A8AD",
+      "bank": 55,
+      "codec": "legacy",
+      "decoded_SHA256": "df82b83bd21407e5ac4e232bb180f962d46b75d250aed2acc50dc6eb0331a088",
+      "decoded_alias_of": null,
+      "decoded_token_bytes": 15965,
+      "encoded_alias_of": null,
+      "file_half_open": [
+        452797,
+        456522
+      ],
+      "frames": 11,
+      "id": 25,
+      "old_SHA256": "b8da4ebd64c9079e78ae09e7f8a074e10cf6539ddc39ca2279b073e6bc6f6496",
+      "old_compressed_bytes": 3725,
+      "optimal_same_codec_bytes": 3659,
+      "owned_auxiliary_bytes": 0,
+      "repacked_SHA256": "afa4ba2ad3e570870209cd3fa69f816fca855fc3d116f83760d7e122fe1abcdb",
+      "savings": 66,
+      "terminal": 255,
+      "top_level_commands": 10758,
+      "uses": [
+        {
+          "family": 11,
+          "role": 3,
+          "table": 0
+        },
+        {
+          "family": 11,
+          "role": 3,
+          "table": 1
+        }
+      ]
+    },
+    {
+      "PC": "B73A",
+      "bank": 55,
+      "codec": "legacy",
+      "decoded_SHA256": "3c710490a02f39c34d31e9d6e39f3ae03739e30eb103e15fdc11449c218840d6",
+      "decoded_alias_of": null,
+      "decoded_token_bytes": 12388,
+      "encoded_alias_of": null,
+      "file_half_open": [
+        456522,
+        459149
+      ],
+      "frames": 1936,
+      "id": 26,
+      "old_SHA256": "a04140a2f4ef06e1c68c1bc984ddfcab09ee55e2d5e7b52a9c76aca48fbe45fa",
+      "old_compressed_bytes": 2627,
+      "optimal_same_codec_bytes": 2567,
+      "owned_auxiliary_bytes": 0,
+      "repacked_SHA256": "37d10cf066f792ee57590336c938fac27a7dbdfd5b6ed39fd831d3900e26b5f9",
+      "savings": 60,
+      "terminal": 255,
+      "top_level_commands": 8159,
+      "uses": [
+        {
+          "family": 11,
+          "role": 4,
+          "table": 0
+        },
+        {
+          "family": 11,
+          "role": 4,
+          "table": 1
+        }
+      ]
+    },
+    {
+      "PC": "A17D",
+      "bank": 56,
+      "codec": "legacy",
+      "decoded_SHA256": "827db92f3ced73446cb6cc1d9b315e23243810140d60313f1fa4862958083846",
+      "decoded_alias_of": null,
+      "decoded_token_bytes": 15760,
+      "encoded_alias_of": null,
+      "file_half_open": [
+        459149,
+        462231
+      ],
+      "frames": 1543,
+      "id": 27,
+      "old_SHA256": "1dd0311db2c57f5c86fc1304afddaf232b4c09addba70596c4b51169ed0dedae",
+      "old_compressed_bytes": 3082,
+      "optimal_same_codec_bytes": 3020,
+      "owned_auxiliary_bytes": 0,
+      "repacked_SHA256": "d87f31ef9d7487e103a53d9d68d427afc0e346bd1cf99c26b6909fff968f0568",
+      "savings": 62,
+      "terminal": 255,
+      "top_level_commands": 10322,
+      "uses": [
+        {
+          "family": 11,
+          "role": 5,
+          "table": 0
+        },
+        {
+          "family": 11,
+          "role": 5,
+          "table": 1
+        }
+      ]
+    },
+    {
+      "PC": "AD87",
+      "bank": 56,
+      "codec": "legacy",
+      "decoded_SHA256": "77a3214fad3430deeb92fbfe47ee92cca5fbe94d13e5aeef18a3b042214d2650",
+      "decoded_alias_of": null,
+      "decoded_token_bytes": 18912,
+      "encoded_alias_of": null,
+      "file_half_open": [
+        462231,
+        464118
+      ],
+      "frames": 106,
+      "id": 28,
+      "old_SHA256": "bfe4eaa3c22b48fb91caaf1a21b2836b7f1be3ed14808584729fbce1296591f8",
+      "old_compressed_bytes": 1887,
+      "optimal_same_codec_bytes": 1885,
+      "owned_auxiliary_bytes": 0,
+      "repacked_SHA256": "bca508904086bfbfd85c454231453dfc4b42905837e9747d107ebbfc74b048d4",
+      "savings": 2,
+      "terminal": 255,
+      "top_level_commands": 13178,
+      "uses": [
+        {
+          "family": 11,
+          "role": 6,
+          "table": 0
+        },
+        {
+          "family": 11,
+          "role": 6,
+          "table": 1
+        }
+      ]
+    },
+    {
+      "PC": "A000",
+      "bank": 7,
+      "codec": "legacy",
+      "decoded_SHA256": "5bac7194a6e5ed66a6df900eeb56ff755363074079c4fd1a40e93ba64f6e9761",
+      "decoded_alias_of": null,
+      "decoded_token_bytes": 36,
+      "encoded_alias_of": null,
+      "file_half_open": [
+        57360,
+        57401
+      ],
+      "frames": 1,
+      "id": 29,
+      "old_SHA256": "96d83327ce96926ce2d5402b39a8dbed398aa360114fbd933f941741c3bedf75",
+      "old_compressed_bytes": 41,
+      "optimal_same_codec_bytes": 41,
+      "owned_auxiliary_bytes": 0,
+      "repacked_SHA256": "96d83327ce96926ce2d5402b39a8dbed398aa360114fbd933f941741c3bedf75",
+      "savings": 0,
+      "terminal": 28,
+      "top_level_commands": 19,
+      "uses": [
+        {
+          "family": 12,
+          "role": 0,
+          "table": 0
+        },
+        {
+          "family": 12,
+          "role": 1,
+          "table": 0
+        },
+        {
+          "family": 12,
+          "role": 2,
+          "table": 0
+        },
+        {
+          "family": 12,
+          "role": 3,
+          "table": 0
+        },
+        {
+          "family": 12,
+          "role": 4,
+          "table": 0
+        },
+        {
+          "family": 12,
+          "role": 5,
+          "table": 0
+        },
+        {
+          "family": 12,
+          "role": 6,
+          "table": 0
+        }
+      ]
+    },
+    {
+      "PC": "A000",
+      "bank": 100,
+      "codec": "mask",
+      "decoded_SHA256": "2d687bbccde4f8cc536a7e38b7eea0d10900e11857708cb4988cc07d92e6089f",
+      "decoded_alias_of": null,
+      "decoded_token_bytes": 79380,
+      "encoded_alias_of": null,
+      "file_half_open": [
+        819216,
+        835971
+      ],
+      "frames": 15000,
+      "id": 30,
+      "old_SHA256": "e32c0204fc7a16b4082509a6b42c9b7f92ac78bcef1b0b351309bc729a39e18c",
+      "old_compressed_bytes": 16755,
+      "optimal_same_codec_bytes": 16233,
+      "owned_auxiliary_bytes": 0,
+      "repacked_SHA256": "e783afa5ac27a0772ebadaf49251aebf55981d2bcbd78df97ce093af77821803",
+      "savings": 522,
+      "terminal": 255,
+      "top_level_commands": 14379,
+      "uses": [
+        {
+          "family": 13,
+          "role": 0,
+          "table": 0
+        },
+        {
+          "family": 13,
+          "role": 0,
+          "table": 1
+        }
+      ]
+    },
+    {
+      "PC": "A173",
+      "bank": 102,
+      "codec": "mask",
+      "decoded_SHA256": "e79f912d78090b6670f6eb6dc9002efa24494f69af4a0ff99a49c93343e9e416",
+      "decoded_alias_of": null,
+      "decoded_token_bytes": 57279,
+      "encoded_alias_of": null,
+      "file_half_open": [
+        835971,
+        848268
+      ],
+      "frames": 15000,
+      "id": 31,
+      "old_SHA256": "42382d3812de260296a63bbf0b6b6700fd7307d3b3334029f1cb2656bb13bbd8",
+      "old_compressed_bytes": 12297,
+      "optimal_same_codec_bytes": 11945,
+      "owned_auxiliary_bytes": 0,
+      "repacked_SHA256": "34ef7aa0058cf259979004af4ce9a3a543efc3e4c68b7ab796450ff1939ffe4f",
+      "savings": 352,
+      "terminal": 255,
+      "top_level_commands": 11369,
+      "uses": [
+        {
+          "family": 13,
+          "role": 1,
+          "table": 0
+        },
+        {
+          "family": 14,
+          "role": 1,
+          "table": 0
+        },
+        {
+          "family": 13,
+          "role": 1,
+          "table": 1
+        },
+        {
+          "family": 14,
+          "role": 1,
+          "table": 1
+        }
+      ]
+    },
+    {
+      "PC": "B17C",
+      "bank": 103,
+      "codec": "mask",
+      "decoded_SHA256": "f1aa1d7d677276fe51fb5085c6805eb8f7c688f4c38b16f1122e44439db509d3",
+      "decoded_alias_of": null,
+      "decoded_token_bytes": 63866,
+      "encoded_alias_of": null,
+      "file_half_open": [
+        848268,
+        863792
+      ],
+      "frames": 15000,
+      "id": 32,
+      "old_SHA256": "e998b2ceb7e499b23d3b7f458773e330df983794cb1efeb3cfdaa4808e3d8869",
+      "old_compressed_bytes": 15524,
+      "optimal_same_codec_bytes": 15060,
+      "owned_auxiliary_bytes": 0,
+      "repacked_SHA256": "edc5596a63cd5836bb2db87b7eaa098f9744f9f9f765542c59736dfa034e4869",
+      "savings": 464,
+      "terminal": 255,
+      "top_level_commands": 12400,
+      "uses": [
+        {
+          "family": 13,
+          "role": 2,
+          "table": 0
+        },
+        {
+          "family": 14,
+          "role": 2,
+          "table": 0
+        },
+        {
+          "family": 13,
+          "role": 2,
+          "table": 1
+        },
+        {
+          "family": 14,
+          "role": 2,
+          "table": 1
+        }
+      ]
+    },
+    {
+      "PC": "AE20",
+      "bank": 105,
+      "codec": "mask",
+      "decoded_SHA256": "8fcf1b33f68d5b7f7371df5fef8ef76822c01a0e3474f0711f7bb9e5220e462f",
+      "decoded_alias_of": null,
+      "decoded_token_bytes": 62129,
+      "encoded_alias_of": null,
+      "file_half_open": [
+        863792,
+        884269
+      ],
+      "frames": 15000,
+      "id": 33,
+      "old_SHA256": "708c462eab7f8a050d078c215f08d9613cba4b70b8db9a4f176cd314d37ac362",
+      "old_compressed_bytes": 20477,
+      "optimal_same_codec_bytes": 19791,
+      "owned_auxiliary_bytes": 0,
+      "repacked_SHA256": "fe8033a8ea017d2411089d57e6664f7f028fca847484c112e128f4c0408c410b",
+      "savings": 686,
+      "terminal": 255,
+      "top_level_commands": 12878,
+      "uses": [
+        {
+          "family": 13,
+          "role": 3,
+          "table": 0
+        },
+        {
+          "family": 14,
+          "role": 3,
+          "table": 0
+        },
+        {
+          "family": 13,
+          "role": 3,
+          "table": 1
+        },
+        {
+          "family": 14,
+          "role": 3,
+          "table": 1
+        }
+      ]
+    },
+    {
+      "PC": "BE1D",
+      "bank": 107,
+      "codec": "mask",
+      "decoded_SHA256": "d50d3e048b1f7c855a30a5fc5a3f7c58c60582eb8b16b028cadba572e9ed0bfe",
+      "decoded_alias_of": null,
+      "decoded_token_bytes": 43785,
+      "encoded_alias_of": null,
+      "file_half_open": [
+        884269,
+        894467
+      ],
+      "frames": 15000,
+      "id": 34,
+      "old_SHA256": "7593ca9c29e08a3ce80e2bad32a209aa1f62875a8b554bd9f223b278412cfb0c",
+      "old_compressed_bytes": 10198,
+      "optimal_same_codec_bytes": 9882,
+      "owned_auxiliary_bytes": 0,
+      "repacked_SHA256": "806973d9189760492e33eebb6c586f7253ce1d3515ea0d67cab993a469e57c5c",
+      "savings": 316,
+      "terminal": 255,
+      "top_level_commands": 9989,
+      "uses": [
+        {
+          "family": 13,
+          "role": 4,
+          "table": 0
+        },
+        {
+          "family": 14,
+          "role": 4,
+          "table": 0
+        },
+        {
+          "family": 13,
+          "role": 4,
+          "table": 1
+        },
+        {
+          "family": 14,
+          "role": 4,
+          "table": 1
+        }
+      ]
+    },
+    {
+      "PC": "A5F3",
+      "bank": 109,
+      "codec": "mask",
+      "decoded_SHA256": "7a809a6c580919eabbd316a0ce4e29baf442d4eaa0f15631ed74ba7fc05a5cc8",
+      "decoded_alias_of": null,
+      "decoded_token_bytes": 43651,
+      "encoded_alias_of": null,
+      "file_half_open": [
+        894467,
+        902613
+      ],
+      "frames": 15000,
+      "id": 35,
+      "old_SHA256": "0c5913736b6f882e799c6ed8683e6c138cf82deb0d3b2f6755766db4db68ff83",
+      "old_compressed_bytes": 8146,
+      "optimal_same_codec_bytes": 7879,
+      "owned_auxiliary_bytes": 0,
+      "repacked_SHA256": "e741726fee049fd6e6e676e730f5384c99171e1bce1e25f9da0dd82de869eb99",
+      "savings": 267,
+      "terminal": 255,
+      "top_level_commands": 10280,
+      "uses": [
+        {
+          "family": 13,
+          "role": 5,
+          "table": 0
+        },
+        {
+          "family": 14,
+          "role": 5,
+          "table": 0
+        },
+        {
+          "family": 13,
+          "role": 5,
+          "table": 1
+        },
+        {
+          "family": 14,
+          "role": 5,
+          "table": 1
+        }
+      ]
+    },
+    {
+      "PC": "A5C5",
+      "bank": 110,
+      "codec": "mask",
+      "decoded_SHA256": "fe751a734ef01ca1caf82b659b4d62a9734d3c9e4ecf76072b2ac8ee6d875e9a",
+      "decoded_alias_of": null,
+      "decoded_token_bytes": 73695,
+      "encoded_alias_of": null,
+      "file_half_open": [
+        902613,
+        915405
+      ],
+      "frames": 15000,
+      "id": 36,
+      "old_SHA256": "2ca2fabfe845a37f83d42c1183c0293c72f7815f17826a9351f859343e50786d",
+      "old_compressed_bytes": 12792,
+      "optimal_same_codec_bytes": 12415,
+      "owned_auxiliary_bytes": 0,
+      "repacked_SHA256": "8d30e7bbf96076586c370423ed6a5943fc0c91e12707dd0fe5a95e405916bff6",
+      "savings": 377,
+      "terminal": 255,
+      "top_level_commands": 13776,
+      "uses": [
+        {
+          "family": 13,
+          "role": 6,
+          "table": 0
+        },
+        {
+          "family": 14,
+          "role": 6,
+          "table": 0
+        },
+        {
+          "family": 13,
+          "role": 6,
+          "table": 1
+        },
+        {
+          "family": 14,
+          "role": 6,
+          "table": 1
+        }
+      ]
+    },
+    {
+      "PC": "B0A8",
+      "bank": 112,
+      "codec": "mask",
+      "decoded_SHA256": "2e573572c49deb09635972147d245480e7e98690f5a20bc68b9e4788f4dbcd43",
+      "decoded_alias_of": null,
+      "decoded_token_bytes": 88414,
+      "encoded_alias_of": null,
+      "file_half_open": [
+        921784,
+        942501
+      ],
+      "frames": 15000,
+      "id": 37,
+      "old_SHA256": "dfb955267d81befa86feeba30b920d9d4d77e5befc28f38634a036abd812957f",
+      "old_compressed_bytes": 20717,
+      "optimal_same_codec_bytes": 20061,
+      "owned_auxiliary_bytes": 0,
+      "repacked_SHA256": "7dbe728a048a268f9fa8cb8a954f56d7a95abc04543e9390034e32a8faf33c97",
+      "savings": 656,
+      "terminal": 255,
+      "top_level_commands": 14599,
+      "uses": [
+        {
+          "family": 14,
+          "role": 0,
+          "table": 0
+        },
+        {
+          "family": 14,
+          "role": 0,
+          "table": 1
+        },
+        {
+          "family": 13,
+          "role": 6,
+          "table": 2
+        },
+        {
+          "family": 14,
+          "role": 6,
+          "table": 2
+        },
+        {
+          "family": 13,
+          "role": 6,
+          "table": 3
+        },
+        {
+          "family": 14,
+          "role": 6,
+          "table": 3
+        }
+      ]
+    },
+    {
+      "PC": "B1A3",
+      "bank": 58,
+      "codec": "legacy",
+      "decoded_SHA256": "f996e75c007274ce66fd33ab5264b48ef88ef416c18e17f3d947fdb84d766a9e",
+      "decoded_alias_of": null,
+      "decoded_token_bytes": 5161,
+      "encoded_alias_of": null,
+      "file_half_open": [
+        479667,
+        480818
+      ],
+      "frames": 1353,
+      "id": 38,
+      "old_SHA256": "54a39bac171ef6673893de6e9ef6ab43328f52ac47c971c9b96f461b19b776fd",
+      "old_compressed_bytes": 1151,
+      "optimal_same_codec_bytes": 1122,
+      "owned_auxiliary_bytes": 0,
+      "repacked_SHA256": "3cfb015a7b86ee991a62b9d54fccbd08bba0578c9a9ae5341b85547c19d5f400",
+      "savings": 29,
+      "terminal": 255,
+      "top_level_commands": 3260,
+      "uses": [
+        {
+          "family": 6,
+          "role": 0,
+          "table": 1
+        },
+        {
+          "family": 6,
+          "role": 1,
+          "table": 1
+        },
+        {
+          "family": 6,
+          "role": 2,
+          "table": 1
+        },
+        {
+          "family": 6,
+          "role": 3,
+          "table": 1
+        },
+        {
+          "family": 6,
+          "role": 4,
+          "table": 1
+        },
+        {
+          "family": 6,
+          "role": 5,
+          "table": 1
+        },
+        {
+          "family": 6,
+          "role": 6,
+          "table": 1
+        },
+        {
+          "family": 6,
+          "role": 6,
+          "table": 3
+        },
+        {
+          "family": 12,
+          "role": 6,
+          "table": 3
+        }
+      ]
+    },
+    {
+      "PC": "B74C",
+      "bank": 57,
+      "codec": "ground",
+      "decoded_SHA256": "6ee0ecc29a76a8c8ad22a8c2a196ac8846afefe2ceeeccae119a6abcc2ce0a7e",
+      "decoded_alias_of": null,
+      "decoded_token_bytes": 3265,
+      "encoded_alias_of": null,
+      "file_half_open": [
+        472924,
+        473659
+      ],
+      "frames": 3264,
+      "id": 39,
+      "old_SHA256": "d00acb7c5b5d0ed6dc898a9df5de3e43da18d5fc2b0f41a0f7c39aee9984bddb",
+      "old_compressed_bytes": 735,
+      "optimal_same_codec_bytes": 724,
+      "owned_auxiliary_bytes": 369,
+      "repacked_SHA256": "4c22fc5c4f9218a00606bda2c4efab983b9e21d5ad671b5fe232cf6d2973fc20",
+      "savings": 11,
+      "terminal": 255,
+      "top_level_commands": 3265,
+      "uses": [
+        {
+          "family": 7,
+          "role": 0,
+          "table": 1
+        }
+      ]
+    },
+    {
+      "PC": "A14C",
+      "bank": 58,
+      "codec": "legacy",
+      "decoded_SHA256": "e54e86a7993ddad2a9780744c69b893364cae18c598bb8143d241accb86d6592",
+      "decoded_alias_of": null,
+      "decoded_token_bytes": 5086,
+      "encoded_alias_of": null,
+      "file_half_open": [
+        475484,
+        476188
+      ],
+      "frames": 0,
+      "id": 40,
+      "old_SHA256": "ba8e509b8b7a6b5cd878a174ef37632ed1bf967192e0e4010ed2a8fc0f9b48f3",
+      "old_compressed_bytes": 704,
+      "optimal_same_codec_bytes": 679,
+      "owned_auxiliary_bytes": 0,
+      "repacked_SHA256": "7ff0858170d21061e552d3c8da990f4e39ebb3366d83136df27c97e4c6b0d5c0",
+      "savings": 25,
+      "terminal": 255,
+      "top_level_commands": 3555,
+      "uses": [
+        {
+          "family": 7,
+          "role": 1,
+          "table": 1
+        }
+      ]
+    },
+    {
+      "PC": "BBDB",
+      "bank": 57,
+      "codec": "legacy",
+      "decoded_SHA256": "ea4bc1b7e026785c4c6deb75a733b05594773a79429ca0ea880c9cbd6f4f5a0f",
+      "decoded_alias_of": null,
+      "decoded_token_bytes": 8431,
+      "encoded_alias_of": null,
+      "file_half_open": [
+        474091,
+        475443
+      ],
+      "frames": 0,
+      "id": 41,
+      "old_SHA256": "39366c71c3a26c1df923dc5cd70fad12ebfc335c6304cabf9e71c97ec0494eac",
+      "old_compressed_bytes": 1352,
+      "optimal_same_codec_bytes": 1317,
+      "owned_auxiliary_bytes": 0,
+      "repacked_SHA256": "b8684685b2c8986b4dc7da1cc68be496f3eb70a959f0575692af1de162ce52fc",
+      "savings": 35,
+      "terminal": 255,
+      "top_level_commands": 5938,
+      "uses": [
+        {
+          "family": 7,
+          "role": 2,
+          "table": 1
+        }
+      ]
+    },
+    {
+      "PC": "A433",
+      "bank": 58,
+      "codec": "legacy",
+      "decoded_SHA256": "a49b8531c4af54bd7990a2947959f82a604078460ee06e01af8d00455a3a528d",
+      "decoded_alias_of": null,
+      "decoded_token_bytes": 12509,
+      "encoded_alias_of": null,
+      "file_half_open": [
+        476227,
+        478382
+      ],
+      "frames": 0,
+      "id": 42,
+      "old_SHA256": "8663bc0a7591ad4d226945de6a877aad727964599afeecf30be76706ae1332a2",
+      "old_compressed_bytes": 2155,
+      "optimal_same_codec_bytes": 2045,
+      "owned_auxiliary_bytes": 0,
+      "repacked_SHA256": "d3f207df283521f0d9666a779916b8df19e71920e8ee8ad082fe8d7ac00e31ea",
+      "savings": 110,
+      "terminal": 255,
+      "top_level_commands": 8078,
+      "uses": [
+        {
+          "family": 7,
+          "role": 3,
+          "table": 1
+        }
+      ]
+    },
+    {
+      "PC": "ACC5",
+      "bank": 58,
+      "codec": "legacy",
+      "decoded_SHA256": "c73e24750f04d852816fe8fdc112731ad15e999ab0a9fcf1565764d2e7fee405",
+      "decoded_alias_of": null,
+      "decoded_token_bytes": 1707,
+      "encoded_alias_of": null,
+      "file_half_open": [
+        478421,
+        478790
+      ],
+      "frames": 0,
+      "id": 43,
+      "old_SHA256": "3e30c12e6b9344efee7c327a9cf9ae8e3571bf0b0046c2ff6297e3f9b50c4905",
+      "old_compressed_bytes": 369,
+      "optimal_same_codec_bytes": 357,
+      "owned_auxiliary_bytes": 0,
+      "repacked_SHA256": "9fd69dcc99c5d002654a800e07cb50c16fa09bcfe909bb5b90c753e34c5b419b",
+      "savings": 12,
+      "terminal": 255,
+      "top_level_commands": 1337,
+      "uses": [
+        {
+          "family": 7,
+          "role": 4,
+          "table": 1
+        }
+      ]
+    },
+    {
+      "PC": "AE5D",
+      "bank": 58,
+      "codec": "legacy",
+      "decoded_SHA256": "e7277e438116008e4e724d98a973500e67a4a5057b8696ae8674b85ea6546254",
+      "decoded_alias_of": null,
+      "decoded_token_bytes": 1778,
+      "encoded_alias_of": null,
+      "file_half_open": [
+        478829,
+        479121
+      ],
+      "frames": 0,
+      "id": 44,
+      "old_SHA256": "95aa347ad321ec0d481cb6de2ac72ec86a221f7cdb90448642e80f9d034e60fb",
+      "old_compressed_bytes": 292,
+      "optimal_same_codec_bytes": 285,
+      "owned_auxiliary_bytes": 0,
+      "repacked_SHA256": "f5f82b2ac53b65cb9fd843e711ffd106906403088209e28395273e570a716ca4",
+      "savings": 7,
+      "terminal": 255,
+      "top_level_commands": 1179,
+      "uses": [
+        {
+          "family": 7,
+          "role": 5,
+          "table": 1
+        }
+      ]
+    },
+    {
+      "PC": "AFA8",
+      "bank": 58,
+      "codec": "legacy",
+      "decoded_SHA256": "d69a049e53c05aaeb65a8eb7f67b231d1745a64d078475ea86903a2aae665444",
+      "decoded_alias_of": null,
+      "decoded_token_bytes": 879,
+      "encoded_alias_of": null,
+      "file_half_open": [
+        479160,
+        479582
+      ],
+      "frames": 0,
+      "id": 45,
+      "old_SHA256": "d146d999f4e103c44cd43063d8192621ab683306a9316843d773bbebb2c2707d",
+      "old_compressed_bytes": 422,
+      "optimal_same_codec_bytes": 419,
+      "owned_auxiliary_bytes": 0,
+      "repacked_SHA256": "ab61bee25cea7a1b3fc52b46cb3e82ad8f6b922845ae047629301eeb31d00035",
+      "savings": 3,
+      "terminal": 255,
+      "top_level_commands": 495,
+      "uses": [
+        {
+          "family": 7,
+          "role": 6,
+          "table": 1
+        },
+        {
+          "family": 7,
+          "role": 6,
+          "table": 3
+        }
+      ]
+    },
+    {
+      "PC": "B0E3",
+      "bank": 52,
+      "codec": "legacy",
+      "decoded_SHA256": "a78d226fea6b2baa2e33051a6bf6a669705d677c9348b62125777fd909665c6c",
+      "decoded_alias_of": null,
+      "decoded_token_bytes": 1126,
+      "encoded_alias_of": null,
+      "file_half_open": [
+        430323,
+        430663
+      ],
+      "frames": 0,
+      "id": 46,
+      "old_SHA256": "d09a229c970af45a28180643adb8d314886153954d534884d9e6d39c0309e643",
+      "old_compressed_bytes": 340,
+      "optimal_same_codec_bytes": 335,
+      "owned_auxiliary_bytes": 0,
+      "repacked_SHA256": "335f5658d23532a2c177cb1c23f689e26d75d7c9821975af8a2143de9504c91b",
+      "savings": 5,
+      "terminal": 255,
+      "top_level_commands": 698,
+      "uses": [
+        {
+          "family": 10,
+          "role": 5,
+          "table": 1
+        }
+      ]
+    },
+    {
+      "PC": "A029",
+      "bank": 7,
+      "codec": "legacy",
+      "decoded_SHA256": "267ed87d8d0181d973733e007d6391a371976280daa396d740917743f95c360d",
+      "decoded_alias_of": null,
+      "decoded_token_bytes": 12673,
+      "encoded_alias_of": null,
+      "file_half_open": [
+        57401,
+        59351
+      ],
+      "frames": 2304,
+      "id": 47,
+      "old_SHA256": "ae333a8392e69b9abef1b7243fab744c3bcada0d3780d9d429af21cb2d1ba46a",
+      "old_compressed_bytes": 1950,
+      "optimal_same_codec_bytes": 1893,
+      "owned_auxiliary_bytes": 0,
+      "repacked_SHA256": "cdc21be8fb1d38b51557b0633a7e8e93498996cb3f58889523ae743ff2085e54",
+      "savings": 57,
+      "terminal": 255,
+      "top_level_commands": 7489,
+      "uses": [
+        {
+          "family": 12,
+          "role": 0,
+          "table": 1
+        },
+        {
+          "family": 12,
+          "role": 1,
+          "table": 1
+        },
+        {
+          "family": 12,
+          "role": 2,
+          "table": 1
+        },
+        {
+          "family": 12,
+          "role": 3,
+          "table": 1
+        },
+        {
+          "family": 12,
+          "role": 4,
+          "table": 1
+        },
+        {
+          "family": 12,
+          "role": 5,
+          "table": 1
+        },
+        {
+          "family": 12,
+          "role": 6,
+          "table": 1
+        }
+      ]
+    },
+    {
+      "PC": "B622",
+      "bank": 58,
+      "codec": "legacy",
+      "decoded_SHA256": "00351bd6810d0e42395b351cf9c6769bab39613302ed02fe07f523ffd005cd53",
+      "decoded_alias_of": null,
+      "decoded_token_bytes": 199,
+      "encoded_alias_of": null,
+      "file_half_open": [
+        480818,
+        480965
+      ],
+      "frames": 1,
+      "id": 48,
+      "old_SHA256": "6d7044b304f5dc14dc77e68d7a3bdea3f780d389f996137da0750978077bc254",
+      "old_compressed_bytes": 147,
+      "optimal_same_codec_bytes": 146,
+      "owned_auxiliary_bytes": 0,
+      "repacked_SHA256": "8dfd622f795f5172175363bf1f827e5c9b59a357fbfa829b760c51f081b224b4",
+      "savings": 1,
+      "terminal": 255,
+      "top_level_commands": 131,
+      "uses": [
+        {
+          "family": 6,
+          "role": 0,
+          "table": 2
+        },
+        {
+          "family": 6,
+          "role": 1,
+          "table": 2
+        },
+        {
+          "family": 6,
+          "role": 4,
+          "table": 2
+        },
+        {
+          "family": 7,
+          "role": 0,
+          "table": 2
+        },
+        {
+          "family": 7,
+          "role": 1,
+          "table": 2
+        },
+        {
+          "family": 7,
+          "role": 4,
+          "table": 2
+        },
+        {
+          "family": 12,
+          "role": 0,
+          "table": 2
+        },
+        {
+          "family": 12,
+          "role": 1,
+          "table": 2
+        },
+        {
+          "family": 12,
+          "role": 4,
+          "table": 2
+        },
+        {
+          "family": 6,
+          "role": 0,
+          "table": 3
+        },
+        {
+          "family": 6,
+          "role": 1,
+          "table": 3
+        },
+        {
+          "family": 6,
+          "role": 4,
+          "table": 3
+        },
+        {
+          "family": 7,
+          "role": 0,
+          "table": 3
+        },
+        {
+          "family": 7,
+          "role": 1,
+          "table": 3
+        },
+        {
+          "family": 7,
+          "role": 4,
+          "table": 3
+        },
+        {
+          "family": 12,
+          "role": 0,
+          "table": 3
+        },
+        {
+          "family": 12,
+          "role": 1,
+          "table": 3
+        },
+        {
+          "family": 12,
+          "role": 4,
+          "table": 3
+        }
+      ]
+    },
+    {
+      "PC": "B6B5",
+      "bank": 58,
+      "codec": "legacy",
+      "decoded_SHA256": "46ba78e87fe0d609e5ceec8de12ba78ffafe1e446c69df95cafdd9e7ba94f580",
+      "decoded_alias_of": null,
+      "decoded_token_bytes": 1532,
+      "encoded_alias_of": null,
+      "file_half_open": [
+        480965,
+        481404
+      ],
+      "frames": 1,
+      "id": 49,
+      "old_SHA256": "408a87f45a6f1d56dc93a70074468dbbc999f27fe36eed84690e0cb0e47b7558",
+      "old_compressed_bytes": 439,
+      "optimal_same_codec_bytes": 436,
+      "owned_auxiliary_bytes": 0,
+      "repacked_SHA256": "13bd8eb493c629b7c0ad5958f7995926ae23397a6367e079618fab627b5e2293",
+      "savings": 3,
+      "terminal": 255,
+      "top_level_commands": 933,
+      "uses": [
+        {
+          "family": 6,
+          "role": 2,
+          "table": 2
+        },
+        {
+          "family": 6,
+          "role": 3,
+          "table": 2
+        },
+        {
+          "family": 6,
+          "role": 5,
+          "table": 2
+        },
+        {
+          "family": 7,
+          "role": 2,
+          "table": 2
+        },
+        {
+          "family": 7,
+          "role": 3,
+          "table": 2
+        },
+        {
+          "family": 7,
+          "role": 5,
+          "table": 2
+        },
+        {
+          "family": 12,
+          "role": 2,
+          "table": 2
+        },
+        {
+          "family": 12,
+          "role": 3,
+          "table": 2
+        },
+        {
+          "family": 12,
+          "role": 5,
+          "table": 2
+        },
+        {
+          "family": 6,
+          "role": 2,
+          "table": 3
+        },
+        {
+          "family": 6,
+          "role": 3,
+          "table": 3
+        },
+        {
+          "family": 6,
+          "role": 5,
+          "table": 3
+        },
+        {
+          "family": 7,
+          "role": 2,
+          "table": 3
+        },
+        {
+          "family": 7,
+          "role": 3,
+          "table": 3
+        },
+        {
+          "family": 7,
+          "role": 5,
+          "table": 3
+        },
+        {
+          "family": 12,
+          "role": 2,
+          "table": 3
+        },
+        {
+          "family": 12,
+          "role": 3,
+          "table": 3
+        },
+        {
+          "family": 12,
+          "role": 5,
+          "table": 3
+        }
+      ]
+    },
+    {
+      "PC": "B00C",
+      "bank": 47,
+      "codec": "legacy",
+      "decoded_SHA256": "df92544bc20445d67c3bfcd467dbcd36c5948dd53985889b044dc956fa111d42",
+      "decoded_alias_of": null,
+      "decoded_token_bytes": 2794,
+      "encoded_alias_of": null,
+      "file_half_open": [
+        389148,
+        390954
+      ],
+      "frames": 708,
+      "id": 50,
+      "old_SHA256": "93d3971b2c04de95a2e979572cd0a4be7b96cd388e8b25a8a7bd58536a9f82fe",
+      "old_compressed_bytes": 1806,
+      "optimal_same_codec_bytes": 1790,
+      "owned_auxiliary_bytes": 0,
+      "repacked_SHA256": "5aac706702e8d8d683556502a65376b50879334d8961c731d2f4465e05e4b1cd",
+      "savings": 16,
+      "terminal": 255,
+      "top_level_commands": 1718,
+      "uses": [
+        {
+          "family": 9,
+          "role": 1,
+          "table": 2
+        },
+        {
+          "family": 9,
+          "role": 4,
+          "table": 2
+        },
+        {
+          "family": 9,
+          "role": 1,
+          "table": 3
+        },
+        {
+          "family": 9,
+          "role": 4,
+          "table": 3
+        }
+      ]
+    },
+    {
+      "PC": "A3BE",
+      "bank": 47,
+      "codec": "legacy",
+      "decoded_SHA256": "f2834409c458c9f0010d75eb47cc9267cbfa14a35d9af54b6782f32dd0dd8126",
+      "decoded_alias_of": null,
+      "decoded_token_bytes": 3693,
+      "encoded_alias_of": null,
+      "file_half_open": [
+        385998,
+        387799
+      ],
+      "frames": 192,
+      "id": 51,
+      "old_SHA256": "007b3d62a1fa865842d847f48d8a7af5b7f25938b96a1ad3e41b557362d3f6b9",
+      "old_compressed_bytes": 1801,
+      "optimal_same_codec_bytes": 1792,
+      "owned_auxiliary_bytes": 0,
+      "repacked_SHA256": "b76db147527eeca3d0c6d584161d593d4e2405a31b11e28ebeda8332cda5382e",
+      "savings": 9,
+      "terminal": 255,
+      "top_level_commands": 2419,
+      "uses": [
+        {
+          "family": 9,
+          "role": 2,
+          "table": 2
+        },
+        {
+          "family": 9,
+          "role": 5,
+          "table": 2
+        },
+        {
+          "family": 9,
+          "role": 2,
+          "table": 3
+        },
+        {
+          "family": 9,
+          "role": 5,
+          "table": 3
+        }
+      ]
+    },
+    {
+      "PC": "AAC7",
+      "bank": 47,
+      "codec": "legacy",
+      "decoded_SHA256": "42fd8c88625b3bf85c0551a403becbc6c25d644210c1295a360d3280791e1224",
+      "decoded_alias_of": null,
+      "decoded_token_bytes": 2343,
+      "encoded_alias_of": null,
+      "file_half_open": [
+        387799,
+        389148
+      ],
+      "frames": 217,
+      "id": 52,
+      "old_SHA256": "53a7f4f6ee1c7933c732e49b71d2d25f10c7a225f4ff8fdf596469dc6a1b30cb",
+      "old_compressed_bytes": 1349,
+      "optimal_same_codec_bytes": 1327,
+      "owned_auxiliary_bytes": 0,
+      "repacked_SHA256": "b0b5c0cec54a181749060744e00c071e4f1c09218985470d928ffc9717a925ca",
+      "savings": 22,
+      "terminal": 255,
+      "top_level_commands": 1615,
+      "uses": [
+        {
+          "family": 9,
+          "role": 3,
+          "table": 2
+        },
+        {
+          "family": 9,
+          "role": 3,
+          "table": 3
+        }
+      ]
+    },
+    {
+      "PC": "A73A",
+      "bank": 46,
+      "codec": "legacy",
+      "decoded_SHA256": "e3ab46114c7217d2360e877f917b84020d647cca3e6700a4cd56b868ef452251",
+      "decoded_alias_of": null,
+      "decoded_token_bytes": 16713,
+      "encoded_alias_of": null,
+      "file_half_open": [
+        378698,
+        385998
+      ],
+      "frames": 33,
+      "id": 53,
+      "old_SHA256": "1e06c2fbba593868fb85e8a093545bab77894b5dbda9d83df545bda1558389c3",
+      "old_compressed_bytes": 7300,
+      "optimal_same_codec_bytes": 7191,
+      "owned_auxiliary_bytes": 0,
+      "repacked_SHA256": "8aefa5eb1a129913a046b7034a023ac4ebd84ce95979c9ec56d81b2face8aac4",
+      "savings": 109,
+      "terminal": 255,
+      "top_level_commands": 11321,
+      "uses": [
+        {
+          "family": 9,
+          "role": 6,
+          "table": 2
+        },
+        {
+          "family": 9,
+          "role": 6,
+          "table": 3
+        }
+      ]
+    },
+    {
+      "PC": "BD06",
+      "bank": 52,
+      "codec": "legacy",
+      "decoded_SHA256": "b3662478dc012c3681220c9ede2e417c328baeffba90fb6826412c88720147e0",
+      "decoded_alias_of": null,
+      "decoded_token_bytes": 2577,
+      "encoded_alias_of": null,
+      "file_half_open": [
+        433430,
+        434476
+      ],
+      "frames": 972,
+      "id": 54,
+      "old_SHA256": "02060dce375060ecb4d356fc6b15a25a128c13aea15eae10a36cc30c048cc7be",
+      "old_compressed_bytes": 1046,
+      "optimal_same_codec_bytes": 1039,
+      "owned_auxiliary_bytes": 0,
+      "repacked_SHA256": "239a7cbfaed28df68e4f1033014977478dd3da9841ad137bb496481b948c9f5a",
+      "savings": 7,
+      "terminal": 255,
+      "top_level_commands": 1656,
+      "uses": [
+        {
+          "family": 10,
+          "role": 0,
+          "table": 2
+        },
+        {
+          "family": 10,
+          "role": 1,
+          "table": 2
+        },
+        {
+          "family": 10,
+          "role": 4,
+          "table": 2
+        },
+        {
+          "family": 10,
+          "role": 0,
+          "table": 3
+        },
+        {
+          "family": 10,
+          "role": 1,
+          "table": 3
+        },
+        {
+          "family": 10,
+          "role": 4,
+          "table": 3
+        }
+      ]
+    },
+    {
+      "PC": "A11C",
+      "bank": 53,
+      "codec": "legacy",
+      "decoded_SHA256": "40b0d07a41941724c3cc0fe49b6e90643cd3a59f4266e873a22d95c9f7854de0",
+      "decoded_alias_of": null,
+      "decoded_token_bytes": 2405,
+      "encoded_alias_of": null,
+      "file_half_open": [
+        434476,
+        435993
+      ],
+      "frames": 964,
+      "id": 55,
+      "old_SHA256": "01818fa1da0f0b6fe7d904b7502e1d22985cc118090c884e07187685dc84989d",
+      "old_compressed_bytes": 1517,
+      "optimal_same_codec_bytes": 1506,
+      "owned_auxiliary_bytes": 0,
+      "repacked_SHA256": "df3e272dd939f1d258b455dea54b74da2c3da1ffb73ca60751e3d48a6b6efd8f",
+      "savings": 11,
+      "terminal": 255,
+      "top_level_commands": 1439,
+      "uses": [
+        {
+          "family": 10,
+          "role": 2,
+          "table": 2
+        },
+        {
+          "family": 10,
+          "role": 5,
+          "table": 2
+        },
+        {
+          "family": 10,
+          "role": 2,
+          "table": 3
+        },
+        {
+          "family": 10,
+          "role": 5,
+          "table": 3
+        }
+      ]
+    },
+    {
+      "PC": "A709",
+      "bank": 53,
+      "codec": "legacy",
+      "decoded_SHA256": "304ce7c06c60a2c09e3902c0ff881479730b24315d6263bf0afd7d139422c190",
+      "decoded_alias_of": null,
+      "decoded_token_bytes": 4141,
+      "encoded_alias_of": null,
+      "file_half_open": [
+        435993,
+        437156
+      ],
+      "frames": 0,
+      "id": 56,
+      "old_SHA256": "9a2d45c9117253e5e246abdf679c3b5c6d054d7dcc129ae8221837d245921f43",
+      "old_compressed_bytes": 1163,
+      "optimal_same_codec_bytes": 1134,
+      "owned_auxiliary_bytes": 0,
+      "repacked_SHA256": "c82814d744f01c22b3c8029746fb7fac1f8850d1659f8c12cbfb5c7f4b8a3e23",
+      "savings": 29,
+      "terminal": 255,
+      "top_level_commands": 2671,
+      "uses": [
+        {
+          "family": 10,
+          "role": 3,
+          "table": 2
+        },
+        {
+          "family": 10,
+          "role": 3,
+          "table": 3
+        }
+      ]
+    },
+    {
+      "PC": "B237",
+      "bank": 52,
+      "codec": "legacy",
+      "decoded_SHA256": "d77ac58f67aa5ad92c6f0d5af767363f87b4ac79c717c2ecd347b977951df1ba",
+      "decoded_alias_of": null,
+      "decoded_token_bytes": 23794,
+      "encoded_alias_of": null,
+      "file_half_open": [
+        430663,
+        433430
+      ],
+      "frames": 20,
+      "id": 57,
+      "old_SHA256": "b05cf13ef20e6c1e89e2b426f899e01edfde40148dfc46258a57d45bb976a41c",
+      "old_compressed_bytes": 2767,
+      "optimal_same_codec_bytes": 2732,
+      "owned_auxiliary_bytes": 0,
+      "repacked_SHA256": "1dceb9dc2156d39531f915ef209c05fc1625216fb4e23acf27f5a3929211f9e9",
+      "savings": 35,
+      "terminal": 255,
+      "top_level_commands": 14968,
+      "uses": [
+        {
+          "family": 10,
+          "role": 6,
+          "table": 2
+        },
+        {
+          "family": 10,
+          "role": 6,
+          "table": 3
+        }
+      ]
+    },
+    {
+      "PC": "B4ED",
+      "bank": 57,
+      "codec": "legacy",
+      "decoded_SHA256": "6add5ef2d74c7310f08da3ababd310ff8cb6763c6319077c1694cd9a3c863535",
+      "decoded_alias_of": null,
+      "decoded_token_bytes": 860,
+      "encoded_alias_of": null,
+      "file_half_open": [
+        472317,
+        472810
+      ],
+      "frames": 1006,
+      "id": 58,
+      "old_SHA256": "04db1cb3898c003e3f0ec54e376d90f27b24b78191347779735261738d7f0296",
+      "old_compressed_bytes": 493,
+      "optimal_same_codec_bytes": 491,
+      "owned_auxiliary_bytes": 0,
+      "repacked_SHA256": "b5f478693aba0ba2752f47d835f5f3de2042a39316311e79852ca6cd5c290fe6",
+      "savings": 2,
+      "terminal": 255,
+      "top_level_commands": 528,
+      "uses": [
+        {
+          "family": 11,
+          "role": 1,
+          "table": 2
+        },
+        {
+          "family": 11,
+          "role": 4,
+          "table": 2
+        },
+        {
+          "family": 11,
+          "role": 1,
+          "table": 3
+        },
+        {
+          "family": 11,
+          "role": 4,
+          "table": 3
+        }
+      ]
+    },
+    {
+      "PC": "AC5C",
+      "bank": 57,
+      "codec": "legacy",
+      "decoded_SHA256": "28b875fe6144430a0e51a6bf6350dd48bf273a56c95015c875b4c8fd3f4d0436",
+      "decoded_alias_of": null,
+      "decoded_token_bytes": 3719,
+      "encoded_alias_of": null,
+      "file_half_open": [
+        470124,
+        471674
+      ],
+      "frames": 708,
+      "id": 59,
+      "old_SHA256": "fc17c9e85f9f9609e3bb257dff132516a1aaee57b1625aafe335b8939d51fcb1",
+      "old_compressed_bytes": 1550,
+      "optimal_same_codec_bytes": 1513,
+      "owned_auxiliary_bytes": 0,
+      "repacked_SHA256": "22df2182d9a6add11d7d4b226cfdae5d44b076b90208330ad3247847b6864d4b",
+      "savings": 37,
+      "terminal": 255,
+      "top_level_commands": 2196,
+      "uses": [
+        {
+          "family": 11,
+          "role": 2,
+          "table": 2
+        },
+        {
+          "family": 11,
+          "role": 5,
+          "table": 2
+        },
+        {
+          "family": 11,
+          "role": 2,
+          "table": 3
+        },
+        {
+          "family": 11,
+          "role": 5,
+          "table": 3
+        }
+      ]
+    },
+    {
+      "PC": "B26A",
+      "bank": 57,
+      "codec": "legacy",
+      "decoded_SHA256": "ef46e3b4dcb9ddd75b5d602122375a8c6edb8c70d39b2eaa5853b230064afcd7",
+      "decoded_alias_of": null,
+      "decoded_token_bytes": 2035,
+      "encoded_alias_of": null,
+      "file_half_open": [
+        471674,
+        472317
+      ],
+      "frames": 748,
+      "id": 60,
+      "old_SHA256": "5a43db4e8e3f67459246f6906af47f3ff3dad734b7128a5126b455420843b76a",
+      "old_compressed_bytes": 643,
+      "optimal_same_codec_bytes": 636,
+      "owned_auxiliary_bytes": 0,
+      "repacked_SHA256": "528311402dc50bce0e09c459f608ae5e0049b845ae7fc1133960e5fd6de7f0bd",
+      "savings": 7,
+      "terminal": 255,
+      "top_level_commands": 1350,
+      "uses": [
+        {
+          "family": 11,
+          "role": 3,
+          "table": 2
+        },
+        {
+          "family": 11,
+          "role": 3,
+          "table": 3
+        }
+      ]
+    },
+    {
+      "PC": "B4E6",
+      "bank": 56,
+      "codec": "legacy",
+      "decoded_SHA256": "915ea197d1320cc9e7d62522bce45e67f73845287892c0d8562f865ac419328e",
+      "decoded_alias_of": null,
+      "decoded_token_bytes": 18522,
+      "encoded_alias_of": null,
+      "file_half_open": [
+        464118,
+        470124
+      ],
+      "frames": 213,
+      "id": 61,
+      "old_SHA256": "3c8da06c8a3c181cf79007fb11aec6c0330f93c8b9d068a63e9527fe4672abfc",
+      "old_compressed_bytes": 6006,
+      "optimal_same_codec_bytes": 5877,
+      "owned_auxiliary_bytes": 0,
+      "repacked_SHA256": "c4a2509549c2cbf9b20fde932f3691d6ca6f96c98621cd8b0b969ab3dc6af2d8",
+      "savings": 129,
+      "terminal": 255,
+      "top_level_commands": 12670,
+      "uses": [
+        {
+          "family": 11,
+          "role": 6,
+          "table": 2
+        },
+        {
+          "family": 11,
+          "role": 6,
+          "table": 3
+        }
+      ]
+    },
+    {
+      "PC": "B7BD",
+      "bank": 111,
+      "codec": "mask",
+      "decoded_SHA256": "6ff8360c1c57fcc0cb476bfa5274215e9532e749d9203d590aff6a2ce921ebb6",
+      "decoded_alias_of": null,
+      "decoded_token_bytes": 7530,
+      "encoded_alias_of": null,
+      "file_half_open": [
+        915405,
+        917456
+      ],
+      "frames": 1800,
+      "id": 62,
+      "old_SHA256": "f3c5f1c88cd4de182075fecb4813f84f42de07397aba3c6856e4a7ac9d410f5c",
+      "old_compressed_bytes": 2051,
+      "optimal_same_codec_bytes": 2000,
+      "owned_auxiliary_bytes": 0,
+      "repacked_SHA256": "f5495d37b31a16289c767bc6236cabae4c3ea5c9d9137aac91c45ae843681e15",
+      "savings": 51,
+      "terminal": 255,
+      "top_level_commands": 1504,
+      "uses": [
+        {
+          "family": 13,
+          "role": 0,
+          "table": 2
+        },
+        {
+          "family": 14,
+          "role": 0,
+          "table": 2
+        },
+        {
+          "family": 13,
+          "role": 0,
+          "table": 3
+        },
+        {
+          "family": 14,
+          "role": 0,
+          "table": 3
+        }
+      ]
+    },
+    {
+      "PC": "BFC0",
+      "bank": 111,
+      "codec": "mask",
+      "decoded_SHA256": "ab908a4de7c379f5f432915887bba7a011586c67040971bcbe576109390d9ac1",
+      "decoded_alias_of": null,
+      "decoded_token_bytes": 9521,
+      "encoded_alias_of": null,
+      "file_half_open": [
+        917456,
+        920024
+      ],
+      "frames": 1800,
+      "id": 63,
+      "old_SHA256": "efc6eee0f3b1000666f405dfd0024f250e4ca2db6d612f920867a7e70758517c",
+      "old_compressed_bytes": 2568,
+      "optimal_same_codec_bytes": 2481,
+      "owned_auxiliary_bytes": 0,
+      "repacked_SHA256": "e18e8bc25db3642bae519f94d83664870d4a6117d08583e62b978a7d0b7cb60d",
+      "savings": 87,
+      "terminal": 255,
+      "top_level_commands": 1572,
+      "uses": [
+        {
+          "family": 13,
+          "role": 1,
+          "table": 2
+        },
+        {
+          "family": 13,
+          "role": 4,
+          "table": 2
+        },
+        {
+          "family": 14,
+          "role": 1,
+          "table": 2
+        },
+        {
+          "family": 14,
+          "role": 4,
+          "table": 2
+        },
+        {
+          "family": 13,
+          "role": 1,
+          "table": 3
+        },
+        {
+          "family": 13,
+          "role": 4,
+          "table": 3
+        },
+        {
+          "family": 14,
+          "role": 1,
+          "table": 3
+        },
+        {
+          "family": 14,
+          "role": 4,
+          "table": 3
+        }
+      ]
+    },
+    {
+      "PC": "A9C8",
+      "bank": 112,
+      "codec": "mask",
+      "decoded_SHA256": "79d717da3a86a20d9122d5faa61036aa621559cf066feee8b8c9d9bfd3d199d6",
+      "decoded_alias_of": null,
+      "decoded_token_bytes": 7193,
+      "encoded_alias_of": null,
+      "file_half_open": [
+        920024,
+        920580
+      ],
+      "frames": 1800,
+      "id": 64,
+      "old_SHA256": "054c020ad766f5da6a395339484901900e7ab593a0735f4c177d252ece53853d",
+      "old_compressed_bytes": 556,
+      "optimal_same_codec_bytes": 552,
+      "owned_auxiliary_bytes": 0,
+      "repacked_SHA256": "d91ad5c033ade6a59ac8e9518d0bf06e1ec154ec426c900d22aba951e1c5b778",
+      "savings": 4,
+      "terminal": 255,
+      "top_level_commands": 1797,
+      "uses": [
+        {
+          "family": 13,
+          "role": 2,
+          "table": 2
+        },
+        {
+          "family": 13,
+          "role": 5,
+          "table": 2
+        },
+        {
+          "family": 14,
+          "role": 2,
+          "table": 2
+        },
+        {
+          "family": 14,
+          "role": 5,
+          "table": 2
+        },
+        {
+          "family": 13,
+          "role": 2,
+          "table": 3
+        },
+        {
+          "family": 13,
+          "role": 5,
+          "table": 3
+        },
+        {
+          "family": 14,
+          "role": 2,
+          "table": 3
+        },
+        {
+          "family": 14,
+          "role": 5,
+          "table": 3
+        }
+      ]
+    },
+    {
+      "PC": "ABF4",
+      "bank": 112,
+      "codec": "mask",
+      "decoded_SHA256": "e2dbae752386e39139f715cf55ec1a995b70bd672a8b2e8eb112bef607a1f5fa",
+      "decoded_alias_of": null,
+      "decoded_token_bytes": 4917,
+      "encoded_alias_of": null,
+      "file_half_open": [
+        920580,
+        921784
+      ],
+      "frames": 1800,
+      "id": 65,
+      "old_SHA256": "36c99146a82a1c6311be1685198bffbfc0954010b7dbbd2671514e65bdcf16c6",
+      "old_compressed_bytes": 1204,
+      "optimal_same_codec_bytes": 1175,
+      "owned_auxiliary_bytes": 0,
+      "repacked_SHA256": "ee0d87344a63b8fddf24365c4f300ed8c6af0805efdfe93f7a1fcbf318bcd62e",
+      "savings": 29,
+      "terminal": 255,
+      "top_level_commands": 1274,
+      "uses": [
+        {
+          "family": 13,
+          "role": 3,
+          "table": 2
+        },
+        {
+          "family": 14,
+          "role": 3,
+          "table": 2
+        },
+        {
+          "family": 13,
+          "role": 3,
+          "table": 3
+        },
+        {
+          "family": 14,
+          "role": 3,
+          "table": 3
+        }
+      ]
+    }
+  ],
+  "required_before_any_mount": [
+    "Independent no-code/no-other-data/no-RDA reader closure for specific reclaimed intervals.",
+    "Retarget exact66 source roots and preserve every macro pointer,bank-crossing byte and GroundLoop fixed tables.",
+    "Preserve external caller/mixer state, source orderedAPU and SFX/pause/stop/ownership; qualify realchangedNMI timing and persistentDMC mapping.",
+    "Keep all existing live nonmusic bank tails, especially playlist13 afterits6257B, untouched."
+  ],
+  "same_codec_savings": 6791,
+  "selector_rows": 252,
+  "source_owned_funding_proposal_qualified_within_initialized_APIs": true,
+  "source_reader_constraints": {
+    "RDA_descriptor_count": 224,
+    "RDA_record_SHA256": "262295b89d9b745d0b56f5eb300b5d0073e0178cacdb100bef72c5a09b14e3a1",
+    "RDA_targets_in_candidate_banks": 0,
+    "current_E_and_DMC_mapping": {
+      "admitted_E_physical_banks": [
+        119,
+        120,
+        125,
+        127
+      ],
+      "asset_paths": [
+        "audio/expanded/playlist-04.bin",
+        "audio/expanded/playlist-05.bin",
+        "audio/expanded/playlist-0a.bin",
+        "audio/expanded/playlist-11.bin",
+        "audio/full-roster/full-01.bin",
+        "audio/full-roster/full-02.bin",
+        "audio/full-roster/full-07.bin"
+      ],
+      "changed_physical66_not_an_E_view": true,
+      "current_native_writer_census": [
+        [
+          74,
+          7043
+        ],
+        [
+          74,
+          7059
+        ],
+        [
+          74,
+          7121
+        ],
+        [
+          74,
+          7179
+        ],
+        [
+          74,
+          7820
+        ],
+        [
+          119,
+          163
+        ],
+        [
+          119,
+          7925
+        ],
+        [
+          120,
+          163
+        ],
+        [
+          120,
+          7925
+        ],
+        [
+          125,
+          163
+        ],
+        [
+          125,
+          7009
+        ],
+        [
+          125,
+          7925
+        ],
+        [
+          127,
+          163
+        ],
+        [
+          127,
+          7925
+        ]
+      ],
+      "indexed_data_aliases": [
+        [
+          1,
+          5440,
+          20597,
+          153
+        ],
+        [
+          43,
+          2458,
+          20730,
+          153
+        ],
+        [
+          44,
+          1741,
+          20730,
+          153
+        ],
+        [
+          49,
+          503,
+          20744,
+          153
+        ],
+        [
+          49,
+          1699,
+          20539,
+          157
+        ],
+        [
+          56,
+          1874,
+          20599,
+          157
+        ],
+        [
+          101,
+          1262,
+          20671,
+          157
+        ],
+        [
+          102,
+          5681,
+          20560,
+          157
+        ],
+        [
+          107,
+          4915,
+          20573,
+          157
+        ]
+      ],
+      "passed": true,
+      "publishers": "FF reset/stop; FD CV3 manager; fresh SMB2 mask lookup119/120 before PendingBank publication. All current writers and helper ingress remain exact.",
+      "scope": "Retained initialized source residency/noncorrupt pointer and nonnested ISR contract; no arbitrary synthesized mapper-store theorem."
+    },
+    "existing_DMC_cannot_read_candidate_banks_through_E": true,
+    "named_resident_graphics_table_hex": "9fa0a1a2a3a4a1c9d0dee1dbccd8c6c6ddde",
+    "named_resident_graphics_target_banks": [
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      70,
+      73,
+      76,
+      80,
+      88,
+      91,
+      93,
+      94,
+      97
+    ],
+    "passed": true,
+    "public_descriptor_SHA256": "051b4cd3413356e366f1b7bda69e18c3996aa4b9e45212c2eee3a99f52631804",
+    "public_entries": 144,
+    "public_entries_in_candidate_banks": 0,
+    "remaining_before_global_grant": [],
+    "scope": "Actual source-owned music segments, all66 song roots, registered public144/RDA224 and current complete E/DMC publisher census. Initialized original source APIs only, not arbitrary synthesized mapper or SMC corruption.",
+    "source_contract_closure": {
+      "RawByte": {
+        "A_hardware_map_only": true,
+        "LzByte_Y0_PC": 52019,
+        "PC": 52132,
+        "SHA256": "f50188863cf5422ec4ba98acfb58a93ddcf54b5ec417e9a262be579a9d31b45c",
+        "bank": 38,
+        "bytes": "b1deaae6ded017e6dfa5dfc9c0d00fa9a085dfee396fad396f09808d15518a60",
+        "macro_direct_Y0_PC": 51986,
+        "no_C_or_E_map": true,
+        "source_pointer": "Only current DE/DF + AudioBank record/loop publication. Y0; stream boundary and freshhistory proven for all66 records."
+      },
+      "admitted_source_ownership_complete": true,
+      "canonical_and_literal_domains": [
+        {
+          "SHA256": "7cff764ad76e169fa9ac05b3b437ddd9a52cbbeffaf45dbc56cbc1ff7015862d",
+          "bytes": 1048576,
+          "canonical_far_setups": [],
+          "domain": "all_current_native_PRG",
+          "literal_A_C_mapper_or_80C2_borrow_setups": []
+        },
+        {
+          "SHA256": "c1daa7e2b34ee23cf011c4682a005549772e9dafacd66ec64da7fe6232f8b957",
+          "bytes": 1048576,
+          "canonical_far_setups": [],
+          "domain": "all_current_CHR_source",
+          "literal_A_C_mapper_or_80C2_borrow_setups": []
+        },
+        {
+          "SHA256": "82cdbd9b7da92e75726505ce5eee8a6a14ebbfae62e44c26e2a2bf7afe2ac502",
+          "bytes": 8159,
+          "canonical_far_setups": [],
+          "domain": "current_decoded_Prince_role0",
+          "literal_A_C_mapper_or_80C2_borrow_setups": []
+        },
+        {
+          "SHA256": "f111e2298140ff97ccff23659759d6a8db610a2619fc86dbb098298291634d29",
+          "bytes": 6112,
+          "canonical_far_setups": [],
+          "domain": "current_decoded_Prince_role1",
+          "literal_A_C_mapper_or_80C2_borrow_setups": []
+        },
+        {
+          "SHA256": "41fb06488732d906be4d526bdb2f14c09348b125947bd7b6bcf6f4406547b3c1",
+          "bytes": 1607,
+          "canonical_far_setups": [],
+          "domain": "current_decoded_Prince_role2",
+          "literal_A_C_mapper_or_80C2_borrow_setups": []
+        },
+        {
+          "SHA256": "436023c5b58c2d7c078b26f79340f52bae9222f81409eeba5f20fbdec7bee699",
+          "bytes": 4054,
+          "canonical_far_setups": [],
+          "domain": "current_decoded_Prince_role3",
+          "literal_A_C_mapper_or_80C2_borrow_setups": []
+        }
+      ],
+      "compact_music_pointer_loaders": [
+        {
+          "bytes": "bd00c020c2c1",
+          "caller_PC": 51823,
+          "index_table_PC": 49152
+        },
+        {
+          "bytes": "bd3fc020c2c1",
+          "caller_PC": 51621,
+          "index_table_PC": 49215
+        },
+        {
+          "bytes": "bd7ec020c2c1",
+          "caller_PC": 51436,
+          "index_table_PC": 49278
+        },
+        {
+          "bytes": "bdbdc020c2c1",
+          "caller_PC": 51649,
+          "index_table_PC": 49341
+        }
+      ],
+      "excluded_domains": [
+        "Arbitrary synthesized mapper values, corruptSMC/pointer/index, malformed music/pose/record stream, entering rawdata/interiors as code, or importing an old savestate retaining a pre-relocation music cursor."
+      ],
+      "initialized_borrower_induction": [
+        "All14reclaimed source segments are exclusively linked XG/X5 music assets, byte-exact against actual4163. They expose no native/PPU/private callable code or nonmusic directory field.",
+        "Current canonical SFC/public144/private4/code-image literal bank publications contain no claimant to these14 nativeROM banks. Numeric operand/data triples are not promoted into fabricated executable edges.",
+        "All224 initialized RDA page roots and the actual18-row resident ART publisher table exclude these14 banks. Native/private descriptors retain their existing initialized valid-pose/index and coherent ART-map ABI; saved bank/pointer restores reproduce that prior typed view.",
+        "A song record is the only declared typed source of these nativeROM banks. Its current RawByte is A-only; neither borrowing C/E nor an imported CPU executing a C-linked native segment changes that into a C/E music-data alias.",
+        "Every actual E/DMC publisher/helper/lookup is freshly bound by the full current source census; no existing sample E view uses these14banks. C-resident imported drivers keep their own declared source/data maps; no literal borrower to these14banks exists in any current native/CHR/decodedPrince code image.",
+        "Outline caches key their existing descriptor plusCurrentC and admit only nativeC000..<E000 art. They consume the preceding typed ART view, not arbitrary A-music pointers."
+      ],
+      "native144_and_RDA224_references_in_reclaimed_banks": 0,
+      "outstanding_runtime_and_permission": "This qualifies the source-owned funding proposal within current initialized source APIs; Root must review/grant isolated composition, then separately qualify relocated/repacked runtime/mapper/APU/cold/ownership/ISR/native behavior. No runtime funding lease, bank edit or installation is implied.",
+      "passed": true,
+      "private_loader_directory": {
+        "carrier": "Exact47 declaredCHR pages, authenticated current bootstrap/descriptor/cookie, not nativePRG banks43/44/50/51/103..111",
+        "code_loader": "Current loader layout() authenticates bootstrap/code before using its four shifted descriptor offsets; extract reads only those exact PPU-backed source roles. No whole-tree recovery.",
+        "cookie": "a726023c15444391b828c18755a27300",
+        "decoded_roles_SHA256": [
+          "82cdbd9b7da92e75726505ce5eee8a6a14ebbfae62e44c26e2a2bf7afe2ac502",
+          "f111e2298140ff97ccff23659759d6a8db610a2619fc86dbb098298291634d29",
+          "41fb06488732d906be4d526bdb2f14c09348b125947bd7b6bcf6f4406547b3c1",
+          "436023c5b58c2d7c078b26f79340f52bae9222f81409eeba5f20fbdec7bee699"
+        ],
+        "physical_CHR_pages": [
+          341,
+          343,
+          345,
+          347,
+          349,
+          351,
+          353,
+          355,
+          357,
+          359,
+          361,
+          365,
+          369,
+          373,
+          377,
+          381,
+          383,
+          385,
+          387,
+          389,
+          391,
+          393,
+          544,
+          545,
+          605,
+          607,
+          609,
+          611,
+          613,
+          615,
+          617,
+          619,
+          621,
+          623,
+          625,
+          627,
+          690,
+          691,
+          692,
+          693,
+          695,
+          795,
+          291,
+          514,
+          329,
+          931,
+          932
+        ],
+        "rows": [
+          [
+            50432,
+            40960,
+            6466,
+            8159
+          ],
+          [
+            51612,
+            51200,
+            5988,
+            6112
+          ],
+          [
+            49920,
+            49408,
+            1268,
+            1607
+          ],
+          [
+            49792,
+            40960,
+            2631,
+            4054
+          ]
+        ],
+        "used": 48125
+      }
+    },
+    "source_owned_segments": [
+      {
+        "actual_current_fullbank_SHA256": "83ab7abfb17d7f56925f81da24811a7c07b57f4ee22a354b6c5f60ad224e187a",
+        "bytes": 8192,
+        "physical_bank": 42,
+        "pure_declared_stream_asset": true,
+        "segment": "\"XG_MUSIC_2A\""
+      },
+      {
+        "actual_current_fullbank_SHA256": "cd1b48cffb8744a341d443af449608cdf44c1cb4902e2b5122e4af84bc8e0263",
+        "bytes": 8192,
+        "physical_bank": 43,
+        "pure_declared_stream_asset": true,
+        "segment": "\"XG_MUSIC_2B\""
+      },
+      {
+        "actual_current_fullbank_SHA256": "ac67da831ba342c380c0c285df7bdc5c46c87542d448093a39ff768379a924e5",
+        "bytes": 8192,
+        "physical_bank": 44,
+        "pure_declared_stream_asset": true,
+        "segment": "\"XG_MUSIC_2C\""
+      },
+      {
+        "actual_current_fullbank_SHA256": "fcab6bd4a89a60d98f46f93c75081656de80aade224e8e5c2f31860bfc92948b",
+        "bytes": 8192,
+        "physical_bank": 50,
+        "pure_declared_stream_asset": true,
+        "segment": "\"XG_MUSIC_32\""
+      },
+      {
+        "actual_current_fullbank_SHA256": "058dd43f4291b503dcafd51dcbf7d9c52b69c0ddc8cd5a67621f37e3ae50b53b",
+        "bytes": 8192,
+        "physical_bank": 51,
+        "pure_declared_stream_asset": true,
+        "segment": "\"XG_MUSIC_33\""
+      },
+      {
+        "actual_current_fullbank_SHA256": "46bf6f1b4ce9f6d3f097b74a0301cf1a537b7be953cabfa8c7e52f16d64752de",
+        "bytes": 8192,
+        "physical_bank": 103,
+        "pure_declared_stream_asset": true,
+        "segment": "\"X5_FULL_MUSIC_03\""
+      },
+      {
+        "actual_current_fullbank_SHA256": "07381bc04dc7009fd315de08e24b0666c91aa21cceab85b9903e3bb3699337b5",
+        "bytes": 8192,
+        "physical_bank": 104,
+        "pure_declared_stream_asset": true,
+        "segment": "\"X5_FULL_MUSIC_04\""
+      },
+      {
+        "actual_current_fullbank_SHA256": "74592191b177130b078b2b3d24b72e26466f39678f62d8631775476f1a8d2725",
+        "bytes": 8192,
+        "physical_bank": 105,
+        "pure_declared_stream_asset": true,
+        "segment": "\"X5_FULL_MUSIC_05\""
+      },
+      {
+        "actual_current_fullbank_SHA256": "b92e003a07b2b57b4cce69a9a4e1cf873c27b79e07fce230556e3f444a428826",
+        "bytes": 8192,
+        "physical_bank": 106,
+        "pure_declared_stream_asset": true,
+        "segment": "\"X5_FULL_MUSIC_06\""
+      },
+      {
+        "actual_current_fullbank_SHA256": "f293790a3052708305cb4b54b48ff06cb092c7af3865a1a431e37c31e8609a87",
+        "bytes": 8192,
+        "physical_bank": 107,
+        "pure_declared_stream_asset": true,
+        "segment": "\"X5_FULL_MUSIC_07\""
+      },
+      {
+        "actual_current_fullbank_SHA256": "029642bdfa32655ed383de5dbe069df100c4453e6508a26b32729f051fe81fc0",
+        "bytes": 8192,
+        "physical_bank": 108,
+        "pure_declared_stream_asset": true,
+        "segment": "\"X5_FULL_MUSIC_08\""
+      },
+      {
+        "actual_current_fullbank_SHA256": "f22848f0602ac8196d389c35e7bb7224b5e98af3e40149aaeaf01547ad5a4596",
+        "bytes": 8192,
+        "physical_bank": 109,
+        "pure_declared_stream_asset": true,
+        "segment": "\"X5_FULL_MUSIC_09\""
+      },
+      {
+        "actual_current_fullbank_SHA256": "5e41eb7c02b9adc75ee1ea885391315afd0c56d98c409c4490540c2df84c1bec",
+        "bytes": 8192,
+        "physical_bank": 110,
+        "pure_declared_stream_asset": true,
+        "segment": "\"X5_FULL_MUSIC_0A\""
+      },
+      {
+        "actual_current_fullbank_SHA256": "d7b375aeb6dd4814a1fc65f12bd02178ee004525892d3162fee9bf7916cb5a29",
+        "bytes": 8192,
+        "physical_bank": 111,
+        "pure_declared_stream_asset": true,
+        "segment": "\"X5_FULL_MUSIC_0B\""
+      }
+    ]
+  },
+  "study_only": true,
+  "subset_repack_and_Parodius_geometry": {
+    "all_three_geometry_original_component_streams": {
+      "E_mirror": "Wholephysical2B onlyafter unchangedBasscastle relocation; preserve currentfixedE127 code/vectors and allFE11+islands. Root/Prince independently own sample-slot permission/adapter.",
+      "Pentarou_loop_bytes": 1496,
+      "adapter_bytes": 448,
+      "additional_unchanged_relocated_records": 1,
+      "fixed_E_sample_slot_capacity": 3281,
+      "live_recompressed_records": 6,
+      "new_sample_bytes": 1281,
+      "no_source_content_removed": true,
+      "other_data": [
+        {
+          "capacity": 6119,
+          "span": "physical2A:A819..<C000",
+          "spare": 1166,
+          "streams": [
+            "SharedOctopusTwinBeeLoop2425",
+            "TwinBeeIntro2528"
+          ]
+        },
+        {
+          "capacity": 2406,
+          "span": "physical2C:A000..<A966 (requires optionalBass13)",
+          "spare": 53,
+          "streams": [
+            "OctopusIntro2353"
+          ]
+        },
+        {
+          "capacity": 2110,
+          "span": "physical67:B17C..<B9BA (fiveKirby/Meta-family record repacks)",
+          "spare": 414,
+          "streams": [
+            "PentarouIntro1696"
+          ]
+        }
+      ],
+      "relocated_Bass_castle_destination_spare": 532,
+      "route_acquire_finish_hook_and_persistent_DMC_safety": "Not granted or qualified by this sizing proposal; all remain with Root/Prince integration.",
+      "sample_slot_spare": 38,
+      "table_bytes": 18
+    },
+    "five_consecutive_streams_right_aligned": {
+      "all_other_source_record_roots_unchanged": true,
+      "bytes_freed": 2110,
+      "decoder_and_RAM_unchanged": true,
+      "exact_five_unique_root_retargets": true,
+      "freed_half_open": [
+        848268,
+        850378
+      ],
+      "freed_native_span": "physical67:B17C..<B9BA",
+      "records": [
+        {
+          "decoded_SHA256": "f1aa1d7d677276fe51fb5085c6805eb8f7c688f4c38b16f1122e44439db509d3",
+          "id": 32,
+          "new_encoded_SHA256": "edc5596a63cd5836bb2db87b7eaa098f9744f9f9f765542c59736dfa034e4869",
+          "new_half_open": [
+            850378,
+            865438
+          ],
+          "new_root": {
+            "PC": "B9BA",
+            "physical_bank": 103
+          },
+          "old_half_open": [
+            848268,
+            863792
+          ],
+          "old_root": {
+            "PC": "B17C",
+            "physical_bank": 103
+          },
+          "savings": 464,
+          "uses": [
+            {
+              "family": 13,
+              "role": 2,
+              "table": 0
+            },
+            {
+              "family": 14,
+              "role": 2,
+              "table": 0
+            },
+            {
+              "family": 13,
+              "role": 2,
+              "table": 1
+            },
+            {
+              "family": 14,
+              "role": 2,
+              "table": 1
+            }
+          ]
+        },
+        {
+          "decoded_SHA256": "8fcf1b33f68d5b7f7371df5fef8ef76822c01a0e3474f0711f7bb9e5220e462f",
+          "id": 33,
+          "new_encoded_SHA256": "fe8033a8ea017d2411089d57e6664f7f028fca847484c112e128f4c0408c410b",
+          "new_half_open": [
+            865438,
+            885229
+          ],
+          "new_root": {
+            "PC": "B48E",
+            "physical_bank": 105
+          },
+          "old_half_open": [
+            863792,
+            884269
+          ],
+          "old_root": {
+            "PC": "AE20",
+            "physical_bank": 105
+          },
+          "savings": 686,
+          "uses": [
+            {
+              "family": 13,
+              "role": 3,
+              "table": 0
+            },
+            {
+              "family": 14,
+              "role": 3,
+              "table": 0
+            },
+            {
+              "family": 13,
+              "role": 3,
+              "table": 1
+            },
+            {
+              "family": 14,
+              "role": 3,
+              "table": 1
+            }
+          ]
+        },
+        {
+          "decoded_SHA256": "d50d3e048b1f7c855a30a5fc5a3f7c58c60582eb8b16b028cadba572e9ed0bfe",
+          "id": 34,
+          "new_encoded_SHA256": "806973d9189760492e33eebb6c586f7253ce1d3515ea0d67cab993a469e57c5c",
+          "new_half_open": [
+            885229,
+            895111
+          ],
+          "new_root": {
+            "PC": "A1DD",
+            "physical_bank": 108
+          },
+          "old_half_open": [
+            884269,
+            894467
+          ],
+          "old_root": {
+            "PC": "BE1D",
+            "physical_bank": 107
+          },
+          "savings": 316,
+          "uses": [
+            {
+              "family": 13,
+              "role": 4,
+              "table": 0
+            },
+            {
+              "family": 14,
+              "role": 4,
+              "table": 0
+            },
+            {
+              "family": 13,
+              "role": 4,
+              "table": 1
+            },
+            {
+              "family": 14,
+              "role": 4,
+              "table": 1
+            }
+          ]
+        },
+        {
+          "decoded_SHA256": "7a809a6c580919eabbd316a0ce4e29baf442d4eaa0f15631ed74ba7fc05a5cc8",
+          "id": 35,
+          "new_encoded_SHA256": "e741726fee049fd6e6e676e730f5384c99171e1bce1e25f9da0dd82de869eb99",
+          "new_half_open": [
+            895111,
+            902990
+          ],
+          "new_root": {
+            "PC": "A877",
+            "physical_bank": 109
+          },
+          "old_half_open": [
+            894467,
+            902613
+          ],
+          "old_root": {
+            "PC": "A5F3",
+            "physical_bank": 109
+          },
+          "savings": 267,
+          "uses": [
+            {
+              "family": 13,
+              "role": 5,
+              "table": 0
+            },
+            {
+              "family": 14,
+              "role": 5,
+              "table": 0
+            },
+            {
+              "family": 13,
+              "role": 5,
+              "table": 1
+            },
+            {
+              "family": 14,
+              "role": 5,
+              "table": 1
+            }
+          ]
+        },
+        {
+          "decoded_SHA256": "fe751a734ef01ca1caf82b659b4d62a9734d3c9e4ecf76072b2ac8ee6d875e9a",
+          "id": 36,
+          "new_encoded_SHA256": "8d30e7bbf96076586c370423ed6a5943fc0c91e12707dd0fe5a95e405916bff6",
+          "new_half_open": [
+            902990,
+            915405
+          ],
+          "new_root": {
+            "PC": "A73E",
+            "physical_bank": 110
+          },
+          "old_half_open": [
+            902613,
+            915405
+          ],
+          "old_root": {
+            "PC": "A5C5",
+            "physical_bank": 110
+          },
+          "savings": 377,
+          "uses": [
+            {
+              "family": 13,
+              "role": 6,
+              "table": 0
+            },
+            {
+              "family": 14,
+              "role": 6,
+              "table": 0
+            },
+            {
+              "family": 13,
+              "role": 6,
+              "table": 1
+            },
+            {
+              "family": 14,
+              "role": 6,
+              "table": 1
+            }
+          ]
+        }
+      ],
+      "source_half_open": [
+        848268,
+        915405
+      ]
+    },
+    "geometry_limit": "Five full-roster repacks alone provide enough totalbytes but do not make2353B Octopus intro fit2301B old2Cprefix. Evenoptimal newOctopus intro is2316, still15B too large. OptionalBass13 repack closes that exact fragment constraint withoutnewcodec orRAM.",
+    "new_Parodius_same_codec_sizing": [
+      {
+        "fits_old_2301B_prefix": false,
+        "kind": "intro",
+        "name": "OCTOPUS",
+        "new": 2316,
+        "new_SHA256": "2ecdfd81f80e6119c77dace4fa033a004f85c64f313a370c3b37781853ee6b96",
+        "old": 2353,
+        "raw_token_SHA256": "7f5df5c30ed154f5f3cc845ebea89f011483468a07ca79f9b8b22c4bc5dc1ee5",
+        "savings": 37
+      },
+      {
+        "fits_old_2301B_prefix": false,
+        "kind": "loop",
+        "name": "OCTOPUS",
+        "new": 2387,
+        "new_SHA256": "9eed74d00bce40f27b4332cd87bc184cd630e67efaf738172ae10fccd639ea58",
+        "old": 2425,
+        "raw_token_SHA256": "2476fea27c8a6a8a804ee36595a62ac23efa92ab093a1a90ab8c7a220e9461d6",
+        "savings": 38
+      },
+      {
+        "fits_old_2301B_prefix": false,
+        "kind": "intro",
+        "name": "TWINBEE",
+        "new": 2485,
+        "new_SHA256": "ddb33dd763a610f65fb3beeb2466c9b86eb8f14243d4b9b80ee1a7659d77fd0e",
+        "old": 2528,
+        "raw_token_SHA256": "7fb9e0a9addb37a2ed49c81c1beea81b3663f54c3b25c940630eccc68ddf4fc7",
+        "savings": 43
+      },
+      {
+        "fits_old_2301B_prefix": false,
+        "kind": "loop",
+        "name": "TWINBEE",
+        "new": 2387,
+        "new_SHA256": "9eed74d00bce40f27b4332cd87bc184cd630e67efaf738172ae10fccd639ea58",
+        "old": 2425,
+        "raw_token_SHA256": "2476fea27c8a6a8a804ee36595a62ac23efa92ab093a1a90ab8c7a220e9461d6",
+        "savings": 38
+      },
+      {
+        "fits_old_2301B_prefix": true,
+        "kind": "intro",
+        "name": "PENTAROU",
+        "new": 1662,
+        "new_SHA256": "7cd7262c516656fe4510ee2564cc3386e2b5092c09d87397a9ac38051afb4550",
+        "old": 1696,
+        "raw_token_SHA256": "89fea641159ba870929f96c9303ba88567b509a01cd72235db2ccda6b25ea36d",
+        "savings": 34
+      },
+      {
+        "fits_old_2301B_prefix": true,
+        "kind": "loop",
+        "name": "PENTAROU",
+        "new": 1471,
+        "new_SHA256": "14a9e973a4c5e06eea2dbf52130772c7f8fe3d3ec58b9eb6bd1d4c9702a12685",
+        "old": 1496,
+        "raw_token_SHA256": "5df51dc1a26ccd70002b89a3668767adfe0de5cb81202dfe0d59e7e1201e6f1a",
+        "savings": 25
+      }
+    ],
+    "optional_additional_Bass13": {
+      "decoded_SHA256": "a99214e1dd08ca0937a8f941e08ea17a91bbbfe7b6db1bd4c794824ab816a2e9",
+      "expanded_free_prefix": "physical2C:A000..<A966 (2406B)",
+      "new_encoded_SHA256": "0b8af1a44408b3d0a61334639b1f931cfd2ea9214568bf9fb7bcbb95ab7fa1a7",
+      "new_half_open": [
+        362870,
+        368125
+      ],
+      "new_root": {
+        "PC": "A966",
+        "physical_bank": 44
+      },
+      "old_half_open": [
+        362765,
+        368125
+      ],
+      "old_root": {
+        "PC": "A8FD",
+        "physical_bank": 44
+      },
+      "savings": 105
+    },
+    "proposal_only": true,
+    "runtime_funding_lease_qualified": false
+  },
+  "superseded_owned_unqualified_study_SHA256": "8832870296c8fb54ab86d240105eef638bd94c85bdaf3af16bb1cdcff9b975be",
+  "uncovered_source_asset_bytes": 17172,
+  "uncovered_source_asset_ranges": [
+    {
+      "SHA256": "ab92c34cecbba95ab079d9bddb0f7295df87b5eb7b66d7c728ab2da75d6eb128",
+      "bytes": 6277,
+      "file_half_open": [
+        354187,
+        360464
+      ],
+      "note": "Not reached by any of66 current song roots. This alone is NOT global code/data/RDA non-reader proof.",
+      "path": "audio/expanded/playlist-04.bin"
+    },
+    {
+      "SHA256": "88caf478adc791e61daab9c4e5f4c67ac137729bb134d6924bb5724511e000ce",
+      "bytes": 2301,
+      "file_half_open": [
+        360464,
+        362765
+      ],
+      "note": "Not reached by any of66 current song roots. This alone is NOT global code/data/RDA non-reader proof.",
+      "path": "audio/expanded/playlist-05.bin"
+    },
+    {
+      "SHA256": "12c162a7ff03be9c1c8d4456f08877e35342e3cff6506aa6f8ed1e3493ad83f8",
+      "bytes": 3027,
+      "file_half_open": [
+        414781,
+        417808
+      ],
+      "note": "Not reached by any of66 current song roots. This alone is NOT global code/data/RDA non-reader proof.",
+      "path": "audio/expanded/playlist-0b.bin"
+    },
+    {
+      "SHA256": "a9703582540beea7dfc8d61e7936285dd627db681f005afccc33d9e1f2e96793",
+      "bytes": 5539,
+      "file_half_open": [
+        417808,
+        423347
+      ],
+      "note": "Not reached by any of66 current song roots. This alone is NOT global code/data/RDA non-reader proof.",
+      "path": "audio/expanded/playlist-0c.bin"
+    },
+    {
+      "SHA256": "ec7b2eeb8344fa17fa63baab3fa24d7853e656a5e77852d997c5eedaf98fadf6",
+      "bytes": 28,
+      "file_half_open": [
+        474028,
+        474056
+      ],
+      "note": "Not reached by any of66 current song roots. This alone is NOT global code/data/RDA non-reader proof.",
+      "path": "audio/expanded/playlist-12.bin"
+    }
+  ],
+  "used_stream_bytes": 269640,
+  "whole_bank_relocation_geometry": {
+    "bytes": 8034,
+    "current_runtime_modified": false,
+    "destination_half_open": [
+      414781,
+      422815
+    ],
+    "entire_freed_bank": {
+      "bytes": 8192,
+      "justification": "Original1915B prefix belongs only to record12; remaining6277B is authored unselected Bass16. Move record12 whole, then this entire declared music bank has no current song-root reader.",
+      "physical_bank": 43
+    },
+    "exact_record_uses": [
+      {
+        "family": 9,
+        "role": 3,
+        "table": 0
+      },
+      {
+        "family": 9,
+        "role": 3,
+        "table": 1
+      }
+    ],
+    "no_same_codec_recompression_required_for_this_plan": true,
+    "root_approval_required_before_any_bank_edit": true,
+    "secondary_stream_space": {
+      "PC_half_open": [
+        40960,
+        43261
+      ],
+      "bytes": 2301,
+      "physical_bank": 44
+    },
+    "source_half_open": [
+      346153,
+      354187
+    ],
+    "source_record": 12,
+    "source_record_SHA256": "1ad810a95695f8642c59476451677335344b0ee857d9ce721c01329a148690fb",
+    "study_only": true,
+    "unchanged_encoded_bytes": true
+  },
+  "whole_compressed_stream_aliases": []
+}

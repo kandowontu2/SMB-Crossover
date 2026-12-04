@@ -741,7 +741,7 @@
       "Thomas ->NinjaGaiden"
     ],
     "inventory": "The 101-identity source-route audit is complete. It distinguishes intentional sharing and uncertain native soundtrack provenance from confirmed cross-game placeholders. Existing packed full-roster data contains Kirby/Meta music, not hidden FF/SMB3/Parodius tracks.",
-    "integration_constraint": "Every current PRG bank is populated; no safe blank 512-byte run was found. Prince owns playback integration planning; Remaining checks soundtrack repacking and reader ownership. No new bank or RAM lease is granted. Native $07EE is reserved and new audio requires its RAM audit to be revalidated. No ROM uploads, releases, or captures.",
+    "integration_constraint": "Every current PRG bank is populated. A source-qualified reclamation proposal now has Root's limited grant for isolated in-memory song relocation/repacking only. No runtime audio hook, E mirror, DMC mapping, or new RAM lease is granted. Native $07EE is reserved and new audio requires its allocation domain to be revalidated. No ROM uploads, releases, or captures.",
     "audit_complete": true,
     "identities_audited": 101,
     "confirmed_cross_game_placeholders": 50,
@@ -763,6 +763,33 @@
       "code_and_data_bytes_before_adapter": 14714,
       "native_integration_qualified": false
     },
-    "next": "Find a verified source-owned soundtrack storage lease and implement the smallest safe playback integration. Earlier Chip frame-replay and TMNT replay failures remain held; only the separate original Chip/Dale driver passed its source comparisons."
+    "storage_proposal": {
+      "path": "docs/qa/music-storage-repack-proposal-1203.json",
+      "SHA256": "ca31d92ec5b4a50ca5118b53f3a6457d9e1bab44f687a160ddcac08138240f26",
+      "scope": "All 66 stream boundaries, 252 selector bytes, source-owned XG assets, all 14 affected banks, public144/RDA224, current E/DMC publishers, native/CHR/decoded-private canonical/literal publishers, and the current PPU-backed loader directory. Initialized coherent ART/registered source pointer/music APIs only; no arbitrary malformed pointers or old pre-relocation savestates."
+    },
+    "isolated_storage_component": {
+      "path": "docs/qa/music-storage-repack-component-1203.json",
+      "SHA256": "78dcc895179a986b6da5115930f852bd49bc1f91c5286b7a2fc2961a460eed13",
+      "composer": "tools/audit/compose_shared_music_storage_repack_1203.py",
+      "candidate_SHA256": "cc781cd2d55992c5ebedc77fe8abcece22fc10522c2a9b269764526a895eacef",
+      "parent_SHA256": "4163414fb60303723f4f65940bf4605416d84728b5ab646ddd35ef9209708a7d",
+      "verification": "Seven unique roots retargeted: unchanged Bass castle12 relocated, Bass13 and five consecutive records32..36 recompressed/right-aligned. All66 decoded token streams and252 selector bytes match; 59 other roots/streams, all ground auxiliary/residual bytes, code/tails/CHR/E remain unchanged. Exact diff journal and inverse pass. No ROM emitted/installed; repacked decoder timing remains unqualified."
+    },
+    "Parodius_player_component": {
+      "path": "docs/qa/parodius-ordered-adapter-component-1203.json",
+      "SHA256": "8fb6d9e9aa50dc49f8fcce0f46e57370a208bb3ff29e4fb17892dcb0b597d346",
+      "source": "tools/audit/study_music_ordered_adapter_1203.py",
+      "verification": "448 bytes of isolated player/LZ/writer code; 432 writer ABI fixtures and full assembled Pentarou intro plus two loops (2491 frames,8377 ordered writes). Symbolic A-bank fixture only: no real DMC fetch/mixer/cadence/IRQ/host hook qualification."
+    },
+    "Parodius_lifecycle_plan": {
+      "path": "docs/qa/parodius-music-lifecycle-plan-1203.json",
+      "SHA256": "2dd7b0f4999da4288938e15d33b78aa5e99b918dd6b00211df03d8194cc08f24",
+      "source": "tools/audit/study_parodius_music_lifecycle_1203.py",
+      "current_ROM_fact": "ED0A contains the original29-byte BassActive status routine, not the unadopted S2FamilyDmcStatus source. Fresh-mask return9D:A574 is the proposed deferred playback seam; other status queries must not advance music.",
+      "budget": "Source plan only:182-byte status/phase worker,73-byte classifier,two18-byte resident dispatch fixtures; expanded E player485 bytes. Whole physical2B mirror must preserve exact current127 outsideF140..<FE11; that3281-byte interval is the byte-exact current Bass water-shield source DPCM. Samples1281+Eplayer485+tables18+Pentarouloop1496 fit with one byte spare.",
+      "pending": "Actual acquire/release/pause/reset bodies, host caller/alias/owner proofs, reused history/ZP exclusivity, inactive-character cost, integration/ISR/native/audio tests. No hook or new RAM allocation."
+    },
+    "next": "Complete MMC5 three-theme Parodius integration using the qualified storage geometry. Remaining measures repacked decoder costs in a new helper; Prince implements real lifecycle/phase bodies in new files. Earlier Chip frame-replay and TMNT replay failures remain held; the separate original Chip/Dale driver passed its source comparisons. None of these music replacements are in the nightly yet."
   }
 }

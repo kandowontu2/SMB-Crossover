@@ -8,7 +8,9 @@ Together the staged Parodius and SMB3 components need 25,383 unique compressed m
 
 Chip and Dale now have a separate original-driver component: 14,714 bytes of shared code and music data before the host adapter. It passed 11,275 source comparisons with 56,512 ordered APU writes. This component is not installed in the ROM. The earlier Chip frame-replay trial and the TMNT replay trial remain failed; neither is being used as a replacement.
 
-The integration workers are checking existing soundtrack storage for safe repacking. Every current PRG bank is populated. No music bank, scratch RAM, DMC mirror, or host route has been reassigned yet.
+The storage proposal now has an isolated, reversible in-memory implementation. It moves one existing song and recompresses six others with the unchanged decoder format. All 66 existing song streams decode to identical content. This provides a layout for all three Parodius themes while retaining MMC5, which is the user's preferred mapper. Repacked playback timing is still being checked; this data-only candidate is not installed.
+
+The assembled Parodius player also passed Pentarou's complete introduction and two loops against the staged source events. Its host lifecycle and mixer integration are being implemented separately. Existing ROM music routes, scratch ownership, and DMC mappings remain unchanged in the nightly.
 
 The table below reports current music, not the staged replacements. An unclassified native route is not a completed soundtrack audit.
 
