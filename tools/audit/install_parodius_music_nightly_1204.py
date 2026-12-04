@@ -72,7 +72,7 @@ def main():
         after=B.check(B.C.ROM);assert not after['matching_patch_files']
         report['post_patch_guard']=after;report['installed']=True;save()
         for prior in expected:
-            name=prior['name'];script.write_text(Pause.controller(raw,rows[name],image),encoding='utf-8')
+            name=prior['name'];script.write_bytes(Pause.controller(raw,rows[name],image).encode('utf-8'))
             result=B.Native.run(script,B.C.ROM,B.SHARED/'capture',B.PIN,100,long_no_capture=True)
             report['cases'].append(dict(name=name,result=result));save()
             assert result['passed']and not result['images']and not result['outputs_written']

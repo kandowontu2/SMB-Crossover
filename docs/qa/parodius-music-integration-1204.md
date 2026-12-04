@@ -4,21 +4,13 @@ The update adds the original ground themes for Octopus, TwinBee and Pentarou.
 Other area and event selections retain their existing music. SMB3 and Chip/Dale
 music ports remain separate, unfinished components.
 
-**V4 is rejected and must not be installed.** The final mapped whole-theme
-replay found a real history-buffer wrap bug at Pentarou frame 400. Two custom
-assembler immediates compared against `$74` instead of `$7C`; writes eventually
-escaped RAM to `$8000`. The early permissive player fixture did not trap those
-writes, so its whole-song pass is insufficient. A separate V5 recipe must fix
-both comparisons and pass the mapped replay with out-of-range stores trapped.
-Downloads remains b278.
-
-The candidate is `faa184547b3ada51d1209bb071a61f2a57ca872da1ecd81d3963d3b171018b5a`,
+The installed V5 nightly is `b060ef3c145e2be9dcf6d22207c846c21a21f2945e531cb5dfce6c70540f46a9`,
 based on the delivered `b278486b` nightly. It retains mapper 5, the existing ROM
 size, CHR graphics, and all four original fixed-bank aliases. Space comes from
 moving one existing song and recompressing six with the unchanged decoder;
 all 66 legacy streams retain their decoded content.
 
-Verified so far:
+Validation:
 
 - All three characters reach gameplay through the normal menus in Mesen,
   acquire their theme naturally, and reproduce the original ordered music
@@ -28,6 +20,13 @@ Verified so far:
   playback frames across the opening and pause test.
 - Source execution checks water/death fallback, ground-theme reacquisition,
   title exit, NMI register/stack preservation, and all 33 shared far-call bytes.
+- The final mapped player passes 8,541 source frames and 30,233 ordered APU
+  stores: each introduction plus two complete loops for all three heroes.
+  Every history write and copy read remains inside `$7400..$7BFF`.
+- Native Pentarou playback also passes 601 original music frames and observes
+  7,809 DMC sample reads, beyond the rejected version's frame-400 failure.
+  Vic Viper's shared dispatch retains his original Gradius path with zero
+  sampled lag frames.
 - Mario, Bass and Ryu pass existing-music opening controls with zero sampled
   lag frames. Octopus/TwinBee also have zero over 32 measured updates; Pentarou
   has one, versus zero with its previous placeholder. This is not a lag-free
@@ -51,6 +50,14 @@ The fourth version fixes all three. Two native controller mistakes are also
 retained: empty Lua tables serialize as `{}`, and the original pause input
 debounce lasts 43 completed updates.
 
+V4 then failed the complete mapped replay: two custom assembler immediates
+compared against `$74` instead of `$7C`. History writes escaped their allocated
+buffer, reaching `$8000` at Pentarou frame 400. The earlier flat-memory fixture
+failed to trap those stores, so its pass was insufficient. V5 changes exactly
+those two immediate bytes, retaining the lower-bound comparison at `$74`, and
+passes the full replay with every history access trapped. The installed
+parent's legacy decoder already used `$7C` correctly; it was unaffected.
+
 Evidence:
 
 - `parodius-music-v4-source-smoke-1204.json`
@@ -60,7 +67,21 @@ Evidence:
 - `parodius-music-native-openings-1204.json`
 - `parodius-music-native-pause-1204.json`
 - `parodius-music-native-controls-1204.json`
+- `parodius-music-v5-mapped-replay-1204.json`
+- `parodius-music-v5-host-lifecycle-1204.json`
+- `parodius-music-v5-native-private-1204.json`
+- `parodius-music-v5-native-extended-1204.json`
+- `parodius-viper-v5-native-1204.json`
+- `parodius-music-nightly-delivery-1204.json`
 
-Delivery requires the final mapped whole-theme replay and a byte-verified
-Downloads launch check. Until those pass, the installed nightly stays b278.
-No releases, patch uploads, backup ROMs, videos or capture sequences are created.
+Downloads was replaced directly and all three actual-path opening/pause
+replays match their private result and script hashes exactly. The first
+installation attempt rolled back because Windows text output changed script
+newlines, despite an identical gameplay receipt; writing exact controller bytes
+resolved that check. Pre/post/final patch guards are clear and installed/shared
+ROM bytes match. Final delivery receipt SHA: `9835e3f1`.
+
+No releases, patch uploads, backup ROMs, videos or capture sequences were
+created. Build storage is back to 2,931,531,805 bytes and 19,997 files; the shared
+native queue contains only its ROM and controller. Full-stage, all-powerup,
+visual and universal lag-free qualification remain outside this music update.

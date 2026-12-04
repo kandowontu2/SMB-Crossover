@@ -1,23 +1,31 @@
-# Character music status - December 3
+# Character music status - updated December 4
+
+The MMC5 nightly now includes the original ground themes for Octopus, TwinBee
+and Pentarou. Their other area/event music still uses the existing fallback.
+The corrected player passed 8,541 complete source replay frames, fresh host
+lifecycle checks, native opening/pause tests for all three, and 601 native
+Pentarou music frames. The actual Downloads tests match the private results.
+Installed build: `b060ef3c`. See the [integration record](parodius-music-integration-1204.md).
 
 All 101 current identities were audited against the installed ddfd build using actual source routes. The audit found 50 confirmed cross-game placeholders, three franchise/version cases needing review, and 18 native routes whose soundtrack provenance still needs classification. Same-game alternate sharing is counted separately.
 
-Parodius: three original character themes are staged. SMB3: all 12 area/event selections are staged for Mario and Luigi. These components retain ordered APU writes and DMC sample data. Runtime mapping, storage placement, persistent DMC mapping and emulator verification are pending.
+SMB3's 12 area/event selections remain staged for Mario and Luigi. That component
+retains ordered APU writes and DMC sample data; its runtime integration and
+emulator verification remain pending.
 
 Together the staged Parodius and SMB3 components need 25,383 unique compressed music bytes and 5,061 sample bytes, plus player code, descriptors and persistent DMC mirrors.
 
 Chip and Dale now have a separate original-driver component: 14,714 bytes of shared code and music data before the host adapter. It passed 11,275 source comparisons with 56,512 ordered APU writes. This component is not installed in the ROM. The earlier Chip frame-replay trial and the TMNT replay trial remain failed; neither is being used as a replacement.
 
-The storage proposal now has an isolated, reversible in-memory implementation. It moves one existing song and recompresses six others with the unchanged decoder format. All 66 existing song streams decode to identical content. This provides a layout for all three Parodius themes while retaining MMC5, which is the user's preferred mapper. Repacked playback timing is still being checked; this data-only candidate is not installed.
+The delivered storage layout moves one existing song and recompresses six with
+the unchanged decoder format. All 66 legacy streams retain identical decoded
+content. Source timing comparisons and native legacy controls passed. This
+provides room for the three Parodius ground themes while retaining MMC5.
 
-The assembled Parodius player also passed Pentarou's complete introduction and two loops against the staged source events. Its host lifecycle and mixer integration are being implemented separately. Existing ROM music routes, scratch ownership, and DMC mappings remain unchanged in the nightly.
-
-December 4 correction: the original whole-song fixture was too permissive about
-RAM addresses. The final mapped replay caught an actual history-buffer wrap
-bug after the short native opening/pause checks had passed. V4 is rejected;
-V5 must correct both wrap comparisons and pass a mapped replay that rejects
-out-of-range writes before any nightly delivery. See
-[the integration record](parodius-music-integration-1204.md).
+The original flat-memory player fixture missed a real buffer-wrap bug. V4 was
+rejected without delivery. V5 corrects both wrap comparisons; its mapped replay
+traps every out-of-range history access and passes each introduction plus two
+loops for all three heroes. Existing native code aliases remain literal.
 
 The table below reports current music, not the staged replacements. An unclassified native route is not a completed soundtrack audit.
 
@@ -25,9 +33,9 @@ Name | Post-Start owner | Actual current source path | Assessment
 --- | --- | --- | ---
 SMB3 MARIO | 17 | Kid Icarus | confirmed cross-game placeholder
 SMB3 LUIGI | 17 | Kid Icarus | confirmed cross-game placeholder
-OCTOPUS | 18 | Kid Icarus | confirmed cross-game placeholder
-TWINBEE | 18 | Kid Icarus | confirmed cross-game placeholder
-PENTAROU | 18 | Kid Icarus | confirmed cross-game placeholder
+OCTOPUS | 18 | Parodius ground; Kid Icarus fallback | ground theme implemented; other area/events pending
+TWINBEE | 18 | Parodius ground; Kid Icarus fallback | ground theme implemented; other area/events pending
+PENTAROU | 18 | Parodius ground; Kid Icarus fallback | ground theme implemented; other area/events pending
 FF FIGHTER | 22 | Rygar | confirmed cross-game placeholder
 HULK HOGAN | 29 | unclassified typed/native route | typed/native path: authenticity not classified by this audit
 SONIC | 43 | unclassified typed/native route | typed/native path: authenticity not classified by this audit
