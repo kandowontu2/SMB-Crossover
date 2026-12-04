@@ -1,0 +1,7707 @@
+{
+  "passed": true,
+  "source_CPU_only": true,
+  "Mesen": false,
+  "parent_SHA256": "b278486be532090feee6920b094e021a90a78b06692aff19e1d443d375f01cd8",
+  "initialized_RAM0_8_A_C_aliases_excluded": true,
+  "aliases": [
+    36663,
+    44855,
+    53047
+  ],
+  "cartridge_header": "4e45531a408051080000090000000000",
+  "PRG_RAM_bytes": 32768,
+  "physical_RAM_banks": 4,
+  "current_literal_layout": {
+    "BillFlareLate5_file": 268968,
+    "SMC33_template_file": 8208,
+    "resident_ART_table_file": 1032409,
+    "StackClear": 311,
+    "CurrentBank": 325,
+    "CurrentBankC": 32161,
+    "scope": "Exact current offsets and independently authenticated source/data/code bytes; no historical ROM/dependency graph load."
+  },
+  "boot_and_fixed8": {
+    "passed": true,
+    "raw_candidates": [
+      [
+        32,
+        7153,
+        142,
+        20755
+      ],
+      [
+        45,
+        2504,
+        238,
+        20736
+      ],
+      [
+        119,
+        104,
+        141,
+        20736
+      ],
+      [
+        119,
+        127,
+        141,
+        20755
+      ],
+      [
+        119,
+        158,
+        141,
+        20756
+      ],
+      [
+        120,
+        104,
+        141,
+        20736
+      ],
+      [
+        120,
+        127,
+        141,
+        20755
+      ],
+      [
+        120,
+        158,
+        141,
+        20756
+      ],
+      [
+        125,
+        104,
+        141,
+        20736
+      ],
+      [
+        125,
+        127,
+        141,
+        20755
+      ],
+      [
+        125,
+        158,
+        141,
+        20756
+      ],
+      [
+        127,
+        104,
+        141,
+        20736
+      ],
+      [
+        127,
+        127,
+        141,
+        20755
+      ],
+      [
+        127,
+        158,
+        141,
+        20756
+      ]
+    ],
+    "actual_boot": [
+      {
+        "physical_bank": 119,
+        "PC": 57446,
+        "bytes": "a9038d00518d0151",
+        "SHA256": "e82f0bf2d8ff2f58bd3fef6d99378d0c6b322cf416682c85f12b256d72c789c0"
+      },
+      {
+        "physical_bank": 119,
+        "PC": 57469,
+        "bytes": "a9008d13518d10508d1550",
+        "SHA256": "d65b6e09e37461a4fe3b72484a1fbebfb88fa66d669daa07af38c82c281f8aed"
+      },
+      {
+        "physical_bank": 119,
+        "PC": 57500,
+        "bytes": "a9fe8d1451",
+        "SHA256": "49c9107fd51bab673a8ad203f5102a51345c077c1897364a53e29c047803fafa"
+      },
+      {
+        "physical_bank": 120,
+        "PC": 57446,
+        "bytes": "a9038d00518d0151",
+        "SHA256": "e82f0bf2d8ff2f58bd3fef6d99378d0c6b322cf416682c85f12b256d72c789c0"
+      },
+      {
+        "physical_bank": 120,
+        "PC": 57469,
+        "bytes": "a9008d13518d10508d1550",
+        "SHA256": "d65b6e09e37461a4fe3b72484a1fbebfb88fa66d669daa07af38c82c281f8aed"
+      },
+      {
+        "physical_bank": 120,
+        "PC": 57500,
+        "bytes": "a9fe8d1451",
+        "SHA256": "49c9107fd51bab673a8ad203f5102a51345c077c1897364a53e29c047803fafa"
+      },
+      {
+        "physical_bank": 125,
+        "PC": 57446,
+        "bytes": "a9038d00518d0151",
+        "SHA256": "e82f0bf2d8ff2f58bd3fef6d99378d0c6b322cf416682c85f12b256d72c789c0"
+      },
+      {
+        "physical_bank": 125,
+        "PC": 57469,
+        "bytes": "a9008d13518d10508d1550",
+        "SHA256": "d65b6e09e37461a4fe3b72484a1fbebfb88fa66d669daa07af38c82c281f8aed"
+      },
+      {
+        "physical_bank": 125,
+        "PC": 57500,
+        "bytes": "a9fe8d1451",
+        "SHA256": "49c9107fd51bab673a8ad203f5102a51345c077c1897364a53e29c047803fafa"
+      },
+      {
+        "physical_bank": 127,
+        "PC": 57446,
+        "bytes": "a9038d00518d0151",
+        "SHA256": "e82f0bf2d8ff2f58bd3fef6d99378d0c6b322cf416682c85f12b256d72c789c0"
+      },
+      {
+        "physical_bank": 127,
+        "PC": 57469,
+        "bytes": "a9008d13518d10508d1550",
+        "SHA256": "d65b6e09e37461a4fe3b72484a1fbebfb88fa66d669daa07af38c82c281f8aed"
+      },
+      {
+        "physical_bank": 127,
+        "PC": 57500,
+        "bytes": "a9fe8d1451",
+        "SHA256": "49c9107fd51bab673a8ad203f5102a51345c077c1897364a53e29c047803fafa"
+      }
+    ],
+    "data_lookalikes": [
+      {
+        "path": "src/bill_flare_lifetime.inc",
+        "label": "BillFlareLate5",
+        "start": 268968,
+        "bytes": 1024,
+        "SHA256": "f51ccd05c2b643f92b028763b52d17745b64ac6a20aea7671dd952fa6a510239"
+      },
+      {
+        "path": "audio/expanded/playlist-06.bin",
+        "bytes": 8192,
+        "SHA256": "1ca538cdcc7d7bd1a9a6064c2889a582e6d410cfe8a34f9938af6975404b449b"
+      }
+    ],
+    "actual_PRG_mode": 3,
+    "fixed_6000_physical_RAM_bank": 0,
+    "initialized_8000_raw_ROM_tag": 254,
+    "source_claim": "The only actual mode/6000/8000 publishers are these reset heads. The STX5113 and INC5100 byte patterns are authenticated literal data, not executable ingresses."
+  },
+  "scalar_mapper_candidates": [
+    {
+      "port": 20757,
+      "rows": [
+        {
+          "bank": 1,
+          "PC": 40972,
+          "opcode": 141,
+          "prior16": "8d6201ad450148a9428d4501",
+          "kind": "literal",
+          "tag": 66,
+          "source_role": "literal"
+        },
+        {
+          "bank": 1,
+          "PC": 40987,
+          "opcode": 141,
+          "prior16": "018d1551a94220defa8d7901688d4501",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 12,
+          "PC": 46166,
+          "opcode": 141,
+          "prior16": "a902aea26ae002b002a9038da56aa98b",
+          "kind": "literal",
+          "tag": 139,
+          "source_role": "literal"
+        },
+        {
+          "bank": 12,
+          "PC": 46865,
+          "opcode": 141,
+          "prior16": "3b698d5a698d7969adac6a8dad6aa989",
+          "kind": "literal",
+          "tag": 137,
+          "source_role": "literal"
+        },
+        {
+          "bank": 12,
+          "PC": 47402,
+          "opcode": 141,
+          "prior16": "8d04018d03018d00018d01018d020168",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 12,
+          "PC": 47670,
+          "opcode": 141,
+          "prior16": "008da76a60088a489848ad450148a985",
+          "kind": "literal",
+          "tag": 133,
+          "source_role": "literal"
+        },
+        {
+          "bank": 12,
+          "PC": 47677,
+          "opcode": 141,
+          "prior16": "489848ad450148a9858d15512048da68",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 28,
+          "PC": 47604,
+          "opcode": 141,
+          "prior16": "71d006200ada4c05da8a48a9d28d4501",
+          "kind": "literal",
+          "tag": 210,
+          "source_role": "literal"
+        },
+        {
+          "bank": 28,
+          "PC": 47616,
+          "opcode": 141,
+          "prior16": "d28d45018d155120d0b1ad71718d4501",
+          "kind": "source_typed_variable",
+          "tag": null,
+          "source_role": "Restore7171, saved CurrentBank at native music entry"
+        },
+        {
+          "bank": 28,
+          "PC": 47875,
+          "opcode": 141,
+          "prior16": "0408488a489848ad450148a9d28d4501",
+          "kind": "literal",
+          "tag": 210,
+          "source_role": "literal"
+        },
+        {
+          "bank": 28,
+          "PC": 47885,
+          "opcode": 141,
+          "prior16": "48a9d28d45018d1551200fbb688d4501",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 34,
+          "PC": 44028,
+          "opcode": 141,
+          "prior16": "1001144210093c030604ad450148a985",
+          "kind": "literal",
+          "tag": 133,
+          "source_role": "literal"
+        },
+        {
+          "bank": 34,
+          "PC": 44035,
+          "opcode": 141,
+          "prior16": "030604ad450148a9858d15512007cc68",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 38,
+          "PC": 43337,
+          "opcode": 141,
+          "prior16": "ad3a6ff006ce3a6f4c57caad396f0980",
+          "kind": "explicit_OR80_ROM",
+          "tag": null,
+          "source_role": "explicit_OR80_ROM"
+        },
+        {
+          "bank": 38,
+          "PC": 43754,
+          "opcode": 141,
+          "prior16": "ca30d9a9038d3c6f4c57caad396f0980",
+          "kind": "explicit_OR80_ROM",
+          "tag": null,
+          "source_role": "explicit_OR80_ROM"
+        },
+        {
+          "bank": 38,
+          "PC": 43967,
+          "opcode": 141,
+          "prior16": "c9c0d00fa9a085dfee396fad396f0980",
+          "kind": "explicit_OR80_ROM",
+          "tag": null,
+          "source_role": "explicit_OR80_ROM"
+        },
+        {
+          "bank": 38,
+          "PC": 43996,
+          "opcode": 141,
+          "prior16": "08c90d9007f00fc913a9032a2860a9f3",
+          "kind": "literal",
+          "tag": 243,
+          "source_role": "literal"
+        },
+        {
+          "bank": 38,
+          "PC": 49142,
+          "opcode": 141,
+          "prior16": "faf5ad0260c912d00dadea5fd008a9fa",
+          "kind": "literal",
+          "tag": 250,
+          "source_role": "literal"
+        },
+        {
+          "bank": 63,
+          "PC": 48776,
+          "opcode": 141,
+          "prior16": "00000001020038ad450148a9028d4501",
+          "kind": "literal",
+          "tag": 2,
+          "source_role": "literal"
+        },
+        {
+          "bank": 63,
+          "PC": 48821,
+          "opcode": 141,
+          "prior16": "018dd0bf8d985ca9a78dd4bf688d4501",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 63,
+          "PC": 48857,
+          "opcode": 141,
+          "prior16": "a9c660a9006048ad450148a9be8d4501",
+          "kind": "literal",
+          "tag": 190,
+          "source_role": "literal"
+        },
+        {
+          "bank": 63,
+          "PC": 48873,
+          "opcode": 141,
+          "prior16": "8d1551babd0201a2032075a2688d4501",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 65,
+          "PC": 46172,
+          "opcode": 141,
+          "prior16": "9d00699d8069ca10f7a9038da56aa9c0",
+          "kind": "literal",
+          "tag": 192,
+          "source_role": "literal"
+        },
+        {
+          "bank": 65,
+          "PC": 46905,
+          "opcode": 141,
+          "prior16": "3b698d5a698d7969adac6a8dad6aa989",
+          "kind": "literal",
+          "tag": 137,
+          "source_role": "literal"
+        },
+        {
+          "bank": 65,
+          "PC": 47442,
+          "opcode": 141,
+          "prior16": "8d04018d03018d00018d01018d020168",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 65,
+          "PC": 47721,
+          "opcode": 141,
+          "prior16": "008da76a60088a489848ad450148a985",
+          "kind": "literal",
+          "tag": 133,
+          "source_role": "literal"
+        },
+        {
+          "bank": 65,
+          "PC": 47728,
+          "opcode": 141,
+          "prior16": "489848ad450148a9858d1551207bda68",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 68,
+          "PC": 47898,
+          "opcode": 141,
+          "prior16": "0a734902d005a9c44c0bdca9da8d4501",
+          "kind": "literal",
+          "tag": 218,
+          "source_role": "literal"
+        },
+        {
+          "bank": 70,
+          "PC": 42946,
+          "opcode": 141,
+          "prior16": "03683860681860ad450148a9028d4501",
+          "kind": "literal",
+          "tag": 2,
+          "source_role": "literal"
+        },
+        {
+          "bank": 70,
+          "PC": 42971,
+          "opcode": 141,
+          "prior16": "0aadeebfc9f6d0034c10df18688d4501",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 70,
+          "PC": 42988,
+          "opcode": 141,
+          "prior16": "15516860eaeaea484cb9c7489848a902",
+          "kind": "literal",
+          "tag": 2,
+          "source_role": "literal"
+        },
+        {
+          "bank": 70,
+          "PC": 43011,
+          "opcode": 141,
+          "prior16": "bfd96edcd0068810f538b0011868a868",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 70,
+          "PC": 47621,
+          "opcode": 141,
+          "prior16": "790729fb8d0020ad450148a9028d4501",
+          "kind": "literal",
+          "tag": 2,
+          "source_role": "literal"
+        },
+        {
+          "bank": 70,
+          "PC": 48142,
+          "opcode": 141,
+          "prior16": "a901d005a9008de0bf8dab5c688d4501",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 70,
+          "PC": 48263,
+          "opcode": 141,
+          "prior16": "a769b1c239f669ad450148a9be8d4501",
+          "kind": "literal",
+          "tag": 190,
+          "source_role": "literal"
+        },
+        {
+          "bank": 70,
+          "PC": 48273,
+          "opcode": 141,
+          "prior16": "48a9be8d45018d1551203da0688d4501",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 70,
+          "PC": 49042,
+          "opcode": 141,
+          "prior16": "6d01a9cc8d620168684c61019848a902",
+          "kind": "literal",
+          "tag": 2,
+          "source_role": "literal"
+        },
+        {
+          "bank": 70,
+          "PC": 49086,
+          "opcode": 141,
+          "prior16": "a9018dd1bfac5807b9dc008dd2bfa9bf",
+          "kind": "literal",
+          "tag": 191,
+          "source_role": "literal"
+        },
+        {
+          "bank": 70,
+          "PC": 49101,
+          "opcode": 141,
+          "prior16": "bf8d155168a860ad450148a9028d4501",
+          "kind": "literal",
+          "tag": 2,
+          "source_role": "literal"
+        },
+        {
+          "bank": 70,
+          "PC": 49148,
+          "opcode": 141,
+          "prior16": "d1bfc901a9008dd1bfb00118688d4501",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 78,
+          "PC": 44657,
+          "opcode": 141,
+          "prior16": "0109028d050160ad450148a9be8d4501",
+          "kind": "literal",
+          "tag": 190,
+          "source_role": "literal"
+        },
+        {
+          "bank": 78,
+          "PC": 44668,
+          "opcode": 142,
+          "prior16": "a9be8d45018d1551203da0a2028e4501",
+          "kind": "literal",
+          "tag": 2,
+          "source_role": "literal"
+        },
+        {
+          "bank": 78,
+          "PC": 44706,
+          "opcode": 141,
+          "prior16": "20a90085058503a9018506a5068d4501",
+          "kind": "source_typed_variable",
+          "tag": null,
+          "source_role": "R6 loader loop1..3; initialized1, INC after completed source page groups"
+        },
+        {
+          "bank": 78,
+          "PC": 44785,
+          "opcode": 141,
+          "prior16": "a504c9c0d0c2e6064c9dcea9028d4501",
+          "kind": "literal",
+          "tag": 2,
+          "source_role": "literal"
+        },
+        {
+          "bank": 78,
+          "PC": 44823,
+          "opcode": 141,
+          "prior16": "8de2bfa9a78de0bf38b00ea9028d4501",
+          "kind": "literal",
+          "tag": 2,
+          "source_role": "literal"
+        },
+        {
+          "bank": 78,
+          "PC": 44899,
+          "opcode": 141,
+          "prior16": "42078d0520ad43078d052028688d4501",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 82,
+          "PC": 48237,
+          "opcode": 141,
+          "prior16": "4c56a0284c71a0ad450148a9028d4501",
+          "kind": "literal",
+          "tag": 2,
+          "source_role": "literal"
+        },
+        {
+          "bank": 82,
+          "PC": 48271,
+          "opcode": 141,
+          "prior16": "a9008dce5da9018dcf5dadcf5d8d4501",
+          "kind": "source_typed_variable",
+          "tag": null,
+          "source_role": "5DCF loader bank1..3; initialized1, INC after completed source groups"
+        },
+        {
+          "bank": 82,
+          "PC": 48395,
+          "opcode": 141,
+          "prior16": "e0bf38b014eecf5d4c89dca9028d4501",
+          "kind": "literal",
+          "tag": 2,
+          "source_role": "literal"
+        },
+        {
+          "bank": 82,
+          "PC": 48474,
+          "opcode": 141,
+          "prior16": "0520ad43078d0520688dc85d688d4501",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 94,
+          "PC": 49089,
+          "opcode": 141,
+          "prior16": "e9524a4a8d795cad450148a9df8d4501",
+          "kind": "literal",
+          "tag": 223,
+          "source_role": "literal"
+        },
+        {
+          "bank": 94,
+          "PC": 49125,
+          "opcode": 141,
+          "prior16": "5f282018b008488a48babd04018d4501",
+          "kind": "source_typed_variable",
+          "tag": null,
+          "source_role": "TSX/LDA0104,X retrieves the original live far frame saved A bank"
+        },
+        {
+          "bank": 96,
+          "PC": 48393,
+          "opcode": 141,
+          "prior16": "c580ffffffffffad450148a9be8d4501",
+          "kind": "literal",
+          "tag": 190,
+          "source_role": "literal"
+        },
+        {
+          "bank": 96,
+          "PC": 48404,
+          "opcode": 142,
+          "prior16": "a9be8d45018d1551203da0a2028e4501",
+          "kind": "literal",
+          "tag": 2,
+          "source_role": "literal"
+        },
+        {
+          "bank": 96,
+          "PC": 48442,
+          "opcode": 141,
+          "prior16": "20a90085038505a9018506a5068d4501",
+          "kind": "source_typed_variable",
+          "tag": null,
+          "source_role": "R6 loader loop1..3, same initialized bounded source copy"
+        },
+        {
+          "bank": 96,
+          "PC": 48549,
+          "opcode": 142,
+          "prior16": "18693f8503a9de69008504a2038e4501",
+          "kind": "literal",
+          "tag": 3,
+          "source_role": "literal"
+        },
+        {
+          "bank": 96,
+          "PC": 48580,
+          "opcode": 141,
+          "prior16": "8de0bfcae002f0e638b01ba9028d4501",
+          "kind": "literal",
+          "tag": 2,
+          "source_role": "literal"
+        },
+        {
+          "bank": 96,
+          "PC": 48593,
+          "opcode": 141,
+          "prior16": "8d45018d1551a9008de0bfa9038d4501",
+          "kind": "literal",
+          "tag": 3,
+          "source_role": "literal"
+        },
+        {
+          "bank": 96,
+          "PC": 48669,
+          "opcode": 141,
+          "prior16": "42078d0520ad43078d052028688d4501",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 96,
+          "PC": 48801,
+          "opcode": 141,
+          "prior16": "05021f09224624a4097d96092afaa9bf",
+          "kind": "literal",
+          "tag": 191,
+          "source_role": "literal"
+        },
+        {
+          "bank": 96,
+          "PC": 48895,
+          "opcode": 141,
+          "prior16": "19f005a9bf4c34fe4c3bfea9028d4501",
+          "kind": "literal",
+          "tag": 2,
+          "source_role": "literal"
+        },
+        {
+          "bank": 97,
+          "PC": 42033,
+          "opcode": 141,
+          "prior16": "e980aabd67bc85e9bda7bb103b8d4501",
+          "kind": "source_typed_variable",
+          "tag": null,
+          "source_role": "RDA table: negative rawROM tag direct, positive tag goes OR80 veneer"
+        },
+        {
+          "bank": 97,
+          "PC": 42048,
+          "opcode": 141,
+          "prior16": "018d1551a000b1e88d5170a9be8d4501",
+          "kind": "literal",
+          "tag": 190,
+          "source_role": "literal"
+        },
+        {
+          "bank": 97,
+          "PC": 42094,
+          "opcode": 141,
+          "prior16": "852f49f0852e688aa52e6009808d4501",
+          "kind": "explicit_OR80_ROM",
+          "tag": null,
+          "source_role": "explicit_OR80_ROM"
+        },
+        {
+          "bank": 119,
+          "PC": 41103,
+          "opcode": 141,
+          "prior16": "8d13518d10508d1550a9808d4501a981",
+          "kind": "literal",
+          "tag": 129,
+          "source_role": "literal"
+        },
+        {
+          "bank": 119,
+          "PC": 41139,
+          "opcode": 141,
+          "prior16": "8d1751a220bd00a09d5a01ca10f7a9be",
+          "kind": "literal",
+          "tag": 190,
+          "source_role": "literal"
+        },
+        {
+          "bank": 119,
+          "PC": 41148,
+          "opcode": 141,
+          "prior16": "5a01ca10f7a9be8d15512000a048a981",
+          "kind": "literal",
+          "tag": 129,
+          "source_role": "literal"
+        },
+        {
+          "bank": 119,
+          "PC": 41899,
+          "opcode": 141,
+          "prior16": "0120a9008d0320ae7407e013d005a983",
+          "kind": "literal",
+          "tag": 131,
+          "source_role": "literal"
+        },
+        {
+          "bank": 119,
+          "PC": 41984,
+          "opcode": 141,
+          "prior16": "009dae049daf048d7407205df0ad4501",
+          "kind": "source_typed_variable",
+          "tag": null,
+          "source_role": "LDA0145: interrupted native CurrentBank restore after AudioUpdate"
+        },
+        {
+          "bank": 119,
+          "PC": 42748,
+          "opcode": 141,
+          "prior16": "f021ad0760d01cad450148a9828d4501",
+          "kind": "literal",
+          "tag": 130,
+          "source_role": "literal"
+        },
+        {
+          "bank": 119,
+          "PC": 42761,
+          "opcode": 141,
+          "prior16": "8d45018d155120adbe209594688d4501",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 119,
+          "PC": 42848,
+          "opcode": 141,
+          "prior16": "00699d006ae8d0f7a9ff8da26a60a9c2",
+          "kind": "literal",
+          "tag": 194,
+          "source_role": "literal"
+        },
+        {
+          "bank": 119,
+          "PC": 42854,
+          "opcode": 141,
+          "prior16": "d0f7a9ff8da26a60a9c28d1551201ba0",
+          "kind": "source_typed_variable",
+          "tag": null,
+          "source_role": "C2Cold entry returns original saved A-map; immediate C2 bracket"
+        },
+        {
+          "bank": 119,
+          "PC": 43305,
+          "opcode": 141,
+          "prior16": "8dfb6ba90020ebec4c23ebadf66b0980",
+          "kind": "explicit_OR80_ROM",
+          "tag": null,
+          "source_role": "explicit_OR80_ROM"
+        },
+        {
+          "bank": 119,
+          "PC": 43838,
+          "opcode": 141,
+          "prior16": "8d03018d00018d01018d020120bde768",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 119,
+          "PC": 43954,
+          "opcode": 141,
+          "prior16": "450148ad026038e9030a186917480980",
+          "kind": "explicit_OR80_ROM",
+          "tag": null,
+          "source_role": "explicit_OR80_ROM"
+        },
+        {
+          "bank": 119,
+          "PC": 43973,
+          "opcode": 141,
+          "prior16": "6818690109808da17d8d16512000dc68",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 119,
+          "PC": 45136,
+          "opcode": 141,
+          "prior16": "8810faad450148a01599c8078810fa68",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 119,
+          "PC": 45155,
+          "opcode": 141,
+          "prior16": "60a01599c8078810fa60ad450148a9bf",
+          "kind": "literal",
+          "tag": 191,
+          "source_role": "literal"
+        },
+        {
+          "bank": 119,
+          "PC": 45173,
+          "opcode": 141,
+          "prior16": "514c00b6eaeaeaeaeaeaad450148a987",
+          "kind": "literal",
+          "tag": 135,
+          "source_role": "literal"
+        },
+        {
+          "bank": 119,
+          "PC": 45181,
+          "opcode": 141,
+          "prior16": "eaeaad450148a9878d155120b9b3a99d",
+          "kind": "literal",
+          "tag": 157,
+          "source_role": "literal"
+        },
+        {
+          "bank": 119,
+          "PC": 45188,
+          "opcode": 141,
+          "prior16": "878d155120b9b3a99d8d15512025a468",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 119,
+          "PC": 45240,
+          "opcode": 141,
+          "prior16": "c901d006205ee74cb2f0ad450148a987",
+          "kind": "literal",
+          "tag": 135,
+          "source_role": "literal"
+        },
+        {
+          "bank": 119,
+          "PC": 45247,
+          "opcode": 141,
+          "prior16": "4cb2f0ad450148a9878d155120b4bf68",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 119,
+          "PC": 45256,
+          "opcode": 141,
+          "prior16": "8d155120b4bf688d1551ad450148a99d",
+          "kind": "literal",
+          "tag": 157,
+          "source_role": "literal"
+        },
+        {
+          "bank": 119,
+          "PC": 45263,
+          "opcode": 141,
+          "prior16": "8d1551ad450148a99d8d155120eca468",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 119,
+          "PC": 45283,
+          "opcode": 141,
+          "prior16": "eaeaeaeaeaa9008d1550ad450148a985",
+          "kind": "literal",
+          "tag": 133,
+          "source_role": "literal"
+        },
+        {
+          "bank": 119,
+          "PC": 45290,
+          "opcode": 141,
+          "prior16": "8d1550ad450148a9858d15512023aa68",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 119,
+          "PC": 48693,
+          "opcode": 141,
+          "prior16": "daad5f714cc2808d620168684c610128",
+          "kind": "source_typed_variable",
+          "tag": null,
+          "source_role": "Native cold bridge return: PLP leaves the saved typed A value intact"
+        },
+        {
+          "bank": 120,
+          "PC": 41103,
+          "opcode": 141,
+          "prior16": "8d13518d10508d1550a9808d4501a981",
+          "kind": "literal",
+          "tag": 129,
+          "source_role": "literal"
+        },
+        {
+          "bank": 120,
+          "PC": 41139,
+          "opcode": 141,
+          "prior16": "8d1751a220bd00a09d5a01ca10f7a9be",
+          "kind": "literal",
+          "tag": 190,
+          "source_role": "literal"
+        },
+        {
+          "bank": 120,
+          "PC": 41148,
+          "opcode": 141,
+          "prior16": "5a01ca10f7a9be8d15512000a048a981",
+          "kind": "literal",
+          "tag": 129,
+          "source_role": "literal"
+        },
+        {
+          "bank": 120,
+          "PC": 41899,
+          "opcode": 141,
+          "prior16": "0120a9008d0320ae7407e013d005a983",
+          "kind": "literal",
+          "tag": 131,
+          "source_role": "literal"
+        },
+        {
+          "bank": 120,
+          "PC": 41984,
+          "opcode": 141,
+          "prior16": "009dae049daf048d7407205df0ad4501",
+          "kind": "source_typed_variable",
+          "tag": null,
+          "source_role": "LDA0145: interrupted native CurrentBank restore after AudioUpdate"
+        },
+        {
+          "bank": 120,
+          "PC": 42748,
+          "opcode": 141,
+          "prior16": "f021ad0760d01cad450148a9828d4501",
+          "kind": "literal",
+          "tag": 130,
+          "source_role": "literal"
+        },
+        {
+          "bank": 120,
+          "PC": 42761,
+          "opcode": 141,
+          "prior16": "8d45018d155120adbe209594688d4501",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 120,
+          "PC": 42848,
+          "opcode": 141,
+          "prior16": "00699d006ae8d0f7a9ff8da26a60a9c2",
+          "kind": "literal",
+          "tag": 194,
+          "source_role": "literal"
+        },
+        {
+          "bank": 120,
+          "PC": 42854,
+          "opcode": 141,
+          "prior16": "d0f7a9ff8da26a60a9c28d1551201ba0",
+          "kind": "source_typed_variable",
+          "tag": null,
+          "source_role": "C2Cold entry returns original saved A-map; immediate C2 bracket"
+        },
+        {
+          "bank": 120,
+          "PC": 43305,
+          "opcode": 141,
+          "prior16": "8dfb6ba90020ebec4c23ebadf66b0980",
+          "kind": "explicit_OR80_ROM",
+          "tag": null,
+          "source_role": "explicit_OR80_ROM"
+        },
+        {
+          "bank": 120,
+          "PC": 43838,
+          "opcode": 141,
+          "prior16": "8d03018d00018d01018d020120bde768",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 120,
+          "PC": 43954,
+          "opcode": 141,
+          "prior16": "450148ad026038e9030a186917480980",
+          "kind": "explicit_OR80_ROM",
+          "tag": null,
+          "source_role": "explicit_OR80_ROM"
+        },
+        {
+          "bank": 120,
+          "PC": 43973,
+          "opcode": 141,
+          "prior16": "6818690109808da17d8d16512000dc68",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 120,
+          "PC": 45136,
+          "opcode": 141,
+          "prior16": "8810faad450148a01599c8078810fa68",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 120,
+          "PC": 45155,
+          "opcode": 141,
+          "prior16": "60a01599c8078810fa60ad450148a9bf",
+          "kind": "literal",
+          "tag": 191,
+          "source_role": "literal"
+        },
+        {
+          "bank": 120,
+          "PC": 45173,
+          "opcode": 141,
+          "prior16": "514c00b6eaeaeaeaeaeaad450148a987",
+          "kind": "literal",
+          "tag": 135,
+          "source_role": "literal"
+        },
+        {
+          "bank": 120,
+          "PC": 45181,
+          "opcode": 141,
+          "prior16": "eaeaad450148a9878d155120b9b3a99d",
+          "kind": "literal",
+          "tag": 157,
+          "source_role": "literal"
+        },
+        {
+          "bank": 120,
+          "PC": 45188,
+          "opcode": 141,
+          "prior16": "878d155120b9b3a99d8d15512025a468",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 120,
+          "PC": 45240,
+          "opcode": 141,
+          "prior16": "c901d006205ee74cb2f0ad450148a987",
+          "kind": "literal",
+          "tag": 135,
+          "source_role": "literal"
+        },
+        {
+          "bank": 120,
+          "PC": 45247,
+          "opcode": 141,
+          "prior16": "4cb2f0ad450148a9878d155120b4bf68",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 120,
+          "PC": 45256,
+          "opcode": 141,
+          "prior16": "8d155120b4bf688d1551ad450148a99d",
+          "kind": "literal",
+          "tag": 157,
+          "source_role": "literal"
+        },
+        {
+          "bank": 120,
+          "PC": 45263,
+          "opcode": 141,
+          "prior16": "8d1551ad450148a99d8d155120eca468",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 120,
+          "PC": 45283,
+          "opcode": 141,
+          "prior16": "eaeaeaeaeaa9008d1550ad450148a985",
+          "kind": "literal",
+          "tag": 133,
+          "source_role": "literal"
+        },
+        {
+          "bank": 120,
+          "PC": 45290,
+          "opcode": 141,
+          "prior16": "8d1550ad450148a9858d15512023aa68",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 120,
+          "PC": 48693,
+          "opcode": 141,
+          "prior16": "daad5f714cc2808d620168684c610128",
+          "kind": "source_typed_variable",
+          "tag": null,
+          "source_role": "Native cold bridge return: PLP leaves the saved typed A value intact"
+        },
+        {
+          "bank": 125,
+          "PC": 41103,
+          "opcode": 141,
+          "prior16": "8d13518d10508d1550a9808d4501a981",
+          "kind": "literal",
+          "tag": 129,
+          "source_role": "literal"
+        },
+        {
+          "bank": 125,
+          "PC": 41139,
+          "opcode": 141,
+          "prior16": "8d1751a220bd00a09d5a01ca10f7a9be",
+          "kind": "literal",
+          "tag": 190,
+          "source_role": "literal"
+        },
+        {
+          "bank": 125,
+          "PC": 41148,
+          "opcode": 141,
+          "prior16": "5a01ca10f7a9be8d15512000a048a981",
+          "kind": "literal",
+          "tag": 129,
+          "source_role": "literal"
+        },
+        {
+          "bank": 125,
+          "PC": 41899,
+          "opcode": 141,
+          "prior16": "0120a9008d0320ae7407e013d005a983",
+          "kind": "literal",
+          "tag": 131,
+          "source_role": "literal"
+        },
+        {
+          "bank": 125,
+          "PC": 41984,
+          "opcode": 141,
+          "prior16": "009dae049daf048d7407205df0ad4501",
+          "kind": "source_typed_variable",
+          "tag": null,
+          "source_role": "LDA0145: interrupted native CurrentBank restore after AudioUpdate"
+        },
+        {
+          "bank": 125,
+          "PC": 42748,
+          "opcode": 141,
+          "prior16": "f021ad0760d01cad450148a9828d4501",
+          "kind": "literal",
+          "tag": 130,
+          "source_role": "literal"
+        },
+        {
+          "bank": 125,
+          "PC": 42761,
+          "opcode": 141,
+          "prior16": "8d45018d155120adbe209594688d4501",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 125,
+          "PC": 42848,
+          "opcode": 141,
+          "prior16": "00699d006ae8d0f7a9ff8da26a60a9c2",
+          "kind": "literal",
+          "tag": 194,
+          "source_role": "literal"
+        },
+        {
+          "bank": 125,
+          "PC": 42854,
+          "opcode": 141,
+          "prior16": "d0f7a9ff8da26a60a9c28d1551201ba0",
+          "kind": "source_typed_variable",
+          "tag": null,
+          "source_role": "C2Cold entry returns original saved A-map; immediate C2 bracket"
+        },
+        {
+          "bank": 125,
+          "PC": 43305,
+          "opcode": 141,
+          "prior16": "8dfb6ba90020ebec4c23ebadf66b0980",
+          "kind": "explicit_OR80_ROM",
+          "tag": null,
+          "source_role": "explicit_OR80_ROM"
+        },
+        {
+          "bank": 125,
+          "PC": 43838,
+          "opcode": 141,
+          "prior16": "8d03018d00018d01018d020120bde768",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 125,
+          "PC": 43954,
+          "opcode": 141,
+          "prior16": "450148ad026038e9030a186917480980",
+          "kind": "explicit_OR80_ROM",
+          "tag": null,
+          "source_role": "explicit_OR80_ROM"
+        },
+        {
+          "bank": 125,
+          "PC": 43973,
+          "opcode": 141,
+          "prior16": "6818690109808da17d8d16512000dc68",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 125,
+          "PC": 45136,
+          "opcode": 141,
+          "prior16": "8810faad450148a01599c8078810fa68",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 125,
+          "PC": 45155,
+          "opcode": 141,
+          "prior16": "60a01599c8078810fa60ad450148a9e0",
+          "kind": "literal",
+          "tag": 224,
+          "source_role": "literal"
+        },
+        {
+          "bank": 125,
+          "PC": 45173,
+          "opcode": 141,
+          "prior16": "514cb9bceaeaeaeaeaeaad450148a987",
+          "kind": "literal",
+          "tag": 135,
+          "source_role": "literal"
+        },
+        {
+          "bank": 125,
+          "PC": 45181,
+          "opcode": 141,
+          "prior16": "eaeaad450148a9878d155120b9b3a99d",
+          "kind": "literal",
+          "tag": 157,
+          "source_role": "literal"
+        },
+        {
+          "bank": 125,
+          "PC": 45188,
+          "opcode": 141,
+          "prior16": "878d155120b9b3a99d8d15512025a468",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 125,
+          "PC": 45240,
+          "opcode": 141,
+          "prior16": "c901d006205ee74cb2f0ad450148a987",
+          "kind": "literal",
+          "tag": 135,
+          "source_role": "literal"
+        },
+        {
+          "bank": 125,
+          "PC": 45247,
+          "opcode": 141,
+          "prior16": "4cb2f0ad450148a9878d155120b4bf68",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 125,
+          "PC": 45256,
+          "opcode": 141,
+          "prior16": "8d155120b4bf688d1551ad450148a99d",
+          "kind": "literal",
+          "tag": 157,
+          "source_role": "literal"
+        },
+        {
+          "bank": 125,
+          "PC": 45263,
+          "opcode": 141,
+          "prior16": "8d1551ad450148a99d8d155120eca468",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 125,
+          "PC": 45283,
+          "opcode": 141,
+          "prior16": "eaeaeaeaeaa9008d1550ad450148a985",
+          "kind": "literal",
+          "tag": 133,
+          "source_role": "literal"
+        },
+        {
+          "bank": 125,
+          "PC": 45290,
+          "opcode": 141,
+          "prior16": "8d1550ad450148a9858d15512023aa68",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 125,
+          "PC": 48693,
+          "opcode": 141,
+          "prior16": "daad5f714cc2808d620168684c610128",
+          "kind": "source_typed_variable",
+          "tag": null,
+          "source_role": "Native cold bridge return: PLP leaves the saved typed A value intact"
+        },
+        {
+          "bank": 126,
+          "PC": 41120,
+          "opcode": 141,
+          "prior16": "2060ad4601d0034c2781ad450148a9be",
+          "kind": "literal",
+          "tag": 190,
+          "source_role": "literal"
+        },
+        {
+          "bank": 126,
+          "PC": 41128,
+          "opcode": 141,
+          "prior16": "2781ad450148a9be8d1551203da0aa68",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 126,
+          "PC": 41918,
+          "opcode": 141,
+          "prior16": "03b001608d4401ad450148a9808d4501",
+          "kind": "literal",
+          "tag": 128,
+          "source_role": "literal"
+        },
+        {
+          "bank": 126,
+          "PC": 42004,
+          "opcode": 141,
+          "prior16": "20d58520518620dfbf8d4401688d4501",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 126,
+          "PC": 45441,
+          "opcode": 141,
+          "prior16": "d00da9a28da17da9a28d165120f6cb68",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 126,
+          "PC": 46206,
+          "opcode": 141,
+          "prior16": "0c0020008d4401ad450148a9838d4501",
+          "kind": "literal",
+          "tag": 131,
+          "source_role": "literal"
+        },
+        {
+          "bank": 126,
+          "PC": 46222,
+          "opcode": 141,
+          "prior16": "8d1551ad4401bcd2b78d4401688d4501",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 126,
+          "PC": 47623,
+          "opcode": 141,
+          "prior16": "01a9c7205a0160ad0260c90fd008a9fb",
+          "kind": "literal",
+          "tag": 251,
+          "source_role": "literal"
+        },
+        {
+          "bank": 127,
+          "PC": 41103,
+          "opcode": 141,
+          "prior16": "8d13518d10508d1550a9808d4501a981",
+          "kind": "literal",
+          "tag": 129,
+          "source_role": "literal"
+        },
+        {
+          "bank": 127,
+          "PC": 41139,
+          "opcode": 141,
+          "prior16": "8d1751a220bd00a09d5a01ca10f7a9be",
+          "kind": "literal",
+          "tag": 190,
+          "source_role": "literal"
+        },
+        {
+          "bank": 127,
+          "PC": 41148,
+          "opcode": 141,
+          "prior16": "5a01ca10f7a9be8d15512000a048a981",
+          "kind": "literal",
+          "tag": 129,
+          "source_role": "literal"
+        },
+        {
+          "bank": 127,
+          "PC": 41899,
+          "opcode": 141,
+          "prior16": "0120a9008d0320ae7407e013d005a983",
+          "kind": "literal",
+          "tag": 131,
+          "source_role": "literal"
+        },
+        {
+          "bank": 127,
+          "PC": 41984,
+          "opcode": 141,
+          "prior16": "009dae049daf048d7407205df0ad4501",
+          "kind": "source_typed_variable",
+          "tag": null,
+          "source_role": "LDA0145: interrupted native CurrentBank restore after AudioUpdate"
+        },
+        {
+          "bank": 127,
+          "PC": 42748,
+          "opcode": 141,
+          "prior16": "f021ad0760d01cad450148a9828d4501",
+          "kind": "literal",
+          "tag": 130,
+          "source_role": "literal"
+        },
+        {
+          "bank": 127,
+          "PC": 42761,
+          "opcode": 141,
+          "prior16": "8d45018d155120adbe209594688d4501",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 127,
+          "PC": 42848,
+          "opcode": 141,
+          "prior16": "00699d006ae8d0f7a9ff8da26a60a9c2",
+          "kind": "literal",
+          "tag": 194,
+          "source_role": "literal"
+        },
+        {
+          "bank": 127,
+          "PC": 42854,
+          "opcode": 141,
+          "prior16": "d0f7a9ff8da26a60a9c28d1551201ba0",
+          "kind": "source_typed_variable",
+          "tag": null,
+          "source_role": "C2Cold entry returns original saved A-map; immediate C2 bracket"
+        },
+        {
+          "bank": 127,
+          "PC": 43305,
+          "opcode": 141,
+          "prior16": "8dfb6ba90020ebec4c23ebadf66b0980",
+          "kind": "explicit_OR80_ROM",
+          "tag": null,
+          "source_role": "explicit_OR80_ROM"
+        },
+        {
+          "bank": 127,
+          "PC": 43838,
+          "opcode": 141,
+          "prior16": "8d03018d00018d01018d020120bde768",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 127,
+          "PC": 43954,
+          "opcode": 141,
+          "prior16": "450148ad026038e9030a186917480980",
+          "kind": "explicit_OR80_ROM",
+          "tag": null,
+          "source_role": "explicit_OR80_ROM"
+        },
+        {
+          "bank": 127,
+          "PC": 43973,
+          "opcode": 141,
+          "prior16": "6818690109808da17d8d16512000dc68",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 127,
+          "PC": 45136,
+          "opcode": 141,
+          "prior16": "8810faad450148a01599c8078810fa68",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 127,
+          "PC": 45155,
+          "opcode": 141,
+          "prior16": "60a01599c8078810fa60ad450148a9e0",
+          "kind": "literal",
+          "tag": 224,
+          "source_role": "literal"
+        },
+        {
+          "bank": 127,
+          "PC": 45173,
+          "opcode": 141,
+          "prior16": "514cb9bc20eca44ccef0ad450148a987",
+          "kind": "literal",
+          "tag": 135,
+          "source_role": "literal"
+        },
+        {
+          "bank": 127,
+          "PC": 45181,
+          "opcode": 141,
+          "prior16": "cef0ad450148a9878d155120b9b3a99d",
+          "kind": "literal",
+          "tag": 157,
+          "source_role": "literal"
+        },
+        {
+          "bank": 127,
+          "PC": 45188,
+          "opcode": 141,
+          "prior16": "878d155120b9b3a99d8d15512025a468",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 127,
+          "PC": 45251,
+          "opcode": 141,
+          "prior16": "450148ada67f0da77f0da97ff008a987",
+          "kind": "literal",
+          "tag": 135,
+          "source_role": "literal"
+        },
+        {
+          "bank": 127,
+          "PC": 45263,
+          "opcode": 141,
+          "prior16": "f008a9878d155120b4bfa99dd006ea68",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 127,
+          "PC": 45267,
+          "opcode": 141,
+          "prior16": "8d155120b4bfa99dd006ea688d155160",
+          "kind": "source_typed_variable",
+          "tag": null,
+          "source_role": "Old audio saved-A restore, PLA precedes the common STA5115/RTS"
+        },
+        {
+          "bank": 127,
+          "PC": 45283,
+          "opcode": 141,
+          "prior16": "8d1551d091a9008d1550ad450148a985",
+          "kind": "literal",
+          "tag": 133,
+          "source_role": "literal"
+        },
+        {
+          "bank": 127,
+          "PC": 45290,
+          "opcode": 141,
+          "prior16": "8d1550ad450148a9858d15512023aa68",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 127,
+          "PC": 48693,
+          "opcode": 141,
+          "prior16": "daad5f714cc2808d620168684c610128",
+          "kind": "source_typed_variable",
+          "tag": null,
+          "source_role": "Native cold bridge return: PLP leaves the saved typed A value intact"
+        }
+      ],
+      "counts": {
+        "literal": 88,
+        "live_CPU_stack_restore": 52,
+        "source_typed_variable": 19,
+        "explicit_OR80_ROM": 12
+      },
+      "address_convention": "PC is A-normalized physicalbank offset for raw census; this does not assert execution inA. Source role determines actualA/C/E entry."
+    },
+    {
+      "port": 20758,
+      "rows": [
+        {
+          "bank": 4,
+          "PC": 41244,
+          "opcode": 141,
+          "prior16": "d014200cb8206bb84c55a1a9c48da17d",
+          "kind": "literal",
+          "tag": 196,
+          "source_role": "literal"
+        },
+        {
+          "bank": 4,
+          "PC": 47270,
+          "opcode": 141,
+          "prior16": "60ad0860f0034c75b9a98c8da17da98c",
+          "kind": "literal",
+          "tag": 140,
+          "source_role": "literal"
+        },
+        {
+          "bank": 5,
+          "PC": 49129,
+          "opcode": 142,
+          "prior16": "01a98a4c5a012c0b735017a2038ea17d",
+          "kind": "literal",
+          "tag": 3,
+          "source_role": "literal"
+        },
+        {
+          "bank": 6,
+          "PC": 42228,
+          "opcode": 141,
+          "prior16": "a4a202a51ef002a203a9a18da17da9a1",
+          "kind": "literal",
+          "tag": 161,
+          "source_role": "literal"
+        },
+        {
+          "bank": 7,
+          "PC": 46521,
+          "opcode": 141,
+          "prior16": "b2b2b2b3b5ada17d48a9938da17da993",
+          "kind": "literal",
+          "tag": 147,
+          "source_role": "literal"
+        },
+        {
+          "bank": 7,
+          "PC": 46709,
+          "opcode": 141,
+          "prior16": "1e7e9099ceb47e30034cc1b5688da17d",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 10,
+          "PC": 41486,
+          "opcode": 141,
+          "prior16": "728d0560a9018db87ea98c8da17da98c",
+          "kind": "literal",
+          "tag": 140,
+          "source_role": "literal"
+        },
+        {
+          "bank": 10,
+          "PC": 48251,
+          "opcode": 141,
+          "prior16": "46018a489848a50d48a98d8da17da98d",
+          "kind": "literal",
+          "tag": 141,
+          "source_role": "literal"
+        },
+        {
+          "bank": 20,
+          "PC": 48590,
+          "opcode": 141,
+          "prior16": "008d076c8d6a01ada17d48a9028da17d",
+          "kind": "literal",
+          "tag": 2,
+          "source_role": "literal"
+        },
+        {
+          "bank": 24,
+          "PC": 47643,
+          "opcode": 141,
+          "prior16": "6d0148ad790148ada17d48a9c98da17d",
+          "kind": "literal",
+          "tag": 201,
+          "source_role": "literal"
+        },
+        {
+          "bank": 24,
+          "PC": 47971,
+          "opcode": 141,
+          "prior16": "21d98503b922d98504202db9688da17d",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 25,
+          "PC": 47441,
+          "opcode": 141,
+          "prior16": "7f6900a8ada17d48b995b909808da17d",
+          "kind": "explicit_OR80_ROM",
+          "tag": null,
+          "source_role": "explicit_OR80_ROM"
+        },
+        {
+          "bank": 25,
+          "PC": 47505,
+          "opcode": 141,
+          "prior16": "b1078505980980a8b1078506688da17d",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 25,
+          "PC": 49093,
+          "opcode": 142,
+          "prior16": "7dc902f0021860ada17d48a2038ea17d",
+          "kind": "literal",
+          "tag": 3,
+          "source_role": "literal"
+        },
+        {
+          "bank": 25,
+          "PC": 49121,
+          "opcode": 141,
+          "prior16": "148810f5aea17dcae001d0e5688da17d",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 25,
+          "PC": 49130,
+          "opcode": 141,
+          "prior16": "01d0e5688da17d8d16513860688da17d",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 26,
+          "PC": 42988,
+          "opcode": 141,
+          "prior16": "5c3860a9001860ada17d48a9c68da17d",
+          "kind": "literal",
+          "tag": 198,
+          "source_role": "literal"
+        },
+        {
+          "bank": 26,
+          "PC": 42998,
+          "opcode": 141,
+          "prior16": "48a9c68da17d8d165120c4df688da17d",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 26,
+          "PC": 47630,
+          "opcode": 141,
+          "prior16": "a17d4820cebab0034c9cbaa9028da17d",
+          "kind": "literal",
+          "tag": 2,
+          "source_role": "literal"
+        },
+        {
+          "bank": 26,
+          "PC": 47776,
+          "opcode": 141,
+          "prior16": "0fc9089007ad9f5cc90490a5688da17d",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 26,
+          "PC": 47801,
+          "opcode": 141,
+          "prior16": "608d086ba00048ada17d48a9bf8da17d",
+          "kind": "literal",
+          "tag": 191,
+          "source_role": "literal"
+        },
+        {
+          "bank": 26,
+          "PC": 47817,
+          "opcode": 141,
+          "prior16": "8d1651babd0201a20320cfde688da17d",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 26,
+          "PC": 47841,
+          "opcode": 141,
+          "prior16": "c920f0034cb6bbada17d48a9028da17d",
+          "kind": "literal",
+          "tag": 2,
+          "source_role": "literal"
+        },
+        {
+          "bank": 26,
+          "PC": 48036,
+          "opcode": 141,
+          "prior16": "7a072918d013ad3901100ea9c68da17d",
+          "kind": "literal",
+          "tag": 198,
+          "source_role": "literal"
+        },
+        {
+          "bank": 26,
+          "PC": 48050,
+          "opcode": 141,
+          "prior16": "a17d8d165120b8d94caebb18688da17d",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 26,
+          "PC": 48072,
+          "opcode": 141,
+          "prior16": "ad0260c920d029ada17d48a9028da17d",
+          "kind": "literal",
+          "tag": 2,
+          "source_role": "literal"
+        },
+        {
+          "bank": 26,
+          "PC": 48101,
+          "opcode": 141,
+          "prior16": "c920d008a9008dd4df8de0df688da17d",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 26,
+          "PC": 48114,
+          "opcode": 141,
+          "prior16": "8da17d8d165160ada17d48a9028da17d",
+          "kind": "literal",
+          "tag": 2,
+          "source_role": "literal"
+        },
+        {
+          "bank": 26,
+          "PC": 48124,
+          "opcode": 141,
+          "prior16": "48a9028da17d8d1651206ad9688da17d",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 26,
+          "PC": 48932,
+          "opcode": 141,
+          "prior16": "5ca50348a50448ada17d48a9bf8da17d",
+          "kind": "literal",
+          "tag": 191,
+          "source_role": "literal"
+        },
+        {
+          "bank": 26,
+          "PC": 48958,
+          "opcode": 141,
+          "prior16": "282050bf8dad5c08688dae5c688da17d",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 26,
+          "PC": 49096,
+          "opcode": 141,
+          "prior16": "ad9c5cc902d016ada17d48a9c68da17d",
+          "kind": "literal",
+          "tag": 198,
+          "source_role": "literal"
+        },
+        {
+          "bank": 26,
+          "PC": 49106,
+          "opcode": 141,
+          "prior16": "48a9c68da17d8d16512074c6688da17d",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 28,
+          "PC": 49095,
+          "opcode": 141,
+          "prior16": "73c907d0298a48ada17d48a9028da17d",
+          "kind": "literal",
+          "tag": 2,
+          "source_role": "literal"
+        },
+        {
+          "bank": 28,
+          "PC": 49119,
+          "opcode": 141,
+          "prior16": "dde7bfd006ca10f538b00118688da17d",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 29,
+          "PC": 46680,
+          "opcode": 142,
+          "prior16": "8a48ada17d482030b69025a2038ea17d",
+          "kind": "literal",
+          "tag": 3,
+          "source_role": "literal"
+        },
+        {
+          "bank": 29,
+          "PC": 46725,
+          "opcode": 141,
+          "prior16": "01d006babd040129fe9d0401688da17d",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 29,
+          "PC": 46763,
+          "opcode": 142,
+          "prior16": "a9018d46018a48ada17d48a2038ea17d",
+          "kind": "literal",
+          "tag": 3,
+          "source_role": "literal"
+        },
+        {
+          "bank": 29,
+          "PC": 47044,
+          "opcode": 142,
+          "prior16": "cad0f1e605a505c90cd0c8a2038ea17d",
+          "kind": "literal",
+          "tag": 3,
+          "source_role": "literal"
+        },
+        {
+          "bank": 29,
+          "PC": 47280,
+          "opcode": 141,
+          "prior16": "6fb0532093b9b00d4c33bba9028da17d",
+          "kind": "literal",
+          "tag": 2,
+          "source_role": "literal"
+        },
+        {
+          "bank": 29,
+          "PC": 47383,
+          "opcode": 141,
+          "prior16": "688d6c01688d6a01688d6201688da17d",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 29,
+          "PC": 47625,
+          "opcode": 141,
+          "prior16": "6ba9b08d066ba9da8d076ba99d8da17d",
+          "kind": "literal",
+          "tag": 157,
+          "source_role": "literal"
+        },
+        {
+          "bank": 29,
+          "PC": 47641,
+          "opcode": 141,
+          "prior16": "8d1651a9e98de106600848a99d8da17d",
+          "kind": "literal",
+          "tag": 157,
+          "source_role": "literal"
+        },
+        {
+          "bank": 29,
+          "PC": 47839,
+          "opcode": 142,
+          "prior16": "506b32a7ab15626a6c6d79a2038ea17d",
+          "kind": "literal",
+          "tag": 3,
+          "source_role": "literal"
+        },
+        {
+          "bank": 29,
+          "PC": 47919,
+          "opcode": 141,
+          "prior16": "60c0c4c8ccd0d4d8dcc9cdd6da8da17d",
+          "kind": "source_typed_variable",
+          "tag": null,
+          "source_role": "Common STA7DA1/STA5116 map helper: initialized raw2/3 or live saved-C input; preceding bytes are data"
+        },
+        {
+          "bank": 29,
+          "PC": 48993,
+          "opcode": 142,
+          "prior16": "6d01a983205a01608d6d01a2038ea17d",
+          "kind": "literal",
+          "tag": 3,
+          "source_role": "literal"
+        },
+        {
+          "bank": 29,
+          "PC": 49045,
+          "opcode": 141,
+          "prior16": "0aa9a08d6d014cabb8eaeaa9028da17d",
+          "kind": "literal",
+          "tag": 2,
+          "source_role": "literal"
+        },
+        {
+          "bank": 31,
+          "PC": 49130,
+          "opcode": 141,
+          "prior16": "0520ad43078d0520688d4601688da17d",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 34,
+          "PC": 48564,
+          "opcode": 141,
+          "prior16": "04a9008503a903e0089002a9028da17d",
+          "kind": "literal",
+          "tag": 2,
+          "source_role": "literal"
+        },
+        {
+          "bank": 36,
+          "PC": 46376,
+          "opcode": 141,
+          "prior16": "b00118260788d0d84c23cca9038da17d",
+          "kind": "literal",
+          "tag": 3,
+          "source_role": "literal"
+        },
+        {
+          "bank": 36,
+          "PC": 48558,
+          "opcode": 141,
+          "prior16": "6d01a9c24c5a016828a98c8da17da98c",
+          "kind": "literal",
+          "tag": 140,
+          "source_role": "literal"
+        },
+        {
+          "bank": 36,
+          "PC": 48571,
+          "opcode": 141,
+          "prior16": "7da98c8d16514c81dfa98c8da17da98c",
+          "kind": "literal",
+          "tag": 140,
+          "source_role": "literal"
+        },
+        {
+          "bank": 36,
+          "PC": 48590,
+          "opcode": 141,
+          "prior16": "4c13dbad405c8d7b5ca98c8da17da98c",
+          "kind": "literal",
+          "tag": 140,
+          "source_role": "literal"
+        },
+        {
+          "bank": 36,
+          "PC": 48603,
+          "opcode": 141,
+          "prior16": "7da98c8d16514caedca98c8da17da98c",
+          "kind": "literal",
+          "tag": 140,
+          "source_role": "literal"
+        },
+        {
+          "bank": 36,
+          "PC": 48619,
+          "opcode": 141,
+          "prior16": "8d16514c76db205dbaa98c8da17da98c",
+          "kind": "literal",
+          "tag": 140,
+          "source_role": "literal"
+        },
+        {
+          "bank": 36,
+          "PC": 49070,
+          "opcode": 141,
+          "prior16": "00a506604c8795ada17d48a9028da17d",
+          "kind": "literal",
+          "tag": 2,
+          "source_role": "literal"
+        },
+        {
+          "bank": 36,
+          "PC": 49082,
+          "opcode": 141,
+          "prior16": "028da17d8d1651a9008d00c8688da17d",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 60,
+          "PC": 46963,
+          "opcode": 141,
+          "prior16": "034cbbb8a9ff8d047ea98d8da17da98d",
+          "kind": "literal",
+          "tag": 141,
+          "source_role": "literal"
+        },
+        {
+          "bank": 60,
+          "PC": 47018,
+          "opcode": 141,
+          "prior16": "8d027eaaa90a8d037ea98d8da17da98d",
+          "kind": "literal",
+          "tag": 141,
+          "source_role": "literal"
+        },
+        {
+          "bank": 60,
+          "PC": 47094,
+          "opcode": 141,
+          "prior16": "11d0062071be4ca6b8a98d8da17da98d",
+          "kind": "literal",
+          "tag": 141,
+          "source_role": "literal"
+        },
+        {
+          "bank": 60,
+          "PC": 47188,
+          "opcode": 141,
+          "prior16": "dd8503b976dd8504b942df09808da17d",
+          "kind": "explicit_OR80_ROM",
+          "tag": null,
+          "source_role": "explicit_OR80_ROM"
+        },
+        {
+          "bank": 60,
+          "PC": 47387,
+          "opcode": 141,
+          "prior16": "7eee460120bde76048a98d8da17da98d",
+          "kind": "literal",
+          "tag": 141,
+          "source_role": "literal"
+        },
+        {
+          "bank": 60,
+          "PC": 48796,
+          "opcode": 141,
+          "prior16": "034c74bfa9048d047ea98d8da17da98d",
+          "kind": "literal",
+          "tag": 141,
+          "source_role": "literal"
+        },
+        {
+          "bank": 61,
+          "PC": 47584,
+          "opcode": 141,
+          "prior16": "ae8503b966af8504b9d2af09808da17d",
+          "kind": "explicit_OR80_ROM",
+          "tag": null,
+          "source_role": "explicit_OR80_ROM"
+        },
+        {
+          "bank": 61,
+          "PC": 49095,
+          "opcode": 141,
+          "prior16": "15a9d08503a9df8504a9bd8da17da9bd",
+          "kind": "literal",
+          "tag": 189,
+          "source_role": "literal"
+        },
+        {
+          "bank": 62,
+          "PC": 43258,
+          "opcode": 141,
+          "prior16": "ad0b5c18691e8d0b5ca9c68da17da9c6",
+          "kind": "literal",
+          "tag": 198,
+          "source_role": "literal"
+        },
+        {
+          "bank": 62,
+          "PC": 43300,
+          "opcode": 141,
+          "prior16": "6ba9e98de1064c5fa9a9c68da17da9c6",
+          "kind": "literal",
+          "tag": 198,
+          "source_role": "literal"
+        },
+        {
+          "bank": 62,
+          "PC": 43311,
+          "opcode": 141,
+          "prior16": "8da17da9c68d165160a9c68da17da9c6",
+          "kind": "literal",
+          "tag": 198,
+          "source_role": "literal"
+        },
+        {
+          "bank": 62,
+          "PC": 43585,
+          "opcode": 141,
+          "prior16": "ada17d48ad0260c916d035a9038da17d",
+          "kind": "literal",
+          "tag": 3,
+          "source_role": "literal"
+        },
+        {
+          "bank": 62,
+          "PC": 43720,
+          "opcode": 141,
+          "prior16": "59ab78a9008d4601203da0a9038da17d",
+          "kind": "literal",
+          "tag": 3,
+          "source_role": "literal"
+        },
+        {
+          "bank": 62,
+          "PC": 43893,
+          "opcode": 141,
+          "prior16": "bd080129fe9d0801688d4601688da17d",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 62,
+          "PC": 43970,
+          "opcode": 141,
+          "prior16": "b7ab6828600848ada17d48a9038da17d",
+          "kind": "literal",
+          "tag": 3,
+          "source_role": "literal"
+        },
+        {
+          "bank": 62,
+          "PC": 43996,
+          "opcode": 141,
+          "prior16": "ade1dfc916d005a900207fae688da17d",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 62,
+          "PC": 44067,
+          "opcode": 141,
+          "prior16": "205a01084898488a48babd05018da17d",
+          "kind": "source_typed_variable",
+          "tag": null,
+          "source_role": "TSX LDA0105,X: native Fw checker restores original live saved C"
+        },
+        {
+          "bank": 62,
+          "PC": 44290,
+          "opcode": 141,
+          "prior16": "0dac200db0d8adada17d48a9038da17d",
+          "kind": "literal",
+          "tag": 3,
+          "source_role": "literal"
+        },
+        {
+          "bank": 62,
+          "PC": 45383,
+          "opcode": 141,
+          "prior16": "01a9b48d6d014c0daca9dd8da17da9dd",
+          "kind": "literal",
+          "tag": 221,
+          "source_role": "literal"
+        },
+        {
+          "bank": 62,
+          "PC": 45996,
+          "opcode": 141,
+          "prior16": "a983205a0168a8ada17d48a9dd8da17d",
+          "kind": "literal",
+          "tag": 221,
+          "source_role": "literal"
+        },
+        {
+          "bank": 62,
+          "PC": 46007,
+          "opcode": 141,
+          "prior16": "a9dd8da17d8d1651982052dd688da17d",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 62,
+          "PC": 48931,
+          "opcode": 141,
+          "prior16": "8d255cad205c29018d5b70a9e18da17d",
+          "kind": "literal",
+          "tag": 225,
+          "source_role": "literal"
+        },
+        {
+          "bank": 62,
+          "PC": 49123,
+          "opcode": 141,
+          "prior16": "a99c205a019018ada17d48a9028da17d",
+          "kind": "literal",
+          "tag": 2,
+          "source_role": "literal"
+        },
+        {
+          "bank": 62,
+          "PC": 49135,
+          "opcode": 141,
+          "prior16": "028da17d8d1651a9008de0df688da17d",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 62,
+          "PC": 49144,
+          "opcode": 141,
+          "prior16": "8de0df688da17d8d16516828608da17d",
+          "kind": "source_typed_variable",
+          "tag": null,
+          "source_role": "Common original-C restore tail; A came from the immediately preceding PLA"
+        },
+        {
+          "bank": 63,
+          "PC": 43489,
+          "opcode": 141,
+          "prior16": "48adad5d48ada17d48a9cc8da17da9cc",
+          "kind": "literal",
+          "tag": 204,
+          "source_role": "literal"
+        },
+        {
+          "bank": 63,
+          "PC": 43531,
+          "opcode": 141,
+          "prior16": "6c01a9a78d6d01a9cb205a01688da17d",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 63,
+          "PC": 43736,
+          "opcode": 141,
+          "prior16": "6d01a9f6205a01a9ff8d9f5f688da17d",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 63,
+          "PC": 44666,
+          "opcode": 141,
+          "prior16": "489848babd0301aaaca17da9d08da17d",
+          "kind": "literal",
+          "tag": 208,
+          "source_role": "literal"
+        },
+        {
+          "bank": 63,
+          "PC": 44675,
+          "opcode": 140,
+          "prior16": "a17da9d08da17d8d16512025cd8ca17d",
+          "kind": "source_typed_variable",
+          "tag": null,
+          "source_role": "Y=old CurrentC, S2 CD25 saves/restores Y, then STY7DA1/STY5116"
+        },
+        {
+          "bank": 63,
+          "PC": 46711,
+          "opcode": 141,
+          "prior16": "4ab019ad7107c901d012ada17d48a9c6",
+          "kind": "literal",
+          "tag": 198,
+          "source_role": "literal"
+        },
+        {
+          "bank": 63,
+          "PC": 46720,
+          "opcode": 141,
+          "prior16": "12ada17d48a9c68d1651a9bf2007c868",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 63,
+          "PC": 46735,
+          "opcode": 141,
+          "prior16": "688d1651682860ada17d48a9c68da17d",
+          "kind": "literal",
+          "tag": 198,
+          "source_role": "literal"
+        },
+        {
+          "bank": 63,
+          "PC": 46745,
+          "opcode": 141,
+          "prior16": "48a9c68da17d8d165120e3c7688da17d",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 65,
+          "PC": 43090,
+          "opcode": 142,
+          "prior16": "6068284c40a7eaada17d48a2038ea17d",
+          "kind": "literal",
+          "tag": 3,
+          "source_role": "literal"
+        },
+        {
+          "bank": 65,
+          "PC": 43402,
+          "opcode": 142,
+          "prior16": "cad0f1e605a505c909d0ada2038ea17d",
+          "kind": "literal",
+          "tag": 3,
+          "source_role": "literal"
+        },
+        {
+          "bank": 65,
+          "PC": 43510,
+          "opcode": 142,
+          "prior16": "03ca10fa68a868aa682860a2038ea17d",
+          "kind": "literal",
+          "tag": 3,
+          "source_role": "literal"
+        },
+        {
+          "bank": 65,
+          "PC": 43808,
+          "opcode": 141,
+          "prior16": "48ad7901484c43a78d6d01a9028da17d",
+          "kind": "literal",
+          "tag": 2,
+          "source_role": "literal"
+        },
+        {
+          "bank": 65,
+          "PC": 43879,
+          "opcode": 141,
+          "prior16": "688d6c01688d6a01688d6201688da17d",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 65,
+          "PC": 44114,
+          "opcode": 141,
+          "prior16": "207fa8902d20d5abaea17da9028da17d",
+          "kind": "literal",
+          "tag": 2,
+          "source_role": "literal"
+        },
+        {
+          "bank": 65,
+          "PC": 44123,
+          "opcode": 142,
+          "prior16": "a17da9028da17d8d1651ad00c88ea17d",
+          "kind": "source_typed_variable",
+          "tag": null,
+          "source_role": "X=old CurrentC before C2 read, LDA C800 leaves X unchanged, STX restores it"
+        },
+        {
+          "bank": 65,
+          "PC": 44183,
+          "opcode": 141,
+          "prior16": "d0f8ada17d482000a89078a9028da17d",
+          "kind": "literal",
+          "tag": 2,
+          "source_role": "literal"
+        },
+        {
+          "bank": 65,
+          "PC": 44311,
+          "opcode": 141,
+          "prior16": "01d006babd0d0129fe9d0d01688da17d",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 65,
+          "PC": 44687,
+          "opcode": 142,
+          "prior16": "28d00320c9ab2072ab9022a2038ea17d",
+          "kind": "literal",
+          "tag": 3,
+          "source_role": "literal"
+        },
+        {
+          "bank": 65,
+          "PC": 44739,
+          "opcode": 141,
+          "prior16": "bd140129fe9d1401688d4601688da17d",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 65,
+          "PC": 44844,
+          "opcode": 142,
+          "prior16": "ab850938601860ada17d48a2038ea17d",
+          "kind": "literal",
+          "tag": 3,
+          "source_role": "literal"
+        },
+        {
+          "bank": 65,
+          "PC": 44913,
+          "opcode": 141,
+          "prior16": "f0168d6c01bdc5ab8d6d01a9028da17d",
+          "kind": "literal",
+          "tag": 2,
+          "source_role": "literal"
+        },
+        {
+          "bank": 65,
+          "PC": 44937,
+          "opcode": 142,
+          "prior16": "2084af68aaca10d04c49a8a2038ea17d",
+          "kind": "literal",
+          "tag": 3,
+          "source_role": "literal"
+        },
+        {
+          "bank": 66,
+          "PC": 41012,
+          "opcode": 141,
+          "prior16": "ada17d48addd73f010a9c18da17da9c1",
+          "kind": "literal",
+          "tag": 193,
+          "source_role": "literal"
+        },
+        {
+          "bank": 66,
+          "PC": 41028,
+          "opcode": 141,
+          "prior16": "8d16512068d34c4aa0a98c8da17da98c",
+          "kind": "literal",
+          "tag": 140,
+          "source_role": "literal"
+        },
+        {
+          "bank": 66,
+          "PC": 41038,
+          "opcode": 141,
+          "prior16": "8c8da17da98c8d16512068d3688da17d",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 66,
+          "PC": 41371,
+          "opcode": 141,
+          "prior16": "2ea120eba12004a260a98c8da17da98c",
+          "kind": "literal",
+          "tag": 140,
+          "source_role": "literal"
+        },
+        {
+          "bank": 66,
+          "PC": 41406,
+          "opcode": 141,
+          "prior16": "e0738dee73ee460160a9c18da17da9c1",
+          "kind": "literal",
+          "tag": 193,
+          "source_role": "literal"
+        },
+        {
+          "bank": 67,
+          "PC": 41446,
+          "opcode": 141,
+          "prior16": "8da768602000a0f00ba9c48da17da9c4",
+          "kind": "literal",
+          "tag": 196,
+          "source_role": "literal"
+        },
+        {
+          "bank": 67,
+          "PC": 41465,
+          "opcode": 141,
+          "prior16": "60ad026038e906aabdfda109808da17d",
+          "kind": "explicit_OR80_ROM",
+          "tag": null,
+          "source_role": "explicit_OR80_ROM"
+        },
+        {
+          "bank": 67,
+          "PC": 41646,
+          "opcode": 141,
+          "prior16": "a90320a6a260eaea48a9c48da17da9c4",
+          "kind": "literal",
+          "tag": 196,
+          "source_role": "literal"
+        },
+        {
+          "bank": 67,
+          "PC": 44134,
+          "opcode": 141,
+          "prior16": "a28d6d01a9be205a01a9c48da17da9c4",
+          "kind": "literal",
+          "tag": 196,
+          "source_role": "literal"
+        },
+        {
+          "bank": 68,
+          "PC": 48849,
+          "opcode": 141,
+          "prior16": "180e12202e020202000000a9028da17d",
+          "kind": "literal",
+          "tag": 2,
+          "source_role": "literal"
+        },
+        {
+          "bank": 68,
+          "PC": 49090,
+          "opcode": 141,
+          "prior16": "bd080129fe9d0801688d4601688da17d",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 69,
+          "PC": 42204,
+          "opcode": 141,
+          "prior16": "4c0aa5e01b9002a203a9c68da17da9c6",
+          "kind": "literal",
+          "tag": 198,
+          "source_role": "literal"
+        },
+        {
+          "bank": 69,
+          "PC": 42282,
+          "opcode": 141,
+          "prior16": "a28d6d01a9be4c5a01a9c68da17da9c6",
+          "kind": "literal",
+          "tag": 198,
+          "source_role": "literal"
+        },
+        {
+          "bank": 69,
+          "PC": 46096,
+          "opcode": 141,
+          "prior16": "a28d6d01a9be205a01a9c68da17da9c6",
+          "kind": "literal",
+          "tag": 198,
+          "source_role": "literal"
+        },
+        {
+          "bank": 69,
+          "PC": 49007,
+          "opcode": 141,
+          "prior16": "a9dd4c5a018a48ada17d48a9028da17d",
+          "kind": "literal",
+          "tag": 2,
+          "source_role": "literal"
+        },
+        {
+          "bank": 69,
+          "PC": 49096,
+          "opcode": 141,
+          "prior16": "c0042c44350848ada17d48a9028da17d",
+          "kind": "literal",
+          "tag": 2,
+          "source_role": "literal"
+        },
+        {
+          "bank": 69,
+          "PC": 49115,
+          "opcode": 141,
+          "prior16": "ade1dfc91fd005a9008de0df688da17d",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 69,
+          "PC": 49137,
+          "opcode": 141,
+          "prior16": "0848ad0260c91fd0d5682860688da17d",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 70,
+          "PC": 43141,
+          "opcode": 141,
+          "prior16": "0fd0048a48a203ada17d48a9028da17d",
+          "kind": "literal",
+          "tag": 2,
+          "source_role": "literal"
+        },
+        {
+          "bank": 70,
+          "PC": 43166,
+          "opcode": 141,
+          "prior16": "16bde0dfdd6daad00ecad0f5688da17d",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 70,
+          "PC": 43177,
+          "opcode": 141,
+          "prior16": "f5688da17d8d165168aa3860688da17d",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 70,
+          "PC": 43328,
+          "opcode": 141,
+          "prior16": "0108488a489848ada17d48a9028da17d",
+          "kind": "literal",
+          "tag": 2,
+          "source_role": "literal"
+        },
+        {
+          "bank": 70,
+          "PC": 43348,
+          "opcode": 141,
+          "prior16": "008de0dfa2079d885fca10fa688da17d",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 70,
+          "PC": 43397,
+          "opcode": 141,
+          "prior16": "8a482060a8b026ada17d48a9028da17d",
+          "kind": "literal",
+          "tag": 2,
+          "source_role": "literal"
+        },
+        {
+          "bank": 70,
+          "PC": 43423,
+          "opcode": 141,
+          "prior16": "ade0dfc9a7d005a9008de0df688da17d",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 70,
+          "PC": 43446,
+          "opcode": 141,
+          "prior16": "60a50348a50448ada17d48a9e28da17d",
+          "kind": "literal",
+          "tag": 226,
+          "source_role": "literal"
+        },
+        {
+          "bank": 70,
+          "PC": 43459,
+          "opcode": 141,
+          "prior16": "8da17d8d165120c2df8dc75d688da17d",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 70,
+          "PC": 43688,
+          "opcode": 141,
+          "prior16": "0148a9008d4601ada17d48a9d28da17d",
+          "kind": "literal",
+          "tag": 210,
+          "source_role": "literal"
+        },
+        {
+          "bank": 70,
+          "PC": 43703,
+          "opcode": 141,
+          "prior16": "7d8d16512064dc08688dc85d688da17d",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 71,
+          "PC": 44454,
+          "opcode": 141,
+          "prior16": "48adb57e48adb77e48a9c68da17da9c6",
+          "kind": "literal",
+          "tag": 198,
+          "source_role": "literal"
+        },
+        {
+          "bank": 71,
+          "PC": 44664,
+          "opcode": 141,
+          "prior16": "7e688db47e688da10568850d688da17d",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 72,
+          "PC": 43473,
+          "opcode": 141,
+          "prior16": "600a080a0800020402a9c98da17da9c9",
+          "kind": "literal",
+          "tag": 201,
+          "source_role": "literal"
+        },
+        {
+          "bank": 72,
+          "PC": 43749,
+          "opcode": 141,
+          "prior16": "0260c90df0034ce9aaa9c98da17da9c9",
+          "kind": "literal",
+          "tag": 201,
+          "source_role": "literal"
+        },
+        {
+          "bank": 72,
+          "PC": 43768,
+          "opcode": 141,
+          "prior16": "60ad026038e906aabdfcaa09808da17d",
+          "kind": "explicit_OR80_ROM",
+          "tag": null,
+          "source_role": "explicit_OR80_ROM"
+        },
+        {
+          "bank": 72,
+          "PC": 44426,
+          "opcode": 141,
+          "prior16": "6bc9e0b067ada17d48a9c98da17da9c9",
+          "kind": "literal",
+          "tag": 201,
+          "source_role": "literal"
+        },
+        {
+          "bank": 72,
+          "PC": 44450,
+          "opcode": 141,
+          "prior16": "ad076b8504a000b1038d1c5c688da17d",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 72,
+          "PC": 44729,
+          "opcode": 141,
+          "prior16": "32afad0b5cc907d03fa9c98da17da9c9",
+          "kind": "literal",
+          "tag": 201,
+          "source_role": "literal"
+        },
+        {
+          "bank": 72,
+          "PC": 44876,
+          "opcode": 141,
+          "prior16": "af1012100e0c0a0c0ea9c98da17da9c9",
+          "kind": "literal",
+          "tag": 201,
+          "source_role": "literal"
+        },
+        {
+          "bank": 72,
+          "PC": 45106,
+          "opcode": 141,
+          "prior16": "8de073a9018dee738d4601a9c88da17d",
+          "kind": "literal",
+          "tag": 200,
+          "source_role": "literal"
+        },
+        {
+          "bank": 72,
+          "PC": 45162,
+          "opcode": 141,
+          "prior16": "6c01a9a58d6d01a984205a01688da17d",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 74,
+          "PC": 44067,
+          "opcode": 141,
+          "prior16": "606828a9ad4c11bfeaa9c98da17da9c9",
+          "kind": "literal",
+          "tag": 201,
+          "source_role": "literal"
+        },
+        {
+          "bank": 74,
+          "PC": 44715,
+          "opcode": 141,
+          "prior16": "068d275ca9008d2c5ca9c98da17da9c9",
+          "kind": "literal",
+          "tag": 201,
+          "source_role": "literal"
+        },
+        {
+          "bank": 74,
+          "PC": 44877,
+          "opcode": 141,
+          "prior16": "058d2b5ca9078d0b5ca9c98da17da9c9",
+          "kind": "literal",
+          "tag": 201,
+          "source_role": "literal"
+        },
+        {
+          "bank": 74,
+          "PC": 45013,
+          "opcode": 141,
+          "prior16": "04c9209003ee2d5c60a9c98da17da9c9",
+          "kind": "literal",
+          "tag": 201,
+          "source_role": "literal"
+        },
+        {
+          "bank": 74,
+          "PC": 47867,
+          "opcode": 141,
+          "prior16": "36bc20e3b9ada17d8d806fa9f58da17d",
+          "kind": "literal",
+          "tag": 245,
+          "source_role": "literal"
+        },
+        {
+          "bank": 74,
+          "PC": 47885,
+          "opcode": 141,
+          "prior16": "5120ebb92080b12064baad806f8da17d",
+          "kind": "source_typed_variable",
+          "tag": null,
+          "source_role": "Restore6F80: S2 source saved CurrentBankC before literal F5 map"
+        },
+        {
+          "bank": 75,
+          "PC": 47443,
+          "opcode": 141,
+          "prior16": "68850368850c68850ba9cc8da17da9cc",
+          "kind": "literal",
+          "tag": 204,
+          "source_role": "literal"
+        },
+        {
+          "bank": 75,
+          "PC": 47534,
+          "opcode": 141,
+          "prior16": "68850368850c68850ba9cc8da17da9cc",
+          "kind": "literal",
+          "tag": 204,
+          "source_role": "literal"
+        },
+        {
+          "bank": 75,
+          "PC": 48637,
+          "opcode": 141,
+          "prior16": "6d0148ad790148ada17d48a9c98da17d",
+          "kind": "literal",
+          "tag": 201,
+          "source_role": "literal"
+        },
+        {
+          "bank": 75,
+          "PC": 48761,
+          "opcode": 141,
+          "prior16": "6c01a9a28d6d01a9be205a01688da17d",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 75,
+          "PC": 48925,
+          "opcode": 141,
+          "prior16": "6d0148ad790148ada17d48a9c98da17d",
+          "kind": "literal",
+          "tag": 201,
+          "source_role": "literal"
+        },
+        {
+          "bank": 75,
+          "PC": 49017,
+          "opcode": 141,
+          "prior16": "6c01a9b98d6d01a998205a01688da17d",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 77,
+          "PC": 42559,
+          "opcode": 141,
+          "prior16": "60f0034cc0be4cf0b9a9cc8da17da9cc",
+          "kind": "literal",
+          "tag": 204,
+          "source_role": "literal"
+        },
+        {
+          "bank": 77,
+          "PC": 42646,
+          "opcode": 141,
+          "prior16": "30adea5ff0034c2bbaa9cc8da17da9cc",
+          "kind": "literal",
+          "tag": 204,
+          "source_role": "literal"
+        },
+        {
+          "bank": 77,
+          "PC": 42744,
+          "opcode": 141,
+          "prior16": "01adea5ff0034c5abaa9cc8da17da9cc",
+          "kind": "literal",
+          "tag": 204,
+          "source_role": "literal"
+        },
+        {
+          "bank": 77,
+          "PC": 45636,
+          "opcode": 141,
+          "prior16": "408de45da9008dd65da9cc8da17da9cc",
+          "kind": "literal",
+          "tag": 204,
+          "source_role": "literal"
+        },
+        {
+          "bank": 77,
+          "PC": 45836,
+          "opcode": 141,
+          "prior16": "b3a50d8d125d20f7b3a9cc8da17da9cc",
+          "kind": "literal",
+          "tag": 204,
+          "source_role": "literal"
+        },
+        {
+          "bank": 77,
+          "PC": 45896,
+          "opcode": 141,
+          "prior16": "29018d155dada17d48a9cc8da17da9cc",
+          "kind": "literal",
+          "tag": 204,
+          "source_role": "literal"
+        },
+        {
+          "bank": 77,
+          "PC": 45921,
+          "opcode": 141,
+          "prior16": "6c01a9a08d6d01a9f6205a01688da17d",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 77,
+          "PC": 47458,
+          "opcode": 141,
+          "prior16": "b1038d1d5daed15dbd81ac09808da17d",
+          "kind": "explicit_OR80_ROM",
+          "tag": null,
+          "source_role": "explicit_OR80_ROM"
+        },
+        {
+          "bank": 77,
+          "PC": 48009,
+          "opcode": 141,
+          "prior16": "f0034ccfbcaed15dbd81ac09808da17d",
+          "kind": "explicit_OR80_ROM",
+          "tag": null,
+          "source_role": "explicit_OR80_ROM"
+        },
+        {
+          "bank": 77,
+          "PC": 48751,
+          "opcode": 141,
+          "prior16": "03ee545ea90a8dac5da9cc8da17da9cc",
+          "kind": "literal",
+          "tag": 204,
+          "source_role": "literal"
+        },
+        {
+          "bank": 77,
+          "PC": 48809,
+          "opcode": 141,
+          "prior16": "b88d6d01a9cb4c5a01a9cc8da17da9cc",
+          "kind": "literal",
+          "tag": 204,
+          "source_role": "literal"
+        },
+        {
+          "bank": 77,
+          "PC": 48839,
+          "opcode": 141,
+          "prior16": "b88d6d01a9cb4c5a01a9cc8da17da9cc",
+          "kind": "literal",
+          "tag": 204,
+          "source_role": "literal"
+        },
+        {
+          "bank": 77,
+          "PC": 48930,
+          "opcode": 141,
+          "prior16": "a9008de106604f5863a9cc8da17da9cc",
+          "kind": "literal",
+          "tag": 204,
+          "source_role": "literal"
+        },
+        {
+          "bank": 77,
+          "PC": 49098,
+          "opcode": 141,
+          "prior16": "018ded73a90060ada17d48a9f48da17d",
+          "kind": "literal",
+          "tag": 244,
+          "source_role": "literal"
+        },
+        {
+          "bank": 77,
+          "PC": 49108,
+          "opcode": 141,
+          "prior16": "48a9f48da17d8d165120c3ca688da17d",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 77,
+          "PC": 49118,
+          "opcode": 141,
+          "prior16": "c3ca688da17d8d1651604cedbf8da17d",
+          "kind": "source_typed_variable",
+          "tag": null,
+          "source_role": "Common restore tail after PLA/STA7DA1 from the live Pn frame"
+        },
+        {
+          "bank": 77,
+          "PC": 49142,
+          "opcode": 141,
+          "prior16": "a90020d8bfaa60ada17d48a9f48da17d",
+          "kind": "literal",
+          "tag": 244,
+          "source_role": "literal"
+        },
+        {
+          "bank": 78,
+          "PC": 44011,
+          "opcode": 141,
+          "prior16": "ab08488a489848ada17d48a9df8da17d",
+          "kind": "literal",
+          "tag": 223,
+          "source_role": "literal"
+        },
+        {
+          "bank": 78,
+          "PC": 44021,
+          "opcode": 141,
+          "prior16": "48a9df8da17d8d16514c80c5688da17d",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 79,
+          "PC": 41168,
+          "opcode": 141,
+          "prior16": "07d006202ca04c8da1a9d08da17da9d0",
+          "kind": "literal",
+          "tag": 208,
+          "source_role": "literal"
+        },
+        {
+          "bank": 79,
+          "PC": 41370,
+          "opcode": 141,
+          "prior16": "60eaea2000a0b00160a9d08da17da9d0",
+          "kind": "literal",
+          "tag": 208,
+          "source_role": "literal"
+        },
+        {
+          "bank": 79,
+          "PC": 41512,
+          "opcode": 141,
+          "prior16": "a28d6d01a9be205a01a9d08da17da9d0",
+          "kind": "literal",
+          "tag": 208,
+          "source_role": "literal"
+        },
+        {
+          "bank": 79,
+          "PC": 45037,
+          "opcode": 141,
+          "prior16": "20e3af4c3db08e0b5ca9f98da17da9f9",
+          "kind": "literal",
+          "tag": 249,
+          "source_role": "literal"
+        },
+        {
+          "bank": 79,
+          "PC": 45124,
+          "opcode": 141,
+          "prior16": "0529fc8d87054ca9b0a9f98da17da9f9",
+          "kind": "literal",
+          "tag": 249,
+          "source_role": "literal"
+        },
+        {
+          "bank": 79,
+          "PC": 45340,
+          "opcode": 141,
+          "prior16": "b88d6d01a984205a01a9f98da17da9f9",
+          "kind": "literal",
+          "tag": 249,
+          "source_role": "literal"
+        },
+        {
+          "bank": 79,
+          "PC": 45536,
+          "opcode": 141,
+          "prior16": "20e4b1ae0d5cca10b3a9f98da17da9f9",
+          "kind": "literal",
+          "tag": 249,
+          "source_role": "literal"
+        },
+        {
+          "bank": 81,
+          "PC": 44620,
+          "opcode": 141,
+          "prior16": "2050ae2041af4c7fafa9c68da17da9c6",
+          "kind": "literal",
+          "tag": 198,
+          "source_role": "literal"
+        },
+        {
+          "bank": 81,
+          "PC": 44631,
+          "opcode": 141,
+          "prior16": "8da17da9c68d165160a9c68da17da9c6",
+          "kind": "literal",
+          "tag": 198,
+          "source_role": "literal"
+        },
+        {
+          "bank": 81,
+          "PC": 46286,
+          "opcode": 141,
+          "prior16": "a2008e015c20b4b508a9de8da17da9de",
+          "kind": "literal",
+          "tag": 222,
+          "source_role": "literal"
+        },
+        {
+          "bank": 81,
+          "PC": 46466,
+          "opcode": 141,
+          "prior16": "035c60000001020201a9de8da17da9de",
+          "kind": "literal",
+          "tag": 222,
+          "source_role": "literal"
+        },
+        {
+          "bank": 81,
+          "PC": 46477,
+          "opcode": 141,
+          "prior16": "8da17da9de8d165160a9de8da17da9de",
+          "kind": "literal",
+          "tag": 222,
+          "source_role": "literal"
+        },
+        {
+          "bank": 82,
+          "PC": 43877,
+          "opcode": 141,
+          "prior16": "e75fc903d0034ce6aba9d38da17da9d3",
+          "kind": "literal",
+          "tag": 211,
+          "source_role": "literal"
+        },
+        {
+          "bank": 82,
+          "PC": 44013,
+          "opcode": 141,
+          "prior16": "8d086bbdfcd04c27aca9d58da17da9d5",
+          "kind": "literal",
+          "tag": 213,
+          "source_role": "literal"
+        },
+        {
+          "bank": 83,
+          "PC": 46522,
+          "opcode": 141,
+          "prior16": "a9be205a01ad47018d086ba9d38da17d",
+          "kind": "literal",
+          "tag": 211,
+          "source_role": "literal"
+        },
+        {
+          "bank": 84,
+          "PC": 43992,
+          "opcode": 141,
+          "prior16": "e75fc903d0034cdeaba9d38da17da9d3",
+          "kind": "literal",
+          "tag": 211,
+          "source_role": "literal"
+        },
+        {
+          "bank": 84,
+          "PC": 44005,
+          "opcode": 141,
+          "prior16": "7da9d38d16514ce8aba9d58da17da9d5",
+          "kind": "literal",
+          "tag": 213,
+          "source_role": "literal"
+        },
+        {
+          "bank": 84,
+          "PC": 44644,
+          "opcode": 141,
+          "prior16": "e75fc903d0034c6aaea9d38da17da9d3",
+          "kind": "literal",
+          "tag": 211,
+          "source_role": "literal"
+        },
+        {
+          "bank": 84,
+          "PC": 44657,
+          "opcode": 141,
+          "prior16": "7da9d38d16514c74aea9d58da17da9d5",
+          "kind": "literal",
+          "tag": 213,
+          "source_role": "literal"
+        },
+        {
+          "bank": 84,
+          "PC": 46397,
+          "opcode": 141,
+          "prior16": "ada17d48ad0260c91bd018a9038da17d",
+          "kind": "literal",
+          "tag": 3,
+          "source_role": "literal"
+        },
+        {
+          "bank": 84,
+          "PC": 46432,
+          "opcode": 141,
+          "prior16": "18babd040129fe69009d0401688da17d",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 84,
+          "PC": 48872,
+          "opcode": 141,
+          "prior16": "e0dfd9ecbed0048810f56018608da17d",
+          "kind": "source_typed_variable",
+          "tag": null,
+          "source_role": "STA5116 tail of map helper; only raw2/3 or restored CurrentC inputs"
+        },
+        {
+          "bank": 85,
+          "PC": 43237,
+          "opcode": 141,
+          "prior16": "02f0f82142f000ada17d48a9028da17d",
+          "kind": "literal",
+          "tag": 2,
+          "source_role": "literal"
+        },
+        {
+          "bank": 85,
+          "PC": 45226,
+          "opcode": 141,
+          "prior16": "e0289021e029adffc8900eadf0c3b009",
+          "kind": "source_typed_variable",
+          "tag": null,
+          "source_role": "Only entry B087 is after LDA3/STA7DA1; both CPX41 alternatives branch B0B3"
+        },
+        {
+          "bank": 85,
+          "PC": 45920,
+          "opcode": 142,
+          "prior16": "8a48ada17d48203ab39028a2038ea17d",
+          "kind": "literal",
+          "tag": 3,
+          "source_role": "literal"
+        },
+        {
+          "bank": 85,
+          "PC": 45968,
+          "opcode": 141,
+          "prior16": "01d006babd040129fe9d0401688da17d",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 85,
+          "PC": 45994,
+          "opcode": 141,
+          "prior16": "b3905d08488a48ada17d48a9028da17d",
+          "kind": "literal",
+          "tag": 2,
+          "source_role": "literal"
+        },
+        {
+          "bank": 85,
+          "PC": 46067,
+          "opcode": 141,
+          "prior16": "01d006babd040129fe9d0401688da17d",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 85,
+          "PC": 46241,
+          "opcode": 141,
+          "prior16": "01a9a08d6d01a9038d6201a9028da17d",
+          "kind": "literal",
+          "tag": 2,
+          "source_role": "literal"
+        },
+        {
+          "bank": 85,
+          "PC": 46283,
+          "opcode": 142,
+          "prior16": "68286008488a48ada17d48a2038ea17d",
+          "kind": "literal",
+          "tag": 3,
+          "source_role": "literal"
+        },
+        {
+          "bank": 85,
+          "PC": 46324,
+          "opcode": 141,
+          "prior16": "008de0dfaea17dcae001d0d8688da17d",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 85,
+          "PC": 46387,
+          "opcode": 141,
+          "prior16": "0848204eb39018ada17d48a9028da17d",
+          "kind": "literal",
+          "tag": 2,
+          "source_role": "literal"
+        },
+        {
+          "bank": 85,
+          "PC": 46399,
+          "opcode": 141,
+          "prior16": "028da17d8d1651a9008d44c8688da17d",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 85,
+          "PC": 46616,
+          "opcode": 142,
+          "prior16": "01a9a08d6d01a9be205a01a2038ea17d",
+          "kind": "literal",
+          "tag": 3,
+          "source_role": "literal"
+        },
+        {
+          "bank": 85,
+          "PC": 46654,
+          "opcode": 141,
+          "prior16": "20a9008505a6058a4a4a4a49038da17d",
+          "kind": "source_typed_variable",
+          "tag": null,
+          "source_role": "R5 source copy loop0..15; A=(X>>3)^3 yields exactly3 or2"
+        },
+        {
+          "bank": 85,
+          "PC": 46766,
+          "opcode": 142,
+          "prior16": "cad0f0e605a505c910d08aa2038ea17d",
+          "kind": "literal",
+          "tag": 3,
+          "source_role": "literal"
+        },
+        {
+          "bank": 85,
+          "PC": 46827,
+          "opcode": 141,
+          "prior16": "bd0e0129fe9d0e01688d4601688da17d",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 85,
+          "PC": 47106,
+          "opcode": 141,
+          "prior16": "a17d48203ab3904620a9b7a9d58da17d",
+          "kind": "literal",
+          "tag": 213,
+          "source_role": "literal"
+        },
+        {
+          "bank": 85,
+          "PC": 47172,
+          "opcode": 141,
+          "prior16": "6c01a9a58d6d01a984205a01688da17d",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 85,
+          "PC": 47215,
+          "opcode": 141,
+          "prior16": "68a868aa682860ada17d48a9c68da17d",
+          "kind": "literal",
+          "tag": 198,
+          "source_role": "literal"
+        },
+        {
+          "bank": 85,
+          "PC": 47225,
+          "opcode": 141,
+          "prior16": "48a9c68da17d8d16512089c7688da17d",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 86,
+          "PC": 42277,
+          "opcode": 141,
+          "prior16": "a5758dfd7f682014a64c2da5688da17d",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 86,
+          "PC": 46611,
+          "opcode": 141,
+          "prior16": "3fbf7fffad0260c918d008a9d58da17d",
+          "kind": "literal",
+          "tag": 213,
+          "source_role": "literal"
+        },
+        {
+          "bank": 86,
+          "PC": 48077,
+          "opcode": 141,
+          "prior16": "6008488a489848ada17d48a9d58da17d",
+          "kind": "literal",
+          "tag": 213,
+          "source_role": "literal"
+        },
+        {
+          "bank": 86,
+          "PC": 48087,
+          "opcode": 141,
+          "prior16": "48a9d58da17d8d165120f0cd688da17d",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 86,
+          "PC": 48854,
+          "opcode": 141,
+          "prior16": "3008488a489848ada17d48a9d58da17d",
+          "kind": "literal",
+          "tag": 213,
+          "source_role": "literal"
+        },
+        {
+          "bank": 86,
+          "PC": 48864,
+          "opcode": 141,
+          "prior16": "48a9d58da17d8d16512000d1688da17d",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 87,
+          "PC": 43612,
+          "opcode": 141,
+          "prior16": "8d057e8dee738d4601a9d88da17da9d8",
+          "kind": "literal",
+          "tag": 216,
+          "source_role": "literal"
+        },
+        {
+          "bank": 87,
+          "PC": 43981,
+          "opcode": 141,
+          "prior16": "eaeaeaeaeaeaeaeaeaa9d88da17da9d8",
+          "kind": "literal",
+          "tag": 216,
+          "source_role": "literal"
+        },
+        {
+          "bank": 87,
+          "PC": 44200,
+          "opcode": 141,
+          "prior16": "a909aa4cdcac2055a2a9d88da17da9d8",
+          "kind": "literal",
+          "tag": 216,
+          "source_role": "literal"
+        },
+        {
+          "bank": 87,
+          "PC": 44259,
+          "opcode": 141,
+          "prior16": "066bbdcece8d076b60a9d88da17da9d8",
+          "kind": "literal",
+          "tag": 216,
+          "source_role": "literal"
+        },
+        {
+          "bank": 88,
+          "PC": 45887,
+          "opcode": 141,
+          "prior16": "2543f000000848ada17d48a9038da17d",
+          "kind": "literal",
+          "tag": 3,
+          "source_role": "literal"
+        },
+        {
+          "bank": 88,
+          "PC": 45913,
+          "opcode": 141,
+          "prior16": "ade1dfc91bd005a9008de0df688da17d",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 89,
+          "PC": 41985,
+          "opcode": 141,
+          "prior16": "95a405b10960a90060a9d88da17da9d8",
+          "kind": "literal",
+          "tag": 216,
+          "source_role": "literal"
+        },
+        {
+          "bank": 89,
+          "PC": 42290,
+          "opcode": 141,
+          "prior16": "d0034caca538e901aaa9d88da17da9d8",
+          "kind": "literal",
+          "tag": 216,
+          "source_role": "literal"
+        },
+        {
+          "bank": 89,
+          "PC": 42445,
+          "opcode": 141,
+          "prior16": "a6ad0760f0034c94a6a9d88da17da9d8",
+          "kind": "literal",
+          "tag": 216,
+          "source_role": "literal"
+        },
+        {
+          "bank": 90,
+          "PC": 41368,
+          "opcode": 141,
+          "prior16": "885ca90b38ed885caaa9db8da17da9db",
+          "kind": "literal",
+          "tag": 219,
+          "source_role": "literal"
+        },
+        {
+          "bank": 90,
+          "PC": 41475,
+          "opcode": 141,
+          "prior16": "e0519002a20e8e8e5ca9db8da17da9db",
+          "kind": "literal",
+          "tag": 219,
+          "source_role": "literal"
+        },
+        {
+          "bank": 90,
+          "PC": 41649,
+          "opcode": 141,
+          "prior16": "ae04e04e90034c22a3a9db8da17da9db",
+          "kind": "literal",
+          "tag": 219,
+          "source_role": "literal"
+        },
+        {
+          "bank": 90,
+          "PC": 43010,
+          "opcode": 141,
+          "prior16": "a28d6d01a9be205a01a9db8da17da9db",
+          "kind": "literal",
+          "tag": 219,
+          "source_role": "literal"
+        },
+        {
+          "bank": 90,
+          "PC": 44759,
+          "opcode": 141,
+          "prior16": "86044c8f9aada17d48a9db8da17da9db",
+          "kind": "literal",
+          "tag": 219,
+          "source_role": "literal"
+        },
+        {
+          "bank": 90,
+          "PC": 44784,
+          "opcode": 141,
+          "prior16": "6c01a9b18d6d01a9dc205a01688da17d",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 90,
+          "PC": 47230,
+          "opcode": 141,
+          "prior16": "6c01a9bf8d6d01a9d4205a01688da17d",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 93,
+          "PC": 42468,
+          "opcode": 141,
+          "prior16": "6d01a9e04c5a016828a9de8da17da9de",
+          "kind": "literal",
+          "tag": 222,
+          "source_role": "literal"
+        },
+        {
+          "bank": 93,
+          "PC": 44500,
+          "opcode": 141,
+          "prior16": "ada17d48ad0260c921d01da9038da17d",
+          "kind": "literal",
+          "tag": 3,
+          "source_role": "literal"
+        },
+        {
+          "bank": 93,
+          "PC": 44537,
+          "opcode": 141,
+          "prior16": "01d006babd040129fe9d0401688da17d",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 93,
+          "PC": 44641,
+          "opcode": 141,
+          "prior16": "f3ae78a9008d4601206cafa9038da17d",
+          "kind": "literal",
+          "tag": 3,
+          "source_role": "literal"
+        },
+        {
+          "bank": 93,
+          "PC": 44816,
+          "opcode": 141,
+          "prior16": "bd080129fe9d0801688d4601688da17d",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 93,
+          "PC": 44876,
+          "opcode": 141,
+          "prior16": "0720a000600848ada17d48a9038da17d",
+          "kind": "literal",
+          "tag": 3,
+          "source_role": "literal"
+        },
+        {
+          "bank": 93,
+          "PC": 44902,
+          "opcode": 141,
+          "prior16": "ade1dfc921d005a9008de0df688da17d",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 94,
+          "PC": 44520,
+          "opcode": 141,
+          "prior16": "2038601860ada17d4820edad688da17d",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 94,
+          "PC": 44530,
+          "opcode": 142,
+          "prior16": "edad688da17d8d16518a60a2038ea17d",
+          "kind": "literal",
+          "tag": 3,
+          "source_role": "literal"
+        },
+        {
+          "bank": 95,
+          "PC": 41769,
+          "opcode": 141,
+          "prior16": "608a489848206fa408a9de8da17da9de",
+          "kind": "literal",
+          "tag": 222,
+          "source_role": "literal"
+        },
+        {
+          "bank": 95,
+          "PC": 46522,
+          "opcode": 141,
+          "prior16": "682820c3b1ada17d48a9de8da17da9de",
+          "kind": "literal",
+          "tag": 222,
+          "source_role": "literal"
+        },
+        {
+          "bank": 95,
+          "PC": 46562,
+          "opcode": 141,
+          "prior16": "205a012014ac20fcb32075ac688da17d",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 95,
+          "PC": 47989,
+          "opcode": 141,
+          "prior16": "ad2c5cc902b00d6828a9df8da17da9df",
+          "kind": "literal",
+          "tag": 223,
+          "source_role": "literal"
+        },
+        {
+          "bank": 95,
+          "PC": 48012,
+          "opcode": 141,
+          "prior16": "9db720c3b1ada17d48a9de8da17da9de",
+          "kind": "literal",
+          "tag": 222,
+          "source_role": "literal"
+        },
+        {
+          "bank": 95,
+          "PC": 48070,
+          "opcode": 141,
+          "prior16": "205a012014ac20fcb32075ac688da17d",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 96,
+          "PC": 41420,
+          "opcode": 141,
+          "prior16": "0760aeae04e04eb02e9848a9e18da17d",
+          "kind": "literal",
+          "tag": 225,
+          "source_role": "literal"
+        },
+        {
+          "bank": 96,
+          "PC": 43395,
+          "opcode": 141,
+          "prior16": "d002386018602036a99025a9028da17d",
+          "kind": "literal",
+          "tag": 2,
+          "source_role": "literal"
+        },
+        {
+          "bank": 96,
+          "PC": 43534,
+          "opcode": 141,
+          "prior16": "58a9901278d8a9008d4601a9e08da17d",
+          "kind": "literal",
+          "tag": 224,
+          "source_role": "literal"
+        },
+        {
+          "bank": 96,
+          "PC": 43733,
+          "opcode": 141,
+          "prior16": "0590f4ada17d48ad460148a9028da17d",
+          "kind": "literal",
+          "tag": 2,
+          "source_role": "literal"
+        },
+        {
+          "bank": 96,
+          "PC": 43753,
+          "opcode": 141,
+          "prior16": "e1dfc91dd005a9008de0dfa9038da17d",
+          "kind": "literal",
+          "tag": 3,
+          "source_role": "literal"
+        },
+        {
+          "bank": 96,
+          "PC": 43834,
+          "opcode": 141,
+          "prior16": "fe900209019d1301688d4601688da17d",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 96,
+          "PC": 47433,
+          "opcode": 141,
+          "prior16": "fe900209019d1301688d4601688da17d",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 96,
+          "PC": 47479,
+          "opcode": 141,
+          "prior16": "fa68a868aa682860688d4601688da17d",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 96,
+          "PC": 47744,
+          "opcode": 141,
+          "prior16": "790148ada17d48ad460148a9028da17d",
+          "kind": "literal",
+          "tag": 2,
+          "source_role": "literal"
+        },
+        {
+          "bank": 96,
+          "PC": 49067,
+          "opcode": 141,
+          "prior16": "0e5214ffffffffffffffffa9c18da17d",
+          "kind": "literal",
+          "tag": 193,
+          "source_role": "literal"
+        },
+        {
+          "bank": 96,
+          "PC": 49104,
+          "opcode": 141,
+          "prior16": "bd98db8503bd9edb8504bda4db8da17d",
+          "kind": "source_typed_variable",
+          "tag": null,
+          "source_role": "WWF initialized C65 body ART bank table DBA4 indexed valid role0..5"
+        },
+        {
+          "bank": 98,
+          "PC": 47636,
+          "opcode": 141,
+          "prior16": "6ba9e98de1064c0dbaa9e28da17da9e2",
+          "kind": "literal",
+          "tag": 226,
+          "source_role": "literal"
+        },
+        {
+          "bank": 99,
+          "PC": 46967,
+          "opcode": 142,
+          "prior16": "acacacacacacac8506f035a2038ea17d",
+          "kind": "literal",
+          "tag": 3,
+          "source_role": "literal"
+        },
+        {
+          "bank": 99,
+          "PC": 46999,
+          "opcode": 142,
+          "prior16": "88d0f7aea17dcae001d0e2a2038ea17d",
+          "kind": "literal",
+          "tag": 3,
+          "source_role": "literal"
+        },
+        {
+          "bank": 99,
+          "PC": 47020,
+          "opcode": 142,
+          "prior16": "8de0dfcae001d0f04cb9b7a2038ea17d",
+          "kind": "literal",
+          "tag": 3,
+          "source_role": "literal"
+        },
+        {
+          "bank": 115,
+          "PC": 49046,
+          "opcode": 141,
+          "prior16": "0148a9008d4601ada17d48a9ce8da17d",
+          "kind": "literal",
+          "tag": 206,
+          "source_role": "literal"
+        },
+        {
+          "bank": 115,
+          "PC": 49056,
+          "opcode": 141,
+          "prior16": "48a9ce8da17d8d16512068ce688da17d",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 116,
+          "PC": 45017,
+          "opcode": 141,
+          "prior16": "bd130129fe9d1301688d4601688da17d",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 118,
+          "PC": 46635,
+          "opcode": 141,
+          "prior16": "38601860ad0260c919d008a9d08da17d",
+          "kind": "literal",
+          "tag": 208,
+          "source_role": "literal"
+        },
+        {
+          "bank": 119,
+          "PC": 41113,
+          "opcode": 141,
+          "prior16": "808d4501a9818d1551a98c8da17da98c",
+          "kind": "literal",
+          "tag": 140,
+          "source_role": "literal"
+        },
+        {
+          "bank": 119,
+          "PC": 41991,
+          "opcode": 141,
+          "prior16": "8d7407205df0ad45018d1551688da17d",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 119,
+          "PC": 43005,
+          "opcode": 141,
+          "prior16": "a1d00aa98dd006a9e2d002a98c8da17d",
+          "kind": "literal",
+          "tag": 140,
+          "source_role": "literal"
+        },
+        {
+          "bank": 119,
+          "PC": 43925,
+          "opcode": 141,
+          "prior16": "48ad026038e903aa20e08009808da17d",
+          "kind": "explicit_OR80_ROM",
+          "tag": null,
+          "source_role": "explicit_OR80_ROM"
+        },
+        {
+          "bank": 119,
+          "PC": 43966,
+          "opcode": 141,
+          "prior16": "174809808d15516818690109808da17d",
+          "kind": "explicit_OR80_ROM",
+          "tag": null,
+          "source_role": "explicit_OR80_ROM"
+        },
+        {
+          "bank": 120,
+          "PC": 41113,
+          "opcode": 141,
+          "prior16": "808d4501a9818d1551a98c8da17da98c",
+          "kind": "literal",
+          "tag": 140,
+          "source_role": "literal"
+        },
+        {
+          "bank": 120,
+          "PC": 41991,
+          "opcode": 141,
+          "prior16": "8d7407205df0ad45018d1551688da17d",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 120,
+          "PC": 43005,
+          "opcode": 141,
+          "prior16": "a1d00aa98dd006a9e2d002a98c8da17d",
+          "kind": "literal",
+          "tag": 140,
+          "source_role": "literal"
+        },
+        {
+          "bank": 120,
+          "PC": 43925,
+          "opcode": 141,
+          "prior16": "48ad026038e903aa20e08009808da17d",
+          "kind": "explicit_OR80_ROM",
+          "tag": null,
+          "source_role": "explicit_OR80_ROM"
+        },
+        {
+          "bank": 120,
+          "PC": 43966,
+          "opcode": 141,
+          "prior16": "174809808d15516818690109808da17d",
+          "kind": "explicit_OR80_ROM",
+          "tag": null,
+          "source_role": "explicit_OR80_ROM"
+        },
+        {
+          "bank": 121,
+          "PC": 46254,
+          "opcode": 141,
+          "prior16": "8a186910aad09fa9008d3c5c688da17d",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 121,
+          "PC": 46618,
+          "opcode": 141,
+          "prior16": "aabde5b98503bd00ba8504a9f98da17d",
+          "kind": "literal",
+          "tag": 249,
+          "source_role": "literal"
+        },
+        {
+          "bank": 121,
+          "PC": 46720,
+          "opcode": 141,
+          "prior16": "8503ad2e5c4a29030503a8a9f98da17d",
+          "kind": "literal",
+          "tag": 249,
+          "source_role": "literal"
+        },
+        {
+          "bank": 121,
+          "PC": 46846,
+          "opcode": 141,
+          "prior16": "01a60dca30034c3cb668850d688da17d",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 121,
+          "PC": 47461,
+          "opcode": 141,
+          "prior16": "81f008c8c989f0034cd4b9a9f98da17d",
+          "kind": "literal",
+          "tag": 249,
+          "source_role": "literal"
+        },
+        {
+          "bank": 121,
+          "PC": 47585,
+          "opcode": 141,
+          "prior16": "205a01ae136fca30034c47b9688da17d",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 121,
+          "PC": 49003,
+          "opcode": 141,
+          "prior16": "0f220f0faeae04e047b031a9c18da17d",
+          "kind": "literal",
+          "tag": 193,
+          "source_role": "literal"
+        },
+        {
+          "bank": 122,
+          "PC": 48009,
+          "opcode": 141,
+          "prior16": "ae8d6d01a998205a0120f5b8688da17d",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 122,
+          "PC": 49085,
+          "opcode": 141,
+          "prior16": "688d7606688d7506688d7406688da17d",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 123,
+          "PC": 44869,
+          "opcode": 141,
+          "prior16": "810108001d0208001d0308a9028da17d",
+          "kind": "literal",
+          "tag": 2,
+          "source_role": "literal"
+        },
+        {
+          "bank": 123,
+          "PC": 44944,
+          "opcode": 141,
+          "prior16": "04a902d0080a0a09c08504a9038da17d",
+          "kind": "literal",
+          "tag": 3,
+          "source_role": "literal"
+        },
+        {
+          "bank": 124,
+          "PC": 47005,
+          "opcode": 141,
+          "prior16": "01d901d101d101d5ffa9de8da17da9de",
+          "kind": "literal",
+          "tag": 222,
+          "source_role": "literal"
+        },
+        {
+          "bank": 125,
+          "PC": 41113,
+          "opcode": 141,
+          "prior16": "808d4501a9818d1551a98c8da17da98c",
+          "kind": "literal",
+          "tag": 140,
+          "source_role": "literal"
+        },
+        {
+          "bank": 125,
+          "PC": 41991,
+          "opcode": 141,
+          "prior16": "8d7407205df0ad45018d1551688da17d",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 125,
+          "PC": 43005,
+          "opcode": 141,
+          "prior16": "a1d00aa98dd006a9e2d002a98c8da17d",
+          "kind": "literal",
+          "tag": 140,
+          "source_role": "literal"
+        },
+        {
+          "bank": 125,
+          "PC": 43925,
+          "opcode": 141,
+          "prior16": "48ad026038e903aa20e08009808da17d",
+          "kind": "explicit_OR80_ROM",
+          "tag": null,
+          "source_role": "explicit_OR80_ROM"
+        },
+        {
+          "bank": 125,
+          "PC": 43966,
+          "opcode": 141,
+          "prior16": "174809808d15516818690109808da17d",
+          "kind": "explicit_OR80_ROM",
+          "tag": null,
+          "source_role": "explicit_OR80_ROM"
+        },
+        {
+          "bank": 126,
+          "PC": 41157,
+          "opcode": 141,
+          "prior16": "09addf73f004a9c4d003bdc3808da17d",
+          "kind": "source_typed_variable",
+          "tag": null,
+          "source_role": "Fixed map helper A input: immediate typed tag, saved typed bank, or ROM roster table"
+        },
+        {
+          "bank": 126,
+          "PC": 42439,
+          "opcode": 141,
+          "prior16": "8520e4e0d010ade106f00ba9c48da17d",
+          "kind": "literal",
+          "tag": 196,
+          "source_role": "literal"
+        },
+        {
+          "bank": 126,
+          "PC": 45414,
+          "opcode": 141,
+          "prior16": "a939a00e60ad450148a9a68da17da9a6",
+          "kind": "literal",
+          "tag": 166,
+          "source_role": "literal"
+        },
+        {
+          "bank": 126,
+          "PC": 45434,
+          "opcode": 141,
+          "prior16": "e8dfad0260c909d00da9a28da17da9a2",
+          "kind": "literal",
+          "tag": 162,
+          "source_role": "literal"
+        },
+        {
+          "bank": 126,
+          "PC": 49144,
+          "opcode": 141,
+          "prior16": "8d6d01a9f6205a012860eaeaeaeaa9dd",
+          "kind": "literal",
+          "tag": 221,
+          "source_role": "literal"
+        },
+        {
+          "bank": 127,
+          "PC": 41113,
+          "opcode": 141,
+          "prior16": "808d4501a9818d1551a98c8da17da98c",
+          "kind": "literal",
+          "tag": 140,
+          "source_role": "literal"
+        },
+        {
+          "bank": 127,
+          "PC": 41991,
+          "opcode": 141,
+          "prior16": "8d7407205df0ad45018d1551688da17d",
+          "kind": "live_CPU_stack_restore",
+          "tag": null,
+          "source_role": "live_CPU_stack_restore"
+        },
+        {
+          "bank": 127,
+          "PC": 43005,
+          "opcode": 141,
+          "prior16": "a1d00aa98dd006a9e2d002a98c8da17d",
+          "kind": "literal",
+          "tag": 140,
+          "source_role": "literal"
+        },
+        {
+          "bank": 127,
+          "PC": 43925,
+          "opcode": 141,
+          "prior16": "48ad026038e903aa20e08009808da17d",
+          "kind": "explicit_OR80_ROM",
+          "tag": null,
+          "source_role": "explicit_OR80_ROM"
+        },
+        {
+          "bank": 127,
+          "PC": 43966,
+          "opcode": 141,
+          "prior16": "174809808d15516818690109808da17d",
+          "kind": "explicit_OR80_ROM",
+          "tag": null,
+          "source_role": "explicit_OR80_ROM"
+        }
+      ],
+      "counts": {
+        "literal": 202,
+        "live_CPU_stack_restore": 81,
+        "explicit_OR80_ROM": 15,
+        "source_typed_variable": 12
+      },
+      "address_convention": "PC is A-normalized physicalbank offset for raw census; this does not assert execution inA. Source role determines actualA/C/E entry."
+    }
+  ],
+  "fixed_helper_calls": {
+    "passed": true,
+    "near_80C2_80C5_calls": [
+      {
+        "bank": 8,
+        "normalized_PC": 49147,
+        "target": 32962,
+        "prior14": "6c01a9bf8d6d01a985205a01aa68",
+        "tag": null,
+        "provenance": "live_stack_restore"
+      },
+      {
+        "bank": 20,
+        "normalized_PC": 48609,
+        "target": 32962,
+        "prior14": "8d6c01a9a08d6d01a903205a0168",
+        "tag": null,
+        "provenance": "live_stack_restore"
+      },
+      {
+        "bank": 29,
+        "normalized_PC": 46058,
+        "target": 32962,
+        "prior14": "ad6c01f019adfa01c983d012a902",
+        "tag": 2,
+        "provenance": "immediate"
+      },
+      {
+        "bank": 63,
+        "normalized_PC": 46643,
+        "target": 32965,
+        "prior14": "b668aa280848a9dd48a99348a9d2",
+        "tag": 210,
+        "provenance": "immediate"
+      },
+      {
+        "bank": 65,
+        "normalized_PC": 42675,
+        "target": 32962,
+        "prior14": "ca10f92000ae9023ada17d48a902",
+        "tag": 2,
+        "provenance": "immediate"
+      },
+      {
+        "bank": 65,
+        "normalized_PC": 42699,
+        "target": 32962,
+        "prior14": "8d6c01a9c38d6d01a901205a0168",
+        "tag": null,
+        "provenance": "live_stack_restore"
+      },
+      {
+        "bank": 65,
+        "normalized_PC": 43117,
+        "target": 32962,
+        "prior14": "8810f5a9008de0dfcae001d0e368",
+        "tag": null,
+        "provenance": "live_stack_restore"
+      },
+      {
+        "bank": 65,
+        "normalized_PC": 43266,
+        "target": 32962,
+        "prior14": "a08d6d01a9be205a0120f1a9a902",
+        "tag": 2,
+        "provenance": "immediate"
+      },
+      {
+        "bank": 65,
+        "normalized_PC": 43341,
+        "target": 32962,
+        "prior14": "8504a902d0080a0a09c08504a903",
+        "tag": 3,
+        "provenance": "immediate"
+      },
+      {
+        "bank": 65,
+        "normalized_PC": 43426,
+        "target": 32962,
+        "prior14": "dfcad0f7aea17dcae001d0e7a903",
+        "tag": 3,
+        "provenance": "immediate"
+      },
+      {
+        "bank": 65,
+        "normalized_PC": 43436,
+        "target": 32962,
+        "prior14": "d0e7a90320c280a9a78de0dfa902",
+        "tag": 2,
+        "provenance": "immediate"
+      },
+      {
+        "bank": 65,
+        "normalized_PC": 43475,
+        "target": 32962,
+        "prior14": "babd130129fe9d1301688d460168",
+        "tag": null,
+        "provenance": "live_stack_restore"
+      },
+      {
+        "bank": 65,
+        "normalized_PC": 44876,
+        "target": 32962,
+        "prior14": "d00a8810eecae001d0e1b0011868",
+        "tag": null,
+        "provenance": "live_stack_restore"
+      },
+      {
+        "bank": 66,
+        "normalized_PC": 41264,
+        "target": 32962,
+        "prior14": "68f002a210202ea12040a260a9de",
+        "tag": 222,
+        "provenance": "immediate"
+      },
+      {
+        "bank": 66,
+        "normalized_PC": 41306,
+        "target": 32962,
+        "prior14": "bdf8d18d066bbd13d28d076ba9c1",
+        "tag": 193,
+        "provenance": "immediate"
+      },
+      {
+        "bank": 70,
+        "normalized_PC": 43096,
+        "target": 32965,
+        "prior14": "a94b484c56c8a9cb48a9fb48a9f4",
+        "tag": 244,
+        "provenance": "immediate"
+      },
+      {
+        "bank": 82,
+        "normalized_PC": 48823,
+        "target": 32965,
+        "prior14": "01688da17da9f048a9cd48ada17d",
+        "tag": null,
+        "provenance": "typed_shadow_restore"
+      },
+      {
+        "bank": 82,
+        "normalized_PC": 48839,
+        "target": 32965,
+        "prior14": "80688da17da9b448a94748ada17d",
+        "tag": null,
+        "provenance": "typed_shadow_restore"
+      },
+      {
+        "bank": 84,
+        "normalized_PC": 46184,
+        "target": 32962,
+        "prior14": "01a9a08d6d01a50fc908d029a902",
+        "tag": 2,
+        "provenance": "immediate"
+      },
+      {
+        "bank": 84,
+        "normalized_PC": 46213,
+        "target": 32962,
+        "prior14": "d016ade1dfc929d00fada17d4901",
+        "tag": null,
+        "provenance": "Entry maps raw2 first; paired code view is CurrentC XOR1, hence2/3."
+      },
+      {
+        "bank": 84,
+        "normalized_PC": 46247,
+        "target": 32962,
+        "prior14": "b08d6d01a9c18d620128205d0168",
+        "tag": null,
+        "provenance": "live_stack_restore"
+      },
+      {
+        "bank": 84,
+        "normalized_PC": 46255,
+        "target": 32962,
+        "prior14": "0128205d016820c280ad79016068",
+        "tag": null,
+        "provenance": "live_stack_restore"
+      },
+      {
+        "bank": 84,
+        "normalized_PC": 46260,
+        "target": 32962,
+        "prior14": "6820c280ad790160684cc280a902",
+        "tag": 2,
+        "provenance": "immediate"
+      },
+      {
+        "bank": 85,
+        "normalized_PC": 45195,
+        "target": 32962,
+        "prior14": "b034a90060a9038da17d4caab068",
+        "tag": null,
+        "provenance": "live_stack_restore"
+      },
+      {
+        "bank": 86,
+        "normalized_PC": 41851,
+        "target": 32962,
+        "prior14": "5a01b0034c54a428ada17d48a902",
+        "tag": 2,
+        "provenance": "immediate"
+      },
+      {
+        "bank": 93,
+        "normalized_PC": 49011,
+        "target": 32965,
+        "prior14": "05208d052028a9cd48a92748a9f4",
+        "tag": 244,
+        "provenance": "immediate"
+      },
+      {
+        "bank": 94,
+        "normalized_PC": 45724,
+        "target": 32962,
+        "prior14": "73691f2940f03dada17d48a2038a",
+        "tag": null,
+        "provenance": "LDX3/TXA immediately before common map helper."
+      },
+      {
+        "bank": 94,
+        "normalized_PC": 45763,
+        "target": 32962,
+        "prior14": "a2b38e6d01a9038d6c01205a0168",
+        "tag": null,
+        "provenance": "live_stack_restore"
+      },
+      {
+        "bank": 95,
+        "normalized_PC": 47014,
+        "target": 32962,
+        "prior14": "7d8d7c5c6008203daf900628a9de",
+        "tag": 222,
+        "provenance": "immediate"
+      },
+      {
+        "bank": 95,
+        "normalized_PC": 47057,
+        "target": 32962,
+        "prior14": "02d00baddd73f004a9c1d002a9a1",
+        "tag": 161,
+        "provenance": "immediate"
+      },
+      {
+        "bank": 96,
+        "normalized_PC": 41538,
+        "target": 32962,
+        "prior14": "bd67a2aa1002a2034c76a2a00398",
+        "tag": null,
+        "provenance": "LDY3/TYA immediately before common map helper."
+      },
+      {
+        "bank": 96,
+        "normalized_PC": 41565,
+        "target": 32962,
+        "prior14": "d0f0adcfcec98ad0034ccfcea9e1",
+        "tag": 225,
+        "provenance": "immediate"
+      },
+      {
+        "bank": 96,
+        "normalized_PC": 41592,
+        "target": 32962,
+        "prior14": "01200ea0a2002076a24cbea1a9e1",
+        "tag": 225,
+        "provenance": "immediate"
+      },
+      {
+        "bank": 96,
+        "normalized_PC": 48365,
+        "target": 32965,
+        "prior14": "a7d00ea9de48a92d48a9038da17d",
+        "tag": null,
+        "provenance": "LDA3/STA7DA1 followed by direct hardware-only map tail80C5."
+      },
+      {
+        "bank": 96,
+        "normalized_PC": 48376,
+        "target": 32965,
+        "prior14": "8da17d4cc580a9de48a99e48a9e0",
+        "tag": 224,
+        "provenance": "immediate"
+      },
+      {
+        "bank": 96,
+        "normalized_PC": 48860,
+        "target": 32965,
+        "prior14": "de384ca5dea98048a94248ada17d",
+        "tag": null,
+        "provenance": "typed_shadow_restore"
+      },
+      {
+        "bank": 98,
+        "normalized_PC": 43297,
+        "target": 32962,
+        "prior14": "645cae145cca30034c03a860a9e1",
+        "tag": 225,
+        "provenance": "immediate"
+      },
+      {
+        "bank": 116,
+        "normalized_PC": 40971,
+        "target": 32965,
+        "prior14": "208280a9c948a9c148a9f5",
+        "tag": 245,
+        "provenance": "immediate"
+      },
+      {
+        "bank": 117,
+        "normalized_PC": 43468,
+        "target": 32965,
+        "prior14": "c3c4c4c40848a9c848a91548a9c6",
+        "tag": 198,
+        "provenance": "immediate"
+      },
+      {
+        "bank": 119,
+        "normalized_PC": 48672,
+        "target": 32962,
+        "prior14": "0e0f0d8d6071ada17d8d5f71a9fd",
+        "tag": 253,
+        "provenance": "immediate"
+      },
+      {
+        "bank": 119,
+        "normalized_PC": 48681,
+        "target": 32962,
+        "prior14": "8d5f71a9fd20c28020f7daad5f71",
+        "tag": null,
+        "provenance": "715F is saved CurrentC from the same live DMC reset bracket."
+      },
+      {
+        "bank": 120,
+        "normalized_PC": 48672,
+        "target": 32962,
+        "prior14": "0e0f0d8d6071ada17d8d5f71a9fd",
+        "tag": 253,
+        "provenance": "immediate"
+      },
+      {
+        "bank": 120,
+        "normalized_PC": 48681,
+        "target": 32962,
+        "prior14": "8d5f71a9fd20c28020f7daad5f71",
+        "tag": null,
+        "provenance": "715F is saved CurrentC from the same live DMC reset bracket."
+      },
+      {
+        "bank": 125,
+        "normalized_PC": 48672,
+        "target": 32962,
+        "prior14": "0e0f0d8d6071ada17d8d5f71a9fd",
+        "tag": 253,
+        "provenance": "immediate"
+      },
+      {
+        "bank": 125,
+        "normalized_PC": 48681,
+        "target": 32962,
+        "prior14": "8d5f71a9fd20c28020f7daad5f71",
+        "tag": null,
+        "provenance": "715F is saved CurrentC from the same live DMC reset bracket."
+      },
+      {
+        "bank": 127,
+        "normalized_PC": 48672,
+        "target": 32962,
+        "prior14": "0e0f0d8d6071ada17d8d5f71a9fd",
+        "tag": 253,
+        "provenance": "immediate"
+      },
+      {
+        "bank": 127,
+        "normalized_PC": 48681,
+        "target": 32962,
+        "prior14": "8d5f71a9fd20c28020f7daad5f71",
+        "tag": null,
+        "provenance": "715F is saved CurrentC from the same live DMC reset bracket."
+      }
+    ],
+    "hardware_C_map_helper": {
+      "physical_bank": 126,
+      "PC": 32962,
+      "bytes": "8da17d8d165160",
+      "SHA256": "3c1376b86bd347e080c7612290130784a8cc5fe2ac5b17298b2339429bf2d509"
+    },
+    "current_33B_SFC_template": {
+      "file": 8208,
+      "bytes": "8d6201ad450148a9428d45018d1551a94220defa8d7901688d45018d1551a94260",
+      "SHA256": "c22c9c8d9efbb1836af4549d0601292c8150da3b3609c83d8192e2b0bb51fd4c"
+    },
+    "initialization": {
+      "StackClear": 311,
+      "CurrentBank": 325,
+      "CurrentBankC": 32161,
+      "memory_clear": "Ordinary InitializeMemory preserves CurrentBank because it is above StackClear; CurrentC is SRAM outside its native0000..07FF clear. Cold MapperInit occurs after the initial native clear and before initialized Audio APIs."
+    }
+  },
+  "indexed_mapper_lookalikes": {
+    "passed": true,
+    "conservative_STA_indexed_candidates": [
+      [
+        1,
+        46400,
+        153,
+        20597
+      ],
+      [
+        43,
+        43418,
+        153,
+        20730
+      ],
+      [
+        44,
+        42701,
+        153,
+        20730
+      ],
+      [
+        49,
+        41463,
+        153,
+        20744
+      ],
+      [
+        49,
+        42659,
+        157,
+        20539
+      ],
+      [
+        56,
+        42834,
+        157,
+        20599
+      ],
+      [
+        101,
+        42222,
+        157,
+        20671
+      ],
+      [
+        102,
+        46641,
+        157,
+        20560
+      ],
+      [
+        107,
+        45875,
+        157,
+        20573
+      ]
+    ],
+    "immutable_multiplier_table": {
+      "bank": 1,
+      "PC": 46348,
+      "bytes": 256,
+      "SHA256": "48ab95d113ac5538c8d21daebf22b4cc8be008b8913a2a9cff8445fb1b6686cf"
+    },
+    "immutable_music_assets": [
+      {
+        "path": "audio/expanded/playlist-04.bin",
+        "SHA256": "cd1b48cffb8744a341d443af449608cdf44c1cb4902e2b5122e4af84bc8e0263"
+      },
+      {
+        "path": "audio/expanded/playlist-05.bin",
+        "SHA256": "ac67da831ba342c380c0c285df7bdc5c46c87542d448093a39ff768379a924e5"
+      },
+      {
+        "path": "audio/expanded/playlist-0a.bin",
+        "SHA256": "5e41a76258fc7136ecab83d004a2dd24693f5df075e14f87920f51269e276e3e"
+      },
+      {
+        "path": "audio/expanded/playlist-11.bin",
+        "SHA256": "dbe84d5bde0f82bd71186bb24c32b34a8cb1af8b42cf9ad1976064ad81d9103e"
+      },
+      {
+        "path": "audio/full-roster/full-01.bin",
+        "SHA256": "8ae432c35a6e192beb53441960d2fcec7c76f3e107f51ada6dd0effa1fa7ec47"
+      },
+      {
+        "path": "audio/full-roster/full-02.bin",
+        "SHA256": "2a737e6e65489541cf787ef2c92e5092bbaf071c8d79142cd4094ac4d5049298"
+      },
+      {
+        "path": "audio/full-roster/full-07.bin",
+        "SHA256": "f293790a3052708305cb4b54b48ff06cb092c7af3865a1a431e37c31e8609a87"
+      }
+    ],
+    "indirect_contract": "Existing initialized native copy/PPU/ART/audio and private actor pointers address their declared nativeRAM/SRAM/ROM/PPU domains. They are not an API for synthesizing mapper-register destinations; imported mapper operations use translated typed publishers above. Arbitrary destination-pointer injection is excluded."
+  },
+  "current_private_source_publishers": {
+    "passed": true,
+    "raw_CHR_source_mapper_candidates": [
+      {
+        "CHR_offset": 342745,
+        "port": 20757,
+        "prior16": "a7d0034cd4daa22b4c82b0a9038d4501",
+        "kind": "literal",
+        "tag": 3
+      },
+      {
+        "CHR_offset": 342843,
+        "port": 20757,
+        "prior16": "bd0f01aa28ad6a016c6c01a9d58d4501",
+        "kind": "literal",
+        "tag": 213
+      },
+      {
+        "CHR_offset": 380388,
+        "port": 20758,
+        "prior16": "dfd0dd8810f238a90220e1b9608da17d",
+        "kind": "Private common C-map tail: source calls raw2/3 or restore live saved C, not a raw arbitrary-A API.",
+        "tag": null
+      },
+      {
+        "CHR_offset": 412544,
+        "port": 20758,
+        "prior16": "20dc9538601860ada17d48a9838da17d",
+        "kind": "literal",
+        "tag": 131
+      },
+      {
+        "CHR_offset": 412575,
+        "port": 20758,
+        "prior16": "bd97db99b704bd97dd99b804688da17d",
+        "kind": "live_saved_bank_restore",
+        "tag": null
+      },
+      {
+        "CHR_offset": 514845,
+        "port": 20758,
+        "prior16": "f88d00028d0402ada17d48a9028da17d",
+        "kind": "literal",
+        "tag": 2
+      },
+      {
+        "CHR_offset": 515017,
+        "port": 20758,
+        "prior16": "6c01a9a58d6d01a984205a01688da17d",
+        "kind": "live_saved_bank_restore",
+        "tag": null
+      },
+      {
+        "CHR_offset": 660460,
+        "port": 20758,
+        "prior16": "f2bf8da8bf201ba020e1a2a9038da17d",
+        "kind": "literal",
+        "tag": 3
+      },
+      {
+        "CHR_offset": 673331,
+        "port": 20757,
+        "prior16": "ff411e3d1aff411e3e1affa9018d4501",
+        "kind": "literal",
+        "tag": 1
+      },
+      {
+        "CHR_offset": 673475,
+        "port": 20757,
+        "prior16": "adfcbf8d790178babd05018d4501a9bf",
+        "kind": "literal",
+        "tag": 191
+      },
+      {
+        "CHR_offset": 850844,
+        "port": 20758,
+        "prior16": "a0c568aa682860ada17d48a9028da17d",
+        "kind": "literal",
+        "tag": 2
+      },
+      {
+        "CHR_offset": 850870,
+        "port": 20758,
+        "prior16": "6c01a9d48d6d01a903205a01688da17d",
+        "kind": "live_saved_bank_restore",
+        "tag": null
+      },
+      {
+        "CHR_offset": 909804,
+        "port": 20758,
+        "prior16": "5da50348a50448ada17d48a9028da17d",
+        "kind": "literal",
+        "tag": 2
+      },
+      {
+        "CHR_offset": 909830,
+        "port": 20758,
+        "prior16": "282018b28dc75d08688dc85d688da17d",
+        "kind": "live_saved_bank_restore",
+        "tag": null
+      },
+      {
+        "CHR_offset": 915448,
+        "port": 20758,
+        "prior16": "a320aebcade106f00320ffb5688da17d",
+        "kind": "live_saved_bank_restore",
+        "tag": null
+      },
+      {
+        "CHR_offset": 919500,
+        "port": 20758,
+        "prior16": "18690caae02490ee60a9dd8da17da9dd",
+        "kind": "literal",
+        "tag": 221
+      },
+      {
+        "CHR_offset": 945355,
+        "port": 20758,
+        "prior16": "06a98a8d066ba9d18d076ba9038da17d",
+        "kind": "literal",
+        "tag": 3
+      },
+      {
+        "CHR_offset": 945431,
+        "port": 20758,
+        "prior16": "48a50948a50a48ada17d48a9038da17d",
+        "kind": "literal",
+        "tag": 3
+      },
+      {
+        "CHR_offset": 945512,
+        "port": 20758,
+        "prior16": "6c01a9a58d6d01a984205a01688da17d",
+        "kind": "live_saved_bank_restore",
+        "tag": null
+      },
+      {
+        "CHR_offset": 950505,
+        "port": 20758,
+        "prior16": "c3a9408d066ba9de8d076ba9038da17d",
+        "kind": "literal",
+        "tag": 3
+      },
+      {
+        "CHR_offset": 968221,
+        "port": 20757,
+        "prior16": "c208688df0c2ad450148adeec28d4501",
+        "kind": "CF TargetBankC2EE is published by the dominating checked service resolver as raw3 or ROM88.",
+        "tag": null
+      },
+      {
+        "CHR_offset": 968247,
+        "port": 20757,
+        "prior16": "282043ca8defc208688df0c2688d4501",
+        "kind": "live_saved_bank_restore",
+        "tag": null
+      },
+      {
+        "CHR_offset": 1044233,
+        "port": 20757,
+        "prior16": "850aad56c88505ad450148a9898d4501",
+        "kind": "literal",
+        "tag": 137
+      },
+      {
+        "CHR_offset": 1044246,
+        "port": 20757,
+        "prior16": "8d45018d1551ad55c82097be688d4501",
+        "kind": "live_saved_bank_restore",
+        "tag": null
+      }
+    ],
+    "mode_6000_8000_mapper_writes_in_CHR": 0,
+    "CF_target_bank_producer": {
+      "CHR_offset": 973566,
+      "bytes": "a003e008d002a0888ceec260",
+      "possible_tags": [
+        3,
+        136
+      ]
+    },
+    "decoded_Prince_roles": "Separately checked: no direct mode/5113/5114/5115/5116 writers in any of the four decoded current roles.",
+    "source_payload_contract": "Authenticated current loaders map private work/code banks1/2/3. Loaded code inherits its canonical source-call bank/frame inputs; internal naked map helpers are not public arbitrary-bank APIs."
+  },
+  "dynamic_typed_provenance": {
+    "passed": true,
+    "guards": [
+      {
+        "physical_bank": 85,
+        "PC": 45186,
+        "bytes": "a9038da17d4caab0",
+        "SHA256": "ab76670705fbf590de0f5f6138cc20a1d22ca73ebcf171217220f474bde302e7"
+      },
+      {
+        "physical_bank": 85,
+        "PC": 45210,
+        "bytes": "e0289021e029adffc8900eadf0c3b0098d16514cf0b8",
+        "SHA256": "c3171d3accd6aedf27f7154566e7a06f7ec19a199ed9ba41d4611906dfe0748e"
+      },
+      {
+        "physical_bank": 85,
+        "PC": 46643,
+        "bytes": "a6058a4a4a4a49038da17d8d1651",
+        "SHA256": "0887dc1bcdd1bab1b939d4cd27a7af18c444e6bcb41ecaa10dcca76b100a2e8a"
+      },
+      {
+        "physical_bank": 85,
+        "PC": 46666,
+        "bytes": "a9008503",
+        "SHA256": "3115db529d396d70e87d4fd7be37185880a5bcda0647418aa6444a814a6eca96"
+      },
+      {
+        "physical_bank": 78,
+        "PC": 44691,
+        "bytes": "a90085058503a9018506a5068d45018d1551",
+        "SHA256": "a58f9bd39ee695118d2425e2d1ae9bdd05a37c35a788323af65ac33c56e3f081"
+      },
+      {
+        "physical_bank": 82,
+        "PC": 48255,
+        "bytes": "a9008dce5da9018dcf5dadcf5d8d45018d1551",
+        "SHA256": "142c932d052dfa25d200fc1c468f983a1d4caeb09d2f74d9771536954c0819da"
+      },
+      {
+        "physical_bank": 96,
+        "PC": 48427,
+        "bytes": "a90085038505a9018506a5068d45018d1551",
+        "SHA256": "23aeb6690fc0aaa14d59175a6f1305e67cce9dfaa83cec989622026c738afa13"
+      },
+      {
+        "physical_bank": 5,
+        "PC": 49124,
+        "bytes": "a2038ea17d8e1651ade0dfc9aad008cae001d0ee",
+        "SHA256": "3416411c1c650297a32ac4aafc521274f4e2f13ea10a7edccfd7f5ca4e2bd552"
+      },
+      {
+        "physical_bank": 63,
+        "PC": 44658,
+        "bytes": "aca17da9d08da17d8d16512025cd8ca17d8c1651",
+        "SHA256": "73fe84db133eb7665b1593c8dbe5fbe014490c4ff991d81daee88139cd972adf"
+      },
+      {
+        "physical_bank": 65,
+        "PC": 44106,
+        "bytes": "aea17da9028da17d8d1651ad00c88ea17d8e1651",
+        "SHA256": "d78742ef8330d8a8fdd93624f9634e37433985c3cefe4677d35976462413f702"
+      },
+      {
+        "physical_bank": 74,
+        "PC": 47856,
+        "bytes": "ada17d8d806fa9f58da17d8d165120ebb92080b12064baad806f8da17d8d1651",
+        "SHA256": "3a9876c46786a6e87d687c9c33b7fd45ee9c3c8ee383fbb1e1f622a6965585f2"
+      },
+      {
+        "physical_bank": 96,
+        "PC": 49062,
+        "bytes": "a9c18da17d8d1651ade85f2907aa",
+        "SHA256": "17b2f9962c69fa295e8d3d04510ab851e7889c54697571ecd235f700902e3d27"
+      }
+    ],
+    "tables": [
+      {
+        "bank": 60,
+        "PC": 41255,
+        "bytes": "88a4",
+        "role": "SpecialWeapons two target rows"
+      },
+      {
+        "bank": 70,
+        "PC": 43856,
+        "bytes": "0101019801010101010101fc010101c601c6ccc6010101fc0101c60101010101cf010101",
+        "role": "QwService CPY36 bound"
+      },
+      {
+        "bank": 78,
+        "PC": 47776,
+        "bytes": "ddcfddcfddcf",
+        "role": "Rl service six rows"
+      },
+      {
+        "bank": 86,
+        "PC": 42879,
+        "bytes": "ddd1d7d5c1d4",
+        "role": "Mini/legacy source selected row0..5"
+      },
+      {
+        "bank": 93,
+        "PC": 42816,
+        "bytes": "d9d6da",
+        "role": "Lm UI source three rows"
+      },
+      {
+        "physical_ROM_bank": 65,
+        "CPU": 56228,
+        "bytes": "c1c7c7c7c7c1",
+        "role": "WWF initialized six role ART tags"
+      },
+      {
+        "name": "DwResidentGraphicsBanks",
+        "bytes": "9fa0a1a2a3a4a1c9d0dee1dbccd8c6c6ddde",
+        "start": 1032409
+      }
+    ],
+    "loop_provenance": [
+      "A-bank R6 starts1; completed page-group copies advance to2/3 and stop before4.",
+      "The C-bank header reset loops start3, decrement and test1 before repeating: maps3,2 only.",
+      "D5 source R5 copy loop0..15 uses (R5>>3)^3, hence C tag3/2.",
+      "X/Y/live-frame/SRAM bank restores inherit the previously admitted typed bank, not an arbitrary caller byte."
+    ],
+    "saved_bank_contract": "CurrentBank/CurrentBankC and their live saved copies begin at ROM boot values and are only replaced by these typed publications. ISR and foreground restore their own saved view. A corrupted saved bank or forged raw bank-helper input is outside the original initialized ABI."
+  },
+  "callable_and_RDA_domains": {
+    "passed": true,
+    "domains": [
+      {
+        "domain": "native_PRG",
+        "bytes": 1048576,
+        "SHA256": "37ba8f7c240424f9fe3b87429356d6993bfb16b5d94de7fc9ef630192140262b",
+        "literal_RAM0_SFC_or_map_entries": []
+      },
+      {
+        "domain": "CHR_source",
+        "bytes": 1048576,
+        "SHA256": "c1daa7e2b34ee23cf011c4682a005549772e9dafacd66ec64da7fe6232f8b957",
+        "literal_RAM0_SFC_or_map_entries": []
+      },
+      {
+        "domain": "decoded_Prince_role0",
+        "bytes": 8159,
+        "SHA256": "82cdbd9b7da92e75726505ce5eee8a6a14ebbfae62e44c26e2a2bf7afe2ac502",
+        "literal_RAM0_SFC_or_map_entries": []
+      },
+      {
+        "domain": "decoded_Prince_role1",
+        "bytes": 6112,
+        "SHA256": "f111e2298140ff97ccff23659759d6a8db610a2619fc86dbb098298291634d29",
+        "literal_RAM0_SFC_or_map_entries": []
+      },
+      {
+        "domain": "decoded_Prince_role2",
+        "bytes": 1607,
+        "SHA256": "41fb06488732d906be4d526bdb2f14c09348b125947bd7b6bcf6f4406547b3c1",
+        "literal_RAM0_SFC_or_map_entries": []
+      },
+      {
+        "domain": "decoded_Prince_role3",
+        "bytes": 4054,
+        "SHA256": "436023c5b58c2d7c078b26f79340f52bae9222f81409eeba5f20fbdec7bee699",
+        "literal_RAM0_SFC_or_map_entries": []
+      }
+    ],
+    "public144": [
+      [
+        0,
+        0,
+        224,
+        42273
+      ],
+      [
+        1,
+        1,
+        206,
+        47269
+      ],
+      [
+        2,
+        2,
+        206,
+        47410
+      ],
+      [
+        3,
+        0,
+        224,
+        42335
+      ],
+      [
+        4,
+        0,
+        224,
+        42366
+      ],
+      [
+        5,
+        0,
+        224,
+        42443
+      ],
+      [
+        6,
+        0,
+        224,
+        42474
+      ],
+      [
+        7,
+        3,
+        224,
+        42756
+      ],
+      [
+        8,
+        0,
+        224,
+        42412
+      ],
+      [
+        9,
+        4,
+        224,
+        43063
+      ],
+      [
+        10,
+        3,
+        224,
+        42950
+      ],
+      [
+        11,
+        3,
+        224,
+        42851
+      ],
+      [
+        12,
+        1,
+        206,
+        47175
+      ],
+      [
+        13,
+        1,
+        206,
+        47222
+      ],
+      [
+        14,
+        5,
+        218,
+        44665
+      ],
+      [
+        15,
+        6,
+        190,
+        46873
+      ],
+      [
+        16,
+        7,
+        252,
+        41955
+      ],
+      [
+        17,
+        6,
+        190,
+        46870
+      ],
+      [
+        18,
+        7,
+        252,
+        41977
+      ],
+      [
+        19,
+        8,
+        224,
+        42735
+      ],
+      [
+        20,
+        8,
+        224,
+        42505
+      ],
+      [
+        21,
+        8,
+        224,
+        42597
+      ],
+      [
+        22,
+        8,
+        224,
+        42551
+      ],
+      [
+        23,
+        8,
+        224,
+        42643
+      ],
+      [
+        24,
+        3,
+        224,
+        42787
+      ],
+      [
+        25,
+        9,
+        191,
+        42117
+      ],
+      [
+        26,
+        10,
+        190,
+        47780
+      ],
+      [
+        27,
+        11,
+        214,
+        41227
+      ],
+      [
+        28,
+        12,
+        199,
+        42598
+      ],
+      [
+        29,
+        13,
+        205,
+        43663
+      ],
+      [
+        30,
+        4,
+        224,
+        43234
+      ],
+      [
+        31,
+        14,
+        252,
+        42160
+      ],
+      [
+        32,
+        15,
+        200,
+        44911
+      ],
+      [
+        33,
+        16,
+        138,
+        45721
+      ],
+      [
+        34,
+        2,
+        206,
+        47363
+      ],
+      [
+        35,
+        17,
+        194,
+        47579
+      ],
+      [
+        36,
+        18,
+        164,
+        47859
+      ],
+      [
+        37,
+        19,
+        164,
+        48564
+      ],
+      [
+        38,
+        19,
+        164,
+        48577
+      ],
+      [
+        39,
+        19,
+        164,
+        48596
+      ],
+      [
+        40,
+        20,
+        193,
+        48521
+      ],
+      [
+        41,
+        21,
+        164,
+        48672
+      ],
+      [
+        42,
+        21,
+        164,
+        48664
+      ],
+      [
+        43,
+        21,
+        164,
+        48717
+      ],
+      [
+        44,
+        21,
+        164,
+        48737
+      ],
+      [
+        45,
+        21,
+        164,
+        48755
+      ],
+      [
+        46,
+        22,
+        193,
+        48235
+      ],
+      [
+        47,
+        21,
+        164,
+        48648
+      ],
+      [
+        48,
+        20,
+        193,
+        48395
+      ],
+      [
+        49,
+        20,
+        193,
+        48484
+      ],
+      [
+        50,
+        22,
+        193,
+        48358
+      ],
+      [
+        51,
+        19,
+        164,
+        48485
+      ],
+      [
+        52,
+        20,
+        193,
+        48487
+      ],
+      [
+        53,
+        6,
+        190,
+        46870
+      ],
+      [
+        54,
+        19,
+        164,
+        48520
+      ],
+      [
+        55,
+        19,
+        164,
+        48625
+      ],
+      [
+        56,
+        23,
+        207,
+        47821
+      ],
+      [
+        57,
+        7,
+        252,
+        41869
+      ],
+      [
+        58,
+        7,
+        252,
+        41869
+      ],
+      [
+        59,
+        7,
+        252,
+        41888
+      ],
+      [
+        60,
+        21,
+        164,
+        48812
+      ],
+      [
+        61,
+        18,
+        164,
+        47828
+      ],
+      [
+        62,
+        19,
+        164,
+        48609
+      ],
+      [
+        63,
+        11,
+        214,
+        41227
+      ],
+      [
+        64,
+        12,
+        199,
+        42598
+      ],
+      [
+        65,
+        21,
+        164,
+        48769
+      ],
+      [
+        66,
+        21,
+        164,
+        48783
+      ],
+      [
+        67,
+        14,
+        252,
+        42160
+      ],
+      [
+        68,
+        23,
+        207,
+        47847
+      ],
+      [
+        69,
+        24,
+        164,
+        48900
+      ],
+      [
+        70,
+        20,
+        193,
+        48521
+      ],
+      [
+        71,
+        25,
+        193,
+        48873
+      ],
+      [
+        72,
+        0,
+        224,
+        42273
+      ],
+      [
+        73,
+        26,
+        214,
+        48241
+      ],
+      [
+        74,
+        26,
+        214,
+        48216
+      ],
+      [
+        75,
+        27,
+        214,
+        48874
+      ],
+      [
+        76,
+        28,
+        154,
+        45376
+      ],
+      [
+        77,
+        26,
+        214,
+        48254
+      ],
+      [
+        78,
+        26,
+        214,
+        48250
+      ],
+      [
+        79,
+        26,
+        214,
+        48261
+      ],
+      [
+        80,
+        0,
+        224,
+        42412
+      ],
+      [
+        81,
+        29,
+        214,
+        47420
+      ],
+      [
+        82,
+        3,
+        224,
+        42950
+      ],
+      [
+        83,
+        26,
+        214,
+        48272
+      ],
+      [
+        84,
+        1,
+        206,
+        47175
+      ],
+      [
+        85,
+        1,
+        206,
+        47222
+      ],
+      [
+        86,
+        5,
+        218,
+        44665
+      ],
+      [
+        87,
+        30,
+        214,
+        48938
+      ],
+      [
+        88,
+        31,
+        194,
+        46787
+      ],
+      [
+        89,
+        6,
+        190,
+        46870
+      ],
+      [
+        90,
+        30,
+        214,
+        49093
+      ],
+      [
+        91,
+        30,
+        214,
+        48904
+      ],
+      [
+        92,
+        26,
+        214,
+        48324
+      ],
+      [
+        93,
+        26,
+        214,
+        48377
+      ],
+      [
+        94,
+        32,
+        214,
+        48410
+      ],
+      [
+        95,
+        32,
+        214,
+        48443
+      ],
+      [
+        96,
+        32,
+        214,
+        48488
+      ],
+      [
+        97,
+        9,
+        191,
+        42117
+      ],
+      [
+        98,
+        30,
+        214,
+        49011
+      ],
+      [
+        99,
+        32,
+        214,
+        48553
+      ],
+      [
+        100,
+        12,
+        199,
+        42598
+      ],
+      [
+        101,
+        30,
+        214,
+        49144
+      ],
+      [
+        102,
+        30,
+        214,
+        49050
+      ],
+      [
+        103,
+        32,
+        214,
+        48553
+      ],
+      [
+        104,
+        15,
+        200,
+        44911
+      ],
+      [
+        105,
+        16,
+        138,
+        45721
+      ],
+      [
+        106,
+        2,
+        206,
+        47363
+      ],
+      [
+        107,
+        32,
+        214,
+        48608
+      ],
+      [
+        108,
+        33,
+        223,
+        47386
+      ],
+      [
+        109,
+        34,
+        223,
+        47900
+      ],
+      [
+        110,
+        2,
+        206,
+        47410
+      ],
+      [
+        111,
+        35,
+        223,
+        48784
+      ],
+      [
+        112,
+        36,
+        249,
+        44631
+      ],
+      [
+        113,
+        37,
+        223,
+        48382
+      ],
+      [
+        114,
+        33,
+        223,
+        47465
+      ],
+      [
+        115,
+        38,
+        223,
+        47702
+      ],
+      [
+        116,
+        38,
+        223,
+        47758
+      ],
+      [
+        117,
+        33,
+        223,
+        47417
+      ],
+      [
+        118,
+        3,
+        224,
+        42950
+      ],
+      [
+        119,
+        38,
+        223,
+        47645
+      ],
+      [
+        120,
+        1,
+        206,
+        47175
+      ],
+      [
+        121,
+        1,
+        206,
+        47222
+      ],
+      [
+        122,
+        5,
+        218,
+        44665
+      ],
+      [
+        123,
+        39,
+        223,
+        47249
+      ],
+      [
+        124,
+        40,
+        223,
+        46583
+      ],
+      [
+        125,
+        6,
+        190,
+        46870
+      ],
+      [
+        126,
+        41,
+        249,
+        48192
+      ],
+      [
+        127,
+        8,
+        224,
+        42735
+      ],
+      [
+        128,
+        37,
+        223,
+        48302
+      ],
+      [
+        129,
+        8,
+        224,
+        42597
+      ],
+      [
+        130,
+        42,
+        249,
+        46503
+      ],
+      [
+        131,
+        42,
+        249,
+        46461
+      ],
+      [
+        132,
+        42,
+        249,
+        46336
+      ],
+      [
+        133,
+        9,
+        191,
+        42117
+      ],
+      [
+        134,
+        43,
+        223,
+        46936
+      ],
+      [
+        135,
+        44,
+        249,
+        44402
+      ],
+      [
+        136,
+        12,
+        199,
+        42598
+      ],
+      [
+        137,
+        45,
+        249,
+        48022
+      ],
+      [
+        138,
+        41,
+        249,
+        48281
+      ],
+      [
+        139,
+        44,
+        249,
+        44402
+      ],
+      [
+        140,
+        15,
+        200,
+        44911
+      ],
+      [
+        141,
+        16,
+        138,
+        45721
+      ],
+      [
+        142,
+        36,
+        249,
+        44601
+      ],
+      [
+        143,
+        17,
+        194,
+        47579
+      ]
+    ],
+    "public_all_ROM": true,
+    "RDA224": [
+      [
+        "lower",
+        0,
+        162,
+        190
+      ],
+      [
+        "lower",
+        1,
+        162,
+        191
+      ],
+      [
+        "lower",
+        2,
+        84,
+        190
+      ],
+      [
+        "lower",
+        3,
+        84,
+        191
+      ],
+      [
+        "lower",
+        4,
+        209,
+        177
+      ],
+      [
+        "lower",
+        5,
+        84,
+        190
+      ],
+      [
+        "lower",
+        6,
+        160,
+        191
+      ],
+      [
+        "lower",
+        7,
+        33,
+        191
+      ],
+      [
+        "lower",
+        8,
+        194,
+        191
+      ],
+      [
+        "lower",
+        9,
+        84,
+        190
+      ],
+      [
+        "lower",
+        10,
+        163,
+        191
+      ],
+      [
+        "lower",
+        11,
+        148,
+        191
+      ],
+      [
+        "lower",
+        12,
+        213,
+        185
+      ],
+      [
+        "lower",
+        13,
+        213,
+        186
+      ],
+      [
+        "lower",
+        14,
+        213,
+        187
+      ],
+      [
+        "lower",
+        15,
+        213,
+        188
+      ],
+      [
+        "lower",
+        16,
+        213,
+        189
+      ],
+      [
+        "lower",
+        17,
+        213,
+        190
+      ],
+      [
+        "lower",
+        18,
+        213,
+        191
+      ],
+      [
+        "lower",
+        19,
+        212,
+        189
+      ],
+      [
+        "lower",
+        20,
+        208,
+        182
+      ],
+      [
+        "lower",
+        21,
+        208,
+        183
+      ],
+      [
+        "lower",
+        22,
+        208,
+        184
+      ],
+      [
+        "lower",
+        23,
+        208,
+        185
+      ],
+      [
+        "lower",
+        24,
+        84,
+        190
+      ],
+      [
+        "lower",
+        25,
+        84,
+        190
+      ],
+      [
+        "lower",
+        26,
+        84,
+        190
+      ],
+      [
+        "lower",
+        27,
+        84,
+        190
+      ],
+      [
+        "lower",
+        28,
+        84,
+        190
+      ],
+      [
+        "lower",
+        29,
+        84,
+        190
+      ],
+      [
+        "lower",
+        30,
+        84,
+        190
+      ],
+      [
+        "lower",
+        31,
+        84,
+        190
+      ],
+      [
+        "lower",
+        32,
+        208,
+        186
+      ],
+      [
+        "lower",
+        33,
+        208,
+        187
+      ],
+      [
+        "lower",
+        34,
+        208,
+        188
+      ],
+      [
+        "lower",
+        35,
+        208,
+        189
+      ],
+      [
+        "lower",
+        36,
+        208,
+        190
+      ],
+      [
+        "lower",
+        37,
+        208,
+        191
+      ],
+      [
+        "lower",
+        38,
+        206,
+        189
+      ],
+      [
+        "lower",
+        39,
+        206,
+        190
+      ],
+      [
+        "lower",
+        40,
+        206,
+        191
+      ],
+      [
+        "lower",
+        41,
+        84,
+        190
+      ],
+      [
+        "lower",
+        42,
+        199,
+        176
+      ],
+      [
+        "lower",
+        43,
+        199,
+        177
+      ],
+      [
+        "lower",
+        44,
+        199,
+        178
+      ],
+      [
+        "lower",
+        45,
+        199,
+        179
+      ],
+      [
+        "lower",
+        46,
+        199,
+        180
+      ],
+      [
+        "lower",
+        47,
+        199,
+        181
+      ],
+      [
+        "lower",
+        48,
+        199,
+        182
+      ],
+      [
+        "lower",
+        49,
+        199,
+        183
+      ],
+      [
+        "lower",
+        50,
+        199,
+        184
+      ],
+      [
+        "lower",
+        51,
+        199,
+        185
+      ],
+      [
+        "lower",
+        52,
+        199,
+        186
+      ],
+      [
+        "lower",
+        53,
+        199,
+        187
+      ],
+      [
+        "lower",
+        54,
+        199,
+        188
+      ],
+      [
+        "lower",
+        55,
+        199,
+        189
+      ],
+      [
+        "lower",
+        56,
+        199,
+        190
+      ],
+      [
+        "lower",
+        57,
+        199,
+        191
+      ],
+      [
+        "lower",
+        58,
+        244,
+        176
+      ],
+      [
+        "lower",
+        59,
+        244,
+        177
+      ],
+      [
+        "lower",
+        60,
+        244,
+        178
+      ],
+      [
+        "lower",
+        61,
+        244,
+        179
+      ],
+      [
+        "lower",
+        62,
+        84,
+        190
+      ],
+      [
+        "lower",
+        63,
+        244,
+        180
+      ],
+      [
+        "lower",
+        64,
+        244,
+        181
+      ],
+      [
+        "lower",
+        65,
+        244,
+        182
+      ],
+      [
+        "lower",
+        66,
+        244,
+        183
+      ],
+      [
+        "lower",
+        67,
+        244,
+        184
+      ],
+      [
+        "lower",
+        68,
+        244,
+        185
+      ],
+      [
+        "lower",
+        69,
+        244,
+        186
+      ],
+      [
+        "lower",
+        70,
+        244,
+        187
+      ],
+      [
+        "lower",
+        71,
+        84,
+        190
+      ],
+      [
+        "lower",
+        72,
+        84,
+        190
+      ],
+      [
+        "lower",
+        73,
+        84,
+        190
+      ],
+      [
+        "lower",
+        74,
+        84,
+        190
+      ],
+      [
+        "lower",
+        75,
+        244,
+        188
+      ],
+      [
+        "lower",
+        76,
+        244,
+        189
+      ],
+      [
+        "lower",
+        77,
+        244,
+        190
+      ],
+      [
+        "lower",
+        78,
+        244,
+        191
+      ],
+      [
+        "lower",
+        79,
+        218,
+        175
+      ],
+      [
+        "lower",
+        80,
+        90,
+        176
+      ],
+      [
+        "lower",
+        81,
+        90,
+        177
+      ],
+      [
+        "lower",
+        82,
+        218,
+        178
+      ],
+      [
+        "lower",
+        83,
+        218,
+        179
+      ],
+      [
+        "lower",
+        84,
+        218,
+        180
+      ],
+      [
+        "lower",
+        85,
+        218,
+        181
+      ],
+      [
+        "lower",
+        86,
+        218,
+        182
+      ],
+      [
+        "lower",
+        87,
+        90,
+        183
+      ],
+      [
+        "lower",
+        88,
+        90,
+        184
+      ],
+      [
+        "lower",
+        89,
+        218,
+        185
+      ],
+      [
+        "lower",
+        90,
+        218,
+        186
+      ],
+      [
+        "lower",
+        91,
+        218,
+        187
+      ],
+      [
+        "lower",
+        92,
+        90,
+        188
+      ],
+      [
+        "lower",
+        93,
+        84,
+        190
+      ],
+      [
+        "lower",
+        94,
+        84,
+        190
+      ],
+      [
+        "lower",
+        95,
+        84,
+        190
+      ],
+      [
+        "lower",
+        96,
+        218,
+        189
+      ],
+      [
+        "lower",
+        97,
+        90,
+        190
+      ],
+      [
+        "lower",
+        98,
+        218,
+        191
+      ],
+      [
+        "lower",
+        99,
+        215,
+        177
+      ],
+      [
+        "lower",
+        100,
+        215,
+        178
+      ],
+      [
+        "lower",
+        101,
+        215,
+        179
+      ],
+      [
+        "lower",
+        102,
+        215,
+        180
+      ],
+      [
+        "lower",
+        103,
+        215,
+        181
+      ],
+      [
+        "lower",
+        104,
+        215,
+        182
+      ],
+      [
+        "lower",
+        105,
+        215,
+        183
+      ],
+      [
+        "lower",
+        106,
+        215,
+        184
+      ],
+      [
+        "lower",
+        107,
+        84,
+        190
+      ],
+      [
+        "lower",
+        108,
+        199,
+        177
+      ],
+      [
+        "lower",
+        109,
+        215,
+        185
+      ],
+      [
+        "lower",
+        110,
+        215,
+        186
+      ],
+      [
+        "lower",
+        111,
+        199,
+        180
+      ],
+      [
+        "lower",
+        112,
+        215,
+        187
+      ],
+      [
+        "lower",
+        113,
+        215,
+        188
+      ],
+      [
+        "lower",
+        114,
+        215,
+        189
+      ],
+      [
+        "lower",
+        115,
+        84,
+        190
+      ],
+      [
+        "lower",
+        116,
+        199,
+        182
+      ],
+      [
+        "lower",
+        117,
+        199,
+        183
+      ],
+      [
+        "lower",
+        118,
+        199,
+        184
+      ],
+      [
+        "lower",
+        119,
+        215,
+        190
+      ],
+      [
+        "lower",
+        120,
+        199,
+        186
+      ],
+      [
+        "lower",
+        121,
+        84,
+        190
+      ],
+      [
+        "lower",
+        122,
+        84,
+        190
+      ],
+      [
+        "lower",
+        123,
+        84,
+        190
+      ],
+      [
+        "lower",
+        124,
+        199,
+        187
+      ],
+      [
+        "lower",
+        125,
+        199,
+        188
+      ],
+      [
+        "lower",
+        126,
+        215,
+        191
+      ],
+      [
+        "lower",
+        127,
+        84,
+        190
+      ],
+      [
+        "lower",
+        128,
+        200,
+        177
+      ],
+      [
+        "lower",
+        129,
+        200,
+        178
+      ],
+      [
+        "lower",
+        130,
+        200,
+        179
+      ],
+      [
+        "lower",
+        131,
+        200,
+        180
+      ],
+      [
+        "lower",
+        132,
+        200,
+        181
+      ],
+      [
+        "lower",
+        133,
+        200,
+        182
+      ],
+      [
+        "lower",
+        134,
+        200,
+        183
+      ],
+      [
+        "lower",
+        135,
+        200,
+        184
+      ],
+      [
+        "lower",
+        136,
+        200,
+        185
+      ],
+      [
+        "lower",
+        137,
+        200,
+        186
+      ],
+      [
+        "lower",
+        138,
+        200,
+        187
+      ],
+      [
+        "lower",
+        139,
+        200,
+        188
+      ],
+      [
+        "lower",
+        140,
+        200,
+        189
+      ],
+      [
+        "lower",
+        141,
+        200,
+        190
+      ],
+      [
+        "lower",
+        142,
+        200,
+        191
+      ],
+      [
+        "lower",
+        143,
+        195,
+        179
+      ],
+      [
+        "lower",
+        144,
+        195,
+        180
+      ],
+      [
+        "lower",
+        145,
+        195,
+        181
+      ],
+      [
+        "lower",
+        146,
+        195,
+        182
+      ],
+      [
+        "lower",
+        147,
+        195,
+        183
+      ],
+      [
+        "lower",
+        148,
+        195,
+        184
+      ],
+      [
+        "lower",
+        149,
+        195,
+        185
+      ],
+      [
+        "lower",
+        150,
+        195,
+        186
+      ],
+      [
+        "lower",
+        151,
+        195,
+        187
+      ],
+      [
+        "lower",
+        152,
+        84,
+        190
+      ],
+      [
+        "lower",
+        153,
+        84,
+        190
+      ],
+      [
+        "lower",
+        154,
+        84,
+        190
+      ],
+      [
+        "lower",
+        155,
+        84,
+        190
+      ],
+      [
+        "lower",
+        156,
+        84,
+        190
+      ],
+      [
+        "lower",
+        157,
+        84,
+        190
+      ],
+      [
+        "lower",
+        158,
+        84,
+        190
+      ],
+      [
+        "lower",
+        159,
+        195,
+        188
+      ],
+      [
+        "lower",
+        160,
+        195,
+        189
+      ],
+      [
+        "lower",
+        161,
+        195,
+        190
+      ],
+      [
+        "lower",
+        162,
+        195,
+        191
+      ],
+      [
+        "lower",
+        163,
+        216,
+        180
+      ],
+      [
+        "lower",
+        164,
+        216,
+        181
+      ],
+      [
+        "lower",
+        165,
+        216,
+        182
+      ],
+      [
+        "lower",
+        166,
+        216,
+        183
+      ],
+      [
+        "lower",
+        167,
+        216,
+        184
+      ],
+      [
+        "lower",
+        168,
+        216,
+        185
+      ],
+      [
+        "lower",
+        169,
+        216,
+        186
+      ],
+      [
+        "lower",
+        170,
+        216,
+        187
+      ],
+      [
+        "lower",
+        171,
+        216,
+        188
+      ],
+      [
+        "lower",
+        172,
+        216,
+        189
+      ],
+      [
+        "lower",
+        173,
+        216,
+        190
+      ],
+      [
+        "lower",
+        174,
+        216,
+        191
+      ],
+      [
+        "lower",
+        175,
+        211,
+        182
+      ],
+      [
+        "lower",
+        176,
+        211,
+        183
+      ],
+      [
+        "lower",
+        177,
+        211,
+        184
+      ],
+      [
+        "lower",
+        178,
+        211,
+        185
+      ],
+      [
+        "lower",
+        179,
+        211,
+        186
+      ],
+      [
+        "lower",
+        180,
+        211,
+        187
+      ],
+      [
+        "lower",
+        181,
+        211,
+        188
+      ],
+      [
+        "lower",
+        182,
+        211,
+        189
+      ],
+      [
+        "lower",
+        183,
+        211,
+        190
+      ],
+      [
+        "lower",
+        184,
+        211,
+        191
+      ],
+      [
+        "lower",
+        185,
+        212,
+        182
+      ],
+      [
+        "lower",
+        186,
+        212,
+        183
+      ],
+      [
+        "lower",
+        187,
+        212,
+        184
+      ],
+      [
+        "lower",
+        188,
+        212,
+        185
+      ],
+      [
+        "lower",
+        189,
+        212,
+        186
+      ],
+      [
+        "lower",
+        190,
+        212,
+        187
+      ],
+      [
+        "lower",
+        191,
+        212,
+        188
+      ],
+      [
+        "upper",
+        0,
+        219,
+        180
+      ],
+      [
+        "upper",
+        1,
+        219,
+        181
+      ],
+      [
+        "upper",
+        2,
+        219,
+        182
+      ],
+      [
+        "upper",
+        3,
+        84,
+        190
+      ],
+      [
+        "upper",
+        4,
+        219,
+        183
+      ],
+      [
+        "upper",
+        5,
+        219,
+        184
+      ],
+      [
+        "upper",
+        6,
+        219,
+        185
+      ],
+      [
+        "upper",
+        7,
+        219,
+        186
+      ],
+      [
+        "upper",
+        8,
+        219,
+        187
+      ],
+      [
+        "upper",
+        9,
+        219,
+        188
+      ],
+      [
+        "upper",
+        10,
+        219,
+        189
+      ],
+      [
+        "upper",
+        11,
+        219,
+        190
+      ],
+      [
+        "upper",
+        12,
+        219,
+        191
+      ],
+      [
+        "upper",
+        13,
+        220,
+        181
+      ],
+      [
+        "upper",
+        14,
+        220,
+        182
+      ],
+      [
+        "upper",
+        15,
+        220,
+        183
+      ],
+      [
+        "upper",
+        16,
+        220,
+        184
+      ],
+      [
+        "upper",
+        17,
+        220,
+        185
+      ],
+      [
+        "upper",
+        18,
+        220,
+        186
+      ],
+      [
+        "upper",
+        19,
+        220,
+        187
+      ],
+      [
+        "upper",
+        20,
+        220,
+        188
+      ],
+      [
+        "upper",
+        21,
+        220,
+        189
+      ],
+      [
+        "upper",
+        22,
+        220,
+        190
+      ],
+      [
+        "upper",
+        23,
+        220,
+        191
+      ],
+      [
+        "upper",
+        24,
+        227,
+        184
+      ],
+      [
+        "upper",
+        25,
+        227,
+        185
+      ],
+      [
+        "upper",
+        26,
+        227,
+        186
+      ],
+      [
+        "upper",
+        27,
+        227,
+        187
+      ],
+      [
+        "upper",
+        28,
+        227,
+        188
+      ],
+      [
+        "upper",
+        29,
+        227,
+        189
+      ],
+      [
+        "upper",
+        30,
+        227,
+        190
+      ],
+      [
+        "upper",
+        31,
+        227,
+        191
+      ]
+    ],
+    "RDA_actual_reader": {
+      "physical_bank": 97,
+      "PC": 50192,
+      "bytes": "a5e9c9a0b02ea5230a0a0a0a0a1865e938e980aabd67bc85e9bda7bb103b8d45018d1551a000b1e88d5170a9be8d45018d155160e9a0aabd5fbe85e9bd3fbeb0db",
+      "SHA256": "7eb083a227b6800de3ae21356c662348671af800eeade43703ea106b9f087da7"
+    },
+    "RDA_positive_ID_ROM_veneer": {
+      "physical_bank": 97,
+      "PC": 50281,
+      "bytes": "09808d45018d1551a00049dad0062005b74c38c44c00bf",
+      "SHA256": "a067f826b7b4360071a476e89bd69b4f07bed8ce48faaf92ee3d5a320718a826"
+    },
+    "private_directory": {
+      "rows": [
+        [
+          50432,
+          40960,
+          6466,
+          8159
+        ],
+        [
+          51612,
+          51200,
+          5988,
+          6112
+        ],
+        [
+          49920,
+          49408,
+          1268,
+          1607
+        ],
+        [
+          49792,
+          40960,
+          2631,
+          4054
+        ]
+      ],
+      "cookie": "a726023c15444391b828c18755a27300",
+      "used": 48125,
+      "loader": "Authenticated current47CHR-page bootstrap and four decoded source-role directories; no new decompressed files.",
+      "role_SHA256": [
+        "82cdbd9b7da92e75726505ce5eee8a6a14ebbfae62e44c26e2a2bf7afe2ac502",
+        "f111e2298140ff97ccff23659759d6a8db610a2619fc86dbb098298291634d29",
+        "41fb06488732d906be4d526bdb2f14c09348b125947bd7b6bcf6f4406547b3c1",
+        "436023c5b58c2d7c078b26f79340f52bae9222f81409eeba5f20fbdec7bee699"
+      ],
+      "direct_mapper_writes": 0
+    },
+    "predicate": "This32KiB PRG-RAM cartridge has four8KiB physical banks: bit7clear and(raw&3)==0 aliases RAM0. Raw42 is RAM2, not ROM42; low RDA IDs are OR80 before mapping."
+  },
+  "bindings": {
+    "tools/audit/check_parodius_ram0_publishers_1204.py": "208e34012daf7780d985b385630e50250e0acf75213f747859045fdd2b01a216",
+    "tools/audit/prince_cold_header_compact_1130.py": "33cbc539276c1cad8e646e86c1dbfd3c2003490bfa79673636233e69e873f8bf",
+    "tools/audit/check_shared_tail_residency_1130.py": "9a2676b6c84750fec6edf603297a29479f6918e6cb912ed8a8e7faeef27ea86c",
+    "src/mmc5.s": "83a46b7e0900f0bca284fbbb3a4436f583b004bb762f79f3a2358d72131cd8cb",
+    "src/reset.s": "e108562a322dfe93c95caec209dd44329bee5ecedc6bd08083f80497f05172f5",
+    "src/expanded_audio.s": "39600ed73bcc08c66b7d4c726a8f398c8470d70d72ce865091c94733b72e5422",
+    "src/music_drivers/audio.s": "ff7478f835b65d5f38182f501e9d15e4dedb49b1a31a978cdae9ee9c4fb652e5",
+    "src/rogue_dawn_audio_reader_v6.s": "b7eeab646450b73afb9ab14de6aa1d99127690fc9e1b75bed849f5f0841ce8ca",
+    "src/rogue_dawn_audio_pages_v3.s": "3d6697e03a25ff20c7d42c2d1d09f333f5240ea1625386c2fe45806e188cc729",
+    "src/rogue_dawn_audio_upper_map_v4.inc": "63c47d7c1b08af03e6fcc3c45815c72d08d9c7f0dfff8101a672478af0938dc2",
+    "src/bill_flare_lifetime.inc": "c5d764e0895254204efe2f991ad8ead032f6d0ef062d058070a6f4e91ab5beaf",
+    "audio/expanded/playlist-06.bin": "1ca538cdcc7d7bd1a9a6064c2889a582e6d410cfe8a34f9938af6975404b449b",
+    "tools/reference/wwf_roster_cold_v1.s": "15e99e607284b82102b118287a7ffa010dcb5f9fa17df1f7abe22a7cf8b321dd",
+    "tools/reference/dkjr_sonic_dispatch_1123.s": "cf6765c32fb0991eb237f8d5403ab4052e94f2c1ba7c24bd007a0fdc8edf1930",
+    "src/player_outlines.s": "f3b7d0f34dbf5e42ab60112c43c5ce4aecd4480aa62f53975715eafe0c225326",
+    "smb1base-mmc5-expanded.cfg": "b989e48529095c3fa0b40bdc88fb503c9028b166fa23b2e1b5cbf843aa3b1071",
+    "src/memory.s": "943859a99c781171a5769aec8efbf18921e38a5a87e72262b41bc60997a28119",
+    "src/characters.s": "d9ff8dd456084d6539c3b713bfb65828b23a60c6d2e846108618589f16c80879",
+    "tools/audit/compose_shared_wwf_oam_tag_skip_1202.py": "c9ff478921a32cfb428b3e65f7741dd331fa9541051883d21baaa3e33c893f4a",
+    "tools/audit/compose_shared_cf_service_index_1130.py": "9743e062df0c18539b2bc25c5f96f7077c89d4533997734f7256082481fdeead",
+    "audio/expanded/playlist-04.bin": "cd1b48cffb8744a341d443af449608cdf44c1cb4902e2b5122e4af84bc8e0263",
+    "audio/expanded/playlist-05.bin": "ac67da831ba342c380c0c285df7bdc5c46c87542d448093a39ff768379a924e5",
+    "audio/expanded/playlist-0a.bin": "5e41a76258fc7136ecab83d004a2dd24693f5df075e14f87920f51269e276e3e",
+    "audio/expanded/playlist-11.bin": "dbe84d5bde0f82bd71186bb24c32b34a8cb1af8b42cf9ad1976064ad81d9103e",
+    "audio/full-roster/full-01.bin": "8ae432c35a6e192beb53441960d2fcec7c76f3e107f51ada6dd0effa1fa7ec47",
+    "audio/full-roster/full-02.bin": "2a737e6e65489541cf787ef2c92e5092bbaf071c8d79142cd4094ac4d5049298",
+    "audio/full-roster/full-07.bin": "f293790a3052708305cb4b54b48ff06cb092c7af3865a1a431e37c31e8609a87"
+  },
+  "induction": "Reset fixes5113 toRAM0 and5114 toROMFE in mode3. Initialized A/C views are ROM-tagged or privateRAM1/2/3. Typed SFC/table/helper/loader publications preserve that set; matched live saved-bank restores preserve the prior set. Therefore physicalRAM0offset0F37 has no admitted8/A/C alias.",
+  "scope": "Current initialized registered native/public144/private actor/music/RDA and coherent ART-bank APIs, their normal/busyNMI/IRQ continuations, and noncorrupt live bank/frame state. This is a publisher-domain complement to the separate native6F37 indexed/direct writer audit.",
+  "exclusions": [
+    "Forged raw BankPRG/SFC tags, arbitrary corrupted pointers or saved mapper fields, executing data/interior opcode lookalikes, malformed private/ROM payloads, and stale foreign/preinitialization savestates."
+  ],
+  "runtime_changes": false,
+  "RAM_reservation": false,
+  "ROM_files_written": 0
+}
