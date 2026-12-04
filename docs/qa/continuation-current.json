@@ -79,11 +79,11 @@
     "reasoning": "xhigh",
     "built_in_helpers": 3,
     "root_owns_single_Mesen_queue": true,
-    "prince_walkoff": "User-requested music worker. Parodius, SMB3, and Chip/Dale source components are sealed. Now designing the ordered playback/SFX adapter; one optional aggregate in build/music-ordered-adapter-source-1203, max-files 1. No host hooks, bank/RAM lease, or Mesen yet.",
-    "remaining": "FF source consolidation is complete. Now checks actual soundtrack LZ repacking/dedup and reader ownership for music space, coordinated with Prince; one aggregate in build/music-storage-repack-source-1203, max-files 1. No runtime edits or Mesen.",
+    "prince_walkoff": "Music worker. Core, lifecycle plan and controls are sealed; now implements reset/phase/owner proofs and the new-mirror-only28B guard. Owns public ABI and E publisher persistence/release proof. One aggregate in build/music-ordered-adapter-source-1203, max-files1. No mounted hooks/newRAM/Mesen.",
+    "remaining": "Source-owned storage composition and896 paired backend-prefix timing frames passed and are sealed. Now coordinates actual Parodius data/core/sample placement in the new2B mirror with Prince. New one-file root build/parodius-music-placement-source-1203; source-only, no hooks/ROM/native claim.",
     "scrooge_pogo": "Unavailable at resume; prior370B C2 draft handed to cf_service_decoder. No accepted new decoder runtime yet.",
     "local_workers": "Two prior Qwen workers are idle. Their speculative ROM proposals were rejected; accepted changes0. Do not imply five productive implementation agents. No new model downloads.",
-    "cf_service_decoder": "Rogue selector source/IRQ/future-stack proof2093 is complete and delivered. Independently reviewed the new-mirror-only28B status guard. Now helps Remaining prove actual ExpandedAudioTick caller register/flag lifetimes for repacked-stream timing; read-only/no extra output."
+    "cf_service_decoder": "Rogue selector source/IRQ/future-stack proof2093 is delivered;28B new-mirror-only guard independently reviewed. Seals actual ExpandedAudioTick caller-lifetime proof for repack carry differences. One optional aggregate build/music-repack-caller-source-1203 max-files1; no CPU replay unless new evidence requires it."
   },
   "CURRENT_SESSIONS": {
     "Mesen": "Idle after all eight Rogue selector private/actual groups passed. Final QA91162a3c; installed/sharedb278 byte identity and final patch guards verified. No captures, videos, backups, extra ROMs, or releases.",
@@ -769,7 +769,7 @@
       "Thomas ->NinjaGaiden"
     ],
     "inventory": "The 101-identity source-route audit is complete. It distinguishes intentional sharing and uncertain native soundtrack provenance from confirmed cross-game placeholders. Existing packed full-roster data contains Kirby/Meta music, not hidden FF/SMB3/Parodius tracks.",
-    "integration_constraint": "Every current PRG bank is populated. A source-qualified reclamation proposal now has Root's limited grant for isolated in-memory song relocation/repacking only. No runtime audio hook, E mirror, DMC mapping, or new RAM lease is granted. Native $07EE is reserved and new audio requires its allocation domain to be revalidated. No ROM uploads, releases, or captures.",
+    "integration_constraint": "Every PRG bank was populated. Root granted isolated in-memory7-record music compaction and now conditional source-only construction of a new2B E mirror: copy exact current127 except the explicit3281-byteF140..<FE11 data payload and Prince's proposed28B ED0A guard. No executable host hook, live DMC mapping, newRAM or nightly-mount grant yet. Original119/120/125/127 must remain literal. Native$07EE is reserved; new audio must close its RAM/owner domain. No ROM uploads, releases or captures.",
     "audit_complete": true,
     "identities_audited": 101,
     "confirmed_cross_game_placeholders": 50,
@@ -818,6 +818,23 @@
       "budget": "Source plan only:182-byte status/phase worker,73-byte classifier,two18-byte resident dispatch fixtures; expanded E player485 bytes. Whole physical2B mirror must preserve exact current127 outsideF140..<FE11; that3281-byte interval is the byte-exact current Bass water-shield source DPCM. Samples1281+Eplayer485+tables18+Pentarouloop1496 fit with one byte spare.",
       "pending": "Actual acquire/release/pause/reset bodies, host caller/alias/owner proofs, reused history/ZP exclusivity, inactive-character cost, integration/ISR/native/audio tests. No hook or new RAM allocation."
     },
-    "next": "Complete MMC5 three-theme Parodius integration using the qualified storage geometry. Remaining measures repacked decoder costs in a new helper; Prince implements real lifecycle/phase bodies in new files. Earlier Chip frame-replay and TMNT replay failures remain held; the separate original Chip/Dale driver passed its source comparisons. None of these music replacements are in the nightly yet."
+    "repack_timing": {
+      "path": "docs/qa/music-storage-repack-timing-1203.json",
+      "SHA256": "e621b7e366f68b77cb63583522f0d29ef998bd4b28402a5589532983ee245aab",
+      "source": "tools/audit/check_shared_music_repack_timing_1203.py",
+      "source_SHA256": "69de9bfd35451698cccdd0f0615099d7b3f9a117b7662abe6892cb9f62cc3cb6",
+      "scope": "896 paired actual backend frames:128-prefix each for7 moved/repacked records. Canonical source SFC plus actual FE916C LDASelected/CMP9 continuation; complete unmasked AXYP/SP atFE9171 and orderedAPU/backend images match. Currentb278 is exactly inverted to the declared4163 origin, no file copy. Not fullNMI/full-tune/peak qualification.",
+      "performance": "Mean savings per record12/13/32/33/34/35/36:0,+2.32,-2.16,+3.26,+2.97,+0.74,+0.92cycles. No sampled absolute peak increase; individual frame regression up to131cycles. This is storage compaction, not a claimed speedup. Raw backend C differs on three frames; the exact caller CMP overwrites it before use. CF is sealing that source lifetime proof, no blanket P mask."
+    },
+    "Parodius_controls_component": {
+      "path": "docs/qa/parodius-music-controls-component-1203.json",
+      "SHA256": "890ac605489484af3e2144da4264fd081f3c6127dcc9ac02da32746b813176bd",
+      "source": "tools/audit/study_parodius_music_controls_1203.py",
+      "source_SHA256": "06b3929827cb0dd39c16ac5f067cf571ebeb3add7d99ee5cbbee40aac9987a57",
+      "scope": "278-byte assembled pre/acquire/pause/resume/release/legacy prototypes. Vg23B keeps non18 branch cost exact. The old unconditional ED dispatcher adds121 cycles per inactive query and is HELD. No runtime hook, SMC/ISR or full lifecycle qualification.",
+      "new_guard": "Root/CF independently agree on a28B ED0A full-tag EOR guard only in the new2B mirror. MatchingA0 funds a low00 SFC helper; originalA is restored before the SFC. Relocated compact oldstatusRest23B fits optimizedPentarouloop's26B E margin. Old E views remain literal withzero tax; false-owner path on newmirror adds12cycles. Placement/tag/owner/Epersistence/ISR proofs remain required.",
+      "acquire_correction": "NewAcquire must retire stale originalSMB2 owner25 via actualS2HostRetireNmi before Cv3Reset and mapping2B. Cv3Reset alone does not clear that independent old owner. Otherwise its later admitted completion poll could restoreE127 mid-sample."
+    },
+    "next": "Complete MMC5 three-theme Parodius integration using the qualified storage geometry and explicit new-mirror guard. Remaining owns actual placement; Prince lifecycle/reset/Eownership; CF repack caller proof. Original scene/event tracks remain unbound and are not marked complete. Earlier Chip/TMNT frame-replay failures remain held; the separate original Chip/Dale driver passed. None of these music replacements are in the nightly yet."
   }
 }
