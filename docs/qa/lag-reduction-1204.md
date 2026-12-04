@@ -66,11 +66,44 @@ still pending. The original capacity proof leaves 521 fragmented bytes. See
 The isolated codec/data component is now sealed in
 `music-long-match-component-source-1204.json` (`92f41623`). All 66 streams
 produce exactly 1,046,729 decoded bytes in the actual 6502 Byte interface;
-67,620 primitive and 3,728 macro-byte ABI pairs also pass. Whole music Tick,
-interrupt/caller, current-parent and native timing gates remain open. The
-decoder saves 1,359,462 cycles across complete streams, but four short records
+67,620 primitive and 3,728 macro-byte ABI pairs also pass. A separate sealed
+check now covers 20,133 full native audio updates across nine families,
+including registered cue transitions and natural Rygar/Ryu intro-to-loop
+handoffs. All 66 record roots were reached. This preserves the actual caller,
+audio writes and explicitly validated compressed-cursor state; it does not
+establish complete-song NMI peaks. See `music-long-match-tick-source-1204.json`
+(`4f8e833f`, 95 verified source bindings).
+
+The exact source-only bridge onto the current Sonic nightly is `6fd6e514`.
+Four families pass 128 complete normal/lag-mode NMI comparisons, 128 scheduled
+Main comparisons and 48 preliminary scanline IRQ vectors. These are explicit
+normal/lag API entry modes; no recursive NMI claim follows. The partial receipt
+`music-current-nmi-prefix-1204.json` (`a82addac`) remains unqualified pending
+broader interrupt/lifetime and native checks. No new ROM has been installed.
+
+The decoder saves 1,359,462 cycles across complete streams, but four short records
 regress and the worst decoder-only semantic frame adds 216 cycles. This
 source-only component is not in the nightly and does not mount Chip's driver.
+
+Further current-candidate checks now include 258 complete normal/lag NMI pairs,
+256 scheduled Main pairs and 836 IRQ comparisons. The fixed IRQ has a separate
+source reader/writer exclusion proof; the exact nine observed retired stack
+cells have fresh frame, mirror, array and initialized-pointer checks. These
+remain scoped to valid, nonwrapped frames and do not prove recursive audio NMI.
+
+Mesen also completed paired parent/candidate openings for 18 identities. Every
+ordered APU write matches across 1,464 paired world-frame windows, including
+Mini Mario and all four FF variants. Sampled lag counts are unchanged. Receipts
+are `music-current-native-bass-1204.json`,
+`music-current-native-families-1204.json` and
+`music-current-native-controls-1204.json`. An earlier diagnostic with an
+incorrect audio hook failed to collect audio and is retained separately;
+it contributes no acceptance evidence. Downloads is still the verified `6fd1`.
+
+The shared profiler found roughly 700 cycles in empty world-sprite traversal.
+A helper has fitted a proposed guard and shared iterator into the existing
+native code envelopes. It must retain player/firebar handling, occupied actors,
+OAM cleanup and scratch outputs. This prototype is not qualified or installed.
 
 ## Subsequent checks
 
