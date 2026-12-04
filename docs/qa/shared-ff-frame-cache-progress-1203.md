@@ -1,28 +1,39 @@
 # FF frame-cache work in progress, December 3
 
 The installed Downloads nightly is still `ddfd9faa`. No frame-cache ROM has
-been installed or emitted. The in-memory candidate is `d619a05c`.
+been installed or emitted. The corrected in-memory candidate is `4163414f`.
 
-The first fresh strict source comparison passed two independent cold/menu/Start
-sequences and 28 mixed updates each for FF Fighter and Mario. Fighter saved
-1,952 CPU cycles per update; Mario added eight. All ordered hardware writes,
+The corrected candidate passed eight independent paired cold/menu/Start
+sequences and 224 mixed updates. All four FF classes saved 1,956 CPU cycles per
+update. Mario and Mini Mario added four cycles, Samus one, and Rogue Dawn two.
+All ordered hardware writes,
 controller reads, OAM DMA, PPU traffic, private WRAM, live stack, registers and
 application RAM matched, except the explicitly proposed cache field at $07EE.
 The unchanged game never read or wrote that byte in these tests. This is source
-timing, not a Mesen lag-frame measurement or an all-roster result.
+timing, not a Mesen lag-frame measurement, full-stage or all-roster result.
 
-`shared-ff-frame-cache-main-first-source-1203.json` records these 56 updates,
-SHA-256 `3cf151f589ef513eb345ef298c7a8db69f256c026fac19198361f25f9556947d`.
-The next source batch covers the other three FF classes, Mini Mario, Rogue Dawn
-and Samus. Root retains the sole Mesen queue; helpers perform source work only.
+The current receipts are `shared-ff-frame-cache-corrected-main-source-1203.json`
+(84 updates, SHA-256 `234542c96c9b861484688d1d2ed2b65aae164b0dceb8e4e3b0198b1ab7c03632`)
+and `shared-ff-frame-cache-corrected-controls-source-1203.json` (140 updates,
+SHA-256 `5b921c6d42efc382802e0e746248a9a69b8536bc573eab3c89c217b731da2183`).
+Root retains the sole Mesen queue; helpers perform source work only.
+
+The rejected `d619a05c` trial broke Rogue Dawn's cold start. Bisection isolated
+the fixed E bridge: Rogue's actual `01:A162 JMP E033` enters its interior,
+which the proposed factoring moved. The corrected candidate restores every E
+bank byte and initializes at the existing FF heartbeat instead. Rogue now
+passes the same cold start and 28 updates. The negative and all earlier source
+receipts are preserved; they do not qualify the corrected build.
 
 ## Implementation and qualification
 
 The candidate uses twelve existing cold FF gate envelopes to fund 216 bytes of
 code. It keeps the raw `FwCheck` entry at $AA2D as a full 16-byte comparison.
 The live gameplay predicates and original C-bank mapping/restoration remain.
-The pre-menu UI heartbeat clears reuse, both GameCore branches initialize it,
-Main end clears it before publishing readiness, and each actual FF header zero
+The FF heartbeat arms reuse while the UI dispatcher runs; its original raw
+query remains full and does not publish the positive state. The first scoped
+consumer still requires a full successful check. Main end clears reuse before
+publishing readiness, and each actual FF header zero
 write and failed raw check revokes it. No extra character dispatch table is
 needed, and no actors or simulation updates are skipped.
 
@@ -44,7 +55,9 @@ publications now exclude $07EE under their documented initialized-pointer and
 valid-index contracts. The combined RAM audit is still explicitly **not passed**
 while imported Metroid/Contra/Castlevania stream-pointer domains are checked.
 
-Remaining gates: finish the all-owner RAM exclusion, narrow gate funding/reader
+Remaining gates: finish the all-owner RAM exclusion, including the exact
+Metroid mixed Water-area/event request that can expose a $0700 placeholder,
+and the imported Contra/Castlevania pointer domains. Narrow gate funding/reader
 and interrupt proofs to the actual twelve funders, qualify the complete active
 frame/header lifetime and future stack readers, broaden strict Main tests, then
 measure the candidate in Mesen. Only after those pass should Downloads be

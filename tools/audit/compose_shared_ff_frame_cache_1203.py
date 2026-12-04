@@ -38,6 +38,12 @@ def construction(raw):
     for name in ('K0', 'K1', 'K2', 'K3', 'K4', 'UI'):
         start, capacity = p['layout'][name]
         code = p['images'][name]
+        if name == 'UI':
+            # The existing FF-only pre-OperMode heartbeat begins the scope.
+            # Keep the entire fixed E bridge and its genuine E033 interior
+            # entry unchanged; Rogue cold code uses that entry directly.
+            assert code[:4] == bytes.fromhex('0848a900')
+            code = code[:3] + b'\xbf' + code[4:]
         image[off(62, start):off(62, start) + len(code)] = code
         used.append((name, start, len(code)))
     hooks = f'''Lease=${LEASE:04x}
@@ -77,11 +83,9 @@ rts
     change(62, 0xb48e, '4c2faa', '4cc7ac')
     for head in (0xb056, 0xb0d8, 0xb126, 0xb31c):
         change(62, head + 1, '202daa', '20c5ac')
-    # The pre-OperMode UI heartbeat clears before menus or gameplay run.
+    # The pre-OperMode FF heartbeat arms before menus or gameplay. It still
+    # performs the original full raw check before any scoped consumer runs.
     change(62, 0xb457, '4c24ae', '4c98b0')
-    for at, old, new in Begin.edits(raw, LEASE):
-        assert image[at:at + len(old)] == old
-        image[at:at + len(new)] = new
     old_end = End.program()
     source = old_end['source'].replace('NewLease=$ffff', f'NewLease=${LEASE:04x}')
     assert source != old_end['source']
@@ -122,6 +126,8 @@ rts
     return result, dict(input_SHA256=H(raw), candidate_SHA256=H(result), runtime_qualified=False,
         RAM_address_proposed=LEASE, allocation_qualified=False, always_full_raw_entry=0xaa2d,
         typed_public_entry_contract_changed_within_initialized_positive_Main=True,
+        scope_initializer='Existing FF pre-OperMode UI heartbeat; first scoped consumer still requires its own successful full check.',
+        fixed_E_bridge_and_Rogue_E033_entry_unchanged=True,
         excluded='Unsignalled injected cookie mutation after a successful same-Main check.',
         new_code_bytes=len(occupied), conditional_gate_funders=sorted(COLD),
         helpers=used, changed_bytes=sum(len(bytes.fromhex(r['old'])) for r in edits), edits=edits,

@@ -89,7 +89,15 @@ def qualify(raw, image, name):
     hist, rows, pending = Counter(), [], set()
     with T.context(), patch.object(T.W, 'ControllerBus', Bus), \
             patch.object(T.J.Scan, 'CompleteMain', Trace), patch.object(T.B.Profile, 'normal_nmi', T.normal_nmi):
-        models = [T.Q.P.start(code, name) for code in (raw, image)]
+        models = []
+        for code in (raw, image):
+            try:
+                models.append(T.Q.P.start(code, name))
+            except Exception as error:
+                print('FRAME_CACHE_COLD_FAILURE ' + json.dumps(dict(name=name,
+                    ROM_SHA256=H(code), candidate=H(code)==H(image),
+                    error=repr(error)), separators=(',', ':')), flush=True)
+                raise
         cold = [m.joint_last_Main for m in models]
         pending.update(compare(*models, (name, 'cold/menu/Start'), cold))
         print('FRAME_CACHE_COLD ' + name, flush=True)
