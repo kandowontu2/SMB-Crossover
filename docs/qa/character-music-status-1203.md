@@ -12,6 +12,13 @@ The storage proposal now has an isolated, reversible in-memory implementation. I
 
 The assembled Parodius player also passed Pentarou's complete introduction and two loops against the staged source events. Its host lifecycle and mixer integration are being implemented separately. Existing ROM music routes, scratch ownership, and DMC mappings remain unchanged in the nightly.
 
+December 4 correction: the original whole-song fixture was too permissive about
+RAM addresses. The final mapped replay caught an actual history-buffer wrap
+bug after the short native opening/pause checks had passed. V4 is rejected;
+V5 must correct both wrap comparisons and pass a mapped replay that rejects
+out-of-range writes before any nightly delivery. See
+[the integration record](parodius-music-integration-1204.md).
+
 The table below reports current music, not the staged replacements. An unclassified native route is not a completed soundtrack audit.
 
 Name | Post-Start owner | Actual current source path | Assessment
