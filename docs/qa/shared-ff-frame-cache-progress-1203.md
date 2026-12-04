@@ -55,10 +55,27 @@ publications now exclude $07EE under their documented initialized-pointer and
 valid-index contracts. The combined RAM audit is still explicitly **not passed**
 while imported Metroid/Contra/Castlevania stream-pointer domains are checked.
 
-Remaining gates: finish the all-owner RAM exclusion, including the exact
-Metroid mixed Water-area/event request that can expose a $0700 placeholder,
-and the imported Contra/Castlevania pointer domains. Narrow gate funding/reader
-and interrupt proofs to the actual twelve funders, qualify the complete active
-frame/header lifetime and future stack readers, broaden strict Main tests, then
-measure the candidate in Mesen. Only after those pass should Downloads be
-replaced and tested in its actual launch context. Releases stay empty.
+The initialized-domain RAM prerequisite is now merged and passed, including
+the Metroid water case and imported Contra/Castlevania streams. A separate
+one-byte BSS contribution was compiled and linked at $07EE; existing fields and
+ROM bytes did not move. The proof applies to the installed native campaign
+(34 records, three water areas, SMB2J features disabled). New campaign data or
+music/descriptor changes require revalidation.
+
+The owned helper and Main-end interrupt proof passed 98 cuts and 294 vectors,
+including a normal NMI after readiness publication. Paired state and hardware
+remain literal; the inherited C-shadow publication gap and normal $0139/$0146
+updates have exact source protocols. Fresh future-reader analysis covers the
+42-cell retired stack union. The twelve-funder reader ledger is also complete.
+Its separate previous-owner/mode ancestry protocol and the shared public
+decoder interrupt-prefix tests are still being finished.
+
+Fresh Mesen baseline checks passed eight openings and four FF enemy controls
+on the unchanged Downloads ROM. Those establish comparison data; the candidate
+has not been emitted or run in Mesen. Native comparison, installation and actual
+Downloads validation remain required. Releases stay empty.
+
+One helper is now porting missing character music at the user's request. New
+Parodius and SMB3 source components preserve ordered APU writes and DMC data;
+their mappings, storage and host playback remain unintegrated. Existing pinned
+audio routes stay unchanged while this lag candidate is qualified.

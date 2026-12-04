@@ -1,0 +1,2403 @@
+{
+  "CPU_cases": 0,
+  "Mesen": false,
+  "RAM_reserved": false,
+  "allocation_prerequisite_qualified": false,
+  "arbitrary_injected_pointer_or_malformed_audio_state_excluded": true,
+  "banks": [
+    {
+      "SHA256": "97eb0e33f9abd1d8cbc3972d7ece7665df62ce1568987ca592d01b40d53f455d",
+      "actual_SFX_records": [
+        {
+          "channel": 0,
+          "default": 45858,
+          "record": 45705,
+          "table": 45755,
+          "targets": [
+            46318,
+            46379,
+            46446,
+            46467,
+            46488,
+            46351,
+            46318,
+            46318
+          ]
+        },
+        {
+          "channel": 0,
+          "default": 46318,
+          "record": 45710,
+          "table": 45771,
+          "targets": [
+            46318,
+            46393,
+            46459,
+            46474,
+            46474,
+            46358,
+            46318,
+            46318
+          ]
+        },
+        {
+          "channel": 1,
+          "default": 45872,
+          "record": 45715,
+          "table": 45787,
+          "targets": [
+            46797,
+            46823,
+            46901,
+            46870,
+            46908,
+            46864,
+            46851,
+            46970
+          ]
+        },
+        {
+          "channel": 1,
+          "default": 46318,
+          "record": 45720,
+          "table": 45803,
+          "targets": [
+            46768,
+            46803,
+            46829,
+            46927,
+            46829,
+            46829,
+            46829,
+            46977
+          ]
+        },
+        {
+          "channel": 3,
+          "default": 45892,
+          "record": 45725,
+          "table": 45819,
+          "targets": [
+            47314,
+            47020,
+            47271,
+            47393,
+            47065,
+            47087,
+            47156,
+            47224
+          ]
+        },
+        {
+          "channel": 3,
+          "default": 46318,
+          "record": 45730,
+          "table": 45835,
+          "targets": [
+            47341,
+            47051,
+            47281,
+            47424,
+            47079,
+            47118,
+            47183,
+            47231
+          ]
+        },
+        {
+          "channel": 4,
+          "default": 45916,
+          "record": 45735,
+          "table": 48134,
+          "targets": [
+            48256,
+            48250,
+            48262,
+            48250,
+            46318,
+            46707,
+            46572,
+            46741
+          ]
+        },
+        {
+          "channel": 4,
+          "default": 45924,
+          "record": 45740,
+          "table": 48150,
+          "targets": [
+            46318,
+            46318,
+            46318,
+            46318,
+            46318,
+            46672,
+            46582,
+            46753
+          ]
+        },
+        {
+          "channel": 0,
+          "default": 48203,
+          "record": 45745,
+          "table": 48166,
+          "targets": [
+            48259,
+            48247,
+            48247,
+            48247,
+            48256,
+            48253,
+            48247,
+            48256
+          ]
+        },
+        {
+          "channel": 0,
+          "default": 48189,
+          "record": 45750,
+          "table": 48166,
+          "targets": [
+            48259,
+            48247,
+            48247,
+            48247,
+            48256,
+            48253,
+            48247,
+            48256
+          ]
+        }
+      ],
+      "admitted_music_headers": [],
+      "host_can_publish_bank": false,
+      "indirect_data_heads": [
+        [
+          45956,
+          "LDA",
+          "($E2),Y"
+        ],
+        [
+          45958,
+          "STA",
+          "($E0),Y"
+        ],
+        [
+          46280,
+          "LDA",
+          "($E4),Y"
+        ],
+        [
+          46291,
+          "LDA",
+          "($E4),Y"
+        ],
+        [
+          46319,
+          "LDA",
+          "($E0),Y"
+        ],
+        [
+          46324,
+          "LDA",
+          "($E0),Y"
+        ],
+        [
+          47721,
+          "LDA",
+          "($EC),Y"
+        ],
+        [
+          47842,
+          "LDA",
+          "($E6),Y"
+        ],
+        [
+          47933,
+          "LDA",
+          "($E6),Y"
+        ]
+      ],
+      "original_bank": 0,
+      "persistent_base_or_volume_candidate_writers": [
+        [
+          47865,
+          "DEC",
+          "SQ1RepeatCounter,X",
+          1572
+        ],
+        [
+          47879,
+          "STA",
+          "SQ1RepeatCounter,X",
+          1572
+        ],
+        [
+          47882,
+          "DEC",
+          "SQ1RepeatCounter,X",
+          1572
+        ],
+        [
+          47918,
+          "STA",
+          "SQ1FrmCountInit,X",
+          1568
+        ],
+        [
+          47950,
+          "STA",
+          "MusicSQ1PrdLow,X",
+          1536
+        ],
+        [
+          47958,
+          "STA",
+          "MusicSQ1PrdHi,X",
+          1537
+        ],
+        [
+          48943,
+          "STA",
+          "NoteLenTblOffset,X",
+          1579
+        ]
+      ],
+      "physical_PRG_bank": 14,
+      "pointer_writers": [
+        [
+          45942,
+          "STA",
+          "$E0"
+        ],
+        [
+          45946,
+          "STA",
+          "$E1"
+        ],
+        [
+          45948,
+          "STY",
+          "$E2"
+        ],
+        [
+          45952,
+          "STA",
+          "$E3"
+        ],
+        [
+          46272,
+          "STX",
+          "$E4"
+        ],
+        [
+          46276,
+          "STY",
+          "$E5"
+        ],
+        [
+          46282,
+          "STA",
+          "$00E0,Y"
+        ],
+        [
+          46321,
+          "STA",
+          "$E2"
+        ],
+        [
+          46326,
+          "STA",
+          "$E3"
+        ],
+        [
+          47711,
+          "STA",
+          "$EC"
+        ],
+        [
+          47716,
+          "STA",
+          "$ED"
+        ],
+        [
+          47816,
+          "STA",
+          "$E6"
+        ],
+        [
+          47821,
+          "STA",
+          "$E7"
+        ]
+      ],
+      "volume_roots": [
+        48314,
+        48325,
+        48335,
+        48346,
+        48387
+      ]
+    },
+    {
+      "SHA256": "1e50c5af7eb4fad326ccbd6db80b3dfead34193c3f74ee1388560ff3930766bc",
+      "actual_SFX_records": [
+        {
+          "channel": 0,
+          "default": 45858,
+          "record": 45705,
+          "table": 45755,
+          "targets": [
+            46318,
+            46379,
+            46446,
+            46467,
+            46488,
+            46351,
+            46318,
+            46318
+          ]
+        },
+        {
+          "channel": 0,
+          "default": 46318,
+          "record": 45710,
+          "table": 45771,
+          "targets": [
+            46318,
+            46393,
+            46459,
+            46474,
+            46474,
+            46358,
+            46318,
+            46318
+          ]
+        },
+        {
+          "channel": 1,
+          "default": 45872,
+          "record": 45715,
+          "table": 45787,
+          "targets": [
+            46797,
+            46823,
+            46901,
+            46870,
+            46908,
+            46864,
+            46851,
+            46970
+          ]
+        },
+        {
+          "channel": 1,
+          "default": 46318,
+          "record": 45720,
+          "table": 45803,
+          "targets": [
+            46768,
+            46803,
+            46829,
+            46927,
+            46829,
+            46829,
+            46829,
+            46977
+          ]
+        },
+        {
+          "channel": 3,
+          "default": 45892,
+          "record": 45725,
+          "table": 45819,
+          "targets": [
+            47314,
+            47020,
+            47271,
+            47393,
+            47065,
+            47087,
+            47156,
+            47224
+          ]
+        },
+        {
+          "channel": 3,
+          "default": 46318,
+          "record": 45730,
+          "table": 45835,
+          "targets": [
+            47341,
+            47051,
+            47281,
+            47424,
+            47079,
+            47118,
+            47183,
+            47231
+          ]
+        },
+        {
+          "channel": 4,
+          "default": 45916,
+          "record": 45735,
+          "table": 48134,
+          "targets": [
+            48256,
+            48250,
+            48262,
+            48250,
+            46318,
+            46707,
+            46572,
+            46741
+          ]
+        },
+        {
+          "channel": 4,
+          "default": 45924,
+          "record": 45740,
+          "table": 48150,
+          "targets": [
+            46318,
+            46318,
+            46318,
+            46318,
+            46318,
+            46672,
+            46582,
+            46753
+          ]
+        },
+        {
+          "channel": 0,
+          "default": 48203,
+          "record": 45745,
+          "table": 48166,
+          "targets": [
+            48259,
+            48247,
+            48247,
+            48247,
+            48256,
+            48253,
+            48247,
+            48256
+          ]
+        },
+        {
+          "channel": 0,
+          "default": 48189,
+          "record": 45750,
+          "table": 48166,
+          "targets": [
+            48259,
+            48247,
+            48247,
+            48247,
+            48256,
+            48253,
+            48247,
+            48256
+          ]
+        }
+      ],
+      "admitted_music_headers": [
+        {
+          "bytes": "0bff03000059be47be62be0000",
+          "header": 48576,
+          "index": 1,
+          "pointers": [
+            48729,
+            48711,
+            48738,
+            0
+          ],
+          "volume_controls": [
+            0,
+            0
+          ]
+        },
+        {
+          "bytes": "0bff00020300b057b0c1b02bb1",
+          "header": 48563,
+          "index": 7,
+          "pointers": [
+            45056,
+            45143,
+            45249,
+            45355
+          ],
+          "volume_controls": [
+            2,
+            3
+          ]
+        },
+        {
+          "bytes": "0b00f002003ebe1dbe36be0000",
+          "header": 48537,
+          "index": 8,
+          "pointers": [
+            48702,
+            48669,
+            48694,
+            0
+          ],
+          "volume_controls": [
+            2,
+            0
+          ]
+        },
+        {
+          "bytes": "0000f00100f7bd0dbe08be0000",
+          "header": 48550,
+          "index": 9,
+          "pointers": [
+            48631,
+            48653,
+            48648,
+            0
+          ],
+          "volume_controls": [
+            1,
+            0
+          ]
+        }
+      ],
+      "host_can_publish_bank": true,
+      "indirect_data_heads": [
+        [
+          45956,
+          "LDA",
+          "($E2),Y"
+        ],
+        [
+          45958,
+          "STA",
+          "($E0),Y"
+        ],
+        [
+          46280,
+          "LDA",
+          "($E4),Y"
+        ],
+        [
+          46291,
+          "LDA",
+          "($E4),Y"
+        ],
+        [
+          46319,
+          "LDA",
+          "($E0),Y"
+        ],
+        [
+          46324,
+          "LDA",
+          "($E0),Y"
+        ],
+        [
+          47721,
+          "LDA",
+          "($EC),Y"
+        ],
+        [
+          47842,
+          "LDA",
+          "($E6),Y"
+        ],
+        [
+          47933,
+          "LDA",
+          "($E6),Y"
+        ]
+      ],
+      "original_bank": 1,
+      "persistent_base_or_volume_candidate_writers": [
+        [
+          47865,
+          "DEC",
+          "SQ1RepeatCounter,X",
+          1572
+        ],
+        [
+          47879,
+          "STA",
+          "SQ1RepeatCounter,X",
+          1572
+        ],
+        [
+          47882,
+          "DEC",
+          "SQ1RepeatCounter,X",
+          1572
+        ],
+        [
+          47918,
+          "STA",
+          "SQ1FrmCountInit,X",
+          1568
+        ],
+        [
+          47950,
+          "STA",
+          "MusicSQ1PrdLow,X",
+          1536
+        ],
+        [
+          47958,
+          "STA",
+          "MusicSQ1PrdHi,X",
+          1537
+        ],
+        [
+          48943,
+          "STA",
+          "NoteLenTblOffset,X",
+          1579
+        ]
+      ],
+      "physical_PRG_bank": 15,
+      "pointer_writers": [
+        [
+          45942,
+          "STA",
+          "$E0"
+        ],
+        [
+          45946,
+          "STA",
+          "$E1"
+        ],
+        [
+          45948,
+          "STY",
+          "$E2"
+        ],
+        [
+          45952,
+          "STA",
+          "$E3"
+        ],
+        [
+          46272,
+          "STX",
+          "$E4"
+        ],
+        [
+          46276,
+          "STY",
+          "$E5"
+        ],
+        [
+          46282,
+          "STA",
+          "$00E0,Y"
+        ],
+        [
+          46321,
+          "STA",
+          "$E2"
+        ],
+        [
+          46326,
+          "STA",
+          "$E3"
+        ],
+        [
+          47711,
+          "STA",
+          "$EC"
+        ],
+        [
+          47716,
+          "STA",
+          "$ED"
+        ],
+        [
+          47816,
+          "STA",
+          "$E6"
+        ],
+        [
+          47821,
+          "STA",
+          "$E7"
+        ]
+      ],
+      "volume_roots": [
+        48314,
+        48325,
+        48335,
+        48346,
+        48387
+      ]
+    },
+    {
+      "SHA256": "b99b12c485aadc0289ac8f1e81f714d371a86758d8ddc3494eb9da8d4080b48d",
+      "actual_SFX_records": [
+        {
+          "channel": 0,
+          "default": 45858,
+          "record": 45705,
+          "table": 45755,
+          "targets": [
+            46318,
+            46379,
+            46446,
+            46467,
+            46488,
+            46351,
+            46318,
+            46318
+          ]
+        },
+        {
+          "channel": 0,
+          "default": 46318,
+          "record": 45710,
+          "table": 45771,
+          "targets": [
+            46318,
+            46393,
+            46459,
+            46474,
+            46474,
+            46358,
+            46318,
+            46318
+          ]
+        },
+        {
+          "channel": 1,
+          "default": 45872,
+          "record": 45715,
+          "table": 45787,
+          "targets": [
+            46797,
+            46823,
+            46901,
+            46870,
+            46908,
+            46864,
+            46851,
+            46970
+          ]
+        },
+        {
+          "channel": 1,
+          "default": 46318,
+          "record": 45720,
+          "table": 45803,
+          "targets": [
+            46768,
+            46803,
+            46829,
+            46927,
+            46829,
+            46829,
+            46829,
+            46977
+          ]
+        },
+        {
+          "channel": 3,
+          "default": 45892,
+          "record": 45725,
+          "table": 45819,
+          "targets": [
+            47314,
+            47020,
+            47271,
+            47393,
+            47065,
+            47087,
+            47156,
+            47224
+          ]
+        },
+        {
+          "channel": 3,
+          "default": 46318,
+          "record": 45730,
+          "table": 45835,
+          "targets": [
+            47341,
+            47051,
+            47281,
+            47424,
+            47079,
+            47118,
+            47183,
+            47231
+          ]
+        },
+        {
+          "channel": 4,
+          "default": 45916,
+          "record": 45735,
+          "table": 48134,
+          "targets": [
+            48256,
+            48250,
+            48262,
+            48250,
+            46318,
+            46707,
+            46572,
+            46741
+          ]
+        },
+        {
+          "channel": 4,
+          "default": 45924,
+          "record": 45740,
+          "table": 48150,
+          "targets": [
+            46318,
+            46318,
+            46318,
+            46318,
+            46318,
+            46672,
+            46582,
+            46753
+          ]
+        },
+        {
+          "channel": 0,
+          "default": 48203,
+          "record": 45745,
+          "table": 48166,
+          "targets": [
+            48259,
+            48247,
+            48247,
+            48247,
+            48256,
+            48253,
+            48247,
+            48256
+          ]
+        },
+        {
+          "channel": 0,
+          "default": 48189,
+          "record": 45750,
+          "table": 48166,
+          "targets": [
+            48259,
+            48247,
+            48247,
+            48247,
+            48256,
+            48253,
+            48247,
+            48256
+          ]
+        }
+      ],
+      "admitted_music_headers": [
+        {
+          "bytes": "0bfff0040400b026b057b08bb0",
+          "header": 48459,
+          "index": 4,
+          "pointers": [
+            45056,
+            45094,
+            45143,
+            45195
+          ],
+          "volume_controls": [
+            4,
+            4
+          ]
+        }
+      ],
+      "host_can_publish_bank": true,
+      "indirect_data_heads": [
+        [
+          45956,
+          "LDA",
+          "($E2),Y"
+        ],
+        [
+          45958,
+          "STA",
+          "($E0),Y"
+        ],
+        [
+          46280,
+          "LDA",
+          "($E4),Y"
+        ],
+        [
+          46291,
+          "LDA",
+          "($E4),Y"
+        ],
+        [
+          46319,
+          "LDA",
+          "($E0),Y"
+        ],
+        [
+          46324,
+          "LDA",
+          "($E0),Y"
+        ],
+        [
+          47721,
+          "LDA",
+          "($EC),Y"
+        ],
+        [
+          47842,
+          "LDA",
+          "($E6),Y"
+        ],
+        [
+          47933,
+          "LDA",
+          "($E6),Y"
+        ]
+      ],
+      "original_bank": 2,
+      "persistent_base_or_volume_candidate_writers": [
+        [
+          47865,
+          "DEC",
+          "SQ1RepeatCounter,X",
+          1572
+        ],
+        [
+          47879,
+          "STA",
+          "SQ1RepeatCounter,X",
+          1572
+        ],
+        [
+          47882,
+          "DEC",
+          "SQ1RepeatCounter,X",
+          1572
+        ],
+        [
+          47918,
+          "STA",
+          "SQ1FrmCountInit,X",
+          1568
+        ],
+        [
+          47950,
+          "STA",
+          "MusicSQ1PrdLow,X",
+          1536
+        ],
+        [
+          47958,
+          "STA",
+          "MusicSQ1PrdHi,X",
+          1537
+        ],
+        [
+          48943,
+          "STA",
+          "NoteLenTblOffset,X",
+          1579
+        ]
+      ],
+      "physical_PRG_bank": 16,
+      "pointer_writers": [
+        [
+          45942,
+          "STA",
+          "$E0"
+        ],
+        [
+          45946,
+          "STA",
+          "$E1"
+        ],
+        [
+          45948,
+          "STY",
+          "$E2"
+        ],
+        [
+          45952,
+          "STA",
+          "$E3"
+        ],
+        [
+          46272,
+          "STX",
+          "$E4"
+        ],
+        [
+          46276,
+          "STY",
+          "$E5"
+        ],
+        [
+          46282,
+          "STA",
+          "$00E0,Y"
+        ],
+        [
+          46321,
+          "STA",
+          "$E2"
+        ],
+        [
+          46326,
+          "STA",
+          "$E3"
+        ],
+        [
+          47711,
+          "STA",
+          "$EC"
+        ],
+        [
+          47716,
+          "STA",
+          "$ED"
+        ],
+        [
+          47816,
+          "STA",
+          "$E6"
+        ],
+        [
+          47821,
+          "STA",
+          "$E7"
+        ]
+      ],
+      "volume_roots": [
+        48314,
+        48325,
+        48335,
+        48346,
+        48387
+      ]
+    },
+    {
+      "SHA256": "004303db7eee58da524a3e2ed5902c34c6aeee4abf4dacbbb707c3c1c78613ff",
+      "actual_SFX_records": [
+        {
+          "channel": 0,
+          "default": 45858,
+          "record": 45705,
+          "table": 45755,
+          "targets": [
+            46318,
+            46379,
+            46446,
+            46467,
+            46488,
+            46351,
+            46318,
+            46318
+          ]
+        },
+        {
+          "channel": 0,
+          "default": 46318,
+          "record": 45710,
+          "table": 45771,
+          "targets": [
+            46318,
+            46393,
+            46459,
+            46474,
+            46474,
+            46358,
+            46318,
+            46318
+          ]
+        },
+        {
+          "channel": 1,
+          "default": 45872,
+          "record": 45715,
+          "table": 45787,
+          "targets": [
+            46797,
+            46823,
+            46901,
+            46870,
+            46908,
+            46864,
+            46851,
+            46970
+          ]
+        },
+        {
+          "channel": 1,
+          "default": 46318,
+          "record": 45720,
+          "table": 45803,
+          "targets": [
+            46768,
+            46803,
+            46829,
+            46927,
+            46829,
+            46829,
+            46829,
+            46977
+          ]
+        },
+        {
+          "channel": 3,
+          "default": 45892,
+          "record": 45725,
+          "table": 45819,
+          "targets": [
+            47314,
+            47020,
+            47271,
+            47393,
+            47065,
+            47087,
+            47156,
+            47224
+          ]
+        },
+        {
+          "channel": 3,
+          "default": 46318,
+          "record": 45730,
+          "table": 45835,
+          "targets": [
+            47341,
+            47051,
+            47281,
+            47424,
+            47079,
+            47118,
+            47183,
+            47231
+          ]
+        },
+        {
+          "channel": 4,
+          "default": 45916,
+          "record": 45735,
+          "table": 48134,
+          "targets": [
+            48256,
+            48250,
+            48262,
+            48250,
+            46318,
+            46707,
+            46572,
+            46741
+          ]
+        },
+        {
+          "channel": 4,
+          "default": 45924,
+          "record": 45740,
+          "table": 48150,
+          "targets": [
+            46318,
+            46318,
+            46318,
+            46318,
+            46318,
+            46672,
+            46582,
+            46753
+          ]
+        },
+        {
+          "channel": 0,
+          "default": 48203,
+          "record": 45745,
+          "table": 48166,
+          "targets": [
+            48259,
+            48247,
+            48247,
+            48247,
+            48256,
+            48253,
+            48247,
+            48256
+          ]
+        },
+        {
+          "channel": 0,
+          "default": 48189,
+          "record": 45750,
+          "table": 48166,
+          "targets": [
+            48259,
+            48247,
+            48247,
+            48247,
+            48256,
+            48253,
+            48247,
+            48256
+          ]
+        }
+      ],
+      "admitted_music_headers": [
+        {
+          "bytes": "00fff000003fb041b0aab00000",
+          "header": 48472,
+          "index": 3,
+          "pointers": [
+            45119,
+            45121,
+            45226,
+            0
+          ],
+          "volume_controls": [
+            0,
+            0
+          ]
+        }
+      ],
+      "host_can_publish_bank": true,
+      "indirect_data_heads": [
+        [
+          45956,
+          "LDA",
+          "($E2),Y"
+        ],
+        [
+          45958,
+          "STA",
+          "($E0),Y"
+        ],
+        [
+          46280,
+          "LDA",
+          "($E4),Y"
+        ],
+        [
+          46291,
+          "LDA",
+          "($E4),Y"
+        ],
+        [
+          46319,
+          "LDA",
+          "($E0),Y"
+        ],
+        [
+          46324,
+          "LDA",
+          "($E0),Y"
+        ],
+        [
+          47721,
+          "LDA",
+          "($EC),Y"
+        ],
+        [
+          47842,
+          "LDA",
+          "($E6),Y"
+        ],
+        [
+          47933,
+          "LDA",
+          "($E6),Y"
+        ]
+      ],
+      "original_bank": 4,
+      "persistent_base_or_volume_candidate_writers": [
+        [
+          47865,
+          "DEC",
+          "SQ1RepeatCounter,X",
+          1572
+        ],
+        [
+          47879,
+          "STA",
+          "SQ1RepeatCounter,X",
+          1572
+        ],
+        [
+          47882,
+          "DEC",
+          "SQ1RepeatCounter,X",
+          1572
+        ],
+        [
+          47918,
+          "STA",
+          "SQ1FrmCountInit,X",
+          1568
+        ],
+        [
+          47950,
+          "STA",
+          "MusicSQ1PrdLow,X",
+          1536
+        ],
+        [
+          47958,
+          "STA",
+          "MusicSQ1PrdHi,X",
+          1537
+        ],
+        [
+          48943,
+          "STA",
+          "NoteLenTblOffset,X",
+          1579
+        ]
+      ],
+      "physical_PRG_bank": 17,
+      "pointer_writers": [
+        [
+          45942,
+          "STA",
+          "$E0"
+        ],
+        [
+          45946,
+          "STA",
+          "$E1"
+        ],
+        [
+          45948,
+          "STY",
+          "$E2"
+        ],
+        [
+          45952,
+          "STA",
+          "$E3"
+        ],
+        [
+          46272,
+          "STX",
+          "$E4"
+        ],
+        [
+          46276,
+          "STY",
+          "$E5"
+        ],
+        [
+          46282,
+          "STA",
+          "$00E0,Y"
+        ],
+        [
+          46321,
+          "STA",
+          "$E2"
+        ],
+        [
+          46326,
+          "STA",
+          "$E3"
+        ],
+        [
+          47711,
+          "STA",
+          "$EC"
+        ],
+        [
+          47716,
+          "STA",
+          "$ED"
+        ],
+        [
+          47816,
+          "STA",
+          "$E6"
+        ],
+        [
+          47821,
+          "STA",
+          "$E7"
+        ]
+      ],
+      "volume_roots": [
+        48314,
+        48325,
+        48335,
+        48346,
+        48387
+      ]
+    },
+    {
+      "SHA256": "f0da3d0888317377dd115465429c8ac91462ff7555e6c00ed9bd697aadfbf7ef",
+      "actual_SFX_records": [
+        {
+          "channel": 0,
+          "default": 45858,
+          "record": 45705,
+          "table": 45755,
+          "targets": [
+            46318,
+            46379,
+            46446,
+            46467,
+            46488,
+            46351,
+            46318,
+            46318
+          ]
+        },
+        {
+          "channel": 0,
+          "default": 46318,
+          "record": 45710,
+          "table": 45771,
+          "targets": [
+            46318,
+            46393,
+            46459,
+            46474,
+            46474,
+            46358,
+            46318,
+            46318
+          ]
+        },
+        {
+          "channel": 1,
+          "default": 45872,
+          "record": 45715,
+          "table": 45787,
+          "targets": [
+            46797,
+            46823,
+            46901,
+            46870,
+            46908,
+            46864,
+            46851,
+            46970
+          ]
+        },
+        {
+          "channel": 1,
+          "default": 46318,
+          "record": 45720,
+          "table": 45803,
+          "targets": [
+            46768,
+            46803,
+            46829,
+            46927,
+            46829,
+            46829,
+            46829,
+            46977
+          ]
+        },
+        {
+          "channel": 3,
+          "default": 45892,
+          "record": 45725,
+          "table": 45819,
+          "targets": [
+            47314,
+            47020,
+            47271,
+            47393,
+            47065,
+            47087,
+            47156,
+            47224
+          ]
+        },
+        {
+          "channel": 3,
+          "default": 46318,
+          "record": 45730,
+          "table": 45835,
+          "targets": [
+            47341,
+            47051,
+            47281,
+            47424,
+            47079,
+            47118,
+            47183,
+            47231
+          ]
+        },
+        {
+          "channel": 4,
+          "default": 45916,
+          "record": 45735,
+          "table": 48134,
+          "targets": [
+            48256,
+            48250,
+            48262,
+            48250,
+            46318,
+            46707,
+            46572,
+            46741
+          ]
+        },
+        {
+          "channel": 4,
+          "default": 45924,
+          "record": 45740,
+          "table": 48150,
+          "targets": [
+            46318,
+            46318,
+            46318,
+            46318,
+            46318,
+            46672,
+            46582,
+            46753
+          ]
+        },
+        {
+          "channel": 0,
+          "default": 48203,
+          "record": 45745,
+          "table": 48166,
+          "targets": [
+            48259,
+            48247,
+            48247,
+            48247,
+            48256,
+            48253,
+            48247,
+            48256
+          ]
+        },
+        {
+          "channel": 0,
+          "default": 48189,
+          "record": 45750,
+          "table": 48166,
+          "targets": [
+            48259,
+            48247,
+            48247,
+            48247,
+            48256,
+            48253,
+            48247,
+            48256
+          ]
+        }
+      ],
+      "admitted_music_headers": [],
+      "host_can_publish_bank": false,
+      "indirect_data_heads": [
+        [
+          45956,
+          "LDA",
+          "($E2),Y"
+        ],
+        [
+          45958,
+          "STA",
+          "($E0),Y"
+        ],
+        [
+          46280,
+          "LDA",
+          "($E4),Y"
+        ],
+        [
+          46291,
+          "LDA",
+          "($E4),Y"
+        ],
+        [
+          46319,
+          "LDA",
+          "($E0),Y"
+        ],
+        [
+          46324,
+          "LDA",
+          "($E0),Y"
+        ],
+        [
+          47721,
+          "LDA",
+          "($EC),Y"
+        ],
+        [
+          47842,
+          "LDA",
+          "($E6),Y"
+        ],
+        [
+          47933,
+          "LDA",
+          "($E6),Y"
+        ]
+      ],
+      "original_bank": 5,
+      "persistent_base_or_volume_candidate_writers": [
+        [
+          47865,
+          "DEC",
+          "SQ1RepeatCounter,X",
+          1572
+        ],
+        [
+          47879,
+          "STA",
+          "SQ1RepeatCounter,X",
+          1572
+        ],
+        [
+          47882,
+          "DEC",
+          "SQ1RepeatCounter,X",
+          1572
+        ],
+        [
+          47918,
+          "STA",
+          "SQ1FrmCountInit,X",
+          1568
+        ],
+        [
+          47950,
+          "STA",
+          "MusicSQ1PrdLow,X",
+          1536
+        ],
+        [
+          47958,
+          "STA",
+          "MusicSQ1PrdHi,X",
+          1537
+        ],
+        [
+          48943,
+          "STA",
+          "NoteLenTblOffset,X",
+          1579
+        ]
+      ],
+      "physical_PRG_bank": 18,
+      "pointer_writers": [
+        [
+          45942,
+          "STA",
+          "$E0"
+        ],
+        [
+          45946,
+          "STA",
+          "$E1"
+        ],
+        [
+          45948,
+          "STY",
+          "$E2"
+        ],
+        [
+          45952,
+          "STA",
+          "$E3"
+        ],
+        [
+          46272,
+          "STX",
+          "$E4"
+        ],
+        [
+          46276,
+          "STY",
+          "$E5"
+        ],
+        [
+          46282,
+          "STA",
+          "$00E0,Y"
+        ],
+        [
+          46321,
+          "STA",
+          "$E2"
+        ],
+        [
+          46326,
+          "STA",
+          "$E3"
+        ],
+        [
+          47711,
+          "STA",
+          "$EC"
+        ],
+        [
+          47716,
+          "STA",
+          "$ED"
+        ],
+        [
+          47816,
+          "STA",
+          "$E6"
+        ],
+        [
+          47821,
+          "STA",
+          "$E7"
+        ]
+      ],
+      "volume_roots": [
+        48314,
+        48325,
+        48335,
+        48346,
+        48387
+      ]
+    }
+  ],
+  "bindings": {
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/.upstream/metroid/Source_Files/Bank00.asm": "63928b8e520442994cc21500561e431dd1d691a65eed8e3e0b2cbe880b75e847",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/.upstream/metroid/Source_Files/Bank01.asm": "b92ba04bf5a57d1ff902d58e966d526fa11a1b6d49de22787da394753593e90b",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/.upstream/metroid/Source_Files/Bank02.asm": "a4e7211975cfdac71102aa3c74be6c6fbc8cacb39d8f1ee979e75d3b875dc4bf",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/.upstream/metroid/Source_Files/Bank04.asm": "9535156a31d6a22e9a07dd41bcab7f4d8cef91042e5940caca2891fd660ad90c",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/.upstream/metroid/Source_Files/Bank05.asm": "931c0621c2c716fe29e78d303121f04398a84063da6fff80631b9afaa2ebe371",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/.upstream/metroid/Source_Files/Metroid_Defines.asm": "b75ef77199fd2ab1295b680f58599bd281ff4300c7e567aad7c15fef0b430b08",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/build/generated/guest-audio/metroid0.inc": "67e8676be101a79a40359ff9ca43b3db6350ab37612766381fbdb560c983a085",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/build/generated/guest-audio/metroid1.inc": "35c4b3f897c4c0482b379253ee3048baee7040f74d55a70c8c3301d2f5aeb798",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/build/generated/guest-audio/metroid2.inc": "57d057034ff1b71e2044db64157bb0681c2790b8e20443faa38faa22bdd6e92b",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/build/generated/guest-audio/metroid4.inc": "1e27e1643afb7e75bb4d50b1bb7ae049723ccc64e0c4001cfeff9a12e6923d3b",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/build/generated/guest-audio/metroid5.inc": "022505d6d5dac4b1ffcea62eb9c2a242e1d04063b3e90e98a0737d0f1b44af0d",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/src/bill_native_rare.s": "c0856a37991f5c57b7b772f6787ea2ae01d60e57c7f979215334e181415fd60d",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/src/collision.s": "7304ebc7ede2084cca24e7352049238a6cca02429b8d99133b14b3bf7e6a5e91",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/src/common.s": "270d537017294aba09d203773987d8b13b1199824c14b414de18d76849cdd9e5",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/src/game.s": "ce537bee52525815762b89d5e2a432aa10140bbadac28560344f18cf4c367dd6",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/src/guest_audio.s": "c916cc7a9836aa8b7d0e94849acc16ab51bcce0da39a8cffabe76ac0de34eb91",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/src/guest_injury.s": "ab4479d43882ad0cd270982e9e637df1969d4508894de0d60e0114c5d61f923e",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/src/level_tiles.s": "ccfeacb8766a401c1fee7ce70125c8c3981e002855345c68a468e0748b0d1ece",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/src/level_variants.s": "73ebc28100e0075c6146eae411a1fd7f0abd19867a54276fea0bb776b64e1f07",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/src/megaman_death.s": "f19a8acc3db5a77bf5dca76d6eee4a1e94744d1e5a0ffac18240a768f3de289c",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/src/object.s": "1bd79585526d88aad2313c675c92b40c27d82d0c4b3f0597b995e6f9ed4acd9b",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/src/player.s": "2fdb1b643956ccd1d220311f3e17bf4c4b84868de546871b4ca05a0f64a5ef6f",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/src/reset.s": "e108562a322dfe93c95caec209dd44329bee5ecedc6bd08083f80497f05172f5",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/src/roster.s": "17a3e4753cd9c9171c38e39f2d6e0621e32c9d49ec03fc654aeb12a64b654bf3",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/src/samus.s": "0b39ad7ad53161dc92d086d1256e9cabce8155bf78265c9d60216844856eba5b",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/src/samus_audio.s": "06b20616f1357a4d0e49fbec4c7b776d23e93005b644bee4c4dbcee006de5295",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/src/sound_test.s": "9ddf8dc1b1fb29cbc4a0ccf5e5643775979192b4d667e40a1cfaee1e96d5d7d3",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/src/sound_test_tables.inc": "14e194fb40efab9af952184d4ecebdd8eff5f81368b369e2278f60a580e60843",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/check_shared_ff_lease_ram_1203.py": "f194f21ab1198bbca92e91d5319acc549efa9e242a0353efbb90b0dbbfc14f2c",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/check_shared_ff_lease_ram_domains_1203.py": "0269672497b65fd60db9398b1817f3f3dcc4aad0f7c626245adeae989f43e139",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/check_shared_ff_lease_ram_metroid_1203.py": "f8cc9cdecd3e631bc2dcef59bd1e6849e4df70fc6d6e70615b395f833ce33240",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/prepare_guest_audio.py": "469ae234053dc019285e1d49bbcfd833c881c07d90b081a4842643bb61bff986",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/reference/import_samus_audio.py": "70d636dcfdc59dd60e3779e760117878b1f83b5feb61dbeb8d5e4d21f9e41b55"
+  },
+  "current_all_five_banks_reconstructed": {
+    "all5_current_banks_freshly_reconstructed": true,
+    "banks": [
+      {
+        "SHA256": "97eb0e33f9abd1d8cbc3972d7ece7665df62ce1568987ca592d01b40d53f455d",
+        "bytes": 8192,
+        "current_offset": 114704,
+        "direct_indexed_candidate_hits": [],
+        "documented_audio_memory_heads": 405,
+        "indirect_heads": [
+          [
+            45956,
+            "LDA",
+            "(SFXPtrE2),Y"
+          ],
+          [
+            45958,
+            "STA",
+            "(SFXPtrE0),Y"
+          ],
+          [
+            46280,
+            "LDA",
+            "(SFXPtrE4),Y"
+          ],
+          [
+            46291,
+            "LDA",
+            "(SFXPtrE4),Y"
+          ],
+          [
+            46319,
+            "LDA",
+            "(SFXPtrE0),Y"
+          ],
+          [
+            46324,
+            "LDA",
+            "(SFXPtrE0),Y"
+          ],
+          [
+            47721,
+            "LDA",
+            "($EC),Y"
+          ],
+          [
+            47842,
+            "LDA",
+            "($E6),Y"
+          ],
+          [
+            47933,
+            "LDA",
+            "($E6),Y"
+          ]
+        ],
+        "indirect_initialized_pointer_proof_complete": false,
+        "original_bank": 0
+      },
+      {
+        "SHA256": "1e50c5af7eb4fad326ccbd6db80b3dfead34193c3f74ee1388560ff3930766bc",
+        "bytes": 8192,
+        "current_offset": 122896,
+        "direct_indexed_candidate_hits": [],
+        "documented_audio_memory_heads": 405,
+        "indirect_heads": [
+          [
+            45956,
+            "LDA",
+            "($E2),Y"
+          ],
+          [
+            45958,
+            "STA",
+            "($E0),Y"
+          ],
+          [
+            46280,
+            "LDA",
+            "($E4),Y"
+          ],
+          [
+            46291,
+            "LDA",
+            "($E4),Y"
+          ],
+          [
+            46319,
+            "LDA",
+            "($E0),Y"
+          ],
+          [
+            46324,
+            "LDA",
+            "($E0),Y"
+          ],
+          [
+            47721,
+            "LDA",
+            "($EC),Y"
+          ],
+          [
+            47842,
+            "LDA",
+            "($E6),Y"
+          ],
+          [
+            47933,
+            "LDA",
+            "($E6),Y"
+          ]
+        ],
+        "indirect_initialized_pointer_proof_complete": false,
+        "original_bank": 1
+      },
+      {
+        "SHA256": "b99b12c485aadc0289ac8f1e81f714d371a86758d8ddc3494eb9da8d4080b48d",
+        "bytes": 8192,
+        "current_offset": 131088,
+        "direct_indexed_candidate_hits": [],
+        "documented_audio_memory_heads": 405,
+        "indirect_heads": [
+          [
+            45956,
+            "LDA",
+            "($E2),Y"
+          ],
+          [
+            45958,
+            "STA",
+            "($E0),Y"
+          ],
+          [
+            46280,
+            "LDA",
+            "($E4),Y"
+          ],
+          [
+            46291,
+            "LDA",
+            "($E4),Y"
+          ],
+          [
+            46319,
+            "LDA",
+            "($E0),Y"
+          ],
+          [
+            46324,
+            "LDA",
+            "($E0),Y"
+          ],
+          [
+            47721,
+            "LDA",
+            "($EC),Y"
+          ],
+          [
+            47842,
+            "LDA",
+            "($E6),Y"
+          ],
+          [
+            47933,
+            "LDA",
+            "($E6),Y"
+          ]
+        ],
+        "indirect_initialized_pointer_proof_complete": false,
+        "original_bank": 2
+      },
+      {
+        "SHA256": "004303db7eee58da524a3e2ed5902c34c6aeee4abf4dacbbb707c3c1c78613ff",
+        "bytes": 8192,
+        "current_offset": 139280,
+        "direct_indexed_candidate_hits": [],
+        "documented_audio_memory_heads": 405,
+        "indirect_heads": [
+          [
+            45956,
+            "LDA",
+            "($E2),Y"
+          ],
+          [
+            45958,
+            "STA",
+            "($E0),Y"
+          ],
+          [
+            46280,
+            "LDA",
+            "($E4),Y"
+          ],
+          [
+            46291,
+            "LDA",
+            "($E4),Y"
+          ],
+          [
+            46319,
+            "LDA",
+            "($E0),Y"
+          ],
+          [
+            46324,
+            "LDA",
+            "($E0),Y"
+          ],
+          [
+            47721,
+            "LDA",
+            "($EC),Y"
+          ],
+          [
+            47842,
+            "LDA",
+            "($E6),Y"
+          ],
+          [
+            47933,
+            "LDA",
+            "($E6),Y"
+          ]
+        ],
+        "indirect_initialized_pointer_proof_complete": false,
+        "original_bank": 4
+      },
+      {
+        "SHA256": "f0da3d0888317377dd115465429c8ac91462ff7555e6c00ed9bd697aadfbf7ef",
+        "bytes": 8192,
+        "current_offset": 147472,
+        "direct_indexed_candidate_hits": [],
+        "documented_audio_memory_heads": 405,
+        "indirect_heads": [
+          [
+            45956,
+            "LDA",
+            "($E2),Y"
+          ],
+          [
+            45958,
+            "STA",
+            "($E0),Y"
+          ],
+          [
+            46280,
+            "LDA",
+            "($E4),Y"
+          ],
+          [
+            46291,
+            "LDA",
+            "($E4),Y"
+          ],
+          [
+            46319,
+            "LDA",
+            "($E0),Y"
+          ],
+          [
+            46324,
+            "LDA",
+            "($E0),Y"
+          ],
+          [
+            47721,
+            "LDA",
+            "($EC),Y"
+          ],
+          [
+            47842,
+            "LDA",
+            "($E6),Y"
+          ],
+          [
+            47933,
+            "LDA",
+            "($E6),Y"
+          ]
+        ],
+        "indirect_initialized_pointer_proof_complete": false,
+        "original_bank": 5
+      }
+    ],
+    "page07_PPU_string": "Original Metroid07A1..07F0 is video state outside this audio region. No direct/indexed instruction in the documented audio region accesses it.",
+    "passed": true,
+    "scope": "Fresh source/current-byte proof for direct/indexed audio operands; this is not a complete initialized E0/E2/E4/E6/EC stream-pointer theorem."
+  },
+  "excluded_raw_queue_counterexample": {
+    "description": "The host retains Area2 flag08 if an externally supplied simultaneous non-death/non-hurry Event forcesbank1. This selects unused bank1/header4/noisebase0700; the genuine water publication/mode/content theorem above excludes thisrequest. Arbitraryqueuepair injection is not certified.",
+    "exact_pair": {
+      "AreaMusicQueue": 2,
+      "EventMusicQueue": 4
+    },
+    "header_index": 4,
+    "root_bank": 1,
+    "safe_other_mixed_underground_case": "Area4 plusEvent selectsbank1/header3; all nonzero bases0100/0300/0500 stay below07EE foranybyteY. It is musically unsupported but not a07EEalias."
+  },
+  "global_all_owner_07EE_exclusion": false,
+  "host_current_code": [
+    {
+      "PC": 59471,
+      "SHA256": "800a59c515538f2072dce55fc12cb826dfc046ecea4b515f87003e02eb1a7d35",
+      "bytes": 37,
+      "name": "SamusAudioInit"
+    },
+    {
+      "PC": 59508,
+      "SHA256": "987e2de5c5d0c9cb4192ab3d9d6dddd843297b0cef0aadb08a67d8c2a1028bdc",
+      "bytes": 718,
+      "name": "SamusAudioUpdate"
+    },
+    {
+      "PC": 60226,
+      "SHA256": "6557930368ad350a64f06b2d553d4a6eea9125747c2d114a281a021ba6dcdc59",
+      "bytes": 38,
+      "name": "SamusAudioSfxScans"
+    },
+    {
+      "PC": 60623,
+      "SHA256": "c8a8c0f45110014c691faa08fa0ddab03d334815b833f9cd6f00ad142b3b3a4f",
+      "bytes": 28,
+      "name": "GuestMetroidStoreIndirectY"
+    },
+    {
+      "PC": 47028,
+      "SHA256": "255638b82f8bf5d98453d808779a2a959cb17fdecec588222c67b078b64fa282",
+      "bytes": 222,
+      "name": "SoundTestAudioTick"
+    },
+    {
+      "PC": 42202,
+      "SHA256": "e424fcdd03c1d648b4fda77d9d96b6e2dffecb301a3e19e190db97efe27669f7",
+      "bytes": 178,
+      "name": "SoundTestReset"
+    }
+  ],
+  "initialized_soundtest_all14_music_roots_closed": true,
+  "initialized_supported_Metroid_roots_closed": true,
+  "input_SHA256": "ddfd9faae3921f72f1f1027df7abc594b6fb17bbf05eb5c9d82404000567d4c0",
+  "music_lifecycle": "SamusAudioInit clears all142private state bytes; change of bank or anynew host music request runsB404, clearingCurrentMusic before use. Music headers are copied as13bytes before playback. Continuing playback keeps base words; repeat flags route only initialized song flags.",
+  "named_host_state_writer_census": [
+    [
+      24,
+      "sta SmAudioRam,x"
+    ],
+    [
+      36,
+      "sta SmAudioBank"
+    ],
+    [
+      38,
+      "sta SmAudioCurrent"
+    ],
+    [
+      59,
+      "sta SmAudioFlag"
+    ],
+    [
+      60,
+      "sta SmAudioMulti"
+    ],
+    [
+      83,
+      "sta SmAudioBank"
+    ],
+    [
+      84,
+      "sty SmAudioFlag"
+    ],
+    [
+      88,
+      "sta SmAudioFlag"
+    ],
+    [
+      90,
+      "sta SmAudioMulti"
+    ],
+    [
+      103,
+      "sta SmAudioBank"
+    ],
+    [
+      105,
+      "sta SmAudioMulti"
+    ],
+    [
+      167,
+      "sta SmAudioCurrent"
+    ],
+    [
+      169,
+      "sta SmAudioRam+$2c"
+    ],
+    [
+      173,
+      "sta SmAudioRam+$2c"
+    ],
+    [
+      176,
+      "sta SmAudioRam+$85"
+    ],
+    [
+      178,
+      "sta SmAudioRam+$84"
+    ],
+    [
+      185,
+      "sta SmAudioRam+$1f"
+    ],
+    [
+      195,
+      "sta SmAudioRam+$81"
+    ],
+    [
+      202,
+      "sta SmAudioRam+$81"
+    ],
+    [
+      209,
+      "sta SmAudioRam+$83"
+    ],
+    [
+      216,
+      "sta SmAudioRam+$83"
+    ],
+    [
+      223,
+      "sta SmAudioRam+$80"
+    ],
+    [
+      230,
+      "sta SmAudioRam+$81"
+    ],
+    [
+      236,
+      "sta SmAudioRam+$83"
+    ],
+    [
+      242,
+      "sta SmAudioRam+$84"
+    ],
+    [
+      249,
+      "sta SmAudioRam+$80"
+    ],
+    [
+      256,
+      "sta SmAudioRam+$81"
+    ],
+    [
+      263,
+      "sta SmAudioRam+$83"
+    ]
+  ],
+  "ordinary_water_admission": {
+    "actual_water_data": [
+      {
+        "PC": 47428,
+        "SHA256": "977d298c18f9d8789cc90b0ce1d147ea3b0c1b401cf88cb72a753c060444ea90",
+        "bytes": 63,
+        "flagpole_or_axe": 0,
+        "name": "L_WaterArea1",
+        "object_count": 30
+      },
+      {
+        "PC": 47491,
+        "SHA256": "28d9f89cc1a0f3ab5b09c00b1b76c53e92a6fbc80cbbac928137e198fb1e32ad",
+        "bytes": 123,
+        "flagpole_or_axe": 0,
+        "name": "L_WaterArea2",
+        "object_count": 60
+      },
+      {
+        "PC": 47614,
+        "SHA256": "c5ba2b80698d390af13081f6bc861b8f83e8a0cef88b78417af10211ffc21507",
+        "bytes": 27,
+        "flagpole_or_axe": 0,
+        "name": "L_WaterArea3",
+        "object_count": 12
+      },
+      {
+        "PC": 44190,
+        "SHA256": "8667a3070bc6653079485e10f189ee86ee8b99c8fcb28237e29cb6a4caffa337",
+        "bytes": 17,
+        "flagpole_flags": 0,
+        "name": "E_WaterArea1",
+        "parsed_enemy_ids": [
+          7,
+          39,
+          39,
+          7,
+          7
+        ]
+      },
+      {
+        "PC": 44207,
+        "SHA256": "a6af6126b0a5fb2255882a352cdb629c28e5139beb65a71ac0a031857c837248",
+        "bytes": 42,
+        "flagpole_flags": 0,
+        "name": "E_WaterArea2",
+        "parsed_enemy_ids": [
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7
+        ]
+      },
+      {
+        "PC": 44249,
+        "SHA256": "053ab62ec1e6f913aa68a583e35e921e9c0fee8a7cf680abe81a695aa54ece7e",
+        "bytes": 20,
+        "flagpole_flags": 0,
+        "name": "E_WaterArea3",
+        "parsed_enemy_ids": [
+          27,
+          7,
+          29,
+          27,
+          7,
+          7,
+          27,
+          29
+        ]
+      }
+    ],
+    "authoritative_current_campaign": {
+      "AreaDataHOffsets": "0003191c",
+      "EnemyAddrHOffsets": "1f061c00",
+      "GetAreaDataAddrs_PC": 40960,
+      "GetAreaDataAddrs_SHA256": "768ad463a9e38f3a84be1db418452d6209c424744843a1781496054ffe54691a",
+      "GetAreaDataAddrs_bytes": 146,
+      "USE_SMB2J_FEATURES": 0,
+      "actual_HpLoadArea": {
+        "PC": 43877,
+        "SHA256": "63b7c990fa37657b93aef231abaf8c5f5856138865b3bb5d9b718779a9991578",
+        "bytes": 52,
+        "physical_bank": 26
+      },
+      "discovered_water_records": 3,
+      "scope": "The current authoritative area-loader chain calls the native34-record tables directly; itswater partition is exactly3records. SMB2J/AllNightNippon additional campaign engines are not installed in this exact image. Historical private frontends/references are not runtimelevel sources. This proof must be regenerated if a campaign, loader, table, nativevalidobject domain or authored level overlay changes.",
+      "total_area_records": 34,
+      "total_enemy_records": 34
+    },
+    "clauses": [
+      "SecondaryGameSetup publishes area music as its only mode task and returns; it does not execute GameCore in that Main.",
+      "The other GetAreaMusic caller is star expiry in GameCore. Samus does not publish an extra event from its private movement/weapon source.",
+      "In a water GameCore, injury/pit/pipe/timeout requests are Death1,Silence80 orHurry40; these do not forcebank1 while keepingarea08.",
+      "The remaining same-GameCore event is EndOfLevel4. It requires the flagpole/engine4\u21925 lineage. All actualwater object/enemy streams exclude flagpole and axe; current authored level-column overlays do not selectwater.",
+      "InitializeArea callsInitializeMemory beforeloadingnewarea; nativeEnemy_ID data is cleared, so anoldflagpole cannot survivefromthepreviousarea.",
+      "GameOver/Victory non-death events are separate mode tasks, so they do not share the GetAreaMusic GameCore/secondary-setup task.",
+      "Both normal and busy NMI runAudioUpdate; SamusAudioUpdate clearsArea/Event queues on every exit includingmute/pause. A catchup Main requires an interveningNMI (NmiSkipped change), so requests do not carry across these separate mode tasks.",
+      "SoundTest has its own explicitGround1 event priming and reset; it never combinesWater2 with anevent request."
+    ],
+    "current_GetAreaMusic_near_callers": [
+      33886,
+      34702
+    ],
+    "excluded": "Arbitrary externally supplied queue pairs, corrupted object IDs, forced engine5 inwater, or jumping into a mode task without its source transition are not existing initialized gameplay/audio ABI.",
+    "nonwater_level_override_selector": [
+      64,
+      65,
+      49,
+      35,
+      39,
+      32,
+      44,
+      97
+    ],
+    "passed": true,
+    "scope": "Genuine initialized native area/mode/control-flow for SelectedSamus2, with the original valid level and object ID domains. This is not a raw queue-injection API theorem."
+  },
+  "passed": true,
+  "pointer_contracts": {
+    "E0": "APU channel00/04/08/0C plusY0..3 writes only typed GuestNativeApu/Dirty SRAM. During SFX selection E0 is a rooted ROM table.",
+    "E2": "LoadSFXData setsB200+byteinput; every byteY is safe. SFX control targets are the ten rooted tables above.",
+    "E4": "CheckSFXFlag setsB200+one of ten record offsets; even all byteY cannot reach nativeRAM.",
+    "E6": "Four header base words are initialized by BF2F only; current channelX0..3, zero high skips read. Commands update only byte offsets/repeats.",
+    "EC": "Header controls0..5 select one of five immutable volume roots. Zero skips; every byte volumeindex remains outside all protected native mirrors."
+  },
+  "protected_addresses": [
+    2030,
+    2031,
+    2032
+  ],
+  "supported_host_roots": "Ordinary individual area requests: bank1 index7(default)/1(castle),bank2 index4(water),bank4 index3(underground); pipeindex8 and eventindex9 usebank1. SoundTest14music plusallnativeSFX queues use the same host, reset, andGround1 event priming. Originalbanks0/5 are never published by this host."
+}

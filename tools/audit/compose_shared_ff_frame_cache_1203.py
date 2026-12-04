@@ -16,6 +16,11 @@ import study_shared_ff_frame_end_1203 as End
 
 ROOT = Layout.ROOT
 PARENT = Begin.PARENT
+CANDIDATE = '4163414fb60303723f4f65940bf4605416d84728b5ab646ddd35ef9209708a7d'
+CURRENT_PARENT = PARENT
+QUALIFIED = False
+PATCH_SOURCE = ROOT / 'docs/qa/shared-ff-frame-cache-corrected-main-source-1203.json'
+PATCH_SHA256 = '234542c96c9b861484688d1d2ed2b65aae164b0dceb8e4e3b0198b1ab7c03632'
 LEASE = 0x07ee
 H = lambda b: sha256(b).hexdigest()
 off = Begin.off
@@ -132,6 +137,50 @@ rts
         new_code_bytes=len(occupied), conditional_gate_funders=sorted(COLD),
         helpers=used, changed_bytes=sum(len(bytes.fromhex(r['old'])) for r in edits), edits=edits,
         source_SHA256=H(Path(__file__).read_bytes()), files_written=0)
+
+
+def patch_data():
+    """Read only the exact small edit journal from the retained source proof."""
+    blob = PATCH_SOURCE.read_bytes()
+    assert H(blob) == PATCH_SHA256, 'Frozen source patch journal changed'
+    proof = json.loads(blob)
+    assert proof['passed'] and proof['source_CPU_only'] and not proof['Mesen']
+    assert proof['parent_SHA256'] == PARENT and proof['candidate_SHA256'] == CANDIDATE
+    rows = proof['construction']['edits']
+    end = 0
+    for row in rows:
+        at = row['offset']
+        old, new = bytes.fromhex(row['old']), bytes.fromhex(row['new'])
+        assert len(old) == len(new) > 0 and end <= at and at + len(old) <= 2097168
+        end = at + len(old)
+    return rows
+
+
+def inverse(image):
+    image = bytes(image)
+    assert H(image) == CANDIDATE, 'Only the exact tested candidate is invertible'
+    recovered = bytearray(image)
+    for row in patch_data():
+        at = row['offset']
+        old, new = bytes.fromhex(row['old']), bytes.fromhex(row['new'])
+        assert recovered[at:at + len(new)] == new
+        recovered[at:at + len(new)] = old
+    result = bytes(recovered)
+    assert H(result) == PARENT
+    return result
+
+
+def compose(raw):
+    result, _ = construction(raw)
+    assert H(result) == CANDIDATE and inverse(result) == bytes(raw)
+    return result
+
+
+def describe(raw):
+    result, proof = construction(raw)
+    assert H(result) == CANDIDATE and inverse(result) == bytes(raw)
+    return dict(proof, exact_patch_journal=PATCH_SOURCE.relative_to(ROOT).as_posix(),
+                exact_patch_journal_SHA256=PATCH_SHA256)
 
 
 if __name__ == '__main__':
