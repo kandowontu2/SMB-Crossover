@@ -4,7 +4,11 @@ All 101 current identities were audited against the installed ddfd build using a
 
 Parodius: three original character themes are staged. SMB3: all 12 area/event selections are staged for Mario and Luigi. These components retain ordered APU writes and DMC sample data. Runtime mapping, storage placement, persistent DMC mapping and emulator verification are pending.
 
-Together the staged components need 25,383 unique compressed music bytes and 5,061 sample bytes, plus player code, descriptors and persistent DMC mirrors. Chip and TMNT replay trials remain unresolved; the Chip original-driver component is the next port.
+Together the staged Parodius and SMB3 components need 25,383 unique compressed music bytes and 5,061 sample bytes, plus player code, descriptors and persistent DMC mirrors.
+
+Chip and Dale now have a separate original-driver component: 14,714 bytes of shared code and music data before the host adapter. It passed 11,275 source comparisons with 56,512 ordered APU writes. This component is not installed in the ROM. The earlier Chip frame-replay trial and the TMNT replay trial remain failed; neither is being used as a replacement.
+
+The integration workers are checking existing soundtrack storage for safe repacking. Every current PRG bank is populated. No music bank, scratch RAM, DMC mirror, or host route has been reassigned yet.
 
 The table below reports current music, not the staged replacements. An unclassified native route is not a completed soundtrack audit.
 

@@ -1,7 +1,28 @@
-# FF frame-cache work in progress, December 3
+# FF frame-cache delivery, December 3
 
-The installed Downloads nightly is still `ddfd9faa`. No frame-cache ROM has
-been installed or emitted. The corrected in-memory candidate is `4163414f`.
+The installed Downloads nightly is now `4163414f`. All twelve private and
+twelve actual Downloads test groups passed, with matching receipt and
+controller hashes. Installed and shared-queue ROM bytes match. Patch guards
+are clear. No backup, release, video, or capture files were created.
+
+Mesen measured an average saving of **1,882 CPU cycles per update** for each
+FF class while idle or walking. Their sampled lag count remains 64 out of 96
+video frames; this improves the CPU budget but does not yet remove the visible
+slowdown. Mario and Mini Mario retain zero sampled lag with four extra cycles
+per update. Samus retains zero with one extra cycle; Rogue Dawn's count is
+unchanged at 38. The checks cover eight Easy 1-1 opening identities and four
+FF natural-Goomba controls in each launch context, not full-stage or all-roster
+lag-free performance.
+
+Final source proof: `shared-ff-frame-cache-source-1203.json`, SHA-256
+`3daac40e30e0242a262cc79164fe3b49d961acbdea18933400058eabf2b4d0c7`.
+Final native proof: `shared-ff-frame-cache-native-1203.json`, SHA-256
+`f1c0e803d404ae243941e171d54094c1774ab04c4389c12c047901016207a84a`.
+The source proof binds 1,836 dependencies, 224 paired Main updates, eight
+independent paired cold starts, and 2,022 interrupt vectors. Independent
+review found no concrete blocker. Larger common costs are being profiled next.
+
+The development notes below describe how this candidate was qualified.
 
 The corrected candidate passed eight independent paired cold/menu/Start
 sequences and 224 mixed updates. All four FF classes saved 1,956 CPU cycles per
@@ -52,8 +73,8 @@ GameCore bridge pairs, 132,352 Main-end/NMI predicate pairs, and the physical
 fragmented-layout comparison. They are separate from whole-game qualification.
 The two original MM3 copies, Zelda audio reads and declared valid sprite-table
 publications now exclude $07EE under their documented initialized-pointer and
-valid-index contracts. The combined RAM audit is still explicitly **not passed**
-while imported Metroid/Contra/Castlevania stream-pointer domains are checked.
+valid-index contracts. At that earlier stage, the RAM audit remained pending
+for imported Metroid/Contra/Castlevania stream-pointer domains.
 
 The initialized-domain RAM prerequisite is now merged and passed, including
 the Metroid water case and imported Contra/Castlevania streams. A separate
@@ -68,14 +89,14 @@ remain literal; the inherited C-shadow publication gap and normal $0139/$0146
 updates have exact source protocols. Fresh future-reader analysis covers the
 42-cell retired stack union. The twelve-funder reader ledger is also complete.
 Its separate previous-owner/mode ancestry protocol and the shared public
-decoder interrupt-prefix tests are still being finished.
+decoder interrupt-prefix tests are now complete and bound by the final proof.
 
 Fresh Mesen baseline checks passed eight openings and four FF enemy controls
-on the unchanged Downloads ROM. Those establish comparison data; the candidate
-has not been emitted or run in Mesen. Native comparison, installation and actual
-Downloads validation remain required. Releases stay empty.
+on the unchanged parent Downloads ROM. The subsequent candidate and actual
+Downloads comparisons also passed, as reported above. Releases stay empty.
 
-One helper is now porting missing character music at the user's request. New
-Parodius and SMB3 source components preserve ordered APU writes and DMC data;
-their mappings, storage and host playback remain unintegrated. Existing pinned
-audio routes stay unchanged while this lag candidate is qualified.
+The music helper has prepared Parodius and SMB3 components preserving ordered
+APU writes and DMC data, plus a separate Chip/Dale original-driver component.
+Their mappings, storage, scratch ownership, and host playback remain
+unintegrated. Current music routes are unchanged. Two helpers now split the
+playback adapter and safe soundtrack repacking; the third profiles shared lag.

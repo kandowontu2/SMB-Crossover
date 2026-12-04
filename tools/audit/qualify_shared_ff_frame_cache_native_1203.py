@@ -113,6 +113,7 @@ if __name__ == '__main__':
     parser.add_argument('--out', type=Path, required=True)
     args = parser.parse_args()
     result = qualify(args.proof, args.journal, args.downloads_journal)
+    args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(result, indent=2, sort_keys=True) + '\n', encoding='utf-8')
     print(json.dumps(dict(passed=True, SHA256=H(args.out.read_bytes()), checks=len(result['checks']),
                          Downloads=result['actual_Downloads_verified'], costs=result['opening_cost_comparisons'])), flush=True)
