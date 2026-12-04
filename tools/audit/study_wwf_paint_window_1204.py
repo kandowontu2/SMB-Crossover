@@ -21,7 +21,7 @@ class Capture(T.AuditCPU):
             first=m[0x6c08];used=m[0x6c0a]
             marks=[dict(offset=i,Y=m[0x200+i],attr=m[0x202+i])for i in range(0,256,4)if m[0x202+i]&0x18]
             ROWS.append(dict(first=first,used=used,marks=marks,
-                outside=[r for r in marks if not first<=r['offset']<first+used],
+                outside=[r for r in marks if ((r['offset']-first)&255)>=used],
                 epoch=m[0xdeb4],PC=self.pc,SP=self.sp))
         return super().step()
 
