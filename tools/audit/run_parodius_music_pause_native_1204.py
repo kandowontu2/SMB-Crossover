@@ -20,6 +20,7 @@ FLOW = r'''
   'Pause preserves source cursor')
  assert(emu.getState()['apu.dmc.outputLevel']==heldDac,'Pause preserves DAC output')
  audio.pause={held_video_frames=20,ticks=held,stream=heldBank,pointer=heldPointer,DAC=heldDac}
+ ready(function()return r(0x777)&0x80==0 end)
  press(16);ready(function()return r(0x777)&1==0 end)
  ready(function()return audio.ticks>=held+4 end)
  assert(r(0x6f37)==0xf0,'Resume preserves music owner')
