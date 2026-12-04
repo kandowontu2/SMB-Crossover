@@ -1,5 +1,5 @@
 {
-  "CURRENT_PRIORITY": "Continue global lag reduction and the user-requested placeholder music ports. The FF frame-cache update 4163414f is delivered: all 12 private and 12 actual Downloads groups match exactly. Native FF idle/walk savings average 1,882 CPU cycles per update; sampled lag counts are unchanged. Larger shared costs are being profiled. Authentic Parodius, SMB3, and Chip/Dale components are prepared but not integrated. Keep releases empty and storage capped.",
+  "CURRENT_PRIORITY": "Continue lag reduction and the user-requested placeholder music ports on MMC5, which the user prefers to retain. The FF frame-cache update 4163414f is delivered: all 12 private and 12 actual Downloads groups match exactly. Native FF idle/walk savings average 1,882 CPU cycles per update; sampled lag counts are unchanged. The five-cohort common-cost profile is complete; its largest new bounded lead is Rogue's Metroid audio mask selector. Authentic Parodius, SMB3, and Chip/Dale components are prepared but not integrated. Keep releases empty and storage capped.",
   "JOINT_ROUTES_WORK_1203": {
     "status": "Delivered and fully verified; final native QA8360fcd7",
     "parent_SHA256": "696eef4ed674ed2a5e86d94e5d11b2bc0d84531e3ec1af8dbc18091e78134f43",
@@ -57,7 +57,16 @@
     "FF_auth_candidate_shape": "No lease/RAM/runtime exists yet. Proposed new internal-only typed entries inside post-UI GameCore may reuse only a successful header-equality check. Keep public/cold/API/load/retire guards and Ready/engine/epoch/gameplay predicates. Retain old C5116 save/map/restore pair on cache hits to avoid new mapper normalization. Revoke before every load/invalidate/replacement and logicalMain end. Dedicated declared RAM, exact boundary hooks, internal entry table and ABI/ISR/fault qualification are still required. Arbitrary unsignalled mid-interval header corruption cannot preserve old per-call fault detection without rereading; it is not silently accepted as equivalent.",
     "common_SFC_findings": "Prince fresh strict source profiles on696 (16warm then one idleMain each) reached117 Sonic,110 Hogan,114 Prince SFC leaf calls; only1same-tag call/Main. Ordinary wrapper exclusive cost53cycles. No concrete generic9–10cycle reduction preserves AXYP,nesting,CurrentBank/5115 and SMC effects. FC accepted-key path reaches5/Main at149exclusive cycles each; deliveredD6 removes movement, leaving4, below1000gross cycles. Source-only facts, no new native saving/candidate. Final D5/C1 inspection is finishing; do not restart tiny forwarding studies as a larger optimization.",
     "storage": "One new helper output root build/ff-auth-lifetime-source-1203, bounded max-files1; no CPU matrices, extracted trees or extra Mesen queue. Move the finished receipt to Docs. Root owns native queue.",
-    "current": "Superseded proposal detail by CURRENT_FRAME_CACHE_WORK_1203 and progress Markdown; initial internal-alias-only routing is not adopted."
+    "current": "The FF frame-cache update is delivered; initial internal-alias-only routing was not adopted. Continue from the frozen five-cohort common cost profile below.",
+    "current_cost_profile": {
+      "path": "docs/qa/shared-frame-cache-cost-profile-1203.json",
+      "SHA256": "eead4e751c58ca0d1f652d668f1f458167cfd33e1989e123cbcdac7742af9152",
+      "source": "tools/audit/study_shared_frame_cache_costs_1203.py",
+      "source_SHA256": "cb998ab968f2f161cc9d5affe81257abbac0b5501bc5c0a3d790bc341c683ec2",
+      "scope": "Exact 4163; FF Fighter, Mini Mario, Rogue Dawn, Hulk Hogan, and Mario. Each has genuine cold/menu/Start, 16 warm updates, and three idle plus three Right Main/NMI samples. Actual mapped JSR return PC/SP scopes; DEC absolute timing corrected only in counters. Source totals are not native lag evidence.",
+      "finding": "No newly measured universally shared idle helper above 1,000 exclusive cycles was identified. DrawAllMetasprites owns about 988-1,175 cycles but includes required object work; shared packed music is about 1,304 total exclusive cycles/NMI, not additive nested totals. Existing FF body/mux/tail and Hogan palette work must not be recounted as fresh gains.",
+      "next_concrete_lead": "Rogue C97:D4BD mask-to-pointer selector: 10 quiet calls/NMI, 2,780 exclusive cycles including caller JSRs. A same-62-byte prototype saves 153 cycles for actual mask 0 (source only), with all-mask finite semantics passed. Caller/data-reader, IRQ, whole Main/NMI, and native gates are still pending. No candidate installed."
+    }
   },
   "CURRENT_SHARED_PARSER_DESCENDANT": {
     "composer": "tools/audit/compose_shared_parser_current_1203.py",
@@ -707,6 +716,14 @@
       "SHA256": "b7b84a4de8485d02fd8174da98284ad5e0002d4e7d1a0214a9fdedb69b72bc48",
       "scope": "All12 positive public prefixes in genuineFFworld, stopAC0D beforeworker; exactR0/R1/livepartialreturn/SMC/state/hardware; no worker/Main claim."
     }
+  },
+  "MAPPER_176_CAPACITY_OPTION_1203": {
+    "authorization": "User approved mapper 176 if needed, then explicitly stated a preference to stay with MMC5 if possible. MMC5 remains the target; no mapper conversion has been performed.",
+    "reference": "https://www.nesdev.org/wiki/INES_Mapper_176",
+    "verified_specification": "Enhanced MMC3 family with variant-dependent outer banking. Extended mode on submappers 1/2 makes all four 8 KiB ROM windows selectable; submapper 2 additionally supports 32 KiB banked WRAM and a fixed $5000 window when outer registers are disabled. Submapper choice matters.",
+    "current_image": "Exact 4163 is mapper 5, 1 MiB PRG, 1 MiB CHR, and 32 KiB WRAM. Current source uses $5113-$5117 RAM/ROM mappings, CPU ExRAM at $5C00, separate sprite/background CHR registers, and MMC5 expansion SFX.",
+    "consequence": "176 is a possible capacity expansion route, not a header-only change. It requires porting the current RAM/code windows, ExRAM state, CHR publication/IRQ path, and expansion-audio behavior. Existing oversized MMC3 tooling is a reference, not proof of parity with the current native roster.",
+    "current_decision": "Honor the user's preference to stay with MMC5: prioritize source-verified soundtrack reclamation/repacking and the first authentic music integration. Retain mapper 176 only as a fallback if the remaining requested content cannot fit; do not replace the verified MMC5 nightly with an untested conversion."
   },
   "MUSIC_PLACEHOLDER_WORK_1203": {
     "requested": "Useraskedonehelper toportremainingplaceholdercharactermusic alongsidecurrentlagwork.",
