@@ -1,0 +1,980 @@
+{
+  "BE_SHA256": "71a4b8b65903aaabbdca516dd5429d3a3d3bc4b9651fba31339c47548243bcc8",
+  "Mesen": false,
+  "RAM_allocations": 0,
+  "ROM_files": 0,
+  "compact_public_gates": 20,
+  "fixture_only": true,
+  "input_SHA256": "ddfd9faae3921f72f1f1027df7abc594b6fb17bbf05eb5c9d82404000567d4c0",
+  "internal_reservation_model": {
+    "base_payload_bytes": 241,
+    "checker_growth_above_old66_up_to": 27,
+    "conservative_bridge_bytes": 15,
+    "gross_residual_after_base_and_bridges": 65,
+    "near_checker_envelope_capacity": 105,
+    "near_checker_payload_limit_after_four_bridges": 93,
+    "outstanding": "Actual FF/00/80 checker, ND/Selected/previous25 checks, all revoke hooks, branch placement and internal callsite admission are not assembled or qualified by this arithmetic model. Any code growth must fit these literal chunks; no total-as-contiguous claim.",
+    "reservations": [
+      {
+        "base_payload": 66,
+        "capacity": 105,
+        "chunks": [
+          {
+            "bytes": 21,
+            "start": 44229
+          },
+          {
+            "bytes": 21,
+            "start": 44255
+          },
+          {
+            "bytes": 21,
+            "start": 44281
+          },
+          {
+            "bytes": 21,
+            "start": 44307
+          },
+          {
+            "bytes": 21,
+            "start": 44333
+          }
+        ],
+        "component": "ScopedCheckerEnvelope",
+        "executable_internal_source_qualified": false,
+        "maximum_bridge_bytes": 12,
+        "residual_bytes": 27
+      },
+      {
+        "base_payload": 38,
+        "capacity": 42,
+        "chunks": [
+          {
+            "bytes": 21,
+            "start": 44619
+          },
+          {
+            "bytes": 21,
+            "start": 44645
+          }
+        ],
+        "component": "NewActive",
+        "executable_internal_source_qualified": false,
+        "maximum_bridge_bytes": 3,
+        "residual_bytes": 1
+      },
+      {
+        "base_payload": 42,
+        "capacity": 42,
+        "chunks": [
+          {
+            "bytes": 21,
+            "start": 44965
+          },
+          {
+            "bytes": 21,
+            "start": 45225
+          }
+        ],
+        "component": "SixTyped7BStubs",
+        "executable_internal_source_qualified": false,
+        "maximum_bridge_bytes": 0,
+        "residual_bytes": 0
+      },
+      {
+        "base_payload": 21,
+        "capacity": 21,
+        "chunks": [
+          {
+            "bytes": 21,
+            "start": 45329
+          }
+        ],
+        "component": "Movement21BStub",
+        "executable_internal_source_qualified": false,
+        "maximum_bridge_bytes": 0,
+        "residual_bytes": 0
+      },
+      {
+        "base_payload": 60,
+        "capacity": 78,
+        "chunks": [
+          {
+            "bytes": 18,
+            "start": 44131
+          },
+          {
+            "bytes": 18,
+            "start": 44154
+          },
+          {
+            "bytes": 21,
+            "start": 44671
+          },
+          {
+            "bytes": 21,
+            "start": 44697
+          }
+        ],
+        "component": "FourDirect15BStubs",
+        "executable_internal_source_qualified": false,
+        "maximum_bridge_bytes": 0,
+        "residual_bytes": 18
+      },
+      {
+        "base_payload": 14,
+        "capacity": 21,
+        "chunks": [
+          {
+            "bytes": 21,
+            "start": 45251
+          }
+        ],
+        "component": "DirectFailure14B",
+        "executable_internal_source_qualified": false,
+        "maximum_bridge_bytes": 0,
+        "residual_bytes": 7
+      }
+    ],
+    "unclaimed": [
+      {
+        "bytes": 12,
+        "end": 45220,
+        "start": 45208
+      }
+    ]
+  },
+  "layout": {
+    "actual_changed_bytes": 185,
+    "conditional_holes": [
+      {
+        "bytes": 18,
+        "end": 44149,
+        "head": 44126,
+        "start": 44131
+      },
+      {
+        "bytes": 18,
+        "end": 44172,
+        "head": 44149,
+        "start": 44154
+      },
+      {
+        "bytes": 21,
+        "end": 44250,
+        "head": 44224,
+        "start": 44229
+      },
+      {
+        "bytes": 21,
+        "end": 44276,
+        "head": 44250,
+        "start": 44255
+      },
+      {
+        "bytes": 21,
+        "end": 44302,
+        "head": 44276,
+        "start": 44281
+      },
+      {
+        "bytes": 21,
+        "end": 44328,
+        "head": 44302,
+        "start": 44307
+      },
+      {
+        "bytes": 21,
+        "end": 44354,
+        "head": 44328,
+        "start": 44333
+      },
+      {
+        "bytes": 21,
+        "end": 44640,
+        "head": 44614,
+        "start": 44619
+      },
+      {
+        "bytes": 21,
+        "end": 44666,
+        "head": 44640,
+        "start": 44645
+      },
+      {
+        "bytes": 21,
+        "end": 44692,
+        "head": 44666,
+        "start": 44671
+      },
+      {
+        "bytes": 21,
+        "end": 44718,
+        "head": 44692,
+        "start": 44697
+      },
+      {
+        "bytes": 21,
+        "end": 44986,
+        "head": 44960,
+        "start": 44965
+      },
+      {
+        "bytes": 21,
+        "end": 45090,
+        "head": 45064,
+        "start": 45069
+      },
+      {
+        "bytes": 21,
+        "end": 45116,
+        "head": 45090,
+        "start": 45095
+      },
+      {
+        "bytes": 21,
+        "end": 45142,
+        "head": 45116,
+        "start": 45121
+      },
+      {
+        "bytes": 21,
+        "end": 45194,
+        "head": 45168,
+        "start": 45173
+      },
+      {
+        "bytes": 21,
+        "end": 45220,
+        "head": 45194,
+        "start": 45199
+      },
+      {
+        "bytes": 21,
+        "end": 45246,
+        "head": 45220,
+        "start": 45225
+      },
+      {
+        "bytes": 21,
+        "end": 45272,
+        "head": 45246,
+        "start": 45251
+      },
+      {
+        "bytes": 21,
+        "end": 45350,
+        "head": 45324,
+        "start": 45329
+      }
+    ],
+    "explicit_bridge_bytes": 12,
+    "gross_conditional_hole_bytes": 414,
+    "memory_only_trial_SHA256": "e17eeb86c5f5e50927b269a865cc14a46b1c4c45c7b3915839a56f0838b09c32",
+    "physical_common_bytes": 93,
+    "program": {
+      "branches": [
+        {
+          "PC": 45078,
+          "delta": 56,
+          "target": 45136
+        },
+        {
+          "PC": 45134,
+          "delta": 2,
+          "target": 45138
+        }
+      ],
+      "bridges": [
+        {
+          "PC": 45087,
+          "bytes": "4c27b0",
+          "cycles": 3,
+          "target": 45095
+        },
+        {
+          "PC": 45113,
+          "bytes": "4c41b0",
+          "cycles": 3,
+          "target": 45121
+        },
+        {
+          "PC": 45139,
+          "bytes": "4c75b0",
+          "cycles": 3,
+          "target": 45173
+        },
+        {
+          "PC": 45191,
+          "bytes": "4c8fb0",
+          "cycles": 3,
+          "target": 45199
+        }
+      ],
+      "images": {
+        "PACK0": "08488a489848202daa9038a50348a50448ba4c27b0",
+        "PACK1": "bd07018503bd08018504a001b1038d6c01c84c41b0",
+        "PACK2": "b1038d6d01688504688503a983d002a995ba4c75b0",
+        "PACK3": "9d0501a9b09d060168a868aa6828608d6a014c8fb0",
+        "PACK4": "ad6d014c0dacea1860"
+      },
+      "instruction_map": {
+        "0": 45069,
+        "1": 45070,
+        "2": 45071,
+        "3": 45072,
+        "4": 45073,
+        "5": 45074,
+        "6": 45075,
+        "9": 45078,
+        "11": 45080,
+        "13": 45082,
+        "14": 45083,
+        "16": 45085,
+        "17": 45086,
+        "18": 45095,
+        "21": 45098,
+        "23": 45100,
+        "26": 45103,
+        "28": 45105,
+        "30": 45107,
+        "32": 45109,
+        "35": 45112,
+        "36": 45121,
+        "38": 45123,
+        "41": 45126,
+        "42": 45127,
+        "44": 45129,
+        "45": 45130,
+        "47": 45132,
+        "49": 45134,
+        "51": 45136,
+        "53": 45138,
+        "54": 45173,
+        "57": 45176,
+        "59": 45178,
+        "62": 45181,
+        "63": 45182,
+        "64": 45183,
+        "65": 45184,
+        "66": 45185,
+        "67": 45186,
+        "68": 45187,
+        "69": 45188,
+        "72": 45199,
+        "75": 45202,
+        "78": 45205,
+        "79": 45206,
+        "80": 45207
+      },
+      "leases": {
+        "PACK0": [
+          45069,
+          21
+        ],
+        "PACK1": [
+          45095,
+          21
+        ],
+        "PACK2": [
+          45121,
+          21
+        ],
+        "PACK3": [
+          45173,
+          21
+        ],
+        "PACK4": [
+          45199,
+          21
+        ]
+      },
+      "original_bytes": 81,
+      "original_code": "08488a489848202daa9028a50348a50448babd07018503bd08018504a001b1038d6c01c8b1038d6d01688504688503a944d002a94eba9d0501a9309d060168a868aa6828608d6a01ad6d014c0dacea1860",
+      "physical_code_bytes": 93,
+      "source": "R0=$03\nR1=$04\nArg=$016a\nTarget=$016c\nFullCheck=$aa2d\nCallEnter=$ac0d\n\n.segment \"PACK0\"\nResume0:\nEnter:\nI0:\n php\nI1:\n pha\nI2:\n txa\nI3:\n pha\nI4:\n tya\nI5:\n pha\nI6:\n jsr FullCheck\nI9:\n bcc Failed\nI11:\n lda R0\nI13:\n pha\nI14:\n lda R1\nI16:\n pha\nI17:\n tsx\nBridge0:\n jmp Resume1\n.segment \"PACK1\"\nResume1:\nI18:\n lda $0107,x\nI21:\n sta R0\nI23:\n lda $0108,x\nI26:\n sta R1\nI28:\n ldy #1\nI30:\n lda (R0),y\nI32:\n sta Target\nI35:\n iny\nBridge1:\n jmp Resume2\n.segment \"PACK2\"\nResume2:\nI36:\n lda (R0),y\nI38:\n sta Target+1\nI41:\n pla\nI42:\n sta R1\nI44:\n pla\nI45:\n sta R0\nI47:\n lda #<SuccessTailMinusOne\nI49:\n bne SetReturn\nFailed:\nI51:\n lda #<FailureTailMinusOne\nSetReturn:\nI53:\n tsx\nBridge2:\n jmp Resume3\n.segment \"PACK3\"\nResume3:\nI54:\n sta $0105,x\nI57:\n lda #>SuccessTailMinusOne\nI59:\n sta $0106,x\nI62:\n pla\nI63:\n tay\nI64:\n pla\nI65:\n tax\nI66:\n pla\nI67:\n plp\nSuccessTailMinusOne:\nI68:\n rts\nSuccessTail:\nI69:\n sta Arg\nBridge3:\n jmp Resume4\n.segment \"PACK4\"\nResume4:\nI72:\n lda Target+1\nI75:\n jmp CallEnter\nFailureTailMinusOne:\nI78:\n nop\nFailureTail:\nI79:\n clc\nI80:\n rts\n",
+      "symbols": {
+        "Arg": 362,
+        "Bridge0": 45087,
+        "Bridge1": 45113,
+        "Bridge2": 45139,
+        "Bridge3": 45191,
+        "CallEnter": 44045,
+        "Enter": 45069,
+        "Failed": 45136,
+        "FailureTail": 45206,
+        "FailureTailMinusOne": 45205,
+        "FullCheck": 43565,
+        "I0": 45069,
+        "I1": 45070,
+        "I11": 45080,
+        "I13": 45082,
+        "I14": 45083,
+        "I16": 45085,
+        "I17": 45086,
+        "I18": 45095,
+        "I2": 45071,
+        "I21": 45098,
+        "I23": 45100,
+        "I26": 45103,
+        "I28": 45105,
+        "I3": 45072,
+        "I30": 45107,
+        "I32": 45109,
+        "I35": 45112,
+        "I36": 45121,
+        "I38": 45123,
+        "I4": 45073,
+        "I41": 45126,
+        "I42": 45127,
+        "I44": 45129,
+        "I45": 45130,
+        "I47": 45132,
+        "I49": 45134,
+        "I5": 45074,
+        "I51": 45136,
+        "I53": 45138,
+        "I54": 45173,
+        "I57": 45176,
+        "I59": 45178,
+        "I6": 45075,
+        "I62": 45181,
+        "I63": 45182,
+        "I64": 45183,
+        "I65": 45184,
+        "I66": 45185,
+        "I67": 45186,
+        "I68": 45187,
+        "I69": 45188,
+        "I72": 45199,
+        "I75": 45202,
+        "I78": 45205,
+        "I79": 45206,
+        "I80": 45207,
+        "I9": 45078,
+        "R0": 3,
+        "R1": 4,
+        "Resume0": 45069,
+        "Resume1": 45095,
+        "Resume2": 45121,
+        "Resume3": 45173,
+        "Resume4": 45199,
+        "SetReturn": 45138,
+        "SuccessTail": 45188,
+        "SuccessTailMinusOne": 45187,
+        "Target": 364
+      },
+      "used": {
+        "PACK0": 21,
+        "PACK1": 21,
+        "PACK2": 21,
+        "PACK3": 21,
+        "PACK4": 9
+      }
+    },
+    "remaining_bytes": 321,
+    "remaining_owned_chunks": [
+      {
+        "bytes": 18,
+        "end": 44149,
+        "start": 44131
+      },
+      {
+        "bytes": 18,
+        "end": 44172,
+        "start": 44154
+      },
+      {
+        "bytes": 21,
+        "end": 44250,
+        "start": 44229
+      },
+      {
+        "bytes": 21,
+        "end": 44276,
+        "start": 44255
+      },
+      {
+        "bytes": 21,
+        "end": 44302,
+        "start": 44281
+      },
+      {
+        "bytes": 21,
+        "end": 44328,
+        "start": 44307
+      },
+      {
+        "bytes": 21,
+        "end": 44354,
+        "start": 44333
+      },
+      {
+        "bytes": 21,
+        "end": 44640,
+        "start": 44619
+      },
+      {
+        "bytes": 21,
+        "end": 44666,
+        "start": 44645
+      },
+      {
+        "bytes": 21,
+        "end": 44692,
+        "start": 44671
+      },
+      {
+        "bytes": 21,
+        "end": 44718,
+        "start": 44697
+      },
+      {
+        "bytes": 21,
+        "end": 44986,
+        "start": 44965
+      },
+      {
+        "bytes": 12,
+        "end": 45220,
+        "start": 45208
+      },
+      {
+        "bytes": 21,
+        "end": 45246,
+        "start": 45225
+      },
+      {
+        "bytes": 21,
+        "end": 45272,
+        "start": 45251
+      },
+      {
+        "bytes": 21,
+        "end": 45350,
+        "start": 45329
+      }
+    ],
+    "retained_gate_heads": [
+      44406,
+      44830,
+      44856,
+      44882,
+      44908,
+      44934,
+      44986,
+      45012,
+      45038,
+      45142,
+      45272,
+      45298,
+      45350,
+      45852
+    ],
+    "shared_original_bytes": 81,
+    "stubs": [
+      {
+        "head": 44126,
+        "new_stub": "200db015aa",
+        "old": "08202daa90a6288d6a01a9158d6c01a9aa8d6d014c0dac",
+        "target": 43541
+      },
+      {
+        "head": 44149,
+        "new_stub": "200db058aa",
+        "old": "08202daa908f288d6a01a9588d6c01a9aa8d6d014c0dac",
+        "target": 43608
+      },
+      {
+        "head": 44224,
+        "new_stub": "200db0b8ad",
+        "old": "08202daab0034c0aac288d6a01a9b88d6c01a9ad8d6d014c0dac",
+        "target": 44472
+      },
+      {
+        "head": 44250,
+        "new_stub": "200db0ccad",
+        "old": "08202daab0034c0aac288d6a01a9cc8d6c01a9ad8d6d014c0dac",
+        "target": 44492
+      },
+      {
+        "head": 44276,
+        "new_stub": "200db0d8ad",
+        "old": "08202daab0034c0aac288d6a01a9d88d6c01a9ad8d6d014c0dac",
+        "target": 44504
+      },
+      {
+        "head": 44302,
+        "new_stub": "200db02fae",
+        "old": "08202daab0034c0aac288d6a01a92f8d6c01a9ae8d6d014c0dac",
+        "target": 44591
+      },
+      {
+        "head": 44328,
+        "new_stub": "200db04cae",
+        "old": "08202daab0034c0aac288d6a01a94c8d6c01a9ae8d6d014c0dac",
+        "target": 44620
+      },
+      {
+        "head": 44614,
+        "new_stub": "200db09fb1",
+        "old": "08202daab0034c0aac288d6a01a99f8d6c01a9b18d6d014c0dac",
+        "target": 45471
+      },
+      {
+        "head": 44640,
+        "new_stub": "200db0d0b3",
+        "old": "08202daab0034c0aac288d6a01a9d08d6c01a9b38d6d014c0dac",
+        "target": 46032
+      },
+      {
+        "head": 44666,
+        "new_stub": "200db0a3b4",
+        "old": "08202daab0034c0aac288d6a01a9a38d6c01a9b48d6d014c0dac",
+        "target": 46243
+      },
+      {
+        "head": 44692,
+        "new_stub": "200db0ffb5",
+        "old": "08202daab0034c0aac288d6a01a9ff8d6c01a9b58d6d014c0dac",
+        "target": 46591
+      },
+      {
+        "head": 44960,
+        "new_stub": "200db04cba",
+        "old": "08202daab0034c0aac288d6a01a94c8d6c01a9ba8d6d014c0dac",
+        "target": 47692
+      },
+      {
+        "head": 45064,
+        "new_stub": "200db000b7",
+        "old": "08202daab0034c0aac288d6a01a9008d6c01a9b78d6d014c0dac",
+        "target": 46848
+      },
+      {
+        "head": 45090,
+        "new_stub": "200db0aeb7",
+        "old": "08202daab0034c0aac288d6a01a9ae8d6c01a9b78d6d014c0dac",
+        "target": 47022
+      },
+      {
+        "head": 45116,
+        "new_stub": "200db05db8",
+        "old": "08202daab0034c0aac288d6a01a95d8d6c01a9b88d6d014c0dac",
+        "target": 47197
+      },
+      {
+        "head": 45168,
+        "new_stub": "200db0bdb8",
+        "old": "08202daab0034c0aac288d6a01a9bd8d6c01a9b88d6d014c0dac",
+        "target": 47293
+      },
+      {
+        "head": 45194,
+        "new_stub": "200db0d4b8",
+        "old": "08202daab0034c0aac288d6a01a9d48d6c01a9b88d6d014c0dac",
+        "target": 47316
+      },
+      {
+        "head": 45220,
+        "new_stub": "200db060bb",
+        "old": "08202daab0034c0aac288d6a01a9608d6c01a9bb8d6d014c0dac",
+        "target": 47968
+      },
+      {
+        "head": 45246,
+        "new_stub": "200db040bc",
+        "old": "08202daab0034c0aac288d6a01a9408d6c01a9bc8d6d014c0dac",
+        "target": 48192
+      },
+      {
+        "head": 45324,
+        "new_stub": "200db0e0bc",
+        "old": "08202daab0034c0aac288d6a01a9e08d6c01a9bc8d6d014c0dac",
+        "target": 48352
+      }
+    ]
+  },
+  "passed": true,
+  "relocated_gate_comparison": {
+    "all16_single_byte_header_faults": true,
+    "all256P_each_cold_gate": true,
+    "cases": {
+      "byte0": 40,
+      "byte1": 40,
+      "byte10": 40,
+      "byte11": 40,
+      "byte12": 40,
+      "byte13": 40,
+      "byte14": 40,
+      "byte15": 40,
+      "byte2": 40,
+      "byte3": 40,
+      "byte4": 40,
+      "byte5": 40,
+      "byte6": 40,
+      "byte7": 40,
+      "byte8": 40,
+      "byte9": 40,
+      "first": 5120,
+      "good": 5120,
+      "owner": 5120
+    },
+    "exact_AXYP_PC_SP_live_stack_0100_017A_RAM_and_ordered_mapper_IO": true,
+    "extra_cycles": [
+      {
+        "case": "byte0",
+        "extra_cycles": 58,
+        "pairs": 36
+      },
+      {
+        "case": "byte0",
+        "extra_cycles": 60,
+        "pairs": 4
+      },
+      {
+        "case": "byte1",
+        "extra_cycles": 58,
+        "pairs": 36
+      },
+      {
+        "case": "byte1",
+        "extra_cycles": 60,
+        "pairs": 4
+      },
+      {
+        "case": "byte10",
+        "extra_cycles": 58,
+        "pairs": 36
+      },
+      {
+        "case": "byte10",
+        "extra_cycles": 60,
+        "pairs": 4
+      },
+      {
+        "case": "byte11",
+        "extra_cycles": 58,
+        "pairs": 36
+      },
+      {
+        "case": "byte11",
+        "extra_cycles": 60,
+        "pairs": 4
+      },
+      {
+        "case": "byte12",
+        "extra_cycles": 58,
+        "pairs": 36
+      },
+      {
+        "case": "byte12",
+        "extra_cycles": 60,
+        "pairs": 4
+      },
+      {
+        "case": "byte13",
+        "extra_cycles": 58,
+        "pairs": 36
+      },
+      {
+        "case": "byte13",
+        "extra_cycles": 60,
+        "pairs": 4
+      },
+      {
+        "case": "byte14",
+        "extra_cycles": 58,
+        "pairs": 36
+      },
+      {
+        "case": "byte14",
+        "extra_cycles": 60,
+        "pairs": 4
+      },
+      {
+        "case": "byte15",
+        "extra_cycles": 58,
+        "pairs": 36
+      },
+      {
+        "case": "byte15",
+        "extra_cycles": 60,
+        "pairs": 4
+      },
+      {
+        "case": "byte2",
+        "extra_cycles": 58,
+        "pairs": 36
+      },
+      {
+        "case": "byte2",
+        "extra_cycles": 60,
+        "pairs": 4
+      },
+      {
+        "case": "byte3",
+        "extra_cycles": 58,
+        "pairs": 36
+      },
+      {
+        "case": "byte3",
+        "extra_cycles": 60,
+        "pairs": 4
+      },
+      {
+        "case": "byte4",
+        "extra_cycles": 58,
+        "pairs": 36
+      },
+      {
+        "case": "byte4",
+        "extra_cycles": 60,
+        "pairs": 4
+      },
+      {
+        "case": "byte5",
+        "extra_cycles": 58,
+        "pairs": 36
+      },
+      {
+        "case": "byte5",
+        "extra_cycles": 60,
+        "pairs": 4
+      },
+      {
+        "case": "byte6",
+        "extra_cycles": 58,
+        "pairs": 36
+      },
+      {
+        "case": "byte6",
+        "extra_cycles": 60,
+        "pairs": 4
+      },
+      {
+        "case": "byte7",
+        "extra_cycles": 58,
+        "pairs": 36
+      },
+      {
+        "case": "byte7",
+        "extra_cycles": 60,
+        "pairs": 4
+      },
+      {
+        "case": "byte8",
+        "extra_cycles": 58,
+        "pairs": 36
+      },
+      {
+        "case": "byte8",
+        "extra_cycles": 60,
+        "pairs": 4
+      },
+      {
+        "case": "byte9",
+        "extra_cycles": 58,
+        "pairs": 36
+      },
+      {
+        "case": "byte9",
+        "extra_cycles": 60,
+        "pairs": 4
+      },
+      {
+        "case": "first",
+        "extra_cycles": 58,
+        "pairs": 4608
+      },
+      {
+        "case": "first",
+        "extra_cycles": 60,
+        "pairs": 512
+      },
+      {
+        "case": "good",
+        "extra_cycles": 127,
+        "pairs": 4608
+      },
+      {
+        "case": "good",
+        "extra_cycles": 128,
+        "pairs": 512
+      },
+      {
+        "case": "owner",
+        "extra_cycles": 58,
+        "pairs": 4608
+      },
+      {
+        "case": "owner",
+        "extra_cycles": 60,
+        "pairs": 512
+      }
+    ],
+    "full_cookie_read_order_exact": true,
+    "genuine_caller_depth_ISR_reader_qualification": false,
+    "immutable_trial_ROM_excluded_from_RAM_equality": true,
+    "minimum_fixture_SP": 148,
+    "no_original_caller_return_rewrite": true,
+    "observed_history_not_claimed_overwritten": true,
+    "pairs": 16000,
+    "passed": true,
+    "retired_history": [
+      405,
+      406,
+      407,
+      408,
+      409,
+      410,
+      411,
+      412,
+      413,
+      414,
+      415,
+      416,
+      461,
+      462,
+      463,
+      464,
+      465,
+      466,
+      467,
+      468,
+      469,
+      470,
+      471,
+      472,
+      493,
+      494,
+      495,
+      496,
+      497,
+      498,
+      499,
+      500,
+      501,
+      502,
+      503,
+      504
+    ]
+  },
+  "retained_complete_public_gates": 14,
+  "runtime_funding_qualified": false,
+  "source_CPU_only": true,
+  "source_SHA256": {
+    "tools/audit/check_shared_callback_joint_1130.py": "a20f0ba4ab8a1a8b395fbc077591e96142597a3f2131b68999cce4e261c6fd91",
+    "tools/audit/compose_shared_ff_four_lane_auth_1202.py": "50ff132d8c75614d9d11e2a7232f7883002f32143e2be1a200f76998f91d26aa",
+    "tools/audit/compose_shared_routes_current_1203.py": "d8b760c78bb0e365b0e03c0f3da56bc7ecebbe923042738211f237581c0d740a",
+    "tools/audit/study_shared_ff_auth_suffix_1203.py": "ca26717c180d7efffe1b6d35d29adaf54e91ad1f1f0b55846598934ec05ee0b4",
+    "tools/audit/study_shared_ff_gate_dispatch_1203.py": "73a6f481e7025b0eab3a61cab1c4f22e69c33db180320dcf042add8dc243272c",
+    "tools/audit/study_shared_ff_gate_layout_1203.py": "dfa1d754fd597ed0257bb831a66d9d11b75036429c9d3e907aaabd5f8ce5b8fa",
+    "tools/audit/study_shared_ff_scoped_check_1203.py": "29329efbba67aaeb6c1e961c380494b83f519216894c0a656f221d7a41e908ff"
+  },
+  "unresolved": [
+    "Fresh reader/interior/data/parallel-array closure for twenty compacted gates and every changed hole.",
+    "Genuine public caller depth, all changed-cut IRQ/NMI and future stack history.",
+    "Actual internal-only routing, declared RAM, revised checker, all boundary hooks and measured whole-Main net benefit."
+  ]
+}
