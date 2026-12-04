@@ -63,6 +63,15 @@ prototype now exists; Chip's host adapter and native music qualification are
 still pending. The original capacity proof leaves 521 fragmented bytes. See
 `chip-music-shared-space-1204.json` (`82cfd3ab`). No mapper change is planned.
 
+The isolated codec/data component is now sealed in
+`music-long-match-component-source-1204.json` (`92f41623`). All 66 streams
+produce exactly 1,046,729 decoded bytes in the actual 6502 Byte interface;
+67,620 primitive and 3,728 macro-byte ABI pairs also pass. Whole music Tick,
+interrupt/caller, current-parent and native timing gates remain open. The
+decoder saves 1,359,462 cycles across complete streams, but four short records
+regress and the worst decoder-only semantic frame adds 216 cycles. This
+source-only component is not in the nightly and does not mount Chip's driver.
+
 ## Subsequent checks
 
 The FF unused-sprite cleanup shortcut is **not admitted or installed**. Its
