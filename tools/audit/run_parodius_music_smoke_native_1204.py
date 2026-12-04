@@ -129,7 +129,11 @@ def main():
             assert audio['ticks'] == len(observed) and len(observed)>=32
             assert len(observed)<=len(expected)
             for i,frame in enumerate(observed):
-                assert frame['events']==[list(p)for p in expected[i]],(name,i,'native ordered events')
+                # The shared Lua serializer emits an empty table as {}, while
+                # all nonempty event arrays remain ordered JSON arrays. Only
+                # that exact empty representation is normalized here.
+                events = [] if frame['events']=={} else frame['events']
+                assert events==[list(p)for p in expected[i]],(name,i,'native ordered events')
                 assert frame['owner']==0xf0
             assert audio['acquires'] and audio['sampleReads']>0
             case['original_ordered_events_match']=True
