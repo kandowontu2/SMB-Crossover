@@ -30,7 +30,7 @@ route; a source-game name in the target column identifies the replacement work.
 | SMB3 Bowser | Rygar | All 12 SMB3 roles; include this raw27 alternate in the SMB3 route policy. |
 | Octopus, TwinBee, Pentarou | Each hero's original Parodius ground theme; Kid Icarus elsewhere | Water, underground, castle, bonus, intro, Star, death, game over, stage clear, castle clear, hurry. The three delivered ground themes are retained. |
 | Leonardo, Raphael, Michelangelo, Donatello | Rygar | All 12 TMNT roles. Original NSF and role plan exist; the earlier generic replay trial failed and is not qualified music. |
-| Darkwing Duck | DuckTales | All 12 Darkwing roles. Exact original NSF and role plan exist; see the bounded source study below. |
+| Darkwing Duck | DuckTales | All 12 Darkwing roles. Original driver relocation now passes source checks; host mount remains pending. |
 | Zelda II Link | Zelda 1 | All 12 Zelda II roles. Exact original NSF and role plan exist. |
 | Grant, Sypha, Alucard | Castlevania 1 | All 12 Castlevania III roles. Exact original NSF and role plan exist. |
 | FF Fighter, FF White Mage, FF Black Mage, FF Thief | Rygar | All 12 Final Fantasy roles, shared between the four classes. The original-driver [source component](final-fantasy-music-component-1211.json) passes all selected tunes and lifecycle checks; host integration remains pending. |
@@ -158,28 +158,35 @@ space funder is qualified, obtain a physical lease, and verify current queues,
 owner changes, shared effects, full NMI/IRQ and actual Downloads playback.
 The FF row above stays missing until that delivery.
 
-## Darkwing source study, held behind current mounts
+## Darkwing original driver and next action
 
 Original NSF SHA-256:
 `6136afc2a537f3584a26a91d03bacd2b24124ff27bf6c2f4bd2d569d730c83da`.
 It has a nonbanked 16,256-byte payload, load `$8000`, init `$8003`, play `$8000`,
 and no expansion chip. The existing plan names 12 roles with eight unique
-requests: `2,3,5,7,8,12,13,16`.
+requests: `2,3,5,7,8,12,13,16`. Normal is request5; intro is request2.
 
-The stdout-only bounded
-[study](../../tools/audit/study_darkwing_original_music_1211.py) included **all**
-source RAM, including stack history, APU registers and maps in its repeat key.
-Normal request2 did not repeat within 18,001 calls: 106,385 ordered APU stores,
-mean 2,203 and peak 8,043 original-source cycles. Win request3 did repeat exactly
-at first250/period64 and reproduced a whole second period; its two packed
-streams total 836 bytes. Request5 was stopped after its 12,000-call progress
-point when the normal blocker made another long opaque probe unhelpful. No
-complete Darkwing component or host route is claimed.
+The executable [original-driver relocation](../../tools/audit/relocate_darkwing_original_music_1211.py)
+retains the complete NSF payload and adds a 2,965-byte core: 19,221 payload
+bytes total, before physical bank padding and host routing. It classifies
+1,113 original instruction heads and four inline dispatch tables. One table
+reuses instruction bytes as its sixth pointer; that dual use is preserved.
+All eight requests pass 256 play calls plus init each, with 14,278 exact
+ordered APU writes, all 160 source state bytes and physical CPU output
+registers/flags/SP. Another 2,816 checks cover every valid dispatch slot and
+all 64 physical input flag combinations. The fixture needs 164 source/helper
+bytes plus a 48-byte APU/dirty buffer that a host adapter can replace with the
+existing mixer. Its peak measured core call is 13,458 cycles; whole-NMI timing
+is unqualified.
 
-Failure of the complete-RAM repeat test does **not** prove that the music cannot
-loop. A free-running counter or dead scratch may enlarge the source-state
-period. The next step is to locate the first differing fields at an actual
-source music-command loop, then prove any exclusions through their readers and
-lifetime. Otherwise port the original driver and needed data. The complete NSF
-payload is a size upper bound, and the 584 normal-path instruction heads are a
-dynamic lower bound, not a static relocation closure or storage lease.
+This player executes original commands and loops; it does not use a finite
+APU replay. The next step is a source-owned mapper/mixer adapter and the joint
+dispatcher's Darkwing alternate route, after root grants physical space.
+No Darkwing host route, full-tune waveform or Downloads delivery is claimed.
+
+The earlier [repeat study](../../tools/audit/study_darkwing_original_music_1211.py)
+remains a historical negative: intro request2 had no full-RAM/stack/APU repeat
+within 18,001 calls (106,385 APU stores; mean2,203/peak8,043 source cycles).
+Win3 closed at first250/period64; its two streams totaled836 bytes. Normal5
+was stopped after12,000 calls. Those observations do not prove music cannot
+loop, and no timer or scratch byte was excluded to manufacture a period.

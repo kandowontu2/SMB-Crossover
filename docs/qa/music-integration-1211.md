@@ -76,3 +76,16 @@ Meta Knight and the four SMB3 players each measured zero lag NMIs; SMB3 Bowser
 measured 64. Their actual executed controller hashes were regenerated exactly
 by `run_kirby_smb3_music_native_1211.py --baseline-check`. These are the old
 music baselines, not results for the proposed original-driver update.
+
+The first [private Kirby diagnostic](kirby-smb3-first-host-native-diagnostic-1211.json)
+matched 76 original-driver calls, 260 ordered intents and the complete musical
+state. It increased lag from zero to 17 NMIs per 64 gameplay updates. Its
+water-theme source test also exceeded one frame before DMA and IRQ costs, so
+that image is blocked from installation. The constructor is checkpointed in
+Git at `df2a6533`; later branch and reader optimizations are being tested.
+
+The [Darkwing component](darkwing-original-music-component-1211.json) retains
+the full original NSF payload and executes its score loops. It passes all
+eight selected requests: 2,048 play calls, eight init calls, 14,278 ordered APU
+stores, and 2,816 inline-dispatch checks. Its conditional payload is 19,221
+bytes. Cue lifecycle, mixer and bank integration are still pending.
