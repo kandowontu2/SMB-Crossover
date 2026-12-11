@@ -51,3 +51,16 @@ but its old storage plan overlaps newer characters. A source-funded original
 Kirby/Meta driver replacement is being investigated to make room while
 retaining MMC5. Its real DMC status, samples, timing and host lifecycle remain
 open; its source prototypes are not installed. Everyone's music is not done.
+
+The independent [bank review](kirby-bank-lease-review-1211.json) verifies a
+possible eight-bank layout for the joint Kirby/Meta and SMB3 port while keeping
+Chip/Dale, Mini Mario, existing non-music code, graphics and the MMC5 header.
+That is a capacity result; the new host still needs integration checks.
+
+The [Final Fantasy component](final-fantasy-music-component-1211.json) retains
+the original game's executable score loops and compares all eleven selected
+tunes against its original driver: 45,056 paired ticks and 193,458 ordered APU
+stores, plus 2,550 lifecycle checks. Its 12 SMB area/event selections are an
+explicit adaptation shared by the four classes. The component needs 9,548
+bytes before host integration; it has no current bank allocation and is not
+yet in Downloads.

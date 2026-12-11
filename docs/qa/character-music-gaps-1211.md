@@ -33,7 +33,7 @@ route; a source-game name in the target column identifies the replacement work.
 | Darkwing Duck | DuckTales | All 12 Darkwing roles. Exact original NSF and role plan exist; see the bounded source study below. |
 | Zelda II Link | Zelda 1 | All 12 Zelda II roles. Exact original NSF and role plan exist. |
 | Grant, Sypha, Alucard | Castlevania 1 | All 12 Castlevania III roles. Exact original NSF and role plan exist. |
-| FF Fighter, FF White Mage, FF Black Mage, FF Thief | Rygar | All 12 Final Fantasy roles, shared between the four classes. |
+| FF Fighter, FF White Mage, FF Black Mage, FF Thief | Rygar | All 12 Final Fantasy roles, shared between the four classes. The original-driver [source component](final-fantasy-music-component-1211.json) passes all selected tunes and lifecycle checks; host integration remains pending. |
 | Getsu Fuma | Rygar | All 12 Getsu Fuma Den roles. |
 | Karnov | Rygar | All 12 Karnov roles. |
 | Shinobi | Rygar | All 12 Shinobi roles. |
