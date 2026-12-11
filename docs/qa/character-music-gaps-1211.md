@@ -1,0 +1,155 @@
+# Current character music gaps — December 11
+
+This is a music inventory of all **101 menu identities**. It distinguishes an
+original soundtrack, intentional sharing within a game, and an unrelated donor.
+“All 12” below means ground, water, underground, castle, bonus, intro, Star,
+death, game over, stage clear, castle clear, and hurry. Silence and shared world
+sound effects are separate from those music roles.
+
+The installed MMC5 ROM advanced from
+`6fd1e925f289827394ec3e6032a36690bd3f0ac2d5e1f6ef39a56b770bc30909` to
+`6fd6e514e5c80e798c3cb1ecb634a57d95b84b2b5ed3f8d68d00391d04fb18bd`
+during the initial route audit. The latter is the actual Downloads input for
+the fresh typed route checks. It recodes the same 66 legacy streams.
+The nightly subsequently advanced to Chip/Dale delivery
+`fc3f7830a867d282544731180348d62869ad7f2e86d11384cb9442ee32c47e9d`;
+their original soundtrack is now mounted. SMB3 and Darkwing remain unmounted.
+No ROM was written by this audit helper.
+
+## Original music still missing
+
+Every alternate is named. All identities in a row share the stated current
+route; a source-game name in the target column identifies the replacement work.
+
+| Identity or same-game alternates | Actual current music | Remaining original music |
+| --- | --- | --- |
+| SMB3 Mario, SMB3 Luigi, SMB3 Toad, SMB3 Peach | Kid Icarus | All 12 SMB3 roles. Source component exists; host mount remains pending. |
+| SMB3 Bowser | Rygar | All 12 SMB3 roles; include this raw27 alternate in the SMB3 route policy. |
+| SMB1 Bowser | Rygar | All 12 SMB1 roles; the existing native SMB soundtrack is available, but raw27 currently reaches Rygar. |
+| Octopus, TwinBee, Pentarou | Each hero's original Parodius ground theme; Kid Icarus elsewhere | Water, underground, castle, bonus, intro, Star, death, game over, stage clear, castle clear, hurry. The three delivered ground themes are retained. |
+| Leonardo, Raphael, Michelangelo, Donatello | Rygar | All 12 TMNT roles. Original NSF and role plan exist; the earlier generic replay trial failed and is not qualified music. |
+| Darkwing Duck | DuckTales | All 12 Darkwing roles. Exact original NSF and role plan exist; see the bounded source study below. |
+| Zelda II Link | Zelda 1 | All 12 Zelda II roles. Exact original NSF and role plan exist. |
+| Grant, Sypha, Alucard | Castlevania 1 | All 12 Castlevania III roles. Exact original NSF and role plan exist. |
+| FF Fighter, FF White Mage, FF Black Mage, FF Thief | Rygar | All 12 Final Fantasy roles, shared between the four classes. |
+| Mini Mario | Rygar | All 12 Mario roles; existing native SMB music is available. A Mini-specific original soundtrack is not asserted. |
+| Getsu Fuma | Rygar | All 12 Getsu Fuma Den roles. |
+| Karnov | Rygar | All 12 Karnov roles. |
+| Shinobi | Rygar | All 12 Shinobi roles. |
+| Thomas | Ninja Gaiden | All 12 Kung-Fu roles. |
+| Metal Storm | Rygar | All 12 Metal Storm roles. |
+| Jay McCray | StarTropics | All 12 Journey to Silius roles. |
+| Steve Hermann | StarTropics | All 12 Shatterhand roles. |
+| Popo, Nana | Rygar | All 12 Ice Climber roles. |
+| Alex, Ryan | Rygar | All 12 River City Ransom roles. |
+| Rash, Zitz | Rygar | All 12 Battletoads roles. |
+| Mr Gimmick | Rygar | All 12 Gimmick roles. |
+| Bub, Bob | Rygar | All 12 Bubble Bobble roles. |
+| Sonic, Super Sonic | Native SMB1 | All 12 original Sonic roles. This is the deliberate shared-SMB fallback, not an original Sonic driver. |
+| Donkey Kong | Native SMB1 | All 12 Donkey Kong roles. The typed gameplay route does not supply original DK music. |
+| Donkey Kong Jr | Rygar | All 12 Donkey Kong Jr roles. |
+| Excitebike | Rygar | All 12 Excitebike roles. |
+| Prince Persia | Rygar | All 12 Prince of Persia roles. |
+| Burns, Smith, Iron, Beans | Rygar | All 12 Contra Force roles. |
+| Arthur | Rygar | All 12 Ghosts 'n Goblins roles. |
+| Goku | Rygar | All 12 Dragon Power roles. Source action effects do not replace the music route. |
+
+The confirmed full donor rows above account for **48 identities**; the three
+Parodius identities have partial original coverage. Franchise-specific sharing
+below is kept separate rather than counted as unrelated donor music.
+
+## Original source families already mounted
+
+These entries name the actual source family rather than claiming that every
+original game's complete soundtrack is included. The current crossover role
+mapping often deliberately reuses a source tune for more than one SMB context.
+
+| Identity or same-game alternates | Current music authority | Coverage and remaining work |
+| --- | --- | --- |
+| Mario, Luigi, Toad, Peach, Supermaaa Mario, Kamikaze Mario, Celeste Mario, Mario the Tank, Mega Giant Mario | Native SMB1 area/event driver | Native SMB music for the current roles; sharing is intentional. |
+| Sunny | Native SMB1 area/event driver | Intentional native-SMB adaptation in Sunny's source contract. |
+| Mega Man, Proto Man | Imported original Mega Man 2 / Mega Man 3 engines and music; Proto uses its private native audio path | Source-family music is mounted; per-alternate playlists are adaptations, not a claim to MM9 music. |
+| Samus Aran | Original Metroid driver and private music data | Source-family area/events mounted. |
+| Bill Rizer, Lance Bean | Original Contra driver | Shared original Contra area/event selections. |
+| Link | Original Zelda 1 driver | Original Zelda area/event selections; deliberate tune reuse. |
+| Simon Belmont | Original Castlevania 1 driver | Original Castlevania area/event selections. |
+| Pit | Kid Icarus source playlist | Original family mounted. |
+| Rygar | Rygar source playlist | Original family mounted. |
+| Scrooge McDuck | DuckTales source music | Original family mounted. |
+| Bass | Mega Man 10 source playlist | Original family mounted. |
+| Ryu Hayabusa | Ninja Gaiden source playlist | Original family mounted. |
+| Sophia III | Blaster Master source playlist | Original family mounted. |
+| Kirby, Meta Knight | Distinct Kirby / Meta packed source families | Both original-game families mounted; the full-roster payload contains Kirby/Meta, not the missing games above. |
+| Little Mac, Doc Louis, Mike Tyson | Original Punch-Out driver, shared native music selections | Original-game sharing mounted. |
+| Mike Jones | Original StarTropics driver | Original source selections mounted. |
+| Vic Viper | Original Gradius driver | Original Gradius area/event selections mounted; Parodius alternates take the separate partial route above. |
+| Chip, Dale | Original Rescue Rangers driver/code/data, mounted in `fc3f7830` | All seven area and seven event source routes passed source checks. Actual Downloads openings for both identities matched their private original-driver state/APU and controller results. This is opening and source-cue coverage, not every full tune. See [delivery](chip-music-delivery-1211.json). |
+| SMB2 Mario, SMB2 Luigi, SMB2 Toad, SMB2 Peach, Imajin, Lina, Papa, Mama | Original SMB2 driver/data, `S2HostNmiTick` → `S2AudioTick` | Eight identities share the mounted SMB2 soundtrack. Water/cave reuse source4; ground1, castle8, bonus32, Star16. Hurry preserves the current theme and shared warning; it is not a separate original hurry tune. SMB2/FDS sharing is explicit. |
+| Hulk Hogan, Ted DiBiase, Bam Bam Bigelow, Honky Tonk Man, Randy Savage, Andre the Giant | Relocated original WWF WrestleMania driver | Each wrestler selects their own original theme (Hogan1, Ted6, Bam Bam7, Honky4, Randy2, Andre5). One entrance/theme selection is replayed across the host's area contexts; there is no 12-role WWF playlist. Dedicated area/event arrangements remain a policy task, not an unrelated-donor replacement. |
+| Rogue Dawn | Original Rogue Dawn driver/data and live source queues; source49:A770 through A62/C97 wrappers | Six original source area themes are selected from area/world context. Source gameplay effects/events use live original queues. A separate 12-role SMB cue playlist is not declared; bonus/intro/Star and shared event cue coverage need a role-by-role live-producer audit before claiming complete coverage. |
+
+GB Pit currently uses the **NES Kid Icarus** playlist. Roll and Quick Man use
+**Mega Man 10**, shared with Bass. These three have franchise music, but their
+own version/game soundtrack and all 12 intended mappings still need selection
+and implementation. They are not counted as completed original alternates.
+
+## Evidence and scope
+
+The 1203 [101-identity audit](character-music-audit-components-1203.json) records
+actual cold/menu/Start dispatch, source-family returns and reached native code.
+Its input was `ddfd9faa`, not the current ROM. The three Parodius ground routes
+were subsequently delivered and verified in
+[the integration record](parodius-music-integration-1204.md).
+
+Fresh December 11 source CPU checks used the actual installed `6fd6e514` bytes,
+genuine cold/menu/Start, an explicit Overworld1 source-API cue, and two complete
+normal NMI calls per representative:
+
+| Representative | Reached current path | Two complete NMI cycles |
+| --- | --- | --- |
+| Sonic | `AudioUpdate` → relocated fallback → fixed `F0D8` native SMB | 2,538 / 1,348 |
+| Donkey Kong | `AudioUpdate` → relocated fallback → fixed `F0D8` native SMB | 2,929 / 1,754 |
+| SMB2 Mario | `S2HostNmiTick` and `S2AudioTick`, twice each | 5,981 / 4,659 |
+| Rogue Dawn | `RdsNmiGate`; reached A62/C97 original-driver banks | 15,507 / 6,409 |
+| Hulk Hogan | Loaded private A1 music code and C3 service code | 4,125 / 3,738 |
+
+The fresh checker is
+[audit_character_music_current_1211.py](../../tools/audit/audit_character_music_current_1211.py).
+The executed private-code addresses, dispatch counts and cycle measurements
+were emitted to stdout; it writes no receipt or ROM. WWF's relocatable source
+authority is `tools/reference/wwf_roster_native_support_v1.s`, including the
+literal six-theme table. Sonic's existing fallback is documented in
+[sonic-shared-audio-1110.md](sonic-shared-audio-1110.md). SMB2's actual role maps
+are in `src/smb2_roster_audio_host_v8.s`; Rogue's live context mapping is in
+`src/rogue_dawn_audio_scheduler_hooks_v5.s`.
+
+Two NMI calls prove dispatch, not full-tune playback, earned event coverage,
+waveform quality, native timing or a complete soundtrack. The typed source
+paths above are now classified; remaining per-role verification is stated
+explicitly instead of hiding it behind “unclassified typed/native route.”
+
+## Darkwing source study and next action
+
+Original NSF SHA-256:
+`6136afc2a537f3584a26a91d03bacd2b24124ff27bf6c2f4bd2d569d730c83da`.
+It has a nonbanked 16,256-byte payload, load `$8000`, init `$8003`, play `$8000`,
+and no expansion chip. The existing plan names 12 roles with eight unique
+requests: `2,3,5,7,8,12,13,16`.
+
+The stdout-only bounded
+[study](../../tools/audit/study_darkwing_original_music_1211.py) included **all**
+source RAM, including stack history, APU registers and maps in its repeat key.
+Normal request2 did not repeat within 18,001 calls: 106,385 ordered APU stores,
+mean 2,203 and peak 8,043 original-source cycles. Win request3 did repeat exactly
+at first250/period64 and reproduced a whole second period; its two packed
+streams total 836 bytes. Request5 was stopped after its 12,000-call progress
+point when the normal blocker made another long opaque probe unhelpful. No
+complete Darkwing component or host route is claimed.
+
+Failure of the complete-RAM repeat test does **not** prove that the music cannot
+loop. A free-running counter or dead scratch may enlarge the source-state
+period. The next step is to locate the first differing fields at an actual
+source music-command loop, then prove any exclusions through their readers and
+lifetime. Otherwise port the original driver and needed data. The complete NSF
+payload is a size upper bound, and the 584 normal-path instruction heads are a
+dynamic lower bound, not a static relocation closure or storage lease.
