@@ -14,6 +14,7 @@ import component_smb3_dictionary_music_1211 as Smb3
 import compose_mario_music_current_1211 as Current
 import compose_chip_music_standalone_1211 as Chip
 import study_shared_chip_host_adapter_1204 as Old
+import relax_kirby_branches_v2_1211 as Relax
 
 ROOT=Kirby.ROOT;H=lambda b:sha256(b).hexdigest()
 PARENT=Current.CANDIDATE
@@ -251,7 +252,9 @@ lda JParam
 php
 pha
 tsx
-lda #$24
+lda $0102,x
+and #4
+ora #$20
 sta $0102,x
 pla
 ldx #0
@@ -866,12 +869,14 @@ def program():
     extra+='JCallHi:\n.byte >(KCallInit-1),>(KCallPlay-1),>(JSmb3Start-1),>(JSmb3Tick-1)\n'
     # Source programs may repeat their own field constants; all resolve to
     # the exact existing audio namespace. Components execute only in C108.
+    ks,relaxation=Relax.transform(ks,decl,bs,extra)
     source=decl+ks+bs+extra
     first=Kirby.V1.assemble(source,{'KCORE':(0xc000,4096),'B3CORE':(0xcc00,4096),'JWRITERS':(0xd800,4096)})
     sizes={name:len(value)for name,value in first['images'].items()}
     layout={'KCORE':(0xc000,sizes['KCORE']),'B3CORE':(0xc000+sizes['KCORE'],sizes['B3CORE']),
         'JWRITERS':(0xc000+sizes['KCORE']+sizes['B3CORE'],0xd000-0xc000-sizes['KCORE']-sizes['B3CORE'])}
     c=Kirby.V1.assemble(source,layout)
+    c['branch_relaxation']=relaxation
     cs=dict(c['symbols']);cs.update(s)
     e=Kirby.V1.assemble(declarations(cs)+E_SOURCE,{'JBRIDGE':(0xfd80,0xfe11-0xfd80)})
     ac=dict(cs);ac.update(e['symbols'])

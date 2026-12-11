@@ -29,7 +29,7 @@ route; a source-game name in the target column identifies the replacement work.
 | SMB3 Mario, SMB3 Luigi, SMB3 Toad, SMB3 Peach | Kid Icarus | All 12 SMB3 roles. Source component exists; host mount remains pending. |
 | SMB3 Bowser | Rygar | All 12 SMB3 roles; include this raw27 alternate in the SMB3 route policy. |
 | Octopus, TwinBee, Pentarou | Each hero's original Parodius ground theme; Kid Icarus elsewhere | Water, underground, castle, bonus, intro, Star, death, game over, stage clear, castle clear, hurry. The three delivered ground themes are retained. |
-| Leonardo, Raphael, Michelangelo, Donatello | Rygar | All 12 TMNT roles. Original NSF and role plan exist; the earlier generic replay trial failed and is not qualified music. |
+| Leonardo, Raphael, Michelangelo, Donatello | Rygar | All 12 TMNT roles. Fresh original-driver relocation passes source checks; host mount remains pending. The earlier generic replay failure is retained. |
 | Darkwing Duck | DuckTales | All 12 Darkwing roles. Original driver relocation now passes source checks; host mount remains pending. |
 | Zelda II Link | Zelda 1 | All 12 Zelda II roles. Exact original NSF and role plan exist. |
 | Grant, Sypha, Alucard | Castlevania 1 | All 12 Castlevania III roles. Exact original NSF and role plan exist. |
@@ -129,6 +129,26 @@ Two NMI calls prove dispatch, not full-tune playback, earned event coverage,
 waveform quality, native timing or a complete soundtrack. The typed source
 paths above are now classified; remaining per-role verification is stated
 explicitly instead of hiding it behind “unclassified typed/native route.”
+
+## TMNT original driver and next action
+
+The original [TMNT1 driver component](../../tools/audit/relocate_tmnt_original_music_1211.py)
+authenticates NSF `f220e8d069e321f392526d41e46f5d0f72966d5a22e56d2b269607c678bd58d9`
+and the existing 12-role plan. Its 11 distinct requests pass 2,816 play calls
+plus 11 init calls, with 10,625 exact ordered APU writes, all 188 source state
+bytes and physical CPU output registers/flags/SP. Another 1,344 checks cover
+the four dispatch tables' 21 valid slots and all 64 physical flag inputs.
+The complete 16,664-byte source payload is retained alongside a 3,903-byte
+core; source/helper state needs 192 bytes before shared mixer buffers.
+
+One DMC descriptor was observed in these prefixes: `[15,0,1,8]`, using 129
+original bytes at `$C040..<$C0C1`. Complete future descriptors, hardware fetch,
+DAC, timing, pause and foreign-owner transitions still need qualification.
+Peak measured core Play/Init costs were 12,332/3,498 cycles. A historical
+native TMNT restoration was held for eight added skipped draws in a matched
+600-update Leonardo test; its host patch has not been adopted here. The next
+step is a current mapper/mixer/owner adapter after funding and a physical lease.
+All four turtles remain on Rygar in the installed nightly.
 
 ## Final Fantasy source component and next action
 

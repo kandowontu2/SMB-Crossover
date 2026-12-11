@@ -37,6 +37,8 @@ def controller(image, row, component):
         'if bank~=43 and bank~=119 and bank~=120 and bank~=125 and bank~=127 then return end',
         'if bank~=43 and bank~=109 and bank~=110 and bank~=119 and bank~=120 and bank~=125 and bank~=127 then return end')
     symbols = p['symbols']
+    from check_shared_empty_sfx_mix_1202 import W as NativeSymbols
+    irq_pc=NativeSymbols.address(NativeSymbols.Symbols.bundle(),'IrqScrollSplit')
     cfg = dict(entries=[dict(pc=symbols[label], kind=kind) for label, kind in (
         ('KCallInit', 'kirby_init'), ('KCallPlay', 'kirby_play'),
         ('B323Start', 'smb3_start'), ('B323Tick', 'smb3_tick'))],
@@ -49,7 +51,7 @@ def controller(image, row, component):
                      ('JWrite10', 0x4010, False), ('JWrite12', 0x4012, False),
                      ('JWrite13', 0x4013, False), ('JWrite15', 0x4015, False),
                      ('JWrite17', 0x4017, False))],
-        b3_writer=symbols['B323WriteApu'], b3_sample=symbols['JSelectSample'])
+        b3_writer=symbols['B323WriteApu'], b3_sample=symbols['JSelectSample'],irq_pc=irq_pc)
     lua = Base.O.G.Current.Cadence.Previous.Timing.value(cfg)
     extra = r'''
 local JC=@@CONFIG@@
@@ -57,6 +59,12 @@ local function jointPhysical(pc,bank)
  local q=emu.convertAddress(pc)
  return q and q.memType==emu.memType.nesPrgRom and q.address//8192==bank
 end
+emu.addMemoryCallback(guarded(function()
+ if not audio or not audio.active then return end
+ local line=emu.getState()['ppu.scanline']
+ local key=tostring(line);joint.irq_lines[key]=(joint.irq_lines[key]or 0)+1
+ joint.irq_calls=joint.irq_calls+1
+end),emu.callbackType.exec,JC.irq_pc)
 for _,entry in ipairs(JC.entries)do
  emu.addMemoryCallback(guarded(function()
   if not jointPhysical(entry.pc,108)then return end
@@ -107,7 +115,7 @@ emu.addMemoryCallback(guarded(function()
 end),emu.callbackType.exec,JC.return_pc)
 '''.replace('@@CONFIG@@', lua)
     text = once(text, 'local function finish(ok,why)',
-                'local joint={calls={},pending=nil}\nlocal function finish(ok,why)')
+                'local joint={calls={},pending=nil,irq_lines={},irq_calls=0}\nlocal function finish(ok,why)')
     text = once(text, 'audio=audio,phases=phases,',
                 'audio=audio,joint=joint,phases=phases,')
     text = once(text, 'local function frames(n)', extra+'\nlocal function frames(n)')
@@ -117,6 +125,18 @@ end),emu.callbackType.exec,JC.return_pc)
 
 def empty_array(value):
     return [] if value == {} else value
+
+
+def original_kirby_call(cpu, entry, a, flags):
+    """Execute the NSF with the actual host input I bit, without masking it."""
+    m=cpu.memory;cpu.pc=entry;cpu.a=a;cpu.x=cpu.y=0;cpu.p=flags;cpu.sp=0xfd
+    list.__setitem__(m,0x1fe,255);list.__setitem__(m,0x1ff,0x7e);m.events=[]
+    for _ in range(200000):
+        if cpu.pc==0x7f00:break
+        assert Kirby.V2.MPU.disassemble[m[cpu.pc]][0] not in ('BRK','???'),hex(cpu.pc)
+        cpu.step()
+    else:raise AssertionError('Original Kirby native replay bound')
+    assert cpu.sp==255 and not m.bad_writes
 
 
 def menu_controller(image, component):
@@ -134,7 +154,7 @@ def menu_controller(image, component):
     extra='local function jointRead(address)return emu.read(address,emu.memType.nesDebug)end\n'+extra
     text=Menu.controller(image)
     text=once(text,'local function finish(ok,why)',
-        'local joint={calls={},pending=nil}\nlocal function finish(ok,why)')
+        'local joint={calls={},pending=nil,irq_lines={},irq_calls=0}\nlocal function finish(ok,why)')
     text=once(text,'characters=#results,results=results,captures=0,files_written=0',
         'joint=joint,characters=#results,results=results,captures=0,files_written=0')
     text=once(text,'local function wait(n)',extra+'\nlocal function wait(n)')
@@ -162,10 +182,9 @@ def source_replay(calls):
             source.status = statuses[0] if statuses else 0
             # Registered host entry uses the original NSF A/X/Y/P contract.
             assert row['regs'][1:3] == [0, 0]
-            assert row['regs'][3] & 0xcf == 0x04
-            observation = dict(indices=set(), publishers=0, consumers=0)
-            Kirby.invoke(cpu, 0xffef if kind == 'kirby_init' else 0xff28,
-                         row['regs'][0], Kirby.program(), observation)
+            assert row['regs'][3] & 0xcf in (0,4)
+            original_kirby_call(cpu, 0xffef if kind == 'kirby_init' else 0xff28,
+                               row['regs'][0],row['regs'][3])
             assert actual == [list(v) for v in source.events], ('Native original Kirby APU intents', count)
             projected = []
             for at in Kirby.V1.ZP:
@@ -233,20 +252,21 @@ def baseline_check(path):
 def self_test():
     """Exercise the oracle with real source CPU calls, never mock melodies."""
     raw, _ = Kirby.V1.source(); p = Kirby.program()
-    source = Kirby.V2.SourceStatus(raw, 0); cpu = Kirby.NesMPU(memory=source)
-    rows = []
-    for tick in range(65):
-        source.io_reads.clear()
-        a = 1 if tick == 0 else 0
-        Kirby.invoke(cpu, 0xffef if tick == 0 else 0xff28, a, p,
-                     dict(indices=set(),publishers=0,consumers=0))
-        rows.append(dict(kind='kirby_init' if tick == 0 else 'kirby_play',
-            regs=[a,0,0,0x24],events=[list(v) for v in source.events],
-            status_reads=[0]*source.io_reads.get(0x4015,0),
-            zp=[0x76 if at == 0x25 and list.__getitem__(source,at) == 6
-                else list.__getitem__(source,at) for at in Kirby.V1.ZP],
-            ram=list(list.__getitem__(source,slice(0x600,0x800))),maps=list(source.maps)))
-    kirby = source_replay(rows)
+    kirby={}
+    for flags in (0x20,0x24):
+        source = Kirby.V2.SourceStatus(raw, 0); cpu = Kirby.NesMPU(memory=source)
+        rows = []
+        for tick in range(65):
+            source.io_reads.clear()
+            a = 1 if tick == 0 else 0
+            original_kirby_call(cpu, 0xffef if tick == 0 else 0xff28, a, flags)
+            rows.append(dict(kind='kirby_init' if tick == 0 else 'kirby_play',
+                regs=[a,0,0,flags],events=[list(v) for v in source.events],
+                status_reads=[0]*source.io_reads.get(0x4015,0),
+                zp=[0x76 if at == 0x25 and list.__getitem__(source,at) == 6
+                    else list.__getitem__(source,at) for at in Kirby.V1.ZP],
+                ram=list(list.__getitem__(source,slice(0x600,0x800))),maps=list(source.maps)))
+        kirby[hex(flags)]=source_replay(rows)
     p = Smb3.program(); bus = Smb3.Bus(p,Smb3.inputs()[3]); cpu=Smb3.NesMPU(memory=bus)
     rows=[]
     for tick in range(65):
@@ -333,6 +353,10 @@ def run(mode, names, menu=False):
                 else:validate_identity(calls,name)
             proof=source_replay(observed['receipt']['joint']['calls']) if C else dict(
                 passed=True,scope='Unchanged installed native opening and actual lag baseline; no new-driver claim.')
+            if C and not menu:
+                proof['IRQ_calls']=observed['receipt']['joint']['irq_calls']
+                proof['IRQ_scanlines']=observed['receipt']['joint']['irq_lines']
+                assert proof['IRQ_calls']>0,'Actual gameplay split IRQ observed'
             result['cases'][-1]['original_source']=proof;save()
             print('KIRBY_SMB3_NATIVE '+json.dumps(dict(name=name,mode=mode,**proof,
                 lag=observed['receipt'].get('native_lag_NMI')),separators=(',',':')),flush=True)
