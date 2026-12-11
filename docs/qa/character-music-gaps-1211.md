@@ -13,7 +13,10 @@ during the initial route audit. The latter is the actual Downloads input for
 the fresh typed route checks. It recodes the same 66 legacy streams.
 The nightly subsequently advanced to Chip/Dale delivery
 `fc3f7830a867d282544731180348d62869ad7f2e86d11384cb9442ee32c47e9d`;
-their original soundtrack is now mounted. SMB3 and Darkwing remain unmounted.
+their original soundtrack is now mounted. Mini Mario and SMB1 Bowser then gained
+native SMB music in the delivered nightly
+`75bf7fbc2786326bdb2a944aab3945360503dae6e470d57bdd6a7aa4eb583632`.
+SMB3 and Darkwing remain unmounted.
 No ROM was written by this audit helper.
 
 ## Original music still missing
@@ -25,14 +28,12 @@ route; a source-game name in the target column identifies the replacement work.
 | --- | --- | --- |
 | SMB3 Mario, SMB3 Luigi, SMB3 Toad, SMB3 Peach | Kid Icarus | All 12 SMB3 roles. Source component exists; host mount remains pending. |
 | SMB3 Bowser | Rygar | All 12 SMB3 roles; include this raw27 alternate in the SMB3 route policy. |
-| SMB1 Bowser | Rygar | All 12 SMB1 roles; the existing native SMB soundtrack is available, but raw27 currently reaches Rygar. |
 | Octopus, TwinBee, Pentarou | Each hero's original Parodius ground theme; Kid Icarus elsewhere | Water, underground, castle, bonus, intro, Star, death, game over, stage clear, castle clear, hurry. The three delivered ground themes are retained. |
 | Leonardo, Raphael, Michelangelo, Donatello | Rygar | All 12 TMNT roles. Original NSF and role plan exist; the earlier generic replay trial failed and is not qualified music. |
 | Darkwing Duck | DuckTales | All 12 Darkwing roles. Exact original NSF and role plan exist; see the bounded source study below. |
 | Zelda II Link | Zelda 1 | All 12 Zelda II roles. Exact original NSF and role plan exist. |
 | Grant, Sypha, Alucard | Castlevania 1 | All 12 Castlevania III roles. Exact original NSF and role plan exist. |
 | FF Fighter, FF White Mage, FF Black Mage, FF Thief | Rygar | All 12 Final Fantasy roles, shared between the four classes. |
-| Mini Mario | Rygar | All 12 Mario roles; existing native SMB music is available. A Mini-specific original soundtrack is not asserted. |
 | Getsu Fuma | Rygar | All 12 Getsu Fuma Den roles. |
 | Karnov | Rygar | All 12 Karnov roles. |
 | Shinobi | Rygar | All 12 Shinobi roles. |
@@ -54,7 +55,7 @@ route; a source-game name in the target column identifies the replacement work.
 | Arthur | Rygar | All 12 Ghosts 'n Goblins roles. |
 | Goku | Rygar | All 12 Dragon Power roles. Source action effects do not replace the music route. |
 
-The confirmed full donor rows above account for **48 identities**; the three
+The confirmed full donor rows above account for **46 identities**; the three
 Parodius identities have partial original coverage. Franchise-specific sharing
 below is kept separate rather than counted as unrelated donor music.
 
@@ -67,6 +68,7 @@ mapping often deliberately reuses a source tune for more than one SMB context.
 | Identity or same-game alternates | Current music authority | Coverage and remaining work |
 | --- | --- | --- |
 | Mario, Luigi, Toad, Peach, Supermaaa Mario, Kamikaze Mario, Celeste Mario, Mario the Tank, Mega Giant Mario | Native SMB1 area/event driver | Native SMB music for the current roles; sharing is intentional. |
+| Mini Mario, SMB1 Bowser | Native SMB1 area/event/SFX driver, mounted in `75bf7fbc` | All 12 current music roles and all 24 single SFX queue bits passed source oracle checks; four actual Downloads openings matched private results, including SMB3 Bowser and Rogue controls. Source qualification includes 624 IRQ vectors. No complete campaign/full-tune waveform claim. See [qualification](mario-music-qualified-1211.json); delivery receipt SHA `19badda35de9db965d1abbc23d36df5d58423c5acd14da929ad046ed19590719`. |
 | Sunny | Native SMB1 area/event driver | Intentional native-SMB adaptation in Sunny's source contract. |
 | Mega Man, Proto Man | Imported original Mega Man 2 / Mega Man 3 engines and music; Proto uses its private native audio path | Source-family music is mounted; per-alternate playlists are adaptations, not a claim to MM9 music. |
 | Samus Aran | Original Metroid driver and private music data | Source-family area/events mounted. |

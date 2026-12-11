@@ -1,6 +1,6 @@
 # Original music updates — December 11
 
-The Downloads nightly is `fc3f7830`: Chip and Dale now use the original
+The Downloads nightly is `75bf7fbc`. It retains Chip and Dale's original
 *Chip ’n Dale Rescue Rangers* music driver and data through the shared mixer.
 Their area and event selections, pause/resume, silence, owner changes and
 borrowed audio state have focused source checks. The actual Downloads opening
@@ -32,8 +32,21 @@ An earlier Pentarou control failed on the parent ROM because its ordinary
 comparisons were retained; Pentarou passed the established 32-update opening
 on both builds. That fixture failure was not treated as an audio regression.
 
-Next are native SMB music for Mini Mario and SMB1 Bowser, followed by the
-remaining original soundtracks. SMB3 has an exact compact stream component,
+Mini Mario and SMB1 Bowser now use native SMB music, replacing their Rygar
+fallback. Their native SoundEngine handles the existing music and SFX queues;
+this does not assert a separate Game Boy Mini soundtrack arrangement. SMB3
+Bowser keeps its previous music route, and Rogue Dawn's context remains intact.
+
+The source checks cover all twelve cue roles, all 24 individual SFX queue bits,
+pause/resume/silence and foreign controls: 644 complete NMI pairs and 45,056
+finite pairs. Another 624 actual IRQ vectors pass. All four actual Downloads
+opening controller/result hashes match their private checks. The older
+source-only attempt that changed V was rejected and fixed with PHP/PLP; it
+was never installed. See [source](mario-native-music-source-1211.json),
+[qualification](mario-music-qualified-1211.json) and
+[delivery](mario-music-delivery-1211.json).
+
+The remaining original soundtracks are still in progress. SMB3 has an exact compact stream component,
 but its old storage plan overlaps newer characters. A source-funded original
 Kirby/Meta driver replacement is being investigated to make room while
 retaining MMC5. Its real DMC status, samples, timing and host lifecycle remain
