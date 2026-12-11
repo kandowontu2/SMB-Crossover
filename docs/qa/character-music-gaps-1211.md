@@ -130,7 +130,35 @@ waveform quality, native timing or a complete soundtrack. The typed source
 paths above are now classified; remaining per-role verification is stated
 explicitly instead of hiding it behind “unclassified typed/native route.”
 
-## Darkwing source study and next action
+## Final Fantasy source component and next action
+
+The authentic retained FF1 USA ROM is the source (SHA-256
+`2f5d5ff2e22fb31c64d92dc783af443f94340b365595cd6b8d77e8c9b3a54820`).
+No retained FF NSF or inherited crossover role plan was found. The new explicit
+adaptation uses original requests: ground `$44`, water `$45`, underground `$4B`,
+castle `$48`, bonus `$4F`, intro `$41`, Star `$46`, death/game over `$52`,
+stage clear `$53`, castle clear `$54`, hurry `$50`. The four classes share it.
+
+The [frozen source receipt](final-fantasy-music-component-1211.json) verifies
+45,056 original-versus-port ticks and 193,458 ordered APU writes. All 100
+persistent source dependency bytes and physical CPU output registers/flags/SP
+match; 2,550 lifecycle checks cover cold state, 121 ordered request pairs,
+pause, source stop and released-owner inactivity. Original executable score
+loops and all 7,584 score bytes remain intact. No repeated-prefix substitute
+or shortened loop was created. The peak observed port tick was 5,620 cycles;
+whole-NMI timing is still unqualified.
+
+The separate [compact host export](../../tools/audit/prepare_final_fantasy_music_host_1211.py)
+uses 1,890 bytes for code, original tables/primer and Init, plus 7,584 score
+bytes. It needs 101 private source bytes and reuses the existing native
+music/SFX mixer fields. Targeted packed-reader checks poison the old table
+locations and test both readers across all 726 translated table bytes.
+The concrete next step is to join the Kirby/SMB3 central dispatcher after its
+space funder is qualified, obtain a physical lease, and verify current queues,
+owner changes, shared effects, full NMI/IRQ and actual Downloads playback.
+The FF row above stays missing until that delivery.
+
+## Darkwing source study, held behind current mounts
 
 Original NSF SHA-256:
 `6136afc2a537f3584a26a91d03bacd2b24124ff27bf6c2f4bd2d569d730c83da`.

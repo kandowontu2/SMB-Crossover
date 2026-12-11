@@ -64,3 +64,15 @@ stores, plus 2,550 lifecycle checks. Its 12 SMB area/event selections are an
 explicit adaptation shared by the four classes. The component needs 9,548
 bytes before host integration; it has no current bank allocation and is not
 yet in Downloads.
+
+Its separate [compact host export](final-fantasy-music-host-component-1211.json)
+reduces the conditional payload to 9,474 bytes and reuses the existing mixer
+image fields. Original table reads and borrowed scratch restoration have
+targeted checks; the four-class route and physical placement remain pending.
+
+The [native lag baselines](kirby-smb3-music-baselines-native-1211.json) cover
+64 actual gameplay updates per target on the installed `75bf7fbc`: Kirby,
+Meta Knight and the four SMB3 players each measured zero lag NMIs; SMB3 Bowser
+measured 64. Their actual executed controller hashes were regenerated exactly
+by `run_kirby_smb3_music_native_1211.py --baseline-check`. These are the old
+music baselines, not results for the proposed original-driver update.
