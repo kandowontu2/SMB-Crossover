@@ -2,13 +2,24 @@
   "MUSIC_PRIORITY_1211": {
     "ff_area_gameplay_1212": "docs/qa/ff-area-rooms-1212.json on f1574e42. Four unmodified ground starts in Downloads plus sixteen private room redirects. The sky room used 1-1 start/timer bits. All 20 expected requests and 2,333 original calls matched. No vine traversal claim.",
     "private_followup_1212": {
-      "Rogue_Dawn": "Private 78003167 on f1574e42 fits the 407-byte A63 scheduler. See docs/qa/rogue-sky-music-1212.json, rogue-sky-gate-1212.json, rogue-sky-native-1212.json and rogue-world-clouds-1212.json. Sky differs from ground. Day lag 64 to 57 twice, night 56 and 58 to 61. Hold for nighttime performance and review relocated entry assumptions. Mesen used level select and intact room redirects. No natural vine claim.",
-      "Ryu": "Private 9997c705 on a5679b5b passed 6,920 IRQ vectors and 276 Main publication cases. Review in docs/qa/ryu-irq-music-1212.json. Hold for the 32 additional lag frames per 64 Main updates on Ryu and Thomas.",
-      "queue": "Session 50867 exited 0. Shared ROM and Downloads both match f1574e42 after all private runs. Idle controller restored. Sidecar guard clear."
+      "Rogue_Dawn": "The 78003167 sky scheduler is in delivered 8929446a with A62 and C97 optimizations. See rogue-long-music-1212.json for the remaining nighttime cost.",
+      "Ryu": "Private 71a8800c on a5679b5b still costs 32 additional lag NMIs per 64 Main updates for both Ryu and Thomas despite faster API calls. Hold it. See docs/qa/ryu-cycles-native-1212.json.",
+      "queue": "Root owns one Mesen queue. Session 30655 verified delivery. Private Ryu session 39308 exited 0 and restored the idle controller. Shared ROM and Downloads match 8929446a. Sidecar clear. No backups, captures, patches or releases."
     },
     "priority": "Continue remaining original character music on MMC5. The full roster, 1-1/all-powerup and lag goal stays active; do not mark it complete.",
     "ff_menu_on_area_nightly": "docs/qa/ff-playlists-native-1211.json SHA256 4dfba307a777f00b22443120a1b5701f2d54b8814466df6de3966e85336f9b41. Actual Downloads 4dfcce81, 28 controller selections, 313 audio ticks each. All 8,764 original calls matched, 14 distinct pitch sequences. No static screen failures. Single queue restored.",
     "delivered": {
+      "path": "C:/Users/kando/Downloads/SMB-Crossover-Latest-WIP-MMC5.nes",
+      "SHA256": "8929446a5d8513f31bab7fdef0cbdd52f3095f5796ed208bf1639de9a0298c92",
+      "parent_SHA256": "f1574e42292dad7bd9d22ac365419ddb1b649a1965d2c21c2152ac619973a630",
+      "qualification": "docs/qa/rogue-reader-music-1212.json",
+      "qualification_SHA256": "f8462659a5e5a265d67bf2fee25f5d8b39dbe19463c4eb0b8399720d5c47af3d",
+      "delivery": "docs/qa/rogue-reader-delivery-1212.json",
+      "delivery_SHA256": "9bb204265aa1392a808a369b321c50a7d7775a5b69d95c4046a604a66c8f6158",
+      "verification": "Eight Downloads openings matched the private candidate. All 28 FF selections replayed exactly across 8,764 calls and 14 distinct pitch signatures. Rogue Dawn 1-1 remained at 11 lag NMIs per 64 updates. Private 192-update cloud starts took 64 and 63 fewer video frames by day, 9 and 5 more at night. No vine or full campaign claim.",
+      "music": "Rogue Dawn now has five area themes in each world. Music readers are faster. No additional ROM, RAM or mapper change."
+    },
+    "sky_delivery_1212": {
       "path": "C:/Users/kando/Downloads/SMB-Crossover-Latest-WIP-MMC5.nes",
       "SHA256": "f1574e42292dad7bd9d22ac365419ddb1b649a1965d2c21c2152ac619973a630",
       "parent_SHA256": "a5679b5b48adc0c550122fae9a4bc7c10521b04b5c3ddbbaab87b068b85e2fa3",
@@ -64,6 +75,13 @@
       "music": "OriginalDarkwing complete score/driver for12mappedroles, retainingFF4classes,SMB3all5,Kirby/Meta,Chip/Dale,Mini/SMB1Bowser andallotherpreviousroutes."
     },
     "current_source": {
+      "constructor": "tools/audit/compose_rogue_reader_music_1212.py",
+      "constructor_SHA256": "b3ebd285225138e48945b4abe53d5a70f652a983706f7fc58ecdb37c93248613",
+      "selector": "A63 sky decision, A62 register handling and C97 reader/RNG. Use parent() on 8929446a for f1574e42 in memory.",
+      "private": "docs/qa/rogue-reader-native-1212.json",
+      "verification": "Eight Downloads openings matched the private candidate. All 28 FF selections replayed exactly across 8,764 calls and 14 distinct pitch signatures. Rogue Dawn 1-1 remained at 11 lag NMIs per 64 updates. Private 192-update cloud starts took 64 and 63 fewer video frames by day, 9 and 5 more at night. No vine or full campaign claim."
+    },
+    "sky_source_1212": {
       "constructor": "tools/audit/compose_sky_music_1212.py",
       "constructor_SHA256": "0bf05505b8d43b4581b5bd80404e05c6f497bbcf63a1c8f243b4746696ac2cf0",
       "selector": "Independent edits to C12, C65 and the Samus selector in seven E views on a5679b5b. Use inverse() to recover the input in memory.",
@@ -153,7 +171,7 @@
     "FF_work": "DELIVERED46a3, allfinal proof/current_source fields above. Checkpoints9cbc46ab/ca905f7d pushed exactsource/private/negativeevidence; successful source d624e0e9, independentb60fb674, qualification2fd6e4bb anddeliveryc50f69ec. e208 nativeextraKirbylag rejected; V2 literaloldbridge andFF-only20Bentry resolvedit. FirstV2 controls6249737d passedall6binarycases butsourceguardfailed during captured-reference fix; preservednegative and reranall6frozen387ae successfully. FF files nowfrozen.",
     "Darkwing_work": "DELIVEREDc3ba, current_source aboveauthoritative. b527sourcec162d163/native4ae71d22 held37lag;0f1av2 improved27, allsource/review/Menu/8nativecontrols passed butnotinstalled. V3provenread+6loan brought20lag. First41ad V3 omittednewdispatch publication andfailednativezeroInit; genuineproductionnegative60e96011 retained, thenjournal correctedandcoldinversefixed beforec3ba. Finalsource011578bc/reviewa7ea7c9a/private66a97cae+8bf0c3a1+controls b07688fd/qualified7d712eb0/actualcd3478a5. AllfrozenDWfilespushed7bf4649d; delivery/docs commitnext.",
     "Ryu_work": "Private 8266e495 and faster 477103fc trials remain uninstalled. Recover 470ba0d6 with Area.inverse(Legacy.parent()), then Classes.inverse for c3baa9a4. Apply both area layers after Ryu, relocating JDwTracks. The 13/15 stream cycles and all 43 retained roots passed. Prior fast trial measured 32 and 64 lag frames per 64 updates for Ryu and Thomas. Validate the revised effect overlay, lifetime, IRQ and performance before delivery.",
-    "area_audit": "The 505 area requests on 470ba0d6 flagged 31 identities. Eighteen now have five verified selections. Six wrestlers retain personal entrance songs by request. Rogue Dawn selects four themes per world and repeats ground for sky. Pit and GB Pit, Scrooge, and the three Parodius alternates need more scores.",
+    "area_audit": "The 505 area requests on 470ba0d6 flagged 31 identities. Nineteen now have five verified selections. Six wrestlers retain personal entrance songs by request. Rogue Dawn selects five themes per world. Pit and GB Pit, Scrooge, and the three Parodius alternates need more scores.",
     "music_trials_1212": "docs/qa/music-trials-summary-1212.json. Parodius water fits by itself in 7,603 bytes. All four scores need 27,177. The FF reader optimization is held. The main loop exceeds 37,500 cycles without enemies before music. The revised Ryu score adds 32 lag frames per 64 updates to each of Ryu and Thomas. Do not ship this trial.",
     "Ryu_STAR_correction": "Record 8 writes zero to $4015 and stops. The powered Star callback baseline e04c955c and comparison 2f0f2077 show no SMB Star music. This uses a mature Star actor fixture, not a controller-earned pickup.",
     "Ryu_checkpoints": "EightcompactimmutableDocsreceiptsnowcopied+hashverified; originalboundbuildreceiptsstayasrequiredcompilerinputs (~105KB) untilversionedauthority/on-demandrestore. No source trees duplicated. Original3837eb2f,fast78b8fcef,realmixer040aac4a,DMCv2680b8f84,invalidgrammarnegativee94cc54a,E110geometry991ccb6f,CPUreadersb61a6777,legacySFX0da1a0b2. Ryu prototypeFB17 sourceactivelychanging; notcheckpointed asaccepted. Rootcurrentnightlyc3ba unaffected.",
@@ -269,15 +287,15 @@
     "storage": "Completed receipts were moved into Docs; generated build copies were removed. Final delivery check:build2,931,531,805bytes/19,997files, below5GB/20,000caps. Shared native queue contains only candidate.nes (exact installed ddfd bytes) and its generated controller. No videos, captures, backups or releases. A new small FF lifetime source study may add one owned receipt."
   },
   "CURRENT_NIGHTLY": {
-    "sha256": "f1574e42292dad7bd9d22ac365419ddb1b649a1965d2c21c2152ac619973a630",
-    "parent_sha256": "a5679b5b48adc0c550122fae9a4bc7c10521b04b5c3ddbbaab87b068b85e2fa3",
+    "sha256": "8929446a5d8513f31bab7fdef0cbdd52f3095f5796ed208bf1639de9a0298c92",
+    "parent_sha256": "f1574e42292dad7bd9d22ac365419ddb1b649a1965d2c21c2152ac619973a630",
     "path": "C:/Users/kando/Downloads/SMB-Crossover-Latest-WIP-MMC5.nes",
-    "receipt_path": "docs/qa/sky-music-delivery-1212.json",
-    "composer": "tools/audit/compose_sky_music_1212.py",
-    "verification": "Downloads matched the private candidate on 15 area selections and seven 1-1 openings. The 28 FF selections replayed exactly across 8,764 calls with 14 distinct pitch sequences. Each of Mega Man, Proto Man and Samus still measured zero lag NMIs in 64 opening updates. Each FF class measured 64. No full campaign claim.",
-    "receipt_SHA256": "55266ed7c4b377d128e510e1ab0104e9a5acab7fcec17c03213fcfc386a13765"
+    "receipt_path": "docs/qa/rogue-reader-delivery-1212.json",
+    "composer": "tools/audit/compose_rogue_reader_music_1212.py",
+    "verification": "Eight Downloads openings matched the private candidate. All 28 FF selections replayed exactly across 8,764 calls and 14 distinct pitch signatures. Rogue Dawn 1-1 remained at 11 lag NMIs per 64 updates. Private 192-update cloud starts took 64 and 63 fewer video frames by day, 9 and 5 more at night. No vine or full campaign claim.",
+    "receipt_SHA256": "9bb204265aa1392a808a369b321c50a7d7775a5b69d95c4046a604a66c8f6158"
   },
-  "ACTIVE_NATIVE_QUEUE": "Root owns one Mesen queue. Session 84893 exited 0. Downloads and shared target match f1574e42. Both guards clear. Idle controller restored. No backups, captures, patches or releases.",
+  "ACTIVE_NATIVE_QUEUE": "Root owns one Mesen queue. Session 30655 verified delivery. Private Ryu session 39308 exited 0 and restored the idle controller. Shared ROM and Downloads match 8929446a. Sidecar clear. No backups, captures, patches or releases.",
   "NEXT_LARGER_SHARED_WORK_1203": {
     "implemented": false,
     "FF_auth_lifetime": "Remaining is turning a concrete read-only writer census into one small source checker/receipt. Expected16-byte key is BE:AF0E:a716000c01ec0e521c7648ffcfc9a9ba. Actual physicalRAM3 header writers are own loader BE:AACD/AAEA/AB1A/AB22/AB32 and invalidatorABD5; BE:BFE8 targets physicalRAM2 and is not a header writer. Ordinary selected22 Guest/Video/nativeaux graphs and IRQ/audio contain no header/key writers under the initialized nonnested source scope. Previous-owner727D==25 retirement/full fallback is outside this proposed scope and keeps full checks.",

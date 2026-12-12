@@ -1,6 +1,6 @@
 # Original music updates — December 12
 
-The current MMC5 nightly in Downloads is **`f1574e42`**. Reopen the ROM in
+The current MMC5 nightly in Downloads is **`8929446a`**. Reopen the ROM in
 Mesen to load the new playlists.
 
 ## Final Fantasy class playlists
@@ -106,6 +106,11 @@ update. The reader tests cover 4,224 paired calls and 478 interrupt cases.
 The combined code saved 208–443 cycles per update on average across the
 15 sampled scenes. The 1,440 paired audio updates and 212 control cases
 matched the unoptimized five-theme build in state and ordered sound writes.
+
+The [Downloads replay](rogue-reader-delivery-1212.json) matched the
+[eight private openings](rogue-reader-openings-1212.json) and all 28
+Final Fantasy selections. Rogue Dawn kept the same opening song and
+11 lag frames per 64 updates in 1-1. The ROM remains on MMC5.
 
 ## Mega Man, Proto Man and Samus
 

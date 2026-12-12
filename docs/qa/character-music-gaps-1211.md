@@ -17,7 +17,7 @@ their original soundtrack is now mounted. Mini Mario and SMB1 Bowser then gained
 native SMB music in the delivered nightly
 `75bf7fbc2786326bdb2a944aab3945360503dae6e470d57bdd6a7aa4eb583632`.
 The Final Fantasy class update was `470ba0d6`. The latest MMC5 build is
-`f1574e42292dad7bd9d22ac365419ddb1b649a1965d2c21c2152ac619973a630`.
+`8929446a5d8513f31bab7fdef0cbdd52f3095f5796ed208bf1639de9a0298c92`.
 All four Final Fantasy classes have [individual area playlists](music-integration-1211.md).
 The 14 looping themes cover seven different cues per class. The actual
 [Downloads replay](ff-class-music-delivery-1211.json) covers all four starts
@@ -48,14 +48,13 @@ scene change or start with a rest.
 | Proto Man | [Five tracks after the whistle](music-integration-1211.md#mega-man-proto-man-and-samus) in `f1574e42`. |
 | Link and Zelda II Link | Ground matched bonus and underground matched castle. [Fixed in `a5679b5b`](music-integration-1211.md#link-and-castlevania-area-music). |
 | Mega Man and Samus | [Different sky bonus and ground tracks](music-integration-1211.md#mega-man-proto-man-and-samus) in `f1574e42`. |
-| Rogue Dawn | [Tests with world and area set](rogue-scene-music-1212.json) found different ground, water, cave and castle themes. The sky bonus still selects the current ground theme. |
+| Rogue Dawn | [Five themes per world](music-integration-1211.md#rogue-dawn-sky-music) in `8929446a`. The sky bonus uses the next world's ground theme. |
 | Simon, Grant, Sypha and Alucard | Water and bonus used the same track. [Fixed in `a5679b5b`](music-integration-1211.md#link-and-castlevania-area-music). |
 | Darkwing Duck and the eight SMB2 and Doki Doki Panic heroes | Water and underground matched in the audit. [Fixed in `4dfcce81`](music-integration-1211.md#water-and-underground-music) for all nine. |
 
-Eighteen of the 31 flagged identities now have five verified area selections.
-Of the remaining 13, the six wrestlers intentionally keep their entrance music.
-Rogue Dawn selects music by world and area. The scene test set those inputs
-directly for the first three worlds. It does not cover controller traversal.
+Nineteen of the 31 flagged identities now have five verified area selections.
+Of the remaining 12, the six wrestlers intentionally keep their entrance
+music. The other six are Pit, GB Pit, Scrooge and the three Parodius alternates.
 
 The [Pit and GB Pit inventory](pit-area-variety-assessment-1211.json)
 found one usable area theme. Its intro and loop occupy 1,146 compressed
