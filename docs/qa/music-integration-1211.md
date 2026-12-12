@@ -247,6 +247,41 @@ finished normally. The [41 menu selections](ryu-music-menu-1212.json)
 passed, but [Ryu and Thomas](ryu-music-native-1212.json) still lost 32 and
 64 frames per 64 updates. Both keep their existing playback in Downloads.
 
+The [interrupt review](ryu-irq-music-1212.json) passed 6,920 interrupt
+tests and 276 checks of the game loop during bank changes. It covered
+1,033 of the 1,309 catalogued instruction addresses in the replacement
+driver bank. It did not measure DMA timing or nested audio interrupts.
+The lag increase still prevents this version from shipping.
+
+### Rogue Dawn sky trial
+
+Rogue Dawn checks the world and room type when choosing music. The
+[nightly scene test](rogue-scene-music-1212.json) found separate ground,
+water, underground and castle selections. The sky bonus uses the ground
+theme. A private trial rotates to the next world's theme for sky rooms
+without adding any new score data or banks.
+
+The [selector test](rogue-sky-music-1212.json) covered 3,200 cases across
+eight worlds. The [shared audio checks](rogue-sky-gate-1212.json) included
+12,288 comparisons of the other routes and 1,070 interrupt tests. The
+[ordinary 1-1 opening](rogue-sky-native-1212.json) kept the same audio
+and 11 lag frames in both versions.
+
+For the [four cloud room tests](rogue-world-clouds-1212.json), Mesen used
+level select and a private change to one area pointer per run. This loaded
+the original cloud room in its own world and skipped the vine approach.
+Each comparison covers the first 64 gameplay updates.
+
+| Stage | Room | Nightly lag frames | Trial lag frames |
+| --- | --- | ---: | ---: |
+| 2-1 | Day | 64 | 57 |
+| 3-1 | Night | 56 | 61 |
+| 5-2 | Day | 64 | 57 |
+| 6-2 | Night | 58 | 61 |
+
+The music changed in all four tests. The two nighttime slowdowns need
+more work. Downloads still contains the earlier Rogue Dawn selection.
+
 ### Parodius score tests
 
 The [four area score tests](music-trials-summary-1212.json) verified repeat
