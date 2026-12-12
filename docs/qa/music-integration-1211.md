@@ -156,6 +156,11 @@ measured 32 lag frames for Ryu and 64 for Thomas over 64 updates. The
 Both keep their existing music while the bank return and timing are under
 review.
 
+In a [separate private fix](ryu-return-bank-patch-1211.json), all seven
+affected sound effects returned to the right bank and kept their active
+channels when the music advanced. This is a source-level result. Full
+gameplay timing and interrupt checks are still required for that version.
+
 Evidence: [FF qualification](ff-music-qualified-1211.json),
 [actual Downloads delivery](ff-music-delivery-1211.json),
 [source host](ff-music-host-source-1211.json),

@@ -51,6 +51,11 @@ scene change or start with a rest.
 | Simon, Grant, Sypha and Alucard | No pitched writes during the first 12 updates of water and bonus. |
 | Darkwing Duck and the eight SMB2 and Doki Doki Panic heroes | Water and underground matched in the audit. [Fixed in `4dfcce81`](music-integration-1211.md#water-and-underground-music) for all nine. |
 
+The [Pit and GB Pit inventory](pit-area-variety-assessment-1211.json)
+found one usable area theme. Its intro and loop occupy 1,146 compressed
+bytes. The two other shared cues are short jingles. Four more area themes
+would require additional music data.
+
 ## Original music still missing
 
 Every alternate is named. All identities in a row share the stated current
