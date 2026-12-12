@@ -192,14 +192,15 @@ native TMNT restoration was held for eight added skipped draws in a matched
 step is a current mapper/mixer/owner adapter after funding and a physical lease.
 All four turtles remain on Rygar in the installed nightly.
 
-## Final Fantasy source component and next action
+## Final Fantasy source history
 
 The authentic retained FF1 USA ROM is the source (SHA-256
 `2f5d5ff2e22fb31c64d92dc783af443f94340b365595cd6b8d77e8c9b3a54820`).
 No retained FF NSF or inherited crossover role plan was found. The new explicit
 adaptation uses original requests: ground `$44`, water `$45`, underground `$4B`,
 castle `$48`, bonus `$4F`, intro `$41`, Star `$46`, death/game over `$52`,
-stage clear `$53`, castle clear `$54`, hurry `$50`. The four classes share it.
+stage clear `$53`, castle clear `$54`, hurry `$50`. This first playlist is now
+Fighter's. The other three classes each have their own first seven selections.
 
 The [frozen source receipt](final-fantasy-music-component-1211.json) verifies
 45,056 original-versus-port ticks and 193,458 ordered APU writes. All 100
@@ -226,10 +227,10 @@ return contract remains intact. The addon consumes the same 101 exclusive
 history bytes and adds no DMC. Its candidate is `616ac017`; it is conditional
 on acceptance of the joint parent and has no granted physical lease.
 
-The next step is to approve the source-owned views, qualify IRQ/native paths,
-and verify actual Downloads playback. Earned late-mode events and complete
-tunes have not been qualified by these explicit cue/opening tests.
-The FF row above stays missing until that delivery.
+The [class playlists](music-integration-1211.md#final-fantasy-class-playlists)
+are installed. [Twenty gameplay entries](ff-area-rooms-1212.json) verified
+the five area choices per class. Controller traversal to the bonus room and
+complete playthroughs with every late event remain separate checks.
 
 ## Darkwing original driver and next action
 

@@ -44,6 +44,18 @@ used controller input to play all 28 selections in Mesen. Each ran for
 source music driver. The first 260 ticks produced 14 distinct pitch
 sequences, one per song. The test compares driver state, note data and timing.
 
+The [gameplay check on `f1574e42`](ff-area-rooms-1212.json) also confirmed
+all 20 area choices in Mesen. Each class produced five different openings.
+For each area, all four classes sounded different in the first 64 frames
+of pitch data. The driver matched all 2,333 source calls and 10,775 ordered
+sound register requests.
+
+The four ground visits started normally from Downloads. For the other 16
+visits, a private copy entered each room directly. The sky room normally
+inherits time and a vine entrance. A direct cold start left Fighter cycling
+through entry and death, so the test used 1-1's timer and entrance bits for
+all four sky visits. It did not test the climb into the room.
+
 ### Where Final Fantasy spends its time
 
 The [December 12 profile](ff-music-cycles-1212.json) measured eight idle
