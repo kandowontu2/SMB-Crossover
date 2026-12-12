@@ -1,6 +1,6 @@
-# Original music updates — December 11
+# Original music updates — December 12
 
-The current MMC5 nightly in Downloads is **`a5679b5b`**. Reopen the ROM in
+The current MMC5 nightly in Downloads is **`f1574e42`**. Reopen the ROM in
 Mesen to load the new playlists.
 
 ## Final Fantasy class playlists
@@ -61,6 +61,45 @@ includes the driver and its bank switching. It is part of the audio interrupt.
 The main loop alone exceeds the roughly 29,781 cycles available per NTSC
 frame. A private music reader trial saved 38 to 77 cycles per update across
 the eight class and movement combinations. It stayed out of the nightly.
+
+## Mega Man, Proto Man and Samus
+
+All three now change songs across the five types of area. Pick a character in
+Options → Audio Test and use Left or Right to step through the first five
+selections. Let Proto Man finish his whistle before comparing the songs.
+
+| Area | Mega Man | Proto Man | Samus |
+| --- | --- | --- | --- |
+| Ground | Mega Man 3 title | Mega Man 3 ending | Brinstar |
+| Water | Bubble Man | Bubble Man | Norfair |
+| Underground | Flash Man | Flash Man | Kraid |
+| Castle | Boss battle | Boss battle | Tourian |
+| Sky bonus | Get Weapon | Staff roll | Item Room |
+
+The three shared stage songs come from Mega Man 2. Mega Man's sky theme
+also plays for his hurry cue. The [Mega Man checks](mega-sky-music-1212.json)
+cover the two looping channels, sound effect requests, pause and restart.
+The [Proto Man checks](proto-area-music-1212.json) compare 72 sound effect
+cases with Mega Man, verify the whistle and check the return to cave music
+after the hurry cue. [Samus's Item Room](samus-sky-music-1212.json)
+repeats after 601 frames following a 65-frame introduction.
+
+The [combined build](sky-music-native-1212.json) passed 15 Audio Test
+selections over 26,668 audio updates. Each sky theme played for more than
+a minute. The test checked the menu for flicker, compared the pitches
+after the whistle and verified one music update per hardware frame.
+[326 interrupt tests](sky-music-irq-1212.json) checked that playback
+resumed at the expected instruction with the same game and audio state.
+These changes use existing music banks and keep the ROM the same size.
+
+The [opening comparison](sky-openings-native-1212.json) measured 64 game
+updates in 1-1. Mega Man, Proto Man and Samus each had zero lag frames.
+The four Final Fantasy classes still had 64 each. All seven matched the
+previous build's audio writes and lag counts in this test.
+
+The [Downloads replay](sky-music-delivery-1212.json) matched the private
+build on all 15 selections and seven 1-1 openings. All 28 Final Fantasy
+class selections also matched the earlier playlist check.
 
 ## Link and Castlevania area music
 

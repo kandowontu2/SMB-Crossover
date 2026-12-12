@@ -4,6 +4,17 @@
     "ff_menu_on_area_nightly": "docs/qa/ff-playlists-native-1211.json SHA256 4dfba307a777f00b22443120a1b5701f2d54b8814466df6de3966e85336f9b41. Actual Downloads 4dfcce81, 28 controller selections, 313 audio ticks each. All 8,764 original calls matched, 14 distinct pitch sequences. No static screen failures. Single queue restored.",
     "delivered": {
       "path": "C:/Users/kando/Downloads/SMB-Crossover-Latest-WIP-MMC5.nes",
+      "SHA256": "f1574e42292dad7bd9d22ac365419ddb1b649a1965d2c21c2152ac619973a630",
+      "parent_SHA256": "a5679b5b48adc0c550122fae9a4bc7c10521b04b5c3ddbbaab87b068b85e2fa3",
+      "qualification": "docs/qa/sky-music-irq-1212.json",
+      "qualification_SHA256": "0d495021e62561b2cae4cbddc6c4d1f6c75d39054ec2842b7fb9da8dee4c9e66",
+      "delivery": "docs/qa/sky-music-delivery-1212.json",
+      "delivery_SHA256": "55266ed7c4b377d128e510e1ab0104e9a5acab7fcec17c03213fcfc386a13765",
+      "verification": "Downloads matched the private candidate on 15 area selections and seven 1-1 openings. The 28 FF selections replayed exactly across 8,764 calls with 14 distinct pitch sequences. Each of Mega Man, Proto Man and Samus still measured zero lag NMIs in 64 opening updates. Each FF class measured 64. No full campaign claim.",
+      "music": "Mega Man, Proto Man and Samus now have five distinct area themes each. The FF class playlists are unchanged. No extra bank or RAM."
+    },
+    "legacy_area_delivery": {
+      "path": "C:/Users/kando/Downloads/SMB-Crossover-Latest-WIP-MMC5.nes",
       "SHA256": "a5679b5b48adc0c550122fae9a4bc7c10521b04b5c3ddbbaab87b068b85e2fa3",
       "parent_SHA256": "4dfcce816bb09de607ccee8a3fcd542b2ed3beffa769978717c1d5ebb1eb57dd",
       "qualification": "docs/qa/legacy-area-music-source-1211.json",
@@ -47,6 +58,13 @@
       "music": "OriginalDarkwing complete score/driver for12mappedroles, retainingFF4classes,SMB3all5,Kirby/Meta,Chip/Dale,Mini/SMB1Bowser andallotherpreviousroutes."
     },
     "current_source": {
+      "constructor": "tools/audit/compose_sky_music_1212.py",
+      "constructor_SHA256": "0bf05505b8d43b4581b5bd80404e05c6f497bbcf63a1c8f243b4746696ac2cf0",
+      "selector": "Independent edits to C12, C65 and the Samus selector in seven E views on a5679b5b. Use inverse() to recover the input in memory.",
+      "private": "docs/qa/sky-music-native-1212.json",
+      "verification": "Downloads matched the private candidate on 15 area selections and seven 1-1 openings. The 28 FF selections replayed exactly across 8,764 calls with 14 distinct pitch sequences. Each of Mega Man, Proto Man and Samus still measured zero lag NMIs in 64 opening updates. Each FF class measured 64. No full campaign claim."
+    },
+    "legacy_area_source": {
       "constructor": "tools/audit/compose_legacy_area_music_1211.py",
       "constructor_SHA256": "7cd0e0c1ad4a8dd2f556941daedb87b9f8a9897054cd2fa51966d76357998358",
       "selector": "C26:DD15=40, C26:DD17=10 and C28:DD17=36. Apply after the 4dfcce81 water and cave selectors.",
@@ -125,11 +143,12 @@
     "capacity": "17,541 exact fragment bytes remain from the 46,591-byte pool after FF (9,542), Darkwing (19,441) and FF class selection (67). Reserving FF banks 47 and 48 in full leaves 10,766 conservative bytes including a largest span of 7,839. No C108 page 8 grant. Stay on MMC5.",
     "ryu_status_progress": "The private A102 and E109/E110 return and late-play correction passed all seven shared world effects on the original 8266 trial. See docs/qa/ryu-return-bank-patch-1211.json. Revalidate on fast C55 before use, with all relevant lifecycle, timing and IRQ checks.",
     "remaining": "36 full donor identities,3partialParodius heroes and version/franchise gaps in docs/qa/character-music-gaps-1211.md. Darkwing/FF are delivered; originalNinjaGaiden replacement forfunding andTMNT stillunmounted. Thomas'sNGdonor mustnotbe countedoriginalKungFu afterraw10replacement.",
-    "team": "All three music helpers are gpt-6.1-sol xhigh. On December 12 music_ryu_1212 is checking status and effects, music_parodius_1212 is checking the four stage tracks and music_ff_performance_1212 is measuring FF timing. Root owns the single Mesen queue.",
+    "team": "December 12 helpers used gpt-6.1-sol xhigh. They tested FF cost, Proto routing, Parodius tracks, Samus sky and Ryu interrupts. Root owns the single Mesen queue.",
     "FF_work": "DELIVERED46a3, allfinal proof/current_source fields above. Checkpoints9cbc46ab/ca905f7d pushed exactsource/private/negativeevidence; successful source d624e0e9, independentb60fb674, qualification2fd6e4bb anddeliveryc50f69ec. e208 nativeextraKirbylag rejected; V2 literaloldbridge andFF-only20Bentry resolvedit. FirstV2 controls6249737d passedall6binarycases butsourceguardfailed during captured-reference fix; preservednegative and reranall6frozen387ae successfully. FF files nowfrozen.",
     "Darkwing_work": "DELIVEREDc3ba, current_source aboveauthoritative. b527sourcec162d163/native4ae71d22 held37lag;0f1av2 improved27, allsource/review/Menu/8nativecontrols passed butnotinstalled. V3provenread+6loan brought20lag. First41ad V3 omittednewdispatch publication andfailednativezeroInit; genuineproductionnegative60e96011 retained, thenjournal correctedandcoldinversefixed beforec3ba. Finalsource011578bc/reviewa7ea7c9a/private66a97cae+8bf0c3a1+controls b07688fd/qualified7d712eb0/actualcd3478a5. AllfrozenDWfilespushed7bf4649d; delivery/docs commitnext.",
     "Ryu_work": "Private 8266e495 and faster 477103fc trials remain uninstalled. Recover 470ba0d6 with Area.inverse(Legacy.parent()), then Classes.inverse for c3baa9a4. Apply both area layers after Ryu, relocating JDwTracks. The 13/15 stream cycles and all 43 retained roots passed. Prior fast trial measured 32 and 64 lag frames per 64 updates for Ryu and Thomas. Validate the revised effect overlay, lifetime, IRQ and performance before delivery.",
-    "area_audit": "docs/qa/area-music-variety-1211.json recorded 101 routes and 505 requests on 470ba0d6. Fifteen of 31 matching openings now have verified distinct selections. The six wrestlers keep their personal entrance themes by request. See docs/qa/character-music-gaps-1211.md. TMNT mixer and score roles tested separately, still unmounted.",
+    "area_audit": "The 505 area requests on 470ba0d6 flagged 31 identities. Eighteen now have five verified selections. Six wrestlers retain personal entrance songs by request. Rogue Dawn selects four themes per world and repeats ground for sky. Pit and GB Pit, Scrooge, and the three Parodius alternates need more scores.",
+    "music_trials_1212": "docs/qa/music-trials-summary-1212.json. Parodius water fits by itself in 7,603 bytes. All four scores need 27,177. The FF reader optimization is held. The main loop exceeds 37,500 cycles without enemies before music. The revised Ryu score adds 32 lag frames per 64 updates to each of Ryu and Thomas. Do not ship this trial.",
     "Ryu_STAR_correction": "Record 8 writes zero to $4015 and stops. The powered Star callback baseline e04c955c and comparison 2f0f2077 show no SMB Star music. This uses a mature Star actor fixture, not a controller-earned pickup.",
     "Ryu_checkpoints": "EightcompactimmutableDocsreceiptsnowcopied+hashverified; originalboundbuildreceiptsstayasrequiredcompilerinputs (~105KB) untilversionedauthority/on-demandrestore. No source trees duplicated. Original3837eb2f,fast78b8fcef,realmixer040aac4a,DMCv2680b8f84,invalidgrammarnegativee94cc54a,E110geometry991ccb6f,CPUreadersb61a6777,legacySFX0da1a0b2. Ryu prototypeFB17 sourceactivelychanging; notcheckpointed asaccepted. Rootcurrentnightlyc3ba unaffected.",
     "source_components": {
@@ -138,7 +157,7 @@
       "TMNT": "docs/qa/tmnt-original-music-component-1211.json c40af77f, source0e041df4:2816play+11init/10625APU/1344dispatch, full16664B NSF+3903Bcore,188source+4helper state.129B observedDMC sourceC040..<C0C1 retained. No complete future DMC/lifecycle/mixer/host/native grant."
     },
     "negative_receipts": "Oldc7/0696/ec80/70f timing/forcedIRQ/margin diagnostics retained. c263b485 menu failure came from one physical4015 bus reread[31,31]; observer now records actual A atK823F and retains raw reads. First delivery c9267a52 passed all emulator tests but Python read wrong menu receipt and rolled back. Corrected installer runs menu through its own bounded output root; successfulc2252782 reran all actual checks. No unsafe diagnostic image was delivered.",
-    "storage": "Latestinventorybuild2931146705B/19718files; workspace6387764483B/60911files, complete/no links. Belowunchanged5GB/20000build and70GBworkspace limits. No captures/videos/backupROMs. Ryucompactboundreceiptsmustremainliveorbe restoredexactlyonDemand, notwholedependencytrees. Cleanup296oldlogs in generated-log-cleanup-1211.json.",
+    "storage": "December 12 inventory before source commit measured 2,933,188,185 bytes and 19,765 files in build, 6,397,488,937 bytes in the workspace. Keep the 5 GB and 20,000 file build caps. No captures, backup ROMs or releases. Restore individual missing inputs only.",
     "held_lag": "Sonic contact a3deb6c6 source a46188f1 passed964Main/3296callbacks/cold/future; root interrupt harness remains unqualified, not installed. Globalempty-worldV4 source53238f0c saves465..522emptycycles but adds52naturalGoomba/173..177later-slotcycles; held pending remaining consumer/async gates. User music priority comes first. All executed proposal/negative receipts preserved inDocs; no live lag job should be inferred from older notes.",
     "history": {
       "codec_delivery": "Verified Downloads now6fd6e514e5c80e798c3cb1ecb634a57d95b84b2b5ed3f8d68d00391d04fb18bd. Exact codec/repack and dormant Chip data; original66 legacy streams preserved. Source docs/qa/music-current-qualified-1211.json SHA3c9c43e7d3f2b820752906ac086e47e6f666a0df02d526960356d729ebf15e1a verifies1803bindings; actual18Downloads controller/result hashes equal private. Delivery docs/qa/music-current-delivery-1211.json SHAb5751d40d34ed6061cbca2e7c052fe0feb2b10ba8cd64c885da4a75ceb49556e. Directreplacement/no backups/captures/releases; pre/post/final patchguards clear.",
@@ -244,15 +263,15 @@
     "storage": "Completed receipts were moved into Docs; generated build copies were removed. Final delivery check:build2,931,531,805bytes/19,997files, below5GB/20,000caps. Shared native queue contains only candidate.nes (exact installed ddfd bytes) and its generated controller. No videos, captures, backups or releases. A new small FF lifetime source study may add one owned receipt."
   },
   "CURRENT_NIGHTLY": {
-    "sha256": "a5679b5b48adc0c550122fae9a4bc7c10521b04b5c3ddbbaab87b068b85e2fa3",
-    "parent_sha256": "4dfcce816bb09de607ccee8a3fcd542b2ed3beffa769978717c1d5ebb1eb57dd",
+    "sha256": "f1574e42292dad7bd9d22ac365419ddb1b649a1965d2c21c2152ac619973a630",
+    "parent_sha256": "a5679b5b48adc0c550122fae9a4bc7c10521b04b5c3ddbbaab87b068b85e2fa3",
     "path": "C:/Users/kando/Downloads/SMB-Crossover-Latest-WIP-MMC5.nes",
-    "receipt_path": "docs/qa/legacy-area-music-delivery-1212.json",
-    "composer": "tools/audit/compose_legacy_area_music_1211.py",
-    "verification": "All 30 Audio Test selections for both Links and four Castlevania characters matched the tested candidate in Downloads. The 28 Final Fantasy selections also matched their earlier results, including 14 distinct pitch sequences and 8,764 driver calls. No full campaign claim.",
-    "receipt_SHA256": "4265d131aaf6bab9ab48dbd55248856f8a78de14a3816457329d826fd95e01e7"
+    "receipt_path": "docs/qa/sky-music-delivery-1212.json",
+    "composer": "tools/audit/compose_sky_music_1212.py",
+    "verification": "Downloads matched the private candidate on 15 area selections and seven 1-1 openings. The 28 FF selections replayed exactly across 8,764 calls with 14 distinct pitch sequences. Each of Mega Man, Proto Man and Samus still measured zero lag NMIs in 64 opening updates. Each FF class measured 64. No full campaign claim.",
+    "receipt_SHA256": "55266ed7c4b377d128e510e1ab0104e9a5acab7fcec17c03213fcfc386a13765"
   },
-  "ACTIVE_NATIVE_QUEUE": "Root owns one Mesen queue. Previous process 2729 interrupted after the 30 selections. Follow-up 3204 exited 0 after checking those receipts and repeating all 28 FF selections. Downloads and shared candidate match a5679b5b. Both guards clear. Queue restored to two files with an idle Lua stub. No backups, captures, patches or releases.",
+  "ACTIVE_NATIVE_QUEUE": "Root owns one Mesen queue. Session 84893 exited 0. Downloads and shared target match f1574e42. Both guards clear. Idle controller restored. No backups, captures, patches or releases.",
   "NEXT_LARGER_SHARED_WORK_1203": {
     "implemented": false,
     "FF_auth_lifetime": "Remaining is turning a concrete read-only writer census into one small source checker/receipt. Expected16-byte key is BE:AF0E:a716000c01ec0e521c7648ffcfc9a9ba. Actual physicalRAM3 header writers are own loader BE:AACD/AAEA/AB1A/AB22/AB32 and invalidatorABD5; BE:BFE8 targets physicalRAM2 and is not a header writer. Ordinary selected22 Guest/Video/nativeaux graphs and IRQ/audio contain no header/key writers under the initialized nonnested source scope. Previous-owner727D==25 retirement/full fallback is outside this proposed scope and keeps full checks.",

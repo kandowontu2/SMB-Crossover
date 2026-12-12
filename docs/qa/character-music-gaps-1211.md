@@ -1,4 +1,4 @@
-# Current character music gaps — December 11
+# Current character music gaps — December 12
 
 This is a music inventory of all **101 menu identities**. It distinguishes an
 original soundtrack, intentional sharing within a game, and an unrelated donor.
@@ -16,7 +16,8 @@ The nightly subsequently advanced to Chip/Dale delivery
 their original soundtrack is now mounted. Mini Mario and SMB1 Bowser then gained
 native SMB music in the delivered nightly
 `75bf7fbc2786326bdb2a944aab3945360503dae6e470d57bdd6a7aa4eb583632`.
-The nightly is now `470ba0d6115bb0a65901cdf27979ecda68fb81e2bc1196ec0aefe0fca5ca756d`.
+The Final Fantasy class update was `470ba0d6`. The latest MMC5 build is
+`f1574e42292dad7bd9d22ac365419ddb1b649a1965d2c21c2152ac619973a630`.
 All four Final Fantasy classes have [individual area playlists](music-integration-1211.md).
 The 14 looping themes cover seven different cues per class. The actual
 [Downloads replay](ff-class-music-delivery-1211.json) covers all four starts
@@ -43,13 +44,18 @@ scene change or start with a rest.
 | Characters | Matching openings to investigate |
 | --- | --- |
 | Six wrestlers, Pit, GB Pit, Scrooge | All five areas match within each character. Each wrestler has a separate entrance song. |
-| Octopus, TwinBee, Pentarou | All four areas after ground match. A [source study](parodius-five-area-study-1211.json) identified four candidate themes. |
-| Proto Man | Ground, castle and bonus match. Water and underground match. |
+| Octopus, TwinBee, Pentarou | All four areas after ground match. [Four candidate scores](music-trials-summary-1212.json) are verified in isolation. They still need space in the ROM. |
+| Proto Man | [Five tracks after the whistle](music-integration-1211.md#mega-man-proto-man-and-samus) in `f1574e42`. |
 | Link and Zelda II Link | Ground matched bonus and underground matched castle. [Fixed in `a5679b5b`](music-integration-1211.md#link-and-castlevania-area-music). |
-| Mega Man and Samus | Ground matches bonus. |
-| Rogue Dawn | Ground, water, underground and castle match. Check real scene transitions. |
+| Mega Man and Samus | [Different sky bonus and ground tracks](music-integration-1211.md#mega-man-proto-man-and-samus) in `f1574e42`. |
+| Rogue Dawn | [Tests with world and area set](rogue-scene-music-1212.json) found different ground, water, cave and castle themes. The sky bonus still selects the current ground theme. |
 | Simon, Grant, Sypha and Alucard | Water and bonus used the same track. [Fixed in `a5679b5b`](music-integration-1211.md#link-and-castlevania-area-music). |
 | Darkwing Duck and the eight SMB2 and Doki Doki Panic heroes | Water and underground matched in the audit. [Fixed in `4dfcce81`](music-integration-1211.md#water-and-underground-music) for all nine. |
+
+Eighteen of the 31 flagged identities now have five verified area selections.
+Of the remaining 13, the six wrestlers intentionally keep their entrance music.
+Rogue Dawn selects music by world and area. The scene test set those inputs
+directly for the first three worlds. It does not cover controller traversal.
 
 The [Pit and GB Pit inventory](pit-area-variety-assessment-1211.json)
 found one usable area theme. Its intro and loop occupy 1,146 compressed
