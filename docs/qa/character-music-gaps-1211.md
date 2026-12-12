@@ -10,7 +10,7 @@ sound effects are separate from those music roles.
 
 On `49c43b0f`, every character and alternate produced **five distinct area
 openings** for ground, water, underground, castle and sky bonus. Since then,
-the four turtles have switched to their own NES soundtrack. The [32 characters using borrowed
+the four turtles have switched to their own NES soundtrack. The [34 characters using borrowed
 soundtracks](#original-music-still-missing) are listed separately below.
 
 The [505-request check](area-music-1212.json) found distinct pitch writes in
@@ -94,6 +94,8 @@ route; a source-game name in the target column identifies the replacement work.
 
 | Identity or same-game alternates | Actual current music | Remaining original music |
 | --- | --- | --- |
+| Sunny | SMB1 | Super Sunny World's original soundtrack is missing. The earlier claim of intentional SMB sharing was incorrect. |
+| Celeste Mario | SMB1 | Celeste Mario's own soundtrack is missing. The supplied NSF in Downloads is available for porting. |
 | Octopus, TwinBee, Pentarou | Each ship's original ground theme and four more [Parodius area tracks](music-integration-1211.md#parodius-area-music) | Intro, Star, death, game over, stage clear, castle clear and hurry still use fallback music. |
 | Zelda II Link | Zelda 1 | All 12 Zelda II roles. Exact original NSF and role plan exist. |
 | Grant, Sypha, Alucard | Castlevania 1 | All 12 Castlevania III roles. Exact original NSF and role plan exist. |
@@ -118,7 +120,7 @@ route; a source-game name in the target column identifies the replacement work.
 | Arthur | Rygar | All 12 Ghosts 'n Goblins roles. |
 | Goku | Rygar | All 12 Dragon Power roles. Source action effects do not replace the music route. |
 
-The rows above account for **32 identities** with full donor soundtracks.
+The rows above account for **34 identities** with full donor soundtracks.
 The three Parodius alternates have partial original coverage. We track music
 shared within a franchise separately.
 
@@ -131,9 +133,8 @@ mapping often deliberately reuses a source tune for more than one SMB context.
 | Identity or same-game alternates | Current music authority | Coverage and remaining work |
 | --- | --- | --- |
 | Leonardo, Raphael, Michelangelo, Donatello | NES TMNT driver and 12 themes | [20 room starts](tmnt-rooms-1212.json) and [56 Audio Test choices](tmnt-playlist-1212.json) passed. Each turtle incurred one extra lag frame in 64 opening updates. |
-| Mario, Luigi, Toad, Peach, Supermaaa Mario, Kamikaze Mario, Celeste Mario, Mario the Tank, Mega Giant Mario | Native SMB1 area/event driver | Native SMB music for the current roles; sharing is intentional. |
+| Mario, Luigi, Toad, Peach, Supermaaa Mario, Kamikaze Mario, Mario the Tank, Mega Giant Mario | Native SMB1 area/event driver | Native SMB music for the current roles. The other custom Mario variants require individual source-music review. |
 | Mini Mario, SMB1 Bowser | Native SMB1 area/event/SFX driver, mounted in `75bf7fbc` | All 12 current music roles and all 24 single SFX queue bits passed source oracle checks; four actual Downloads openings matched private results, including SMB3 Bowser and Rogue controls. Source qualification includes 624 IRQ vectors. No complete campaign/full-tune waveform claim. See [qualification](mario-music-qualified-1211.json); delivery receipt SHA `19badda35de9db965d1abbc23d36df5d58423c5acd14da929ad046ed19590719`. |
-| Sunny | Native SMB1 area/event driver | Intentional native-SMB adaptation in Sunny's source contract. |
 | Mega Man, Proto Man | Imported original Mega Man 2 / Mega Man 3 engines and music; Proto uses its private native audio path | Source-family music is mounted; per-alternate playlists are adaptations, not a claim to MM9 music. |
 | Samus Aran | Original Metroid driver and private music data | Source-family area/events mounted. |
 | Bill Rizer, Lance Bean | Original Contra driver | Shared original Contra area/event selections. |

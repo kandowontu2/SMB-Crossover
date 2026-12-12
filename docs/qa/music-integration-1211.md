@@ -1,9 +1,18 @@
 # Original music updates — December 12
 
-The current MMC5 nightly in Downloads is **`0ccae9e2`**. Reopen
+The current MMC5 nightly in Downloads is **`07a763da`**. Reopen
 `SMB-Crossover-Latest-WIP-MMC5.nes` in Mesen to load it. The
-[installed replay](tmnt-delivery-1212.json) checks all four turtles and all
-four Final Fantasy classes. The build remains 2 MiB plus the 16-byte header.
+[installed replay](ff-transport-delivery-1212.json) checks ten characters
+and all 28 Final Fantasy menu selections. The build remains 2 MiB plus
+the 16-byte header. The [tester download](https://drive.google.com/file/d/1B0E83IyBxbL-jfQm5_-cTYsmdlNlfs19/view)
+uses a stable Google Drive file. Its public bytes match Downloads.
+
+The latest Final Fantasy wrapper saves 385 CPU cycles per music Init or
+Play call. Its 23-byte routine avoids copying fourteen unused scratch
+values. The [source checks](ff-transport-1212.json) cover the original
+notes, live registers and stack, sound effects and interrupt returns.
+The removed pushes change unused stack history. Actual gameplay lag stays
+at 64 frames per 64 updates for every FF class in the opening test.
 
 The [Final Fantasy playlists](#final-fantasy-class-playlists) use 14 songs
 across four classes. In each of the five areas, all four classes have
@@ -12,7 +21,8 @@ different music. The intro and Star selections also change with your class.
 The [roster check](character-music-gaps-1211.md#december-12-area-check)
 found five different area openings for each of the 101 entries.
 The [WWF table](#wwf-wrestlemania) shows how the six entrance songs rotate.
-There are still 32 characters using music from another game for every cue.
+There are still 34 characters using music from another game for every cue.
+This includes Sunny and Celeste Mario, whose original soundtracks are missing.
 
 ## Final Fantasy class playlists
 
@@ -532,7 +542,7 @@ SMB1 Bowser. Kirby and Meta still carry the previously measured music cost
 of 14/9 lag NMIs per 64 opening updates; SMB3 Mario/Luigi measure four and
 Toad/Peach five. Further performance work remains.
 
-The [101-identity inventory](character-music-gaps-1211.md) now lists **32 full
+The [101-identity inventory](character-music-gaps-1211.md) now lists **34 full
 donor identities**, three partial Parodius soundtracks and version-specific
 gaps. Ninja Gaiden's replacement driver is being integrated to reclaim space
 for the remaining music while preserving Ryu and every shared consumer.

@@ -25,6 +25,17 @@
 - Publish usable character updates frequently to
   `C:/Users/kando/Downloads/SMB-Crossover-Latest-WIP-MMC5.nes`.
 - Replace that file directly. The user explicitly requests **no backup copies**.
+- After each successful Downloads nightly delivery, replace the contents of the
+  same tester file in Google Drive using Manage versions and Upload new version.
+  The stable file ID is `1B0E83IyBxbL-jfQm5_-cTYsmdlNlfs19`, in
+  `ChatGPT/SMB Crossover Nightly`. Keep its filename and viewer link unchanged.
+  The user authorized sharing this ROM with anyone who has the link.
+  Never create a new Drive file for each build.
+- Verify the public download against the installed bytes with
+  `python tools/audit/check_shared_nightly_download_1212.py` through the bounded
+  runner and record the result in `docs/qa/shared-nightly-current.json`.
+  Upload only the final verified local build. A temporary candidate or a
+  rolled-back install must not replace the tester file.
 - Verify installed bytes against the tested candidate and record verification
   scope. A GitHub push alone is not a nightly delivery.
 - Current active handoff: `docs/qa/continuation-current.json`.

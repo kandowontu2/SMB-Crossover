@@ -1,0 +1,86 @@
+{
+  "passed": true,
+  "nativeSheetURL": "https://docs.google.com/spreadsheets/d/1dKEE3rEYYGUjTpaIuDxaeQJ-k5J70tA2xgQ-UIrenbM/edit#gid=907304454",
+  "as_of": "2026-12-12",
+  "installed_ROM_SHA256": "0ccae9e2db61ea462ff40cb7136fb21a31d7d830ce50cf797d3374e3b6f9b144",
+  "range": "Characters!N7:O108",
+  "headers": [
+    "Music status",
+    "Music source and remaining work"
+  ],
+  "characters": 101,
+  "counts": {
+    "Completed": 61,
+    "Partial": 6,
+    "Not done": 34
+  },
+  "partial": [
+    "Game Boy Pit",
+    "Roll",
+    "Quick Man",
+    "Octopus",
+    "TwinBee",
+    "Pentarou"
+  ],
+  "not_done": [
+    "Sunny",
+    "Celeste Mario",
+    "Link (Zelda II)",
+    "Grant",
+    "Sypha",
+    "Alucard",
+    "Getsu Fuma",
+    "Karnov",
+    "Shinobi",
+    "Thomas",
+    "Metal Storm",
+    "Jay McCray",
+    "Steve Hermann",
+    "Popo",
+    "Nana",
+    "Alex",
+    "Ryan",
+    "Rash",
+    "Zitz",
+    "Mr. Gimmick",
+    "Bub",
+    "Bob",
+    "Sonic",
+    "Super Sonic",
+    "Donkey Kong",
+    "Donkey Kong Jr.",
+    "Excitebike",
+    "Prince of Persia",
+    "Burns",
+    "Smith",
+    "Iron",
+    "Beans",
+    "Arthur",
+    "Goku"
+  ],
+  "definitions": {
+    "Completed": "Music implemented for the current crossover roles; no full soundtrack, lag-free gameplay or full audible fidelity claim.",
+    "Partial": "Some source-game cues or the character's own version soundtrack remain unimplemented.",
+    "Not done": "Character still borrows another game's soundtrack for all cues."
+  },
+  "summary_range": "Characters!N3:O5",
+  "summary_formula": "=COUNTIF(N8:N108,\"Completed\")&\" completed; \"&COUNTIF(N8:N108,\"Partial\")&\" partial; \"&COUNTIF(N8:N108,\"Not done\")&\" not done\"",
+  "verification": {
+    "UI_entire_102_row_music_readback_exact": true,
+    "summary_display": "61 completed; 6 partial; 34 not done",
+    "original_A7_M108_readback_unchanged": true,
+    "save_state": "Saved to Drive",
+    "column_width_pixels": {
+      "N": 150,
+      "O": 520
+    },
+    "notes_wrapped": true
+  },
+  "sources": [
+    "docs/qa/character-music-gaps-1211.md",
+    "docs/qa/music-integration-1211.md",
+    "docs/qa/tmnt-delivery-1212.json",
+    "docs/qa/area-music-1212.json",
+    "docs/qa/character-status-sheet-delivery-1116.json"
+  ]
+}
