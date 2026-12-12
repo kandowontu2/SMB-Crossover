@@ -101,6 +101,21 @@ for the remaining music while preserving Ryu and every shared consumer.
 TMNT's original driver is prepared but unmounted. No mapper, header, CHR or
 RAM-size expansion was needed for these deliveries.
 
+### Why the Ninja Gaiden replacement is still private
+
+The [first driver test](ryu-joint-host-1211.json) gave Ryu six distinct
+area and intro themes. Two relocated music streams played through their full
+cycles, and the remaining 43 streams stayed intact. The [41-entry menu
+test](ryu-music-menu-native-1211.json) also passed. A separate world sound
+effect test exposed a return to the wrong ROM bank. That can crash gameplay.
+
+The [specialized reader](ryu-class-fast-source-1211.json) cut the cost of
+score reads, but the [opening tests](ryu-class-fast-native-1211.json) still
+measured 32 lag frames for Ryu and 64 for Thomas over 64 updates. The
+[starting values](ryu-music-baselines-native-1211.json) were zero and 32.
+Both keep their existing music while the bank return and timing are under
+review.
+
 Evidence: [FF qualification](ff-music-qualified-1211.json),
 [actual Downloads delivery](ff-music-delivery-1211.json),
 [source host](ff-music-host-source-1211.json),
