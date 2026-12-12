@@ -200,6 +200,52 @@ explicitly instead of hiding it behind “unclassified typed/native route.”
 
 ## TMNT original driver and next action
 
+All four turtles still use Rygar in `49c43b0f`. The proposed area playlist
+uses the original TMNT requests 2, 5, 3, 10 and 8 for ground, water,
+underground, castle and sky bonus. These are one-based song numbers.
+
+### December 12 space and playback checks
+
+The [Darkwing Duck study](dw-space-1212.json) found 6,981 bytes to
+investigate in banks 49 and 50. The live underground selection is song
+10. The previous study used song 7 and missed 644 bytes needed by the
+current score. The new study protects those bytes and all 256 instrument
+records. Reusing any space still requires proving that gameplay, Audio
+Test and interrupts leave it alone.
+
+The [relocated player](tmnt-player-1212.json) fits four of the possible
+gaps in bank 50. The test used virtual score banks. It matched the original
+driver on 3,084 calls covering 12 song requests and 11,359 audio register
+writes. Its three entry points are `$DDC5` for initialization, `$DE80` for
+playback and `$DF57` for sample status.
+
+| Component | Proposed CPU range, inclusive | Bytes |
+| --- | --- | ---: |
+| Original data at the end of the score | `$C000–$C117` | 280 |
+| Data displaced by the interrupt handler | `$CCB0–$CCF3` | 68 |
+| Driver | `$CF20–$DA91` | 2,930 |
+| Helpers | `$DA92–$DF79` | 1,256 |
+
+The [five-song data study](tmnt-area-space-1212.json) followed the score,
+instrument and drum commands. It identified 4,492 bytes to retain under
+the five-area rules. A separate 20,480-update playback trace encountered
+4,074 bytes including the sample. The smaller trace can miss later reads.
+Neither measurement covers externally requested effects or event music.
+
+The proposed player uses 4,534 of the 6,981 possible bytes. The 280-byte
+range already contains 193 bytes counted in the five-song data study.
+That leaves 4,299 bytes of identified music data to fit in 2,447 bytes
+before adding address translation and integration code. This layout is
+**1,852 bytes short**. It is one possible layout and does not measure the
+whole cartridge's capacity.
+
+The next step is to compact the remaining data or identify additional
+safe space. The host in bank 102 also has limited room. The assembled
+sections leave 160 bytes across five gaps, the largest 45 bytes. The four
+turtle rows already exist in Audio Test.
+
+### Earlier source and sample checks
+
 The original [TMNT1 driver component](../../tools/audit/relocate_tmnt_original_music_1211.py)
 authenticates NSF `f220e8d069e321f392526d41e46f5d0f72966d5a22e56d2b269607c678bd58d9`
 and the existing 12-role plan. Its 11 distinct requests pass 2,816 play calls
@@ -218,11 +264,10 @@ for Ninja Gaiden. The driver would request `$F3` at `$4012`. The study
 ran in memory. The sample has not been installed. Playback still needs
 space for the score and player, safe bank switching and timing tests.
 
-Peak measured core Play/Init costs were 12,332/3,498 cycles. A historical
-native TMNT restoration was held for eight added skipped draws in a matched
-600-update Leonardo test; its host patch has not been adopted here. The next
-step is a current mapper/mixer/owner adapter after funding and a physical lease.
-All four turtles remain on Rygar in the installed nightly.
+The first driver measured peak costs of 12,332 cycles for playback and
+3,498 for initialization. An older prototype skipped eight additional
+draws during a 600-update Leonardo test. That version stayed out of the
+nightly.
 
 ## Final Fantasy source history
 
