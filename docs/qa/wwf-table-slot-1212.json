@@ -1,0 +1,79 @@
+{
+  "passed": true,
+  "source_only": true,
+  "ROM_files": 0,
+  "Mesen": false,
+  "installed": false,
+  "parent_SHA256": "fea5fdd8ef33c03c50d0ddc17308f8005bd58ec3945c78688ed479b84b0d3feb",
+  "candidate_SHA256": "49c43b0fa56d658f24d90db10f95c3d694e3bd48c547862752910734a3b2b5f8",
+  "bindings": {
+    "tools\\audit\\audit_wwf_table_slot_1212.py": "695f7a9ed844a0fa01c4509b6be5f1550072eaf9233aca44818771e4d52ef4d3",
+    "tools\\audit\\compose_wwf_continuous_1212.py": "c8cccc2a43e605c96c6004e0dceb4dfd9fdfd234d5316d81b9621d686c2b0fad",
+    "tools\\audit\\compose_wwf_music_1212.py": "6978f03947f484d692b6af44d782121411e57a62e0910b2a8b65511e7af6e562",
+    "tools\\audit\\compose_wwf_packet_1212.py": "0b511821a818df073ff666178d78d8a1398ca810cf27e7404ed929934f3fafc9",
+    "tools\\audit\\check_shared_wwf_readmapped_extent_1203.py": "21e6f0d614f7df08465b96a18e53c46ec7b9e3e6bb8a5987d0419210b3a6379d"
+  },
+  "relocated_table_CPU": [
+    42924,
+    42930
+  ],
+  "relocated_table_file": [
+    1702844,
+    1702850
+  ],
+  "source_virtual": [
+    59648,
+    59654
+  ],
+  "original_request0_pointer_block": [
+    42924,
+    42932
+  ],
+  "unused_request3_pointer_block": [
+    42948,
+    42956
+  ],
+  "admitted_music_requests": [
+    1,
+    2,
+    4,
+    5,
+    6,
+    7
+  ],
+  "initialized_source_SFX_requests": 13,
+  "stream_graph_states": 4675,
+  "graph_roots": 37,
+  "stream_read_addresses": 5009,
+  "pointer_directory_read_addresses": 74,
+  "command_counts": {
+    "14": 57,
+    "10": 32,
+    "5": 87,
+    "0": 37,
+    "2": 4,
+    "6": 641,
+    "4": 31,
+    "15": 12
+  },
+  "repeat_edges": 87,
+  "stop_commands": 37,
+  "maximum_command_Y": 15,
+  "data_and_directory_reads_into_slot": 0,
+  "direct_SFX_targets_into_slot": 0,
+  "original_audio_latch_writers": 0,
+  "selector_cases": 2688,
+  "intended_selector_table_load_PC": 41101,
+  "selector_table_bytes_covered": 6,
+  "graph_before_after_addresses_roots_commands_repeats_identical": true,
+  "every_retained_driver_data_read_byte_literal": true,
+  "derived_graph_SHA256": "ac5d080e9892ff2514b2e5058edbb1347dffd07f34f8b4885680243b909958ae",
+  "source_driver_SHA256": "841bfe2ba76ff02754a06b30813257707e81b69e2e7a252340ff488c7f7b261a",
+  "scope": "A7AC..A7B2 is safe for the six-byte table under admitted six-theme/13-SFX initialized source APIs; selector is its only new reader.",
+  "conditions": [
+    "Constructed wrestler identity0..5, A1 cold scratch0=0, private raw-theme latch maintained by the selector.",
+    "No request0 or3 admitted; no arbitrary direct InitTrack/corrupt command/metadata/savestate domain.",
+    "The six-byte table is data and is not executable selector space; all six packet cookies must regenerate.",
+    "Full music/pause/IRQ/native equivalence remains with the owning continuous composer checks."
+  ]
+}

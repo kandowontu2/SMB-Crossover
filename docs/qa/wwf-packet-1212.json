@@ -1,0 +1,115 @@
+{
+  "passed": true,
+  "container_only": true,
+  "music_change_qualified": false,
+  "ROM_files": 0,
+  "Mesen": false,
+  "Git": false,
+  "installed": false,
+  "parent_SHA256": "fea5fdd8ef33c03c50d0ddc17308f8005bd58ec3945c78688ed479b84b0d3feb",
+  "source_A1_SHA256": "841bfe2ba76ff02754a06b30813257707e81b69e2e7a252340ff488c7f7b261a",
+  "source_A1_bytes": 8192,
+  "source_archive_SHA256": "3f2e380bd65699c32d52f8a3ffe39f70350593c01b1f999385f6c79f9271e760",
+  "source_member": "build/wwf-audio-private-1101-v2/audio.s",
+  "source_member_SHA256": "8ece3755e1d6e869fa95b72e6505ba97a2c0f98b849fc49a68fe631068a9f0de",
+  "source_support_SHA256": "a93d63ec85fc1e05605a73cd8de8f85db02d33b6a9ef8d025270ed67ec16e5a0",
+  "A1_CHR_pages": [
+    637,
+    645
+  ],
+  "A1_CPU": [
+    40960,
+    49152
+  ],
+  "A1_file": [
+    1700880,
+    1709072
+  ],
+  "uncompressed": true,
+  "cookie_file": [
+    794191,
+    794287
+  ],
+  "cookies": 6,
+  "cookie_bytes": 16,
+  "metadata_offsets_file": 794530,
+  "authenticators": "A7,29,variant,2 plus first12SHA256(A1+selectedC2+A3+bodies)",
+  "boundaries": {
+    "WfAudioNativeEntry": 49073,
+    "WfAudioScratch": 49063,
+    "OriginalThemes": 49138,
+    "WfAudioSavedSmc": 49144,
+    "WfAudioSavedP": 49149
+  },
+  "trailing_padding": [
+    49150,
+    49152
+  ],
+  "source_padding_bytes": 2,
+  "unit_cases": [
+    {
+      "edits": 1,
+      "changed_A1_bytes": 1,
+      "rows": 2,
+      "inverse_without_edit_list": true
+    },
+    {
+      "edits": 1,
+      "changed_A1_bytes": 3,
+      "rows": 2,
+      "inverse_without_edit_list": true
+    },
+    {
+      "edits": 1,
+      "changed_A1_bytes": 1,
+      "rows": 2,
+      "inverse_without_edit_list": true
+    },
+    {
+      "edits": 1,
+      "changed_A1_bytes": 2,
+      "rows": 2,
+      "inverse_without_edit_list": true
+    },
+    {
+      "edits": 3,
+      "changed_A1_bytes": 5,
+      "rows": 4,
+      "inverse_without_edit_list": true
+    }
+  ],
+  "rejected_cases": 7,
+  "inverse_from_known_source_without_backup": true,
+  "parent_or_installed_input_returns_same_forward_journal": true,
+  "actual_music_candidate_SHA256": "9b637a0dc68093a0a5e36c3f31ff2e0ff55ed893016cac9dc3a0254699e3769a",
+  "actual_music_edits": 2,
+  "actual_music_journal": [
+    {
+      "offset": 794191,
+      "bytes": 96,
+      "role": "WWF six complete source packet owner cookies"
+    },
+    {
+      "offset": 1700999,
+      "bytes": 32,
+      "role": "WWF A1 $A077"
+    },
+    {
+      "offset": 1708993,
+      "bytes": 65,
+      "role": "WWF A1 $BFB1"
+    }
+  ],
+  "actual_music_source_SHA256": "6978f03947f484d692b6af44d782121411e57a62e0910b2a8b65511e7af6e562",
+  "constraints": [
+    "Length-preserving nonoverlapping edits only; packet space is not a helper-space grant.",
+    "Mutable scratch and savedSMC/P fields are source state, not free space.",
+    "Cold loader/owner cookie changes need actual source/music/IRQ validation by the owning work.",
+    "Inverse restores A1 from retained source and cookies from the unchanged packet; any other image change rejects."
+  ],
+  "bindings": {
+    "tools\\audit\\compose_wwf_packet_1212.py": "0b511821a818df073ff666178d78d8a1398ca810cf27e7404ed929934f3fafc9",
+    "tools\\audit\\compose_shared_wwf_oam_tag_skip_1202.py": "c9ff478921a32cfb428b3e65f7741dd331fa9541051883d21baaa3e33c893f4a",
+    "tools\\audit\\check_shared_wwf_oam_writer_domains_1202.py": "951921594d40812e02ca4d5cd8a608ff57c9315f89515b498ab837fa659e6c87"
+  }
+}
