@@ -74,6 +74,39 @@ The main loop alone exceeds the roughly 29,781 cycles available per NTSC
 frame. A private music reader trial saved 38 to 77 cycles per update across
 the eight class and movement combinations. It stayed out of the nightly.
 
+## Rogue Dawn sky music
+
+The `8929446a` build uses the next world's ground song in the sky bonus.
+The original ground, water, cave and castle choices stay the same. Ground
+music repeats in a three-world rotation. [Gameplay driver tests](rogue-combined-scenes-1212.json)
+found five distinct openings per world across all three sets.
+
+The [longer Mesen comparison](rogue-long-music-1212.json) measures how
+many video frames it took to complete the same 192 game updates. A smaller
+number means the room ran faster. Both versions used level select and one
+room index change per test to enter that world's sky room directly.
+
+| Sky room | Time of day | Previous frames | New frames | Change |
+| --- | --- | ---: | ---: | ---: |
+| 2-1 | Day | 288 | 224 | 64 faster |
+| 3-1 | Night | 226 | 235 | 9 slower |
+| 5-2 | Day | 288 | 225 | 63 faster |
+| 6-2 | Night | 228 | 233 | 5 slower |
+
+The daytime gains outweigh the nighttime cost in these four openings.
+Night performance still needs work. The tests did not cover the vine
+climb or the rest of the room. A [short comparison](rogue-reader-native-1212.json)
+also includes two diagnostic world 1 redirects. Neither is a normal sky visit.
+
+The changes reuse space inside three existing audio routines. The [scheduler
+entry audit](rogue-audio-entries-1212.json) covers seven fixed bank copies.
+The [temporary register optimization](rogue-fast-music-1212.json) and
+[music reader](rogue-reader-music-1212.json) cut repeated work in each audio
+update. The reader tests cover 4,224 paired calls and 478 interrupt cases.
+The combined code saved 208–443 cycles per update on average across the
+15 sampled scenes. The 1,440 paired audio updates and 212 control cases
+matched the unoptimized five-theme build in state and ordered sound writes.
+
 ## Mega Man, Proto Man and Samus
 
 All three now change songs across the five types of area. Pick a character in
