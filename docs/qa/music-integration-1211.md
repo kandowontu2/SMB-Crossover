@@ -44,6 +44,24 @@ used controller input to play all 28 selections in Mesen. Each ran for
 source music driver. The first 260 ticks produced 14 distinct pitch
 sequences, one per song. The test compares driver state, note data and timing.
 
+### Where Final Fantasy spends its time
+
+The [December 12 profile](ff-music-cycles-1212.json) measured eight idle
+updates and eight walking updates per class in an empty part of 1-1.
+The table shows mean instruction cycles per idle update. The music column
+includes the driver and its bank switching. It is part of the audio interrupt.
+
+| Class | Main game loop | Entire interrupt | FF music |
+| --- | ---: | ---: | ---: |
+| Fighter | 37,505 | 5,091 | 1,614 |
+| White Mage | 38,057 | 5,039 | 1,564 |
+| Black Mage | 38,027 | 5,075 | 1,598 |
+| Thief | 38,062 | 5,128 | 1,652 |
+
+The main loop alone exceeds the roughly 29,781 cycles available per NTSC
+frame. A private music reader trial saved 38 to 77 cycles per update across
+the eight class and movement combinations. It stayed out of the nightly.
+
 ## Link and Castlevania area music
 
 Both Links now get the regular dungeon song underground and keep the
@@ -183,6 +201,22 @@ In a [separate private fix](ryu-return-bank-patch-1211.json), all seven
 affected sound effects returned to the right bank and kept their active
 channels when the music advanced. This is a source-level result. Full
 gameplay timing and interrupt checks are still required for that version.
+
+The December 12 trial combined that fix with the faster reader and current
+playlists. [Seven world effects and 15 menu effects](ryu-status-music-1212.json)
+finished normally. The [41 menu selections](ryu-music-menu-1212.json)
+passed, but [Ryu and Thomas](ryu-music-native-1212.json) still lost 32 and
+64 frames per 64 updates. Both keep their existing playback in Downloads.
+
+### Parodius score tests
+
+The [four area score tests](music-trials-summary-1212.json) verified repeat
+points and reuse of the existing samples. Water now fits in 7,603 bytes.
+The isolated player reproduced 24,387 ordered sound register writes over
+6,904 frames, including two full loops. The four tracks together still need
+27,177 bytes against 10,766 currently available. This used a temporary
+test slot. The three Parodius pilots still have only their original ground
+music in the nightly.
 
 Evidence: [FF qualification](ff-music-qualified-1211.json),
 [actual Downloads delivery](ff-music-delivery-1211.json),
