@@ -16,8 +16,11 @@ The nightly subsequently advanced to Chip/Dale delivery
 their original soundtrack is now mounted. Mini Mario and SMB1 Bowser then gained
 native SMB music in the delivered nightly
 `75bf7fbc2786326bdb2a944aab3945360503dae6e470d57bdd6a7aa4eb583632`.
-SMB3 and Darkwing remain unmounted.
-No ROM was written by this audit helper.
+The nightly is now `709e8aa39958852f7a8d52735baea0e33d2b43c77bb8a4e53ff056462774d0eb`.
+All five SMB3 identities have their original soundtrack, and Kirby/Meta Knight
+use the original executable driver with its DMC samples. The actual Downloads
+seven-character and 37-hero Music Test replays match their private results.
+Darkwing, Final Fantasy and TMNT still await their own integration/delivery.
 
 ## Original music still missing
 
@@ -26,14 +29,12 @@ route; a source-game name in the target column identifies the replacement work.
 
 | Identity or same-game alternates | Actual current music | Remaining original music |
 | --- | --- | --- |
-| SMB3 Mario, SMB3 Luigi, SMB3 Toad, SMB3 Peach | Kid Icarus | All 12 SMB3 roles. Source component exists; host mount remains pending. |
-| SMB3 Bowser | Rygar | All 12 SMB3 roles; include this raw27 alternate in the SMB3 route policy. |
 | Octopus, TwinBee, Pentarou | Each hero's original Parodius ground theme; Kid Icarus elsewhere | Water, underground, castle, bonus, intro, Star, death, game over, stage clear, castle clear, hurry. The three delivered ground themes are retained. |
 | Leonardo, Raphael, Michelangelo, Donatello | Rygar | All 12 TMNT roles. Fresh original-driver relocation passes source checks; host mount remains pending. The earlier generic replay failure is retained. |
 | Darkwing Duck | DuckTales | All 12 Darkwing roles. Original driver relocation now passes source checks; host mount remains pending. |
 | Zelda II Link | Zelda 1 | All 12 Zelda II roles. Exact original NSF and role plan exist. |
 | Grant, Sypha, Alucard | Castlevania 1 | All 12 Castlevania III roles. Exact original NSF and role plan exist. |
-| FF Fighter, FF White Mage, FF Black Mage, FF Thief | Rygar | All 12 Final Fantasy roles, shared between the four classes. The original-driver [source component](final-fantasy-music-component-1211.json) passes all selected tunes and lifecycle checks; host integration remains pending. |
+| FF Fighter, FF White Mage, FF Black Mage, FF Thief | Rygar | All 12 Final Fantasy roles, shared between the four classes. Original driver and conditional joint-host source checks pass; physical grant, IRQ/native checks and delivery remain pending. |
 | Getsu Fuma | Rygar | All 12 Getsu Fuma Den roles. |
 | Karnov | Rygar | All 12 Karnov roles. |
 | Shinobi | Rygar | All 12 Shinobi roles. |
@@ -55,7 +56,7 @@ route; a source-game name in the target column identifies the replacement work.
 | Arthur | Rygar | All 12 Ghosts 'n Goblins roles. |
 | Goku | Rygar | All 12 Dragon Power roles. Source action effects do not replace the music route. |
 
-The confirmed full donor rows above account for **46 identities**; the three
+The confirmed full donor rows above account for **41 identities**; the three
 Parodius identities have partial original coverage. Franchise-specific sharing
 below is kept separate rather than counted as unrelated donor music.
 
@@ -81,7 +82,8 @@ mapping often deliberately reuses a source tune for more than one SMB context.
 | Bass | Mega Man 10 source playlist | Original family mounted. |
 | Ryu Hayabusa | Ninja Gaiden source playlist | Original family mounted. |
 | Sophia III | Blaster Master source playlist | Original family mounted. |
-| Kirby, Meta Knight | Distinct Kirby / Meta packed source families | Both original-game families mounted; the full-roster payload contains Kirby/Meta, not the missing games above. |
+| Kirby, Meta Knight | Original Kirby NSF driver and full source payload/samples, mounted in `709e8aa3` | All 12 registered roles and complete source musical cycles pass; Meta keeps its distinct normal/hurry selection. Native source-state/sample, menu and IRQ checks pass. Added CPU cost remains: 14/9 lag NMIs per 64 opening updates versus zero before. |
+| SMB3 Mario, SMB3 Luigi, SMB3 Toad, SMB3 Peach, SMB3 Bowser | Original SMB3 music and samples, mounted in `709e8aa3` | All 12 roles, all five actual character openings and the registered Music Test rows pass. [Qualification](kirby-smb3-qualified-1211.json) and [actual Downloads delivery](kirby-smb3-delivery-1211.json). World SFX continue through the shared mixer; no full campaign claim. |
 | Little Mac, Doc Louis, Mike Tyson | Original Punch-Out driver, shared native music selections | Original-game sharing mounted. |
 | Mike Jones | Original StarTropics driver | Original source selections mounted. |
 | Vic Viper | Original Gradius driver | Original Gradius area/event selections mounted; Parodius alternates take the separate partial route above. |
@@ -173,9 +175,20 @@ uses 1,890 bytes for code, original tables/primer and Init, plus 7,584 score
 bytes. It needs 101 private source bytes and reuses the existing native
 music/SFX mixer fields. Targeted packed-reader checks poison the old table
 locations and test both readers across all 726 translated table bytes.
-The concrete next step is to join the Kirby/SMB3 central dispatcher after its
-space funder is qualified, obtain a physical lease, and verify current queues,
-owner changes, shared effects, full NMI/IRQ and actual Downloads playback.
+The separate [joint-host addon](../../tools/audit/compose_ff_joint_host_addon_1211.py)
+now constructs against the exact `709e8aa3` Kirby/SMB3 candidate. Its proposed
+C47 code/tables and A48 score lie wholly in the authenticated free pool after
+all 54 retained encoded records. Source checks pass all four openings, the
+12 explicit gameplay cue roles, 24 world-SFX-bit exercises, pause, Silence,
+owner changes and 33 foreign NMI comparisons across 11 identities. Its local
+status writer preserves the A48 score view; the fixed callback's actual A9D
+return contract remains intact. The addon consumes the same 101 exclusive
+history bytes and adds no DMC. Its candidate is `616ac017`; it is conditional
+on acceptance of the joint parent and has no granted physical lease.
+
+The next step is to approve the source-owned views, qualify IRQ/native paths,
+and verify actual Downloads playback. Earned late-mode events and complete
+tunes have not been qualified by these explicit cue/opening tests.
 The FF row above stays missing until that delivery.
 
 ## Darkwing original driver and next action

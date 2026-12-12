@@ -15,6 +15,7 @@ import compose_mario_music_current_1211 as Current
 import compose_chip_music_standalone_1211 as Chip
 import study_shared_chip_host_adapter_1204 as Old
 import relax_kirby_branches_v2_1211 as Relax
+import optimize_kirby_voice_writers_1211 as Voices
 
 ROOT=Kirby.ROOT;H=lambda b:sha256(b).hexdigest()
 PARENT=Current.CANDIDATE
@@ -859,10 +860,10 @@ def program():
         ks=one(ks,old,f'K{pc:04X}:\njsr {target}')
     for kind in('Intro','Loop'):
         bs=one(bs,f'B323{kind}Banks:\n.byte '+','.join(['$00']*12),f'B323{kind}Banks:\n.byte '+','.join(['$6f']*12))
-    bs=one(bs,'B323WriteApu:\nsta $4000,x\nrts','B323WriteApu:\njmp JWrite0X')
+    bs=one(bs,'B323WriteApu:\nsta $4000,x\nrts','B323WriteApu:\njmp JWriteAllX')
     bs=one(bs,'B323SelectSample:\nsta B3SampleToken\nrts','B323SelectSample:\njmp JSelectSample')
     samples=sample_layout();oldaddr=[0x80,0xa6,0xaa,0x82,0xb8,0x60,0x6d];tokens=[0,1,2,4,5,7,9]
-    extra=WRITERS+'JOldAddress:\n.byte '+','.join(f'${x:02x}'for x in oldaddr)+'\n'
+    extra=Voices.transform(WRITERS)+'JOldAddress:\n.byte '+','.join(f'${x:02x}'for x in oldaddr)+'\n'
     extra+='JNewAddress:\n.byte '+','.join(f'${samples["SMB3"][x]["hardware4012"]:02x}'for x in tokens)+'\n'
     extra+='JTokenBanks:\n.byte '+','.join(f'${samples["SMB3"][x]["bank"]|128:02x}'for x in range(10))+'\n'
     extra+='JCallLo:\n.byte <(KCallInit-1),<(KCallPlay-1),<(JSmb3Start-1),<(JSmb3Tick-1)\n'

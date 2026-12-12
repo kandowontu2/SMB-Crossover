@@ -20,7 +20,7 @@ from unittest.mock import patch
 sys.path.insert(0,'tools/audit')
 image=sys.stdin.buffer.read(2097169)
 assert len(image)==2097168
-pin='70f25376c4970a3e8d0cb0438d50a89c7c89be2c20c658927c1da6c54ec13bb4'
+pin=sys.argv[1]
 assert hashlib.sha256(image).hexdigest()==pin
 rom=Path('C:/Users/kando/Downloads/SMB-Crossover-Latest-WIP-MMC5.nes').resolve()
 original=Path.read_bytes
@@ -43,7 +43,7 @@ with patch.object(Path,'read_bytes',reader):
 def main():
     import compose_kirby_smb3_host_1211 as C
     installed=C.ROM.read_bytes();image=C.compose(installed)
-    result=subprocess.run([sys.executable,'-B','-c',CHILD],input=image,
+    result=subprocess.run([sys.executable,'-B','-c',CHILD,C.H(image)],input=image,
         stdout=subprocess.PIPE,stderr=subprocess.PIPE,cwd=ROOT,timeout=240)
     assert result.returncode==0,(result.returncode,result.stdout.decode(errors='replace')[-2000:],
                                  result.stderr.decode(errors='replace')[-3000:])

@@ -51,7 +51,8 @@ def controller(image, row, component):
                      ('JWrite10', 0x4010, False), ('JWrite12', 0x4012, False),
                      ('JWrite13', 0x4013, False), ('JWrite15', 0x4015, False),
                      ('JWrite17', 0x4017, False))],
-        b3_writer=symbols['B323WriteApu'], b3_sample=symbols['JSelectSample'],irq_pc=irq_pc)
+        b3_writer=symbols['B323WriteApu'], b3_sample=symbols['JSelectSample'],irq_pc=irq_pc,
+        status_result_pc=symbols['K823F'])
     lua = Base.O.G.Current.Cadence.Previous.Timing.value(cfg)
     extra = r'''
 local JC=@@CONFIG@@
@@ -71,7 +72,7 @@ for _,entry in ipairs(JC.entries)do
   assert(not joint.pending,'No overlapping original music calls')
   local s=emu.getState()
   local q={kind=entry.kind,regs={s['cpu.a'],s['cpu.x'],s['cpu.y'],s['cpu.ps']},
-   owner=r(0x6f37),family=r(0x727d),events={},status_reads={},begin=s['cpu.cycleCount']}
+   owner=r(0x6f37),family=r(0x727d),events={},status_reads={},semantic_status_reads={},begin=s['cpu.cycleCount']}
   joint.calls[#joint.calls+1]=q;joint.pending=q
   assert(#joint.calls<=384,'Bounded original music calls')
  end),emu.callbackType.exec,entry.pc)
@@ -100,6 +101,12 @@ emu.addMemoryCallback(guarded(function(address,value)
  local q=joint.pending
  if q and q.kind:find('kirby',1,true)then q.status_reads[#q.status_reads+1]=value end
 end),emu.callbackType.read,0x4015)
+emu.addMemoryCallback(guarded(function()
+ local q=joint.pending
+ if not q or not q.kind:find('kirby',1,true)or not jointPhysical(JC.status_result_pc,108)then return end
+ q.semantic_status_reads[#q.semantic_status_reads+1]=emu.getState()['cpu.a']
+ assert(#q.semantic_status_reads==1,'Sole original status instruction completed once')
+end),emu.callbackType.exec,JC.status_result_pc)
 emu.addMemoryCallback(guarded(function()
  if not jointPhysical(JC.return_pc,109)and not jointPhysical(JC.return_pc,110)then return end
  local q=joint.pending
@@ -178,8 +185,20 @@ def source_replay(calls):
                 cpu = Kirby.NesMPU(memory=source)
             assert cpu is not None, 'Native original initialization required'
             statuses = empty_array(row['status_reads'])
-            assert len(statuses) <= 1, ('Unexpected original status reads', kind, statuses)
-            source.status = statuses[0] if statuses else 0
+            semantic=row.get('semantic_status_reads')
+            if semantic is None:
+                # The source-CPU recorder has no DMA bus replay: its one
+                # observation is the actual original LDA result.
+                assert len(statuses)<=1,('Unexpected modeled source read',kind,statuses)
+                semantic=statuses
+            else:
+                semantic=empty_array(semantic)
+                assert len(semantic)<=1
+                assert len(statuses)<=4,'Bounded physical bus rereads retained'
+                assert bool(semantic)==bool(statuses)
+                if semantic:
+                    assert semantic[0]==statuses[-1],('Actual post-LDA result',kind,statuses,semantic)
+            source.status=semantic[0] if semantic else 0
             # Registered host entry uses the original NSF A/X/Y/P contract.
             assert row['regs'][1:3] == [0, 0]
             assert row['regs'][3] & 0xcf in (0,4)
@@ -263,10 +282,18 @@ def self_test():
             rows.append(dict(kind='kirby_init' if tick == 0 else 'kirby_play',
                 regs=[a,0,0,flags],events=[list(v) for v in source.events],
                 status_reads=[0]*source.io_reads.get(0x4015,0),
+                semantic_status_reads=[0]*source.io_reads.get(0x4015,0),
                 zp=[0x76 if at == 0x25 and list.__getitem__(source,at) == 6
                     else list.__getitem__(source,at) for at in Kirby.V1.ZP],
                 ram=list(list.__getitem__(source,slice(0x600,0x800))),maps=list(source.maps)))
         kirby[hex(flags)]=source_replay(rows)
+    observed=next(row for row in rows if row['status_reads'])
+    observed['status_reads'].append(0)
+    source_replay(rows)
+    observed['semantic_status_reads']=[16]
+    try:source_replay(rows)
+    except AssertionError:pass
+    else:raise AssertionError('Incorrect post-LDA result was accepted')
     p = Smb3.program(); bus = Smb3.Bus(p,Smb3.inputs()[3]); cpu=Smb3.NesMPU(memory=bus)
     rows=[]
     for tick in range(65):
@@ -286,6 +313,7 @@ def self_test():
         raise AssertionError('Corrupted native event was accepted')
     print('JOINT_NATIVE_ORACLE_SELF_TEST '+json.dumps(dict(passed=True,
         kirby=kirby,smb3=smb3,corrupted_command_rejected=True,
+        physical_bus_reread_semantic_once=True,bad_semantic_result_rejected=True,
         Mesen=False,ROM_files=0,captures=0),separators=(',',':')),flush=True)
 
 
