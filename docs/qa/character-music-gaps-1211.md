@@ -17,7 +17,7 @@ their original soundtrack is now mounted. Mini Mario and SMB1 Bowser then gained
 native SMB music in the delivered nightly
 `75bf7fbc2786326bdb2a944aab3945360503dae6e470d57bdd6a7aa4eb583632`.
 The Final Fantasy class update was `470ba0d6`. The latest MMC5 build is
-`ae2ea6efc0c16b97369514181617d1831032936bd464e181a990200eb319687f`.
+`87fc96a965f63c8fa6df511476916fa3cf354eb1c9970e527a1c2d2401cd7bf0`.
 All four Final Fantasy classes have [individual area playlists](music-integration-1211.md).
 The 14 looping themes cover seven different cues per class. The actual
 [Downloads replay](ff-class-music-delivery-1211.json) covers all four starts
@@ -43,8 +43,8 @@ scene change or start with a rest.
 
 | Characters | Matching openings to investigate |
 | --- | --- |
-| Six wrestlers, Pit, GB Pit, Scrooge | All five areas match within each character. Each wrestler has a separate entrance song. |
-| Octopus, TwinBee, Pentarou | All four areas after ground match. [Four candidate scores](music-trials-summary-1212.json) are verified in isolation. They still need space in the ROM. |
+| Six wrestlers, Scrooge | All five areas match within each character. Each wrestler has a separate entrance song. |
+| Pit and GB Pit | [Five different songs each](music-integration-1211.md#pit-and-gb-pit) in `87fc96a9`. The two variants use different songs for every matching area. |
 | Proto Man | [Five tracks after the whistle](music-integration-1211.md#mega-man-proto-man-and-samus) in `f1574e42`. |
 | Link and Zelda II Link | Ground matched bonus and underground matched castle. [Fixed in `a5679b5b`](music-integration-1211.md#link-and-castlevania-area-music). |
 | Mega Man and Samus | [Different sky bonus and ground tracks](music-integration-1211.md#mega-man-proto-man-and-samus) in `f1574e42`. |
@@ -53,20 +53,17 @@ scene change or start with a rest.
 | Darkwing Duck and the eight SMB2 and Doki Doki Panic heroes | Water and underground matched in the audit. [Fixed in `4dfcce81`](music-integration-1211.md#water-and-underground-music) for all nine. |
 | Octopus, TwinBee and Pentarou | [Five Parodius area themes each](music-integration-1211.md#parodius-area-music) in `ae2ea6ef`. |
 
-Twenty-two of the 31 flagged identities now have five verified area selections.
-The six wrestlers intentionally keep their entrance music. Pit, GB Pit and
-Scrooge still need more area themes.
+Twenty-four of the 31 flagged identities now have five verified area selections.
+The six wrestlers intentionally keep their entrance music. Scrooge still
+needs more area themes.
 
 The [Pit and GB Pit inventory](pit-area-variety-assessment-1211.json)
-found one usable area theme. Its intro and loop occupy 1,146 compressed
-bytes. The two other shared cues are short jingles. Four more area themes
-would require additional music data. A [900-frame check of the local Kid
-Icarus driver](pit-source-1212.json) found ten different openings with pitch
-writes after frame 800. It used bank 4, reset at `$A000`, tick at `$A003`
-and one bit at a time in `$0384` or `$0385`. Each opening needs its actual
-loop and score reads checked before it can be assigned. The [Scrooge
-estimate](scrooge-audio-scope-1212.md) gives five potential songs a small
-space margin before adaptation.
+originally found one area theme. Its intro and loop occupy 1,146 compressed
+bytes and still have other users. The [source loop measurements](pit-music-profile-1212.json)
+identified eight repeating cues and two pieces that end in silence.
+The [new player](pit-music-core-1212.json) uses seven of the loops.
+The [Scrooge study](scrooge-audio-scope-1212.md) describes the remaining
+space problem for five DuckTales songs.
 
 ## Original music still missing
 
@@ -120,7 +117,7 @@ mapping often deliberately reuses a source tune for more than one SMB context.
 | Bill Rizer, Lance Bean | Original Contra driver | Shared original Contra area/event selections. |
 | Link | Original Zelda 1 driver | Original Zelda area/event selections; deliberate tune reuse. |
 | Simon Belmont | Original Castlevania 1 driver | Original Castlevania area/event selections. |
-| Pit | Kid Icarus source playlist | Original family mounted. |
+| Pit | NES Kid Icarus | Five verified area songs. Intro, Star and events keep their existing cues. |
 | Rygar | Rygar source playlist | Original family mounted. |
 | Scrooge McDuck | DuckTales source music | Original family mounted. |
 | Bass | Mega Man 10 source playlist | Original family mounted. |
@@ -138,7 +135,7 @@ mapping often deliberately reuses a source tune for more than one SMB context.
 | Hulk Hogan, Ted DiBiase, Bam Bam Bigelow, Honky Tonk Man, Randy Savage, Andre the Giant | Relocated original WWF WrestleMania driver | Each wrestler selects their own original theme (Hogan1, Ted6, Bam Bam7, Honky4, Randy2, Andre5). One entrance/theme selection is replayed across the host's area contexts; there is no 12-role WWF playlist. Dedicated area/event arrangements remain a policy task, not an unrelated-donor replacement. |
 | Rogue Dawn | Original Rogue Dawn driver/data and live source queues; source49:A770 through A62/C97 wrappers | Six original source area themes are selected from area/world context. Source gameplay effects/events use live original queues. A separate 12-role SMB cue playlist is not declared; bonus/intro/Star and shared event cue coverage need a role-by-role live-producer audit before claiming complete coverage. |
 
-GB Pit currently uses the **NES Kid Icarus** playlist. Roll and Quick Man use
+GB Pit has a separate five-area playlist from **NES Kid Icarus**. Roll and Quick Man use
 **Mega Man 10**, shared with Bass. These three have franchise music, but their
 own version/game soundtrack and all 12 intended mappings still need selection
 and implementation. They are not counted as completed original alternates.

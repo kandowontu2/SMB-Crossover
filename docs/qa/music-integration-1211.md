@@ -1,7 +1,15 @@
 # Original music updates — December 12
 
-The current MMC5 nightly in Downloads is **`ae2ea6ef`**. Reopen the ROM in
+The current MMC5 nightly in Downloads is **`87fc96a9`**. Reopen the ROM in
 Mesen to load the new playlists.
+
+The [installed replay](pit-delivery-1212.json) verified all 28 Final Fantasy
+selections, all 15 Parodius area selections and all ten Pit area selections.
+The 13 gameplay openings matched the private build. An initial installer
+check rolled back the update because a song took one fewer CPU cycle at
+peak. The repeat check compares the audio, timing of notes and display
+exactly, and records CPU cost separately. All 53 selections stayed within
+the frame budget in Audio Test.
 
 ## Final Fantasy class playlists
 
@@ -9,8 +17,8 @@ Each class has seven different themes, introduced in `470ba0d6`.
 Switching classes also changes the music in each of these seven situations.
 Death, game over, stage clear, castle clear and the hurry cue stay shared.
 
-**Try it in Options → Audio Test.** From Mario, press Up once for Thief,
-twice for Black Mage, three times for White Mage or four times for Fighter.
+**Try it in Options → Audio Test.** From Mario, press Up twice for Thief,
+three times for Black Mage, four times for White Mage or five times for Fighter.
 Left and Right change the cue. A plays it, Start stops it and B goes back.
 
 | Area or cue | Fighter | White Mage | Black Mage | Thief |
@@ -127,6 +135,44 @@ comparison inside the loop. The result matched across 68,096 inputs and
 replay](rogue-next-delivery-1212.json) verified the same eight openings and
 all 28 Final Fantasy selections again.
 
+## Pit and GB Pit
+
+From Mario in **Options → Audio Test**, press Up once for GB Pit or Down
+13 times for Pit. Use Left and Right to pick an area. Press A to play,
+Start to stop and B to go back.
+
+Each variant plays five different songs. Switching between the two changes
+the music in every matching area. Both use the NES *Kid Icarus* score.
+The numbers are the game's music requests in hexadecimal. The area choices
+are specific to this crossover. Intro, Star and event cues keep the existing
+arrangements.
+
+| Area | Pit | GB Pit |
+| --- | --- | --- |
+| Ground | 01 | 02 |
+| Water | 02 | 04 |
+| Underground | 04 | 08 |
+| Castle | 08 | 40 |
+| Sky bonus | 20 | 10 |
+
+The [music player check](pit-music-core-1212.json) compared 30,900 updates
+against the supplied NES game, including two complete loops of each song.
+All seven matched the original order of sound writes and the channel state.
+The new player and data use 2,754 bytes in bank 46. The ROM size is unchanged.
+
+The [Mesen room checks](pit-native-1212.json) measured zero lag frames
+over the first 32 gameplay updates in each of ten room starts. Both variants
+also passed a 20-frame pause and resume in 1-1. The other rooms used direct
+entry, with 1-1's timer and entrance for the sky area. This only measures
+openings. The [Audio Test sweep](pit-browser-1212.json) visited all 42 rows,
+checked 30 static frames per row and wrapped back to Mario.
+
+The [shared player comparison](pit-shared-1212.json) checked 440 paired
+audio interrupts and 96 additional interrupt cases across 11 characters.
+The [menu and effect checks](pit-host-menu-1212.json) cover both Pit rows,
+including the older cues, restoring the previous variant and avoiding Pit
+music when another character previews a shared sound effect.
+
 ## Parodius area music
 
 Octopus, TwinBee and Pentarou each have a personal ground theme and four
@@ -134,8 +180,8 @@ shared Parodius tracks for water, underground, castle and sky bonus rooms.
 Vic Viper keeps his Gradius soundtrack. Intro, Star and event music for
 the three alternates still use the old fallback.
 
-In **Options → Audio Test**, press Up nine times from Mario for Pentarou,
-ten times for TwinBee or eleven for Octopus. Use Left and Right for the
+In **Options → Audio Test**, press Up ten times from Mario for Pentarou,
+eleven times for TwinBee or twelve for Octopus. Use Left and Right for the
 area, A to play and Start to stop.
 
 The [installed replay](pa-area-delivery-1212.json) matched the [private

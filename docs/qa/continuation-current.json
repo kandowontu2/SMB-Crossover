@@ -6,13 +6,24 @@
       "Ryu": "Private 71a8800c on a5679b5b still costs 32 additional lag NMIs per 64 Main updates for both Ryu and Thomas despite faster API calls. Hold it. See docs/qa/ryu-cycles-native-1212.json.",
       "queue": "Root owns one Mesen queue. The combined private test and Downloads delivery finished successfully. The shared candidate matches the installed ROM and the controller is idle. No backups, captures, patches or releases.",
       "Parodius": "Delivered in ae2ea6ef. Seven active requests for the five areas. Intro, Star and events remain on fallback. Release on an injected variant change requires a new area request. Work on underground lag. See docs/qa/pa-area-native-1212.json.",
-      "Ryu_input": "On ae2ea6ef first recover adb520b5 with compose_parodius_area_1212.parent(), then apply Next.inverse, Reader.inverse and Sky.inverse as needed.",
-      "Pit": "docs/qa/pit-source-1212.json has ten promising 900-frame source prefixes. Confirm complete loops and read boundaries before any route changes.",
-      "Scrooge": "docs/qa/scrooge-audio-scope-1212.md has the bank 3 estimate. The 180-byte margin is conditional."
+      "Ryu_input": "On 87fc96a9 use compose_pit_fast_1212.parent() to recover ae2ea6ef, then compose_parodius_area_1212.inverse() to recover adb520b5. Next apply the earlier inverses.",
+      "Pit": "Installed 87fc96a9. C46 $C225..$C2FA and $D500..$DEED are occupied. See pit-music-core-1212.json, pit-host-menu-1212.json, pit-shared-1212.json and pit-delivery-1212.json. The earlier f75 trial was superseded by a faster owner check. Browser navigation up from Mario now reaches GB Pit first.",
+      "Scrooge": "Five-song player passed standalone comparisons only. The C46 placement overlaps Pit and must never be applied. See docs/qa/scrooge-audio-scope-1212.md and scrooge-native-music-1212.json. Reprove Darkwing lower49 reads and inline vector relocation before considering $C044..$C915. Preserve IRQ mirror, lookup tables and live A42 record 60. The current deficit is 2,173 bytes."
     },
     "priority": "Continue remaining original character music on MMC5. The full roster, 1-1/all-powerup and lag goal stays active; do not mark it complete.",
     "ff_menu_on_area_nightly": "docs/qa/ff-playlists-native-1211.json SHA256 4dfba307a777f00b22443120a1b5701f2d54b8814466df6de3966e85336f9b41. Actual Downloads 4dfcce81, 28 controller selections, 313 audio ticks each. All 8,764 original calls matched, 14 distinct pitch sequences. No static screen failures. Single queue restored.",
     "delivered": {
+      "path": "C:/Users/kando/Downloads/SMB-Crossover-Latest-WIP-MMC5.nes",
+      "SHA256": "87fc96a965f63c8fa6df511476916fa3cf354eb1c9970e527a1c2d2401cd7bf0",
+      "parent_SHA256": "ae2ea6efc0c16b97369514181617d1831032936bd464e181a990200eb319687f",
+      "qualification": "docs/qa/pit-native-1212.json",
+      "qualification_SHA256": "1d850358c4816e9ed38dd1a6af7a55dc592cecd6afca518fcd10ed9856f3d0e6",
+      "delivery": "docs/qa/pit-delivery-1212.json",
+      "delivery_SHA256": "3f102997ac6c62c4892d704da154c6fa9d8691c0a6c84c9a32a44b395ecc6666",
+      "verification": "All 13 controller openings matched the tested image. Downloads replayed 28 Final Fantasy, 15 Parodius and 10 Pit selections with 14, 7 and 7 distinct melodies respectively. Private checks covered all 42 menu rows and ten direct room starts for both Pit variants. Sky used the 1-1 start and timer. No full traversal claim.",
+      "music": "Pit and GB Pit each have five area songs from the supplied NES score. Each matching area differs. Their intro, Star and events stay on the existing fallback. GB PIT is now row 42. All four FF class playlists retained. MMC5 and ROM size unchanged."
+    },
+    "parodius_delivery_1212": {
       "path": "C:/Users/kando/Downloads/SMB-Crossover-Latest-WIP-MMC5.nes",
       "SHA256": "ae2ea6efc0c16b97369514181617d1831032936bd464e181a990200eb319687f",
       "parent_SHA256": "adb520b5d99a540b62c74d88ce2cded9d393bcd6cca1bf1e423296bb7b2d9d8b",
@@ -328,13 +339,13 @@
     "storage": "Completed receipts were moved into Docs; generated build copies were removed. Final delivery check:build2,931,531,805bytes/19,997files, below5GB/20,000caps. Shared native queue contains only candidate.nes (exact installed ddfd bytes) and its generated controller. No videos, captures, backups or releases. A new small FF lifetime source study may add one owned receipt."
   },
   "CURRENT_NIGHTLY": {
-    "sha256": "ae2ea6efc0c16b97369514181617d1831032936bd464e181a990200eb319687f",
-    "parent_sha256": "adb520b5d99a540b62c74d88ce2cded9d393bcd6cca1bf1e423296bb7b2d9d8b",
+    "sha256": "87fc96a965f63c8fa6df511476916fa3cf354eb1c9970e527a1c2d2401cd7bf0",
+    "parent_sha256": "ae2ea6efc0c16b97369514181617d1831032936bd464e181a990200eb319687f",
     "path": "C:/Users/kando/Downloads/SMB-Crossover-Latest-WIP-MMC5.nes",
-    "receipt_path": "docs/qa/pa-area-delivery-1212.json",
-    "composer": "tools/audit/compose_parodius_area_1212.py",
-    "verification": "All 11 controller openings matched the tested image. Downloads replayed 28 Final Fantasy selections with 14 distinct melodies and 15 Parodius selections with 7. Private direct room checks covered all 20 FF and 15 Parodius combinations. Sky used the 1-1 start and timer. No traversal claim.",
-    "receipt_SHA256": "3d9b3692d479dc7fa9dfd265f78d207b3b2da5f41a51db002441825978eb737f"
+    "receipt_path": "docs/qa/pit-delivery-1212.json",
+    "composer": "tools/audit/compose_pit_fast_1212.py",
+    "verification": "All 13 controller openings matched the tested image. Downloads replayed 28 Final Fantasy, 15 Parodius and 10 Pit selections with 14, 7 and 7 distinct melodies respectively. Private checks covered all 42 menu rows and ten direct room starts for both Pit variants. Sky used the 1-1 start and timer. No full traversal claim.",
+    "receipt_SHA256": "3f102997ac6c62c4892d704da154c6fa9d8691c0a6c84c9a32a44b395ecc6666"
   },
   "ACTIVE_NATIVE_QUEUE": "Root owns one Mesen queue. The combined private test and Downloads delivery finished successfully. The shared candidate matches the installed ROM and the controller is idle. No backups, captures, patches or releases.",
   "NEXT_LARGER_SHARED_WORK_1203": {

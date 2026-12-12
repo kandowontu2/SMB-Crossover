@@ -1,9 +1,40 @@
 # Scrooge music follow-up, December 12
 
-Five DuckTales songs may fit on MMC5. The initial size estimate leaves
-**180 bytes** for adapting the player, assuming we can reuse the space
-occupied by the current Amazon theme. This is a static estimate for the
-[Parodius build](pa-area-delivery-1212.json). Scrooge still plays Amazon.
+Scrooge still plays Amazon. Five DuckTales songs now work in isolation.
+Their player and score need **2,173 more bytes** than the space available
+after the Pit update, even if all 1,819 bytes of Amazon can be reused.
+
+The [source test](scrooge-native-music-1212.json) identified nine distinct
+loops after accounting for different starting points. It compared the
+five-song player against 56,120 original updates. The test also checked 657
+paused calls and 531 updates with the noise channel reserved for effects.
+This player uses 2,235 bytes for code and 4,104 for music. Its measured cost
+was about 4,322 to 4,704 cycles per update on average, peaking at 14,843.
+Timing in the game remains untested.
+
+### Where those bytes could come from
+
+Pit uses 2,754 of the 5,101 previously free bytes. The trial DuckTales
+player overlaps Pit in bank 46 and cannot be installed there.
+
+Darkwing Duck runs relocated code in bank 51. The original copy in
+physical bank 49 may provide 2,257 contiguous bytes at `$C044..$C915`.
+Keep the first 68 bytes for the interrupt handler and the tables at
+`$C915` and above. Four tables inside the proposed region still have
+live readers. Moving their 88 bytes requires redirecting the reads and
+checking every dispatch and indirect data read before reuse.
+
+Three old Parodius routines could provide up to 848 additional bytes if
+their callers have all been retired. In bank 42 the first range must end
+at `$BD7A`, where a live 621-byte song starts. If both changes work, the
+estimated margin is 844 bytes before adding the new calls, redirecting
+reads and fitting the music into the remaining gaps. No space from these
+two changes has been granted.
+
+### Initial estimate before Pit
+
+The [Parodius build](pa-area-delivery-1212.json) appeared to leave 180
+bytes after the initial static estimate, including the Amazon allocation.
 
 ## Space in the crossover ROM
 
@@ -42,12 +73,9 @@ the previous bank at `$C12D..$C132`.
 | Request 3 object | `$9457..$97F0` | `$D467..$D800` | 921 |
 | Request 4 object | `$97F0..$9A54` | `$D800..$DA64` | 612 |
 
-The ranges total 6,740 bytes. Trace the indirect command dispatch at
-`$8568` through `$E4` to check for additional code and score reads.
-The initial scan found no direct DMC writes in the audio bank.
+The ranges total 6,740 bytes. The later test traced the indirect command
+dispatch at `$8568` through `$E4`. The five songs use no DMC samples.
 
-Run the five requests through the original driver. Confirm song identities
-and full loops, then measure score reads, APU writes, RAM use, stack depth
-and cycles. Use those results to size the relocated player and its connection
-to the mixer. Test bank restoration, interrupts, pause and sound effects
-before enabling playback.
+After relocation, repeat the source checks on the new layout. Test bank
+restoration, interrupts, pause, sound effects and gameplay lag before
+enabling playback.
