@@ -1,7 +1,24 @@
 # Original music updates — December 11
 
-The Downloads nightly is **`46a31512`**. Fighter, White Mage, Black Mage and
-Thief now share the original NES **Final Fantasy** music driver and score.
+The Downloads nightly is **`c3baa9a4`**. Darkwing Duck now uses his original
+NES music driver and complete score, with all twelve area/event roles mapped.
+His actual Downloads start and the 41-entry Music Test exactly match the
+private candidate. Eight other-character gameplay controls retain their
+hardware audio and lag counts. [Qualification](darkwing-music-qualified-1211.json)
+and [actual delivery](darkwing-music-delivery-1211.json) record the scope.
+
+Darkwing still measures **20 lag NMIs per 64 opening updates**, compared with
+zero using his previous DuckTales music. The first uninstalled prototype
+measured 37, then 27 after faster ROM reads. The delivered version also uses
+proven direct readers and a smaller temporary register loan. More performance
+work remains; this is a usable original-music update, not a lag-free claim.
+Source checks cover all roles/SFX/lifecycle, 512 all-flag bridge pairs, 280
+Main interruption cases and 1,934 changed-domain IRQ vectors. They explicitly
+exclude recursive music NMIs. The final menu test stayed static and advanced
+one audio tick per physical frame for every entry.
+
+Fighter, White Mage, Black Mage and Thief share the original NES
+**Final Fantasy** music driver and score, delivered in parent `46a31512`.
 All twelve area/event roles are mapped, including water, underground,
 castle, Star, death and stage clear. Shared world sound effects still work.
 
@@ -44,11 +61,12 @@ SMB1 Bowser. Kirby and Meta still carry the previously measured music cost
 of 14/9 lag NMIs per 64 opening updates; SMB3 Mario/Luigi measure four and
 Toad/Peach five. Further performance work remains.
 
-The [101-identity inventory](character-music-gaps-1211.md) now lists **37 full
+The [101-identity inventory](character-music-gaps-1211.md) now lists **36 full
 donor identities**, three partial Parodius soundtracks and version-specific
-gaps. Darkwing's original driver has a tested layout that fits MMC5, and its
-real host integration is underway. TMNT's original driver is prepared but
-unmounted. No mapper, header, CHR or RAM-size expansion was needed for FF.
+gaps. Ninja Gaiden's replacement driver is being integrated to reclaim space
+for the remaining music while preserving Ryu and every shared consumer.
+TMNT's original driver is prepared but unmounted. No mapper, header, CHR or
+RAM-size expansion was needed for these deliveries.
 
 Evidence: [FF qualification](ff-music-qualified-1211.json),
 [actual Downloads delivery](ff-music-delivery-1211.json),
