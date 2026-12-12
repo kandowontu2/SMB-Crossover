@@ -9,8 +9,8 @@ sound effects are separate from those music roles.
 ## December 12 area check
 
 On `49c43b0f`, every character and alternate produced **five distinct area
-openings** for ground, water, underground, castle and sky bonus. A character
-can still borrow another game's music. The [36 characters using borrowed
+openings** for ground, water, underground, castle and sky bonus. Since then,
+the four turtles have switched to their own NES soundtrack. The [32 characters using borrowed
 soundtracks](#original-music-still-missing) are listed separately below.
 
 The [505-request check](area-music-1212.json) found distinct pitch writes in
@@ -52,8 +52,7 @@ Final Fantasy's original driver and score are also delivered for all four
 classes and all twelve roles. Four actual Downloads starts and the expanded
 41-row Music Test exactly matched their private checks. Darkwing's original
 driver is also delivered, with its actual opening and all 41 Music Test rows
-matching the private build. Ninja Gaiden's replacement and TMNT still await
-their integration/delivery.
+matching the private build. Ninja Gaiden's replacement remains in development.
 
 ## Which areas share their opening?
 
@@ -96,7 +95,6 @@ route; a source-game name in the target column identifies the replacement work.
 | Identity or same-game alternates | Actual current music | Remaining original music |
 | --- | --- | --- |
 | Octopus, TwinBee, Pentarou | Each ship's original ground theme and four more [Parodius area tracks](music-integration-1211.md#parodius-area-music) | Intro, Star, death, game over, stage clear, castle clear and hurry still use fallback music. |
-| Leonardo, Raphael, Michelangelo, Donatello | Rygar | [Twelve roles](tmnt-music-roles-v2-1211.json) including five distinct areas. The [mixer](tmnt-fast-mixer-1211.json) passed 3,084 comparisons with the supplied score driver. [Sample reads](tmnt-dmc-closure-1211.json) and a [possible sample location](tmnt-e110-overlay-1211.json) are checked. Gameplay integration and timing are pending. |
 | Zelda II Link | Zelda 1 | All 12 Zelda II roles. Exact original NSF and role plan exist. |
 | Grant, Sypha, Alucard | Castlevania 1 | All 12 Castlevania III roles. Exact original NSF and role plan exist. |
 | Getsu Fuma | Rygar | All 12 Getsu Fuma Den roles. |
@@ -120,9 +118,9 @@ route; a source-game name in the target column identifies the replacement work.
 | Arthur | Rygar | All 12 Ghosts 'n Goblins roles. |
 | Goku | Rygar | All 12 Dragon Power roles. Source action effects do not replace the music route. |
 
-The confirmed full donor rows above account for **36 identities**; the three
-Parodius identities have partial original coverage. Franchise-specific sharing
-below is kept separate rather than counted as unrelated donor music.
+The rows above account for **32 identities** with full donor soundtracks.
+The three Parodius alternates have partial original coverage. We track music
+shared within a franchise separately.
 
 ## Original source families already mounted
 
@@ -132,6 +130,7 @@ mapping often deliberately reuses a source tune for more than one SMB context.
 
 | Identity or same-game alternates | Current music authority | Coverage and remaining work |
 | --- | --- | --- |
+| Leonardo, Raphael, Michelangelo, Donatello | NES TMNT driver and 12 themes | [20 room starts](tmnt-rooms-1212.json) and [56 Audio Test choices](tmnt-playlist-1212.json) passed. Each turtle incurred one extra lag frame in 64 opening updates. |
 | Mario, Luigi, Toad, Peach, Supermaaa Mario, Kamikaze Mario, Celeste Mario, Mario the Tank, Mega Giant Mario | Native SMB1 area/event driver | Native SMB music for the current roles; sharing is intentional. |
 | Mini Mario, SMB1 Bowser | Native SMB1 area/event/SFX driver, mounted in `75bf7fbc` | All 12 current music roles and all 24 single SFX queue bits passed source oracle checks; four actual Downloads openings matched private results, including SMB3 Bowser and Rogue controls. Source qualification includes 624 IRQ vectors. No complete campaign/full-tune waveform claim. See [qualification](mario-music-qualified-1211.json); delivery receipt SHA `19badda35de9db965d1abbc23d36df5d58423c5acd14da929ad046ed19590719`. |
 | Sunny | Native SMB1 area/event driver | Intentional native-SMB adaptation in Sunny's source contract. |
@@ -198,13 +197,24 @@ waveform quality, native timing or a complete soundtrack. The typed source
 paths above are now classified; remaining per-role verification is stated
 explicitly instead of hiding it behind “unclassified typed/native route.”
 
-## TMNT original driver and next action
+## TMNT original driver
 
-All four turtles still use Rygar in `49c43b0f`. The proposed area playlist
-uses the original TMNT requests 2, 5, 3, 10 and 8 for ground, water,
-underground, castle and sky bonus. These are one-based song numbers.
+The four turtles switched from Rygar in `49c43b0f` to their own soundtrack
+in `0ccae9e2`. The five area choices are tracks 2, 5, 3, 10 and 8 for
+ground, water, underground, castle and sky bonus. The [playlist](music-integration-1211.md#teenage-mutant-ninja-turtles)
+lists all twelve themes.
 
-### December 12 space and playback checks
+The [final layout](tmnt-joint-1212.json) places 7,036 score bytes in unused
+parts of banks 104 and 107. Another 193 bytes remain in the driver bank.
+The [score analysis](tmnt-full-space-1212.json) includes all twelve requests.
+The [Kirby transition test](tmnt-kirby-transitions-1212.json) checked every
+pair of tracks. The [Darkwing test](tmnt-dw-retire-1212.json) trapped reads
+in the five regions of bank 50. Neither player touched the proposed bytes.
+The [new reader](tmnt-fast-reader-1212.json) matched 49,164 driver calls.
+The [gameplay interrupt check](tmnt-game-irq-1212.json) covered both the
+original interrupt entry and its copy at the start of bank 104.
+
+### Earlier five-song proposal
 
 The [Darkwing Duck study](dw-space-1212.json) found 6,981 bytes to
 investigate in banks 49 and 50. The live underground selection is song
@@ -239,10 +249,9 @@ before adding address translation and integration code. This layout is
 **1,852 bytes short**. It is one possible layout and does not measure the
 whole cartridge's capacity.
 
-The next step is to compact the remaining data or identify additional
-safe space. The host in bank 102 also has limited room. The assembled
-sections leave 160 bytes across five gaps, the largest 45 bytes. The four
-turtle rows already exist in Audio Test.
+That proposal counted only Darkwing space. The additional space in banks
+104 and 107 resolved the shortfall. The five host sections in bank 102
+were reassembled for the four existing turtle rows in Audio Test.
 
 ### Earlier source and sample checks
 
@@ -260,9 +269,8 @@ sample. The [current placement study](tmnt-e110-current-1212.json) traced
 bank 110 back through nine reversible music changes. The sky music update
 changed 82 bytes elsewhere in this bank. A trial placement at `$FCC0` through
 `$FD40` preserves those changes, four SMB3 samples and the proposed 769 bytes
-for Ninja Gaiden. The driver would request `$F3` at `$4012`. The study
-ran in memory. The sample has not been installed. Playback still needs
-space for the score and player, safe bank switching and timing tests.
+for Ninja Gaiden. The installed driver requests `$F3` at `$4012`. The
+17-byte bank-switch routine follows the sample at `$FD41`.
 
 The first driver measured peak costs of 12,332 cycles for playback and
 3,498 for initialization. An older prototype skipped eight additional

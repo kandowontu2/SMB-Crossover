@@ -1,12 +1,9 @@
 # Original music updates — December 12
 
-The current MMC5 nightly in Downloads is **`49c43b0f`**. Reopen the file
-in Mesen to load the new build. The [installed replay](wwf-delivery-1212.json)
-checked six wrestler starts and all 60 selections across the four Final
-Fantasy classes, the three Parodius alternates, Pit, GB Pit and Scrooge.
-The first verification restored the preceding nightly when the Pit test
-couldn't locate its comparison file. The corrected test completed with
-the same ROM bytes.
+The current MMC5 nightly in Downloads is **`0ccae9e2`**. Reopen
+`SMB-Crossover-Latest-WIP-MMC5.nes` in Mesen to load it. The
+[installed replay](tmnt-delivery-1212.json) checks all four turtles and all
+four Final Fantasy classes. The build remains 2 MiB plus the 16-byte header.
 
 The [Final Fantasy playlists](#final-fantasy-class-playlists) use 14 songs
 across four classes. In each of the five areas, all four classes have
@@ -15,7 +12,7 @@ different music. The intro and Star selections also change with your class.
 The [roster check](character-music-gaps-1211.md#december-12-area-check)
 found five different area openings for each of the 101 entries.
 The [WWF table](#wwf-wrestlemania) shows how the six entrance songs rotate.
-There are still 36 characters using music from another game.
+There are still 32 characters using music from another game for every cue.
 
 ## Final Fantasy class playlists
 
@@ -38,6 +35,15 @@ Left and Right change the cue. A plays it, Start stops it and B goes back.
 | Bonus | Shop | Airship | Town | Menu |
 | Intro | Crystal | Overworld | Temple of Fiends | Ship |
 | Star | Airship | Ship | Crystal | Overworld |
+
+The [December 12 replay](tmnt-delivery-1212.json) verified all 28 choices
+from Downloads. The 14 songs produced 14 different pitch sequences.
+Each test ran for 313 audio updates and checked 30 frames for menu flicker.
+The gameplay checks also compared the first 64 audio frames in all 20
+class and area combinations. The four ground starts used Downloads. The
+other rooms used a private entrance change. The class menus stayed steady,
+but each character still measured 64 lag frames in 64 gameplay updates
+at the start of 1-1.
 
 These are crossover selections from the existing NES score. Track labels follow
 the [FF1 music index](https://github.com/FiendsOfTheElements/FF1Randomizer/blob/master/FF1Lib/Music.cs).
@@ -271,6 +277,40 @@ covered fallback, returning to the area music and switching to Vic Viper.
 The [mixer comparison](pa-area-mix-1212.json) tested shot, coin and block
 effects in all five areas with the three ships and the four FF classes.
 
+## Teenage Mutant Ninja Turtles
+
+Leonardo, Raphael, Michelangelo and Donatello share twelve themes from
+the NES game. In Options → Audio Test, press Up six times from Mario for
+Donatello, seven for Michelangelo, eight for Raphael or nine for Leonardo.
+Left and Right cycle through the fourteen menu choices.
+
+| Area or cue | Music |
+| --- | --- |
+| Overworld | Streets |
+| Underwater | Dam |
+| Underground | Sewers |
+| Castle | Boss |
+| Sky bonus | Night time / Secret base |
+| Pipe intro | Title |
+| Star power | Underwater panic |
+| Death | Turtle caught |
+| Game over and Alt game over | Game over |
+| Victory and Level clear | Area clear |
+| Castle clear | Boss defeated |
+| Time low | Underwater hurry |
+
+The [menu run](tmnt-playlist-1212.json) covered all 56 choices across
+the four turtles. Its 17,528 driver calls produced twelve distinct pitch
+sequences. The [room checks](tmnt-rooms-1212.json) covered five starts per
+turtle and pause and resume on the ground. The private tests entered
+the other four rooms directly. The sky room used the 1-1 entrance and timer.
+These are opening checks. They do not cover a full playthrough.
+
+In the [longer 1-1 opening](tmnt-opening-1212.json), each turtle recorded
+one lag frame in 64 updates, up from zero with the borrowed music.
+All sixteen other characters tested kept their previous lag counts and
+audio register sequences.
+
 ## WWF WrestleMania
 
 Each wrestler starts with their own entrance theme. The six songs rotate
@@ -492,11 +532,11 @@ SMB1 Bowser. Kirby and Meta still carry the previously measured music cost
 of 14/9 lag NMIs per 64 opening updates; SMB3 Mario/Luigi measure four and
 Toad/Peach five. Further performance work remains.
 
-The [101-identity inventory](character-music-gaps-1211.md) now lists **36 full
+The [101-identity inventory](character-music-gaps-1211.md) now lists **32 full
 donor identities**, three partial Parodius soundtracks and version-specific
 gaps. Ninja Gaiden's replacement driver is being integrated to reclaim space
 for the remaining music while preserving Ryu and every shared consumer.
-TMNT's original driver is prepared but unmounted. No mapper, header, CHR or
+TMNT's original driver is now active. No mapper, header, CHR or
 RAM-size expansion was needed for these deliveries.
 
 ### Why the Ninja Gaiden replacement is still private

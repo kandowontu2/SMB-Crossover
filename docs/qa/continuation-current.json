@@ -1,6 +1,6 @@
 {
   "MUSIC_PRIORITY_1211": {
-    "ff_area_gameplay_1212": "On 49c43b0f all 20 FF room starts matched fea5fdd8 including 2,333 original calls and 10,775 audio register requests. All 20 measured 64 lag frames in 64 game updates. The 28 Audio Test choices matched 8,764 calls and 14 distinct pitch sequences. See docs/qa/wwf-delivery-1212.json.",
+    "ff_area_gameplay_1212": "On 0ccae9e2 all 20 FF starts matched the prior nightly. 2,333 driver calls and 10,775 ordered audio register requests matched. 28 Audio Test choices matched 8,764 calls with 14 distinct pitch sequences. All 20 gameplay starts still had 64 lag frames in 64 updates. See docs/qa/tmnt-delivery-1212.json.",
     "private_followup_1212": {
       "Rogue_Dawn": "The sky scheduler and A62 and C97 optimizations are installed in adb520b5. Compare rogue-long-music-1212.json with rogue-next-native-1212.json for remaining night cost.",
       "Ryu": "Private 71a8800c on a5679b5b still costs 32 additional lag NMIs per 64 Main updates for both Ryu and Thomas despite faster API calls. Hold it. See docs/qa/ryu-cycles-native-1212.json.",
@@ -10,11 +10,24 @@
       "Pit": "Installed 87fc96a9. C46 $C225..$C2FA and $D500..$DEED are occupied. See pit-music-core-1212.json, pit-host-menu-1212.json, pit-shared-1212.json and pit-delivery-1212.json. The earlier f75 trial was superseded by a faster owner check. Browser navigation up from Mario now reaches GB Pit first.",
       "Scrooge": "Delivered fea5fdd8. Five room themes passed. Scrooge opening measured 4 lag NMIs per 64 updates with the faster player, compared with 11 in the initial candidate and zero with the previous Amazon capture. Underground measured 17 per 32. See docs/qa/scrooge-native-1212.json.",
       "WWF": "Delivered on 49c43b0f. All six themes rotate across five areas. No ground restart after the lives screen. All 30 openings show 96 lag frames in 96 updates. See docs/qa/music-integration-1211.md. The original actor SFX queues were tested directly. Brief controller actions did not trigger an actor cue.",
-      "TMNT": "49c43b0f still routes all four turtles to Rygar. See docs/qa/character-music-gaps-1211.md and the December 12 dw-space, tmnt-area-space, tmnt-player and tmnt-e110-current receipts. The conditional bank 50 player passed 3,084 calls. Its proposed layout needs 1,852 more bytes for the five uncompressed songs before reader and host overhead. Bank 102 has 160 fragmented bytes. No physical lease or host integration. The five-song estimate excludes events and externally requested SFX."
+      "TMNT": "Installed in 0ccae9e2. See docs/qa/tmnt-delivery-1212.json. Additional lag of one frame per 64 ground updates remains. Protect bank 104 and 107 score reads, C50 helper, host and player, and E110 FCC0 through FD51.",
+      "Ryu_after_TMNT": "Unverified placement idea. Protect live record 15 file 434192..<434531. The closed NG raw reads start at 81E0. Requalify record 13 at 335068..<340283 inside retired Ryu record 19, 1024 source bytes at 340283..<341307, displaced 271 bytes at C55 C9D9..<CAE8 and E110 F980..<FC81. Do not replay the old allocator over Parodius or Pit. Prior Ryu and Thomas lag remains a concern.",
+      "FF_timing": "FF 1-1 inclusive Main averages 31557 to 32000 cycles idle. A possible FF-only transport avoiding the redundant scratch loan needs a full C47 zero page and interrupt proof. Main-side work dominates. See docs/qa/tmnt-opening-1212.json."
     },
     "priority": "Continue remaining original character music on MMC5. The full roster, 1-1/all-powerup and lag goal stays active; do not mark it complete.",
     "ff_menu_on_area_nightly": "docs/qa/ff-playlists-native-1211.json SHA256 4dfba307a777f00b22443120a1b5701f2d54b8814466df6de3966e85336f9b41. Actual Downloads 4dfcce81, 28 controller selections, 313 audio ticks each. All 8,764 original calls matched, 14 distinct pitch sequences. No static screen failures. Single queue restored.",
     "delivered": {
+      "path": "C:/Users/kando/Downloads/SMB-Crossover-Latest-WIP-MMC5.nes",
+      "SHA256": "0ccae9e2db61ea462ff40cb7136fb21a31d7d830ce50cf797d3374e3b6f9b144",
+      "parent_SHA256": "49c43b0fa56d658f24d90db10f95c3d694e3bd48c547862752910734a3b2b5f8",
+      "qualification": "docs/qa/tmnt-joint-1212.json",
+      "qualification_SHA256": "e7b92e3d3af7bdb39bde941b3654e78b15c10e809cff2cafaad2ef0be016a2f9",
+      "delivery": "docs/qa/tmnt-delivery-1212.json",
+      "delivery_SHA256": "9aa3e37fc628ff60353ca4356de7a455195878a941866ed13d484b9822cb7f65",
+      "verification": "Mesen launched all four turtles and all four FF classes from Downloads. All 28 FF selections and 14 Leonardo selections passed on the installed file. The private candidate passed all 56 TMNT selections. Both groups had 20 gameplay openings each, with the other four scenes per character entered directly and sky using 1-1 entry bits. No traversal claim. Patch guards, installed bytes and a fresh-process reconstruction passed.",
+      "music": "Twelve TMNT themes with five area tracks now replace Rygar for all four turtles. Each FF class has seven different themes, with four distinct songs per situation from a pool of 14. The same 2 MiB MMC5 now has 32 characters still using another game's soundtrack for every cue. Turtle openings measured one added lag frame per 64 updates, all sixteen controls unchanged. FF still measures 64/64."
+    },
+    "wwf_delivery_1212": {
       "path": "C:/Users/kando/Downloads/SMB-Crossover-Latest-WIP-MMC5.nes",
       "SHA256": "49c43b0fa56d658f24d90db10f95c3d694e3bd48c547862752910734a3b2b5f8",
       "parent_SHA256": "fea5fdd8ef33c03c50d0ddc17308f8005bd58ec3945c78688ed479b84b0d3feb",
@@ -136,6 +149,13 @@
       "music": "OriginalDarkwing complete score/driver for12mappedroles, retainingFF4classes,SMB3all5,Kirby/Meta,Chip/Dale,Mini/SMB1Bowser andallotherpreviousroutes."
     },
     "current_source": {
+      "constructor": "tools/audit/compose_tmnt_joint_1212.py",
+      "constructor_SHA256": "0cde35f04e07ee2528170f2bee1feaf4d86a9b86edd522e2a612883ec37514d8",
+      "selector": "Raw 19 with TnVariant 0 through 3 uses TMNT owner F8. The shared A102 status path polls DMC. See docs/qa/music-integration-1211.md.",
+      "private": "docs/qa/tmnt-joint-1212.json",
+      "verification": "Mesen launched all four turtles and all four FF classes from Downloads. All 28 FF selections and 14 Leonardo selections passed on the installed file. The private candidate passed all 56 TMNT selections. Both groups had 20 gameplay openings each, with the other four scenes per character entered directly and sky using 1-1 entry bits. No traversal claim. Patch guards, installed bytes and a fresh-process reconstruction passed."
+    },
+    "wwf_source_1212": {
       "constructor": "tools/audit/compose_wwf_continuous_1212.py",
       "constructor_SHA256": "c8cccc2a43e605c96c6004e0dceb4dfd9fdfd234d5316d81b9621d686c2b0fad",
       "selector": "Raw 29 uses the existing WWF driver and six-theme table. A1 $BFA7 holds the current request separately from the encoded song and wrestler identity. The 42 Audio Test rows are unchanged. See docs/qa/music-integration-1211.md.",
@@ -257,7 +277,7 @@
     "pre_scrooge_capacity_1212": "The Parodius update leaves 5,101 bytes in the conservative music pool. Largest contiguous gap is 2,816 bytes in bank 46 at $B500. Do not double count the same pool across Pit, DuckTales and future work. See docs/qa/scrooge-audio-scope-1212.md.",
     "before_Parodius_capacity": "17,541 exact fragment bytes remain from the 46,591-byte pool after FF (9,542), Darkwing (19,441) and FF class selection (67). Reserving FF banks 47 and 48 in full leaves 10,766 conservative bytes including a largest span of 7,839. No C108 page 8 grant. Stay on MMC5.",
     "ryu_status_progress": "The private A102 and E109/E110 return and late-play correction passed all seven shared world effects on the original 8266 trial. See docs/qa/ryu-return-bank-patch-1211.json. Revalidate on fast C55 before use, with all relevant lifecycle, timing and IRQ checks.",
-    "remaining": "36 identities use unrelated donor music. Three Parodius alternates still share event music. See docs/qa/character-music-gaps-1211.md. The original Ninja Gaiden replacement and TMNT are unmounted. Thomas still needs Kung-Fu music after the Ninja Gaiden route changes.",
+    "remaining": "32 identities use unrelated donor music for every cue. Three Parodius alternates still share event music. See docs/qa/character-music-gaps-1211.md. The replacement Ninja Gaiden player remains private. Thomas still needs Kung-Fu music.",
     "team": "December 12 helpers used gpt-6.1-sol xhigh. They tested FF cost, Proto routing, Parodius tracks, Samus sky and Ryu interrupts. Root owns the single Mesen queue.",
     "FF_work": "DELIVERED46a3, allfinal proof/current_source fields above. Checkpoints9cbc46ab/ca905f7d pushed exactsource/private/negativeevidence; successful source d624e0e9, independentb60fb674, qualification2fd6e4bb anddeliveryc50f69ec. e208 nativeextraKirbylag rejected; V2 literaloldbridge andFF-only20Bentry resolvedit. FirstV2 controls6249737d passedall6binarycases butsourceguardfailed during captured-reference fix; preservednegative and reranall6frozen387ae successfully. FF files nowfrozen.",
     "Darkwing_work": "DELIVEREDc3ba, current_source aboveauthoritative. b527sourcec162d163/native4ae71d22 held37lag;0f1av2 improved27, allsource/review/Menu/8nativecontrols passed butnotinstalled. V3provenread+6loan brought20lag. First41ad V3 omittednewdispatch publication andfailednativezeroInit; genuineproductionnegative60e96011 retained, thenjournal correctedandcoldinversefixed beforec3ba. Finalsource011578bc/reviewa7ea7c9a/private66a97cae+8bf0c3a1+controls b07688fd/qualified7d712eb0/actualcd3478a5. AllfrozenDWfilespushed7bf4649d; delivery/docs commitnext.",
@@ -272,7 +292,7 @@
       "TMNT": "docs/qa/tmnt-original-music-component-1211.json c40af77f, source0e041df4:2816play+11init/10625APU/1344dispatch, full16664B NSF+3903Bcore,188source+4helper state.129B observedDMC sourceC040..<C0C1 retained. No complete future DMC/lifecycle/mixer/host/native grant."
     },
     "negative_receipts": "Oldc7/0696/ec80/70f timing/forcedIRQ/margin diagnostics retained. c263b485 menu failure came from one physical4015 bus reread[31,31]; observer now records actual A atK823F and retains raw reads. First delivery c9267a52 passed all emulator tests but Python read wrong menu receipt and rolled back. Corrected installer runs menu through its own bounded output root; successfulc2252782 reran all actual checks. No unsafe diagnostic image was delivered.",
-    "storage": "December 12 inventory before source commit measured 2,933,188,185 bytes and 19,765 files in build, 6,397,488,937 bytes in the workspace. Keep the 5 GB and 20,000 file build caps. No captures, backup ROMs or releases. Restore individual missing inputs only.",
+    "storage": "After TMNT verification and removal of duplicate build receipts, build contained 2,936,286,637 bytes and 19,828 files. Workspace measured 6,418,073,701 bytes before the final documentation commit. Keep the 5 GB and 20,000 file build caps. No captures, backups or releases. Use docs/qa for the frozen receipts.",
     "held_lag": "Sonic contact a3deb6c6 source a46188f1 passed964Main/3296callbacks/cold/future; root interrupt harness remains unqualified, not installed. Globalempty-worldV4 source53238f0c saves465..522emptycycles but adds52naturalGoomba/173..177later-slotcycles; held pending remaining consumer/async gates. User music priority comes first. All executed proposal/negative receipts preserved inDocs; no live lag job should be inferred from older notes.",
     "history": {
       "codec_delivery": "Verified Downloads now6fd6e514e5c80e798c3cb1ecb634a57d95b84b2b5ed3f8d68d00391d04fb18bd. Exact codec/repack and dormant Chip data; original66 legacy streams preserved. Source docs/qa/music-current-qualified-1211.json SHA3c9c43e7d3f2b820752906ac086e47e6f666a0df02d526960356d729ebf15e1a verifies1803bindings; actual18Downloads controller/result hashes equal private. Delivery docs/qa/music-current-delivery-1211.json SHAb5751d40d34ed6061cbca2e7c052fe0feb2b10ba8cd64c885da4a75ceb49556e. Directreplacement/no backups/captures/releases; pre/post/final patchguards clear.",
@@ -378,13 +398,13 @@
     "storage": "Completed receipts were moved into Docs; generated build copies were removed. Final delivery check:build2,931,531,805bytes/19,997files, below5GB/20,000caps. Shared native queue contains only candidate.nes (exact installed ddfd bytes) and its generated controller. No videos, captures, backups or releases. A new small FF lifetime source study may add one owned receipt."
   },
   "CURRENT_NIGHTLY": {
-    "sha256": "49c43b0fa56d658f24d90db10f95c3d694e3bd48c547862752910734a3b2b5f8",
-    "parent_sha256": "fea5fdd8ef33c03c50d0ddc17308f8005bd58ec3945c78688ed479b84b0d3feb",
+    "sha256": "0ccae9e2db61ea462ff40cb7136fb21a31d7d830ce50cf797d3374e3b6f9b144",
+    "parent_sha256": "49c43b0fa56d658f24d90db10f95c3d694e3bd48c547862752910734a3b2b5f8",
     "path": "C:/Users/kando/Downloads/SMB-Crossover-Latest-WIP-MMC5.nes",
-    "receipt_path": "docs/qa/wwf-delivery-1212.json",
-    "composer": "tools/audit/compose_wwf_continuous_1212.py",
-    "verification": "Downloads Mesen confirmed all 6 WWF and 4 FF ground openings, 28 FF, 15 Parodius, 10 Pit and 7 Scrooge Audio Test choices. Private direct starts covered the 24 remaining WWF and 16 FF rooms. Sky used the 1-1 entrance and timer. No traversal claim. Both patch guards passed and the installed bytes matched.",
-    "receipt_SHA256": "307f991f26bd2b85339a067bbff596265df3600d18d3e5678964202d35c1ea13"
+    "receipt_path": "docs/qa/tmnt-delivery-1212.json",
+    "composer": "tools/audit/compose_tmnt_joint_1212.py",
+    "verification": "Mesen launched all four turtles and all four FF classes from Downloads. All 28 FF selections and 14 Leonardo selections passed on the installed file. The private candidate passed all 56 TMNT selections. Both groups had 20 gameplay openings each, with the other four scenes per character entered directly and sky using 1-1 entry bits. No traversal claim. Patch guards, installed bytes and a fresh-process reconstruction passed.",
+    "receipt_SHA256": "9aa3e37fc628ff60353ca4356de7a455195878a941866ed13d484b9822cb7f65"
   },
   "ACTIVE_NATIVE_QUEUE": "Root owns one Mesen queue. The combined private test and Downloads delivery finished successfully. The shared candidate matches the installed ROM and the controller is idle. No backups, captures, patches or releases.",
   "NEXT_LARGER_SHARED_WORK_1203": {
