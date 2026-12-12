@@ -9,6 +9,10 @@ Each class has seven different themes, introduced in `470ba0d6`.
 Switching classes also changes the music in each of these seven situations.
 Death, game over, stage clear, castle clear and the hurry cue stay shared.
 
+**Try it in Options → Audio Test.** From Mario, press Up once for Thief,
+twice for Black Mage, three times for White Mage or four times for Fighter.
+Left and Right change the cue. A plays it, Start stops it and B goes back.
+
 | Area or cue | Fighter | White Mage | Black Mage | Thief |
 | --- | --- | --- | --- | --- |
 | Ground | Overworld | Town | Dwarf Cave | Airship |
@@ -33,6 +37,13 @@ It takes 67 new bytes in the existing FF bank and redirects two address bytes.
 four cold starts and all 41 Music Test rows. Each FF row ran for 313 audio ticks
 and passed 30 static screen checks. Each class still measured 64 lag frames
 over 64 gameplay updates at the start of 1-1.
+
+The [full FF menu check on the current nightly](ff-playlists-native-1211.json)
+used controller input to play all 28 selections in Mesen. Each ran for
+313 audio ticks with 30 static screen checks. All 8,764 calls matched the
+source music driver. The first 260 ticks produced 14 distinct pitch
+sequences, one per song. This test compares music data and timing rather
+than judging recordings by ear.
 
 ## Water and underground music
 
