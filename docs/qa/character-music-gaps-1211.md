@@ -16,7 +16,11 @@ The nightly subsequently advanced to Chip/Dale delivery
 their original soundtrack is now mounted. Mini Mario and SMB1 Bowser then gained
 native SMB music in the delivered nightly
 `75bf7fbc2786326bdb2a944aab3945360503dae6e470d57bdd6a7aa4eb583632`.
-The nightly is now `c3baa9a4dca418dd47deede61682484ad99a563925013885f3aa304f12fda260`.
+The nightly is now `470ba0d6115bb0a65901cdf27979ecda68fb81e2bc1196ec0aefe0fca5ca756d`.
+All four Final Fantasy classes have [individual area playlists](music-integration-1211.md).
+The 14 looping themes cover seven different cues per class. The actual
+[Downloads replay](ff-class-music-delivery-1211.json) covers all four starts
+and all 41 Music Test entries.
 All five SMB3 identities have their original soundtrack, and Kirby/Meta Knight
 use the original executable driver with its DMC samples. The actual Downloads
 seven-character and 37-hero Music Test replays match their private results.

@@ -3,6 +3,17 @@
     "priority": "Continue remaining original character music on MMC5. The full roster, 1-1/all-powerup and lag goal stays active; do not mark it complete.",
     "delivered": {
       "path": "C:/Users/kando/Downloads/SMB-Crossover-Latest-WIP-MMC5.nes",
+      "SHA256": "470ba0d6115bb0a65901cdf27979ecda68fb81e2bc1196ec0aefe0fca5ca756d",
+      "parent_SHA256": "c3baa9a4dca418dd47deede61682484ad99a563925013885f3aa304f12fda260",
+      "qualification": "docs/qa/ff-class-music-source-1211.json",
+      "qualification_SHA256": "1b39f40741022ac7231ce1a4a1d5b3cd80884d15c0ce4a5ea4084d77ef76944d",
+      "delivery": "docs/qa/ff-class-music-delivery-1211.json",
+      "delivery_SHA256": "cc8c33f30fa53aae0796c8b7bdd095b08f7e3dfa026d092c8260345c6414a258",
+      "verification": "Four FF starts and all 41 Music Test entries replayed from Downloads with matching controller and observation hashes. Source checks cover all 56 class/cue pairs in both gameplay and Audio Test, 24 SFX bits per class, 14 looping themes and 200 resumed interrupt cases. All four openings still have 64 lag frames per 64 updates. No full campaign claim.",
+      "music": "Each class has a distinct selection in each of the five areas, intro and Star. Event themes stay shared."
+    },
+    "darkwing_delivery": {
+      "path": "C:/Users/kando/Downloads/SMB-Crossover-Latest-WIP-MMC5.nes",
       "SHA256": "c3baa9a4dca418dd47deede61682484ad99a563925013885f3aa304f12fda260",
       "parent_SHA256": "46a315125147eace96cfe13f43a7e107677d671428ed01b2b0c291a0bcaa6cc8",
       "qualification": "docs/qa/darkwing-music-qualified-1211.json",
@@ -13,6 +24,13 @@
       "music": "OriginalDarkwing complete score/driver for12mappedroles, retainingFF4classes,SMB3all5,Kirby/Meta,Chip/Dale,Mini/SMB1Bowser andallotherpreviousroutes."
     },
     "current_source": {
+      "constructor": "tools/audit/compose_ff_class_music_1211.py",
+      "constructor_SHA256": "b60b3b9d9bd95a23e575a02f7f83d6150a43750148575e68842780f19a9e24e7",
+      "selector": "C47:C778, 67 new bytes and two changed FF Init address bytes. No Play path or banking changes.",
+      "private": "docs/qa/ff-class-music-native-1211.json",
+      "verification": "Four FF starts and all 41 Music Test entries replayed from Downloads with matching controller and observation hashes. Source checks cover all 56 class/cue pairs in both gameplay and Audio Test, 24 SFX bits per class, 14 looping themes and 200 resumed interrupt cases. All four openings still have 64 lag frames per 64 updates. No full campaign claim."
+    },
+    "darkwing_foundation": {
       "constructor": "tools/audit/compose_darkwing_joint_host_v3_1211.py",
       "constructor_SHA256": "b70f9fe6829a323ee9d6dd9caf9b7be3777d17168d68773167af0a8438dcad18",
       "components": "sixcell7429f770/provenreaderd66e5bf9; basefastcf382750/split32e9e279/oldlayout5a4deca7 frozen. C51core3135B+50Bdispatch; complete16256B originalNSF retained.",
@@ -66,13 +84,13 @@
       },
       "limitation": "Original music adds CPU cost; do not claim lag-free. Mini remains0 in unchanged foreign controls."
     },
-    "capacity": "709e retired12pureKirby/Meta records114032B; FFowns9542B+C3baDW19441B from46591B pool, leaving17608B exactfragmentbytes (no wholebankgrant implied). Chip100/101/115/MiniA63 literal. ConditionalRyu funder retires34366B raw10 andrelocates2unchangedretainedrecords, no grantyet. Kirby page8 review0e76a27d conditional4KB only, NOTretired; protectE109993samplebytes. StayMMC5.",
+    "capacity": "17,541 exact fragment bytes remain from the 46,591-byte pool after FF (9,542), Darkwing (19,441) and FF class selection (67). Reserved banks and fragmented spans still constrain placement. No C108 page 8 grant. Stay on MMC5.",
     "remaining": "36 full donor identities,3partialParodius heroes and version/franchise gaps in docs/qa/character-music-gaps-1211.md. Darkwing/FF are delivered; originalNinjaGaiden replacement forfunding andTMNT stillunmounted. Thomas'sNGdonor mustnotbe countedoriginalKungFu afterraw10replacement.",
     "team": "UserreconfirmedALLhelpersGPT6.1Sol. Prioragentswereabsentaftertoolupdate; rootspawned3new explicitgpt-6.1-sol/xhigh/forknone:music_performance_sol61 (conditionalRyu host/funder),music_next_sol61 (NGcore/DMC/readers/E110geometry),music_review_sol61 (RyuSFX/status/owner/publisheraudit). All3verifiedrunning; rootowns singleMesen/native/delivery. Allmusicfocus.",
     "FF_work": "DELIVERED46a3, allfinal proof/current_source fields above. Checkpoints9cbc46ab/ca905f7d pushed exactsource/private/negativeevidence; successful source d624e0e9, independentb60fb674, qualification2fd6e4bb anddeliveryc50f69ec. e208 nativeextraKirbylag rejected; V2 literaloldbridge andFF-only20Bentry resolvedit. FirstV2 controls6249737d passedall6binarycases butsourceguardfailed during captured-reference fix; preservednegative and reranall6frozen387ae successfully. FF files nowfrozen.",
     "Darkwing_work": "DELIVEREDc3ba, current_source aboveauthoritative. b527sourcec162d163/native4ae71d22 held37lag;0f1av2 improved27, allsource/review/Menu/8nativecontrols passed butnotinstalled. V3provenread+6loan brought20lag. First41ad V3 omittednewdispatch publication andfailednativezeroInit; genuineproductionnegative60e96011 retained, thenjournal correctedandcoldinversefixed beforec3ba. Finalsource011578bc/reviewa7ea7c9a/private66a97cae+8bf0c3a1+controls b07688fd/qualified7d712eb0/actualcd3478a5. AllfrozenDWfilespushed7bf4649d; delivery/docs commitnext.",
-    "Ryu_work": "CONDITIONAL ONLY, noROM/native/grant/retirement. Acceptedparentnowc3ba. Raw10family10includesallactualconsumersinclThomas;exactpure11records34366B (IDs16..21,46,54..57),sharedrecord8SMBStar stays. Constructorprototypefb17d110/dc6f1729 andactualtagcomponenta0ba35c2 assembledbutUNQUALIFIED: fixJRyTrackstotrackminus1; STAR7 ASnull mustpreserveactualsharedSMBStar record8, notsilence; MenuSFX Reserved10+temporaryOper1 mustneverInit/Play orreadretiredscore. AgentreviewownsactualAv/RemainingAudio/Finish status/E protocol. Proposedraw53/54+C55tagB7; exactunchangedretained13/15relocations,full1024Bsource slot; overlayonlyclosed769B E110F980..<FC81 (preserveFC81..<FD80). E145 staysliteralbyFDFFentry+2 withcallerA=B7; colocatedCC13 14loan. No otherEbytes/grantyet. Ryuoriginal563c5de0/3837eb2f, fasta3feeb74/78b8fcef, realmixd71fc7a0/040aac4a (2946B,9735prefixpeak). DMCv1fc74c8e2/e439b553INVALIDATEDbynegative-durationgrammar e94cc54a; correctedV20600f849/680b8f84 closesall65songs17751states/current10 3243states, same3configs257/513B769union,12288physicalstatuscases. CPUreader712f918b/b61a6777 envelope; geometry9e202df7/991ccb6f onFFmustrebaseacceptedDW. No4015fabricatedzero; nativeobserversemanticLDAresultatRyApu852A+3 plusDMCbytehashes needed. Source/fast proofs bind some buildreceipts: preserveexactboundinputs orrestoreonDemandfromcompactDocs; doNOTextracttrees.",
-    "Ryu_STAR_correction": "Currentrecord8 decoded1500FEFF is4015zero+stop, NOT aprovenmusicalSMBtheme. RootearlierlabelSMBStarwasunverified; ignorethatlabelinolderRyu_work. Helpercurrentc3ba actualrole7table1/0=>record8; Eventindex6=>57hurry. Realpowerup-collision StarTimer35/AreaQueue40+fullbankqualifiedSoundEngine ancestry isbeingtested beforechoosing hostnullpolicy. Preserveevidence, doNOTinventfallback or claimcurrentfixturewithtimer0provesnaturallypoweredbehavior. Prototypefb17notqualified/installed.",
+    "Ryu_work": "The 8266e495 private trial runs against c3ba. Use compose_ff_class_music_1211.parent() to recover that input from 470ba0d6 without a ROM copy. Source checks and 41-row native playback pass, but Ryu went from 0 to 33 and Thomas from 32 to 64 lag frames per 64 updates. No installation or new score allocation yet. Verify retained streams 13/15, status and bank release, Main and IRQ, and improve performance before enabling. Keep 43 other retained streams.",
+    "Ryu_STAR_correction": "Record 8 writes zero to $4015 and stops. The powered Star callback baseline e04c955c and comparison 2f0f2077 show no SMB Star music. This uses a mature Star actor fixture, not a controller-earned pickup.",
     "Ryu_checkpoints": "EightcompactimmutableDocsreceiptsnowcopied+hashverified; originalboundbuildreceiptsstayasrequiredcompilerinputs (~105KB) untilversionedauthority/on-demandrestore. No source trees duplicated. Original3837eb2f,fast78b8fcef,realmixer040aac4a,DMCv2680b8f84,invalidgrammarnegativee94cc54a,E110geometry991ccb6f,CPUreadersb61a6777,legacySFX0da1a0b2. Ryu prototypeFB17 sourceactivelychanging; notcheckpointed asaccepted. Rootcurrentnightlyc3ba unaffected.",
     "source_components": {
       "FinalFantasy": "docs/qa/final-fantasy-music-component-1211.json SHAe6cfc24716efaa0800e8eed899ac4b9534e177a41d2f0047bcd39e32f9364dd7; root verified4 exact source bindings. Frozen component_final_fantasy_music_1211.py fed62091cf265ea23739f07a19d42e3343461410dcf59cdf2d3b0f3a6b23a9fc. Original FF1 ROM2f5d5ff2, original executable loops retained;45056 paired ticks/193458 ordered stores across11 requests plus2550 lifecycle checks.9548B fixture payload,151B fixture state, proposed direct host state101B. Compact prepare_final_fantasy_music_host_1211.py6a80774c reduces payload9474B(core/tables/Init1890B + complete7584B score); docs/qa/final-fantasy-music-host-component-1211.json SHA7f00f984beecc2760044bfccae6696166b8911ccd2ec7a678ef71812605d42f2,4 bindings verified,704 pairs/1452 translated table reads. ProspectiveF4/Rg22 must extend central joint gate after host acceptance. Original null envelope pointer requires virtual source00..1F. No bank/RAM grant or host/native/Downloads claim. All four classes still use Rygar in current75bf.",
@@ -143,7 +161,7 @@
     "V5_delivery": "docs/qa/parodius-music-nightly-delivery-1204.json SHA9835e3f1bbccd7c024c32662725da30092b9931afccaca34d3b77da6f676e8b9. DirectDownloadsreplacement/no backup. Actual3result+script hashes equal private. Pre/post/final patchguards clear; installed/shared exactb060. One earlier actual-path attempt had identical gameplay receipt but CRLF/LF script hash mismatch; it rolled back, retained2b6f7f8c, then corrected to byte writes. No runtime waiver.",
     "next": "This scopedGround1 music update is complete. Continue sharedlag work and remaining placeholder music; SMB3/ChipDale are still unmounted. OtherParodius area/event music retains legacyfallback. Strict compose_shared_parodius_music_v5_1204.inverse recoversb278 in memory before older source tools; never relabel historical execution as current. Storage restored2,931,531,805bytes/19,997buildfiles; sharedqueue2files, idle. No releases, extraROMcopies or captures."
   },
-  "CURRENT_PRIORITY": "Allhelpers+rootMUSICpriority; helpers explicitlygpt-6.1-sol/xhigh. VerifiedDownloads c3ba nowincludesoriginalDarkwing+FF4/SMB3/Kirby/Meta/Chip/Dale/nativeSMB. NextRyuoriginaldriver+raw10funding withcorrectSTAR/MenuSFX/DMC/E protocols; thenTMNT. Inventory36fulldonors+3partialParodius+versiongaps. DW20lag/64Main remains; all8foreignnativecontrolsunchanged. Releasesempty/directnoBackupnightlies/hardcaps. Fullroster/1-1/allpowerup/lag goalACTIVE.",
+  "CURRENT_PRIORITY": "Music for the full roster on MMC5, prioritizing different themes by area. All three helpers use GPT-6.1 Sol xhigh. Root owns Mesen, Downloads and source pushes. Keep releases empty. The 1-1, powerup and lag goal stays active.",
   "JOINT_ROUTES_WORK_1203": {
     "status": "Delivered and fully verified; final native QA8360fcd7",
     "parent_SHA256": "696eef4ed674ed2a5e86d94e5d11b2bc0d84531e3ec1af8dbc18091e78134f43",
@@ -186,15 +204,15 @@
     "storage": "Completed receipts were moved into Docs; generated build copies were removed. Final delivery check:build2,931,531,805bytes/19,997files, below5GB/20,000caps. Shared native queue contains only candidate.nes (exact installed ddfd bytes) and its generated controller. No videos, captures, backups or releases. A new small FF lifetime source study may add one owned receipt."
   },
   "CURRENT_NIGHTLY": {
-    "sha256": "c3baa9a4dca418dd47deede61682484ad99a563925013885f3aa304f12fda260",
-    "parent_sha256": "46a315125147eace96cfe13f43a7e107677d671428ed01b2b0c291a0bcaa6cc8",
+    "sha256": "470ba0d6115bb0a65901cdf27979ecda68fb81e2bc1196ec0aefe0fca5ca756d",
+    "parent_sha256": "c3baa9a4dca418dd47deede61682484ad99a563925013885f3aa304f12fda260",
     "path": "C:/Users/kando/Downloads/SMB-Crossover-Latest-WIP-MMC5.nes",
-    "receipt_path": "docs/qa/darkwing-music-delivery-1211.json",
-    "composer": "tools/audit/compose_darkwing_joint_host_v3_1211.py",
-    "verification": "OriginalDarkwing driver/all12roles; source011578bc/reviewa7ea7c9a/qualified7d712eb0 verifies1910bindings. ActualDownloads opening71calls437intents/state160/AXYP and41UI DW313/2241+FF1252/6172 exactlyprivate script/results. All8foreignnativeAPU+lag unchanged. 512allPbridge/280Maincuts/1934changedIRQcuts; no recursiveNMIclaim. Header/CHR/mapper/RAMsizes unchanged. DW20lag/64Main known. Directreplacement/noBackup/captures/releases; guards clear; nofullcampaign/allpowerup/lag-freeclaim.",
-    "receipt_SHA256": "cd3478a529b22706bc54236785417d4f7f0005528b1130454dd4d44bb26a49e9"
+    "receipt_path": "docs/qa/ff-class-music-delivery-1211.json",
+    "composer": "tools/audit/compose_ff_class_music_1211.py",
+    "verification": "Four FF starts and all 41 Music Test entries replayed from Downloads with matching controller and observation hashes. Source checks cover all 56 class/cue pairs in both gameplay and Audio Test, 24 SFX bits per class, 14 looping themes and 200 resumed interrupt cases. All four openings still have 64 lag frames per 64 updates. No full campaign claim.",
+    "receipt_SHA256": "cc8c33f30fa53aae0796c8b7bdd095b08f7e3dfa026d092c8260345c6414a258"
   },
-  "ACTIVE_NATIVE_QUEUE": "Root singleMesen queueidle after acceptedc3ba actualDownloads delivery33576exit0. Receiptcd3478a5inDocs; installed/sharedexactc3ba,queueonlycandidate.nes/controller.lua. No captures/backups/releases. Ryu fb17sourceonlyUNQUALIFIED/nonnative; awaitsSTAR/MenuSFX/lifecycleproof. Neverterminateotherproject/userMesen;isolatedtestRunner allow_interactive=True authorized. Hardcapsunchanged.",
+  "ACTIVE_NATIVE_QUEUE": "Single shared queue. Controller run 38610 exited successfully. Installed and shared candidate 470ba0d6 verified. Only candidate.nes and controller.lua remain in the queue. No backups, captures, patches or releases.",
   "NEXT_LARGER_SHARED_WORK_1203": {
     "implemented": false,
     "FF_auth_lifetime": "Remaining is turning a concrete read-only writer census into one small source checker/receipt. Expected16-byte key is BE:AF0E:a716000c01ec0e521c7648ffcfc9a9ba. Actual physicalRAM3 header writers are own loader BE:AACD/AAEA/AB1A/AB22/AB32 and invalidatorABD5; BE:BFE8 targets physicalRAM2 and is not a header writer. Ordinary selected22 Guest/Video/nativeaux graphs and IRQ/audio contain no header/key writers under the initialized nonnested source scope. Previous-owner727D==25 retirement/full fallback is outside this proposed scope and keeps full checks.",

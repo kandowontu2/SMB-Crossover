@@ -29,7 +29,7 @@ A native NES adaptation of [Super Mario Bros. Crossover](https://www.smbgames.be
 - **Easy and Hard modes.** Easy enables ordinary stomping for ground characters; Hard uses character-specific contact rules and the migrated Crossover 2.02 equipment systems.
 - **More than a reskin.** Zelda II Link has an upgrade/spell menu, SMB3 Mario has multiple forms and a P meter, and the Gradius/Parodius ships have graphical powerup bars.
 - **Options for testing and play.** Player outlines, level selection, invincibility, mid-air jumps, screen wrapping, a frozen timer and full power.
-- **An audio browser.** Test character-labelled music and sound effects in the expanded MMC5 build. Its 41 entries include all four Final Fantasy classes. Original Darkwing, FF, SMB3, Kirby and Rescue Rangers music updates are documented in the [music report](docs/qa/music-integration-1211.md).
+- **An audio browser.** Test character music and sound effects in the expanded MMC5 build. Its 41 entries include all four Final Fantasy classes. Each class has a different playlist for ground, water, underground, castle, bonus, intro and Star. See the [track list and music report](docs/qa/music-integration-1211.md).
 
 The title opens a separate character-select screen. Use the D-pad to highlight a slot and **Select** to cycle its alternates. The [complete access list](docs/character-select-access.md) gives the row, column and Select presses for all 101 names, with the unfinished prototypes clearly marked.
 

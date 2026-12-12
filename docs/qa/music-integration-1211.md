@@ -1,6 +1,39 @@
 # Original music updates — December 11
 
-The Downloads nightly is **`c3baa9a4`**. Darkwing Duck now uses his original
+## Final Fantasy class playlists
+
+The Downloads nightly is **`470ba0d6`**. Each class has seven different themes.
+Switching classes also changes the music in each of these seven situations.
+Death, game over, stage clear, castle clear and the hurry cue stay shared.
+
+| Area or cue | Fighter | White Mage | Black Mage | Thief |
+| --- | --- | --- | --- | --- |
+| Ground | Overworld | Town | Dwarf Cave | Airship |
+| Water | Ship | Crystal | Sky Palace | Town |
+| Underground | Marsh Cave | Dwarf Cave | Earth Cave | Temple of Fiends |
+| Castle | Castle | Sky Palace | Temple of Fiends revisited | Earth Cave |
+| Bonus | Shop | Airship | Town | Menu |
+| Intro | Crystal | Overworld | Temple of Fiends | Ship |
+| Star | Airship | Ship | Crystal | Overworld |
+
+These are crossover selections from the existing NES score. Track labels follow
+the [FF1 music index](https://github.com/FiendsOfTheElements/FF1Randomizer/blob/master/FF1Lib/Music.cs).
+The [bank 0D disassembly](https://github.com/Entroper/FF1Disassembly/blob/master/Final%20Fantasy%20Disassembly/bank_0D.asm)
+documents the score commands. The [source checks](ff-class-music-source-1211.json)
+follow all three channels of all 14 selected themes through their loop commands,
+exercise 56 gameplay cue requests and 56 Audio Test selections, and check
+200 interruptions of the new selector. The selector runs only when a track starts.
+It takes 67 new bytes in the existing FF bank and redirects two address bytes.
+
+[Private Mesen runs](ff-class-music-native-1211.json) and
+[replays from Downloads](ff-class-music-delivery-1211.json) matched across
+four cold starts and all 41 Music Test rows. Each FF row ran for 313 audio ticks
+and passed 30 static screen checks. Each class still measured 64 lag frames
+over 64 gameplay updates at the start of 1-1.
+
+## Darkwing Duck and earlier integrations
+
+In `c3baa9a4`, Darkwing Duck gained his original
 NES music driver and complete score, with all twelve area/event roles mapped.
 His actual Downloads start and the 41-entry Music Test exactly match the
 private candidate. Eight other-character gameplay controls retain their
