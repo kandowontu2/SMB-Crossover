@@ -31,6 +31,26 @@ driver is also delivered, with its actual opening and all 41 Music Test rows
 matching the private build. Ninja Gaiden's replacement and TMNT still await
 their integration/delivery.
 
+## Which areas share their opening?
+
+The [five-area playback check](area-music-variety-1211.json) on `470ba0d6`
+started all 101 menu identities and compared the first 12 audio updates of
+505 area requests. Seventy entries had five distinct sequences of hardware
+pitch writes. These short samples can identify a repeated opening. They
+cannot prove that two whole songs differ. Some drivers also wait for a
+scene change or start with a rest.
+
+| Characters | Matching openings to investigate |
+| --- | --- |
+| Six wrestlers, Pit, GB Pit, Scrooge | All five areas match within each character. Each wrestler has a separate entrance song. |
+| Octopus, TwinBee, Pentarou | All four areas after ground match. |
+| Proto Man | Ground, castle and bonus match. Water and underground match. |
+| Link and Zelda II Link | Ground matches bonus. Underground matches castle. |
+| Mega Man and Samus | Ground matches bonus. |
+| Rogue Dawn | Ground, water, underground and castle match. Check real scene transitions. |
+| Simon, Grant, Sypha and Alucard | No pitched writes during the first 12 updates of water and bonus. |
+| Darkwing Duck and the eight SMB2 and Doki Doki Panic heroes | Water and underground use the same song in each driver. |
+
 ## Original music still missing
 
 Every alternate is named. All identities in a row share the stated current
@@ -39,7 +59,7 @@ route; a source-game name in the target column identifies the replacement work.
 | Identity or same-game alternates | Actual current music | Remaining original music |
 | --- | --- | --- |
 | Octopus, TwinBee, Pentarou | Each hero's original Parodius ground theme; Kid Icarus elsewhere | Water, underground, castle, bonus, intro, Star, death, game over, stage clear, castle clear, hurry. The three delivered ground themes are retained. |
-| Leonardo, Raphael, Michelangelo, Donatello | Rygar | All 12 TMNT roles. Fresh original-driver relocation passes source checks; host mount remains pending. The earlier generic replay failure is retained. |
+| Leonardo, Raphael, Michelangelo, Donatello | Rygar | [Twelve roles](tmnt-music-roles-v2-1211.json) including five distinct areas. The [mixer](tmnt-fast-mixer-1211.json) passed 3,084 comparisons with the supplied score driver. [Sample reads](tmnt-dmc-closure-1211.json) and a [possible sample location](tmnt-e110-overlay-1211.json) are checked. Gameplay integration and timing are pending. |
 | Zelda II Link | Zelda 1 | All 12 Zelda II roles. Exact original NSF and role plan exist. |
 | Grant, Sypha, Alucard | Castlevania 1 | All 12 Castlevania III roles. Exact original NSF and role plan exist. |
 | Getsu Fuma | Rygar | All 12 Getsu Fuma Den roles. |
