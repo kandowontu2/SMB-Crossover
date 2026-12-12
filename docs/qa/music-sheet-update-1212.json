@@ -2,7 +2,7 @@
   "passed": true,
   "nativeSheetURL": "https://docs.google.com/spreadsheets/d/1dKEE3rEYYGUjTpaIuDxaeQJ-k5J70tA2xgQ-UIrenbM/edit#gid=907304454",
   "as_of": "2026-12-12",
-  "installed_ROM_SHA256": "0ccae9e2db61ea462ff40cb7136fb21a31d7d830ce50cf797d3374e3b6f9b144",
+  "installed_ROM_SHA256": "4fa5043c6dc1f613f24be804366ea1db36c6f33a2e3bd2e3521aef92b139ade9",
   "range": "Characters!N7:O108",
   "headers": [
     "Music status",
@@ -10,17 +10,15 @@
   ],
   "characters": 101,
   "counts": {
-    "Completed": 61,
-    "Partial": 6,
-    "Not done": 34
+    "Completed": 62,
+    "Partial": 3,
+    "Not done": 34,
+    "Needs source review": 2
   },
   "partial": [
     "Game Boy Pit",
     "Roll",
-    "Quick Man",
-    "Octopus",
-    "TwinBee",
-    "Pentarou"
+    "Quick Man"
   ],
   "not_done": [
     "Sunny",
@@ -61,13 +59,16 @@
   "definitions": {
     "Completed": "Music implemented for the current crossover roles; no full soundtrack, lag-free gameplay or full audible fidelity claim.",
     "Partial": "Some source-game cues or the character's own version soundtrack remain unimplemented.",
-    "Not done": "Character still borrows another game's soundtrack for all cues."
+    "Not done": "Character still borrows another game's soundtrack for all cues.",
+    "Needs source review": "SMB1 music is implemented, but its match to the original game's soundtrack has not been established."
   },
+  "needs_source_review": ["Supermaaa Mario", "Mini Mario"],
+  "latest_verified_row_changes": ["Supermaaa Mario", "Mini Mario", "Celeste Mario", "Octopus", "TwinBee", "Pentarou"],
   "summary_range": "Characters!N3:O5",
-  "summary_formula": "=COUNTIF(N8:N108,\"Completed\")&\" completed; \"&COUNTIF(N8:N108,\"Partial\")&\" partial; \"&COUNTIF(N8:N108,\"Not done\")&\" not done\"",
+  "summary_formula": "=COUNTIF(N8:N108,\"Completed\")&\" completed / \"&COUNTIF(N8:N108,\"Partial\")&\" partial / \"&COUNTIF(N8:N108,\"Not done\")&\" not done / \"&COUNTIF(N8:N108,\"Needs source review\")&\" need source review\"",
   "verification": {
     "UI_entire_102_row_music_readback_exact": true,
-    "summary_display": "61 completed; 6 partial; 34 not done",
+    "summary_display": "62 completed / 3 partial / 34 not done / 2 need source review",
     "original_A7_M108_readback_unchanged": true,
     "save_state": "Saved to Drive",
     "column_width_pixels": {
