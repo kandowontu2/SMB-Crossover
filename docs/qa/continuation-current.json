@@ -4,6 +4,17 @@
     "ff_menu_on_area_nightly": "docs/qa/ff-playlists-native-1211.json SHA256 4dfba307a777f00b22443120a1b5701f2d54b8814466df6de3966e85336f9b41. Actual Downloads 4dfcce81, 28 controller selections, 313 audio ticks each. All 8,764 original calls matched, 14 distinct pitch sequences. No static screen failures. Single queue restored.",
     "delivered": {
       "path": "C:/Users/kando/Downloads/SMB-Crossover-Latest-WIP-MMC5.nes",
+      "SHA256": "a5679b5b48adc0c550122fae9a4bc7c10521b04b5c3ddbbaab87b068b85e2fa3",
+      "parent_SHA256": "4dfcce816bb09de607ccee8a3fcd542b2ed3beffa769978717c1d5ebb1eb57dd",
+      "qualification": "docs/qa/legacy-area-music-source-1211.json",
+      "qualification_SHA256": "c8c352624913f604431c54e7fa2a1e977ba50460c16d58bca43602051a9d50a7",
+      "delivery": "docs/qa/legacy-area-music-delivery-1212.json",
+      "delivery_SHA256": "4265d131aaf6bab9ab48dbd55248856f8a78de14a3816457329d826fd95e01e7",
+      "verification": "All 30 Audio Test selections for both Links and four Castlevania characters matched the tested candidate in Downloads. The 28 Final Fantasy selections also matched their earlier results, including 14 distinct pitch sequences and 8,764 driver calls. No full campaign claim.",
+      "music": "Link and Zelda II Link share the original Zelda score. Simon, Grant, Sypha and Alucard share the first Castlevania score. Both groups now have five different area themes."
+    },
+    "area_delivery": {
+      "path": "C:/Users/kando/Downloads/SMB-Crossover-Latest-WIP-MMC5.nes",
       "SHA256": "4dfcce816bb09de607ccee8a3fcd542b2ed3beffa769978717c1d5ebb1eb57dd",
       "parent_SHA256": "470ba0d6115bb0a65901cdf27979ecda68fb81e2bc1196ec0aefe0fca5ca756d",
       "qualification": "docs/qa/area-music-source-1211.json",
@@ -36,6 +47,13 @@
       "music": "OriginalDarkwing complete score/driver for12mappedroles, retainingFF4classes,SMB3all5,Kirby/Meta,Chip/Dale,Mini/SMB1Bowser andallotherpreviousroutes."
     },
     "current_source": {
+      "constructor": "tools/audit/compose_legacy_area_music_1211.py",
+      "constructor_SHA256": "7cd0e0c1ad4a8dd2f556941daedb87b9f8a9897054cd2fa51966d76357998358",
+      "selector": "C26:DD15=40, C26:DD17=10 and C28:DD17=36. Apply after the 4dfcce81 water and cave selectors.",
+      "private": "docs/qa/legacy-area-music-native-1211.json",
+      "verification": "All 30 Audio Test selections for both Links and four Castlevania characters matched the tested candidate in Downloads. The 28 Final Fantasy selections also matched their earlier results, including 14 distinct pitch sequences and 8,764 driver calls. No full campaign claim."
+    },
+    "area_source": {
       "constructor": "tools/audit/compose_area_music_1211.py",
       "constructor_SHA256": "9461c97b3fc04cb7fb80020925e514bbd2cac7f75d1e463e200120a07af2a289",
       "selector": "A74:BDEC/BE49 04 to 02 for SMB2 water, A102:BAD3 06 to 09 for Darkwing underground. Rebase over relocated hosts with apply_tables and their JDwTracks symbol.",
@@ -107,11 +125,11 @@
     "capacity": "17,541 exact fragment bytes remain from the 46,591-byte pool after FF (9,542), Darkwing (19,441) and FF class selection (67). Reserving FF banks 47 and 48 in full leaves 10,766 conservative bytes including a largest span of 7,839. No C108 page 8 grant. Stay on MMC5.",
     "ryu_status_progress": "The private A102 and E109/E110 return and late-play correction passed all seven shared world effects on the original 8266 trial. See docs/qa/ryu-return-bank-patch-1211.json. Revalidate on fast C55 before use, with all relevant lifecycle, timing and IRQ checks.",
     "remaining": "36 full donor identities,3partialParodius heroes and version/franchise gaps in docs/qa/character-music-gaps-1211.md. Darkwing/FF are delivered; originalNinjaGaiden replacement forfunding andTMNT stillunmounted. Thomas'sNGdonor mustnotbe countedoriginalKungFu afterraw10replacement.",
-    "team": "UserreconfirmedALLhelpersGPT6.1Sol. Prioragentswereabsentaftertoolupdate; rootspawned3new explicitgpt-6.1-sol/xhigh/forknone:music_performance_sol61 (conditionalRyu host/funder),music_next_sol61 (NGcore/DMC/readers/E110geometry),music_review_sol61 (RyuSFX/status/owner/publisheraudit). All3verifiedrunning; rootowns singleMesen/native/delivery. Allmusicfocus.",
+    "team": "All three music helpers are gpt-6.1-sol xhigh. On December 12 music_ryu_1212 is checking status and effects, music_parodius_1212 is checking the four stage tracks and music_ff_performance_1212 is measuring FF timing. Root owns the single Mesen queue.",
     "FF_work": "DELIVERED46a3, allfinal proof/current_source fields above. Checkpoints9cbc46ab/ca905f7d pushed exactsource/private/negativeevidence; successful source d624e0e9, independentb60fb674, qualification2fd6e4bb anddeliveryc50f69ec. e208 nativeextraKirbylag rejected; V2 literaloldbridge andFF-only20Bentry resolvedit. FirstV2 controls6249737d passedall6binarycases butsourceguardfailed during captured-reference fix; preservednegative and reranall6frozen387ae successfully. FF files nowfrozen.",
     "Darkwing_work": "DELIVEREDc3ba, current_source aboveauthoritative. b527sourcec162d163/native4ae71d22 held37lag;0f1av2 improved27, allsource/review/Menu/8nativecontrols passed butnotinstalled. V3provenread+6loan brought20lag. First41ad V3 omittednewdispatch publication andfailednativezeroInit; genuineproductionnegative60e96011 retained, thenjournal correctedandcoldinversefixed beforec3ba. Finalsource011578bc/reviewa7ea7c9a/private66a97cae+8bf0c3a1+controls b07688fd/qualified7d712eb0/actualcd3478a5. AllfrozenDWfilespushed7bf4649d; delivery/docs commitnext.",
-    "Ryu_work": "Private 8266e495 on c3baa9a4 and 477103fc on 470ba0d6 are held. Recover 470ba0d6 using compose_area_music_1211.parent(), then Classes.inverse for c3baa9a4. Apply the three area bytes after any Ryu replacement with relocated JDwTracks. The 13/15 stream cycles and all 43 retained roots passed. Ryu still costs 32 and Thomas 64 lag frames per 64 updates on the faster prototype, and a world sound effect returned to the wrong bank in the initial trial. Resolve A7/A29 status returns, IRQ/Main safety and performance before delivery.",
-    "area_audit": "docs/qa/area-music-variety-1211.json recorded 101 routes and 505 requests on 470ba0d6. Nine of 31 matching openings now resolved. Some remaining matches have no tone writes in 12 NMIs. See docs/qa/character-music-gaps-1211.md. TMNT mixer and score roles tested separately, still unmounted.",
+    "Ryu_work": "Private 8266e495 and faster 477103fc trials remain uninstalled. Recover 470ba0d6 with Area.inverse(Legacy.parent()), then Classes.inverse for c3baa9a4. Apply both area layers after Ryu, relocating JDwTracks. The 13/15 stream cycles and all 43 retained roots passed. Prior fast trial measured 32 and 64 lag frames per 64 updates for Ryu and Thomas. Validate the revised effect overlay, lifetime, IRQ and performance before delivery.",
+    "area_audit": "docs/qa/area-music-variety-1211.json recorded 101 routes and 505 requests on 470ba0d6. Fifteen of 31 matching openings now have verified distinct selections. The six wrestlers keep their personal entrance themes by request. See docs/qa/character-music-gaps-1211.md. TMNT mixer and score roles tested separately, still unmounted.",
     "Ryu_STAR_correction": "Record 8 writes zero to $4015 and stops. The powered Star callback baseline e04c955c and comparison 2f0f2077 show no SMB Star music. This uses a mature Star actor fixture, not a controller-earned pickup.",
     "Ryu_checkpoints": "EightcompactimmutableDocsreceiptsnowcopied+hashverified; originalboundbuildreceiptsstayasrequiredcompilerinputs (~105KB) untilversionedauthority/on-demandrestore. No source trees duplicated. Original3837eb2f,fast78b8fcef,realmixer040aac4a,DMCv2680b8f84,invalidgrammarnegativee94cc54a,E110geometry991ccb6f,CPUreadersb61a6777,legacySFX0da1a0b2. Ryu prototypeFB17 sourceactivelychanging; notcheckpointed asaccepted. Rootcurrentnightlyc3ba unaffected.",
     "source_components": {
@@ -226,15 +244,15 @@
     "storage": "Completed receipts were moved into Docs; generated build copies were removed. Final delivery check:build2,931,531,805bytes/19,997files, below5GB/20,000caps. Shared native queue contains only candidate.nes (exact installed ddfd bytes) and its generated controller. No videos, captures, backups or releases. A new small FF lifetime source study may add one owned receipt."
   },
   "CURRENT_NIGHTLY": {
-    "sha256": "4dfcce816bb09de607ccee8a3fcd542b2ed3beffa769978717c1d5ebb1eb57dd",
-    "parent_sha256": "470ba0d6115bb0a65901cdf27979ecda68fb81e2bc1196ec0aefe0fca5ca756d",
+    "sha256": "a5679b5b48adc0c550122fae9a4bc7c10521b04b5c3ddbbaab87b068b85e2fa3",
+    "parent_sha256": "4dfcce816bb09de607ccee8a3fcd542b2ed3beffa769978717c1d5ebb1eb57dd",
     "path": "C:/Users/kando/Downloads/SMB-Crossover-Latest-WIP-MMC5.nes",
-    "receipt_path": "docs/qa/area-music-delivery-1211.json",
-    "composer": "tools/audit/compose_area_music_1211.py",
-    "verification": "Eleven controller observations from Downloads matched the candidate. SMB2 Luigi switched to water through the 5-2 pipe with invincibility and played theme 2 for 180 frames. All eight SMB2/Doki 1-1 starts and Darkwing underground Audio Test passed. SMB2 Mario stalls in the 2-2 automatic entrance on both parent and candidate. Direct 2-2 water starts for all eight used a private fixture only.",
-    "receipt_SHA256": "56c5a883ac20513952bf27da50a0f5d18d4fa4e7fc1251c21e02c0b135916b7c"
+    "receipt_path": "docs/qa/legacy-area-music-delivery-1212.json",
+    "composer": "tools/audit/compose_legacy_area_music_1211.py",
+    "verification": "All 30 Audio Test selections for both Links and four Castlevania characters matched the tested candidate in Downloads. The 28 Final Fantasy selections also matched their earlier results, including 14 distinct pitch sequences and 8,764 driver calls. No full campaign claim.",
+    "receipt_SHA256": "4265d131aaf6bab9ab48dbd55248856f8a78de14a3816457329d826fd95e01e7"
   },
-  "ACTIVE_NATIVE_QUEUE": "Root owns one Mesen queue. Delivery 98282 completed. Downloads and shared candidate match 4dfcce81. Guard clear before and after. Queue restored to two files. No captures, backups or releases.",
+  "ACTIVE_NATIVE_QUEUE": "Root owns one Mesen queue. Previous process 2729 interrupted after the 30 selections. Follow-up 3204 exited 0 after checking those receipts and repeating all 28 FF selections. Downloads and shared candidate match a5679b5b. Both guards clear. Queue restored to two files with an idle Lua stub. No backups, captures, patches or releases.",
   "NEXT_LARGER_SHARED_WORK_1203": {
     "implemented": false,
     "FF_auth_lifetime": "Remaining is turning a concrete read-only writer census into one small source checker/receipt. Expected16-byte key is BE:AF0E:a716000c01ec0e521c7648ffcfc9a9ba. Actual physicalRAM3 header writers are own loader BE:AACD/AAEA/AB1A/AB22/AB32 and invalidatorABD5; BE:BFE8 targets physicalRAM2 and is not a header writer. Ordinary selected22 Guest/Video/nativeaux graphs and IRQ/audio contain no header/key writers under the initialized nonnested source scope. Previous-owner727D==25 retirement/full fallback is outside this proposed scope and keeps full checks.",

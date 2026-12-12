@@ -43,12 +43,12 @@ scene change or start with a rest.
 | Characters | Matching openings to investigate |
 | --- | --- |
 | Six wrestlers, Pit, GB Pit, Scrooge | All five areas match within each character. Each wrestler has a separate entrance song. |
-| Octopus, TwinBee, Pentarou | All four areas after ground match. |
+| Octopus, TwinBee, Pentarou | All four areas after ground match. A [source study](parodius-five-area-study-1211.json) identified four candidate themes. |
 | Proto Man | Ground, castle and bonus match. Water and underground match. |
-| Link and Zelda II Link | Ground matches bonus. Underground matches castle. |
+| Link and Zelda II Link | Ground matched bonus and underground matched castle. [Fixed in `a5679b5b`](music-integration-1211.md#link-and-castlevania-area-music). |
 | Mega Man and Samus | Ground matches bonus. |
 | Rogue Dawn | Ground, water, underground and castle match. Check real scene transitions. |
-| Simon, Grant, Sypha and Alucard | No pitched writes during the first 12 updates of water and bonus. |
+| Simon, Grant, Sypha and Alucard | Water and bonus used the same track. [Fixed in `a5679b5b`](music-integration-1211.md#link-and-castlevania-area-music). |
 | Darkwing Duck and the eight SMB2 and Doki Doki Panic heroes | Water and underground matched in the audit. [Fixed in `4dfcce81`](music-integration-1211.md#water-and-underground-music) for all nine. |
 
 The [Pit and GB Pit inventory](pit-area-variety-assessment-1211.json)

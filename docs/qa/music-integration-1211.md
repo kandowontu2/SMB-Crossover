@@ -1,6 +1,6 @@
 # Original music updates — December 11
 
-The current MMC5 nightly in Downloads is **`4dfcce81`**. Reopen the ROM in
+The current MMC5 nightly in Downloads is **`a5679b5b`**. Reopen the ROM in
 Mesen to load the new playlists.
 
 ## Final Fantasy class playlists
@@ -38,12 +38,35 @@ four cold starts and all 41 Music Test rows. Each FF row ran for 313 audio ticks
 and passed 30 static screen checks. Each class still measured 64 lag frames
 over 64 gameplay updates at the start of 1-1.
 
-The [full FF menu check on the current nightly](ff-playlists-native-1211.json)
+The [full FF menu check on `4dfcce81`](ff-playlists-native-1211.json)
 used controller input to play all 28 selections in Mesen. Each ran for
 313 audio ticks with 30 static screen checks. All 8,764 calls matched the
 source music driver. The first 260 ticks produced 14 distinct pitch
-sequences, one per song. This test compares music data and timing rather
-than judging recordings by ear.
+sequences, one per song. The test compares driver state, note data and timing.
+
+## Link and Castlevania area music
+
+Both Links now get the regular dungeon song underground and keep the
+Level 9 song for castles. The sky bonus uses the ending sequence, which
+also plays for the death cue. The original [Zelda music request
+values](https://datacrystal.tcrf.net/wiki/The_Legend_of_Zelda/RAM_map)
+identify the selections. Zelda II Link still shares the first game's score.
+
+Simon, Grant, Sypha and Alucard now get a separate Castlevania track for
+sky bonuses. All four still share the first game's music. This leaves
+Castlevania III music on the [remaining work list](character-music-gaps-1211.md).
+
+The [source test](legacy-area-music-source-1211.json) checked all five
+requests on each of the six characters. It also checked sound effects,
+pause and resume, silence and restart on the affected cues. The
+[Mesen test](legacy-area-music-native-1211.json) covered 30 Audio Test
+selections. Each of the three reassigned songs ran for 3,914 ticks and
+was still playing at the end.
+
+The [December 12 Downloads verification](legacy-area-music-delivery-1212.json)
+matched all 30 Link and Castlevania selections to the candidate. After an
+interruption, the 28 Final Fantasy selections ran again from the same
+installed bytes. All 28 matched the previous nightly.
 
 ## Water and underground music
 
@@ -66,7 +89,7 @@ music switched correctly for all 180 observed underwater frames.
 the tested ROM, including all eight SMB2 and Doki Doki Panic openings.
 
 **Known issue in 2-2.** SMB2 Mario stalls during the automatic pipe entrance
-when starting there from level select. The previous build and this one
+when starting there from level select. Builds `470ba0d6` and `4dfcce81`
 reached the same stalled position. A [separate private test](area-music-native-1211.json)
 started directly in the water room to check the music for all eight heroes.
 Only that test skips the entrance.
