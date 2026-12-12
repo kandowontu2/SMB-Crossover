@@ -1,11 +1,22 @@
 # Original music updates — December 12
 
-The current MMC5 nightly in Downloads is **`07a763da`**. Reopen
+The current MMC5 nightly in Downloads is **`4fa5043c`**. Reopen
 `SMB-Crossover-Latest-WIP-MMC5.nes` in Mesen to load it. The
-[installed replay](ff-transport-delivery-1212.json) checks ten characters
-and all 28 Final Fantasy menu selections. The build remains 2 MiB plus
+[installed replay](parodius-events-delivery-1212.json) checks nine characters
+and all 42 Parodius menu selections. The build remains 2 MiB plus
 the 16-byte header. The [tester download](https://drive.google.com/file/d/1B0E83IyBxbL-jfQm5_-cTYsmdlNlfs19/view)
 uses a stable Google Drive file. Its public bytes match Downloads.
+
+The three Parodius alternates now use original Parodius music for every
+area and event slot. Their source selection, death and game-over tunes
+are verified against the original cartridge. Star uses the Bonus Area
+theme; SMB victory and hurry use documented choices from the same game.
+
+Sunny and Celeste still use fallback music in this nightly. Their original
+players now have passing standalone CPU proofs, including Celeste's MMC5
+pulses. Storage, loading and sound mixing still need integration. The
+live sheet has 62 completed entries, three partial entries, 34 missing
+original soundtracks, and two custom Mario soundtracks needing comparison.
 
 The latest Final Fantasy wrapper saves 385 CPU cycles per music Init or
 Play call. Its 23-byte routine avoids copying fourteen unused scratch
@@ -251,14 +262,15 @@ music when another character previews a shared sound effect.
 
 Octopus, TwinBee and Pentarou each have a personal ground theme and four
 shared Parodius tracks for water, underground, castle and sky bonus rooms.
-Vic Viper keeps his Gradius soundtrack. Intro, Star and event music for
-the three alternates still use the old fallback.
+Vic Viper keeps his Gradius soundtrack. In `4fa5043c`, intro, Star and
+all event slots also use Parodius music. The [current delivery](parodius-events-delivery-1212.json)
+checks 13,146 original driver calls across all 42 menu choices, with stable
+menu pixels. Nine cold gameplay openings matched the private candidate.
 
-In **Options → Audio Test**, press Up ten times from Mario for Pentarou,
-eleven times for TwinBee or twelve for Octopus. Use Left and Right for the
-area, A to play and Start to stop.
+In **Options → Audio Test**, choose the ship, use Left and Right for the
+cue, A to play and Start to stop.
 
-The [installed replay](pa-area-delivery-1212.json) matched the [private
+The earlier [area delivery](pa-area-delivery-1212.json) matched the [private
 build](pa-area-native-1212.json) on all 15 Audio Test selections and 11
 gameplay openings. The private test also covered all 15 room starts and
 pause and resume on the ground. Non-ground rooms used direct entry. The

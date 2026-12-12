@@ -95,8 +95,7 @@ route; a source-game name in the target column identifies the replacement work.
 | Identity or same-game alternates | Actual current music | Remaining original music |
 | --- | --- | --- |
 | Sunny | SMB1 | Super Sunny World's original soundtrack is missing. The earlier claim of intentional SMB sharing was incorrect. |
-| Celeste Mario | SMB1 | Celeste Mario's own soundtrack is missing. The supplied NSF in Downloads is available for porting. |
-| Octopus, TwinBee, Pentarou | Each ship's original ground theme and four more [Parodius area tracks](music-integration-1211.md#parodius-area-music) | Intro, Star, death, game over, stage clear, castle clear and hurry still use fallback music. |
+| Celeste Mario | SMB1 | The actual original MMC5 engine and score banks are verified, and a standalone port passes source comparisons. Host, DPCM residency and storage integration remain. |
 | Zelda II Link | Zelda 1 | All 12 Zelda II roles. Exact original NSF and role plan exist. |
 | Grant, Sypha, Alucard | Castlevania 1 | All 12 Castlevania III roles. Exact original NSF and role plan exist. |
 | Getsu Fuma | Rygar | All 12 Getsu Fuma Den roles. |
@@ -121,8 +120,10 @@ route; a source-game name in the target column identifies the replacement work.
 | Goku | Rygar | All 12 Dragon Power roles. Source action effects do not replace the music route. |
 
 The rows above account for **34 identities** with full donor soundtracks.
-The three Parodius alternates have partial original coverage. We track music
-shared within a franchise separately.
+The three Parodius alternates now have original music in every role. Pit's
+Game Boy alternate, Roll and Quick Man remain partial. Mini Mario and
+Supermaaa Mario need original soundtrack comparison; implemented SMB1 music
+alone does not establish that those source games share it.
 
 ## Original source families already mounted
 
@@ -132,6 +133,7 @@ mapping often deliberately reuses a source tune for more than one SMB context.
 
 | Identity or same-game alternates | Current music authority | Coverage and remaining work |
 | --- | --- | --- |
+| Octopus, TwinBee, Pentarou | Original Parodius native player and score | All 14 Audio Test choices per ship and nine cold starts passed from Downloads in `4fa5043c`. Selection, death and game-over IDs came from the source game; Star and SMB-specific victory/hurry roles are documented adaptations. See [delivery](parodius-events-delivery-1212.json). |
 | Leonardo, Raphael, Michelangelo, Donatello | NES TMNT driver and 12 themes | [20 room starts](tmnt-rooms-1212.json) and [56 Audio Test choices](tmnt-playlist-1212.json) passed. Each turtle incurred one extra lag frame in 64 opening updates. |
 | Mario, Luigi, Toad, Peach, Supermaaa Mario, Kamikaze Mario, Mario the Tank, Mega Giant Mario | Native SMB1 area/event driver | Native SMB music for the current roles. The other custom Mario variants require individual source-music review. |
 | Mini Mario, SMB1 Bowser | Native SMB1 area/event/SFX driver, mounted in `75bf7fbc` | All 12 current music roles and all 24 single SFX queue bits passed source oracle checks; four actual Downloads openings matched private results, including SMB3 Bowser and Rogue controls. Source qualification includes 624 IRQ vectors. No complete campaign/full-tune waveform claim. See [qualification](mario-music-qualified-1211.json); delivery receipt SHA `19badda35de9db965d1abbc23d36df5d58423c5acd14da929ad046ed19590719`. |
