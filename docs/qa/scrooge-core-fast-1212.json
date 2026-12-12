@@ -1,0 +1,150 @@
+{
+  "passed": true,
+  "source_only": true,
+  "ROM_files": 0,
+  "Mesen": false,
+  "installed": false,
+  "parent_SHA256": "87fc96a965f63c8fa6df511476916fa3cf354eb1c9970e527a1c2d2401cd7bf0",
+  "candidate_SHA256": "fea5fdd8ef33c03c50d0ddc17308f8005bd58ec3945c78688ed479b84b0d3feb",
+  "bindings": {
+    "tools\\audit\\check_scrooge_core_fast_1212.py": "e4c86967e83f7388ce735f25200d90b957a3ae124165a9e14da86649f753da1c",
+    "tools\\audit\\compose_scrooge_fast_1212.py": "9c3a6bf6bf1952c591d825d3c1fb3d7e9d734758d9099ae3fb8b1cc66fb3f40b",
+    "tools\\audit\\compose_scrooge_area_1212.py": "66d705332bf08f69f9fcaa799f5b66a8165a92730e68c7badc4057bd1f689bb2",
+    "tools\\audit\\compose_scrooge_host_1212.py": "e4138df22387620dd04a4dfd673b52b4f026c6823a612d17c6b19b92413cc1a1",
+    "tools\\audit\\compose_scrooge_dw_1212.py": "3df47dac11dadcf6cffa1bdc3ae6839157f9a4dab9c6d2395a5c583c1cd99f7d",
+    "tools\\audit\\optimize_scrooge_zp_1212.py": "e6e6fad3f6806a3b8e5f346e9ca2912d84ba5de5104b7eb0379642d1ebafc4c5",
+    "tools\\audit\\compose_scrooge_core_fast_1212.py": "eeb5792ad788fecc1e3edfcf4fb48418596157c93c39ad6bab12086f1feb6705",
+    "tools\\audit\\compose_scrooge_core_1212.py": "4232e066ba393d7462ab1136dd91c6ba7fa8839b1daea734236117a0f79a1e33",
+    "tools\\audit\\check_scrooge_core_1212.py": "5d4125b7930502e2310999a476affc6398314cbdcaa50f0d048c6a72f3b10d85",
+    "tools\\audit\\study_scrooge_native_1212.py": "67879832f11031a7e8470b0a7b1ca62e7cc68bce6b06f10e6441049dd348c488"
+  },
+  "core_bank": 49,
+  "core_CPU": [
+    49220,
+    51468
+  ],
+  "core_bytes": 2248,
+  "score_bytes": 4104,
+  "public_PC": [
+    51095,
+    51140
+  ],
+  "observer_points": [
+    {
+      "bank": 49,
+      "PC": 50901,
+      "register": 16385,
+      "opcode": 141,
+      "meaning": "One original native STA; A is the native register value"
+    },
+    {
+      "bank": 49,
+      "PC": 50910,
+      "register": 16389,
+      "opcode": 141,
+      "meaning": "One original native STA; A is the native register value"
+    },
+    {
+      "bank": 49,
+      "PC": 49484,
+      "register": 16405,
+      "opcode": 141,
+      "meaning": "One original native STA; A is the native register value"
+    }
+  ],
+  "loan_ZP": [
+    220,
+    226
+  ],
+  "source_projection_swaps": [
+    [
+      224,
+      226
+    ],
+    [
+      228,
+      230
+    ]
+  ],
+  "working_pointer_high_bias": 113,
+  "caller_ZP_bytes_verified": 256,
+  "source_play_calls": 56120,
+  "pause_noop_calls": 657,
+  "masked_noise_calls": 531,
+  "non_noise_mask_bits_cases": 522,
+  "profiles": [
+    {
+      "request": 0,
+      "play_calls": 4626,
+      "mean_cycles": 3495.161262429745,
+      "peak_cycles": 14025,
+      "source_mean_cycles": 2210.644617380026,
+      "prior_core_mean_cycles": 4539.9835711197575,
+      "init_cycles": 5473,
+      "minimum_sp": 194,
+      "all_source_RAM_intents_hardware_and_guest_shadows_exact": true,
+      "caller_256_bytes_AXYP_live_stack_and_A_C_E_exact": true,
+      "mean_cycles_saved": 1044.8223086900125
+    },
+    {
+      "request": 1,
+      "play_calls": 6457,
+      "mean_cycles": 3449.312219296887,
+      "peak_cycles": 13732,
+      "source_mean_cycles": 2199.527489546229,
+      "prior_core_mean_cycles": 4494.161065510299,
+      "init_cycles": 5462,
+      "minimum_sp": 194,
+      "all_source_RAM_intents_hardware_and_guest_shadows_exact": true,
+      "caller_256_bytes_AXYP_live_stack_and_A_C_E_exact": true,
+      "mean_cycles_saved": 1044.8488462134114
+    },
+    {
+      "request": 2,
+      "play_calls": 5404,
+      "mean_cycles": 3303.2853441894895,
+      "peak_cycles": 8509,
+      "source_mean_cycles": 2151.1763508512213,
+      "prior_core_mean_cycles": 4350.831606217616,
+      "init_cycles": 5462,
+      "minimum_sp": 194,
+      "all_source_RAM_intents_hardware_and_guest_shadows_exact": true,
+      "caller_256_bytes_AXYP_live_stack_and_A_C_E_exact": true,
+      "mean_cycles_saved": 1047.5462620281269
+    },
+    {
+      "request": 3,
+      "play_calls": 4242,
+      "mean_cycles": 3541.840405469118,
+      "peak_cycles": 11173,
+      "source_mean_cycles": 2243.954266855257,
+      "prior_core_mean_cycles": 4585.940122583687,
+      "init_cycles": 5462,
+      "minimum_sp": 194,
+      "all_source_RAM_intents_hardware_and_guest_shadows_exact": true,
+      "caller_256_bytes_AXYP_live_stack_and_A_C_E_exact": true,
+      "mean_cycles_saved": 1044.099717114569
+    },
+    {
+      "request": 4,
+      "play_calls": 35391,
+      "mean_cycles": 3695.2476053233872,
+      "peak_cycles": 12981,
+      "source_mean_cycles": 2298.0040405752875,
+      "prior_core_mean_cycles": 4740.605690712328,
+      "init_cycles": 5462,
+      "minimum_sp": 194,
+      "all_source_RAM_intents_hardware_and_guest_shadows_exact": true,
+      "caller_256_bytes_AXYP_live_stack_and_A_C_E_exact": true,
+      "mean_cycles_saved": 1045.3580853889412
+    }
+  ],
+  "all_native_dirty_last_enable_shadows_checked": true,
+  "hardware_state_assumptions": false,
+  "inverse_exact": true,
+  "prior_core_receipt_SHA256": "2019bc12f87151e6fb04d650971af883689aa90ca1a9a3f6980db7b797c397dc",
+  "remaining_scope": [
+    "Integrated IRQ cuts and host control proofs are separate",
+    "Root owns native Mesen/lag/delivery"
+  ]
+}

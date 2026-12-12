@@ -1,20 +1,22 @@
 # Original music updates — December 12
 
-The current MMC5 nightly in Downloads is **`87fc96a9`**. Reopen the ROM in
-Mesen to load the new playlists.
+The current MMC5 nightly in Downloads is **`fea5fdd8`**. Reopen the ROM in
+Mesen to load the new playlists. [Scrooge](#scrooge-mcduck) now gets five
+different area songs.
 
-The [installed replay](pit-delivery-1212.json) verified all 28 Final Fantasy
-selections, all 15 Parodius area selections and all ten Pit area selections.
-The 13 gameplay openings matched the private build. An initial installer
-check rolled back the update because a song took one fewer CPU cycle at
-peak. The repeat check compares the audio, timing of notes and display
-exactly, and records CPU cost separately. All 53 selections stayed within
-the frame budget in Audio Test.
+The [installed replay](scrooge-delivery-1212.json) verified **60 selections**.
+That includes all 28 Final Fantasy cues, 15 Parodius area cues, ten Pit
+area cues and seven Scrooge cues. All 14 gameplay openings matched the
+private build. The first installation rolled back when the Pit test watched
+the previous address of the playback return. The corrected test reads
+that address from the assembled host and passed with the same ROM.
 
 ## Final Fantasy class playlists
 
 Each class has seven different themes, introduced in `470ba0d6`.
 Switching classes also changes the music in each of these seven situations.
+The four playlists draw on 14 songs. For example, Town plays on the ground
+for White Mage, in bonus rooms for Black Mage and underwater for Thief.
 Death, game over, stage clear, castle clear and the hurry cue stay shared.
 
 **Try it in Options → Audio Test.** From Mario, press Up twice for Thief,
@@ -65,11 +67,12 @@ inherits time and a vine entrance. A direct cold start left Fighter cycling
 through entry and death, so the test used 1-1's timer and entrance bits for
 all four sky visits. It did not test the climb into the room.
 
-The [December 12 nightly replay](pa-area-delivery-1212.json) checked all 28
+The [current nightly replay](scrooge-delivery-1212.json) checked all 28
 selections from the installed file. All 8,764 calls matched the original
 driver, with 14 distinct melodies across the four playlists. The [room
-comparison](pa-ff-rooms-1212.json) also matched all 20 openings against
-`adb520b5`, using the same direct room setup described above.
+comparison](scrooge-native-1212.json) matched all 20 openings against
+[`87fc96a9`](scrooge-ff-base-1212.json) using the direct room setup above.
+All four classes still measured 64 lag frames in 64 game updates.
 
 ### Where Final Fantasy spends its time
 
@@ -134,6 +137,49 @@ comparison inside the loop. The result matched across 68,096 inputs and
 [330 interrupt tests](rogue-next-qualified-1212.json). The [final Downloads
 replay](rogue-next-delivery-1212.json) verified the same eight openings and
 all 28 Final Fantasy selections again.
+
+## Scrooge McDuck
+
+In **Options → Audio Test**, move down 15 rows from Mario to SCROOGE.
+Use Left or Right for the cue, A to play and Start to stop.
+
+| Where you hear it | DuckTales song |
+| --- | --- |
+| Ground and intro | The Amazon |
+| Water | The Himalayas |
+| Underground | African Mines |
+| Castle | Transylvania |
+| Bonus room and Star | The Moon |
+
+Scrooge used to play the same recording in all five areas. The MMC5
+version now plays the original score. Shared event music and Darkwing
+Duck's separate soundtrack stay in place.
+
+The [room checks](scrooge-native-1212.json) matched all 255 driver calls
+and 1,812 ordered sound writes. Ground included a real pause and resume.
+Other scenes used direct room starts, with the normal 1-1 entrance and
+timer for the sky room. These checks cover openings, not full levels.
+
+The [faster player](scrooge-core-fast-1212.json) saved about 1,045 CPU cycles
+per update by moving frequently saved variables out of zero page and
+writing three fixed register values directly. All 56,120 source updates
+matched, including the checks with sound effects using the noise channel.
+The [interrupt test](scrooge-irq-1212.json) also checked that play resumed
+with the same state after 2,662 interrupts.
+
+| Mesen test | First music build | Optimized music build |
+| --- | ---: | ---: |
+| Empty 1-1 start, 64 game updates | 11 | 4 |
+| Ground with pause, 32 updates | 8 | 3 |
+| Water, 32 updates | 2 | 1 |
+| Underground, 32 updates | 19 | 17 |
+| Castle, 32 updates | 0 | 0 |
+| Sky, 32 updates | 16 | 4 |
+
+These counts are lag frames. The [previous nightly](scrooge-opening-base-1212.json)
+measured zero for Scrooge's empty 1-1 start using the old recording.
+The new player still has a cost, especially underground. The matching
+Darkwing opening dropped from 19 to 16. The other 12 measured starts held steady.
 
 ## Pit and GB Pit
 

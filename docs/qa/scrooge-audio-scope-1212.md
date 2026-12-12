@@ -1,6 +1,29 @@
-# Scrooge music follow-up, December 12
+# Scrooge music on MMC5, December 12
 
-Scrooge still plays Amazon. Five DuckTales songs now work in isolation.
+The [five-song build](scrooge-native-1212.json) fits in the existing
+2 MiB ROM. See the [track list and timing results](music-integration-1211.md#scrooge-mcduck).
+
+* The [registry check](scrooge-host-1212.json) retired two Amazon recordings
+  and redirected all 14 Scrooge selectors. The 52 other streams remain intact.
+* The [Darkwing check](scrooge-dw-1212.json) moved 88 bytes of dispatch
+  tables with four short readers to bank 51. A traversal of the score commands
+  verified that the original data readers stay outside the reused span. This
+  was necessary because one track did not repeat its entire internal state
+  within 65,536 updates. The check includes both outcomes of repeat commands.
+* The player uses 2,248 bytes at bank 49, `$C044` through `$C90B`. The
+  first 68 bytes still serve the interrupt handler. The [score](scrooge-core-fast-1212.json)
+  uses 4,104 bytes, including 192 in bank 42 and 320 in bank 103 from the
+  [retired helpers](scrooge-space-1212.json).
+* The [remaining allocation](scrooge-pool-1212.json) contains **393 bytes**
+  across several gaps. The largest is **62 bytes**. This only counts the
+  verified score and player allocation. Other banks may have unused space.
+
+The following estimates describe earlier steps. Use the final allocation
+above for subsequent work.
+
+## Initial candidate after the Pit update
+
+Scrooge played Amazon. Five DuckTales songs worked in isolation.
 Their player and score need **2,173 more bytes** than the space available
 after the Pit update, even if all 1,819 bytes of Amazon can be reused.
 

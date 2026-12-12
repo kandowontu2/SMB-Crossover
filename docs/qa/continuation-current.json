@@ -1,18 +1,30 @@
 {
   "MUSIC_PRIORITY_1211": {
-    "ff_area_gameplay_1212": "docs/qa/ff-room-replay-1212.json on adb520b5 matched all 20 room choices on f1574e42, including 2,333 original calls. Four normal ground starts from Downloads, 16 private direct room starts using the 1-1 entrance/timer bits for sky. No vine traversal claim.",
+    "ff_area_gameplay_1212": "On fea5fdd8 all 20 FF room starts match the 87fc96a9 control in docs/qa/scrooge-ff-base-1212.json, including 2,333 source calls and 10,775 sound register commands. All four FF classes still logged 64 lag NMIs over 64 Main updates.",
     "private_followup_1212": {
       "Rogue_Dawn": "The sky scheduler and A62 and C97 optimizations are installed in adb520b5. Compare rogue-long-music-1212.json with rogue-next-native-1212.json for remaining night cost.",
       "Ryu": "Private 71a8800c on a5679b5b still costs 32 additional lag NMIs per 64 Main updates for both Ryu and Thomas despite faster API calls. Hold it. See docs/qa/ryu-cycles-native-1212.json.",
       "queue": "Root owns one Mesen queue. The combined private test and Downloads delivery finished successfully. The shared candidate matches the installed ROM and the controller is idle. No backups, captures, patches or releases.",
       "Parodius": "Delivered in ae2ea6ef. Seven active requests for the five areas. Intro, Star and events remain on fallback. Release on an injected variant change requires a new area request. Work on underground lag. See docs/qa/pa-area-native-1212.json.",
-      "Ryu_input": "On 87fc96a9 use compose_pit_fast_1212.parent() to recover ae2ea6ef, then compose_parodius_area_1212.inverse() to recover adb520b5. Next apply the earlier inverses.",
+      "Ryu_input": "Use compose_scrooge_fast_1212.parent() for 87fc96a9, then compose_pit_fast_1212.inverse(raw) for ae2ea6ef and compose_parodius_area_1212.inverse(raw) for adb520b5. Follow the earlier inverses.",
       "Pit": "Installed 87fc96a9. C46 $C225..$C2FA and $D500..$DEED are occupied. See pit-music-core-1212.json, pit-host-menu-1212.json, pit-shared-1212.json and pit-delivery-1212.json. The earlier f75 trial was superseded by a faster owner check. Browser navigation up from Mario now reaches GB Pit first.",
-      "Scrooge": "Five-song player passed standalone comparisons only. The C46 placement overlaps Pit and must never be applied. See docs/qa/scrooge-audio-scope-1212.md and scrooge-native-music-1212.json. Reprove Darkwing lower49 reads and inline vector relocation before considering $C044..$C915. Preserve IRQ mirror, lookup tables and live A42 record 60. The current deficit is 2,173 bytes."
+      "Scrooge": "Delivered fea5fdd8. Five room themes passed. Scrooge opening measured 4 lag NMIs per 64 updates with the faster player, compared with 11 in the initial candidate and zero with the previous Amazon capture. Underground measured 17 per 32. See docs/qa/scrooge-native-1212.json.",
+      "WWF": "Six wrestler entrance tracks are distinct. See docs/qa/wrestler-music-audit-1212.json. This nightly retains the wrestler's own theme in all areas."
     },
     "priority": "Continue remaining original character music on MMC5. The full roster, 1-1/all-powerup and lag goal stays active; do not mark it complete.",
     "ff_menu_on_area_nightly": "docs/qa/ff-playlists-native-1211.json SHA256 4dfba307a777f00b22443120a1b5701f2d54b8814466df6de3966e85336f9b41. Actual Downloads 4dfcce81, 28 controller selections, 313 audio ticks each. All 8,764 original calls matched, 14 distinct pitch sequences. No static screen failures. Single queue restored.",
     "delivered": {
+      "path": "C:/Users/kando/Downloads/SMB-Crossover-Latest-WIP-MMC5.nes",
+      "SHA256": "fea5fdd8ef33c03c50d0ddc17308f8005bd58ec3945c78688ed479b84b0d3feb",
+      "parent_SHA256": "87fc96a965f63c8fa6df511476916fa3cf354eb1c9970e527a1c2d2401cd7bf0",
+      "qualification": "docs/qa/scrooge-native-1212.json",
+      "qualification_SHA256": "aef235a7d7aa6bb7103d9fe3024f75507db2b529b3bba353509e7f87c6af538e",
+      "delivery": "docs/qa/scrooge-delivery-1212.json",
+      "delivery_SHA256": "9076750b556a2e1951eef31d1c742c439539589ea897c3c725cd566c3458aa6e",
+      "verification": "14 Mesen openings matched the tested ROM. Controller input from Downloads verified 28 FF, 15 Parodius, 10 Pit and 7 Scrooge selections. Private tests covered all 42 menu rows, five Scrooge and 20 FF room starts. Non-ground starts used direct room selection. Sky used the 1-1 start and timer. No full traversal claim.",
+      "music": "Scrooge now has five DuckTales area songs. Intro repeats The Amazon and Star repeats The Moon. Four FF classes have different songs in all seven corresponding slots, with 14 distinct songs across the four playlists. Same 2 MiB MMC5 cartridge."
+    },
+    "pit_delivery_1212": {
       "path": "C:/Users/kando/Downloads/SMB-Crossover-Latest-WIP-MMC5.nes",
       "SHA256": "87fc96a965f63c8fa6df511476916fa3cf354eb1c9970e527a1c2d2401cd7bf0",
       "parent_SHA256": "ae2ea6efc0c16b97369514181617d1831032936bd464e181a990200eb319687f",
@@ -112,6 +124,13 @@
       "music": "OriginalDarkwing complete score/driver for12mappedroles, retainingFF4classes,SMB3all5,Kirby/Meta,Chip/Dale,Mini/SMB1Bowser andallotherpreviousroutes."
     },
     "current_source": {
+      "constructor": "tools/audit/compose_scrooge_fast_1212.py",
+      "constructor_SHA256": "9c3a6bf6bf1952c591d825d3c1fb3d7e9d734758d9099ae3fb8b1cc66fb3f40b",
+      "selector": "Raw family 12 with DarkwingVariant zero uses the bank 49 DuckTales player for areas, intro and Star. Events fall back to the shared route. Refer to docs/qa/music-integration-1211.md.",
+      "private": "docs/qa/scrooge-native-1212.json",
+      "verification": "14 Mesen openings matched the tested ROM. Controller input from Downloads verified 28 FF, 15 Parodius, 10 Pit and 7 Scrooge selections. Private tests covered all 42 menu rows, five Scrooge and 20 FF room starts. Non-ground starts used direct room selection. Sky used the 1-1 start and timer. No full traversal claim."
+    },
+    "parodius_source_1212": {
       "constructor": "tools/audit/compose_parodius_area_1212.py",
       "constructor_SHA256": "560c6020fccae34538e36d0146023d93e7d9c7ce4aa2a02d27d6e53422abfcae",
       "selector": "The five area requests use the compact Parodius player for raw 18 variants 1 through 3. Other cues use the existing fallback. Use compose_parodius_area_1212.parent() to recover adb520b5 in memory. See docs/qa/music-integration-1211.md.",
@@ -215,7 +234,8 @@
       },
       "limitation": "Original music adds CPU cost; do not claim lag-free. Mini remains0 in unchanged foreign controls."
     },
-    "capacity": "The Parodius update leaves 5,101 bytes in the conservative music pool. Largest contiguous gap is 2,816 bytes in bank 46 at $B500. Do not double count the same pool across Pit, DuckTales and future work. See docs/qa/scrooge-audio-scope-1212.md.",
+    "capacity": "The approved Scrooge player and score allocation has 393 bytes left across 25 gaps. The largest is 62 bytes. This is a local allocation only. See docs/qa/scrooge-pool-1212.json before reusing anything.",
+    "pre_scrooge_capacity_1212": "The Parodius update leaves 5,101 bytes in the conservative music pool. Largest contiguous gap is 2,816 bytes in bank 46 at $B500. Do not double count the same pool across Pit, DuckTales and future work. See docs/qa/scrooge-audio-scope-1212.md.",
     "before_Parodius_capacity": "17,541 exact fragment bytes remain from the 46,591-byte pool after FF (9,542), Darkwing (19,441) and FF class selection (67). Reserving FF banks 47 and 48 in full leaves 10,766 conservative bytes including a largest span of 7,839. No C108 page 8 grant. Stay on MMC5.",
     "ryu_status_progress": "The private A102 and E109/E110 return and late-play correction passed all seven shared world effects on the original 8266 trial. See docs/qa/ryu-return-bank-patch-1211.json. Revalidate on fast C55 before use, with all relevant lifecycle, timing and IRQ checks.",
     "remaining": "36 full donor identities,3partialParodius heroes and version/franchise gaps in docs/qa/character-music-gaps-1211.md. Darkwing/FF are delivered; originalNinjaGaiden replacement forfunding andTMNT stillunmounted. Thomas'sNGdonor mustnotbe countedoriginalKungFu afterraw10replacement.",
@@ -339,13 +359,13 @@
     "storage": "Completed receipts were moved into Docs; generated build copies were removed. Final delivery check:build2,931,531,805bytes/19,997files, below5GB/20,000caps. Shared native queue contains only candidate.nes (exact installed ddfd bytes) and its generated controller. No videos, captures, backups or releases. A new small FF lifetime source study may add one owned receipt."
   },
   "CURRENT_NIGHTLY": {
-    "sha256": "87fc96a965f63c8fa6df511476916fa3cf354eb1c9970e527a1c2d2401cd7bf0",
-    "parent_sha256": "ae2ea6efc0c16b97369514181617d1831032936bd464e181a990200eb319687f",
+    "sha256": "fea5fdd8ef33c03c50d0ddc17308f8005bd58ec3945c78688ed479b84b0d3feb",
+    "parent_sha256": "87fc96a965f63c8fa6df511476916fa3cf354eb1c9970e527a1c2d2401cd7bf0",
     "path": "C:/Users/kando/Downloads/SMB-Crossover-Latest-WIP-MMC5.nes",
-    "receipt_path": "docs/qa/pit-delivery-1212.json",
-    "composer": "tools/audit/compose_pit_fast_1212.py",
-    "verification": "All 13 controller openings matched the tested image. Downloads replayed 28 Final Fantasy, 15 Parodius and 10 Pit selections with 14, 7 and 7 distinct melodies respectively. Private checks covered all 42 menu rows and ten direct room starts for both Pit variants. Sky used the 1-1 start and timer. No full traversal claim.",
-    "receipt_SHA256": "3f102997ac6c62c4892d704da154c6fa9d8691c0a6c84c9a32a44b395ecc6666"
+    "receipt_path": "docs/qa/scrooge-delivery-1212.json",
+    "composer": "tools/audit/compose_scrooge_fast_1212.py",
+    "verification": "14 Mesen openings matched the tested ROM. Controller input from Downloads verified 28 FF, 15 Parodius, 10 Pit and 7 Scrooge selections. Private tests covered all 42 menu rows, five Scrooge and 20 FF room starts. Non-ground starts used direct room selection. Sky used the 1-1 start and timer. No full traversal claim.",
+    "receipt_SHA256": "9076750b556a2e1951eef31d1c742c439539589ea897c3c725cd566c3458aa6e"
   },
   "ACTIVE_NATIVE_QUEUE": "Root owns one Mesen queue. The combined private test and Downloads delivery finished successfully. The shared candidate matches the installed ROM and the controller is idle. No backups, captures, patches or releases.",
   "NEXT_LARGER_SHARED_WORK_1203": {

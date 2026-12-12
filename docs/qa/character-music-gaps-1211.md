@@ -16,12 +16,12 @@ The nightly subsequently advanced to Chip/Dale delivery
 their original soundtrack is now mounted. Mini Mario and SMB1 Bowser then gained
 native SMB music in the delivered nightly
 `75bf7fbc2786326bdb2a944aab3945360503dae6e470d57bdd6a7aa4eb583632`.
-The Final Fantasy class update was `470ba0d6`. The latest MMC5 build is
-`87fc96a965f63c8fa6df511476916fa3cf354eb1c9970e527a1c2d2401cd7bf0`.
+The Final Fantasy class update was `470ba0d6`. The Scrooge build is
+`fea5fdd8ef33c03c50d0ddc17308f8005bd58ec3945c78688ed479b84b0d3feb`.
 All four Final Fantasy classes have [individual area playlists](music-integration-1211.md).
-The 14 looping themes cover seven different cues per class. The actual
-[Downloads replay](ff-class-music-delivery-1211.json) covers all four starts
-and all 41 Music Test entries.
+The 14 looping themes cover seven different cues per class. The
+[Scrooge build](scrooge-native-1212.json) kept the same 20 Final Fantasy
+room openings and played the first cue on all 42 Audio Test rows.
 All five SMB3 identities have their original soundtrack, and Kirby/Meta Knight
 use the original executable driver with its DMC samples. The actual Downloads
 seven-character and 37-hero Music Test replays match their private results.
@@ -43,7 +43,8 @@ scene change or start with a rest.
 
 | Characters | Matching openings to investigate |
 | --- | --- |
-| Six wrestlers, Scrooge | All five areas match within each character. Each wrestler has a separate entrance song. |
+| Six wrestlers | Each wrestler still uses one entrance song across the five areas. The [six-theme audit](wrestler-music-audit-1212.json) describes the options for rotating them. |
+| Scrooge McDuck | [Five original DuckTales themes](music-integration-1211.md#scrooge-mcduck) in `fea5fdd8`. |
 | Pit and GB Pit | [Five different songs each](music-integration-1211.md#pit-and-gb-pit) in `87fc96a9`. The two variants use different songs for every matching area. |
 | Proto Man | [Five tracks after the whistle](music-integration-1211.md#mega-man-proto-man-and-samus) in `f1574e42`. |
 | Link and Zelda II Link | Ground matched bonus and underground matched castle. [Fixed in `a5679b5b`](music-integration-1211.md#link-and-castlevania-area-music). |
@@ -53,17 +54,16 @@ scene change or start with a rest.
 | Darkwing Duck and the eight SMB2 and Doki Doki Panic heroes | Water and underground matched in the audit. [Fixed in `4dfcce81`](music-integration-1211.md#water-and-underground-music) for all nine. |
 | Octopus, TwinBee and Pentarou | [Five Parodius area themes each](music-integration-1211.md#parodius-area-music) in `ae2ea6ef`. |
 
-Twenty-four of the 31 flagged identities now have five verified area selections.
-The six wrestlers intentionally keep their entrance music. Scrooge still
-needs more area themes.
+Twenty-five of the 31 flagged identities now have five verified area selections.
+The six wrestlers still use their own entrance music.
 
 The [Pit and GB Pit inventory](pit-area-variety-assessment-1211.json)
 originally found one area theme. Its intro and loop occupy 1,146 compressed
 bytes and still have other users. The [source loop measurements](pit-music-profile-1212.json)
 identified eight repeating cues and two pieces that end in silence.
 The [new player](pit-music-core-1212.json) uses seven of the loops.
-The [Scrooge study](scrooge-audio-scope-1212.md) describes the remaining
-space problem for five DuckTales songs.
+The [Scrooge study](scrooge-audio-scope-1212.md) describes how the five
+DuckTales songs fit beside Pit's music.
 
 ## Original music still missing
 
