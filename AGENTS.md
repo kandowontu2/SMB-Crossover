@@ -47,6 +47,27 @@
   not only an isolated build path. On November 1 a stale October 31 IPS
   caused Karnov to remain locked despite the new ROM being installed.
 
+## Reserved expanded MMC5 music resources
+
+- The December 12 Sunny storage grant reserves physical 1 KiB CHR pages
+  **743–755** for the joint music archive, including its unused payload tail.
+  Celeste body pages **740–742** stay owned by Celeste. Do not regenerate the
+  old full Celeste asset over the archive.
+- The 64 KiB WRAM configuration reserves physical 8 KiB banks **4–7** for
+  Sunny music code/cold kernel, original score banks 12 and 11, and cold input
+  scratch, respectively. Existing WRAM banks **0–3** retain their prior owners.
+- Physical PRG bank 62 reserves `$A0D3..<$A154` for the compact exact-mapping
+  CHR publisher and `$A154..<$A275` for the Sunny cold/warm constructor.
+  Physical E bank 110 reserves `$FD52..<$FD80` for the Sunny bridge/late-play
+  tail. The preceding TMNT bridge `$FD41..<$FD52` and prior TMNT resources
+  remain intact.
+- This grant requires the native inventory HUD upper reset and applies to
+  normal initialized roster producers with their typed private-frame/FarCall
+  contracts. It does not cover arbitrary corrupted tuples or old savestates.
+  See [the resource map](docs/qa/music-resource-map-1212.md) and its bound grant
+  receipt before changing these ranges. The storage grant alone is not a
+  final playback or delivery qualification.
+
 The user has twice had to intervene over excessive generated files. Storage is
 a hard requirement, not a reason to create more archives or raise a cap.
 

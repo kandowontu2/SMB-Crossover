@@ -2,7 +2,7 @@
   "passed": true,
   "nativeSheetURL": "https://docs.google.com/spreadsheets/d/1dKEE3rEYYGUjTpaIuDxaeQJ-k5J70tA2xgQ-UIrenbM/edit#gid=907304454",
   "as_of": "2026-12-12",
-  "installed_ROM_SHA256": "4fa5043c6dc1f613f24be804366ea1db36c6f33a2e3bd2e3521aef92b139ade9",
+  "installed_ROM_SHA256": "06f1730d748fb14b4ceb5b63b6904a93cddeffb9700880819273a2138d49f1f0",
   "range": "Characters!N7:O108",
   "headers": [
     "Music status",
@@ -10,9 +10,9 @@
   ],
   "characters": 101,
   "counts": {
-    "Completed": 62,
+    "Completed": 63,
     "Partial": 3,
-    "Not done": 34,
+    "Not done": 33,
     "Needs source review": 2
   },
   "partial": [
@@ -21,7 +21,6 @@
     "Quick Man"
   ],
   "not_done": [
-    "Sunny",
     "Celeste Mario",
     "Link (Zelda II)",
     "Grant",
@@ -62,8 +61,18 @@
     "Not done": "Character still borrows another game's soundtrack for all cues.",
     "Needs source review": "SMB1 music is implemented, but its match to the original game's soundtrack has not been established."
   },
-  "needs_source_review": ["Supermaaa Mario", "Mini Mario"],
-  "latest_verified_row_changes": ["Supermaaa Mario", "Mini Mario", "Celeste Mario", "Octopus", "TwinBee", "Pentarou"],
+  "needs_source_review": [
+    "Supermaaa Mario",
+    "Mini Mario"
+  ],
+  "latest_verified_row_changes": [
+    "Supermaaa Mario",
+    "Mini Mario",
+    "Celeste Mario",
+    "Octopus",
+    "TwinBee",
+    "Pentarou"
+  ],
   "summary_range": "Characters!N3:O5",
   "summary_formula": "=COUNTIF(N8:N108,\"Completed\")&\" completed / \"&COUNTIF(N8:N108,\"Partial\")&\" partial / \"&COUNTIF(N8:N108,\"Not done\")&\" not done / \"&COUNTIF(N8:N108,\"Needs source review\")&\" need source review\"",
   "verification": {
@@ -83,5 +92,6 @@
     "docs/qa/tmnt-delivery-1212.json",
     "docs/qa/area-music-1212.json",
     "docs/qa/character-status-sheet-delivery-1116.json"
-  ]
+  ],
+  "Sunny": "Completed: six authentic Super Sunny World themes cover every area/event slot; original6502player.14MusicTest choices and5privatearea starts verified. Someeventslotsreuse themes."
 }

@@ -10,6 +10,10 @@ Pinned constants, sprite identities, audio provenance, and known limitations are
 
 ## Cartridge and state
 
+The base-target layout below is historical. The expanded MMC5 music overlay's
+December 12 storage reservations, including the 64 KiB WRAM configuration and
+Sunny archive, are recorded in the [current music resource map](qa/music-resource-map-1212.md).
+
 Both NTSC NES 2.0 targets have 512 KiB PRG, 256 KiB CHR, and 8 KiB volatile WRAM. MMC3 is mapper 4; MMC5 is mapper 5. Guest music and weapon sounds use the normal NES APU. MMC5's two expansion pulse voices play shared world tones.
 
 | Physical 8 KiB PRG bank | Contents |
