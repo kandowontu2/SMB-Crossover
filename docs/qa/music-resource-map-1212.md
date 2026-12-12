@@ -1,4 +1,4 @@
-# Expanded MMC5 music resource reservations â€” December 12
+# Expanded MMC5 music resource reservations — December 12
 
 Root granted the following storage for the Sunny joint-music integration on
 parent `4fa5043c6dc1f613f24be804366ea1db36c6f33a2e3bd2e3521aef92b139ade9`.
@@ -6,18 +6,24 @@ The grant binds candidate
 `06f1730d748fb14b4ceb5b63b6904a93cddeffb9700880819273a2138d49f1f0`.
 It reserves storage; root separately owns final playback tests and delivery.
 
+The final three-bank hurry-area and Chip/Dale playlist revision binds candidate
+`efe9fce7ccf829d76af42cab42ed9e58e0b2a34596bfbb4b466581e9fe97dee7` over
+that `06f1730d` image. It uses the same reserved CHR/PRG/WRAM extents and retains
+complete original score banks 12, 11 and 14. Its source component and cold
+decode proof pass; root owns the final native qualification and installation.
+
 All CPU address intervals below are half-open. CHR page numbers are physical
 1 KiB pages; WRAM and PRG bank numbers are physical 8 KiB banks.
 
 | Resource | Reserved interval | Owner and constraint |
 | --- | --- | --- |
-| CHR ROM | Pages 743â€“755, 13,312 bytes | Joint music archive. Current payload is 10,792 bytes; all remaining 2,520 bytes remain reserved. |
-| CHR ROM | Pages 740â€“742 | Retained live Celeste body art. The archive grant excludes these pages. |
-| WRAM | Bank 4 | Sunny native code, dispatcher and cold kernel. |
+| CHR ROM | Pages 743-755, 13,312 bytes | Joint music archive. The final revision uses 13,243 bytes; all remaining 69 bytes remain reserved. The initial two-bank grant used 10,792 bytes. |
+| CHR ROM | Pages 740–742 | Retained live Celeste body art. The archive grant excludes these pages. |
+| WRAM | Bank 4 | Sunny native code, dispatcher and cold kernel. The 302-byte host occupies `$C43D..<$C56B`, including the current-area hurry selector. |
 | WRAM | Bank 5 | Decoded original Sunny score bank 12. |
 | WRAM | Bank 6 | Decoded original Sunny score bank 11. |
-| WRAM | Bank 7 | Cold compressed-input scratch. |
-| WRAM | Banks 0â€“3 | Existing owners unchanged; this grant does not reclaim them. |
+| WRAM | Bank 7 | Retained complete original Sunny score bank 14 after cold loading. Also serves as cold compressed-input scratch before the final decode. |
+| WRAM | Banks 0–3 | Existing owners unchanged; this grant does not reclaim them. |
 | PRG 62 | `$A0D3..<$A154`, 129 bytes | Compact CHR publisher with exact physical mappings; no global blank-page alias rewrite. |
 | PRG 62 | `$A154..<$A275`, 289 bytes | Sunny cold/warm constructor, funded by the compact publisher. Treat the whole interval as reserved. |
 | E PRG 110 | `$FD52..<$FD80`, 46 bytes | Sunny joint bridge and late-play tail. |
@@ -30,10 +36,31 @@ selecting 65,536 volatile WRAM bytes. This is a 64 KiB configuration, with no
 The original full Celeste source asset remains a reference, not permission to
 overwrite the newly reserved archive pages during art regeneration.
 
+For the three-bank revision, the cold kernel occupies 357 bytes at `$D900`;
+compressed payload starts within the first archive page at byte offset 613,
+using space after the kernel/directory rather than padding to the next page.
+Bank 14's 2,793 compressed bytes stage at CPU `$7517..<$8000`, physical RAM7
+offset `$1517..<$2000`. The final output maps the same physical bank at
+`$A000..<$C000`. The actual isolated kernel/decoder proof checks this alias:
+all compressed input bytes are read, no write hits unread input, and all three
+complete 8 KiB score banks match the supplied source. Cold/warm cookie checks
+and publication must both use `$53,$59,$0A,$03`; the old two-bank cookie was
+`$53,$59,$06,$01`. This is cold-load behavior, not a playback or interrupt proof.
+
+The final Sunny source wrapper is `tools/audit/compose_sunny_events_hurry_area_1212.py`,
+SHA-256 `2ff733236243b1b9529200f946b0c7a5c998561579de2701bbe51e065cb24fe6`.
+Its bounded source receipt is `build/sunny-events-hurry-area-1212/receipt.json`,
+SHA-256 `26037656907775aa905c6c3c85bc6797e8d4d166a90239f64f6948c52a341120`.
+`tools/audit/compose_music_playlist_followup_1212.py` composes this with the
+disjoint Chip/Dale journal. Hurry restarts the current area's song through
+Init/Play before applying the faithful native speed decrement; playback phase
+is not retained. Music Test uses the ground song for hurry.
+The full reserved extents and existing HUD repair requirement remain in force.
+
 The grant requires the native inventory HUD upper-latch repair in
 `tools/audit/component_hud_chr_upper_reset_1212.py`. It closes the legacy
-font-low 236â€“243 plus stale upper-2 combination that could otherwise select
-physical pages 748â€“755. No global six-blank-page alias allocation was granted.
+font-low 236–243 plus stale upper-2 combination that could otherwise select
+physical pages 748–755. No global six-blank-page alias allocation was granted.
 
 The safety scope is current normal initialized roster producers and their
 typed private-frame/FarCall contracts. Evidence covers all 26 Celeste poses on

@@ -4,7 +4,7 @@
     "private_followup_1212": {
       "Rogue_Dawn": "The sky scheduler and A62 and C97 optimizations are installed in adb520b5. Compare rogue-long-music-1212.json with rogue-next-native-1212.json for remaining night cost.",
       "Ryu": "Private a5722783 retains installed Parodius events and the faster inline native reader. Original state/APU and eight controls pass. Mean NMI saves200cycles against prior private427d, but gameplay remainsRyu32lag/64Main andThomas64/64. HOLD; not installed. See ryu-inline-native-1212.json.",
-      "queue": "RootoneMesenqueue idle, candidate identicalDownloads06f1730d/controller82Bidle; no captures/backups/patches/releases.",
+      "queue": "IdlecandidateexactDownloadsEFE9/controller82B;noROMbackups/releases/patches/video forests.",
       "Parodius": "Installed4fa5043c. All42 controller Music Test choices and9 cold starts passed from Downloads. Original selection/death/game-over cues are source verified. Star reuses Bonus; SMB win/time-warning use documented source choices. See parodius-events-delivery-1212.json.",
       "Ryu_input": "Downloads now4fa5043c. First compose_parodius_events_1212.inverse to07a763da, then compose_ff_transport_1212.inverse to0ccae9e2 for NG layout/host. A fresh NG composite must reapply the Parodius events overlay using current packed host symbols and public segment views.",
       "Pit": "Installed 87fc96a9. C46 $C225..$C2FA and $D500..$DEED are occupied. See pit-music-core-1212.json, pit-host-menu-1212.json, pit-shared-1212.json and pit-delivery-1212.json. The earlier f75 trial was superseded by a faster owner check. Browser navigation up from Mario now reaches GB Pit first.",
@@ -13,29 +13,31 @@
       "TMNT": "Installed in 0ccae9e2. See docs/qa/tmnt-delivery-1212.json. Additional lag of one frame per 64 ground updates remains. Protect bank 104 and 107 score reads, C50 helper, host and player, and E110 FCC0 through FD51.",
       "Ryu_after_TMNT": "Safe B6/B5 score layout, packed A102 host, V2 raw87 return and V3 late-Play effect restoration are source-qualified on427dfcdf. Preserve live15 and both displaced source prefixes. Do not install that slower private candidate.",
       "FF_timing": "FF 1-1 inclusive Main averages 31557 to 32000 cycles idle. A possible FF-only transport avoiding the redundant scratch loan needs a full C47 zero page and interrupt proof. Main-side work dominates. See docs/qa/tmnt-opening-1212.json.",
-      "usage_cutoff": "Stop root and all helpers at20%remaining. Latestcheck22%remaining.",
+      "usage_cutoff": "Stopallroot/helpersat20remaining;latest21remaining.",
       "shared_download": "Update the same Google Drive file after every verified Downloads delivery. File ID1B0E83IyBxbL-jfQm5_-cTYsmdlNlfs19. Use Manage versions and verify public bytes with check_shared_nightly_download_1212.py. See AGENTS.md.",
       "Celeste_MMC5": "Actual original8KiB engine and60score references match supplied original. Standalone6829B port retains423state bytes, MMC5pulse/DPCM intents. NOT installed. Asynchronous original DPCM ranges conflict with resident E code and cannot use transient C-window mapping. Cold host, sample residency and storage remain open.",
       "FF_transport": "Installed07a763da saves385 CPU cycles per FF music call. Gameplay lag remains64 frames per64 updates. See ff-transport-delivery-1212.json.",
-      "music_tracker": "LiveSheet63Completed/3Partial/33Notdone/2Needssourcereview. SunnyCompletedwithsixauthenticthemes;CelesteNotdone. No silent completion of source review.",
-      "Sunny": "INSTALLED06f1730d. See sunny-music-delivered-1212.md.64KiBWRAM,10792Barchive,6completeoriginalcuesacrossallslots. Coldblank~3.25s,warm102cycles/noPPUreads. 1-1opening0lag/64Main; fiveprivatearea starts0/0/32/0/8lag. No fulltraversal claim.",
-      "Sunny_storage": "GRANTED final06f:CHR743..755all13KiBreserved,liveCeleste740..742retained;WRAM4..7,A62A154..<A275,E110FD52..<FD80. Exacttypedproducer/hudproof and101earliercacheopeningcensus. Resource-map-1212.md.",
+      "music_tracker": "LiveSheet63Completed/3Partial/33Notdone/2Review;Sunny/Chip/Dalenotesupdatedtofinalverifiedscope.",
+      "Sunny": "INSTALLEDEFE9. docs/qa/music-playlist-followup-delivered-1212.md. CurrentareaHurryrestartsInit/PlaythenoriginalA08EdeltaFF;BGMTestground. Death14.2/gameover14.3. Full13Karchive13243/69free,cookie10/3,hostC43D..<C56B.",
+      "Sunny_storage": "Same13KCHR743..755reserve. RAM7nowretainedsourcebank14; aliasedhighstaging7517..7FFFzerooverwrite. Prior06e4all101cold/warmcensusexpandedRAM4..7passed;finalEFE9Sun/Chip/Dale/native43+28scopesseparate. Currentresource-map-1212.md.",
       "MMC5_music_RAM": "INSTALLEDheader0A/64KiB,8physicalbanks. Existingbanks0..3unchanged.",
       "CHR_alias_trial": "REJECTED. A self-funded418Bwide publisher replacement fits180B and finite source proof passes208128cases. Native first87roster openings passed, thenHulkHogan read6144bytes through a source loader that bypasses common aliases. Do not reclaim six blank pages or install this global rewrite. See chr-alias-native-rejected-1212.json.",
       "art_tail_review": "Celeste743..755retiredbygrantednormalinitializedproducer/HUDproof. Sunny728..739 remains unavailable; current liveCeleste740..742retained.",
-      "DK": "Actualeight sourceFDonehots complete throughoriginalNMI, trace1413Bflatspan/922touchedbytes. docs/qa/dk-audio-source-1212.json. Standalonefaithfulport underway; not installed."
+      "DK": "Source-onlycomponent_dk_audio_1212/check_dk_audio_port_1212 passes8completeone-shots originalAXYP/state/APU. NOThosted. ProposedC52CoriginNOWOVERLAPS enlargedSunnyhostC43D..<C56B;rebasebeforeintegration.",
+      "source_recovery": "Use recover_music_playlist_followup_parent_1212.parent():EFE9->06f. Then recover_sunny_parent_1212.recover->4fa. Newcurrentcomposerreplayunder06fsource_parent()view. NoROMbackups needed.",
+      "TMNT_extra": "Keeperexclusionforbank107threegaps2367Bpassedreview_tmnt_extra_lease_current_1212;allocationfalse. Source9Sewer2/12Boss/15Waytogo candidate;Source4Sewer1collides12B10491CC..<949E. Rootreviewbeforeanywrite."
     },
     "priority": "Continue remaining original character music on MMC5. The full roster, 1-1/all-powerup and lag goal stays active; do not mark it complete.",
     "ff_menu_on_area_nightly": "docs/qa/ff-playlists-native-1211.json SHA256 4dfba307a777f00b22443120a1b5701f2d54b8814466df6de3966e85336f9b41. Actual Downloads 4dfcce81, 28 controller selections, 313 audio ticks each. All 8,764 original calls matched, 14 distinct pitch sequences. No static screen failures. Single queue restored.",
     "delivered": {
       "path": "C:/Users/kando/Downloads/SMB-Crossover-Latest-WIP-MMC5.nes",
-      "SHA256": "06f1730d748fb14b4ceb5b63b6904a93cddeffb9700880819273a2138d49f1f0",
-      "parent_SHA256": "4fa5043c6dc1f613f24be804366ea1db36c6f33a2e3bd2e3521aef92b139ade9",
-      "qualification": "docs/qa/sunny-final-menu-1212.json",
-      "delivery": "docs/qa/sunny-music-delivery-1212.json",
-      "delivery_SHA256": "985161668337faccbc3c5a4eb782d10e4026536ae536317712a911b3ac405534",
-      "verification": "Actual Downloads launch: Sunny14 music and9 common SFX choices, original music replay, static pixels and once-per-NMI cadence; cold Sunny64Main opening. Five private scene starts separately qualified. No full-stage or overlapping actor SFX claim.",
-      "music": "Sunny6authentic themes cover all area/event slots;43MusicTest rows retained.14Sunnychoices4417originalAPIcalls/40062orderedintents. Five64Main roomstarts passed. CommonSFXaudibility not fully verified."
+      "SHA256": "efe9fce7ccf829d76af42cab42ed9e58e0b2a34596bfbb4b466581e9fe97dee7",
+      "parent_SHA256": "06f1730d748fb14b4ceb5b63b6904a93cddeffb9700880819273a2138d49f1f0",
+      "qualification": "docs/qa/music-playlist-followup-native-1212.json",
+      "delivery": "docs/qa/music-playlist-followup-delivery-1212.json",
+      "delivery_SHA256": "8649dc9a07511f3addd126fb367f03ab8ec1c5d1931a220eff1c83952ed5ca86",
+      "verification": "ActualDownloads14Sunny+43defaultrows+28Chip/Daleselections+3cold64Mainopenings;fulloriginalAPIstate/APUreplay. PublicanonymousdownloadexactEFE9;guardsandqueuepass.",
+      "music": "Sunny10authentictracks,properdeath/gameover,originaltempoAdd/currentareahurry. Chip/Dalevariedfourareas+Ending.63Completed/3Partial/33Notdone/2Needssourcereview."
     },
     "wwf_delivery_1212": {
       "path": "C:/Users/kando/Downloads/SMB-Crossover-Latest-WIP-MMC5.nes",
@@ -314,7 +316,7 @@
       "initial_capacity": "Old SMB3 free-tail/E70/E97 plan is invalid on currentbytes. Current declared PRG gaps total~520B. SMB3 reversible240pairdictionary plusfield0 reduces14900B streams to8186B includingtable; source samples3780B stillneedDMCviews. OriginalKirby/Meta36KB NSF vs114KB orderedstreams offers a possible authenticated replacement funder, but DMCstatus/samples and host lifecycle require proof before reclaiming old data. StayMMC5; no mapper176 conversion.",
       "early_joint_diagnostics": "docs/qa/kirby-smb3-music-baselines-native-1211.json SHAb3a21340ca91995e1b397f57fb19b63ab6c303b3e63f799c40b09d1defe8c53b has7 actual75bf cold/menu/controller openings,64 Main each. Kirby/Meta/fourSMB3players0lag;SMB3Bowser64lag. Current Base controller regenerates every actual script hash exactly; candidate-only Python additions do not relabel the execution. run_kirby_smb3_music_native_1211.py has independent original-state/intents oracle,7 openings +37-hero sustainedMusicTest/controller compilation. Self-test actual65+65 source calls passes and rejects corrupted command. New mirror109/110 recognized. First private image234f0c78/c7 constructor matched76 calls/260 intents/numeric state but added17lag per64Main. docs/qa/kirby-smb3-first-host-native-diagnostic-1211.json SHAf97c174a0ec071bcceb6e62fe503fd6d2ffc46f581e98dbdcbd2d274d45cd761; root verified exact sourcec7 in Gitdf2a6533 and actual adapter pin. Water44/tick2049 fullsourceNMI30855normal/29798lag excludes OAM/DMC/IRQ, so image BLOCKED FROM INSTALL. Later versioned branch/helper optimizations are in progress; do not relabel preliminary timing as hardware budget pass. Current Downloads75bf unchanged, queue idle2files."
     },
-    "next": "Continue remaining original character soundtracks on current06f. Root owns queue. Finish source-only Sunny parent recovery before fresh composer/nextintegration. DKport underway, CelesteasynchronousDPCMmapping unresolved. Stopallworkat20%remaining. Releases stayempty."
+    "next": "Prioritize TMNT extra original tracks and remaining music; fullroster1-1 goalactive. CurrentEFE9delivered/public/Sheetverified. Resolve3bank107TMNTleasesand4turtleplaylists;fourthunusedtrackneedsrepack. CelesteasyncDPCMhold;DKhostnotintegrated. Stopat20remaining,keepGitHubreleasesempty."
   },
   "MUSIC_LONG_MATCH_COMPONENT_1204": {
     "status": "SEALED source-only codec/data component, not installed: C6 ->99db3996. docs/qa/music-long-match-component-source-1204.json SHA92f41623fca280aed1eabdae096b46b2650713caa1067ec31cf0538b3c5e82f0;83 bindings verified. Current Downloads remains qualified Sonic6fd1.",

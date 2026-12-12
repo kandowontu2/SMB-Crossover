@@ -54,8 +54,13 @@
   Celeste body pages **740–742** stay owned by Celeste. Do not regenerate the
   old full Celeste asset over the archive.
 - The 64 KiB WRAM configuration reserves physical 8 KiB banks **4–7** for
-  Sunny music code/cold kernel, original score banks 12 and 11, and cold input
-  scratch, respectively. Existing WRAM banks **0–3** retain their prior owners.
+  Sunny music code/cold kernel and original score banks 12, 11 and 14,
+  respectively. Bank 7 also stages compressed input during cold loading;
+  the final bank-14 decode retains its complete score there. Existing WRAM
+  banks **0–3** retain their prior owners. The three-bank event revision uses
+  13,243 archive bytes, leaving 69 bytes reserved, and requires matching
+  cold/warm cache cookie `$53,$59,$0A,$03`. RAM4 `$C43D..<$C56B` holds the
+  current 302-byte Sunny host, including current-area hurry selection.
 - Physical PRG bank 62 reserves `$A0D3..<$A154` for the compact exact-mapping
   CHR publisher and `$A154..<$A275` for the Sunny cold/warm constructor.
   Physical E bank 110 reserves `$FD52..<$FD80` for the Sunny bridge/late-play
