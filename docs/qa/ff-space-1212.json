@@ -1,0 +1,1393 @@
+{
+  "passed": true,
+  "source_only": true,
+  "ROM_files": 0,
+  "Mesen": false,
+  "lease_granted": false,
+  "patch_implemented": false,
+  "current_SHA256": "49c43b0fa56d658f24d90db10f95c3d694e3bd48c547862752910734a3b2b5f8",
+  "source_ROM_SHA256": "2f5d5ff2e22fb31c64d92dc783af443f94340b365595cd6b8d77e8c9b3a54820",
+  "source_bank": 13,
+  "bindings": {
+    "C:\\Users\\kando\\Documents\\ChatGPT\\SMB Crossover\\tools\\audit\\audit_ff_music_space_1212.py": "6e495bfc3c9e1e71b126f3ab2f15d9545dcac0ec7706fd8c6484501aa5549bd7",
+    "C:\\Users\\kando\\Documents\\ChatGPT\\SMB Crossover\\tools\\audit\\compose_ff_class_music_1211.py": "b60b3b9d9bd95a23e575a02f7f83d6150a43750148575e68842780f19a9e24e7",
+    "C:\\Users\\kando\\Documents\\ChatGPT\\SMB Crossover\\tools\\audit\\component_final_fantasy_music_1211.py": "fed62091cf265ea23739f07a19d42e3343461410dcf59cdf2d3b0f3a6b23a9fc",
+    "C:\\NES\\Final Fantasy (USA).nes": "2f5d5ff2e22fb31c64d92dc783af443f94340b365595cd6b8d77e8c9b3a54820",
+    "C:\\Users\\kando\\Documents\\ChatGPT\\SMB Crossover\\tools\\audit\\compose_ff_joint_host_addon_v2_1211.py": "387ae071c36e2b3fd2905791d8f9f96ffcc1eea8f0d0ab8dfed6e1046b4514bb",
+    "C:\\Users\\kando\\Documents\\ChatGPT\\SMB Crossover\\tools\\audit\\prepare_final_fantasy_music_host_1211.py": "6a80774c260be02be905428c472eaf71a2d1028c4cc62a939d86cd4fc0c94519",
+    "C:\\Users\\kando\\Documents\\ChatGPT\\SMB Crossover\\tools\\audit\\compose_scrooge_fast_1212.py": "9c3a6bf6bf1952c591d825d3c1fb3d7e9d734758d9099ae3fb8b1cc66fb3f40b"
+  },
+  "FF_mounts": [
+    {
+      "bank": 47,
+      "C": [
+        49152,
+        51064
+      ],
+      "bytes": 1912,
+      "SHA256": "88c25f7cfe6efca90122fc7df68cf9d75beac4bb46536c3b5a4630c782e9ed22"
+    },
+    {
+      "bank": 47,
+      "C": [
+        52962,
+        53008
+      ],
+      "bytes": 46,
+      "SHA256": "af9c869886c6bcc464c49f327138aeb9f7bcde87f19f629f883fb7341ff14d7a"
+    },
+    {
+      "bank": 47,
+      "C": [
+        51064,
+        51131
+      ],
+      "bytes": 67,
+      "SHA256": "b8744dae9d86b671158938c2313d108ca2a4d4209abfbd0d7a049dfbe70a521c"
+    }
+  ],
+  "score_mount": {
+    "bank": 48,
+    "A": [
+      40960,
+      48544
+    ],
+    "bytes": 7584
+  },
+  "current_host_table": {
+    "bank": 102,
+    "PC": 48278,
+    "requests": [
+      68,
+      69,
+      75,
+      72,
+      79,
+      65,
+      70,
+      82,
+      82,
+      83,
+      84,
+      80
+    ]
+  },
+  "class_requests": [
+    [
+      68,
+      69,
+      75,
+      72,
+      79,
+      65,
+      70
+    ],
+    [
+      71,
+      65,
+      74,
+      77,
+      70,
+      68,
+      69
+    ],
+    [
+      74,
+      77,
+      73,
+      78,
+      71,
+      76,
+      65
+    ],
+    [
+      70,
+      71,
+      76,
+      73,
+      81,
+      69,
+      68
+    ]
+  ],
+  "admitted_requests": [
+    65,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84
+  ],
+  "grammar": {
+    "note": [
+      0,
+      192
+    ],
+    "rest": [
+      192,
+      208
+    ],
+    "counted_jump": [
+      208,
+      216
+    ],
+    "frequency": [
+      216,
+      224
+    ],
+    "envelope": [
+      224,
+      240
+    ],
+    "ignored": [
+      240,
+      248
+    ],
+    "tempo": 248,
+    "rhythm": [
+      249,
+      255
+    ],
+    "terminal": 255
+  },
+  "indirect_reader_sites": [
+    {
+      "PC": 45136,
+      "pointer": 16
+    },
+    {
+      "PC": 45141,
+      "pointer": 16
+    },
+    {
+      "PC": 45433,
+      "pointer": 16
+    },
+    {
+      "PC": 45477,
+      "pointer": 24
+    },
+    {
+      "PC": 45559,
+      "pointer": 24
+    },
+    {
+      "PC": 45623,
+      "pointer": 24
+    },
+    {
+      "PC": 45630,
+      "pointer": 24
+    },
+    {
+      "PC": 45704,
+      "pointer": 16
+    },
+    {
+      "PC": 45709,
+      "pointer": 16
+    },
+    {
+      "PC": 45725,
+      "pointer": 16
+    },
+    {
+      "PC": 45747,
+      "pointer": 16
+    }
+  ],
+  "direct_reader_sites": [
+    {
+      "PC": 45128,
+      "base": 45201,
+      "mode": "abx"
+    },
+    {
+      "PC": 45564,
+      "base": 46009,
+      "mode": "aby"
+    },
+    {
+      "PC": 45779,
+      "base": 45811,
+      "mode": "aby"
+    }
+  ],
+  "pointer_producers": {
+    "directory": "8000+8*(request-41)+channel*2,channels0..2",
+    "command": "D0..D7 little-endian target with persistent native byte counter",
+    "frequency": [
+      45811,
+      45913
+    ],
+    "rhythm": [
+      45913,
+      46009
+    ],
+    "tempo": [
+      46009,
+      46025
+    ],
+    "envelope": [
+      46025,
+      46537
+    ],
+    "null_envelope_RAM": [
+      0,
+      32
+    ]
+  },
+  "source_primer_and_all_tables_preserved_bytes": 734,
+  "typed_command_heads": 6017,
+  "typed_states": 7790,
+  "lanes": [
+    {
+      "request": 65,
+      "channel": 0,
+      "start": 32960,
+      "states": 330,
+      "notes": 256,
+      "loop_taken": 2,
+      "loop_fallthrough": 1,
+      "cycle": true,
+      "notes_in_cycle": 256,
+      "cycle_states": 327
+    },
+    {
+      "request": 65,
+      "channel": 1,
+      "start": 33213,
+      "states": 332,
+      "notes": 256,
+      "loop_taken": 2,
+      "loop_fallthrough": 1,
+      "cycle": true,
+      "notes_in_cycle": 256,
+      "cycle_states": 327
+    },
+    {
+      "request": 65,
+      "channel": 2,
+      "start": 33468,
+      "states": 3,
+      "notes": 0,
+      "loop_taken": 1,
+      "loop_fallthrough": 0,
+      "cycle": true,
+      "notes_in_cycle": 0,
+      "cycle_states": 2
+    },
+    {
+      "request": 68,
+      "channel": 0,
+      "start": 34876,
+      "states": 72,
+      "notes": 40,
+      "loop_taken": 1,
+      "loop_fallthrough": 0,
+      "cycle": true,
+      "notes_in_cycle": 40,
+      "cycle_states": 71
+    },
+    {
+      "request": 68,
+      "channel": 1,
+      "start": 34956,
+      "states": 115,
+      "notes": 77,
+      "loop_taken": 1,
+      "loop_fallthrough": 0,
+      "cycle": true,
+      "notes_in_cycle": 77,
+      "cycle_states": 114
+    },
+    {
+      "request": 68,
+      "channel": 2,
+      "start": 35075,
+      "states": 249,
+      "notes": 104,
+      "loop_taken": 1,
+      "loop_fallthrough": 0,
+      "cycle": true,
+      "notes_in_cycle": 104,
+      "cycle_states": 248
+    },
+    {
+      "request": 69,
+      "channel": 0,
+      "start": 35327,
+      "states": 105,
+      "notes": 78,
+      "loop_taken": 1,
+      "loop_fallthrough": 0,
+      "cycle": true,
+      "notes_in_cycle": 76,
+      "cycle_states": 99
+    },
+    {
+      "request": 69,
+      "channel": 1,
+      "start": 35435,
+      "states": 335,
+      "notes": 164,
+      "loop_taken": 4,
+      "loop_fallthrough": 2,
+      "cycle": true,
+      "notes_in_cycle": 164,
+      "cycle_states": 331
+    },
+    {
+      "request": 69,
+      "channel": 2,
+      "start": 35645,
+      "states": 350,
+      "notes": 171,
+      "loop_taken": 3,
+      "loop_fallthrough": 2,
+      "cycle": true,
+      "notes_in_cycle": 171,
+      "cycle_states": 346
+    },
+    {
+      "request": 70,
+      "channel": 0,
+      "start": 35855,
+      "states": 118,
+      "notes": 80,
+      "loop_taken": 1,
+      "loop_fallthrough": 0,
+      "cycle": true,
+      "notes_in_cycle": 80,
+      "cycle_states": 117
+    },
+    {
+      "request": 70,
+      "channel": 1,
+      "start": 35984,
+      "states": 96,
+      "notes": 56,
+      "loop_taken": 8,
+      "loop_fallthrough": 1,
+      "cycle": true,
+      "notes_in_cycle": 56,
+      "cycle_states": 95
+    },
+    {
+      "request": 70,
+      "channel": 2,
+      "start": 36062,
+      "states": 188,
+      "notes": 110,
+      "loop_taken": 3,
+      "loop_fallthrough": 2,
+      "cycle": true,
+      "notes_in_cycle": 110,
+      "cycle_states": 187
+    },
+    {
+      "request": 71,
+      "channel": 0,
+      "start": 36666,
+      "states": 48,
+      "notes": 37,
+      "loop_taken": 1,
+      "loop_fallthrough": 0,
+      "cycle": true,
+      "notes_in_cycle": 37,
+      "cycle_states": 47
+    },
+    {
+      "request": 71,
+      "channel": 1,
+      "start": 36717,
+      "states": 63,
+      "notes": 43,
+      "loop_taken": 1,
+      "loop_fallthrough": 0,
+      "cycle": true,
+      "notes_in_cycle": 43,
+      "cycle_states": 62
+    },
+    {
+      "request": 71,
+      "channel": 2,
+      "start": 36784,
+      "states": 49,
+      "notes": 32,
+      "loop_taken": 1,
+      "loop_fallthrough": 0,
+      "cycle": true,
+      "notes_in_cycle": 32,
+      "cycle_states": 48
+    },
+    {
+      "request": 72,
+      "channel": 0,
+      "start": 36180,
+      "states": 45,
+      "notes": 32,
+      "loop_taken": 1,
+      "loop_fallthrough": 0,
+      "cycle": true,
+      "notes_in_cycle": 32,
+      "cycle_states": 44
+    },
+    {
+      "request": 72,
+      "channel": 1,
+      "start": 36228,
+      "states": 93,
+      "notes": 61,
+      "loop_taken": 1,
+      "loop_fallthrough": 0,
+      "cycle": true,
+      "notes_in_cycle": 61,
+      "cycle_states": 92
+    },
+    {
+      "request": 72,
+      "channel": 2,
+      "start": 36324,
+      "states": 26,
+      "notes": 16,
+      "loop_taken": 1,
+      "loop_fallthrough": 0,
+      "cycle": true,
+      "notes_in_cycle": 16,
+      "cycle_states": 25
+    },
+    {
+      "request": 73,
+      "channel": 0,
+      "start": 37107,
+      "states": 247,
+      "notes": 120,
+      "loop_taken": 2,
+      "loop_fallthrough": 1,
+      "cycle": true,
+      "notes_in_cycle": 120,
+      "cycle_states": 246
+    },
+    {
+      "request": 73,
+      "channel": 1,
+      "start": 37364,
+      "states": 218,
+      "notes": 94,
+      "loop_taken": 5,
+      "loop_fallthrough": 4,
+      "cycle": true,
+      "notes_in_cycle": 94,
+      "cycle_states": 217
+    },
+    {
+      "request": 73,
+      "channel": 2,
+      "start": 37499,
+      "states": 248,
+      "notes": 106,
+      "loop_taken": 5,
+      "loop_fallthrough": 4,
+      "cycle": true,
+      "notes_in_cycle": 106,
+      "cycle_states": 247
+    },
+    {
+      "request": 74,
+      "channel": 0,
+      "start": 33669,
+      "states": 137,
+      "notes": 85,
+      "loop_taken": 1,
+      "loop_fallthrough": 0,
+      "cycle": true,
+      "notes_in_cycle": 85,
+      "cycle_states": 136
+    },
+    {
+      "request": 74,
+      "channel": 1,
+      "start": 33820,
+      "states": 223,
+      "notes": 116,
+      "loop_taken": 3,
+      "loop_fallthrough": 1,
+      "cycle": true,
+      "notes_in_cycle": 116,
+      "cycle_states": 222
+    },
+    {
+      "request": 74,
+      "channel": 2,
+      "start": 34023,
+      "states": 266,
+      "notes": 113,
+      "loop_taken": 3,
+      "loop_fallthrough": 1,
+      "cycle": true,
+      "notes_in_cycle": 113,
+      "cycle_states": 265
+    },
+    {
+      "request": 75,
+      "channel": 0,
+      "start": 34240,
+      "states": 184,
+      "notes": 136,
+      "loop_taken": 4,
+      "loop_fallthrough": 3,
+      "cycle": true,
+      "notes_in_cycle": 136,
+      "cycle_states": 183
+    },
+    {
+      "request": 75,
+      "channel": 1,
+      "start": 34344,
+      "states": 108,
+      "notes": 64,
+      "loop_taken": 4,
+      "loop_fallthrough": 3,
+      "cycle": true,
+      "notes_in_cycle": 64,
+      "cycle_states": 107
+    },
+    {
+      "request": 75,
+      "channel": 2,
+      "start": 34410,
+      "states": 160,
+      "notes": 108,
+      "loop_taken": 4,
+      "loop_fallthrough": 3,
+      "cycle": true,
+      "notes_in_cycle": 108,
+      "cycle_states": 159
+    },
+    {
+      "request": 76,
+      "channel": 0,
+      "start": 37636,
+      "states": 57,
+      "notes": 39,
+      "loop_taken": 1,
+      "loop_fallthrough": 0,
+      "cycle": true,
+      "notes_in_cycle": 39,
+      "cycle_states": 56
+    },
+    {
+      "request": 76,
+      "channel": 1,
+      "start": 37696,
+      "states": 196,
+      "notes": 120,
+      "loop_taken": 1,
+      "loop_fallthrough": 0,
+      "cycle": true,
+      "notes_in_cycle": 120,
+      "cycle_states": 195
+    },
+    {
+      "request": 76,
+      "channel": 2,
+      "start": 37904,
+      "states": 121,
+      "notes": 59,
+      "loop_taken": 1,
+      "loop_fallthrough": 0,
+      "cycle": true,
+      "notes_in_cycle": 59,
+      "cycle_states": 120
+    },
+    {
+      "request": 77,
+      "channel": 0,
+      "start": 36836,
+      "states": 140,
+      "notes": 70,
+      "loop_taken": 3,
+      "loop_fallthrough": 2,
+      "cycle": true,
+      "notes_in_cycle": 70,
+      "cycle_states": 140
+    },
+    {
+      "request": 77,
+      "channel": 1,
+      "start": 36933,
+      "states": 169,
+      "notes": 70,
+      "loop_taken": 3,
+      "loop_fallthrough": 2,
+      "cycle": true,
+      "notes_in_cycle": 70,
+      "cycle_states": 169
+    },
+    {
+      "request": 77,
+      "channel": 2,
+      "start": 37048,
+      "states": 261,
+      "notes": 92,
+      "loop_taken": 11,
+      "loop_fallthrough": 2,
+      "cycle": true,
+      "notes_in_cycle": 92,
+      "cycle_states": 261
+    },
+    {
+      "request": 78,
+      "channel": 0,
+      "start": 34501,
+      "states": 66,
+      "notes": 41,
+      "loop_taken": 1,
+      "loop_fallthrough": 0,
+      "cycle": true,
+      "notes_in_cycle": 41,
+      "cycle_states": 65
+    },
+    {
+      "request": 78,
+      "channel": 1,
+      "start": 34573,
+      "states": 190,
+      "notes": 108,
+      "loop_taken": 1,
+      "loop_fallthrough": 0,
+      "cycle": true,
+      "notes_in_cycle": 108,
+      "cycle_states": 189
+    },
+    {
+      "request": 78,
+      "channel": 2,
+      "start": 34773,
+      "states": 100,
+      "notes": 40,
+      "loop_taken": 1,
+      "loop_fallthrough": 0,
+      "cycle": true,
+      "notes_in_cycle": 40,
+      "cycle_states": 99
+    },
+    {
+      "request": 79,
+      "channel": 0,
+      "start": 36353,
+      "states": 87,
+      "notes": 59,
+      "loop_taken": 1,
+      "loop_fallthrough": 0,
+      "cycle": true,
+      "notes_in_cycle": 59,
+      "cycle_states": 86
+    },
+    {
+      "request": 79,
+      "channel": 1,
+      "start": 36445,
+      "states": 65,
+      "notes": 42,
+      "loop_taken": 1,
+      "loop_fallthrough": 0,
+      "cycle": true,
+      "notes_in_cycle": 42,
+      "cycle_states": 64
+    },
+    {
+      "request": 79,
+      "channel": 2,
+      "start": 36515,
+      "states": 148,
+      "notes": 73,
+      "loop_taken": 1,
+      "loop_fallthrough": 0,
+      "cycle": true,
+      "notes_in_cycle": 73,
+      "cycle_states": 147
+    },
+    {
+      "request": 80,
+      "channel": 0,
+      "start": 38028,
+      "states": 253,
+      "notes": 113,
+      "loop_taken": 2,
+      "loop_fallthrough": 1,
+      "cycle": true,
+      "notes_in_cycle": 100,
+      "cycle_states": 226
+    },
+    {
+      "request": 80,
+      "channel": 1,
+      "start": 38303,
+      "states": 370,
+      "notes": 193,
+      "loop_taken": 3,
+      "loop_fallthrough": 2,
+      "cycle": true,
+      "notes_in_cycle": 181,
+      "cycle_states": 343
+    },
+    {
+      "request": 80,
+      "channel": 2,
+      "start": 38590,
+      "states": 472,
+      "notes": 218,
+      "loop_taken": 6,
+      "loop_fallthrough": 3,
+      "cycle": true,
+      "notes_in_cycle": 202,
+      "cycle_states": 432
+    },
+    {
+      "request": 81,
+      "channel": 0,
+      "start": 38860,
+      "states": 50,
+      "notes": 33,
+      "loop_taken": 1,
+      "loop_fallthrough": 0,
+      "cycle": true,
+      "notes_in_cycle": 33,
+      "cycle_states": 49
+    },
+    {
+      "request": 81,
+      "channel": 1,
+      "start": 38913,
+      "states": 50,
+      "notes": 33,
+      "loop_taken": 1,
+      "loop_fallthrough": 0,
+      "cycle": true,
+      "notes_in_cycle": 33,
+      "cycle_states": 49
+    },
+    {
+      "request": 81,
+      "channel": 2,
+      "start": 38966,
+      "states": 84,
+      "notes": 48,
+      "loop_taken": 1,
+      "loop_fallthrough": 0,
+      "cycle": true,
+      "notes_in_cycle": 48,
+      "cycle_states": 83
+    },
+    {
+      "request": 82,
+      "channel": 0,
+      "start": 39053,
+      "states": 59,
+      "notes": 42,
+      "loop_taken": 1,
+      "loop_fallthrough": 0,
+      "cycle": true,
+      "notes_in_cycle": 38,
+      "cycle_states": 50
+    },
+    {
+      "request": 82,
+      "channel": 1,
+      "start": 39115,
+      "states": 37,
+      "notes": 27,
+      "loop_taken": 1,
+      "loop_fallthrough": 0,
+      "cycle": true,
+      "notes_in_cycle": 27,
+      "cycle_states": 33
+    },
+    {
+      "request": 82,
+      "channel": 2,
+      "start": 39155,
+      "states": 35,
+      "notes": 20,
+      "loop_taken": 1,
+      "loop_fallthrough": 0,
+      "cycle": true,
+      "notes_in_cycle": 20,
+      "cycle_states": 31
+    },
+    {
+      "request": 83,
+      "channel": 0,
+      "start": 39193,
+      "states": 91,
+      "notes": 51,
+      "loop_taken": 1,
+      "loop_fallthrough": 0,
+      "cycle": true,
+      "notes_in_cycle": 30,
+      "cycle_states": 48
+    },
+    {
+      "request": 83,
+      "channel": 1,
+      "start": 39294,
+      "states": 83,
+      "notes": 49,
+      "loop_taken": 1,
+      "loop_fallthrough": 0,
+      "cycle": true,
+      "notes_in_cycle": 30,
+      "cycle_states": 43
+    },
+    {
+      "request": 83,
+      "channel": 2,
+      "start": 39387,
+      "states": 133,
+      "notes": 75,
+      "loop_taken": 1,
+      "loop_fallthrough": 0,
+      "cycle": true,
+      "notes_in_cycle": 64,
+      "cycle_states": 106
+    },
+    {
+      "request": 84,
+      "channel": 0,
+      "start": 39523,
+      "states": 23,
+      "notes": 10,
+      "loop_taken": 0,
+      "loop_fallthrough": 0,
+      "cycle": false,
+      "terminates": true
+    },
+    {
+      "request": 84,
+      "channel": 1,
+      "start": 39549,
+      "states": 22,
+      "notes": 7,
+      "loop_taken": 0,
+      "loop_fallthrough": 0,
+      "cycle": false,
+      "terminates": true
+    },
+    {
+      "request": 84,
+      "channel": 2,
+      "start": 39573,
+      "states": 20,
+      "notes": 7,
+      "loop_taken": 0,
+      "loop_fallthrough": 0,
+      "cycle": false,
+      "terminates": true
+    }
+  ],
+  "directory_bytes": 108,
+  "score_union_bytes": 6546,
+  "conditional_candidate_bytes": 1038,
+  "candidate_spans": [
+    {
+      "virtual": [
+        32774,
+        32792
+      ],
+      "bank": 48,
+      "A": [
+        40966,
+        40984
+      ],
+      "C": [
+        49158,
+        49176
+      ],
+      "file": [
+        393238,
+        393256
+      ],
+      "bytes": 18
+    },
+    {
+      "virtual": [
+        32798,
+        32800
+      ],
+      "bank": 48,
+      "A": [
+        40990,
+        40992
+      ],
+      "C": [
+        49182,
+        49184
+      ],
+      "file": [
+        393262,
+        393264
+      ],
+      "bytes": 2
+    },
+    {
+      "virtual": [
+        32806,
+        32808
+      ],
+      "bank": 48,
+      "A": [
+        40998,
+        41000
+      ],
+      "C": [
+        49190,
+        49192
+      ],
+      "file": [
+        393270,
+        393272
+      ],
+      "bytes": 2
+    },
+    {
+      "virtual": [
+        32814,
+        32816
+      ],
+      "bank": 48,
+      "A": [
+        41006,
+        41008
+      ],
+      "C": [
+        49198,
+        49200
+      ],
+      "file": [
+        393278,
+        393280
+      ],
+      "bytes": 2
+    },
+    {
+      "virtual": [
+        32822,
+        32824
+      ],
+      "bank": 48,
+      "A": [
+        41014,
+        41016
+      ],
+      "C": [
+        49206,
+        49208
+      ],
+      "file": [
+        393286,
+        393288
+      ],
+      "bytes": 2
+    },
+    {
+      "virtual": [
+        32830,
+        32832
+      ],
+      "bank": 48,
+      "A": [
+        41022,
+        41024
+      ],
+      "C": [
+        49214,
+        49216
+      ],
+      "file": [
+        393294,
+        393296
+      ],
+      "bytes": 2
+    },
+    {
+      "virtual": [
+        32838,
+        32840
+      ],
+      "bank": 48,
+      "A": [
+        41030,
+        41032
+      ],
+      "C": [
+        49222,
+        49224
+      ],
+      "file": [
+        393302,
+        393304
+      ],
+      "bytes": 2
+    },
+    {
+      "virtual": [
+        32846,
+        32848
+      ],
+      "bank": 48,
+      "A": [
+        41038,
+        41040
+      ],
+      "C": [
+        49230,
+        49232
+      ],
+      "file": [
+        393310,
+        393312
+      ],
+      "bytes": 2
+    },
+    {
+      "virtual": [
+        32854,
+        32856
+      ],
+      "bank": 48,
+      "A": [
+        41046,
+        41048
+      ],
+      "C": [
+        49238,
+        49240
+      ],
+      "file": [
+        393318,
+        393320
+      ],
+      "bytes": 2
+    },
+    {
+      "virtual": [
+        32862,
+        32864
+      ],
+      "bank": 48,
+      "A": [
+        41054,
+        41056
+      ],
+      "C": [
+        49246,
+        49248
+      ],
+      "file": [
+        393326,
+        393328
+      ],
+      "bytes": 2
+    },
+    {
+      "virtual": [
+        32870,
+        32872
+      ],
+      "bank": 48,
+      "A": [
+        41062,
+        41064
+      ],
+      "C": [
+        49254,
+        49256
+      ],
+      "file": [
+        393334,
+        393336
+      ],
+      "bytes": 2
+    },
+    {
+      "virtual": [
+        32878,
+        32880
+      ],
+      "bank": 48,
+      "A": [
+        41070,
+        41072
+      ],
+      "C": [
+        49262,
+        49264
+      ],
+      "file": [
+        393342,
+        393344
+      ],
+      "bytes": 2
+    },
+    {
+      "virtual": [
+        32886,
+        32888
+      ],
+      "bank": 48,
+      "A": [
+        41078,
+        41080
+      ],
+      "C": [
+        49270,
+        49272
+      ],
+      "file": [
+        393350,
+        393352
+      ],
+      "bytes": 2
+    },
+    {
+      "virtual": [
+        32894,
+        32896
+      ],
+      "bank": 48,
+      "A": [
+        41086,
+        41088
+      ],
+      "C": [
+        49278,
+        49280
+      ],
+      "file": [
+        393358,
+        393360
+      ],
+      "bytes": 2
+    },
+    {
+      "virtual": [
+        32902,
+        32904
+      ],
+      "bank": 48,
+      "A": [
+        41094,
+        41096
+      ],
+      "C": [
+        49286,
+        49288
+      ],
+      "file": [
+        393366,
+        393368
+      ],
+      "bytes": 2
+    },
+    {
+      "virtual": [
+        32910,
+        32912
+      ],
+      "bank": 48,
+      "A": [
+        41102,
+        41104
+      ],
+      "C": [
+        49294,
+        49296
+      ],
+      "file": [
+        393374,
+        393376
+      ],
+      "bytes": 2
+    },
+    {
+      "virtual": [
+        32918,
+        32920
+      ],
+      "bank": 48,
+      "A": [
+        41110,
+        41112
+      ],
+      "C": [
+        49302,
+        49304
+      ],
+      "file": [
+        393382,
+        393384
+      ],
+      "bytes": 2
+    },
+    {
+      "virtual": [
+        32926,
+        32960
+      ],
+      "bank": 48,
+      "A": [
+        41118,
+        41152
+      ],
+      "C": [
+        49310,
+        49344
+      ],
+      "file": [
+        393390,
+        393424
+      ],
+      "bytes": 34
+    },
+    {
+      "virtual": [
+        33473,
+        33669
+      ],
+      "bank": 48,
+      "A": [
+        41665,
+        41861
+      ],
+      "C": [
+        49857,
+        50053
+      ],
+      "file": [
+        393937,
+        394133
+      ],
+      "bytes": 196
+    },
+    {
+      "virtual": [
+        39594,
+        40352
+      ],
+      "bank": 48,
+      "A": [
+        47786,
+        48544
+      ],
+      "C": [
+        55978,
+        56736
+      ],
+      "file": [
+        400058,
+        400816
+      ],
+      "bytes": 758
+    }
+  ],
+  "candidate_spans_at_least64": [
+    {
+      "virtual": [
+        33473,
+        33669
+      ],
+      "bank": 48,
+      "A": [
+        41665,
+        41861
+      ],
+      "C": [
+        49857,
+        50053
+      ],
+      "file": [
+        393937,
+        394133
+      ],
+      "bytes": 196
+    },
+    {
+      "virtual": [
+        39594,
+        40352
+      ],
+      "bank": 48,
+      "A": [
+        47786,
+        48544
+      ],
+      "C": [
+        55978,
+        56736
+      ],
+      "file": [
+        400058,
+        400816
+      ],
+      "bytes": 758
+    }
+  ],
+  "largest_contiguous_bytes": 758,
+  "packing": {
+    "no_dedup_live_score_bytes": 6546,
+    "existing_FF_core_dispatch_selector_bytes": 2025,
+    "core_includes_all_tables": true,
+    "combined_payload_bytes": 8571,
+    "score_bank_tail_if_packed": 1646,
+    "combined_single_bank_slack": -379,
+    "full_bank_release_possible_by_byte_count": false,
+    "bank47_and48_original_authenticated_pool": [
+      {
+        "bank": 47,
+        "file": [
+          385040,
+          393232
+        ],
+        "C": [
+          49152,
+          57344
+        ],
+        "bytes": 8192
+      },
+      {
+        "bank": 48,
+        "file": [
+          393232,
+          401424
+        ],
+        "C": [
+          49152,
+          57344
+        ],
+        "bytes": 8192
+      }
+    ],
+    "implemented": false,
+    "requires_both_score_readers_and_root_jump_pointer_translation": true
+  },
+  "before_any_lease": [
+    "Confirm no native/public FF request outside these18 admitted request IDs.",
+    "New source-only packed score component must preserve every command and typed pointer target.",
+    "Rebind all54 retained packet extents and later named payload owners before any bank-wide move.",
+    "Poison/read-fetch traps, all-role/NMI/IRQ/foreign-owner proof and native acceptance remain required."
+  ]
+}
