@@ -1,15 +1,21 @@
 # Original music updates — December 12
 
-The current MMC5 nightly in Downloads is **`fea5fdd8`**. Reopen the ROM in
-Mesen to load the new playlists. [Scrooge](#scrooge-mcduck) now gets five
-different area songs.
+The current MMC5 nightly in Downloads is **`49c43b0f`**. Reopen the file
+in Mesen to load the new build. The [installed replay](wwf-delivery-1212.json)
+checked six wrestler starts and all 60 selections across the four Final
+Fantasy classes, the three Parodius alternates, Pit, GB Pit and Scrooge.
+The first verification restored the preceding nightly when the Pit test
+couldn't locate its comparison file. The corrected test completed with
+the same ROM bytes.
 
-The [installed replay](scrooge-delivery-1212.json) verified **60 selections**.
-That includes all 28 Final Fantasy cues, 15 Parodius area cues, ten Pit
-area cues and seven Scrooge cues. All 14 gameplay openings matched the
-private build. The first installation rolled back when the Pit test watched
-the previous address of the playback return. The corrected test reads
-that address from the assembled host and passed with the same ROM.
+The [Final Fantasy playlists](#final-fantasy-class-playlists) use 14 songs
+across four classes. In each of the five areas, all four classes have
+different music. The intro and Star selections also change with your class.
+
+The [roster check](character-music-gaps-1211.md#december-12-area-check)
+found five different area openings for each of the 101 entries.
+The [WWF table](#wwf-wrestlemania) shows how the six entrance songs rotate.
+There are still 36 characters using music from another game.
 
 ## Final Fantasy class playlists
 
@@ -67,12 +73,18 @@ inherits time and a vine entrance. A direct cold start left Fighter cycling
 through entry and death, so the test used 1-1's timer and entrance bits for
 all four sky visits. It did not test the climb into the room.
 
-The [current nightly replay](scrooge-delivery-1212.json) checked all 28
+The [Scrooge build replay](scrooge-delivery-1212.json) checked all 28
 selections from the installed file. All 8,764 calls matched the original
 driver, with 14 distinct melodies across the four playlists. The [room
 comparison](scrooge-native-1212.json) matched all 20 openings against
 [`87fc96a9`](scrooge-ff-base-1212.json) using the direct room setup above.
 All four classes still measured 64 lag frames in 64 game updates.
+
+The [December 12 installed replay](wwf-delivery-1212.json) verified all
+28 class selections and matched the Scrooge build across all 20 room
+openings. The four ground visits ran from Downloads and the remaining
+16 used the direct starts described above. The 20 openings still measured
+64 lag frames per 64 game updates.
 
 ### Where Final Fantasy spends its time
 
@@ -259,21 +271,58 @@ covered fallback, returning to the area music and switching to Vic Viper.
 The [mixer comparison](pa-area-mix-1212.json) tested shot, coin and block
 effects in all five areas with the three ships and the four FF classes.
 
+## WWF WrestleMania
+
+Each wrestler starts with their own entrance theme. The six songs rotate
+as you enter other areas. Each cell names the wrestler whose theme plays.
+For example, Hulk Hogan hears Bam Bam Bigelow in the underground bonus
+room and his own music again when he returns to the surface.
+
+| Wrestler | Ground | Water | Underground | Castle | Sky bonus |
+| --- | --- | --- | --- | --- | --- |
+| Ted DiBiase | DiBiase | Bigelow | Honky Tonk | Savage | Andre |
+| Bam Bam Bigelow | Bigelow | Honky Tonk | Savage | Andre | Hogan |
+| Honky Tonk Man | Honky Tonk | Savage | Andre | Hogan | DiBiase |
+| Randy Savage | Savage | Andre | Hogan | DiBiase | Bigelow |
+| Andre the Giant | Andre | Hogan | DiBiase | Bigelow | Honky Tonk |
+| Hulk Hogan | Hogan | DiBiase | Bigelow | Honky Tonk | Savage |
+
+The intro starts the ground theme. Star and event cues leave the current
+selection alone. The change applies during gameplay. Audio Test still
+has 42 entries.
+
+In the [first test](wwf-rooms-1212.json), all six ground songs restarted
+when the lives screen ended. The [second test](wwf-continuous-1212.json)
+recorded a single start for each song. The first 96 game updates matched
+the [previous nightly's sound register writes](wrestler-music-base-1212.json).
+Mesen still counted 96 lag frames during 48 idle and 48 walking updates
+for each wrestler. That measurement covers the entire game.
+
+The 30 openings use normal 1-1 starts and private direct starts for the
+other four rooms. The sky room uses the 1-1 entrance and timer. These
+tests check music at entry and do not cover full stage traversal.
+
+The [selector test](wwf-select-1212.json) covered 26,112 combinations
+of wrestler, request, current song and player state. The [data check](wwf-table-slot-1212.json)
+verified that moving the six theme numbers left every byte read by the
+original music and sound effect streams intact.
+
+The [playback check](wwf-track-1212.json) compared 14,400 updates across
+the six songs against the supplied game's driver. Bigelow's and Hogan's
+themes ended during that window and each restarted on the next update.
+The other four played through the observation window. A separate end-of-song
+test verified that all 30 wrestler and area combinations restart the
+selected song.
+
+The [pause and interrupt check](wwf-music-irq-1212.json) resumed all six
+characters and compared 3,674 interrupts during playback. The brief
+controller test did not trigger an original wrestler sound effect. A
+[separate audio test](wwf-music-fx-1212.json) put 1,170 requests in the
+three effect channels during area changes. All 18,628 sound register
+commands matched the original driver. This checks how the music handles
+the effects. It leaves action-specific sound triggers unverified.
+
 ## Music still in testing
-
-### WWF WrestleMania
-
-The [six wrestler openings](wrestler-music-base-1212.json) on `fea5fdd8`
-started from Downloads. Ted DiBiase, Bam Bam Bigelow, Honky Tonk Man,
-Randy Savage, Andre the Giant and Hulk Hogan each produced different audio.
-All six recorded 96 lag frames over 48 idle and 48 walking updates. This
-measures the whole game and does not isolate how much time the music takes.
-
-The [earlier routing test](wrestler-music-audit-1212.json) confirmed that
-the same wrestler's theme continues across all five areas. The proposed
-rotation keeps the wrestler's own theme on the ground and for the intro.
-It would use four other themes for water, underground, castles and bonus
-rooms. This rotation is still under review.
 
 ### Earlier player experiments
 

@@ -29,7 +29,8 @@ A native NES adaptation of [Super Mario Bros. Crossover](https://www.smbgames.be
 - **Easy and Hard modes.** Easy enables ordinary stomping for ground characters; Hard uses character-specific contact rules and the migrated Crossover 2.02 equipment systems.
 - **More than a reskin.** Zelda II Link has an upgrade/spell menu, SMB3 Mario has multiple forms and a P meter, and the Gradius/Parodius ships have graphical powerup bars.
 - **Options for testing and play.** Player outlines, level selection, invincibility, mid-air jumps, screen wrapping, a frozen timer and full power.
-- **An audio browser.** The expanded MMC5 build has 42 Audio Test entries. Each Final Fantasy class has a [seven-song playlist](docs/qa/music-integration-1211.md#final-fantasy-class-playlists). [Scrooge](docs/qa/music-integration-1211.md#scrooge-mcduck), Pit and GB Pit each have five area themes. In Options → Audio Test, use Up and Down to pick a character, Left and Right to choose a song, A to play and Start to stop.
+- **Music that changes with the area.** Each [Final Fantasy class](docs/qa/music-integration-1211.md#final-fantasy-class-playlists) gets five area themes, an intro and a Star theme. The [six wrestlers](docs/qa/music-integration-1211.md#wwf-wrestlemania) each start with their own entrance music and rotate through four other songs. Some characters still [borrow music from another game](docs/qa/character-music-gaps-1211.md#original-music-still-missing).
+- **Audio Test.** The expanded MMC5 build has 42 entries. Open Options → Audio Test. Up and Down pick a character, Left and Right choose a song, A plays it and Start stops it.
 
 The title opens a separate character-select screen. Use the D-pad to highlight a slot and **Select** to cycle its alternates. The [complete access list](docs/character-select-access.md) gives the row, column and Select presses for all 101 names, with the unfinished prototypes clearly marked.
 

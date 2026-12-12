@@ -6,6 +6,29 @@ original soundtrack, intentional sharing within a game, and an unrelated donor.
 death, game over, stage clear, castle clear, and hurry. Silence and shared world
 sound effects are separate from those music roles.
 
+## December 12 area check
+
+On `49c43b0f`, every character and alternate produced **five distinct area
+openings** for ground, water, underground, castle and sky bonus. A character
+can still borrow another game's music. The [36 characters using borrowed
+soundtracks](#original-music-still-missing) are listed separately below.
+
+The [505-request check](area-music-1212.json) found distinct pitch writes in
+the first 12 audio updates for 86 of the 101 entries. We checked the other
+15 over [180 updates](area-starts-1212.json). The eight SMB2 and Doki Doki
+Panic heroes first wrote ground pitches on update 13. Simon, Grant, Sypha
+and Alucard first wrote underwater pitches on update 51. Bill and Lance
+first wrote underwater pitches on update 55.
+
+Rogue Dawn chooses music using the room type as well as the request.
+The request-only check kept the ground room active and returned the same
+opening for four areas. [Five actual room starts in Mesen](rogue-area-1212.json)
+selected five different songs in world one. Only 1-1 used the normal start.
+The four direct starts include the regular entrance and timer adjustment for
+the sky room. These checks cover the openings only.
+
+## Build history
+
 The installed MMC5 ROM advanced from
 `6fd1e925f289827394ec3e6032a36690bd3f0ac2d5e1f6ef39a56b770bc30909` to
 `6fd6e514e5c80e798c3cb1ecb634a57d95b84b2b5ed3f8d68d00391d04fb18bd`
@@ -43,7 +66,7 @@ scene change or start with a rest.
 
 | Characters | Matching openings to investigate |
 | --- | --- |
-| Six wrestlers | Each wrestler still uses one entrance song across the five areas. The [six-theme audit](wrestler-music-audit-1212.json) describes the options for rotating them. |
+| Six wrestlers | [Five area themes each](music-integration-1211.md#wwf-wrestlemania) in `49c43b0f`. Each wrestler keeps their own entrance theme on the ground. |
 | Scrooge McDuck | [Five original DuckTales themes](music-integration-1211.md#scrooge-mcduck) in `fea5fdd8`. |
 | Pit and GB Pit | [Five different songs each](music-integration-1211.md#pit-and-gb-pit) in `87fc96a9`. The two variants use different songs for every matching area. |
 | Proto Man | [Five tracks after the whistle](music-integration-1211.md#mega-man-proto-man-and-samus) in `f1574e42`. |
@@ -54,8 +77,8 @@ scene change or start with a rest.
 | Darkwing Duck and the eight SMB2 and Doki Doki Panic heroes | Water and underground matched in the audit. [Fixed in `4dfcce81`](music-integration-1211.md#water-and-underground-music) for all nine. |
 | Octopus, TwinBee and Pentarou | [Five Parodius area themes each](music-integration-1211.md#parodius-area-music) in `ae2ea6ef`. |
 
-Twenty-five of the 31 flagged identities now have five verified area selections.
-The six wrestlers still use their own entrance music.
+All 31 entries with matching openings in the first check now have five
+verified area selections.
 
 The [Pit and GB Pit inventory](pit-area-variety-assessment-1211.json)
 originally found one area theme. Its intro and loop occupy 1,146 compressed
@@ -132,7 +155,7 @@ mapping often deliberately reuses a source tune for more than one SMB context.
 | FF Fighter, FF White Mage, FF Black Mage, FF Thief | Original NES Final Fantasy driver and complete score, mounted in `46a31512` | All 12 roles, shared world SFX and pause/owner lifecycle pass. Actual four-class starts and all 41 Music Test rows match private results; six foreign gameplay controls retain exact audio and lag counts. The classes still have substantial gameplay lag. [Qualification](ff-music-qualified-1211.json) · [Downloads delivery](ff-music-delivery-1211.json). |
 | Darkwing Duck | Original NES Darkwing driver and full source score, mounted in `c3baa9a4` | All 12 mapped roles, shared SFX and owner/pause lifecycle pass. Actual Downloads opening and all 41 Music Test rows match private results. Eight foreign gameplay controls retain their audio and lag counts. Remaining Darkwing lag: 20 per 64 opening updates, improved from 37 in the first uninstalled prototype. [Qualification](darkwing-music-qualified-1211.json) · [Delivery](darkwing-music-delivery-1211.json). |
 | SMB2 Mario, SMB2 Luigi, SMB2 Toad, SMB2 Peach, Imajin, Lina, Papa, Mama | Original SMB2 driver/data, `S2HostNmiTick` → `S2AudioTick` | Eight identities share the mounted SMB2 soundtrack. Water/cave reuse source4; ground1, castle8, bonus32, Star16. Hurry preserves the current theme and shared warning; it is not a separate original hurry tune. SMB2/FDS sharing is explicit. |
-| Hulk Hogan, Ted DiBiase, Bam Bam Bigelow, Honky Tonk Man, Randy Savage, Andre the Giant | Relocated original WWF WrestleMania driver | Each wrestler selects their own original theme (Hogan1, Ted6, Bam Bam7, Honky4, Randy2, Andre5). One entrance/theme selection is replayed across the host's area contexts; there is no 12-role WWF playlist. Dedicated area/event arrangements remain a policy task, not an unrelated-donor replacement. |
+| Hulk Hogan, Ted DiBiase, Bam Bam Bigelow, Honky Tonk Man, Randy Savage, Andre the Giant | Relocated original WWF WrestleMania driver | Each wrestler keeps their entrance theme on the ground. Four other songs rotate through the remaining areas. Star and event cues retain the current song. [Playlist table](music-integration-1211.md#wwf-wrestlemania) |
 | Rogue Dawn | Original Rogue Dawn driver/data and live source queues; source49:A770 through A62/C97 wrappers | Six original source area themes are selected from area/world context. Source gameplay effects/events use live original queues. A separate 12-role SMB cue playlist is not declared; bonus/intro/Star and shared event cue coverage need a role-by-role live-producer audit before claiming complete coverage. |
 
 GB Pit has a separate five-area playlist from **NES Kid Icarus**. Roll and Quick Man use
@@ -186,9 +209,15 @@ the four dispatch tables' 21 valid slots and all 64 physical flag inputs.
 The complete 16,664-byte source payload is retained alongside a 3,903-byte
 core; source/helper state needs 192 bytes before shared mixer buffers.
 
-One DMC descriptor was observed in these prefixes: `[15,0,1,8]`, using 129
-original bytes at `$C040..<$C0C1`. Complete future descriptors, hardware fetch,
-DAC, timing, pause and foreign-owner transitions still need qualification.
+The [drum command check](tmnt-dmc-closure-1211.json) identified a 129-byte
+sample. The [current placement study](tmnt-e110-current-1212.json) traced
+bank 110 back through nine reversible music changes. The sky music update
+changed 82 bytes elsewhere in this bank. A trial placement at `$FCC0` through
+`$FD40` preserves those changes, four SMB3 samples and the proposed 769 bytes
+for Ninja Gaiden. The driver would request `$F3` at `$4012`. The study
+ran in memory. The sample has not been installed. Playback still needs
+space for the score and player, safe bank switching and timing tests.
+
 Peak measured core Play/Init costs were 12,332/3,498 cycles. A historical
 native TMNT restoration was held for eight added skipped draws in a matched
 600-update Leonardo test; its host patch has not been adopted here. The next

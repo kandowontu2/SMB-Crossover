@@ -1,6 +1,6 @@
 {
   "MUSIC_PRIORITY_1211": {
-    "ff_area_gameplay_1212": "On fea5fdd8 all 20 FF room starts match the 87fc96a9 control in docs/qa/scrooge-ff-base-1212.json, including 2,333 source calls and 10,775 sound register commands. All four FF classes still logged 64 lag NMIs over 64 Main updates.",
+    "ff_area_gameplay_1212": "On 49c43b0f all 20 FF room starts matched fea5fdd8 including 2,333 original calls and 10,775 audio register requests. All 20 measured 64 lag frames in 64 game updates. The 28 Audio Test choices matched 8,764 calls and 14 distinct pitch sequences. See docs/qa/wwf-delivery-1212.json.",
     "private_followup_1212": {
       "Rogue_Dawn": "The sky scheduler and A62 and C97 optimizations are installed in adb520b5. Compare rogue-long-music-1212.json with rogue-next-native-1212.json for remaining night cost.",
       "Ryu": "Private 71a8800c on a5679b5b still costs 32 additional lag NMIs per 64 Main updates for both Ryu and Thomas despite faster API calls. Hold it. See docs/qa/ryu-cycles-native-1212.json.",
@@ -9,11 +9,22 @@
       "Ryu_input": "Use compose_scrooge_fast_1212.parent() for 87fc96a9, then compose_pit_fast_1212.inverse(raw) for ae2ea6ef and compose_parodius_area_1212.inverse(raw) for adb520b5. Follow the earlier inverses.",
       "Pit": "Installed 87fc96a9. C46 $C225..$C2FA and $D500..$DEED are occupied. See pit-music-core-1212.json, pit-host-menu-1212.json, pit-shared-1212.json and pit-delivery-1212.json. The earlier f75 trial was superseded by a faster owner check. Browser navigation up from Mario now reaches GB Pit first.",
       "Scrooge": "Delivered fea5fdd8. Five room themes passed. Scrooge opening measured 4 lag NMIs per 64 updates with the faster player, compared with 11 in the initial candidate and zero with the previous Amazon capture. Underground measured 17 per 32. See docs/qa/scrooge-native-1212.json.",
-      "WWF": "Six wrestler entrance tracks are distinct. See docs/qa/wrestler-music-audit-1212.json. This nightly retains the wrestler's own theme in all areas."
+      "WWF": "Delivered on 49c43b0f. All six themes rotate across five areas. No ground restart after the lives screen. All 30 openings show 96 lag frames in 96 updates. See docs/qa/music-integration-1211.md. The original actor SFX queues were tested directly. Brief controller actions did not trigger an actor cue."
     },
     "priority": "Continue remaining original character music on MMC5. The full roster, 1-1/all-powerup and lag goal stays active; do not mark it complete.",
     "ff_menu_on_area_nightly": "docs/qa/ff-playlists-native-1211.json SHA256 4dfba307a777f00b22443120a1b5701f2d54b8814466df6de3966e85336f9b41. Actual Downloads 4dfcce81, 28 controller selections, 313 audio ticks each. All 8,764 original calls matched, 14 distinct pitch sequences. No static screen failures. Single queue restored.",
     "delivered": {
+      "path": "C:/Users/kando/Downloads/SMB-Crossover-Latest-WIP-MMC5.nes",
+      "SHA256": "49c43b0fa56d658f24d90db10f95c3d694e3bd48c547862752910734a3b2b5f8",
+      "parent_SHA256": "fea5fdd8ef33c03c50d0ddc17308f8005bd58ec3945c78688ed479b84b0d3feb",
+      "qualification": "docs/qa/wwf-continuous-1212.json",
+      "qualification_SHA256": "54d4d9f09848229f2f9b53f5a9f47d7d19a4bb14de365fa5202c5b819a56cbfb",
+      "delivery": "docs/qa/wwf-delivery-1212.json",
+      "delivery_SHA256": "307f991f26bd2b85339a067bbff596265df3600d18d3e5678964202d35c1ea13",
+      "verification": "Downloads Mesen confirmed all 6 WWF and 4 FF ground openings, 28 FF, 15 Parodius, 10 Pit and 7 Scrooge Audio Test choices. Private direct starts covered the 24 remaining WWF and 16 FF rooms. Sky used the 1-1 entrance and timer. No traversal claim. Both patch guards passed and the installed bytes matched.",
+      "music": "Each wrestler keeps their entrance on the ground and hears four other themes in other rooms. FF classes have seven themes per class drawn from 14 songs with all classes different in every matching slot. The 505-request check with longer prefixes and Rogue Dawn scene controls found distinct area openings on all 101 entries. 36 still use borrowed music. Same 2 MiB MMC5 cartridge."
+    },
+    "scrooge_delivery_1212": {
       "path": "C:/Users/kando/Downloads/SMB-Crossover-Latest-WIP-MMC5.nes",
       "SHA256": "fea5fdd8ef33c03c50d0ddc17308f8005bd58ec3945c78688ed479b84b0d3feb",
       "parent_SHA256": "87fc96a965f63c8fa6df511476916fa3cf354eb1c9970e527a1c2d2401cd7bf0",
@@ -124,6 +135,13 @@
       "music": "OriginalDarkwing complete score/driver for12mappedroles, retainingFF4classes,SMB3all5,Kirby/Meta,Chip/Dale,Mini/SMB1Bowser andallotherpreviousroutes."
     },
     "current_source": {
+      "constructor": "tools/audit/compose_wwf_continuous_1212.py",
+      "constructor_SHA256": "c8cccc2a43e605c96c6004e0dceb4dfd9fdfd234d5316d81b9621d686c2b0fad",
+      "selector": "Raw 29 uses the existing WWF driver and six-theme table. A1 $BFA7 holds the current request separately from the encoded song and wrestler identity. The 42 Audio Test rows are unchanged. See docs/qa/music-integration-1211.md.",
+      "private": "docs/qa/wwf-continuous-1212.json",
+      "verification": "Downloads Mesen confirmed all 6 WWF and 4 FF ground openings, 28 FF, 15 Parodius, 10 Pit and 7 Scrooge Audio Test choices. Private direct starts covered the 24 remaining WWF and 16 FF rooms. Sky used the 1-1 entrance and timer. No traversal claim. Both patch guards passed and the installed bytes matched."
+    },
+    "scrooge_source_1212": {
       "constructor": "tools/audit/compose_scrooge_fast_1212.py",
       "constructor_SHA256": "9c3a6bf6bf1952c591d825d3c1fb3d7e9d734758d9099ae3fb8b1cc66fb3f40b",
       "selector": "Raw family 12 with DarkwingVariant zero uses the bank 49 DuckTales player for areas, intro and Star. Events fall back to the shared route. Refer to docs/qa/music-integration-1211.md.",
@@ -243,7 +261,7 @@
     "FF_work": "DELIVERED46a3, allfinal proof/current_source fields above. Checkpoints9cbc46ab/ca905f7d pushed exactsource/private/negativeevidence; successful source d624e0e9, independentb60fb674, qualification2fd6e4bb anddeliveryc50f69ec. e208 nativeextraKirbylag rejected; V2 literaloldbridge andFF-only20Bentry resolvedit. FirstV2 controls6249737d passedall6binarycases butsourceguardfailed during captured-reference fix; preservednegative and reranall6frozen387ae successfully. FF files nowfrozen.",
     "Darkwing_work": "DELIVEREDc3ba, current_source aboveauthoritative. b527sourcec162d163/native4ae71d22 held37lag;0f1av2 improved27, allsource/review/Menu/8nativecontrols passed butnotinstalled. V3provenread+6loan brought20lag. First41ad V3 omittednewdispatch publication andfailednativezeroInit; genuineproductionnegative60e96011 retained, thenjournal correctedandcoldinversefixed beforec3ba. Finalsource011578bc/reviewa7ea7c9a/private66a97cae+8bf0c3a1+controls b07688fd/qualified7d712eb0/actualcd3478a5. AllfrozenDWfilespushed7bf4649d; delivery/docs commitnext.",
     "Ryu_work": "Private 8266e495 and faster 477103fc trials remain uninstalled. Recover 470ba0d6 with Area.inverse(Legacy.parent()), then Classes.inverse for c3baa9a4. Apply both area layers after Ryu, relocating JDwTracks. The 13/15 stream cycles and all 43 retained roots passed. Prior fast trial measured 32 and 64 lag frames per 64 updates for Ryu and Thomas. Validate the revised effect overlay, lifetime, IRQ and performance before delivery.",
-    "area_audit": "Of the 31 flagged entries in the original 505 area checks, 22 now have five verified themes. The six wrestlers retain entrance music by request. Pit, GB Pit and Scrooge still need distinct area tracks. This does not resolve the separate franchise music backlog.",
+    "area_audit": "All 31 entries with repeated area openings on 470ba0d6 have five verified area choices. 49c43b0f check of all 101 via docs/qa/area-music-1212.json, area-starts-1212.json and rogue-area-1212.json. Distinct opening sequences do not establish full song or franchise coverage.",
     "music_trials_1212": "docs/qa/music-trials-summary-1212.json. Parodius water fits by itself in 7,603 bytes. All four scores need 27,177. The FF reader optimization is held. The main loop exceeds 37,500 cycles without enemies before music. The revised Ryu score adds 32 lag frames per 64 updates to each of Ryu and Thomas. Do not ship this trial.",
     "Ryu_STAR_correction": "Record 8 writes zero to $4015 and stops. The powered Star callback baseline e04c955c and comparison 2f0f2077 show no SMB Star music. This uses a mature Star actor fixture, not a controller-earned pickup.",
     "Ryu_checkpoints": "EightcompactimmutableDocsreceiptsnowcopied+hashverified; originalboundbuildreceiptsstayasrequiredcompilerinputs (~105KB) untilversionedauthority/on-demandrestore. No source trees duplicated. Original3837eb2f,fast78b8fcef,realmixer040aac4a,DMCv2680b8f84,invalidgrammarnegativee94cc54a,E110geometry991ccb6f,CPUreadersb61a6777,legacySFX0da1a0b2. Ryu prototypeFB17 sourceactivelychanging; notcheckpointed asaccepted. Rootcurrentnightlyc3ba unaffected.",
@@ -359,13 +377,13 @@
     "storage": "Completed receipts were moved into Docs; generated build copies were removed. Final delivery check:build2,931,531,805bytes/19,997files, below5GB/20,000caps. Shared native queue contains only candidate.nes (exact installed ddfd bytes) and its generated controller. No videos, captures, backups or releases. A new small FF lifetime source study may add one owned receipt."
   },
   "CURRENT_NIGHTLY": {
-    "sha256": "fea5fdd8ef33c03c50d0ddc17308f8005bd58ec3945c78688ed479b84b0d3feb",
-    "parent_sha256": "87fc96a965f63c8fa6df511476916fa3cf354eb1c9970e527a1c2d2401cd7bf0",
+    "sha256": "49c43b0fa56d658f24d90db10f95c3d694e3bd48c547862752910734a3b2b5f8",
+    "parent_sha256": "fea5fdd8ef33c03c50d0ddc17308f8005bd58ec3945c78688ed479b84b0d3feb",
     "path": "C:/Users/kando/Downloads/SMB-Crossover-Latest-WIP-MMC5.nes",
-    "receipt_path": "docs/qa/scrooge-delivery-1212.json",
-    "composer": "tools/audit/compose_scrooge_fast_1212.py",
-    "verification": "14 Mesen openings matched the tested ROM. Controller input from Downloads verified 28 FF, 15 Parodius, 10 Pit and 7 Scrooge selections. Private tests covered all 42 menu rows, five Scrooge and 20 FF room starts. Non-ground starts used direct room selection. Sky used the 1-1 start and timer. No full traversal claim.",
-    "receipt_SHA256": "9076750b556a2e1951eef31d1c742c439539589ea897c3c725cd566c3458aa6e"
+    "receipt_path": "docs/qa/wwf-delivery-1212.json",
+    "composer": "tools/audit/compose_wwf_continuous_1212.py",
+    "verification": "Downloads Mesen confirmed all 6 WWF and 4 FF ground openings, 28 FF, 15 Parodius, 10 Pit and 7 Scrooge Audio Test choices. Private direct starts covered the 24 remaining WWF and 16 FF rooms. Sky used the 1-1 entrance and timer. No traversal claim. Both patch guards passed and the installed bytes matched.",
+    "receipt_SHA256": "307f991f26bd2b85339a067bbff596265df3600d18d3e5678964202d35c1ea13"
   },
   "ACTIVE_NATIVE_QUEUE": "Root owns one Mesen queue. The combined private test and Downloads delivery finished successfully. The shared candidate matches the installed ROM and the controller is idle. No backups, captures, patches or releases.",
   "NEXT_LARGER_SHARED_WORK_1203": {
