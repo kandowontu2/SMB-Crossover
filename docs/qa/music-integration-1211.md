@@ -1,6 +1,6 @@
 # Original music updates — December 12
 
-The current MMC5 nightly in Downloads is **`adb520b5`**. Reopen the ROM in
+The current MMC5 nightly in Downloads is **`ae2ea6ef`**. Reopen the ROM in
 Mesen to load the new playlists.
 
 ## Final Fantasy class playlists
@@ -56,6 +56,12 @@ visits, a private copy entered each room directly. The sky room normally
 inherits time and a vine entrance. A direct cold start left Fighter cycling
 through entry and death, so the test used 1-1's timer and entrance bits for
 all four sky visits. It did not test the climb into the room.
+
+The [December 12 nightly replay](pa-area-delivery-1212.json) checked all 28
+selections from the installed file. All 8,764 calls matched the original
+driver, with 14 distinct melodies across the four playlists. The [room
+comparison](pa-ff-rooms-1212.json) also matched all 20 openings against
+`adb520b5`, using the same direct room setup described above.
 
 ### Where Final Fantasy spends its time
 
@@ -121,18 +127,57 @@ comparison inside the loop. The result matched across 68,096 inputs and
 replay](rogue-next-delivery-1212.json) verified the same eight openings and
 all 28 Final Fantasy selections again.
 
+## Parodius area music
+
+Octopus, TwinBee and Pentarou each have a personal ground theme and four
+shared Parodius tracks for water, underground, castle and sky bonus rooms.
+Vic Viper keeps his Gradius soundtrack. Intro, Star and event music for
+the three alternates still use the old fallback.
+
+In **Options → Audio Test**, press Up nine times from Mario for Pentarou,
+ten times for TwinBee or eleven for Octopus. Use Left and Right for the
+area, A to play and Start to stop.
+
+The [installed replay](pa-area-delivery-1212.json) matched the [private
+build](pa-area-native-1212.json) on all 15 Audio Test selections and 11
+gameplay openings. The private test also covered all 15 room starts and
+pause and resume on the ground. Non-ground rooms used direct entry. The
+sky test used the ordinary 1-1 entrance and timer. Each of the seven tracks
+played through its first loop in Audio Test. Across 24,525 updates the
+longest audio interrupt took 28,071 cycles. The [41-character menu
+check](pa-all-heroes-1212.json) found no missed audio ticks or flicker in
+the measured frames.
+
+| Character | 1-1 lag frames before | 1-1 lag frames after | Underground after |
+| --- | ---: | ---: | ---: |
+| Octopus | 0 | 3 | 14 |
+| TwinBee | 0 | 1 | 12 |
+| Pentarou | 1 | 3 | 13 |
+
+These are 32-update samples. The underground visits start directly in
+the room. A [shared ownership check](pa-fast-1212.json) and [faster
+instrument reads](parodius-player-savings-1212.json) saved CPU time.
+Kirby and Darkwing Duck each improved by one lag frame over 64 opening
+updates. SMB3 Mario, the four Final Fantasy classes and Vic Viper stayed
+at their previous counts.
+
+The [sample and interrupt checks](pa-irq-verified-1212.json) covered
+45,284 interrupts in 14 situations. [Source tests](parodius-retire-lifecycle-1212.json)
+covered fallback, returning to the area music and switching to Vic Viper.
+The [mixer comparison](pa-area-mix-1212.json) tested shot, coin and block
+effects in all five areas with the three ships and the four FF classes.
+
 ## Music still in testing
 
-The [Parodius and Ninja Gaiden test results](music-checkpoints-1212.json)
-cover two separate experiments. Neither is part of the nightly.
+The [initial Parodius and Ninja Gaiden tests](music-checkpoints-1212.json)
+covered two separate experiments.
 
 * The compact Parodius player matched all 22 music requests over 87,130
-  calls. The proposed MMC5 version uses 4,658 bytes of code, 11,716 bytes
+  calls. The MMC5 version uses 4,658 bytes of code, 11,716 bytes
   of score data and 141 bytes for the connection to the mixer. It depends
-  on replacing the three current ground streams. The first integration
-  should use the seven songs needed for five areas. Some other tracks
-  took more than a frame in the isolated test. In-game timing, transitions,
-  interrupts and sample playback still need verification.
+  on [retiring the three captured ground streams](parodius-retire-1212.json).
+  Seven songs are active. Some of the remaining requests took more than a
+  frame in isolation and need further work before use.
 * The faster Ninja Gaiden player reduced peak music call time in
   [two Mesen openings](ryu-cycles-native-1212.json). Ryu still had 32
   lag frames and Thomas had 64 over 64 updates. Both results are 32 worse
@@ -356,17 +401,17 @@ Each comparison covers the first 64 gameplay updates.
 | 6-2 | Night | 58 | 61 |
 
 The music changed in all four tests. The two nighttime slowdowns need
-more work. Downloads still contains the earlier Rogue Dawn selection.
+more work. The faster reader and sky selection shipped in `adb520b5`.
 
 ### Parodius score tests
 
 The [four area score tests](music-trials-summary-1212.json) verified repeat
 points and reuse of the existing samples. Water now fits in 7,603 bytes.
 The isolated player reproduced 24,387 ordered sound register writes over
-6,904 frames, including two full loops. The four tracks together still need
-27,177 bytes against 10,766 currently available. This used a temporary
-test slot. The three Parodius pilots still have only their original ground
-music in the nightly.
+6,904 frames, including two full loops. That experiment needed 27,177
+bytes for four tracks and had 10,766 available. The [compact player](#parodius-area-music)
+fits by using the original score data and reusing space from the three
+captured streams.
 
 Evidence: [FF qualification](ff-music-qualified-1211.json),
 [actual Downloads delivery](ff-music-delivery-1211.json),

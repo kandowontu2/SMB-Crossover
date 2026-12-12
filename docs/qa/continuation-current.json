@@ -4,13 +4,26 @@
     "private_followup_1212": {
       "Rogue_Dawn": "The sky scheduler and A62 and C97 optimizations are installed in adb520b5. Compare rogue-long-music-1212.json with rogue-next-native-1212.json for remaining night cost.",
       "Ryu": "Private 71a8800c on a5679b5b still costs 32 additional lag NMIs per 64 Main updates for both Ryu and Thomas despite faster API calls. Hold it. See docs/qa/ryu-cycles-native-1212.json.",
-      "queue": "Root owns one Mesen queue. Session 90764 verified delivery and 40288 verified all 20 FF room choices on adb520b5. Both exited 0 and the idle controller was restored. No backups, captures, patches or releases.",
-      "Parodius": "Uninstalled 22-track player and 4,658-byte production prototype. See docs/qa/music-checkpoints-1212.json and tools/audit/plan_parodius_compact_host_1212.py. First mount seven tracks for all five areas. Prove retired stream ownership before placing C42, use modes 8/9 with JPaCoreReturn and retain the original E43 DMC samples. IRQ, DMA, gameplay, timing and menu still pending.",
-      "Ryu_input": "Use Sky.inverse(Reader.inverse(Next.parent())) on adb520b5. Sky is compose_sky_music_1212, Reader is compose_rogue_reader_music_1212 and Next is compose_rogue_next_music_1212."
+      "queue": "Root owns one Mesen queue. The combined private test and Downloads delivery finished successfully. The shared candidate matches the installed ROM and the controller is idle. No backups, captures, patches or releases.",
+      "Parodius": "Delivered in ae2ea6ef. Seven active requests for the five areas. Intro, Star and events remain on fallback. Release on an injected variant change requires a new area request. Work on underground lag. See docs/qa/pa-area-native-1212.json.",
+      "Ryu_input": "On ae2ea6ef first recover adb520b5 with compose_parodius_area_1212.parent(), then apply Next.inverse, Reader.inverse and Sky.inverse as needed.",
+      "Pit": "docs/qa/pit-source-1212.json has ten promising 900-frame source prefixes. Confirm complete loops and read boundaries before any route changes.",
+      "Scrooge": "docs/qa/scrooge-audio-scope-1212.md has the bank 3 estimate. The 180-byte margin is conditional."
     },
     "priority": "Continue remaining original character music on MMC5. The full roster, 1-1/all-powerup and lag goal stays active; do not mark it complete.",
     "ff_menu_on_area_nightly": "docs/qa/ff-playlists-native-1211.json SHA256 4dfba307a777f00b22443120a1b5701f2d54b8814466df6de3966e85336f9b41. Actual Downloads 4dfcce81, 28 controller selections, 313 audio ticks each. All 8,764 original calls matched, 14 distinct pitch sequences. No static screen failures. Single queue restored.",
     "delivered": {
+      "path": "C:/Users/kando/Downloads/SMB-Crossover-Latest-WIP-MMC5.nes",
+      "SHA256": "ae2ea6efc0c16b97369514181617d1831032936bd464e181a990200eb319687f",
+      "parent_SHA256": "adb520b5d99a540b62c74d88ce2cded9d393bcd6cca1bf1e423296bb7b2d9d8b",
+      "qualification": "docs/qa/pa-area-native-1212.json",
+      "qualification_SHA256": "43fe244c3ebee4ec18139860c85a02c0f4c9cfcb281bc3c9bfa90f64aa609b8c",
+      "delivery": "docs/qa/pa-area-delivery-1212.json",
+      "delivery_SHA256": "3d9b3692d479dc7fa9dfd265f78d207b3b2da5f41a51db002441825978eb737f",
+      "verification": "All 11 controller openings matched the tested image. Downloads replayed 28 Final Fantasy selections with 14 distinct melodies and 15 Parodius selections with 7. Private direct room checks covered all 20 FF and 15 Parodius combinations. Sky used the 1-1 start and timer. No traversal claim.",
+      "music": "Octopus, TwinBee and Pentarou have five Parodius area tracks apiece. No ROM size, mapper or RAM change. All four FF class playlists retained."
+    },
+    "rogue_next_delivery_1212": {
       "path": "C:/Users/kando/Downloads/SMB-Crossover-Latest-WIP-MMC5.nes",
       "SHA256": "adb520b5d99a540b62c74d88ce2cded9d393bcd6cca1bf1e423296bb7b2d9d8b",
       "parent_SHA256": "8929446a5d8513f31bab7fdef0cbdd52f3095f5796ed208bf1639de9a0298c92",
@@ -88,6 +101,13 @@
       "music": "OriginalDarkwing complete score/driver for12mappedroles, retainingFF4classes,SMB3all5,Kirby/Meta,Chip/Dale,Mini/SMB1Bowser andallotherpreviousroutes."
     },
     "current_source": {
+      "constructor": "tools/audit/compose_parodius_area_1212.py",
+      "constructor_SHA256": "560c6020fccae34538e36d0146023d93e7d9c7ce4aa2a02d27d6e53422abfcae",
+      "selector": "The five area requests use the compact Parodius player for raw 18 variants 1 through 3. Other cues use the existing fallback. Use compose_parodius_area_1212.parent() to recover adb520b5 in memory. See docs/qa/music-integration-1211.md.",
+      "private": "docs/qa/pa-area-native-1212.json",
+      "verification": "All 11 controller openings matched the tested image. Downloads replayed 28 Final Fantasy selections with 14 distinct melodies and 15 Parodius selections with 7. Private direct room checks covered all 20 FF and 15 Parodius combinations. Sky used the 1-1 start and timer. No traversal claim."
+    },
+    "rogue_next_source_1212": {
       "constructor": "tools/audit/compose_rogue_next_music_1212.py",
       "constructor_SHA256": "3c4b80b4de5073988ef711d88de21dd7950e36e5cbc16913e8428b2597c40047",
       "selector": "Six C97 bytes change. For an f1574e42 input use compose_rogue_reader_music_1212.inverse(compose_rogue_next_music_1212.parent()) in memory.",
@@ -184,14 +204,15 @@
       },
       "limitation": "Original music adds CPU cost; do not claim lag-free. Mini remains0 in unchanged foreign controls."
     },
-    "capacity": "17,541 exact fragment bytes remain from the 46,591-byte pool after FF (9,542), Darkwing (19,441) and FF class selection (67). Reserving FF banks 47 and 48 in full leaves 10,766 conservative bytes including a largest span of 7,839. No C108 page 8 grant. Stay on MMC5.",
+    "capacity": "The Parodius update leaves 5,101 bytes in the conservative music pool. Largest contiguous gap is 2,816 bytes in bank 46 at $B500. Do not double count the same pool across Pit, DuckTales and future work. See docs/qa/scrooge-audio-scope-1212.md.",
+    "before_Parodius_capacity": "17,541 exact fragment bytes remain from the 46,591-byte pool after FF (9,542), Darkwing (19,441) and FF class selection (67). Reserving FF banks 47 and 48 in full leaves 10,766 conservative bytes including a largest span of 7,839. No C108 page 8 grant. Stay on MMC5.",
     "ryu_status_progress": "The private A102 and E109/E110 return and late-play correction passed all seven shared world effects on the original 8266 trial. See docs/qa/ryu-return-bank-patch-1211.json. Revalidate on fast C55 before use, with all relevant lifecycle, timing and IRQ checks.",
     "remaining": "36 full donor identities,3partialParodius heroes and version/franchise gaps in docs/qa/character-music-gaps-1211.md. Darkwing/FF are delivered; originalNinjaGaiden replacement forfunding andTMNT stillunmounted. Thomas'sNGdonor mustnotbe countedoriginalKungFu afterraw10replacement.",
     "team": "December 12 helpers used gpt-6.1-sol xhigh. They tested FF cost, Proto routing, Parodius tracks, Samus sky and Ryu interrupts. Root owns the single Mesen queue.",
     "FF_work": "DELIVERED46a3, allfinal proof/current_source fields above. Checkpoints9cbc46ab/ca905f7d pushed exactsource/private/negativeevidence; successful source d624e0e9, independentb60fb674, qualification2fd6e4bb anddeliveryc50f69ec. e208 nativeextraKirbylag rejected; V2 literaloldbridge andFF-only20Bentry resolvedit. FirstV2 controls6249737d passedall6binarycases butsourceguardfailed during captured-reference fix; preservednegative and reranall6frozen387ae successfully. FF files nowfrozen.",
     "Darkwing_work": "DELIVEREDc3ba, current_source aboveauthoritative. b527sourcec162d163/native4ae71d22 held37lag;0f1av2 improved27, allsource/review/Menu/8nativecontrols passed butnotinstalled. V3provenread+6loan brought20lag. First41ad V3 omittednewdispatch publication andfailednativezeroInit; genuineproductionnegative60e96011 retained, thenjournal correctedandcoldinversefixed beforec3ba. Finalsource011578bc/reviewa7ea7c9a/private66a97cae+8bf0c3a1+controls b07688fd/qualified7d712eb0/actualcd3478a5. AllfrozenDWfilespushed7bf4649d; delivery/docs commitnext.",
     "Ryu_work": "Private 8266e495 and faster 477103fc trials remain uninstalled. Recover 470ba0d6 with Area.inverse(Legacy.parent()), then Classes.inverse for c3baa9a4. Apply both area layers after Ryu, relocating JDwTracks. The 13/15 stream cycles and all 43 retained roots passed. Prior fast trial measured 32 and 64 lag frames per 64 updates for Ryu and Thomas. Validate the revised effect overlay, lifetime, IRQ and performance before delivery.",
-    "area_audit": "The 505 area requests on 470ba0d6 flagged 31 identities. Nineteen now have five verified selections. Six wrestlers retain personal entrance songs by request. Rogue Dawn selects five themes per world. Pit and GB Pit, Scrooge, and the three Parodius alternates need more scores.",
+    "area_audit": "Of the 31 flagged entries in the original 505 area checks, 22 now have five verified themes. The six wrestlers retain entrance music by request. Pit, GB Pit and Scrooge still need distinct area tracks. This does not resolve the separate franchise music backlog.",
     "music_trials_1212": "docs/qa/music-trials-summary-1212.json. Parodius water fits by itself in 7,603 bytes. All four scores need 27,177. The FF reader optimization is held. The main loop exceeds 37,500 cycles without enemies before music. The revised Ryu score adds 32 lag frames per 64 updates to each of Ryu and Thomas. Do not ship this trial.",
     "Ryu_STAR_correction": "Record 8 writes zero to $4015 and stops. The powered Star callback baseline e04c955c and comparison 2f0f2077 show no SMB Star music. This uses a mature Star actor fixture, not a controller-earned pickup.",
     "Ryu_checkpoints": "EightcompactimmutableDocsreceiptsnowcopied+hashverified; originalboundbuildreceiptsstayasrequiredcompilerinputs (~105KB) untilversionedauthority/on-demandrestore. No source trees duplicated. Original3837eb2f,fast78b8fcef,realmixer040aac4a,DMCv2680b8f84,invalidgrammarnegativee94cc54a,E110geometry991ccb6f,CPUreadersb61a6777,legacySFX0da1a0b2. Ryu prototypeFB17 sourceactivelychanging; notcheckpointed asaccepted. Rootcurrentnightlyc3ba unaffected.",
@@ -307,15 +328,15 @@
     "storage": "Completed receipts were moved into Docs; generated build copies were removed. Final delivery check:build2,931,531,805bytes/19,997files, below5GB/20,000caps. Shared native queue contains only candidate.nes (exact installed ddfd bytes) and its generated controller. No videos, captures, backups or releases. A new small FF lifetime source study may add one owned receipt."
   },
   "CURRENT_NIGHTLY": {
-    "sha256": "adb520b5d99a540b62c74d88ce2cded9d393bcd6cca1bf1e423296bb7b2d9d8b",
-    "parent_sha256": "8929446a5d8513f31bab7fdef0cbdd52f3095f5796ed208bf1639de9a0298c92",
+    "sha256": "ae2ea6efc0c16b97369514181617d1831032936bd464e181a990200eb319687f",
+    "parent_sha256": "adb520b5d99a540b62c74d88ce2cded9d393bcd6cca1bf1e423296bb7b2d9d8b",
     "path": "C:/Users/kando/Downloads/SMB-Crossover-Latest-WIP-MMC5.nes",
-    "receipt_path": "docs/qa/rogue-next-delivery-1212.json",
-    "composer": "tools/audit/compose_rogue_next_music_1212.py",
-    "verification": "Eight Downloads openings matched the private candidate. All 28 FF selections replayed exactly over 8,764 calls with 14 distinct pitch signatures. Rogue Dawn 1-1 stayed at 11 lag NMIs per 64 updates. Relative to f1574e42 the private 192-update cloud starts took 66 fewer video frames each by day and 7 or 5 more at night. No vine or full campaign claim.",
-    "receipt_SHA256": "f4e9f00a61fc72c3a07ee4568ae6b39e6ae0a97ac17958b851796d653230b622"
+    "receipt_path": "docs/qa/pa-area-delivery-1212.json",
+    "composer": "tools/audit/compose_parodius_area_1212.py",
+    "verification": "All 11 controller openings matched the tested image. Downloads replayed 28 Final Fantasy selections with 14 distinct melodies and 15 Parodius selections with 7. Private direct room checks covered all 20 FF and 15 Parodius combinations. Sky used the 1-1 start and timer. No traversal claim.",
+    "receipt_SHA256": "3d9b3692d479dc7fa9dfd265f78d207b3b2da5f41a51db002441825978eb737f"
   },
-  "ACTIVE_NATIVE_QUEUE": "Root owns one Mesen queue. Session 90764 verified delivery and 40288 verified all 20 FF room choices on adb520b5. Both exited 0 and the idle controller was restored. No backups, captures, patches or releases.",
+  "ACTIVE_NATIVE_QUEUE": "Root owns one Mesen queue. The combined private test and Downloads delivery finished successfully. The shared candidate matches the installed ROM and the controller is idle. No backups, captures, patches or releases.",
   "NEXT_LARGER_SHARED_WORK_1203": {
     "implemented": false,
     "FF_auth_lifetime": "Remaining is turning a concrete read-only writer census into one small source checker/receipt. Expected16-byte key is BE:AF0E:a716000c01ec0e521c7648ffcfc9a9ba. Actual physicalRAM3 header writers are own loader BE:AACD/AAEA/AB1A/AB22/AB32 and invalidatorABD5; BE:BFE8 targets physicalRAM2 and is not a header writer. Ordinary selected22 Guest/Video/nativeaux graphs and IRQ/audio contain no header/key writers under the initialized nonnested source scope. Previous-owner727D==25 retirement/full fallback is outside this proposed scope and keeps full checks.",

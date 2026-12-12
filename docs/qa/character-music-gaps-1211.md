@@ -17,7 +17,7 @@ their original soundtrack is now mounted. Mini Mario and SMB1 Bowser then gained
 native SMB music in the delivered nightly
 `75bf7fbc2786326bdb2a944aab3945360503dae6e470d57bdd6a7aa4eb583632`.
 The Final Fantasy class update was `470ba0d6`. The latest MMC5 build is
-`adb520b5d99a540b62c74d88ce2cded9d393bcd6cca1bf1e423296bb7b2d9d8b`.
+`ae2ea6efc0c16b97369514181617d1831032936bd464e181a990200eb319687f`.
 All four Final Fantasy classes have [individual area playlists](music-integration-1211.md).
 The 14 looping themes cover seven different cues per class. The actual
 [Downloads replay](ff-class-music-delivery-1211.json) covers all four starts
@@ -51,15 +51,22 @@ scene change or start with a rest.
 | Rogue Dawn | [Five themes per world](music-integration-1211.md#rogue-dawn-sky-music) in `8929446a`. The sky bonus uses the next world's ground theme. |
 | Simon, Grant, Sypha and Alucard | Water and bonus used the same track. [Fixed in `a5679b5b`](music-integration-1211.md#link-and-castlevania-area-music). |
 | Darkwing Duck and the eight SMB2 and Doki Doki Panic heroes | Water and underground matched in the audit. [Fixed in `4dfcce81`](music-integration-1211.md#water-and-underground-music) for all nine. |
+| Octopus, TwinBee and Pentarou | [Five Parodius area themes each](music-integration-1211.md#parodius-area-music) in `ae2ea6ef`. |
 
-Nineteen of the 31 flagged identities now have five verified area selections.
-Of the remaining 12, the six wrestlers intentionally keep their entrance
-music. The other six are Pit, GB Pit, Scrooge and the three Parodius alternates.
+Twenty-two of the 31 flagged identities now have five verified area selections.
+The six wrestlers intentionally keep their entrance music. Pit, GB Pit and
+Scrooge still need more area themes.
 
 The [Pit and GB Pit inventory](pit-area-variety-assessment-1211.json)
 found one usable area theme. Its intro and loop occupy 1,146 compressed
 bytes. The two other shared cues are short jingles. Four more area themes
-would require additional music data.
+would require additional music data. A [900-frame check of the local Kid
+Icarus driver](pit-source-1212.json) found ten different openings with pitch
+writes after frame 800. It used bank 4, reset at `$A000`, tick at `$A003`
+and one bit at a time in `$0384` or `$0385`. Each opening needs its actual
+loop and score reads checked before it can be assigned. The [Scrooge
+estimate](scrooge-audio-scope-1212.md) gives five potential songs a small
+space margin before adaptation.
 
 ## Original music still missing
 
@@ -68,7 +75,7 @@ route; a source-game name in the target column identifies the replacement work.
 
 | Identity or same-game alternates | Actual current music | Remaining original music |
 | --- | --- | --- |
-| Octopus, TwinBee, Pentarou | Each hero's original Parodius ground theme and Kid Icarus elsewhere | Water, underground, castle, bonus, intro, Star, death, game over, stage clear, castle clear and hurry. The [compact 22-track player](music-integration-1211.md#music-still-in-testing) is in testing. |
+| Octopus, TwinBee, Pentarou | Each ship's original ground theme and four more [Parodius area tracks](music-integration-1211.md#parodius-area-music) | Intro, Star, death, game over, stage clear, castle clear and hurry still use fallback music. |
 | Leonardo, Raphael, Michelangelo, Donatello | Rygar | [Twelve roles](tmnt-music-roles-v2-1211.json) including five distinct areas. The [mixer](tmnt-fast-mixer-1211.json) passed 3,084 comparisons with the supplied score driver. [Sample reads](tmnt-dmc-closure-1211.json) and a [possible sample location](tmnt-e110-overlay-1211.json) are checked. Gameplay integration and timing are pending. |
 | Zelda II Link | Zelda 1 | All 12 Zelda II roles. Exact original NSF and role plan exist. |
 | Grant, Sypha, Alucard | Castlevania 1 | All 12 Castlevania III roles. Exact original NSF and role plan exist. |
