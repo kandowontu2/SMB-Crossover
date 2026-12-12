@@ -49,7 +49,7 @@ scene change or start with a rest.
 | Mega Man and Samus | Ground matches bonus. |
 | Rogue Dawn | Ground, water, underground and castle match. Check real scene transitions. |
 | Simon, Grant, Sypha and Alucard | No pitched writes during the first 12 updates of water and bonus. |
-| Darkwing Duck and the eight SMB2 and Doki Doki Panic heroes | Water and underground use the same song in each driver. |
+| Darkwing Duck and the eight SMB2 and Doki Doki Panic heroes | Water and underground matched in the audit. [Fixed in `4dfcce81`](music-integration-1211.md#water-and-underground-music) for all nine. |
 
 ## Original music still missing
 

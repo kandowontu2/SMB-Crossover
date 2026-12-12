@@ -1,8 +1,11 @@
 # Original music updates — December 11
 
+The current MMC5 nightly in Downloads is **`4dfcce81`**. Reopen the ROM in
+Mesen to load the new playlists.
+
 ## Final Fantasy class playlists
 
-The Downloads nightly is **`470ba0d6`**. Each class has seven different themes.
+Each class has seven different themes, introduced in `470ba0d6`.
 Switching classes also changes the music in each of these seven situations.
 Death, game over, stage clear, castle clear and the hurry cue stay shared.
 
@@ -30,6 +33,32 @@ It takes 67 new bytes in the existing FF bank and redirects two address bytes.
 four cold starts and all 41 Music Test rows. Each FF row ran for 313 audio ticks
 and passed 30 static screen checks. Each class still measured 64 lag frames
 over 64 gameplay updates at the start of 1-1.
+
+## Water and underground music
+
+SMB2 Mario, Luigi, Toad and Peach plus Imajin, Lina, Papa and Mama use the
+SMB2 character select theme underwater. The cave theme stays underground.
+Darkwing keeps Liquidator's Sewer for water and gets Megavolt's Warehouse
+underground. The [Darkwing track list](https://www.zophar.net/music/nintendo-nes-nsf/darkwing-duck)
+identifies the two songs. All nine have five distinct ground, water,
+underground, castle and bonus selections. Three changed table bytes cover
+the nine characters. The Final Fantasy music and the size of the ROM are
+unchanged.
+
+The [source checks](area-music-source-1211.json) verify five areas per
+character and the SMB2 return to water music after Star. In Mesen,
+Darkwing's underground song advanced once per frame for 1,273 ticks and
+matched the original driver. [SMB2 Luigi entered water through the 5-2
+pipe](area-music-water-pipe-1211.json) with invincibility enabled. The
+music switched correctly for all 180 observed underwater frames.
+[Eleven replays from Downloads](area-music-delivery-1211.json) matched
+the tested ROM, including all eight SMB2 and Doki Doki Panic openings.
+
+**Known issue in 2-2.** SMB2 Mario stalls during the automatic pipe entrance
+when starting there from level select. The previous build and this one
+reached the same stalled position. A [separate private test](area-music-native-1211.json)
+started directly in the water room to check the music for all eight heroes.
+Only that test skips the entrance.
 
 ## Darkwing Duck and earlier integrations
 
