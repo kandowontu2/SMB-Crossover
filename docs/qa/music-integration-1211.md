@@ -261,6 +261,22 @@ effects in all five areas with the three ships and the four FF classes.
 
 ## Music still in testing
 
+### WWF WrestleMania
+
+The [six wrestler openings](wrestler-music-base-1212.json) on `fea5fdd8`
+started from Downloads. Ted DiBiase, Bam Bam Bigelow, Honky Tonk Man,
+Randy Savage, Andre the Giant and Hulk Hogan each produced different audio.
+All six recorded 96 lag frames over 48 idle and 48 walking updates. This
+measures the whole game and does not isolate how much time the music takes.
+
+The [earlier routing test](wrestler-music-audit-1212.json) confirmed that
+the same wrestler's theme continues across all five areas. The proposed
+rotation keeps the wrestler's own theme on the ground and for the intro.
+It would use four other themes for water, underground, castles and bonus
+rooms. This rotation is still under review.
+
+### Earlier player experiments
+
 The [initial Parodius and Ninja Gaiden tests](music-checkpoints-1212.json)
 covered two separate experiments.
 
