@@ -1,62 +1,62 @@
 # Original music updates — December 11
 
-The Downloads nightly is **`709e8aa3`**. SMB3 Mario, Luigi, Toad, Peach and
-Bowser now use original SMB3 music and samples for all twelve registered
-area/event roles. Kirby and Meta Knight use the original executable Kirby
-driver and its full source payload, including DMC percussion. Chip/Dale's
-Rescue Rangers driver and Mini Mario/SMB1 Bowser's native SMB music remain.
+The Downloads nightly is **`46a31512`**. Fighter, White Mage, Black Mage and
+Thief now share the original NES **Final Fantasy** music driver and score.
+All twelve area/event roles are mapped, including water, underground,
+castle, Star, death and stage clear. Shared world sound effects still work.
 
-Actual Downloads launches for all seven changed music identities and the
-37-hero sustained Music Test matched their private controller and observation
-hashes. The local ROM was replaced directly, with no backup ROM, captures or
-GitHub release. Patch guards are clear. Start fresh after reopening the ROM.
+The actual Downloads file passed all four character starts and the expanded
+**41-entry Music Test**. Its controller and observation hashes exactly match
+the private candidate. Each character start matched the original driver's
+notes and all 100 source-state bytes. Music Test ran sustained playback with
+30 static-screen checks per entry, without flickering or a stale gameplay
+split. The ROM was replaced directly: no backup ROMs, captures or releases.
+Automatic-patch checks are clear. Reopen the ROM and start fresh.
 
-The source checks cover all twelve musical cycles, cue/SFX admission, pause,
-silence, owner changes and 54 retained legacy records. There are 10,494 actual
-resumed IRQ cases and 811,008 typed-writer comparisons. Native HUD IRQs stayed
-on scanline 31. A full water-theme test executed 5,571 original plays and
-verified 79,030 DMC reads; its maximum native NMI cost was 26,786 cycles.
+Source checks cover cue changes, all shared SFX queue bits, pause/resume,
+silence, title/character changes and the four new Music Test rows. Independent
+review passed 2,460 interrupt cases, 118 mapper publication states, and the
+new name renderer's register, stack and interrupted-update checks.
 
-The source timing budget is 29,530 cycles against 29,780 for the tested
-nonrepeat packet/palette/browser cases, including conservative DMA and IRQ
-allowances. It is not a proof for arbitrary repeat packets or every possible
-rendering state. The mapper, header, CHR and RAM allocation sizes are unchanged.
+The first private FF version added one Kirby lag frame. It was rejected.
+The delivered version gives FF a separate transport entry and restores the
+existing characters' hot paths. Six actual parent/candidate gameplay controls
+have identical hardware audio and lag counts:
 
-Music has a measurable CPU cost. These are lag NMIs per 64 gameplay updates
-in the same short, enemy-free opening; complete 1-1 clears and all powerups
-are separate work.
+| Character | Lag NMIs per 64 gameplay updates, before → after |
+| --- | ---: |
+| Kirby | 14 → 14 |
+| Mini Mario | 0 → 0 |
+| Chip | 2 → 2 |
+| SMB3 Mario | 4 → 4 |
+| Rogue Dawn | 11 → 11 |
+| Bass | 0 → 0 |
 
-| Character | Previous music | Current music |
-| --- | ---: | ---: |
-| Kirby | 0 | 14 |
-| Meta Knight | 0 | 9 |
-| SMB3 Mario / Luigi | 0 each | 4 each |
-| SMB3 Toad / Peach | 0 each | 5 each |
-| SMB3 Bowser | 64 | 64 |
+The four FF classes still have substantial gameplay lag: each measured 64
+lag NMIs in this opening. Fighter's earlier baseline also measured 64.
+This music delivery does not claim a full-stage clear, every powerup, or
+lag-free gameplay. Existing character passes remain valid unless affected.
 
-Twenty-one foreign native controls retain their exact tested audio through a
-source-verified unchanged-byte/input bridge. That keeps the original test
-image hash; it does not describe 21 new runs on the final image. Mini Mario's
-opening remains at zero lag in those controls. Further performance work is
-still needed, especially for the Kirby family and existing slow characters.
+Earlier delivered music is retained: original SMB3 music/samples for all five
+SMB3 identities, the original Kirby/Meta Knight driver and percussion,
+Rescue Rangers music for Chip/Dale, and native SMB music for Mini Mario and
+SMB1 Bowser. Kirby and Meta still carry the previously measured music cost
+of 14/9 lag NMIs per 64 opening updates; SMB3 Mario/Luigi measure four and
+Toad/Peach five. Further performance work remains.
 
-Final Fantasy, Darkwing and TMNT have executable original-driver source
-components ready. Final Fantasy's host addon is under review: its actual
-Music Test registration and cold installed-image inverse need fixes before
-native delivery. These games still use their donors in the installed ROM.
-The [101-identity inventory](character-music-gaps-1211.md) lists 41 complete
-donor identities, three partial Parodius soundtracks and version-specific gaps.
+The [101-identity inventory](character-music-gaps-1211.md) now lists **37 full
+donor identities**, three partial Parodius soundtracks and version-specific
+gaps. Darkwing's original driver has a tested layout that fits MMC5, and its
+real host integration is underway. TMNT's original driver is prepared but
+unmounted. No mapper, header, CHR or RAM-size expansion was needed for FF.
 
-Evidence:
-
-- [Qualification](kirby-smb3-qualified-1211.json): `83edc73c`, 1,861 bindings.
-- [Actual Downloads delivery](kirby-smb3-delivery-1211.json): `c2252782`.
-- [Source host](kirby-smb3-host-source-1211.json), [IRQ proof](kirby-smb3-irq-source-1211.json), [native openings](kirby-smb3-final-host-native-1211.json), [water stress](kirby-water-final-native-1211.json) and [foreign-control bridge](kirby-smb3-legacy-native-reuse-1211.json).
-- [FF component](final-fantasy-music-component-1211.json), [compact FF export](final-fantasy-music-host-component-1211.json), [Darkwing](darkwing-original-music-component-1211.json) and [TMNT](tmnt-original-music-component-1211.json).
-
-The first delivery attempt passed the emulator runs but read the wrong menu
-receipt in Python, so it rolled back automatically. Its
-[failure](kirby-smb3-delivery-orchestration-negative-1211.json) is retained.
-The corrected installer gives that menu run its own bounded output root;
-the successful delivery above reran all actual checks. Earlier over-budget
-music hosts were private diagnostics and were never delivered.
+Evidence: [FF qualification](ff-music-qualified-1211.json),
+[actual Downloads delivery](ff-music-delivery-1211.json),
+[source host](ff-music-host-source-1211.json),
+[independent review](ff-music-independent-review-1211.json),
+[native openings](ff-music-openings-native-1211.json),
+[Music Test](ff-music-menu-native-1211.json), and
+[foreign gameplay controls](ff-music-controls-native-1211.json).
+Earlier [Kirby/SMB3 qualification](kirby-smb3-qualified-1211.json) and
+[delivery](kirby-smb3-delivery-1211.json) retain their exact recorded scopes,
+including the water-theme sample and timing checks.

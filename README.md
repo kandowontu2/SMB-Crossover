@@ -29,7 +29,7 @@ A native NES adaptation of [Super Mario Bros. Crossover](https://www.smbgames.be
 - **Easy and Hard modes.** Easy enables ordinary stomping for ground characters; Hard uses character-specific contact rules and the migrated Crossover 2.02 equipment systems.
 - **More than a reskin.** Zelda II Link has an upgrade/spell menu, SMB3 Mario has multiple forms and a P meter, and the Gradius/Parodius ships have graphical powerup bars.
 - **Options for testing and play.** Player outlines, level selection, invincibility, mid-air jumps, screen wrapping, a frozen timer and full power.
-- **An audio browser.** Test character-labelled music and sound effects in the expanded MMC5 build.
+- **An audio browser.** Test character-labelled music and sound effects in the expanded MMC5 build. Its 41 entries now include all four Final Fantasy classes. Original FF, SMB3, Kirby and Rescue Rangers music updates are documented in the [music report](docs/qa/music-integration-1211.md).
 
 The title opens a separate character-select screen. Use the D-pad to highlight a slot and **Select** to cycle its alternates. The [complete access list](docs/character-select-access.md) gives the row, column and Select presses for all 101 names, with the unfinished prototypes clearly marked.
 
@@ -172,7 +172,7 @@ The chosen starting level applies when confirming a character. Invincibility doe
 
 ## Development status
 
-The current local MMC5 nightly is `59e1a591`. All **101 named roster entries** can start and have a recorded 1-1 clear. A clear or pickup pass still counts after an unrelated change. Sonic and Super Sonic each defeated four Goombas while spinning, cleared 1-1 and resumed movement in 1-2 on this nightly. Rogue Dawn's energy and missile display returns at the start of 1-2. Her earned Bomb and Missile each damaged a Goomba in gameplay tests. Mini Mario can fire two GBC-style fireballs with 4×4 collision boxes. [Sonic playtests](docs/qa/sonic-ceiling-native-root-1116.md) · [Rogue Dawn HUD and weapons](docs/qa/rogue-hud-native-1122.md) · [Mini Mario playtests](docs/qa/mini-weapon-owner-native-root-1116.md) · [Roster checklist](docs/qa/expanded-roster-next-native-checklist-1114.md)
+The current local MMC5 nightly is recorded in the [delivery handoff](docs/qa/continuation-current.json). All **101 named roster entries** can start and have a recorded 1-1 clear. A clear or pickup pass still counts after an unrelated change. Sonic and Super Sonic each defeated four Goombas while spinning, cleared 1-1 and resumed movement in 1-2 in their recorded tests. Rogue Dawn's energy and missile display returns at the start of 1-2. Her earned Bomb and Missile each damaged a Goomba in gameplay tests. Mini Mario can fire two GBC-style fireballs with 4×4 collision boxes. [Sonic playtests](docs/qa/sonic-ceiling-native-root-1116.md) · [Rogue Dawn HUD and weapons](docs/qa/rogue-hud-native-1122.md) · [Mini Mario playtests](docs/qa/mini-weapon-owner-native-root-1116.md) · [Roster checklist](docs/qa/expanded-roster-next-native-checklist-1114.md)
 
 Toad, Peach, Kamikaze Mario, SuperMaaa Mario and Excitebike also have separate actual-Downloads Mushroom, Flower, Star and hidden 1UP checks on `91dc4ac5`. These retain their tested version and documented injury/pickup rules; they do not certify every ability or animation. [Peach](docs/qa/smb1-peach-stock-native-root-1116.md) · [Kamikaze](docs/qa/kamikaze-stock-native-root-1116.md) · [SuperMaaa](docs/qa/supermaaa-stock-native-root-1116.md) · [Excitebike](docs/qa/excitebike-stock-native-root-1116.md)
 

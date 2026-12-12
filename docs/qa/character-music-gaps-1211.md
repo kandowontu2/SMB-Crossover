@@ -16,11 +16,14 @@ The nightly subsequently advanced to Chip/Dale delivery
 their original soundtrack is now mounted. Mini Mario and SMB1 Bowser then gained
 native SMB music in the delivered nightly
 `75bf7fbc2786326bdb2a944aab3945360503dae6e470d57bdd6a7aa4eb583632`.
-The nightly is now `709e8aa39958852f7a8d52735baea0e33d2b43c77bb8a4e53ff056462774d0eb`.
+The nightly is now `46a315125147eace96cfe13f43a7e107677d671428ed01b2b0c291a0bcaa6cc8`.
 All five SMB3 identities have their original soundtrack, and Kirby/Meta Knight
 use the original executable driver with its DMC samples. The actual Downloads
 seven-character and 37-hero Music Test replays match their private results.
-Darkwing, Final Fantasy and TMNT still await their own integration/delivery.
+Final Fantasy's original driver and score are also delivered for all four
+classes and all twelve roles. Four actual Downloads starts and the expanded
+41-row Music Test exactly matched their private checks. Darkwing and TMNT
+still await their own integration/delivery.
 
 ## Original music still missing
 
@@ -34,7 +37,6 @@ route; a source-game name in the target column identifies the replacement work.
 | Darkwing Duck | DuckTales | All 12 Darkwing roles. Original driver relocation now passes source checks; host mount remains pending. |
 | Zelda II Link | Zelda 1 | All 12 Zelda II roles. Exact original NSF and role plan exist. |
 | Grant, Sypha, Alucard | Castlevania 1 | All 12 Castlevania III roles. Exact original NSF and role plan exist. |
-| FF Fighter, FF White Mage, FF Black Mage, FF Thief | Rygar | All 12 Final Fantasy roles, shared between the four classes. Original driver and conditional joint-host source checks pass; physical grant, IRQ/native checks and delivery remain pending. |
 | Getsu Fuma | Rygar | All 12 Getsu Fuma Den roles. |
 | Karnov | Rygar | All 12 Karnov roles. |
 | Shinobi | Rygar | All 12 Shinobi roles. |
@@ -56,7 +58,7 @@ route; a source-game name in the target column identifies the replacement work.
 | Arthur | Rygar | All 12 Ghosts 'n Goblins roles. |
 | Goku | Rygar | All 12 Dragon Power roles. Source action effects do not replace the music route. |
 
-The confirmed full donor rows above account for **41 identities**; the three
+The confirmed full donor rows above account for **37 identities**; the three
 Parodius identities have partial original coverage. Franchise-specific sharing
 below is kept separate rather than counted as unrelated donor music.
 
@@ -88,6 +90,7 @@ mapping often deliberately reuses a source tune for more than one SMB context.
 | Mike Jones | Original StarTropics driver | Original source selections mounted. |
 | Vic Viper | Original Gradius driver | Original Gradius area/event selections mounted; Parodius alternates take the separate partial route above. |
 | Chip, Dale | Original Rescue Rangers driver/code/data, mounted in `fc3f7830` | All seven area and seven event source routes passed source checks. Actual Downloads openings for both identities matched their private original-driver state/APU and controller results. This is opening and source-cue coverage, not every full tune. See [delivery](chip-music-delivery-1211.json). |
+| FF Fighter, FF White Mage, FF Black Mage, FF Thief | Original NES Final Fantasy driver and complete score, mounted in `46a31512` | All 12 roles, shared world SFX and pause/owner lifecycle pass. Actual four-class starts and all 41 Music Test rows match private results; six foreign gameplay controls retain exact audio and lag counts. The classes still have substantial gameplay lag. [Qualification](ff-music-qualified-1211.json) · [Downloads delivery](ff-music-delivery-1211.json). |
 | SMB2 Mario, SMB2 Luigi, SMB2 Toad, SMB2 Peach, Imajin, Lina, Papa, Mama | Original SMB2 driver/data, `S2HostNmiTick` → `S2AudioTick` | Eight identities share the mounted SMB2 soundtrack. Water/cave reuse source4; ground1, castle8, bonus32, Star16. Hurry preserves the current theme and shared warning; it is not a separate original hurry tune. SMB2/FDS sharing is explicit. |
 | Hulk Hogan, Ted DiBiase, Bam Bam Bigelow, Honky Tonk Man, Randy Savage, Andre the Giant | Relocated original WWF WrestleMania driver | Each wrestler selects their own original theme (Hogan1, Ted6, Bam Bam7, Honky4, Randy2, Andre5). One entrance/theme selection is replayed across the host's area contexts; there is no 12-role WWF playlist. Dedicated area/event arrangements remain a policy task, not an unrelated-donor replacement. |
 | Rogue Dawn | Original Rogue Dawn driver/data and live source queues; source49:A770 through A62/C97 wrappers | Six original source area themes are selected from area/world context. Source gameplay effects/events use live original queues. A separate 12-role SMB cue playlist is not declared; bonus/intro/Star and shared event cue coverage need a role-by-role live-producer audit before claiming complete coverage. |
