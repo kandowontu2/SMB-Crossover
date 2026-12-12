@@ -1,6 +1,6 @@
 # Original music updates — December 12
 
-The current MMC5 nightly in Downloads is **`8929446a`**. Reopen the ROM in
+The current MMC5 nightly in Downloads is **`adb520b5`**. Reopen the ROM in
 Mesen to load the new playlists.
 
 ## Final Fantasy class playlists
@@ -44,11 +44,12 @@ used controller input to play all 28 selections in Mesen. Each ran for
 source music driver. The first 260 ticks produced 14 distinct pitch
 sequences, one per song. The test compares driver state, note data and timing.
 
-The [gameplay check on `f1574e42`](ff-area-rooms-1212.json) also confirmed
-all 20 area choices in Mesen. Each class produced five different openings.
-For each area, all four classes sounded different in the first 64 frames
-of pitch data. The driver matched all 2,333 source calls and 10,775 ordered
-sound register requests.
+The [first gameplay check](ff-area-rooms-1212.json) and [replay on
+`adb520b5`](ff-room-replay-1212.json) confirmed all 20 area choices in Mesen.
+Each class produced five different openings. In each area, all four classes
+produced different pitch sequences over the first 64 audio frames. The
+driver matched all 2,333 source calls and 10,775 ordered sound register
+requests on both builds.
 
 The four ground visits started normally from Downloads. For the other 16
 visits, a private copy entered each room directly. The sky room normally
@@ -81,17 +82,18 @@ The original ground, water, cave and castle choices stay the same. Ground
 music repeats in a three-world rotation. [Gameplay driver tests](rogue-combined-scenes-1212.json)
 found five distinct openings per world across all three sets.
 
-The [longer Mesen comparison](rogue-long-music-1212.json) measures how
+The [first Mesen comparison](rogue-long-music-1212.json) and
+[follow-up measurement](rogue-next-native-1212.json) show how
 many video frames it took to complete the same 192 game updates. A smaller
 number means the room ran faster. Both versions used level select and one
 room index change per test to enter that world's sky room directly.
 
-| Sky room | Time of day | Previous frames | New frames | Change |
-| --- | --- | ---: | ---: | ---: |
-| 2-1 | Day | 288 | 224 | 64 faster |
-| 3-1 | Night | 226 | 235 | 9 slower |
-| 5-2 | Day | 288 | 225 | 63 faster |
-| 6-2 | Night | 228 | 233 | 5 slower |
+| Sky room | Time of day | Before | `8929446a` | `adb520b5` | Total change |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 2-1 | Day | 288 | 224 | 222 | 66 frames faster |
+| 3-1 | Night | 226 | 235 | 233 | 7 frames slower |
+| 5-2 | Day | 288 | 225 | 222 | 66 frames faster |
+| 6-2 | Night | 228 | 233 | 233 | 5 frames slower |
 
 The daytime gains outweigh the nighttime cost in these four openings.
 Night performance still needs work. The tests did not cover the vine
@@ -107,10 +109,34 @@ The combined code saved 208–443 cycles per update on average across the
 15 sampled scenes. The 1,440 paired audio updates and 212 control cases
 matched the unoptimized five-theme build in state and ordered sound writes.
 
-The [Downloads replay](rogue-reader-delivery-1212.json) matched the
+The [first Downloads replay](rogue-reader-delivery-1212.json) matched the
 [eight private openings](rogue-reader-openings-1212.json) and all 28
 Final Fantasy selections. Rogue Dawn kept the same opening song and
 11 lag frames per 64 updates in 1-1. The ROM remains on MMC5.
+
+The [six-byte change](rogue-next-music-1212.json) in `adb520b5` copies a
+four-byte sound descriptor in reverse order. Counting down saves the
+comparison inside the loop. The result matched across 68,096 inputs and
+[330 interrupt tests](rogue-next-qualified-1212.json). The [final Downloads
+replay](rogue-next-delivery-1212.json) verified the same eight openings and
+all 28 Final Fantasy selections again.
+
+## Music still in testing
+
+The [Parodius and Ninja Gaiden test results](music-checkpoints-1212.json)
+cover two separate experiments. Neither is part of the nightly.
+
+* The compact Parodius player matched all 22 music requests over 87,130
+  calls. The proposed MMC5 version uses 4,658 bytes of code, 11,716 bytes
+  of score data and 141 bytes for the connection to the mixer. It depends
+  on replacing the three current ground streams. The first integration
+  should use the seven songs needed for five areas. Some other tracks
+  took more than a frame in the isolated test. In-game timing, transitions,
+  interrupts and sample playback still need verification.
+* The faster Ninja Gaiden player reduced peak music call time in
+  [two Mesen openings](ryu-cycles-native-1212.json). Ryu still had 32
+  lag frames and Thomas had 64 over 64 updates. Both results are 32 worse
+  than their existing route, so the current music stays in place.
 
 ## Mega Man, Proto Man and Samus
 

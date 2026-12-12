@@ -17,7 +17,7 @@ their original soundtrack is now mounted. Mini Mario and SMB1 Bowser then gained
 native SMB music in the delivered nightly
 `75bf7fbc2786326bdb2a944aab3945360503dae6e470d57bdd6a7aa4eb583632`.
 The Final Fantasy class update was `470ba0d6`. The latest MMC5 build is
-`8929446a5d8513f31bab7fdef0cbdd52f3095f5796ed208bf1639de9a0298c92`.
+`adb520b5d99a540b62c74d88ce2cded9d393bcd6cca1bf1e423296bb7b2d9d8b`.
 All four Final Fantasy classes have [individual area playlists](music-integration-1211.md).
 The 14 looping themes cover seven different cues per class. The actual
 [Downloads replay](ff-class-music-delivery-1211.json) covers all four starts
@@ -68,7 +68,7 @@ route; a source-game name in the target column identifies the replacement work.
 
 | Identity or same-game alternates | Actual current music | Remaining original music |
 | --- | --- | --- |
-| Octopus, TwinBee, Pentarou | Each hero's original Parodius ground theme; Kid Icarus elsewhere | Water, underground, castle, bonus, intro, Star, death, game over, stage clear, castle clear, hurry. The three delivered ground themes are retained. |
+| Octopus, TwinBee, Pentarou | Each hero's original Parodius ground theme and Kid Icarus elsewhere | Water, underground, castle, bonus, intro, Star, death, game over, stage clear, castle clear and hurry. The [compact 22-track player](music-integration-1211.md#music-still-in-testing) is in testing. |
 | Leonardo, Raphael, Michelangelo, Donatello | Rygar | [Twelve roles](tmnt-music-roles-v2-1211.json) including five distinct areas. The [mixer](tmnt-fast-mixer-1211.json) passed 3,084 comparisons with the supplied score driver. [Sample reads](tmnt-dmc-closure-1211.json) and a [possible sample location](tmnt-e110-overlay-1211.json) are checked. Gameplay integration and timing are pending. |
 | Zelda II Link | Zelda 1 | All 12 Zelda II roles. Exact original NSF and role plan exist. |
 | Grant, Sypha, Alucard | Castlevania 1 | All 12 Castlevania III roles. Exact original NSF and role plan exist. |
