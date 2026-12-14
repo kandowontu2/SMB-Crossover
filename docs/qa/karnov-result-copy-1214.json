@@ -1,0 +1,42 @@
+{
+  "passed": true,
+  "input_SHA256": "1e1c3adf6e456d305eb2ca9a4c79b2af2d1e9e3ea1264579eae9441f30ce494a",
+  "parent_SHA256": "1e1c3adf6e456d305eb2ca9a4c79b2af2d1e9e3ea1264579eae9441f30ce494a",
+  "candidate_SHA256": "5de928e2aa2ef4737eee1b2c3e13873a7aec9788501a084c6fa96dd8d43aa9c9",
+  "source_SHA256": "4b1b390870a52155b21731d3d27c72359926e73664243f746908f461860caf52",
+  "extent": {
+    "physical_PRG": 29,
+    "CPU": [
+      47310,
+      47350
+    ],
+    "old": "08488a489848babd01019d0b01bd02019d0c01bd03019d0d01bd04019d0e018a186904aa9a4cffb8",
+    "new": "088aba9d0901989d0801ad79019d0a01689d0b014cffb8eaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaea",
+    "freed_unreachable_bytes": 17
+  },
+  "source": {
+    "passed": true,
+    "cases": {
+      "typed_result_copy": 262144,
+      "actual_IRQ_scenarios": 180
+    },
+    "saved_cycles": {
+      "27": 262144
+    },
+    "actual_IRQ_injections": {
+      "0": 7380,
+      "1": 5580
+    },
+    "reached_instruction_heads": 72,
+    "exact": "Complete AXYP/SP/PC, ZP, native0100..017A/all33SMC, true live caller stack and0200..7FFF",
+    "typed_precondition": "FarCallCommon has returned A from its actual0179 operand; no intervening call or instruction before B8CE.",
+    "IRQ_SHA256": "8af1e8156ac2ae750a69466fd0437f18d089645a0df552b01f02345b8a3e55b9",
+    "full_NMI": false,
+    "scope": "Source return-copy ABI arenas and actual IRQ at reached heads; no invented native or music state. Busy/normal NMI remains unchanged and requires root native coverage."
+  },
+  "new_RAM": 0,
+  "auth_unchanged": true,
+  "CHR_all_private_packets_unchanged": true,
+  "Mesen": false,
+  "installed_by_this_script": false
+}
