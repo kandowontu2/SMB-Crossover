@@ -245,3 +245,16 @@ Its exact evidence hashes are:
 | `celeste-chr-tail-leases-current-1212` | `1845e3ca905143abc76f4832f9f217845ddcc4cfed555059513f9a80e90bc603` |
 | `hud-chr-upper-reset-1212` | `a5f214e8f81964666e123a35c02519d82629267cf4ee0749518d814f857bc7bc` |
 | `sunny-cache-roster-1212` | `976d5bc98767662d3b2c6005ec1014763372640d0c4a80a7658bd4730939a8b3` |
+
+## Karnov, December 14
+
+Row 61 uses native loops 28, 30 and 34. The five room assignments are 28,
+30, 34, 30 and 34. Event slots reuse music. Raw 34 goes through PRG50
+$C118, PRG14 $A140 and PRG114 $DE97. The latter shares dispatch with Thomas.
+PRG17 holds the host at $A22B, directory and masks at $A2A9..<$A2F9
+and core at $A48B..<$AFF8. Keep PRG114 $DEAC..<$DF1D mapped for the
+pointer translator and filtered writes. Initialize once on request and
+defer parsing until the next frame. Do not reset the player twice on entry.
+Private RAM spans $6F3D..<$7054. The 52,032 paired ticks cover three
+loops and transitions. Mesen checks cover room openings, not full levels.
+Alternate room indexes 1 and 2 kept X=40 under both builds.
