@@ -14,17 +14,18 @@ def decode(raw):
     I.run(m,6)
     return tuple(bytes(b) for b in m[0].ram[5:7])
 
-def build(raw):
-    assert S.H(raw)==PIN and len(set(TRACKS[:5]))==5
+def build(raw,*,tracks=TRACKS,out=OUT):
+    assert S.H(raw)==PIN and len(set(tracks[:5]))==5
     prof=P.profiles()
     prof[2]=dict(score=[[273026,273908]])
     prof[48]=dict(score=[[390350,390883]])
-    songs=tuple(dict.fromkeys(TRACKS))
-    with patch.multiple(P,OUT=OUT,SONGS=songs,profiles=lambda:prof):
+    prof[44]=dict(score=[[374188,374686]])
+    songs=tuple(dict.fromkeys(tracks))
+    with patch.multiple(P,OUT=out,SONGS=songs,profiles=lambda:prof):
         ref,src,core,score,rel=P.assemble()
     old,host=decode(raw)
     assert host.count(F.NEW)==1
-    code=bytearray(host.replace(F.NEW,TRACKS))
+    code=bytearray(host.replace(F.NEW,tracks))
     start=core['used']-180
     for song in range(60):
         for field in (0,60,120):
