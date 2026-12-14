@@ -4,13 +4,20 @@ import incremental_music_1214 as A
 G,S=A.G,A.S
 I=G.I
 OUT=S.ROOT/'build/ready-music-1214'
-def pack(raw,scores):
+def pack(raw,scores,*,silius=False):
     if not scores or set(scores)-set(A.NAMES):raise ValueError('Unknown music identity')
     with G.patch.object(G,'OUT',OUT):
         base=G.prior(raw)
     plan=json.loads((S.ROOT/'docs/qa/music-packing-screened-1214.json').read_bytes())
     assert S.H(base)==plan['parent']
     pages=sorted(map(tuple,plan['pages']),key=lambda t:t[1])
+    if silius:
+        evidence=json.loads((S.ROOT/'docs/qa/silius-package-1214.json').read_bytes())
+        assert S.H(raw)==evidence['parent'] and set(scores)=={'JAY MCCRAY'}
+        assert list(map(S.H,scores['JAY MCCRAY']))==evidence['hashes']
+        pages=list(map(tuple,evidence['pages']))
+        assert len(set(p for p,_ in pages))==len(pages)
+        plan['capacity']=sum(1024-start for _,start in pages)
     data=bytearray(raw)
     cursor=0
     streams={}
