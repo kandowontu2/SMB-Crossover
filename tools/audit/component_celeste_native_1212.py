@@ -89,7 +89,7 @@ def compile_component(base=BASE,ram=RAM,zp=ZP,port=True):
     declarations='\n'.join(k+' = '+str(v)for k,v in sorted(imports.items()))+'\n'
     names=['songinit','m_play','ptnfx','ptnfxend','dpcmstart','v_fxptr','v_bank','v_cursong','v_eventflag','v_songflag','v_sfxflag',
            'clrvars','clrend','w7nclearstart','w7nclearend','initclr','initclrend','m_zp','MusicRowCount','CoreEnd',
-           'dpcmnstart','dpcmpstart','dpcmnlen','dpcmplen','dpcmnbank','dpcmpbank','v_seqptrlo','v_ptnptrlo']
+           'dpcmnstart','dpcmpstart','dpcmnlen','dpcmplen','dpcmnbank','dpcmpbank','v_seqptrlo','v_ptnptrlo','v_mfreqhi']
     text='_IllegalOpcode_ = 1\n_CANPAUSEMUSIC_ = 1\n_CELESTEMARIOBUILD_ = 1\n'+declarations+variables+'\n.include "'+(SOURCE/'Macros.65s').as_posix()+'"\n'+core+'\n'+''.join(songs)+'CoreEnd:\n.pad $%04x\n'%(base+8192)
     marker=b'CM-NATIVE-META'
     text+='\n.db "'+marker.decode()+'"\n.dw '+','.join(names)+'\n'

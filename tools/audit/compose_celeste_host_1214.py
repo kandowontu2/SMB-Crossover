@@ -1,4 +1,5 @@
-"""Private six-channel playback probe. No sample bank writes or delivery."""
+"""Private Celeste playback with original pulse channels and a reduced kit."""
+import component_celeste_dmc_1214 as Kit
 from unittest.mock import patch
 import pack_celeste_music_1214 as Cel
 import component_split_music_1214 as S
@@ -8,7 +9,8 @@ OUT=S.ROOT/'build/celeste-host-1214'
 SRC="""
 .segment "GATE"
  lda $730a
- cmp #4
+ eor #4
+ ora $6002
  bne Old
  lda #6
  sta $5116
@@ -17,6 +19,8 @@ Old:
  jmp $ae22
 .segment "HOST"
 Player:
+ lda #$fd
+ sta $5117
  ldx #2
 Save:
  lda $00,x
@@ -46,6 +50,17 @@ Find:
  inx
  bne Find
 Found:
+ lda #0
+ sta $deac
+ cpx #5
+ bcs NotArea
+ stx $deab
+NotArea:
+ cpx #13
+ bne SelectTrack
+ lda #48
+ sta $deac
+SelectTrack:
  lda Tracks,x
  pha
  lda #$ff
@@ -74,7 +89,32 @@ Fill:
 Tick:
  lda $deaa
  cmp #$5a
- bne Exit
+ beq CheckEnable
+ jmp Exit
+CheckEnable:
+ lda $5015
+ and #3
+ cmp #3
+ beq Ready
+ lda #3
+ sta $5015
+ lda #$ff
+ sta MHi
+ sta MHi+1
+ sta $deb8
+ sta $deb9
+Ready:
+ lda $deac
+ beq Advance
+ dec $deac
+ bne Advance
+ ldx $deab
+ cpx #5
+ bcc ResumeArea
+ ldx #0
+ResumeArea:
+ jmp Found
+Advance:
  jsr Play
  ldx #1
  ldy #4
@@ -120,6 +160,8 @@ Next:
 Stop:
  lda #0
  sta $deaa
+ sta $deab
+ sta $deac
  sta $5015
  sta $4015
 Exit:
@@ -139,16 +181,15 @@ Pop:
 Tracks:
  .byte 23,54,55,56,58,25,59,32,32,35,10,32,35,9
 """
-def build(raw):
+def build(raw,*,capture=None):
     with patch.object(Cel,'OUT',OUT/'component.json'):
-        _,_,player,score,_=Cel.assemble()
+        _,donor,player,score,_=Cel.assemble()
     sy=player['symbols']
     asm='Init=%d\nPlay=%d\nCurrent=%d\n'%(sy['songinit'],sy['m_play'],sy['v_cursong'])
-    obj=S.M.assemble(asm+SRC,{'GATE':(0xbb95,18),'HOST':(0xdb00,512)})
+    asm+='MHi=%d\n'%sy['v_mfreqhi']
+    obj=S.M.assemble(asm+SRC,{'GATE':(0xbb92,21),'HOST':(0xdb00,512)})
     code=bytearray(player['image'])
-    k=sy['dpcmstart']-0xc000
-    assert code[k:k+5]==bytes.fromhex('8d1751a91f')
-    code[k:k+5]=bytes.fromhex('eaeaeaa90f')
+    Kit.route(code,sy,Cel.profiles())
     for reg in (0,1,2,3,12,14,15):
         op=0x99 if reg<4 else 0x8d
         addr=bytes([op,reg,0x40])
@@ -157,20 +198,35 @@ def build(raw):
     host=obj['images']['HOST']
     assert player['used']<0x1b00
     code[0x1b00:0x1b00+len(host)]=host
+    if capture is not None:capture.extend([score,bytes(code)])
     image,z=S.candidate(raw,[score,code])
     data=bytearray(image)
+    Kit.overlay(data,donor)
     # B565 dispatches vanilla audio. Use the adjacent padding to pass
-    # Z=Celeste and X=0 through JMP, preserving the shared return address.
+    # Z=Celeste through JMP. Both dispatchers check owner and variant.
     a=S.M.off(63,0xb565)
     assert data[a-9:a-7]==bytes.fromhex('d00a')
     data[a-8]=0x12 # Other owners used to fall through eight NOPs.
     assert data[a:a+11]==bytes.fromhex('4cd8f0')+b'\xea'*8
-    data[a:a+10]=bytes.fromhex('a200ad0a73c9044cd8f0')
+    data[a:a+11]=bytes.fromhex('ad0a7349040d02604cd8f0')
     for bank in (109,110,119,120,125,127):
         a=S.M.off(bank,0xf0d8)
-        assert data[a:a+5]==bytes.fromhex('a9008d1550')
-        data[a:a+5]=bytes.fromhex('f0038e1550')
-    for pc,before,after in [(0xbb95,b'\xea'*18,obj['images']['GATE']),(0xaaac,bytes.fromhex('2022ae'),bytes.fromhex('2095bb'))]:
+        assert data[a:a+22]==bytes.fromhex('a9008d1550ad450148a9858d15512023aa688d155160')
+        assert data[a-10:a-5]==bytes.fromhex('688d155160')
+        data[a:a+22]=bytes.fromhex('f005a9008d1550ad450148a9858d15512023aa4ccef0')
+    # Mute expansion on entry to pause. Move the internal tone sequence
+    # three bytes, keeping A=0 for both clears in its epilogue.
+    p=S.M.off(5,0xaa52)
+    assert data[p:p+3]==bytes.fromhex('a9008d')
+    assert data[p+62:p+81]==bytes.fromhex('addd07c902d005a9008dc707a9008ddd07f014')
+    data[p+2:p+65]=bytes.fromhex('8d1550')+data[p+2:p+62]
+    data[p+65:p+81]=bytes.fromhex('aedd07e002d0038dc7078ddd074cb7aa')
+    assert data[p-12]==0x27 and data[p+59]==0x2c
+    data[p-12]+=3
+    data[p+59]-=3
+    # Bypass the BB92 jump veneer at its only caller.
+    for pc,before,after in [(0xbb3b,bytes.fromhex('4c92bb'),bytes.fromhex('4cc2bf')),
+                            (0xbb92,bytes.fromhex('4cc2bf')+b'\xea'*18,obj['images']['GATE']),(0xaaac,bytes.fromhex('2022ae'),bytes.fromhex('2092bb'))]:
         a=S.M.off(5,pc)
         assert data[a:a+len(before)]==before and len(after)==len(before)
         data[a:a+len(before)]=after

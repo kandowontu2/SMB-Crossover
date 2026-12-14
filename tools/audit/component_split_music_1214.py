@@ -1,9 +1,6 @@
 """Stream additional two-bank scores from split CHR runs with the installed CV3 archive."""
 from compose_cv3_loader_1214 import START,END,CHR,ROM,ROOT,H,M,D,RESTORE,program,TAGS
-from audit_celeste_tails_1214 import PIN,PAGES as PROBED_PAGES
-# Excitebike reads page 733 even though the tail is blank. Leave the
-# Parodius page untouched too while the two compressed images fit.
-PAGES=tuple(p for p in PROBED_PAGES if p not in (733,855))
+from audit_celeste_tails_1214 import PIN,PAGES,STARTS
 from test_cv3_loader_1214 import decode,originals
 from component_fast_music_1214 import encode
 import json
@@ -75,11 +72,13 @@ Fetch:
  bit $2002
  lda #$1c
  sta $2006
- lda #224
+ lda Offset,x
  sta $2006
  lda $2007
  inc Index
- lda #32
+ lda #0
+ sec
+ sbc Offset,x
  sta $da26
  lda #3
  sta $da27
@@ -123,7 +122,7 @@ OtherOwner:''')
     assert '51,90' in start
     src=start+BOOT+RESTORE
     src+=READ
-    for name,values in [('Upper',[x>>8 for x in pages]),('Lower',[x&255 for x in pages])]:
+    for name,values in [('Offset',[STARTS[x] for x in pages]),('Upper',[x>>8 for x in pages]),('Lower',[x&255 for x in pages])]:
         src+=name+': .byte '+','.join(map(str,values))+'\n'
     src+='LegacyRoute:'+legacy.replace('jsr Decode','jsr OldDecode')
     src+='\nOldDecode:'+decode_text+'\n'
@@ -133,7 +132,7 @@ OtherOwner:''')
 def candidate(raw,banks,pages=PAGES):
     assert H(raw)==PIN and len(banks)==2
     packed=b''.join(encode(bytes(b)) for b in banks)
-    assert len(packed)<=800*len(pages) and len(set(pages))==len(pages)
+    assert len(packed)<=sum(1024-STARTS[p] for p in pages) and len(set(pages))==len(pages)
     image=bytearray(raw)
     obj=assemble(pages)
     main=obj['images']['HOOK']
@@ -143,10 +142,12 @@ def candidate(raw,banks,pages=PAGES):
     image[at:at+len(main)]=main
     assert not any(image[EXT:EXT+512])
     image[EXT:EXT+len(ext)]=ext
-    for j,page in enumerate(pages):
-        a=CHR+page*1024+224
-        assert not any(image[a:a+800])
-        image[a:a+800]=packed[j*800:j*800+800].ljust(800,b'\0')
+    for page in pages:
+        a=CHR+page*1024+STARTS[page]
+        n=min(len(packed),1024-STARTS[page])
+        assert not any(image[a:a+n])
+        image[a:a+n],packed=packed[:n],packed[n:]
+    assert not packed
     for pc,label in [(0xa778,'Browser'),(0xa81b,'Game')]:
         target=obj['symbols'][label]
         a=M.off(66,pc)

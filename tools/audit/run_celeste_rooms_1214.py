@@ -13,7 +13,7 @@ emu.addMemoryCallback(guarded(function(pc)
 end),emu.callbackType.exec,%d)
 emu.addMemoryCallback(guarded(function(pc,v)
  if cv.ticks==0 then return end
- if pc==0x5015 and v==0 and emu.getState()['cpu.pc']==0xf0dd then cv.muted=cv.muted+1 end
+ if pc==0x5015 and v==0 and emu.getState()['cpu.pc']==0xf0df then cv.muted=cv.muted+1 end
  if owner(0xc000) and pc<0x5008 then
   cv.pitch=cv.pitch+1
   cv.hash=((cv.hash~((pc<<8)|v))*16777619)&0xffffffff

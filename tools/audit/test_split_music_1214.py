@@ -40,12 +40,13 @@ def test():
     audit=json.loads((ROOT/'docs/qa/celeste-tails-1214.json').read_bytes())
     assert audit['parent']==PIN and len(audit['reads'])==101
     assert set(PAGES)<=set(audit['pages'])
+    assert audit['starts']==[STARTS[p] for p in audit['pages']]
     assert all(not row.get(str(p)) for row in audit['reads'].values() for p in PAGES)
     raw=ROM.read_bytes()
-    with patch.object(Cel,'OUT',OUT/'component.json'):
-        _,_,player,score,_=Cel.assemble()
-    actual=[score,player['image']]
-    image,z=candidate(raw,actual)
+    import compose_celeste_host_1214 as Host
+    actual=[]
+    with patch.object(Host,'OUT',OUT):
+        image,z=Host.build(raw,capture=actual)
     check_front(image,z)
     def unpack(offset):
         return decode(raw[:CHR]+raw[CHR+476*1024+offset:],0,1)[0]
@@ -81,8 +82,12 @@ def test():
         assert all(m.ram[4][i]==v for i,v in enumerate(saved[4]) if not(0x1800<=i<0x1900 or 0x1a26<=i<0x1a2c or 0x1c00<=i<0x1e00 or i==0x1ff0))
         if target==6:
             size=sum(len(encode(x))for x in actual)
-            assert m.ppu_pages=={493,*PAGES[:(size+799)//800]}
-            assert m.ppu_reads==513+size+(size+799)//800
+            n=0
+            while sum(1024-STARTS[p] for p in PAGES[:n])<size:
+                n+=1
+                assert n<=len(PAGES)
+            assert m.ppu_pages=={493,*PAGES[:n]}
+            assert m.ppu_reads==513+size+n
         elif target>=3:assert m.ppu_pages<=set(range(476,494))
         rows.append(dict(target=target,reads=m.ppu_reads,cycles=c.processorCycles,pages=sorted(m.ppu_pages)))
         print(target,c.processorCycles,flush=True)
