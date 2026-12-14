@@ -1,0 +1,115 @@
+{
+  "passed": true,
+  "parent_SHA256": "4421241e17dba77564618d8a6f3b239f27c70591d09e04f070a9f27d63660c7f",
+  "candidate_SHA256": "4ba7e639d63125275bf0dca57c84209350f2e72f06f22cd7d5811fe1fb2ac440",
+  "source_SHA256": "3074169175d31f3023cbd50ba4faad33d655b0d72441c949087d4b4aeeae66e8",
+  "component": {
+    "labels": {
+      "reverse_table": 47512,
+      "cache": {
+        "Cache": 47768,
+        "Loop": 47784,
+        "NextActor": 47835,
+        "Empty": 47839
+      },
+      "weapons": {
+        "Weapons": 47862,
+        "Empty": 47891,
+        "Cooldown": 47893,
+        "Next": 47901,
+        "Done": 47916
+      },
+      "used": 6957,
+      "spare": 211
+    },
+    "old_cookie": "a7092006dd654b20ea7b28ab1c0f964f",
+    "cookie": "a70920077c6db986ea57e1d866b35d75",
+    "patches": [
+      {
+        "PC": 45977,
+        "old": "a5dca208a0004a48982aa868cad0f79829f3",
+        "new": "a6dcbc98b9a2009829f3184cabb3eaeaeaea"
+      },
+      {
+        "PC": 45884,
+        "old": "a205a9009df45cb510f02a3028b51f2920d022b5a5c901d01cb5761869089d345db55d69009d145db5be1869089d995da9829df45cca10ca60",
+        "new": "4c98baeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaea"
+      },
+      {
+        "PC": 46885,
+        "old": "ad4a07",
+        "new": "4cf6ba"
+      }
+    ]
+  },
+  "finite": {
+    "passed": true,
+    "cases": {
+      "controller_all_pad_P": 65536,
+      "cache_all_slot_flag_edges": 6144,
+      "weapons_inactive_flags_all_P": 6912,
+      "weapons_original_busy_or_active_entry": 96,
+      "IRQ_controller_reached_heads": 24,
+      "IRQ_cache_reached_heads": 48,
+      "IRQ_weapons_reached_heads": 6
+    },
+    "saved_cycles": [
+      {
+        "group": "cache_all_slot_flag_edges",
+        "cycles": -23,
+        "cases": 6120
+      },
+      {
+        "group": "cache_all_slot_flag_edges",
+        "cycles": 63,
+        "cases": 24
+      },
+      {
+        "group": "controller_all_pad_P",
+        "cycles": 151,
+        "cases": 38912
+      },
+      {
+        "group": "controller_all_pad_P",
+        "cycles": 152,
+        "cases": 26624
+      },
+      {
+        "group": "weapons_inactive_flags_all_P",
+        "cycles": 418,
+        "cases": 6912
+      },
+      {
+        "group": "weapons_original_busy_or_active_entry",
+        "cycles": -22,
+        "cases": 4
+      },
+      {
+        "group": "weapons_original_busy_or_active_entry",
+        "cycles": -2,
+        "cases": 72
+      },
+      {
+        "group": "weapons_original_busy_or_active_entry",
+        "cycles": 0,
+        "cases": 20
+      }
+    ],
+    "IRQ": {
+      "actual_injections": {
+        "0": 4575,
+        "1": 2385
+      },
+      "reached_instruction_heads": 149,
+      "fixed_current_IRQ_SHA256": "8af1e8156ac2ae750a69466fd0437f18d089645a0df552b01f02345b8a3e55b9",
+      "all_AXYP_B_only_live_frame_all33SMC_preserved": true
+    },
+    "busy_NMI_frame": "Exact fixed127 prologue/epilogue authenticated; unchanged music body not run on invented music state.",
+    "exact": "AXYP/SP/PC, ZP, native0100..017A, true live stack, complete0200..7FFF",
+    "scope": "Explicit source ABI arenas and actual current IRQ at reached heads; unchanged active weapon body stops at originalB736 with exact input. No initialized gameplay/fullNMI/cadence claim."
+  },
+  "new_RAM": 0,
+  "auth_unchanged": true,
+  "Mesen": false,
+  "installed": false
+}
