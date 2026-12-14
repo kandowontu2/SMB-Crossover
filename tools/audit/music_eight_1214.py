@@ -32,6 +32,8 @@ def build():
     raw=S.ROM.read_bytes()
     from install_music_eight_1214 import inverse
     previous=S.H(raw)
+    if previous=='c8376609847c031b3768789d1eccbdf662cd735e2f199d417fb9bdb8d35256b4':
+        raw=inverse(raw,json.loads((ROOT/'docs/qa/jay-delivery-1214.json').read_bytes()))
     if previous=='e2586e840e8f1dcc78a8b9bfce23e2d1c631342ccb609bc735cb0937975c52aa':
         raw=inverse(raw,json.loads((ROOT/'docs/qa/music-eight-delivery-1214.json').read_bytes()))
     with patch.object(F,'OUT',OUT):

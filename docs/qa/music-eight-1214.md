@@ -9,7 +9,7 @@ playlist and Game Boy Pit already had a row.
 | 42 | Game Boy Pit | Kid Icarus: Of Myths and Monsters | Handheld score converted for NES playback |
 | 69 | Getsu Fuma | Getsu Fūma Den | Original driver and score with new area and event assignments |
 | 70 | Shinobi | Shinobi, US unlicensed NES version | Five area cues and shorter event cues |
-| 71 | Jay McCray | Journey to Silius | Original score with a remapped sample kit |
+| 71 | Jay McCray | Journey to Silius | Original score with MMC5 pulse bass |
 | 72 | Steve Hermann | Shatterhand | Five area cues and adapted event assignments |
 | 73 | Mr. Gimmick | Mr. Gimmick, European NES version | Eight source themes, region conversion and adapted percussion. Time Low speeds up the current area. |
 | 74 | Sonic | Sonic the Hedgehog 3 | Four NES voices, Act 1 arrangements |
@@ -24,6 +24,16 @@ had 39 matches and hung on Mr. Gimmick underground. The [retest](music-eight-fix
 passed all five of his rooms and all 14 cues. Other characters retain their
 earlier checks. [Public download verification](shared-nightly-current.json)
 matches the [installed file](music-eight-delivery-1214.json).
+
+Build 106acc53 replaces the short percussion substitutes with MMC5 pulse
+two. It measures the five donor samples and applies their original rate
+commands. Low notes move up by octaves until the timer fits. The first
+300 overworld ticks matched all 25 expected attacks across eight pitches.
+The comparison measures writes, not waveform fidelity. The controller
+pause test confirmed no new bass attacks during the measured pause and
+four after resuming. It did not confirm a shot effect. The 68 prior music
+rows matched the recorded regression fields. Use bassline-delivery-1214.json
+for recovery. Jay's victory cues still need review.
 
 Jay's mixer fix shipped in c8376609. The previous mixer disabled all four
 music voices on each of 366 ticks. The corrected host synchronizes both

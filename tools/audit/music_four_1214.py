@@ -159,9 +159,11 @@ def build(raw,gb=False,*,buster=False,sonic=False,full=False):
         # last-published masks synchronized without retriggering DPCM.
         host=Events.HOST.replace(' jsr $bc00',' jsr $bc00\n lda #15\n sta $72e5\n sta $72e6').replace(
             ' sta $4015',' sta $4015\n sta $72e5\n sta $72e6')
-        from unittest.mock import patch as replace_host
-        with replace_host.object(Events,'HOST',host):
-            scores[NAMES[2]]=Events.component(Path('C:/NES/Journey to Silius (USA).nes').read_bytes(),ev)
+        import jay_bass_1214 as Bass
+        source=Path('C:/NES/Journey to Silius (USA).nes').read_bytes()
+        host=host.replace(' sta $4015',' sta $5004\n sta $5015\n sta $4015')
+        with patch.object(Events,'HOST',host):
+            scores[NAMES[2]]=Bass.adapt(Events.component(source,ev),source)
     dirs={}
     report={}
     if gb:
@@ -216,6 +218,8 @@ def build(raw,gb=False,*,buster=False,sonic=False,full=False):
     image=bytes(A.P.M.apply(image,A.P.M.make(image,active)['records']))
     assert list(A.P.M.read_rows(image))==active
     image=U.mount(image,z,full) if sonic else mount(image,z,gb)
+    if full:
+        image=Bass.mixer(image)
     m=I.machine(image,obj)
     for i in (*range(len(names)),0):
         result=I.run(m,8+i)
