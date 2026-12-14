@@ -1,12 +1,13 @@
 {
   "music_1213": {
     "quick_man": "Music delivered locally on the 44-row build. See docs/qa/quick-music-1213.md. Lag explicitly deferred by user. Focus only on music.",
-    "local_nightly": "744aed5c5e2e066e4c4d30d62bdd64f2ed891e6385e33e1bbcd3deb716c8f16b",
+    "local_nightly": "9866b85ade43ac0e0b0587043b61f088701688dea12a0299caf2d67a01123196",
+    "dk": "Donkey Kong music and compact menu delivered locally. Row 46. See dk-music-1213.md. install_dk_music_1213.inverse(image, json.loads(Path('docs/qa/dk-delivery-1213.json').read_bytes())['undo']) recovers 744aed5c.",
     "delivered_locally": "Goku Dragon Power music, 14 BGM and 9 common SFX, seven installed gameplay openings and five candidate area starts. Music Test now has 45 rows.",
     "goku_recovery": "install_goku_music_1213.reverse(image, json.loads(Path('docs/qa/goku-delivery-1213.json').read_bytes())['undo']) returns d908 before the Quick Man recovery below.",
     "drive": "Pending browser access. Use Manage versions on the existing tester file and verify the anonymous download. Last verified public version EFE9.",
     "recovery": "check_quick_music_1213.reverse(image, json.loads(Path('docs/qa/quick-music-source-1213.json').read_bytes())['undo']) returns 00b68. compose_turtle_variants_1213.inverse on that parent returns EFE9.",
-    "status": "Music only. Local music tracker changes since December 12 are Quick Man and Goku completed. Totals 65 completed, 2 partial, 32 not done and 2 needing review. Drive and Sheet sync pending."
+    "status": "Music only. Local music tracker changes since December 12 are Quick Man, Goku and Donkey Kong completed (adapted events). Totals 66 completed, 2 partial, 31 not done and 2 needing review. Drive and Sheet sync pending."
   },
   "MUSIC_PRIORITY_1211": {
     "ff_area_gameplay_1212": "On 0ccae9e2 all 20 FF starts matched the prior nightly. 2,333 driver calls and 10,775 ordered audio register requests matched. 28 Audio Test choices matched 8,764 calls with 14 distinct pitch sequences. All 20 gameplay starts still had 64 lag frames in 64 updates. See docs/qa/tmnt-delivery-1212.json.",

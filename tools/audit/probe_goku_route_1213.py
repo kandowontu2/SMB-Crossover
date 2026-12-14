@@ -1,5 +1,5 @@
 """Identify the actual foreground and preview music routing on the current ROM."""
-import json
+import json,sys
 import run_quick_host_1213 as Q
 
 B,H=Q.B,Q.H
@@ -16,7 +16,7 @@ for _,a in ipairs({0xf05d,0x915b,0x99fe,0x916c,0xc4b4,0xc854,0xcbc5,0xdfe8})do
 end
 emu.addMemoryCallback(guarded(function(a,v)logG('map'..string.format('%x',a),v)end),emu.callbackType.write,0x5114,0x5117)
 '''
-def main():
+def main(dk=False):
     raw=B.ROM.read_bytes()
     script=B.SHARED/'controller.lua'
     idle=script.read_bytes()
@@ -25,11 +25,12 @@ def main():
     roster=Q.R.PREV.roster(raw)
     rows={}
     try:
-        for name in ('GOKU','ARTHUR'):
+        for name in (('DONKEY KONG','DONKEY KONG JR') if dk else ('GOKU','ARTHUR')):
             text=Q.R.Open.controller(raw,roster[name])
             for a,b in [('local function finish(ok,why)','local gk={}\nlocal function finish(ok,why)'),
                         ('audio=audio,phases=phases,','audio=audio,gk=gk,phases=phases,'),
                         ('local function frames(n)',HOOKS+'\nlocal function frames(n)')]:
+                if dk:b=b.replace('0xf05d,','0xf0d8,0xf05d,').replace('#gk>=50','#gk>=105')
                 text=Q.R.one(text,a,b)
             script.write_text(text,encoding='utf8')
             result=B.Native.run(script,B.ROM,B.SHARED/'capture',H(raw),120,long_no_capture=True)
@@ -38,7 +39,8 @@ def main():
             rows[name]=obs['gk']
             print(name,[r for r in rows[name] if r.startswith('exec')][:9],flush=True)
     finally:script.write_bytes(idle)
-    OUT.mkdir(exist_ok=True,parents=True)
-    (OUT/'route.json').write_text(json.dumps(rows,indent=2)+'\n')
+    out=Q.C.ROOT/'build/dk-route-1213' if dk else OUT
+    out.mkdir(exist_ok=True,parents=True)
+    (out/'route.json').write_text(json.dumps(rows,indent=2)+'\n')
 
-if __name__=='__main__':main()
+if __name__=='__main__':main('--dk' in sys.argv)

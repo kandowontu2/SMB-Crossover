@@ -1,0 +1,134 @@
+{
+  "passed": true,
+  "source": "C:\\NES\\Donkey Kong (World) (Rev 1).nes",
+  "source_ROM_SHA256": "226c6f698f60b0a07157bd031004820789469884615fef7bdd862c3157e89d27",
+  "layout": {
+    "DK_CORE": {
+      "start": 44736,
+      "bytes": 1198,
+      "limit": 46336,
+      "SHA256": "e6bf4aeb08b2839577d45e444ec0af6da8ddb43345c10723e114f9caedb5fb97"
+    },
+    "DK_DATA1": {
+      "start": 46453,
+      "bytes": 0,
+      "limit": 46736,
+      "SHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "DK_DATA2": {
+      "start": 46806,
+      "bytes": 0,
+      "limit": 46958,
+      "SHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "exports": {
+    "DkMusicInit": 45485,
+    "DkMusicCue": 45512,
+    "DkMusicTick": 45516
+  },
+  "private_state": {
+    "0": 28477,
+    "240": 28478,
+    "243": 28479,
+    "247": 28480,
+    "248": 28481,
+    "249": 28482,
+    "250": 28483,
+    "251": 28484,
+    "252": 28485,
+    "253": 28486,
+    "254": 28487,
+    "255": 28488,
+    "258": 28489,
+    "1677": 28490,
+    "1681": 28491,
+    "1685": 28492,
+    "1686": 28493,
+    "1688": 28494,
+    "1697": 28495,
+    "1699": 28496,
+    "1701": 28497,
+    "1776": 28498,
+    "1777": 28499
+  },
+  "active_byte": 28489,
+  "state_bytes": 24,
+  "fields": {
+    "RgAudioRam": 28477,
+    "RgAudioCpuZp": 29149,
+    "GuestNativeApu": 29314,
+    "GuestNativeDirty": 29354
+  },
+  "qualification": {
+    "passed": true,
+    "rows": [
+      {
+        "mask": 1,
+        "ticks": 321,
+        "ordered_APU_intents": 105,
+        "values_SHA256": "f98c054857226d661c429d885ec95fce6b770cc1fef04147bdf50421f17b7ade",
+        "maximum_component_cycles": 901
+      },
+      {
+        "mask": 2,
+        "ticks": 145,
+        "ordered_APU_intents": 95,
+        "values_SHA256": "64732f2f4eb15b652cab1e254a1f26e947e118d02b6b406eff6f35814ce0a1fe",
+        "maximum_component_cycles": 941
+      },
+      {
+        "mask": 4,
+        "ticks": 401,
+        "ordered_APU_intents": 195,
+        "values_SHA256": "935e87d8aaa25d8f5267898a8e57454fcac9f163d6b86133d640a71a5b2c07fb",
+        "maximum_component_cycles": 932
+      },
+      {
+        "mask": 8,
+        "ticks": 193,
+        "ordered_APU_intents": 89,
+        "values_SHA256": "481b338bea0ebea1009c11e71c468dbd1886feec0265240d3a37da682c37fa1f",
+        "maximum_component_cycles": 923
+      },
+      {
+        "mask": 16,
+        "ticks": 141,
+        "ordered_APU_intents": 55,
+        "values_SHA256": "14e7dd894abbaadcc5f0353f91ce09c4fa95b0fa8b3ad39468191025a7d6fd89",
+        "maximum_component_cycles": 857
+      },
+      {
+        "mask": 32,
+        "ticks": 46,
+        "ordered_APU_intents": 23,
+        "values_SHA256": "8ea3b1f5fe5a02dc15ea0e385c4a70f7e2a03f3384e65ab9fa8f5ed4ba892439",
+        "maximum_component_cycles": 698
+      },
+      {
+        "mask": 64,
+        "ticks": 56,
+        "ordered_APU_intents": 35,
+        "values_SHA256": "c7274f5b3359e983fa3a48b55f179f1c923fee351c773a0b5845e73e92468843",
+        "maximum_component_cycles": 690
+      },
+      {
+        "mask": 128,
+        "ticks": 875,
+        "ordered_APU_intents": 420,
+        "values_SHA256": "c7db46180a1008edfd93f0bcc48904be271e07dda097aa33f74dccb87016e9c6",
+        "maximum_component_cycles": 957
+      }
+    ],
+    "paired_ticks": 26578,
+    "all256_masks_16tick_sustained_sequence": true,
+    "all64_37tick_mid_song_transitions": true,
+    "varied_physical_flags_AXY_and_foreground_ZP_restoration": true,
+    "source_original_stop_and64quiet_ticks": true,
+    "projected_state_and_ordered_APU_intents_exact": true,
+    "physical_public_AXYP_SP_preserved": true,
+    "source4017_C0_suppressed_for_host_frame_control": true
+  },
+  "scope": "FD-only initialized source component. No host, mapper, interrupt or native qualification.",
+  "source_file_SHA256": "2f8138f0b963bc194fc8369825f67d893fab10b4aa2610af7fccb85f089f86c9"
+}
