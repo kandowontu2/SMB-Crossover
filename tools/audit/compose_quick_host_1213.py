@@ -159,19 +159,19 @@ QTracks:
  .byte 6,7,0,11,23,13,10,65,15,21,23,15,21,11
 '''
 
-def program(fast=False):
+def program(fast=False,loop_bytes=4):
     src=SOURCE
     if fast:
         # Neither loop needs the stack. Use the MM2 section of the MM host's
         # existing CPU scratch, in the same order as the native MM2 route.
         begin=src.index(' ldx #21\nQBorrow:')
         end=src.index(' tya\n pha',begin)
-        imports=''.join(f' lda ${0xe0+i:02x}\n sta ${0x6a8c+i:04x}\n lda ${0x6a56+i:04x}\n sta ${0xe0+i:02x}\n' for i in reversed(range(4,22)))
-        src=src[:begin]+imports+src[begin:end].replace('ldx #21','ldx #3').replace(' pha',' sta $6a8c,x')+src[end:]
+        imports=''.join(f' lda ${0xe0+i:02x}\n sta ${0x6a8c+i:04x}\n lda ${0x6a56+i:04x}\n sta ${0xe0+i:02x}\n' for i in reversed(range(loop_bytes,22)))
+        src=src[:begin]+imports+src[begin:end].replace('ldx #21',f'ldx #{loop_bytes-1}').replace(' pha',' sta $6a8c,x')+src[end:]
         begin=src.index(' ldx #0\nQRestore:')
         end=src.index(' pla\n sta $6aac',begin)
-        exports=''.join(f' lda ${0xe0+i:02x}\n sta ${0x6a56+i:04x}\n lda ${0x6a8c+i:04x}\n sta ${0xe0+i:02x}\n' for i in range(4,22))
-        src=src[:begin]+src[begin:end].replace(' pla',' lda $6a8c,x').replace('cpx #22','cpx #4')+exports+src[end:]
+        exports=''.join(f' lda ${0xe0+i:02x}\n sta ${0x6a56+i:04x}\n lda ${0x6a8c+i:04x}\n sta ${0xe0+i:02x}\n' for i in range(loop_bytes,22))
+        src=src[:begin]+src[begin:end].replace(' pla',' lda $6a8c,x').replace('cpx #22',f'cpx #{loop_bytes}')+exports+src[end:]
     return Selector.Host.Host.Joint.Kirby.V1.assemble(src,{'QM':(START,0xc76f-START)})
 
 def compose(raw,fast=False):
