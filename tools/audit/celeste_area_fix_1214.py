@@ -23,21 +23,22 @@ def build(raw):
     assert before==after and not set(NEW).intersection((54,55,56))
     return image
 
-def main(install):
+def main(install,*,builder=build,tracks=NEW,out=OUT):
     raw=S.ROM.read_bytes()
-    image=build(raw)
+    image=builder(raw)
     pin=S.H(image)
-    OUT.mkdir(exist_ok=True)
-    path=OUT/'proof.json'
+    out.mkdir(exist_ok=True)
+    path=out/'proof.json'
     if not install:
-        Menu.OUT=OUT
-        Menu.run(image,Z,raw,tracks=NEW,up=2)
-        rows=Rooms.run(image,Z,areas=NEW[:5])
-        proof=dict(parent=I.PIN,candidate=pin,rooms=rows,tracks=list(NEW),
-                   menu=json.loads((OUT/'cues.json').read_bytes()),installed=False)
+        Menu.OUT=out
+        Menu.run(image,Z,raw,tracks=tracks,up=2)
+        rows=Rooms.run(image,Z,areas=tracks[:5])
+        proof=dict(parent=S.H(raw),candidate=pin,rooms=rows,tracks=list(tracks),
+                   menu=json.loads((out/'cues.json').read_bytes()),installed=False)
     else:
         proof=json.loads(path.read_bytes())
         assert proof['candidate']==proof['menu']['candidate']==pin and len(proof['rooms'])==5
+        assert proof['parent']==S.H(raw) and proof['tracks']==list(tracks)
         B=Menu.P.B
         target=B.SHARED/'candidate.nes'
         assert target.read_bytes()==raw and not B.check(S.ROM)['matching_patch_files']
@@ -46,7 +47,7 @@ def main(install):
             target.write_bytes(image)
             assert S.ROM.read_bytes()==target.read_bytes()==image
             assert not B.check(S.ROM)['matching_patch_files']
-            rows=Rooms.run(image,Z,True,areas=NEW[:5])
+            rows=Rooms.run(image,Z,True,areas=tracks[:5])
             assert rows==proof['rooms'][:1]
             proof.update(installed=True,downloads=rows)
         except BaseException:
