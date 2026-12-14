@@ -370,3 +370,22 @@ previous owners. No music payload has been installed in these regions.
   unverified because none of these tests demonstrated a read on either.
 
 These checks cover specific routes. They do not certify every game state.
+
+### Music Test selector capacity
+
+The installed 68 rows rebuild byte for byte. The private 75-row test fits
+seven new labels with 37 bytes left using existing effect profiles. Roll
+and GB Pit already have rows. Keep the two existing Zelda II positions
+stable until their callers have been reviewed. The new rows are sizing
+fixtures only. Do not expose them until their corresponding tracks play.
+
+The selector table now partitions addresses between two eight-value
+dictionaries when the historical grouping cannot represent the added
+variants. All 128 subsets of the seven additions passed the partition
+check. Mesen verified navigation and selector writes for the full fixture.
+See music-variants-1214.json, music-layout-1214.json and music-menu-1214.json.
+
+* Getsu Fuma changes from raw 5 to 42 on entry. The variant at $5FE7 stays 4.
+* Jay and Steve use raw 16 with $730B equal to 32 or 64. Mike uses zero.
+* Sonic and Super Sonic use raw 43 with $5FFE equal to 3 or 4.
+* Shinobi uses raw 36, $5FE5 equal to 4. Mr Gimmick uses raw 26.

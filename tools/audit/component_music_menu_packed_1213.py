@@ -137,6 +137,34 @@ VariantValue:
 '''
 
 
+def variant_partition(addresses,rows):
+    """Choose the 16 low pointers and up to 16 high pointers together."""
+    from functools import lru_cache
+    values={p:set() for p in addresses}
+    for r in rows:values[r['variant_pointer']].add(r['variant_value'])
+    def fits(upper):
+        return len(set(addresses)-upper)==16 and all(
+            len(set().union(*(vs for p,vs in values.items() if (p in upper)==high)))<=8
+            for high in (False,True))
+    legacy={0x730a,0x73dd,0x73df}
+    if fits(legacy):return legacy
+    if 16<len(addresses)<=32:
+        # Place the widest selectors first. Memoize equivalent assignments
+        # so duplicate value sets need not enumerate every pointer subset.
+        order=sorted(addresses,key=lambda p:-len(values[p]))
+        masks=[sum(1<<v for v in values[p]) for p in order]
+        @lru_cache(None)
+        def place(i,low,a,b):
+            if low>16 or len(order)-i+low<16 or max(a.bit_count(),b.bit_count())>8:
+                return None
+            if i==len(order):return ()
+            high=place(i+1,low,a,b|masks[i])
+            if high is not None:return (order[i],)+high
+            return place(i+1,low+1,a|masks[i],b)
+        result=place(0,0,0,0)
+        if result is not None:return set(result)
+    raise ValueError('No two eight-value dictionaries fit these variant pointers')
+
 def make(raw,rows=None):
     raw=bytes(raw);rows=tuple(read_rows(raw)if rows is None else rows);n=len(rows)
     assert 1<=n<=101
@@ -156,7 +184,7 @@ def make(raw,rows=None):
     expanded=len(values)>8
     access=ACCESS
     if expanded:
-        upper={0x730a,0x73dd,0x73df}
+        upper=variant_partition(addresses,rows)
         addresses.sort(key=lambda p:p in upper)
         assert len(set(addresses)-upper)==16
         values=[]
