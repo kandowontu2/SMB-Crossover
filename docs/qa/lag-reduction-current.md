@@ -2,6 +2,8 @@
 
 The goal is active. Shared optimizations come first, followed by each character and alternate. Music remains enabled.
 
+The user's current queue is: first shorten cold boot or provide a loading screen; then take a detour to audit and repair every character and alternate on the lives-left screen, including consistent names throughout the game; then resume lag reduction. The current native cold-boot trace reaches the visible title at frame 393. Most of that time is the expanded music archive constructor. Boot changes are still private investigations.
+
 The verified nightly is **06e99b30** in `C:/Users/kando/Downloads/SMB-Crossover-Latest-WIP-MMC5.nes`. The same bytes are available from the [stable tester link](https://drive.google.com/file/d/1B0E83IyBxbL-jfQm5_-cTYsmdlNlfs19/view), anonymously byte-verified after its December 14, 5:58 PM update. GitHub releases remain empty.
 
 ## Delivered improvements
@@ -40,7 +42,9 @@ Iron's measured 240th-update endpoint is exactly equal before and after the CF c
 
 Next work is larger savings from repeated dispatch and music-active interrupt work, then remaining character-specific bottlenecks. Mr. Gimmick's full and busy music interrupts are costly; their separate source costs must not be added to an interrupt-inclusive native Main measurement. Heavy upgraded weapons, populated rooms beyond the opening and long gameplay runs still need verification.
 
-The latest bundle passed 27 baseline/candidate native comparisons: opening, attack/jump and enemy approach for both Bowsers, all four Contra Force members, Sonic, Super Sonic and Mini Mario. Logical measured endpoints match. All nine actual Downloads attack/jump receipts match the private candidate. The four Contra Force airborne images and Burns' projectile image also match exactly. The empty-actor source receipt retains a narrower Mario interrupt scope; an additional review of current music-handler scratch-register dependence is in progress.
+The latest bundle passed 27 baseline/candidate native comparisons: opening, attack/jump and enemy approach for both Bowsers, all four Contra Force members, Sonic, Super Sonic and Mini Mario. Logical measured endpoints match. All nine actual Downloads attack/jump receipts match the private candidate. The four Contra Force airborne images and Burns' projectile image also match exactly.
+
+The additional empty-actor music review passed 7,878 source NMI executions across all 101 initialized identities: 39 legal cue states, each with normal and genuinely captured busy contexts. None read or wrote the changed scratch counter, establishing independence from its incoming value in those traces. Separate current native SFX graph checks cover the ordinary and Bass-specific branches. The imported-driver cue prefixes do not independently cover every unseen score command; that limit remains explicit in the receipt.
 
 The subsequent Sonic floor-query return passed six more native comparisons and both actual Downloads attack/jump checks. It saves another 78 source cycles per update, measured as 80 cycles in the native samples; lag counts stay unchanged. Its change is confined to Sonic's existing code envelope and coherent cache identity.
 
@@ -55,6 +59,7 @@ Three GPT-6.1 Sol helpers handle source investigations; root owns the single Mes
 - [Full native observations and delivery checks](global-lag-progress-1214.json)
 - [Latest combined source, native and Downloads evidence](shared-lag-bundle-1214.json)
 - [Sonic floor-query source and native evidence](sonic-two-query-lag-1214.json)
+- [Shared empty-actor music-interrupt review](shared-empty-music-m0-1214.json)
 - [Anonymous tester-download byte verification](shared-nightly-current.json)
 
 Current optimizations assume normally initialized, matching-build producers. They do not promise compatibility with corrupted immutable headers or old savestates. Source comparisons and actual native controls retain their individual scopes in the receipts.

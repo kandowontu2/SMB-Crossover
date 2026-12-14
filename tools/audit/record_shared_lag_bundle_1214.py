@@ -15,9 +15,17 @@ def main():
     (root/'shared-nightly-current.json').write_text(json.dumps(shared,indent=2)+'\n')
     metal = json.loads(Path('build/metal-warm-header-1214/receipt.json').read_bytes())
     render = json.loads(Path('build/shared-attribute-render-1214/receipt.json').read_bytes())
+    m0=render.get('empty_actor_music_M0_1214')
+    if m0 and m0.get('passed'):
+        (root/'shared-empty-music-m0-1214.json').write_text(json.dumps(m0)+'\n')
     sources = {'Bowser':metal['bowser_warm_header_1214'],
                'Sonic':metal['Sonic_contact_exit_1214'],
                'empty_actor':render['empty_actor_1214']}
+    if m0 and m0.get('passed'):
+        sources['empty_actor_music_review']=dict(input_SHA256=m0['input_SHA256'],
+            receipt='docs/qa/shared-empty-music-m0-1214.json',
+            initialized_roster_names=len(m0['rows']),
+            scope='7878 actual source NMI executions:101 initialized identities,39 legal cue states,normal and genuine busy contexts. Zero M0 accesses gives trace-induction independence. Native SFX static graphs separately cover current normal/raw9 branches. Imported score prefixes do not claim universal unseen-command coverage.')
     assert all(row['passed'] for row in sources['empty_actor']['stages'].values())
     assert sources['Bowser']['passed'] and sources['Sonic']['proof']['passed']
     latest['public_download'] = shared
@@ -41,11 +49,16 @@ def main():
         receipt='docs/qa/shared-lag-bundle-1214.json',
         next=['Continue global and individual CPU reduction with music enabled. Most heavy owners still lag.',
               'Mr Gimmick current full/busy NMI cost is high. Source attribution is separate from Main, not hardware frame occupancy.',
-              'Sonic further typed contact-return variant is private until qualified.',
+              'The second Sonic query layer is delivered; undo it before reversing the four-layer bundle.',
               'All101 opening/shortability and longer approach observations exist; incomplete cases are not level-clear claims. Heavy upgrades and later rooms remain.'],
         Mesen_queue='Idle controller restored; shared target equals Downloads.',
         CF_resources='Compressed code935..949 uses14975/15360 bytes;385 reserved. Body950..957,shot958;cookie07. DK/Mini959..968 unchanged.',
         storage='No new ROM backup, videos or frame sequences. Reused bounded aggregate roots; retained compact inverse archive journal.')
+    continuation['current_user_queue_1214'] = dict(
+        first='Reduce cold boot/title wait or supply a loading/splash screen. Current native06e99 title visible at393 frames; archive constructor occupiesabout356 frames. User measuredabout368.',
+        second='After the boot fix, DETOUR from lag reduction: test and fix lives-left sprite and top name for every character and alternate. Names must be consistent across character select, HUD, lives-left and other game screens.',
+        then='Return to the active full-roster lag-reduction goal. Preserve music and gameplay. Three Sol6.1 xhigh helpers; root owns Mesen queue.',
+        boot_candidates='Partial lazy loader is SOURCE-ONLY/HOLD until generic decoder readiness and Music/SFX Test full-Sunny/Zelda initialization are preserved. A sentinel bitreader may speed the existing lossless codec without deferral. No boot candidate delivered yet.')
     p.write_text(json.dumps(continuation,indent=2)+'\n')
     p=Path('AGENTS.md');text=p.read_bytes()
     text=text.replace(b'14,962 bytes',b'14,975 bytes').replace(b'remaining 398 bytes',b'remaining 385 bytes').replace(b'external CF cookie is version 06',b'external CF cookie is version 07')
