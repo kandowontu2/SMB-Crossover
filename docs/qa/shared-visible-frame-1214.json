@@ -1,0 +1,262 @@
+{
+  "passed": true,
+  "parent_SHA256": "39cd6be48fcddff456a5e4ebf01b5d852f4ba0168012a5b6bb500f133c3d7410",
+  "candidate_SHA256": "81541ff93f79b697af3677dcaa56f723e5d19742d1e12822ce89e45ebccc908b",
+  "source_SHA256": "e3d88d52ca1c7980b4dc7826d3746e6c6fb606a94a58dff9db61bbedda782ba7",
+  "extent": {
+    "physical_PRG": 93,
+    "CPU": [
+      41964,
+      42041
+    ],
+    "old": "0848ad0260c913d01468288d6a01a96e8d6c01a9ac8d6d01a9d94c5a0168280848200ca090034c29a468288d6a01a93d8d6c01a9bd8d6d01a9cf4c2cfe6828ad075cf005a50e4ab00238601860",
+    "new": "0848ad0260c913d01468288d6a01a96e8d6c01a9ac8d6d01a9d94c5a01c90ff01468288d6a01a93d8d6c01a9bd8d6d01a9cf4c2cfe6828ad075cf005a50e4ab00238601860eaeaeaeaeaeaeaea",
+    "labels": {
+      "Entry": 41964,
+      "Turtle": 41973,
+      "Other": 41993,
+      "Mac": 42017,
+      "Show": 42029,
+      "Hide": 42031
+    }
+  },
+  "finite": {
+    "passed": true,
+    "cases": {
+      "all_raw_IDs_all_P": 65536,
+      "all_A_owner_leaf_edges": 24576
+    },
+    "saved_cycles": [
+      {
+        "group": "all_A_owner_leaf_edges",
+        "cycles": 0,
+        "cases": 3072
+      },
+      {
+        "group": "all_A_owner_leaf_edges",
+        "cycles": 35,
+        "cases": 18432
+      },
+      {
+        "group": "all_A_owner_leaf_edges",
+        "cycles": 37,
+        "cases": 3072
+      },
+      {
+        "group": "all_raw_IDs_all_P",
+        "cycles": 0,
+        "cases": 256
+      },
+      {
+        "group": "all_raw_IDs_all_P",
+        "cycles": 35,
+        "cases": 65024
+      },
+      {
+        "group": "all_raw_IDs_all_P",
+        "cycles": 37,
+        "cases": 256
+      }
+    ],
+    "exact": "AXYP/SP/PC, all33 SMC bytes and live caller stack at unchanged transport or Mac return",
+    "scope": "Finite source gate proof; owning backend, IRQ/NMI and Main/native timing remain separate."
+  },
+  "interrupts": {
+    "passed": true,
+    "actual_IRQ_injections": {
+      "parent": 1296,
+      "candidate": 1080
+    },
+    "reached_instruction_heads": 77,
+    "minimum_SP": 151,
+    "all_AXYP_B_only_SP_PC_live_frame_all33SMC_preserved": true,
+    "IRQ_SHA256": "8af1e8156ac2ae750a69466fd0437f18d089645a0df552b01f02345b8a3e55b9",
+    "IRQ_instructions": [
+      [
+        32768,
+        "PHA"
+      ],
+      [
+        32769,
+        "TXA"
+      ],
+      [
+        32770,
+        "PHA"
+      ],
+      [
+        32771,
+        "BIT $5204"
+      ],
+      [
+        32774,
+        "LDA $0138"
+      ],
+      [
+        32777,
+        "AND #$01"
+      ],
+      [
+        32779,
+        "ASL A"
+      ],
+      [
+        32780,
+        "ASL A"
+      ],
+      [
+        32781,
+        "STA $2006"
+      ],
+      [
+        32784,
+        "LDA #$00"
+      ],
+      [
+        32786,
+        "STA $5128"
+      ],
+      [
+        32789,
+        "LDA #$20"
+      ],
+      [
+        32791,
+        "STA $2005"
+      ],
+      [
+        32794,
+        "AND #$f8"
+      ],
+      [
+        32796,
+        "ASL A"
+      ],
+      [
+        32797,
+        "ASL A"
+      ],
+      [
+        32798,
+        "LDX $0137"
+      ],
+      [
+        32801,
+        "STA $0137"
+      ],
+      [
+        32804,
+        "LDA #$00"
+      ],
+      [
+        32806,
+        "BIT $03"
+      ],
+      [
+        32808,
+        "NOP"
+      ],
+      [
+        32809,
+        "NOP"
+      ],
+      [
+        32810,
+        "NOP"
+      ],
+      [
+        32811,
+        "TXA"
+      ],
+      [
+        32812,
+        "LSR A"
+      ],
+      [
+        32813,
+        "LSR A"
+      ],
+      [
+        32814,
+        "LSR A"
+      ],
+      [
+        32815,
+        "ORA $0137"
+      ],
+      [
+        32818,
+        "STX $2005"
+      ],
+      [
+        32821,
+        "STA $2006"
+      ],
+      [
+        32824,
+        "STX $0137"
+      ],
+      [
+        32827,
+        "NOP"
+      ],
+      [
+        32828,
+        "NOP"
+      ],
+      [
+        32829,
+        "NOP"
+      ],
+      [
+        32830,
+        "NOP"
+      ],
+      [
+        32831,
+        "NOP"
+      ],
+      [
+        32832,
+        "PLA"
+      ],
+      [
+        32833,
+        "TAX"
+      ],
+      [
+        32834,
+        "PLA"
+      ],
+      [
+        32835,
+        "RTI"
+      ]
+    ],
+    "removed_predicate_hex": "ad0260c90ff00218603860",
+    "removed_predicate_reads": [
+      "SelectedCharacter"
+    ],
+    "removed_predicate_writes": [],
+    "removed_predicate_calls": [],
+    "busy_NMI_frame": {
+      "prologue": "488a489848ada17d48ad39011031",
+      "epilogue": "688da17d8d165168a868aa6840",
+      "saved": [
+        "A",
+        "X",
+        "Y",
+        "CurrentBankC",
+        "hardware PC/P"
+      ],
+      "direct_foreground_stack_reads": false,
+      "body": "Unchanged audio/video body; no invented music-state replay."
+    },
+    "scope": "Source ABI arena with actual current fixed127/low126 IRQ and authenticated NMI frame. No full NMI playback or hardware cadence claim."
+  },
+  "Mesen": false,
+  "Main": false,
+  "actual_IRQ": true,
+  "full_NMI": false,
+  "installed": false
+}

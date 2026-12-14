@@ -68,3 +68,63 @@ receipts alone. The render agent owns this investigation.
 Prince audio read-adapter finite comparisons passed58048cases at13cycles
 saved/read. This is a small secondary optimization, not a solution to current
 Prince lag. Its original-score oracle was still running when noted here.
+
+Current v4 renderer trial passed three native opening runs. Exact OLD_A/B
+preimages matched before replacing the two iterator envelopes in memory.
+Idle totals: Mario729277/48, Mini632209/48, Prince1522460/48. Savings versus
+baseline are approximately489,492,233cycles/update respectively. Prince
+still reports96lag NMIs. Trial rows are in dispatch.json empty_draw_v4_trial.
+Unqualified: occupied objects, firebars, projectiles and full flag/state
+equivalence still require current validation. Downloads remains unchanged.
+
+Baseline now covers15identities. Added Mega Man, Bill Rizer, Link, Simon,
+Pit, Rygar, Kirby, Donkey Kong, White Mage and SMB3 Mario. White Mage's
+48idleupdates total1522839cycles (~31726/update), comparable to Prince.
+Use White Mage as an additional heavy shared-path control. Preserve the
+actual measured frame counts; opening tests do not cover ability use yet.
+
+Prince audio-only candidate cb02d712 passed the current native opening and
+inverse round trip. Idle1531051/48 versus1533625 (~54cycles saved/update),
+walking1543861/48 versus1544872 (~21saved/update). Lag remains96. Timing
+includes interrupts and this single opening is not full audio qualification.
+Receipt is dispatch.json prince_audio_trial. Hold as a secondary improvement.
+
+V4 trial now includes White Mage, Bass and Samus. White Mage idle1511674/48,
+walking504857/16, unchanged64lag. Bass idle1021981/48, walk346158/16,0lag.
+Samus idle865347/48, walk296101/16,0lag. Baseline/candidate rows remain
+bound to39cd6be4 and6b7810a1 respectively. Source finite test stopped in
+an obsolete cold-NMI model before invoking renderer code; no source proof
+credited. Render agent is replacing this fixture using current code.
+
+Current renderer component matrix now passes1756paired callbacks with
+AXYP, SMC, native state, WRAM mappings and ordered OAM exact under its
+declared API fixtures. Native occupied/interrupt gates remain outstanding.
+The later baseline batch hit180seconds at Sonic. Its process was killed
+by the bounded runner; no Mesen process remained. Root restored idle Lua
+and verified target/install hashes match39cd6be4. Earlier Celeste/Sunny/
+Arthur/Ryu console observations from this unfinished batch were not saved
+by the old running script and need fresh runs. The profiler now saves each
+completed row before starting the next. Treat Sonic as unmeasured.
+
+Visibility-only81541ff9 native openings passMario/Mini/Prince/WhiteMage/
+Leonardo/LittleMac. Savings perupdate35forMario/Prince/WhiteMage,37forMac,
+0forMini/Leonardo. Leonardo's retained baseline has1lagNMI in64updates;
+candidate matches exactly. Mac0lagunchanged. Native trial receipt is
+dispatch.json visible_trial. Changed-cut interrupt checks are outstanding.
+FF echo-only candidate also passed four-class openings; all retained64lag
+NMIs. WhiteMage idle1514775/48 vs1522839/48 (~168cycles saved/update).
+Neither candidate is installed.
+
+Fresh baseline batch successfully saved Celeste, Sunny, Arthur, Ryu,
+MikeJones and the remaining threeFFclasses. Aggregate now25identities.
+All fourFF idle savings in echo trial: Fighter168,WhiteMage168,BlackMage163,
+Thief173cycles/update. Lag remains64/64. Retain both measured CPU saving
+and unchanged cadence in reporting. Visibility candidate first delivery is
+pending a targeted current ISR/stack consumer check from dispatch agent.
+
+Baseline now33identities after Luigi/Toad/Peach/Supermaaa/Kamikaze/Tank/
+MegaGiant/ProtoMan. Renderer current324reachedIRQ executions pass; normal
+busyNMI publication timing cannot use a moved-interrupt oracle. FF source
+Fighter/White/Black64pairedNMI each pass62active*223cycle savings and2paused
+unchanged. White additionally passes20actualIRQ vectors. Thief/rawP pending.
+These are partial qualification results; no nightly delivery yet.

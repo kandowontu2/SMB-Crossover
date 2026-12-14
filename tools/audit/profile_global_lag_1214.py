@@ -23,6 +23,14 @@ def run(names):
                 result.pop('audio',None)
                 receipt['rows'][name]=result
                 print(name,result['inclusive_Main_costs'],flush=True)
+                # Preserve each completed observation if a later identity
+                # exceeds its bound. Keep one aggregate file for the task.
+                OUT.mkdir(exist_ok=True)
+                path=OUT/'dispatch.json'
+                current=json.loads(path.read_bytes()) if path.exists() else dict(image=receipt['image'],rows={})
+                assert current['image']==receipt['image']
+                current['rows'][name]=result
+                path.write_text(json.dumps(current))
     finally:
         script.write_bytes(idle)
         target.write_bytes(raw)
