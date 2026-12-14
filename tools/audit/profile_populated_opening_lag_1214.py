@@ -60,7 +60,10 @@ def run(names):
     group = q.setdefault('populated_approach', {}).setdefault(T.H(raw), {})
     rows = T.Q.R.PREV.roster(raw)
     if names == ['--remaining']:
-        names = [name for name in rows if name not in group][:16]
+        # Keep earlier observations bound to their own images. A build change
+        # does not erase a completed baseline or relabel it as current proof.
+        observed = {name for sample in q['populated_approach'].values() for name in sample}
+        names = [name for name in rows if name not in observed][:16]
     try:
         for name in names:
             scene = controller(raw, rows[name])
