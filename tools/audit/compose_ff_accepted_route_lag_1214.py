@@ -15,14 +15,40 @@ import study_shared_main_calls_1203 as Main
 
 ROOT=Path(__file__).resolve().parents[2]
 PARENT='82ae8f9fa4fdecca3f4206654092ed3532ee9827f9aeaada44fa6f660da80807'
+CANDIDATE='4421241e17dba77564618d8a6f3b239f27c70591d09e04f070a9f27d63660c7f'
 H=lambda data:sha256(data).hexdigest()
 T=Main.T
+# Exact18-row recovery journal from the successful current-source receipt.
+# This compact source data allows recipe reconstruction after installation,
+# without a retained build directory or any predecessor ROM copy.
+RECOVERY=(
+ (124,41706,'e0bed1d198','2159dad63d'),
+ (124,41842,'e0bed1d198','a5a3a3b2be'),
+ (124,41194,'fba0','eaa2'),(124,41200,'00a1','72a3'),
+ (124,41206,'05a1','34a4'),(124,41497,'05a1','34a4'),
+ (124,41691,'eaa2','34a4'),(124,41827,'72a3','34a4'),
+ (124,42681,'c9a6','66a6'),(124,42687,'cea6','6ba6'),
+ (124,42235,'8aa8babd01017d0201a20ec98cf00748291faa4cc6a94c16a78010e14210a3047500000000fc00005df65700b8197a7b8a0a0a0a0a8d6c01a9b68d6d0198aa686868a8284c27a80848ad0260d009ad0a73c904f013a900c914f00dc915f009c917f00568284c04a4','8aa8babd01017d0201a20ec98cf00748291faa4cc6a94c16a78010e14210a3047500000000fc00005df65700b8197a7b8a0a0a0a0a8d6c01a9b4a2beb004a9b6a2cf8d6d018e62014c24a80848ad0260d009ad0a73c904f00fa9004916f004c904900568284c04a4'),
+ (124,43044,'4c2ba5a9cf4c2cfeeaea','98aa686868a8284c2ffe'),
+ (124,41211,'2159dad63da5a3a3b2bee0bed1d198','8a480aba7d0101e89a384c30a5eaea'),
+ (124,42697,'b8a8a7b3bdcebed1d1fa','ad0260c916d0494cfba0'),
+ (124,42774,'ad0260','4cc9a6'),(124,42782,'24a8','2ba5'),
+ (124,43219,'24a8','2ba5'),(93,41110,'42','46'))
 
 
 @lru_cache(None)
 def program():
-    raw=T.ROM.read_bytes();assert H(raw)==PARENT
+    raw=T.ROM.read_bytes()
+    if H(raw)==CANDIDATE:
+        parent=bytearray(raw)
+        for bank,pc,before,after in RECOVERY:
+            at=16+bank*8192+(pc&8191);old,new=bytes.fromhex(before),bytes.fromhex(after)
+            assert parent[at:at+len(new)]==new
+            parent[at:at+len(old)]=old
+        raw=bytes(parent)
+    assert H(raw)==PARENT,'Exact installed parent or candidate required for source recipe'
     rows=Study.ledger(raw)['edits'];assert len(rows)==18
+    assert tuple((r['bank'],int(r['PC'],16),r['before'],r['after'])for r in rows)==RECOVERY
     return tuple(dict(row,offset=16+row['bank']*8192+(int(row['PC'],16)&8191))for row in rows)
 
 
