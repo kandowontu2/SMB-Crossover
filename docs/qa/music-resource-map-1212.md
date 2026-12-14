@@ -1,5 +1,25 @@
 # Expanded MMC5 music resource reservations — December 12
 
+## December 13 joint cache update for Zelda II
+
+On 91c643aa the loader decodes Sunny first, then three Zelda II records.
+Keep Sunny pages 743–755 intact. The new archive uses 5,569 bytes across
+pages 519, 523, 667, 735, 846 and 933 after remapping blank tile consumers.
+Cookie $53,$59,$0B,$03 supersedes $53,$59,$0A,$03. Reboot from power on.
+WRAM 7 now shares its score tail after the Sunny decode. Preserve the
+Sunny prefix through offset $10B7. WRAM 4's first new record occupies
+$C56B..<$CD0B including the host at $AC8F in the A window. Leave the
+12 bytes before $CD17 clear. Bank 26 dispatches Link variants at $DC00..<$DC55.
+See zelda2-archive-1213.json for the cold decoder and zelda2-delivery-1213.json
+for the installed checks and inverse journal.
+
+Music Test row 48 uses source tracks 2, 4, 14, 12, 7, 5, 15, 24, 24, 6,
+17, 24, 6 and 15. The final composer swaps the ground and intro assignments
+from the buffered component test. All five area openings had distinct pitch
+traces. Mesen checked all 14 installed previews and the openings for both
+Links and Sunny. Nine additional candidate openings checked isolation.
+These checks cover starts and previews only.
+
 Root granted the following storage for the Sunny joint-music integration on
 parent `4fa5043c6dc1f613f24be804366ea1db36c6f33a2e3bd2e3521aef92b139ade9`.
 The grant binds candidate

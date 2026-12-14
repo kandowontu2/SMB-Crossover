@@ -1,0 +1,418 @@
+{
+  "status": "PASS_CALLABLE_BUFFERED_ZELDA2_COMPONENT_CPU_ONLY",
+  "source_NSF_SHA256": "cd0fc0e30f53e23cc44f8bd0fcdd52eeb4f6cc25eba59fc665d0e3d5a5a9d01d",
+  "source_USA_ROM_SHA256": "9fca03064a5113e6a92f550d9f42bac9ac1ae248a84df1f653d7cd7f76a1803d",
+  "image_extent_bytes": 6454,
+  "image_SHA256": "bdefac5781fd4b3cf5ff36c8cf81bc56467bed970304181194c1bc228b101f82",
+  "helper_bytes": 506,
+  "helper_capacity": 600,
+  "bindings": {
+    "RgAudioRam": 28477,
+    "RgAudioCpuZp": 29149,
+    "GuestNativeApu": 29314,
+    "GuestNativeDirty": 29354,
+    "GuestNativeStatusSTA": 60651,
+    "GuestFrameCounterSTA": 61696,
+    "GuestDmcInitSTA00X": 61712
+  },
+  "exports": {
+    "Z2MusicInit": 52708,
+    "Z2MusicTick": 52791,
+    "Z2MusicStop": 53144,
+    "Z2MusicEnd": 53154
+  },
+  "request_indices": {
+    "2": 0,
+    "4": 1,
+    "5": 2,
+    "6": 3,
+    "7": 4,
+    "12": 5,
+    "14": 6,
+    "15": 7,
+    "17": 8,
+    "24": 9
+  },
+  "role_request_indices": {
+    "ground": 2,
+    "water": 1,
+    "underground": 6,
+    "castle": 5,
+    "sky_bonus": 4,
+    "pipe_intro": 0,
+    "star": 7,
+    "death": 9,
+    "game_over": 9,
+    "victory": 3,
+    "castle_clear": 8,
+    "hurry": 7
+  },
+  "private_state_bytes": 57,
+  "foreground_ZP_save_bytes": 16,
+  "WRAM0_fixed_at_6000": true,
+  "underground_track": 14,
+  "five_unique_area_traces": true,
+  "omitted_GreatTemple_tail_bytes": 730,
+  "source_store_sites_patched": 78,
+  "qualification": {
+    "passed": true,
+    "tracks": [
+      {
+        "track": 2,
+        "prefix_ticks": 385,
+        "period_ticks": 2304,
+        "ordered_APU_SHA256": "cd2f9916796710343d76c883a6900645b3d1472f2aea72b338e64531d0a1888b",
+        "first_period_ordered_stores": 20583,
+        "complete_second_period_verified": true,
+        "minimum_SP": 240
+      },
+      {
+        "track": 4,
+        "prefix_ticks": 1,
+        "period_ticks": 1728,
+        "ordered_APU_SHA256": "30965aac6703c6c624794e8ed2cc576d71b699370614ea57e2af74bf8d0073c8",
+        "first_period_ordered_stores": 13141,
+        "complete_second_period_verified": true,
+        "minimum_SP": 240
+      },
+      {
+        "track": 5,
+        "prefix_ticks": 1,
+        "period_ticks": 1728,
+        "ordered_APU_SHA256": "6f8fdedfeaf4ef5ad95cc230da3e1bd692577dcd12169e8653be01832a35cf0a",
+        "first_period_ordered_stores": 13141,
+        "complete_second_period_verified": true,
+        "minimum_SP": 240
+      },
+      {
+        "track": 6,
+        "prefix_ticks": 157,
+        "period_ticks": 1,
+        "ordered_APU_SHA256": "023af27bb4776e184dba79c2af41736bca5a5a41ac82f5902a8b3e21f7336634",
+        "first_period_ordered_stores": 1148,
+        "complete_second_period_verified": true,
+        "minimum_SP": 240
+      },
+      {
+        "track": 7,
+        "prefix_ticks": 253,
+        "period_ticks": 3808,
+        "ordered_APU_SHA256": "41f6b28d07a34faa76713c2e67105e91f3e128765ac9ec3271c3af8a63c30105",
+        "first_period_ordered_stores": 29928,
+        "complete_second_period_verified": true,
+        "minimum_SP": 240
+      },
+      {
+        "track": 12,
+        "prefix_ticks": 193,
+        "period_ticks": 5376,
+        "ordered_APU_SHA256": "5beb6916124cb7c88bbcddf8c6a6ad13d7373de3ddbef5d9dd7fd44c21f6a5e2",
+        "first_period_ordered_stores": 42424,
+        "complete_second_period_verified": true,
+        "minimum_SP": 240
+      },
+      {
+        "track": 14,
+        "prefix_ticks": 1,
+        "period_ticks": 5376,
+        "ordered_APU_SHA256": "7c07020d74bbef8df4d0f3cd7eaeab5449b7e62966f76a9714597ea3d1c5845d",
+        "first_period_ordered_stores": 41016,
+        "complete_second_period_verified": true,
+        "minimum_SP": 240
+      },
+      {
+        "track": 15,
+        "prefix_ticks": 1,
+        "period_ticks": 640,
+        "ordered_APU_SHA256": "5bd78edbb39a7d5755af684127c21cdd691a007dca8f05e6ebcebe1ea810b611",
+        "first_period_ordered_stores": 4734,
+        "complete_second_period_verified": true,
+        "minimum_SP": 240
+      },
+      {
+        "track": 17,
+        "prefix_ticks": 313,
+        "period_ticks": 1,
+        "ordered_APU_SHA256": "306bbdbf5b70f8dacff347b83f046e542e403f8b7935e78b00f63d85cf18383f",
+        "first_period_ordered_stores": 2335,
+        "complete_second_period_verified": true,
+        "minimum_SP": 240
+      },
+      {
+        "track": 24,
+        "prefix_ticks": 194,
+        "period_ticks": 1,
+        "ordered_APU_SHA256": "dd4dab0edf9b4647c9a7bf88d7b3b57200834f0fcb4dea54d9838decb1d1eb21",
+        "first_period_ordered_stores": 537,
+        "complete_second_period_verified": true,
+        "minimum_SP": 240
+      }
+    ],
+    "paired_ticks": 43425,
+    "writer_ABI_shapes": 28,
+    "invalid_Init_requests_refused": 246,
+    "stop_status_only": true,
+    "public_AXYP_SP_and_foreground_ZP_preserved": true,
+    "exact_NSF_USA_cartridge_buffered_state_and_ordered_APU": true,
+    "direct_APU_mapper_writes": 0,
+    "DMC_runtime_requests": 0,
+    "observed_RAM_write_min": 28477,
+    "observed_RAM_write_max": 29369
+  },
+  "alternate_private_RAM_and_callback_binding": {
+    "passed": true,
+    "tracks": [
+      {
+        "track": 14,
+        "prefix_ticks": 1,
+        "period_ticks": 5376,
+        "ordered_APU_SHA256": "7c07020d74bbef8df4d0f3cd7eaeab5449b7e62966f76a9714597ea3d1c5845d",
+        "first_period_ordered_stores": 41016,
+        "complete_second_period_verified": true,
+        "minimum_SP": 240
+      },
+      {
+        "track": 24,
+        "prefix_ticks": 194,
+        "period_ticks": 1,
+        "ordered_APU_SHA256": "dd4dab0edf9b4647c9a7bf88d7b3b57200834f0fcb4dea54d9838decb1d1eb21",
+        "first_period_ordered_stores": 537,
+        "complete_second_period_verified": true,
+        "minimum_SP": 240
+      }
+    ],
+    "paired_ticks": 10949,
+    "writer_ABI_shapes": 28,
+    "invalid_Init_requests_refused": 246,
+    "stop_status_only": true,
+    "public_AXYP_SP_and_foreground_ZP_preserved": true,
+    "exact_NSF_USA_cartridge_buffered_state_and_ordered_APU": true,
+    "direct_APU_mapper_writes": 0,
+    "DMC_runtime_requests": 0,
+    "observed_RAM_write_min": 29696,
+    "observed_RAM_write_max": 30511
+  },
+  "split_WRAM4_A_WRAM7_C": {
+    "exports": {
+      "Z2MusicInit": 43893,
+      "Z2MusicTick": 43976,
+      "Z2MusicStop": 44122,
+      "Z2MusicEnd": 44175,
+      "Z2CallbackNoop1": 44173,
+      "Z2CallbackNoop2": 44174
+    },
+    "bindings": {
+      "RgAudioRam": 28477,
+      "RgAudioCpuZp": 29149,
+      "GuestNativeApu": 29314,
+      "GuestNativeDirty": 29354,
+      "GuestNativeStatusSTA": 60651,
+      "GuestFrameCounterSTA": 44173,
+      "GuestDmcInitSTA00X": 44174
+    },
+    "chunks": [
+      {
+        "name": "score_prefix",
+        "physical_bank": 4,
+        "origin": 42347,
+        "end_exclusive": 43833,
+        "physical_offset": 1387,
+        "bytes": 1486,
+        "SHA256": "62c97c1963e7c4195befa21b1bdd46f2651fe73c8982b88760bc331fe2ddb70d"
+      },
+      {
+        "name": "host_helpers",
+        "physical_bank": 4,
+        "origin": 43833,
+        "end_exclusive": 44175,
+        "physical_offset": 2873,
+        "bytes": 342,
+        "SHA256": "8a09a32b040095a1fae9796e5e6921257126f78146075d420f624ed1b6436c7b"
+      },
+      {
+        "name": "score_tail",
+        "physical_bank": 4,
+        "origin": 48128,
+        "end_exclusive": 49000,
+        "physical_offset": 7168,
+        "bytes": 872,
+        "SHA256": "9f9093aeb96cb352a1e579b04971b9be1d0e5453fe9e2bc52fdeb057e2cf244c"
+      },
+      {
+        "name": "native_code",
+        "physical_bank": 7,
+        "origin": 53432,
+        "end_exclusive": 56928,
+        "physical_offset": 4280,
+        "bytes": 3496,
+        "SHA256": "a2c07f5ba3d062ed482bcfc6a022e36155733ac87dfaa336cc49077702423998"
+      },
+      {
+        "name": "buffered_writers",
+        "physical_bank": 7,
+        "origin": 56928,
+        "end_exclusive": 57135,
+        "physical_offset": 7776,
+        "bytes": 207,
+        "SHA256": "5f2fcfbefced41a95ec39644dfc56af11bea9cf9a20d8509a47e23fd44662772"
+      }
+    ],
+    "total_payload_bytes": 6403,
+    "WRAM7_tail_free_bytes": 209,
+    "WRAM4_B800_BC00_preserved": true,
+    "two_adjacent_RTS_callbacks": true,
+    "score_cut_source_address": 42446,
+    "split_pointer_low_and_high_rebased": true,
+    "qualification": {
+      "passed": true,
+      "tracks": [
+        {
+          "track": 2,
+          "prefix_ticks": 385,
+          "period_ticks": 2304,
+          "ordered_APU_SHA256": "cd2f9916796710343d76c883a6900645b3d1472f2aea72b338e64531d0a1888b",
+          "first_period_ordered_stores": 20583,
+          "complete_second_period_verified": true,
+          "minimum_SP": 240
+        },
+        {
+          "track": 4,
+          "prefix_ticks": 1,
+          "period_ticks": 1728,
+          "ordered_APU_SHA256": "30965aac6703c6c624794e8ed2cc576d71b699370614ea57e2af74bf8d0073c8",
+          "first_period_ordered_stores": 13141,
+          "complete_second_period_verified": true,
+          "minimum_SP": 240
+        },
+        {
+          "track": 5,
+          "prefix_ticks": 1,
+          "period_ticks": 1728,
+          "ordered_APU_SHA256": "6f8fdedfeaf4ef5ad95cc230da3e1bd692577dcd12169e8653be01832a35cf0a",
+          "first_period_ordered_stores": 13141,
+          "complete_second_period_verified": true,
+          "minimum_SP": 240
+        },
+        {
+          "track": 6,
+          "prefix_ticks": 157,
+          "period_ticks": 1,
+          "ordered_APU_SHA256": "023af27bb4776e184dba79c2af41736bca5a5a41ac82f5902a8b3e21f7336634",
+          "first_period_ordered_stores": 1148,
+          "complete_second_period_verified": true,
+          "minimum_SP": 240
+        },
+        {
+          "track": 7,
+          "prefix_ticks": 253,
+          "period_ticks": 3808,
+          "ordered_APU_SHA256": "41f6b28d07a34faa76713c2e67105e91f3e128765ac9ec3271c3af8a63c30105",
+          "first_period_ordered_stores": 29928,
+          "complete_second_period_verified": true,
+          "minimum_SP": 240
+        },
+        {
+          "track": 12,
+          "prefix_ticks": 193,
+          "period_ticks": 5376,
+          "ordered_APU_SHA256": "5beb6916124cb7c88bbcddf8c6a6ad13d7373de3ddbef5d9dd7fd44c21f6a5e2",
+          "first_period_ordered_stores": 42424,
+          "complete_second_period_verified": true,
+          "minimum_SP": 240
+        },
+        {
+          "track": 14,
+          "prefix_ticks": 1,
+          "period_ticks": 5376,
+          "ordered_APU_SHA256": "7c07020d74bbef8df4d0f3cd7eaeab5449b7e62966f76a9714597ea3d1c5845d",
+          "first_period_ordered_stores": 41016,
+          "complete_second_period_verified": true,
+          "minimum_SP": 240
+        },
+        {
+          "track": 15,
+          "prefix_ticks": 1,
+          "period_ticks": 640,
+          "ordered_APU_SHA256": "5bd78edbb39a7d5755af684127c21cdd691a007dca8f05e6ebcebe1ea810b611",
+          "first_period_ordered_stores": 4734,
+          "complete_second_period_verified": true,
+          "minimum_SP": 240
+        },
+        {
+          "track": 17,
+          "prefix_ticks": 313,
+          "period_ticks": 1,
+          "ordered_APU_SHA256": "306bbdbf5b70f8dacff347b83f046e542e403f8b7935e78b00f63d85cf18383f",
+          "first_period_ordered_stores": 2335,
+          "complete_second_period_verified": true,
+          "minimum_SP": 240
+        },
+        {
+          "track": 24,
+          "prefix_ticks": 194,
+          "period_ticks": 1,
+          "ordered_APU_SHA256": "dd4dab0edf9b4647c9a7bf88d7b3b57200834f0fcb4dea54d9838decb1d1eb21",
+          "first_period_ordered_stores": 537,
+          "complete_second_period_verified": true,
+          "minimum_SP": 240
+        }
+      ],
+      "paired_ticks": 43425,
+      "writer_ABI_shapes": 28,
+      "invalid_Init_requests_refused": 246,
+      "stop_status_only": true,
+      "public_AXYP_SP_and_foreground_ZP_preserved": true,
+      "exact_NSF_USA_cartridge_buffered_state_and_ordered_APU": true,
+      "direct_APU_mapper_writes": 0,
+      "DMC_runtime_requests": 0,
+      "observed_RAM_write_min": 28477,
+      "observed_RAM_write_max": 29369
+    },
+    "alternate_private_RAM_and_callback_binding": {
+      "passed": true,
+      "tracks": [
+        {
+          "track": 14,
+          "prefix_ticks": 1,
+          "period_ticks": 5376,
+          "ordered_APU_SHA256": "7c07020d74bbef8df4d0f3cd7eaeab5449b7e62966f76a9714597ea3d1c5845d",
+          "first_period_ordered_stores": 41016,
+          "complete_second_period_verified": true,
+          "minimum_SP": 240
+        },
+        {
+          "track": 24,
+          "prefix_ticks": 194,
+          "period_ticks": 1,
+          "ordered_APU_SHA256": "dd4dab0edf9b4647c9a7bf88d7b3b57200834f0fcb4dea54d9838decb1d1eb21",
+          "first_period_ordered_stores": 537,
+          "complete_second_period_verified": true,
+          "minimum_SP": 240
+        }
+      ],
+      "paired_ticks": 10949,
+      "writer_ABI_shapes": 28,
+      "invalid_Init_requests_refused": 246,
+      "stop_status_only": true,
+      "public_AXYP_SP_and_foreground_ZP_preserved": true,
+      "exact_NSF_USA_cartridge_buffered_state_and_ordered_APU": true,
+      "direct_APU_mapper_writes": 0,
+      "DMC_runtime_requests": 0,
+      "observed_RAM_write_min": 29696,
+      "observed_RAM_write_max": 30511
+    }
+  },
+  "source_bindings": {
+    "tools\\audit\\component_zelda2_music_1213.py": "8fcfc8a7f89785bc64dff3919e74e822e135b77c3cf9d2abadcb45bca5a90c38",
+    "tools\\audit\\check_zelda2_common_1213.py": "7266d4db72f939b7d39419045d8aa1ad8a7d1c056b2c5a61a5a33f3043691c98"
+  },
+  "remaining": [
+    "No physical PRG allocation, mapper or ROM modification.",
+    "Caller admits Zelda II alternate, retires previous audio/DMC owner and initializes every acquisition.",
+    "Bind lifecycle callbacks deliberately: frame counter and DMC initialization clears are not shared image registers.",
+    "Callback AXYP preservation is a required ABI; real host callback bodies remain unqualified.",
+    "WRAM bank0 stays mapped at6000; banks4..7 and Sunny archive/cookies remain untouched.",
+    "One Tick per actual audio cadence after Begin and before Finish; pause/Star/events and effects remain caller-owned.",
+    "No ISR, native buffered mixer, gameplay/MusicTest or delivery qualification."
+  ]
+}

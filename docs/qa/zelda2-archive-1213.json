@@ -1,0 +1,194 @@
+{
+  "status": "PASS_REAL_PPU_SUNNY_AND_ZELDA_ARCHIVE_CPU_ONLY",
+  "parent_SHA256": "60a46a2b1d3ece2bb4fa1e19e7d4c768a90fdda3e4b0d0524e74ae82fe9b0adf",
+  "in_memory_candidate_SHA256": "91c643aafd622570c154f84161c8e1263998c59b7ceeed9539dbde2b22f9ecdf",
+  "source_bindings": {
+    "tools\\audit\\component_music_archive_1213.py": "543e72904eec2b64d94af9bea645a901519321ed38233d5cf922fdab12d7189d",
+    "tools\\audit\\component_zelda2_music_1213.py": "8fcfc8a7f89785bc64dff3919e74e822e135b77c3cf9d2abadcb45bca5a90c38",
+    "tools\\audit\\study_sunny_three_bank_boot_1212.py": "37279e4fabf4e539340fb071cf11256cfdc03a101206ff69b18939937baaa36c",
+    "tools\\audit\\compose_zelda2_music_1213.py": "682a12aa9aa70cd4f88adf7f259b3b04e623e78714cbcd49781fac83edd9b8ab"
+  },
+  "checker_SHA256": "afe66eddad9842e588653cd9c74ff82851c3d3fc57440a9b6f0a85c2626ed9b1",
+  "original_Sunny_CPU": {
+    "steps": 1715447,
+    "cycles": 7107434,
+    "minimum_SP": 204,
+    "decoder_calls": 8,
+    "PPUDATA_reads": 12643,
+    "PPU_pages": [
+      743,
+      744,
+      745,
+      746,
+      747,
+      748,
+      749,
+      750,
+      751,
+      752,
+      753,
+      754,
+      755
+    ],
+    "no_unread_input_overwrite": true,
+    "all_input_bytes_read_by_actual_decoder": true,
+    "restored_5113_bank0": true,
+    "restored_A_ROM62": true
+  },
+  "extended_CPU": {
+    "steps": 2370358,
+    "cycles": 9819418,
+    "minimum_SP": 204,
+    "decoder_calls": 11,
+    "PPUDATA_reads": 18218,
+    "PPU_pages": [
+      519,
+      523,
+      667,
+      735,
+      743,
+      744,
+      745,
+      746,
+      747,
+      748,
+      749,
+      750,
+      751,
+      752,
+      753,
+      754,
+      755,
+      846,
+      933
+    ],
+    "no_unread_input_overwrite": true,
+    "all_input_bytes_read_by_actual_decoder": true,
+    "restored_5113_bank0": true,
+    "restored_A_ROM62": true
+  },
+  "complete_original_Sunny_outputs": [
+    {
+      "name": "installed_Sunny_0",
+      "bank": 4,
+      "address": 49152,
+      "bytes": 676,
+      "SHA256": "dd75520f35359a68ab6d91cdf86f48cd1db06f2a223ef2791838fcdc98df794d"
+    },
+    {
+      "name": "installed_Sunny_1",
+      "bank": 4,
+      "address": 49828,
+      "bytes": 409,
+      "SHA256": "2fe96d13b703690a161d0f204a0b10f1910a5966bdd9c9f5ca5c07ed6746340f"
+    },
+    {
+      "name": "installed_Sunny_2",
+      "bank": 4,
+      "address": 52503,
+      "bytes": 2640,
+      "SHA256": "ebc4eb5877db5ec5b7e0be3f0d5a9c4cb5dc6d981280782808950fc34eba89be"
+    },
+    {
+      "name": "installed_Sunny_3",
+      "bank": 4,
+      "address": 55168,
+      "bytes": 123,
+      "SHA256": "6289eafa2055b220412d453e96b42d64086631875ede04182cfe65b7554e14a9"
+    },
+    {
+      "name": "installed_Sunny_4",
+      "bank": 4,
+      "address": 50237,
+      "bytes": 302,
+      "SHA256": "446e094188c137f321d63fd75e46a29340504a2d3ea5b8dbd6006d5c2b552a53"
+    },
+    {
+      "name": "installed_Sunny_5",
+      "bank": 5,
+      "address": 40960,
+      "bytes": 8192,
+      "SHA256": "cbba494123addfd241d15e1bec8a9913220961d563a9a5f53507ee1c063cfd87"
+    },
+    {
+      "name": "installed_Sunny_6",
+      "bank": 6,
+      "address": 40960,
+      "bytes": 8192,
+      "SHA256": "5951cdbc27c395c66a4ccf81d682ddcb51d562f6606aa28ce8ce14cbd67f48c8"
+    },
+    {
+      "name": "installed_Sunny_7",
+      "bank": 7,
+      "address": 40960,
+      "bytes": 8192,
+      "SHA256": "5b495dd81f90f3d4e951339a439af081903ba5516ed43eb53211a137e3d0f59d"
+    }
+  ],
+  "Zelda_rows": [
+    {
+      "name": "Zelda_0",
+      "bank": 4,
+      "address": 50539,
+      "bytes": 1952,
+      "packed_bytes": 1695,
+      "input_CPU": 31073,
+      "SHA256": "f31ef951ad83c8e108e3ff78eb9f326a3767f7348ff16bf6817c8a495ca5f76b",
+      "every_packed_byte_read": 1695
+    },
+    {
+      "name": "Zelda_1",
+      "bank": 4,
+      "address": 56320,
+      "bytes": 872,
+      "packed_bytes": 659,
+      "input_CPU": 32109,
+      "SHA256": "9f9093aeb96cb352a1e579b04971b9be1d0e5453fe9e2bc52fdeb057e2cf244c",
+      "every_packed_byte_read": 659
+    },
+    {
+      "name": "Zelda_2",
+      "bank": 7,
+      "address": 45240,
+      "bytes": 3703,
+      "packed_bytes": 2959,
+      "input_CPU": 29809,
+      "SHA256": "87cc1cf61397ef0de041361afae4b58655af50b9ae9dbef3d7532cf3c6f818ee",
+      "every_packed_byte_read": 2959
+    }
+  ],
+  "all_five_split_chunks_byte_exact": true,
+  "all_eight_physical_WRAM_banks_compared": true,
+  "final_RAM7_matches_decoded_Sunny_outside_admitted_code": true,
+  "authoritative_tail_fill": 0,
+  "restored_tail_bytes": 209,
+  "low_WRAM0_fixed_after_return": true,
+  "archive_pages": [
+    519,
+    523,
+    667,
+    735,
+    846,
+    933
+  ],
+  "extension_payload_bytes": 5569,
+  "extension_compressed_bytes": 5313,
+  "loader_bytes": 221,
+  "loader_capacity": 256,
+  "cookie": [
+    83,
+    89,
+    11,
+    3
+  ],
+  "constructor_warm_cookie_byte_updated": true,
+  "changed_archive_overlay_bytes": 5355,
+  "no_ROM_file_git_Mesen_writes": true,
+  "remaining": [
+    "CHR aliases and reserved-page producer proof are root-owned.",
+    "No live constructor wrapper, warm-reset/native/IRQ/playback or delivery qualification.",
+    "This checks the exact current composer including its host storage; later additional bytes need requalification."
+  ],
+  "exact_current_composer_bound": true,
+  "requested_candidate_SHA256": "91c643aafd622570c154f84161c8e1263998c59b7ceeed9539dbde2b22f9ecdf"
+}
