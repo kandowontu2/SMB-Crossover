@@ -72,7 +72,7 @@ def main(C=C,count=50,labels=False):
     print(delta,flush=True)
     for a,b in zip(*tests):
         if a['character']=='SUNNY':print(a,b,flush=True)
-    assert len(delta)==3 and set(delta)==set(C.NAMES)
+    assert len(delta)==len(C.NAMES) and set(delta)==set(C.NAMES)
     for a,b in zip(*tests):
         assert all(a[k]==b[k] for k in fields if k not in ('events','hash')),(a,b)
     report=dict(parent=H(raw),candidate=H(image),differences=delta,rows=tests[1],passed=True)
