@@ -15,19 +15,19 @@ local function physical(pc)
  return q and q.address//8192 or -1
 end
 emu.addMemoryCallback(guarded(function()
- if physical(0xe000)==125 and physical(0x8000)==5 and physical(0xa000)==6 then
+ if physical(0xe000)==110 and physical(0x8000)==5 and physical(0xa000)==6 then
   cf.calls=cf.calls+1
   cf.song=emu.read(0xdbf0,emu.memType.nesDebug)
  end
 end),emu.callbackType.exec,0xbc00)
 emu.addMemoryCallback(guarded(function()
- if physical(0xe000)==125 then cf.pitch=cf.pitch+1 end
+ if physical(0xe000)==110 then cf.pitch=cf.pitch+1 end
 end),emu.callbackType.write,0x4002)
 emu.addMemoryCallback(guarded(function(pc)
  if cf.calls==0 then return end
  local key='b'..physical(pc)
  cf.reads[key]=(cf.reads[key] or 0)+1
-end),emu.callbackType.read,0xf6c0,0xf87f)
+end),emu.callbackType.read,0xf940,0xfc7f)
 """
 
 def menu(raw,image):
@@ -50,7 +50,7 @@ def menu(raw,image):
     print(rows,flush=True)
     for row,song in zip(rows,(7,9,8,10,5),strict=True):
         assert row['calls']>=275 and row['song']==song and row['pitch']
-        assert set(row['reads'])=={'b125'}
+        assert set(row['reads'])=={'b110'}
     return rows
 
 if __name__=='__main__':
