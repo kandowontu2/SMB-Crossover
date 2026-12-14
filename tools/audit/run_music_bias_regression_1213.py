@@ -66,7 +66,13 @@ def main(C=C,count=50,labels=False):
 
 if __name__=='__main__':
     import sys
-    if '--thomas' in sys.argv:
+    if '--bt' in sys.argv:
+        import compose_battletoads_music_1213 as Bt
+        main(Bt,52,True)
+    elif '--rcr' in sys.argv:
+        import compose_rcr_music_1213 as Rcr
+        main(Rcr,52,True)
+    elif '--thomas' in sys.argv:
         import compose_thomas_music_1213 as Thomas
         main(Thomas,51,True)
     else:main()

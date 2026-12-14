@@ -1,5 +1,27 @@
 # Expanded MMC5 music resource reservations — December 12
 
+## December 13 River City Ransom and Battletoads candidate
+
+The parent is 797bde6e. The two Metroid checks apply to that parent,
+including normal initialized music and effects. They exclude corrupted
+pointers and savestates from other builds. See metroid-reclaim-1213.json,
+metroid-low-1213.json and samus-monitor-1213.json. PRG17 remains unchanged.
+
+* PRG50 $C4B4 goes to $C13C..<$C155. Raw 21 selects Alex or Ryan
+  through $5FED. Raw 33 selects Rash or Zitz through bit 5 of $5FE8.
+  Other entries resume at $C4B7 with the original ID in A.
+* PRG14 $A000..<$C000 and PRG18 $C000..<$E000 hold River City Ransom.
+  The source score begins at $A2B6, spans both windows and ends at
+  $D800. The event assignments are adaptations. Alex uses 2/7/4/6/8
+  and Ryan uses 5/3/1/10/11. The two rows share a single driver.
+* PRG15 $A000..<$B000 and PRG16 $C000..<$D000 hold Battletoads.
+  Leave the upper half of each bank intact for Metroid. Both toads
+  share one driver with ten non-PCM songs. Rash uses 3/13/4/11/1 and
+  Zitz uses 17/1/19/15/13. Continue and Intermission serve as event music.
+* Both engines use the guest audio overlay starting at $6F3D. They
+  cannot run simultaneously. Installed Music Test rows 1–52 retain
+  their order. The candidate adds Alex, Ryan, Rash and Zitz in that order.
+
 ## December 13 Thomas and packed Music Test metadata
 
 On 797bde6e use component_music_menu_packed_1213 for all future appends.

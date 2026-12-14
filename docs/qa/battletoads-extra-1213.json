@@ -1,0 +1,255 @@
+{
+  "base_recipe_SHA256": "5f4da82627b2b496571b80729bc2223f8ee77f3db749e4db1637aa1e3da55f31",
+  "source_recipe_SHA256": "86862ec1f648ce341acd69ba007d863efe0637f6d0795f4a0a6a12d7e6c2437b",
+  "source_ROM_SHA256": "2cc2a9afae9b9e875f0fd2f36affb615d81ce4301dbf530336fc23add999e63d",
+  "source_score_SHA256": "047891a6391c241a9fb57f1f01a64010ce8c2359d2956d312f59c71a2470a965",
+  "layout": {
+    "BT_CORE": {
+      "start": 41160,
+      "end": 42462,
+      "bytes": 1302,
+      "SHA256": "81e7e93f681def211de3453c489872d89c9b59d1b6d866dd5ddf5004282550b6"
+    },
+    "BT_SCORE_A": {
+      "start": 43008,
+      "end": 44514,
+      "bytes": 1506,
+      "SHA256": "07fb84d8100cfe069d6c6b65d139994573b9a337f03d98e4ed91995ed5242bc9"
+    },
+    "BT_SCORE_C": {
+      "start": 49152,
+      "end": 52564,
+      "bytes": 3412,
+      "SHA256": "0df103e940d163a6dc029b5a170347db0b30e6b3138db45bb12f7f52f5c7b99f"
+    },
+    "BT_EXTRA_A": {
+      "start": 42462,
+      "end": 42698,
+      "bytes": 236,
+      "SHA256": "f55470928b2d38a796fff512753dd4dd26bbb1d1a33fabd672986a2cffb4469e"
+    },
+    "BT_EXTRA_B": {
+      "start": 44514,
+      "end": 44953,
+      "bytes": 439,
+      "SHA256": "39186e435d12060cb8981a8f154bc71d6103430b75d79a31c0209c091c037e6d"
+    },
+    "BT_EXTRA_C": {
+      "start": 52564,
+      "end": 53182,
+      "bytes": 618,
+      "SHA256": "8ff222acffe585a8b425cb86c6ced2ae968900043c40faa7fe17c0db8543cdd7"
+    }
+  },
+  "total_bytes": 7513,
+  "private_state_bytes": 190,
+  "fields": {
+    "RgAudioRam": 28477,
+    "RgAudioCpuZp": 29149,
+    "GuestNativeApu": 29314,
+    "GuestNativeDirty": 29354
+  },
+  "active_bytes": [
+    28489,
+    28493,
+    28497,
+    28501
+  ],
+  "source_songs": {
+    "1": "Turbo Tunnel",
+    "3": "Ragnarok's Canyon",
+    "4": "Wookie Hole",
+    "10": "Continue",
+    "11": "Boss",
+    "13": "Surf City",
+    "18": "Intermission",
+    "15": "Volkmire's Inferno",
+    "17": "Rat Race",
+    "19": "Clinger Winger"
+  },
+  "exports": {
+    "BtMusicInit": 42342,
+    "BtMusicCue": 42363,
+    "BtMusicTick": 42416
+  },
+  "proposed_playlists": {
+    "Rash": [
+      3,
+      13,
+      4,
+      11,
+      1
+    ],
+    "Zitz": [
+      17,
+      19,
+      4,
+      15,
+      1
+    ]
+  },
+  "scope": "Ten initialized donor music commands only; SFX and software PCM excluded. A15/C16 fixture, no physical grant/current-ROM/native qualification.",
+  "passed": true,
+  "qualification": {
+    "passed": true,
+    "paired_ticks": 81625,
+    "music": [
+      {
+        "song": 1,
+        "name": "Turbo Tunnel",
+        "ticks": 734,
+        "whole_score_bytes_read": 246,
+        "ordered_APU_intents": 4304,
+        "ordered_SHA256": "24a1fb2a4b0025cd0cf85abc69b1ff1321ee6b5eced7581175a933b99d5679a1",
+        "peak_component_cycles": 3160,
+        "native_stopped_at_tick": null
+      },
+      {
+        "song": 3,
+        "name": "Ragnarok's Canyon",
+        "ticks": 4291,
+        "whole_score_bytes_read": 1016,
+        "ordered_APU_intents": 23264,
+        "ordered_SHA256": "dcb4b978f67595b270f8874b1e80bdafc1e006f6456e40177543c44d4d97c3eb",
+        "peak_component_cycles": 2064,
+        "native_stopped_at_tick": null
+      },
+      {
+        "song": 4,
+        "name": "Wookie Hole",
+        "ticks": 6290,
+        "whole_score_bytes_read": 776,
+        "ordered_APU_intents": 44513,
+        "ordered_SHA256": "8e9cbe9b76e111b8512150263956932e3fdbcad17ff83fca6e5ce9ca24354113",
+        "peak_component_cycles": 2324,
+        "native_stopped_at_tick": null
+      },
+      {
+        "song": 10,
+        "name": "Continue",
+        "ticks": 1027,
+        "whole_score_bytes_read": 264,
+        "ordered_APU_intents": 5050,
+        "ordered_SHA256": "247f3f2a95412b06cf1822b2165f8bf533ea8a2a17eb161307df3690c5fc5f4f",
+        "peak_component_cycles": 2195,
+        "native_stopped_at_tick": null
+      },
+      {
+        "song": 11,
+        "name": "Boss",
+        "ticks": 856,
+        "whole_score_bytes_read": 357,
+        "ordered_APU_intents": 4800,
+        "ordered_SHA256": "aadf4a311acbb2153305f71af4dccf067a71e131a08472c34273c04b77e14742",
+        "peak_component_cycles": 2341,
+        "native_stopped_at_tick": null
+      },
+      {
+        "song": 13,
+        "name": "Surf City",
+        "ticks": 3704,
+        "whole_score_bytes_read": 1505,
+        "ordered_APU_intents": 20288,
+        "ordered_SHA256": "2c936e431166f53f29a7e6fe2972128e4379d9ac4b192d7ba2a19be4de7b55ee",
+        "peak_component_cycles": 2171,
+        "native_stopped_at_tick": null
+      },
+      {
+        "song": 18,
+        "name": "Intermission",
+        "ticks": 3461,
+        "whole_score_bytes_read": 128,
+        "ordered_APU_intents": 20758,
+        "ordered_SHA256": "207b7af7b8a9e7c21b47bf725404e78b4a3cd570684d09e1af9e35d2e9811ee7",
+        "peak_component_cycles": 2744,
+        "native_stopped_at_tick": 3204
+      },
+      {
+        "song": 15,
+        "name": "Volkmire's Inferno",
+        "ticks": 1686,
+        "whole_score_bytes_read": 236,
+        "ordered_APU_intents": 8892,
+        "ordered_SHA256": "1030c7fe7d8a5cc37045ae18db4f8e25b616fd05c8d166437506c726d5b0cfa8",
+        "peak_component_cycles": 2265,
+        "native_stopped_at_tick": null
+      },
+      {
+        "song": 17,
+        "name": "Rat Race",
+        "ticks": 3128,
+        "whole_score_bytes_read": 689,
+        "ordered_APU_intents": 14112,
+        "ordered_SHA256": "00e539d92f7c7195fd79bf3742b11f51091a1cdbbf5f823a03271a0ec6cac0ad",
+        "peak_component_cycles": 2182,
+        "native_stopped_at_tick": null
+      },
+      {
+        "song": 19,
+        "name": "Clinger Winger",
+        "ticks": 1448,
+        "whole_score_bytes_read": 368,
+        "ordered_APU_intents": 7827,
+        "ordered_SHA256": "cbdd8708eb619969b9655e130f9c67a0d7bb7ae597e6acb780933e24e67a0ea7",
+        "peak_component_cycles": 2225,
+        "native_stopped_at_tick": null
+      }
+    ],
+    "dirty_private_RAM_Init_all_bytes_zero_and_host_buffers_untouched": true,
+    "complete_selected_score_byte_coverage": true,
+    "source_state_and_ordered_APU_intents_exact": true,
+    "physical_public_AXYP_SP_and_foreground_pointer_restored": true,
+    "no_DPCM_DAC_or_voice_output_in_admitted_music": true,
+    "write_extent": {
+      "APU_buffer_half_open": [
+        29314,
+        29330
+      ],
+      "dirty_buffer_half_open": [
+        29354,
+        29370
+      ],
+      "observed_APU_offsets": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "observed_dirty_offsets": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "outside16B_buffer_writes_rejected_during_every_store": true,
+      "virtual_DAC_private": null,
+      "no_physical_APU_or_mixer_following_field_writes": true
+    },
+    "all100_mid_song_transitions": true,
+    "tested_transition_pairs": 100
+  }
+}
