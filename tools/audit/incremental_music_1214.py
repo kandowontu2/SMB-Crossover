@@ -6,7 +6,7 @@ S,P=C.S,C.P
 OUT=S.ROOT/'build/incremental-music-1214'
 NAMES=(*P.PLAN,'GB PIT')
 
-def routes(directories):
+def routes(directories,*,transform=None):
     if not directories or set(directories)-set(NAMES):raise ValueError('Invalid score owners')
     names=[n for n in NAMES if n in directories]
     ids={n:8+i for i,n in enumerate(names)}
@@ -36,7 +36,10 @@ def routes(directories):
     game+=' tax\n'+C.GAME.split(' tax\n')[1].split('Owner: .byte')[0].replace('ldx #6',f'ldx #{len(simple)-1}')
     game+='Owner: .byte '+','.join(map(str,simple))+'\nIndexByOwner: .byte '+','.join(map(str,simple.values()))+'\nHit:\n lda IndexByOwner,x\n'
     extra=[directories[n]for n in names]
-    return S.assemble(extend=lambda src:C.typed_route(src,extra,browser,game))
+    def extend(src):
+        text=C.typed_route(src,extra,browser,game)
+        return transform(text) if transform else text
+    return S.assemble(extend=extend)
 
 def test(raw):
     with G.patch.object(G,'OUT',OUT):
