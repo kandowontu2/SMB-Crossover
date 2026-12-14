@@ -14,7 +14,10 @@ def encode(data):
         best=(0,0)
         for at in reversed(positions[key]):
             if i-at>4096:break
-            n=3
+            # Equal lengths retain the nearest match. Reject tied or shorter
+            # prefixes in C before walking the rest of a long run in Python.
+            n=max(3,best[0]+1)
+            if n>3 and data[at:at+n]!=data[i:i+n]:continue
             while n<limit and data[i+n]==data[at+n]:n+=1
             if n>best[0]:best=(n,at-i)
             if n==limit:break
