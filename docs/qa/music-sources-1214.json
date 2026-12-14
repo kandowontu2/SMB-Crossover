@@ -256,7 +256,37 @@
         "pointer": 0,
         "value": 0
       }
+    },
+    "GB PIT": {
+      "filename": "Kid Icarus - Of Myths and Monsters (USA, Europe).gb",
+      "sha256": "92c1fbf422abb8f09ca7fdbb563d1284108cc042e60e1222422986d9a59f9d97",
+      "title": "KID ICARUS",
+      "revision": 0,
+      "cartridge_type": 6,
+      "rom_bytes": 131072,
+      "header_valid": true,
+      "global_checksum_valid": true,
+      "possible_direct_apu_stores_by_16k_bank": {
+        "0": 3,
+        "1": 4,
+        "2": 20,
+        "5": 8,
+        "6": 2,
+        "7": 11
+      },
+      "selector": {
+        "character": "GB PIT",
+        "first": 3287889349,
+        "id": 6,
+        "index": 42,
+        "label": 1529041861,
+        "last": 851736517,
+        "owner": true,
+        "ptr": 24544,
+        "value": 1,
+        "variant": true
+      }
     }
   },
-  "scope": "File identity and potential absolute and indexed APU stores per physical 8 KiB bank. Linear scan may include data and misses indirect writes. No score extraction or playback."
+  "scope": "File identity and potential APU stores per physical bank (8 KiB NES, 16 KiB GB). Linear scan may include data and misses indirect writes. No score extraction or playback."
 }
