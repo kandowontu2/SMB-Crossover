@@ -32,6 +32,8 @@ def build():
     raw=S.ROM.read_bytes()
     from install_music_eight_1214 import inverse
     previous=S.H(raw)
+    if previous=='106acc5355c56676f21304ebc056bac29610cd38c87baf5b6f6d278c2c13cdfc':
+        raw=inverse(raw,json.loads((ROOT/'docs/qa/bassline-delivery-1214.json').read_bytes()))
     if previous=='c8376609847c031b3768789d1eccbdf662cd735e2f199d417fb9bdb8d35256b4':
         raw=inverse(raw,json.loads((ROOT/'docs/qa/jay-delivery-1214.json').read_bytes()))
     if previous=='e2586e840e8f1dcc78a8b9bfce23e2d1c631342ccb609bc735cb0937975c52aa':
@@ -118,7 +120,7 @@ def test(mode):
                         rows=Menu.menu(image,69+F.NAMES.index(name),75)
                     if name=='JAY MCCRAY':
                         assert all(r.get('enabled15',0)>=270 for r in rows),rows
-                    cues=F.Host.TRACKS.get(name,F.Events.TRACKS)
+                    cues=F.Host.TRACKS.get(name,F.JAY_CUES)
                 for i,(r,cue) in enumerate(zip(rows,cues,strict=True)):
                     assert r['songs'].get('s'+str(cue),0)>=275 and r['stores'],(name,i,r)
             q['menu'][name]=rows

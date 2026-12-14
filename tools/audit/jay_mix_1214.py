@@ -4,7 +4,7 @@ from music_eight_1214 import Menu, ROM, OUT, S, patch, json, levels
 from silius_music_1214 import Bus, MPU, SOURCE
 
 
-def original(count,bass):
+def original(count,bass,song=7):
     src=Path('C:/NES/Journey to Silius (USA).nes').read_bytes()
     assert S.H(src)==SOURCE
     prg=src[16:16+16384*src[4]]
@@ -19,7 +19,7 @@ def original(count,bass):
         while cpu.pc!=0x6000:
             cpu.step()
     call(0x8006)
-    call(0x8003,7)
+    call(0x8003,song)
     from jay_bass_1214 import PERIODS,cycles
     bits={slot:cycles(src,slot) for slot in range(176,256,16)}
     for tick in range(1,count+1):

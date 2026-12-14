@@ -64,6 +64,8 @@ def install():
     assert set(proof['menu'])==set(NAMES) and all(len(v)==14 for v in proof['menu'].values())
     assert set(proof['play'])==set(NAMES+CONTROLS)
     journal_name='jay' if S.H(raw).startswith('c8376609') else 'music-eight'
+    if S.H(raw).startswith('106acc53'):
+        journal_name='bassline'
     parent=raw if S.H(raw)==proof['parent'] else inverse(raw,json.loads((ROOT/f'docs/qa/{journal_name}-delivery-1214.json').read_bytes()))
     assert S.H(parent)==proof['parent']
     receipt=journal(parent,image)

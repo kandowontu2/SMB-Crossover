@@ -1,4 +1,8 @@
-# Current character music gaps — December 12
+# Character music gaps — December 12 snapshot
+
+**December 14 update.** The missing and partial entries below describe the
+December 12 build. The [current import report](music-eight-1214.md) covers
+the final eight additions, Jay's event fixes and verification limits.
 
 This is a music inventory of all **101 menu identities**. It distinguishes an
 original soundtrack, intentional sharing within a game, and an unrelated donor.

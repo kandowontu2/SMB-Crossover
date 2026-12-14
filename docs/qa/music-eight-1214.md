@@ -17,6 +17,28 @@ playlist and Game Boy Pit already had a row.
 
 ## Verification
 
+The installed build `39cd6be4` and the [public tester download](shared-nightly-current.json)
+match. All 101 character entries now have music. The 75 Music Test rows
+include two Zelda II Link entries with different sound effect lists.
+Some characters intentionally share music. The count does not imply
+101 different soundtracks.
+
+The final revision changes exactly four Jay song IDs. Both Game Over slots
+use Journey to Silius cue 13. Victory and Level Clear use the 210-tick
+cue 3 as an adaptation. Castle Clear retains ending cue 12. The
+[source comparison](jay-events-proof-1214.json) matched all 14 sets of
+pulse, triangle and noise writes on ticks 2–250, starting each measurement
+at the actual song change. The bass remains an MMC5 arrangement.
+[Installed checks and recovery](jay-events-delivery-1214.json) cover Jay,
+Mr. Gimmick and Sonic. Use this journal with the inverse function for
+the current build. Unchanged entries retain their prior results.
+
+The [earlier 68 rows](bassline-regression-1214.json) matched their reference
+on all seven measured fields. [Jay's bass comparison](bassline-jay-mix-1214.json)
+and [pause test](bassline-pause-1214.json) cover the unchanged overworld cue.
+These are emulator and source checks. They do not establish waveform
+identity, listening quality for every track, or performance on hardware.
+
 The 10:58 AM nightly `e2586e84` changes one byte at file offset 1854436
 from the first delivery. The Gimmick music host defers IRQ restoration
 until the outer interrupt return. The [first room check](music-eight-rooms-1214.json)
@@ -33,7 +55,7 @@ The comparison measures writes, not waveform fidelity. The controller
 pause test confirmed no new bass attacks during the measured pause and
 four after resuming. It did not confirm a shot effect. The 68 prior music
 rows matched the recorded regression fields. Use bassline-delivery-1214.json
-for recovery. Jay's victory cues still need review.
+for recovery of that earlier revision.
 
 Jay's mixer fix shipped in c8376609. The previous mixer disabled all four
 music voices on each of 366 ticks. The corrected host synchronizes both

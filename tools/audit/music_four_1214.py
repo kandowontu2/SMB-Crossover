@@ -10,6 +10,9 @@ import music_chain_1214 as Chain
 
 OUT=S.ROOT/'build/music-four-1214'
 NAMES=('GETSU FUMA','SHINOBI','JAY MCCRAY','STEVE HERMANN')
+# Preserve the original coverage fixture in Events. Source 13 belongs to
+# Game Over. Use the 210-tick jingle for victory and level clear.
+JAY_CUES=Events.TRACKS[:7]+(1,13,3,12,13,3,3)
 
 
 def mount(image,z,gb=False,full=False):
@@ -160,6 +163,9 @@ def build(raw,gb=False,*,buster=False,sonic=False,full=False):
         host=Events.HOST.replace(' jsr $bc00',' jsr $bc00\n lda #15\n sta $72e5\n sta $72e6').replace(
             ' sta $4015',' sta $4015\n sta $72e5\n sta $72e6')
         import jay_bass_1214 as Bass
+        old_table='.byte '+','.join(map(str,Events.TRACKS))
+        assert host.count(old_table)==1
+        host=host.replace(old_table,'.byte '+','.join(map(str,JAY_CUES)))
         source=Path('C:/NES/Journey to Silius (USA).nes').read_bytes()
         host=host.replace(' sta $4015',' sta $5004\n sta $5015\n sta $4015')
         with patch.object(Events,'HOST',host):

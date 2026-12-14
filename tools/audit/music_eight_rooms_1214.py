@@ -31,7 +31,7 @@ emu.addMemoryCallback(guarded(function()
 end),emu.callbackType.exec,0x9a0c)
 """
                 elif name in F.NAMES:
-                    key='s'+str(F.Host.TRACKS.get(name,F.Events.TRACKS)[role])
+                    key='s'+str(F.Host.TRACKS.get(name,F.JAY_CUES)[role])
                     watch=WATCH
                 else:
                     key='gb'+str(role)
