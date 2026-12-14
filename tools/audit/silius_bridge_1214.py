@@ -31,7 +31,7 @@ class Memory(Protected):
         super().__setitem__(k,v)
 
 
-def check(raw,plan):
+def check(raw,plan,*,prepare=None,observe=None,reference=False):
     body=bytearray(raw[START:START+16384])
     for pc in plan['patches']:
         assert body[pc+2-0x8000]==7
@@ -41,6 +41,8 @@ def check(raw,plan):
     mem[0xc000:]=raw[16+14*8192:16+16*8192]
     mem[ENTRY:ENTRY+len(GATE)]=GATE
     mem[0xbce0:0xbcf4]=bytes(20)
+    if prepare:
+        prepare(mem)
     cpu=MPU(memory=mem)
     rows={}
     for song in AREAS:
@@ -63,12 +65,13 @@ def check(raw,plan):
                 cpu.step()
             if bytes(mem[0xe0:0xef])!=game or cpu.sp!=255:
                 raise ValueError((song,i,'game state'))
-            digest.update(mem.events+b'\xff')
+            events=observe(song,mem.events) if observe else mem.events
+            digest.update(events+b'\xff')
             if i:
                 peak=max(peak,cpu.processorCycles-start)
             else:
                 first=cpu.processorCycles-start
-        if digest.hexdigest()!=expected['apu_write_hash']:
+        if not reference and digest.hexdigest()!=expected.get('comparison_hash',expected['apu_write_hash']):
             raise ValueError((song,'audio mismatch'))
         rows[song]=dict(frames=expected['frames'],peak=peak,initial=first,hash=digest.hexdigest())
         print(song,peak,first,flush=True)
