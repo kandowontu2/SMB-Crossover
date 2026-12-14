@@ -321,3 +321,18 @@ transitions against the installed loader. They cover all eight cache tags.
 The synthetic boundary test does not grant ownership of any graphics page.
 Check live tile references, including transparent tiles, before assigning
 storage. Run the emulator tests on the resulting combined build.
+
+### Indexed loader, December 14
+
+The indexed loader replaces Arthur's skip loop with a direct page offset.
+It also supports nine additional one-bank or two-bank streams in the CPU
+fixture. With four descriptors per extra stream the hook uses 592 of 660
+bytes and the extension uses 494 of 512. The synthetic pages are test data
+only. No space for scores is granted by this result.
+
+Use run_indexed_loader_1214.build on the Arthur nightly for the eight real
+sets. Its private candidate ad0bf96d matched all 68 installed Music Test
+rows in Mesen for the measured playback window and label checks. See
+indexed-menu-1214.json and indexed-loader-1214.json. The nine new stream
+indexes still need real scores, allocation and character dispatch. Keep
+the installed nightly at 9b40ce93 until a character update is ready.
