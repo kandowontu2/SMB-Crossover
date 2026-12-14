@@ -202,3 +202,42 @@ Ability32identitiescomplete. Proto/Lance/ZeldaIILink0lag;Rogue30,Grant4,Sypha3,A
 Ability40identitiescomplete. Newlag GBPit0,Karnov64,Darkwing28,Roll8,Jay32,Steve43,MetaKnight18,Dale3. Eachshortinitialpower native attack+jump sample; nofullupgrades/populatedclaims. Arthurstageownership+irq-nmi pass flags recorded, qualifiedfalse includes stalegenericlist pendingfinalsourceownerreport.
 
 Delivered1e1c3adf addsArthur1155cycle/update warmheader savings toQuick4ba. InstalledArthur/Quick andstablepublicbytesverified. Normalinitializedproducer scope, fullcoldverification retained. Arthurstill64lag. RecoveryArthur transform(reverse=True) restores4ba. Ability40/101, idle101/101. Goalactive.
+
+Ability48identitiescomplete. Luigi/Toad/Peach/Supermaaa/Kamikaze/Tank/MegaGiant/Celeste all0lag shortinitialpowerinput samples on1e. Prince manager newpotential warm-only pairedheader shortcut savesestimated2600-3300/update across7owners, retaining fullcold+retire. No candidate yet; immutableproducerproof needed. Karnov27cycle/callback resultcopy module beingrebased current1e.
+
+
+Ability56complete:SMB3Luigi/Toad/Peach each5lag,Raphael/Michelangelo/Donatello1,Popo/Nana0. FreedsupersededFFecho/acceptedbuildreceipts onlyafterexacthash matching docs copies; latestFFaccepted extraIRQ/foreignproof now in docs. Historicalbuildreceiptpaths removed, use docs. Karnov2filetestreservation freed.
+
+
+Karnov candidateattack/jump exactterminalx55y146frame790,64lagunchanged;337.5cycles/update saved. Sharedpairedheader scopeexpandedJay+7managerowners; mustincludeJayactualconstructor/retirement proof. WWFcurrent1e strictrebaseauthorized andnormalstackframecandidate in progress.
+
+
+WWFcurrent5de+keepframe layer nativeall6idle48/walk48 passlowercost,96lagunchanged. Trialwwf_current_trial remainsprivate untildeeperstackIRQ proof. Source20pairedMain/NMIeach6 save1752cycles/update,retiredcontextbufferreaders onlydeadreturnleavesafterredirection. FreedKarnovgeneratedcandidateafterexactinstalledhashmatch,receiptpreserved.
+
+
+Sharedheaderremainingowner nativepairs passed. Excitebike lag64->32, idle1490916->1257027/48 (~4873cycles/update) andwalk499197->421225/16. Shinobisaves696/update, DKJr/SuperSonic348, Bob~2436,MrGimmickunchanged. Scopeidentitycorrected raw36=Shinobi. SeparateJayraw16stacktypedA696path is9thhelperconsumer; watcherAAheader mustbe included, notonlyA7. Jaynativeunchangediscontrol, actualAAproducerproofstillpending. Candidateprivate.
+
+
+RemainingabilitybatchCF4+ships4complete. CFall64lag;Vic0,Octopus6,TwinBee4,Pentarou6 over32shipupdates. ShipinputA16..19/B8..23 usesactual32updatewindow. SharedhelperincludesbothJayandSteveAAprefix viaA710alt20/40; expandrealconstructordomainaccordingly. Independentmodel8WRAMbankfixassigned todispatchagent. NoROMchange.
+
+
+AbilitybatchQuickpassed current5de. ShinobiandThomas failpostattackrightwardprogress assertion; Shinobi96updateextendedwindowstillfails. Do notcreditthese aspassed orweakenmovementcheck; collectfailednative terminalstateandtraceactualinputs next. Othersinabortedbatchunrun. WWFactualHulkdeepbusyNMI passes minimumSP9D vsnativeglobalsending017A,sourceagentremainingcasesongoing.
+
+
+Finalabilitybatch8finishing101/101shortinitialpower samples; includesmovefirstShinobi/Thomas cases with earlierfailedsimultaneouscasesretained. Populatedscreens/fullupgrades/longtransitionsremainoutstanding. Sharedpairedconstructorsnow10fixtures/nineprefixesinclShinobi36andJay/Steve16alts20/40 passactualfullcold+readback/commits. LivefooterNMIwritesproofnext.
+
+
+WWF all6nativeB+A pairedgameplayfields pass. HULK/TED/BAM earlier;Honky/Randy/Andre nowpass. Bamterminalskippedcounter146->145only,notgameplaydifference;explicitcadencefield. Sourceall6IRQ324+6deepbusyNMI+retired21Bzeroread guardpass. Candidate50e6 on5de awaitingcurrentrecipefix andinstalledpathtest. No deliveryyet.
+
+
+Nativefooterwatch batchpassedShinobi/Jay/Steve/Excite/Prince/Bub before nextownerfailedvalidate (validpairobservation orviolations unresolved). Do notclaimallownerspassed. Nextstepretainrawqm beforevalidate to distinguish nonobservedheader versusactualtailwrite. Completedproofs storedfooter_watch rows.
+
+
+Footerwatchall10complete zerolivewrites/changes/violations. ValidpairedNMIpositive7cases; MrGimmick/Mini/Sonic0validpairedNMI notcreditedaspairedNMIcoverage. Gimmickseenprefixnone; Mini/Sonicvalidforegroundprefixseen. Strictvalidatefailurewasmissingpairedobservation, notwriteviolation. SourceAAJayStevePrince4typedtransitions+48publicrejections nowpass. WWFcurrenttrialTrue authoritative6families; interruptrefreshinprogresscandidate50e6unchanged.
+
+
+Sharedpairedheader actualB+A nativecurrent50e6 all4sampled gameplayendpoints pass. Excite64->32lagagain;Bub64->64,Prince99->99,Shinobi32->32;costsreduced. Sourceproofbound5de/onebytelayer, WWFdisjoint. Candidateprivatependingfinalnormalproducerdomain assessment. Currentpair_header_current_ability receiptstored.
+
+
+
+December 14 paired-header delivery: d97a43f7, one guarded byte at PRG65 AF30 on 50e6ecde. Constructors retain full payload readback and both full headers. Ten actual constructors, nine distinct prefixes, retirement and typed transitions passed. Native footer monitoring observed no mutations or violations; valid paired NMI observed for seven owners, unobserved for Mini/Sonic. Mr Gimmick is raw26 outside this helper; retained raw42 has no selectable row. Actual Downloads B+A runs for Excitebike and Prince matched tested candidate cycle totals. Excitebike opening lag64 to32; Prince lag unchanged. Same Drive file anonymously byte-verified. No arbitrary corrupted-tail or old-savestate guarantee.
