@@ -288,3 +288,17 @@ Cache tag $5A loads the score into WRAM5 and player into WRAM6. WRAM4 $DC00 thro
 PRG 5 hosts the vanilla hook. Bank 63 checks the active owner before entering the shared return path. Keep the return instruction aligned in all seven E mirrors, including Pit 43. E125 $F6C0 through $F87F holds the new kit before CV3 percussion. Preserve Bass in E127. The menu uses a shared bit in the address and value indices. See component_music_menu_packed_1213.py.
 
 Mesen covered five room openings, all 14 menu cues, effect-first and mixed player switches, plus 66 prior rows. CPU tests covered paused playback, variant isolation and SFX ownership. Downloads 1-1 matched the tested opening. No full-level or hardware qualification. See celeste-delivery-1214.json and celeste-regression-1214.json.
+
+### Arthur, December 14
+
+Music Test row 68 uses raw character 32 and tag $47. Horizontal sprite
+reflection freed 3,680 bytes from CHR page 421 offset 416 through page 424.
+Arthur occupies 3,388 bytes. Keep the remaining 292 bytes reserved.
+The shared loader uses 619 bytes at A14 $A2EC and 459 bytes in the extension
+on CHR 493 offset 512. The extension runs in WRAM4 at $DC00.
+WRAM5 holds the player at $C380 through $D6FD and state at $DF80 through $DFCF.
+PRG50 adds owner 32 at $C14F. PRG102 $BE56 through $BE5F handles keepalive.
+
+The five area choices use cues 2, 4, 3, 5 and 13. Event cues are adapted.
+The delivery receipt covers the installed 1-1 opening, candidate room openings,
+Music Test and comparison against the previous 67 rows.
