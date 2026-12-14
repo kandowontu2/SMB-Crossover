@@ -27,7 +27,7 @@ def layout(raw):
     count=Old.chunk(raw,Old.NAV[1],2)[1]
     if not is_packed(raw):return None
     lo,hi,values,descriptors=word(raw,0xa203),word(raw,0xa401),word(raw,0xad7d),word(raw,0xb511)
-    assert lo==START+4*count and 1<=hi-lo<=32 and 1<=descriptors-values<=8
+    assert lo==START+4*count and 1<=hi-lo<=32 and 1<=descriptors-values<=16
     return count,lo,hi,values,descriptors
 
 
@@ -52,7 +52,7 @@ def read_rows(raw):
     descriptor={name:Old.chunk(raw,desc+groups*i,groups)for i,name in enumerate(SFX_TABLES)}
     out=[]
     for i in range(count):
-        variant=tables['VariantPacked'][i];aid,vid=variant&31,variant>>5;profile=tables['NameProfile'][i]&15
+        variant=tables['VariantPacked'][i];aid,vid=variant&31,variant>>(4 if Old.chunk(raw,VALUE_HELPER+6,1)==b'\xea' else 5);profile=tables['NameProfile'][i]&15
         total,common,cl,ch,sl,sh=(descriptor[name][profile]for name in SFX_TABLES)
         def cues(pc,n):
             result=[]
@@ -151,7 +151,28 @@ def make(raw,rows=None):
         ids.append(profiles.index(pair))
         for group in pair:
             if group and group not in cue_groups:cue_groups.append(group)
-    assert len(addresses)<=32 and len(values)<=8 and len(profiles)<=16,('Packed row dictionary bounds',len(addresses),len(values),len(profiles))
+    # In expanded menus bit 4 selects both the pointer group and the
+    # parity of the value index. Each group still has eight choices.
+    expanded=len(values)>8
+    access=ACCESS
+    if expanded:
+        upper={0x730a,0x73dd,0x73df}
+        addresses.sort(key=lambda p:p in upper)
+        assert len(set(addresses)-upper)==16
+        values=[]
+        for parity in (0,1):
+            choices=list(dict.fromkeys(r['variant_value'] for r in rows
+                if (r['variant_pointer'] in upper)==bool(parity)))
+            assert len(choices)<=8
+            if not parity:values=[0]*16
+            values[parity::2]=choices+[0]*(8-len(choices))
+        access=ACCESS.replace(' lsr a\n tax\n lda VariantValues',' nop\n tax\n lda VariantValues')
+        assert access!=ACCESS
+    assert len(addresses)<=32 and len(profiles)<=16
+    def packed_variant(r):
+        i=addresses.index(r['variant_pointer'])
+        pool=values[i>>4::2] if expanded else values
+        return i|(pool.index(r['variant_value'])<<5)
     for text in [r['name']for r in rows]+[cue[2]for group in cue_groups for cue in group]+list(names):
         text=text.rstrip(b'\x24')
         if text not in texts:texts.append(text)
@@ -169,7 +190,7 @@ def make(raw,rows=None):
     ptr=lambda text:pointers[text.rstrip(b'\x24')]
     assert all(0xa000<=pc<0xb000 for pc in pointers.values())
     columns=dict(SoundTestHeroIds=bytes(r['raw_id']for r in rows),
-        VariantPacked=bytes(addresses.index(r['variant_pointer'])|(values.index(r['variant_value'])<<5)for r in rows),
+        VariantPacked=bytes(map(packed_variant,rows)),
         SoundTestNameLo=bytes(ptr(r['name'])&255 for r in rows),
         NameProfile=bytes(ids[i]|((ptr(r['name'])>>8)&15)<<4 for i,r in enumerate(rows)))
     blob=bytearray().join(columns[name]for name in ROWS)
@@ -188,7 +209,7 @@ def make(raw,rows=None):
     declaration='\n'.join('%s=$%04x'%item for item in constants.items())+'\n'
     slots=dict(READERS=(0xb500,117),TEXT=(0xb690,70),RETIRED_POINTER=(0xa49a,64),
         MUSIC_LOOKUP=(0xa3e8,31),OLD_COUNT=(0xa29d,12),KIND=(0xa40d,8),VALUE=(VALUE_HELPER,12))
-    a=assemble(declaration+SOURCE+TEXT+ACCESS,slots);records=[]
+    a=assemble(declaration+SOURCE+TEXT+access,slots);records=[]
     def add(pc,data,role):
         data=bytes(data);records.append(dict(bank=99,PC=pc,offset=off(99,pc),before=Old.chunk(raw,pc,len(data)),after=data,role=role))
     add(START,bytes(blob).ljust(STOP-START,b'\0'),'Four row columns, typed dictionaries, 3B cues and packed text')
@@ -218,7 +239,7 @@ def make(raw,rows=None):
             cue_records=sum(map(len,cue_groups)),unique_texts=len(texts),text_bytes=len(encoded),
             code_bytes={k:len(v)for k,v in a['images'].items()},new_RAM=0,
             permanent_Ice=[0xad80,0xaec0],permanent_Ice_bytes=320,variant_value_helper=[0xad74,0xad80],
-            bounds=dict(rows=101,variant_addresses=32,distinct_variant_values=8,SFX_profiles=16)))
+            bounds=dict(rows=101,variant_addresses=32,distinct_variant_values=16 if expanded else 8,SFX_profiles=16)))
 
 
 def apply(raw,records,reverse=False):return Old.apply_rows(raw,records,reverse)

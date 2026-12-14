@@ -3,6 +3,39 @@ from component_split_music_1214 import *
 import pack_celeste_music_1214 as Cel
 from unittest.mock import patch
 OUT=ROOT/'build/split-test-1214'
+def check_front(image,z):
+    mem=list(bytearray(65536))
+    a=M.off(99,0xa000)
+    mem[0xa000:0xc000]=image[a:a+8192]
+    def run(pc,x=0):
+        cpu=D.NesMPU(memory=mem,pc=pc)
+        cpu.x=x
+        cpu.sp=0xe0
+        cpu.stPushWord(0x7aff)
+        for _ in range(80):
+            if cpu.pc in (0x7b00,0x015a,z['LoadIfNeeded']):return cpu
+            cpu.step()
+        raise AssertionError(hex(cpu.pc))
+    menu=M.Menu
+    for i,row in enumerate(menu.read_rows(image)):
+        c=run(menu.word(image,0xa1f9),i)
+        assert c.a*256+mem[menu.word(image,0xa203)+c.x]==row['variant_pointer'],i
+        assert run(menu.VALUE_HELPER).a==row['variant_value'],i
+    a=M.off(14,START)
+    mem[START:END]=image[a:a+END-START]
+    for i in range(67):
+        mem[0x7308]=128
+        mem[0x73c9]=i
+        mem[0x73ca]=0
+        c=run(z['Browser'])
+        assert (c.pc==z['LoadIfNeeded'] and c.a==6)==(i==66),i
+    for raw in range(64):
+        for variant in range(16):
+            mem[0x6002]=raw
+            mem[0x730a]=variant
+            c=run(z['Game'])
+            assert (c.pc==z['LoadIfNeeded'] and c.a==6)==(raw==0 and variant==4)
+
 def test():
     audit=json.loads((ROOT/'docs/qa/celeste-tails-1214.json').read_bytes())
     assert audit['parent']==PIN and len(audit['reads'])==101
@@ -13,6 +46,7 @@ def test():
         _,_,player,score,_=Cel.assemble()
     actual=[score,player['image']]
     image,z=candidate(raw,actual)
+    check_front(image,z)
     def unpack(offset):
         return decode(raw[:CHR]+raw[CHR+476*1024+offset:],0,1)[0]
     banks=[unpack(sum(PARTS[:j])) for j in range(4)]
@@ -55,5 +89,5 @@ def test():
     out=OUT
     out.mkdir(exist_ok=True)
     (out/'proof.json').write_text(json.dumps(dict(passed=True,parent=H(raw),candidate=H(image),rows=rows,
-        scope='CPU decoder with initialized WRAM4. Direct Route entries only. Tails are provisional with no allocation or installation.'),indent=2)+'\n')
+        scope='CPU variant and browser routing for 67 rows, 1024 game tuples up to LoadIfNeeded. Direct Route with initialized WRAM4. No playback or installation.'),indent=2)+'\n')
 if __name__=='__main__':test()

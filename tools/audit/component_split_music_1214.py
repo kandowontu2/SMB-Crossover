@@ -106,6 +106,19 @@ def assemble(pages=PAGES):
     # Keep the existing decoder for the prior tags in the extension as
     # well. The only shared fetch for them is Sunny's installed D9E1.
     start,legacy=front.split('\nRoute:')
+    start=start.replace(' lda $73c9',''' lda $73c9
+ cmp #66
+ bne EarlierRow
+ lda #6
+ bne Prep
+EarlierRow:''').replace(' lda $6002',''' lda $6002
+ bne OtherOwner
+ lda $730a
+ cmp #4
+ bne Confirm
+ lda #6
+ bne GameLoad
+OtherOwner:''')
     start=start.replace('Tags: .byte 83,67,77,49,50,51','Tags: .byte 83,67,77,49,50,51,90')
     assert '51,90' in start
     src=start+BOOT+RESTORE
@@ -139,6 +152,11 @@ def candidate(raw,banks,pages=PAGES):
         a=M.off(66,pc)
         image[a+1]=target&255
         image[a+6]=target>>8
+    rows=list(M.Menu.read_rows(raw))
+    assert len(rows)==66 and rows[0]['variant_pointer']==0x730a and rows[0]['raw_id']==0
+    rows.append(rows[0]|dict(name=M.JR.Labels.tiles('CELESTE MARIO'),variant_value=4))
+    image=M.Menu.apply(bytes(image),M.Menu.make(bytes(image),rows)['records'])
+    assert list(M.Menu.read_rows(bytes(image)))==rows
     return bytes(image),obj['symbols']
 if __name__=='__main__':
     candidate(ROM.read_bytes(),[bytes(8192)]*2)
