@@ -63,17 +63,17 @@ Songs:
  .byte 7,9,8,10,5
 """
 
-def embed(scores):
+def embed(scores,*,source=SRC,table=0x1e00):
     a,b=scores['JAY MCCRAY']
     # Translate the five provisional attacks to the fixed gameplay kit.
     # Slots count 64-byte offsets from the first CF sample at $F940.
     b=bytearray(b)
     attacks={219:(1,3),220:(6,3),221:(11,3),224:(5,2),225:(10,1)}
-    for i in range(0x1e02,0x1ed0,4):
+    for i in range(table+2,table+208,4):
         slot,length=attacks[b[i]]
         b[i:i+2]=bytes((0xe5+slot,length))
     b=bytes(b)
-    code=S.M.assemble(SRC,{'HOST':(0xdb00,240)})['images']['HOST']
+    code=S.M.assemble(source,{'HOST':(0xdb00,240)})['images']['HOST']
     assert not any(b[0x1b00:0x1c00])
     return {'JAY MCCRAY':(a,b[:0x1b00]+code+b[0x1b00+len(code):])}
 
