@@ -10,10 +10,14 @@ def plan(src,extra):
     assert len(extra)<=len(EXTRA)
     entries=[]
     directory=[]
+    starts={}
     for count,pages in FIXED+extra:
         assert count in (1,2) and pages
-        directory.append(len(entries)|((count-1)<<7))
-        entries.extend(pages)
+        key=(count,tuple(map(tuple,pages)))
+        if key not in starts:
+            starts[key]=len(entries)
+            entries.extend(pages)
+        directory.append(starts[key]|((count-1)<<7))
     assert len(entries)<=128
     text=reader(share(A.extend(src)),entries)
     before,tail=text.split('NewTag:')
