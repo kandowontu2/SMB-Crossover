@@ -173,8 +173,12 @@ def transform(raw):
                              patches=[dict(PC=pc, old=a.hex(), new=b.hex()) for pc, a, b in patches])
 
 
-def inverse(image):
+def inverse(image, expected_parent=None):
     patches,tail,labels=program()
+    data=image[STREAM+COPY_CODE:STREAM+COPY_CODE+DATA_USED]
+    cookie=bytes.fromhex('a7092007')+sha256(image[STREAM:STREAM+labels['used']]+data).digest()[:12]
+    assert image.count(cookie)==2
+    assert all(image[at:at+16]==cookie for at in COOKIE_SITES)
     raw=bytearray(image)
     for pc,before,after in patches:
         at=STREAM+pc-0xa000
@@ -188,8 +192,21 @@ def inverse(image):
     old=bytes.fromhex('a7092006')+sha256(code+data).digest()[:12]
     for at in COOKIE_SITES:raw[at:at+16]=old
     raw=bytes(raw)
-    assert H(raw)==PARENT and transform(raw)[0]==image
+    assert transform(raw)[0]==image
+    if expected_parent is not None:
+        assert H(raw)==(expected_parent if isinstance(expected_parent,str)else H(expected_parent))
     return raw
+
+
+def compose(raw):
+    """Idempotent local composition, including disjoint later descendants."""
+    if raw[COOKIE_SITES[0]:COOKIE_SITES[0]+4]==bytes.fromhex('a7092007'):
+        parent=inverse(raw)
+        result,info=transform(parent)
+        assert result==bytes(raw)
+        return result,dict(info,already_applied=True,recovered_parent_SHA256=H(parent))
+    result,info=transform(raw)
+    return result,dict(info,already_applied=False,recovered_parent_SHA256=H(raw))
 
 
 def finite(raw, image):
@@ -277,6 +294,18 @@ def finite(raw, image):
                     m[0x5CE6:0x5CE9] = b'\x80\x81\xff'
                 stop = (0xB736, 222) if timer == 0 and engine == 8 else (0x5B00, 224)
                 pair('weapons_original_busy_or_active_entry', 0xB725, stop, setup, status)
+    for f2 in (0, 128, 255):
+        for f3 in (0, 128, 255):
+            for f4 in (0, 128, 255):
+                for status in range(256):
+                    def setup(m, values=(f2, f3, f4), status=status):
+                        m[0x074A], m[0x0F] = 0, 8
+                        m[0x5CE6:0x5CE9] = bytes(values)
+                        m[0x604B:0x6051] = bytes((status + j) & 255 for j in range(6))
+                        m[0x071F], m[0x071D] = 0, 0
+                        for slot in (2, 3, 4):
+                            m[0x5D24 + slot], m[0x5D04 + slot] = 64, 1
+                    pair('weapons_full_active_offscreen_all_P', 0xB725, (0x5B00, 224), setup, status)
     for pad in (0, 1, 2, 4, 8, 16, 32, 64, 128, 129, 192, 255):
         for status in (0x20, 0xE1):
             pair('IRQ_controller_reached_heads', 0xB399, (0xB3AB, 222),
@@ -294,6 +323,16 @@ def finite(raw, image):
                 m[0x5CE6:0x5CE9] = bytes(values)
                 m[0x604B:0x6051] = bytes((0, 1, 127, 255, 2, 0))
             pair('IRQ_weapons_reached_heads', 0xB725, (0x5B00, 224), setup, status, irq=True)
+    for values in ((128, 0, 0), (0, 255, 0), (128, 128, 255)):
+        for status in (0x20, 0xE1):
+            def setup(m, values=values):
+                m[0x074A], m[0x0F] = 0, 8
+                m[0x5CE6:0x5CE9] = bytes(values)
+                m[0x604B:0x6051] = bytes((0, 1, 127, 255, 2, 0))
+                m[0x071F], m[0x071D] = 0, 0
+                for slot in (2, 3, 4):
+                    m[0x5D24 + slot], m[0x5D04 + slot] = 64, 1
+            pair('IRQ_full_active_offscreen_reached_heads', 0xB725, (0x5B00, 224), setup, status, irq=True)
     return dict(passed=True, cases=dict(cases), saved_cycles=[dict(group=g, cycles=n, cases=k)
                 for (g, n), k in sorted(savings.items())],
                 IRQ=dict(actual_injections=dict(irq_counts), reached_instruction_heads=len(irq_heads),
@@ -308,10 +347,16 @@ def main():
     ap.add_argument('--input', type=Path, default=Path('C:/Users/kando/Downloads/SMB-Crossover-Latest-WIP-MMC5.nes'))
     ap.add_argument('--output', type=Path, required=True)
     args = ap.parse_args()
-    raw = args.input.read_bytes(); assert H(raw) == PARENT
+    input_image = args.input.read_bytes()
+    already_applied = input_image[COOKIE_SITES[0]:COOKIE_SITES[0]+4] == bytes.fromhex('a7092007')
+    raw = inverse(input_image, PARENT) if already_applied else input_image
+    assert H(raw) == PARENT
     image, info = transform(raw)
+    assert inverse(image, raw) == raw
+    assert compose(raw)[0] == compose(image)[0] == image
     result = finite(raw, image)
     receipt = dict(passed=True, parent_SHA256=H(raw), candidate_SHA256=H(image),
+                   input_SHA256=H(input_image), input_already_applied=already_applied,
                    source_SHA256=H(Path(__file__).read_bytes()), component=info, finite=result,
                    new_RAM=0, auth_unchanged=True, Mesen=False, installed=False)
     args.output.mkdir(parents=True, exist_ok=True)

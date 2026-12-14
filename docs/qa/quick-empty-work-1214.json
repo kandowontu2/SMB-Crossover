@@ -2,7 +2,9 @@
   "passed": true,
   "parent_SHA256": "4421241e17dba77564618d8a6f3b239f27c70591d09e04f070a9f27d63660c7f",
   "candidate_SHA256": "4ba7e639d63125275bf0dca57c84209350f2e72f06f22cd7d5811fe1fb2ac440",
-  "source_SHA256": "3074169175d31f3023cbd50ba4faad33d655b0d72441c949087d4b4aeeae66e8",
+  "input_SHA256": "4ba7e639d63125275bf0dca57c84209350f2e72f06f22cd7d5811fe1fb2ac440",
+  "input_already_applied": true,
+  "source_SHA256": "05f6ef107b02ac1b05c8da4dbe23f5695c16a66a442637f9d7b91432a55b755e",
   "component": {
     "labels": {
       "reverse_table": 47512,
@@ -49,9 +51,11 @@
       "cache_all_slot_flag_edges": 6144,
       "weapons_inactive_flags_all_P": 6912,
       "weapons_original_busy_or_active_entry": 96,
+      "weapons_full_active_offscreen_all_P": 6912,
       "IRQ_controller_reached_heads": 24,
       "IRQ_cache_reached_heads": 48,
-      "IRQ_weapons_reached_heads": 6
+      "IRQ_weapons_reached_heads": 6,
+      "IRQ_full_active_offscreen_reached_heads": 6
     },
     "saved_cycles": [
       {
@@ -73,6 +77,16 @@
         "group": "controller_all_pad_P",
         "cycles": 152,
         "cases": 26624
+      },
+      {
+        "group": "weapons_full_active_offscreen_all_P",
+        "cycles": -22,
+        "cases": 6656
+      },
+      {
+        "group": "weapons_full_active_offscreen_all_P",
+        "cycles": 418,
+        "cases": 256
       },
       {
         "group": "weapons_inactive_flags_all_P",
@@ -97,10 +111,10 @@
     ],
     "IRQ": {
       "actual_injections": {
-        "0": 4575,
-        "1": 2385
+        "0": 5643,
+        "1": 3501
       },
-      "reached_instruction_heads": 149,
+      "reached_instruction_heads": 221,
       "fixed_current_IRQ_SHA256": "8af1e8156ac2ae750a69466fd0437f18d089645a0df552b01f02345b8a3e55b9",
       "all_AXYP_B_only_live_frame_all33SMC_preserved": true
     },
