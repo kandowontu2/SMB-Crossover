@@ -212,7 +212,7 @@ Advance:
 Done:
  rts
 """
-def compile_score(extension="",private=False):
+def compile_score(extension="",private=False,origin=0xa000):
     events,patterns,orders,streams=pack()
     def table(name,values):
         return name+': .byte '+','.join(map(str,values))+'\n'
@@ -223,8 +223,8 @@ def compile_score(extension="",private=False):
     src+=table('OrderOffsets',[sum(2+len(seq)for _,seq in orders[:i]) for i in range(len(orders))])
     src+=table('Orders',[v for tempo,seq in orders for v in [tempo,len(seq),*seq]])
     src+=''.join(table(name,stream) for name,stream in zip(labels,streams))
-    if private:src=src.replace("$03","$bf")
-    return assemble(src+extension,{'PLAYER':(0xa000,8192)}),streams
+    if private:src=src.replace("$03",f"${(origin>>8)+31:02x}")
+    return assemble(src+extension,{'PLAYER':(origin,8192)}),streams
 def test():
     obj,streams=compile_score()
     data=obj['images']['PLAYER']

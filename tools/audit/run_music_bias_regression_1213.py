@@ -36,6 +36,10 @@ emu.addMemoryCallback(guarded(sample),emu.callbackType.write,0x5000,0x5015)
         text=G.one(text,'  results[#results].events=events','  results[#results].first=first;results[#results].last=last\n  results[#results].events=events')
         text=G.one(text,'wait(130)','wait(95)')
         text=G.one(text,'ticks>=130','ticks>=95')
+    if len(names)==65:
+        # The first Contra Force selection swaps WRAM banks under forced blank.
+        text=G.one(text,"active=true;press('a');wait(95)","press('a');wait(45);active=true;wait(110)")
+        text=G.one(text,'frame<16000','frame<26000')
     return text
 
 def main(C=C,count=50,labels=False):
@@ -67,7 +71,10 @@ def main(C=C,count=50,labels=False):
 
 if __name__=='__main__':
     import sys
-    if '--cf' in sys.argv:
+    if '--mini' in sys.argv:
+        import compose_mini_music_1214 as Mini
+        main(Mini,65,True)
+    elif '--cf' in sys.argv:
         import compose_cf_music_1214 as CF
         main(CF,61,True)
     elif '--karnov' in sys.argv:

@@ -264,3 +264,9 @@ Alternate room indexes 1 and 2 kept X=40 under both builds.
 Rows 62–65 share five distinct area requests and adapted events. Physical CHR pages 308–318 now hold the compressed music after the Zelda II pose repack. Keep pages 319–320 for the poses. A14 $A2EC through $A77A contains the reader and hooks called from bank 66. Preserve the routing edits in banks 50, 70, 99 and 102, including $BE56 through $BE5F in 102. E110 $F940 through $FC7F holds DPCM samples. Do not overlay the earlier private Ryu trial.
 
 The $DFF0 cache tag switches between $43 for Contra Force and $53 for Sunny. Switching families reloads WRAM with rendering off. The Sunny source archive stays intact. Mesen matched 1,500 audio writes after the first nonzero pitch write on both repeat and restore. See cf-switch-1214.json and cf-delivery-1214.json. Tests covered room openings, not entire levels.
+
+## December 14 Mini Mario
+
+Music Test row 66 uses eleven Game Boy tracker arrangements adapted for NES pulse, triangle and noise. The percussion and envelopes approximate the original. The installed cue table reuses the star track for bonus, with repeated clear and game-over events. The five openings and 14 selections passed, along with a 65-row comparison and three-family reload test. No full-level or waveform equivalence claim.
+
+Physical CHR 110 contains all 24 Samus death pieces. CHR 111 through 113 now store Mini music. Samus draws from PRG10 and PRG13 were repacked together. The 43 Mesen frame hashes matched after first enemy contact. The WRAM4 tag $4D selects Mini in WRAM5 at $C000, with state at $DF00. Preserve PRG14 through $A77A, the PRG50 owner list and the PRG63, 66, 99 and 102 dispatch changes. See mini-samus-1214.json, mini-switch-1214.json and mini-delivery-1214.json.
