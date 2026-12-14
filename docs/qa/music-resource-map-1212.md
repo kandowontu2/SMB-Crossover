@@ -1,5 +1,31 @@
 # Expanded MMC5 music resource reservations — December 12
 
+## December 13 Metroid consolidation and Bubble Bobble
+
+Build a1609d86 consolidates Metroid audio onto PRG17. All seven E-bank
+copies now select that physical bank while preserving the logical music
+IDs. The new score views occupy $A000..<$A22B and $A300..<$A48B.
+The page-aligned start keeps read timing unchanged. Header rows 4 and 7
+point into the relocated views. Do not reclaim the upper half of PRG17.
+The two formerly duplicated player windows yielded 7,242 bytes net before
+installing Bubble Bobble. See metroid-merge-1213.json and bb-controls-1213.json.
+
+Bub and Bob share ID 39. Bit 7 of $5FE8 selects the alternate. PRG15
+$B000..<$B096 holds the host, followed by the player through $BFEE.
+PRG18 $DFA0..<$E000 also holds the bridge, cue table and replay check
+for finite area tracks 29 and 30. Keep PRG14 $A140..<$A180 for dispatch.
+The Music Test positions are 57 and 58. The supplied ROM uses seven cues,
+so the two playlists reuse the same five area themes in different orders.
+
+## December 13 Metal Storm layout
+
+The next mount uses PRG16 $D000..<$DF05 and $DF3C..<$E000. The lower
+half still belongs to Battletoads. Raw ID 35 enters through PRG14 $A140.
+PRG50 $C118..<$C155 contains the dispatcher. The original ID 15 branch
+at $C4C6 stays intact, with a jump at $C4CA. Only 21, 33, 35 and 39
+enter the new family dispatch. Music Test position 59 uses the five
+normal stage themes, with four more songs adapted to game events.
+
 ## December 13 River City Ransom and Battletoads candidate
 
 The parent is 797bde6e. The two Metroid checks apply to that parent,
