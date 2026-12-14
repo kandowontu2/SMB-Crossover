@@ -1,0 +1,98 @@
+{
+  "source_ROM_SHA256": "0d49c1120fc13ead1efe4429f7cbb4f01b90e2486c66661c46e922dda6dc830a",
+  "source_recipe_SHA256": "9e108e0696d1faf8e78a9da0fde5ff9c26f0afdb363cec201b71c2e397c0283f",
+  "cues": [
+    28,
+    30,
+    34
+  ],
+  "layout": {
+    "KA_CORE": {
+      "start": 42123,
+      "bytes": 2925,
+      "SHA256": "13ee214d31605c503f72c33335f4a4eb3478b305899bd95a8663d67a1f72cb4b"
+    },
+    "KA_SPILL": {
+      "start": 57004,
+      "bytes": 113,
+      "SHA256": "91606c492cab2ca1cc398eddc3bfdbfcc49f5d586b8ae2b4b7b1169f4dfe9807"
+    },
+    "KA_EXTRA": {
+      "start": 41641,
+      "bytes": 80,
+      "SHA256": "317a389f852f031401efd5fa3a71049ba2e3704c21b0dc3f54f877fe8343e6e0"
+    }
+  },
+  "exports": {
+    "KaMusicInit": 43686,
+    "KaMusicCue": 43741,
+    "KaMusicTick": 43784
+  },
+  "private_bytes": 279,
+  "live_mask": 28503,
+  "passed": true,
+  "qualification": {
+    "passed": true,
+    "paired_ticks": 52032,
+    "music": [
+      {
+        "cue": 28,
+        "frames": 16384,
+        "ordered_APU_intents": 48222,
+        "ordered_SHA256": "8b7e2a7e8320ca66a2963f04d69068cc0115cc9c9e92795df8713e33ddc27919",
+        "live_mask": 15
+      },
+      {
+        "cue": 30,
+        "frames": 16384,
+        "ordered_APU_intents": 38010,
+        "ordered_SHA256": "cfdcfd29c154f3a641d31de073e2e8b7538a5426cb1d3907fe0643fadbaa5721",
+        "live_mask": 15
+      },
+      {
+        "cue": 34,
+        "frames": 16384,
+        "ordered_APU_intents": 34604,
+        "ordered_SHA256": "2ed058e968641c864a37093964507505ded92b85ca323c6c2ee99e2c7a29856d",
+        "live_mask": 14
+      }
+    ],
+    "directed_transitions": 9,
+    "dirty_RAM_constructors": 256,
+    "all272_source_bytes_and_ordered_APU_exact": true,
+    "physical_AXYP_SP_and_foreground_pointer_preserved": true,
+    "private_extent": [
+      28477,
+      28756
+    ],
+    "APU_extent": [
+      29314,
+      29330
+    ],
+    "dirty_extent": [
+      29354,
+      29370
+    ],
+    "virtual_DMC_extent": [
+      28752,
+      28756
+    ],
+    "virtual_DMC_commands": [
+      [
+        16401,
+        0
+      ],
+      [
+        16402,
+        0
+      ],
+      [
+        16403,
+        8
+      ]
+    ],
+    "DMC_enable_never_set": true,
+    "music_only_positive_headers_and_zero_SFX_queues": true,
+    "scope": "Finite admitted three-loop profile; native handler census and direct CFG closure. Typed current-mixer callbacks only; mapper/IRQ/native playback remain caller-owned."
+  }
+}
