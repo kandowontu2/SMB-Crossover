@@ -19,7 +19,12 @@ def run(module_name, names):
     path = Path('build/global-lag-1214/dispatch.json')
     q = json.loads(path.read_bytes())
     group = q.setdefault('component_native', {}).setdefault(module_name, {})
-    group.update(parent=T.H(raw), image=T.H(image), rows={})
+    if group.get('parent') != T.H(raw) or group.get('image') != T.H(image):
+        history = group.get('previous', [])
+        if group:
+            history.append({key:value for key,value in group.items() if key != 'previous'})
+        group.clear()
+        group.update(parent=T.H(raw), image=T.H(image), rows={}, previous=history)
     try:
         for name in names:
             result = group['rows'].setdefault(name, {})

@@ -76,8 +76,8 @@
 ## Reserved Contra Force resources (December 14)
 
 - Physical CHR **935–949** holds the compressed CF code and its 512-byte
-  temporary decoder prefix. The current archive uses 14,962 bytes; its
-  remaining 398 bytes are reserved, not free artwork space.
+  temporary decoder prefix. The current archive uses 14,975 bytes; its
+  remaining 385 bytes are reserved, not free artwork space.
 - Physical CHR **950–957** is the live eight-page CF body atlas; **958** is
   the projectile atlas. Include all 156 body poses and 123 projectile frames
   in publisher-domain audits. Code-only cold-loader domains are insufficient.
@@ -89,7 +89,7 @@
 - CF's existing WRAM banks 1–3 retain their owners. The decoder temporarily
   occupies RAM2 `$C000..<$C500` through the A window while the cache is invalid;
   resident code restores and verifies all 1,280 FF bytes before publication.
-  Audio WRAM banks 4–7 are unchanged. The external CF cookie is version 06.
+  Audio WRAM banks 4–7 are unchanged. The external CF cookie is version 07.
 - Resident mount spans PRG78 `$CE93..<$CEEC` and `$CF67..<$CF86`; the original
   admission, failure, native publication restore and full-header commit remain.
   Use `tools/audit/compose_cf_chr_repair_1214.py` for composition/inversion and

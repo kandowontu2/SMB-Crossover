@@ -11,7 +11,7 @@ import argparse
 import json
 import compose_metal_warm_header_1214 as M
 
-PARENT = '0371b08c6c9f804914af54f1ad8fe98f4949fe74791eafef517e48071a2323a2'
+PARENT = '6e72d37eaa4140659b842123851a6d41f59d367a19c0b08c7c9b12c3f91cd0db'
 BANK, START, CHANGE, END = 84, 0xB529, 0xB541, 0xB568
 HEADER = bytes.fromhex('a71b0005316cde097972dcf0b1ebfd2d')
 OLD = bytes.fromhex('08488a48ada17d48ad0260c91bd018a9038da17d8d1651a20fbde0dfdd98b5d006ca10f538b00118babd040129fe69009d0401688da17d8d165168aa682860')
@@ -80,7 +80,10 @@ def qualify(raw, image):
             first_payload = next(i for i, (b, at, v) in enumerate(writes) if b == 3 and not 0x1FE0 <= at < 0x1FF0)
             invalid = next(i for i, q in enumerate(writes) if q == (3, 0x1FE0, 0))
             assert invalid < first_payload
-            pages = (927, 928, 929, 930, 931, 932, 943, 934)
+            # Current source includes the separately qualified943->925 FF
+            # alias. The mapper's genuine exceptional-row operand owns row6.
+            assert code[off(0xB598, 36)] == 0xA9
+            pages = (927, 928, 929, 930, 931, 932, 768 + code[off(0xB599, 36)], 934)
             payload = b''.join(code[1048592 + p * 1024:1048592 + (p + 1) * 1024] for p in pages)
             assert bytes(m.ram[3][:0x1FE0]) == payload[:0x1FE0]
             construct(m)
@@ -187,10 +190,24 @@ def main():
     raw = inverse(current, PARENT) if current[off(CHANGE)] == 3 else current
     assert H(raw) == PARENT
     image = compose(raw); assert compose(image) == image and inverse(image, PARENT) == raw
+    import compose_cf_chr_repair_1214 as CF
+    prior = CF.inverse(raw, CF.PARENT)
+    assert compose(CF.compose(prior)[0]) == CF.compose(compose(prior))[0] == image
+    dependencies = []
+    for bank, first, end, role in ((84, START, END, 'Complete BwCheck'),
+            (68, 0xBF20, 0xC000, 'Complete resident BwLoad/readback/fullheader'),
+            (88, 0xB334, 0xB35F, 'Owning BwRetire')):
+        blob = raw[off(first, bank):off(end - 1, bank) + 1]
+        assert blob == prior[off(first, bank):off(end - 1, bank) + 1]
+        dependencies.append(dict(bank=bank, CPU=first, bytes=len(blob), SHA256=H(blob)))
     result = dict(passed=True, native=False, installed=False, parent_SHA256=H(raw),
                   candidate_SHA256=H(image), source_SHA256=H(Path(__file__).read_bytes()),
                   changed_byte=dict(physical_PRG=BANK, CPU=CHANGE, old=15, new=3),
-                  header=HEADER.hex(), source=qualify(raw, image))
+                  header=HEADER.hex(), source=qualify(raw, image),
+                  CF_repair_and_Bowser_alias_commutation=True,
+                  unchanged_native_dependency_spans=dependencies,
+                  active_alias_physical_source=768 + raw[off(0xB599, 36)],
+                  protected_CF_archive_and925_unchanged=True)
     path = args.output / 'receipt.json'
     aggregate = json.loads(path.read_bytes()); aggregate['bowser_warm_header_1214'] = result
     path.write_text(json.dumps(aggregate, indent=2) + '\n')

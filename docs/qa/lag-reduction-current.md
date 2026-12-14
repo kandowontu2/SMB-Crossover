@@ -2,7 +2,7 @@
 
 The goal is active. Shared optimizations come first, followed by each character and alternate. Music remains enabled.
 
-The verified nightly is **6e72d37e** in `C:/Users/kando/Downloads/SMB-Crossover-Latest-WIP-MMC5.nes`. The same bytes are available from the [stable tester link](https://drive.google.com/file/d/1B0E83IyBxbL-jfQm5_-cTYsmdlNlfs19/view). Source was pushed with the CF graphics repair. GitHub releases remain empty.
+The verified nightly is **06e99b30** in `C:/Users/kando/Downloads/SMB-Crossover-Latest-WIP-MMC5.nes`. The same bytes are available from the [stable tester link](https://drive.google.com/file/d/1B0E83IyBxbL-jfQm5_-cTYsmdlNlfs19/view), anonymously byte-verified after its December 14, 5:58 PM update. GitHub releases remain empty.
 
 ## Delivered improvements
 
@@ -21,8 +21,12 @@ Savings below describe the stated test, not every character or scene. Inclusive 
 | Metal Storm warm header | 360 cycles per successful check; native opening, attack and enemy-approach costs reduced |
 | Contra Force headers | 1,596 source cycles per update for all four members; native savings vary with interrupt phase |
 | Shared attribute renderer | Up to 560 source cycles per tested dense draw; small savings in native opening scenes |
+| Contra Force private callback return | 979 source cycles per update across all four members; combined native idle savings about 1,250–1,307 cycles per update |
+| Sonic contact returns | 480 source cycles per update for Sonic and Super Sonic; combined native idle savings about 743 cycles |
+| Bowser warm header and shared empty actors | SMB1 Bowser opening lag count 64 to 33; enemy approach 240 to 200. SMB3 Bowser approach 252 to 241 |
+| Shared empty-actor shortcut | 527–578 source cycles saved on empty draws; occupied draws can cost 41–206 extra cycles. Ten owners tested individually, nine in the combined build |
 
-Most heavy characters still have lag. Lower CPU cost alone is not evidence of a lower lag count. Beans' longer enemy-approach sample dropped from 245 to 243 missed controller-read frames; the other CF samples kept their existing counts.
+Most heavy characters still have lag. Lower CPU cost alone is not evidence of a lower lag count. Relative to the repaired CF build, the latest combined enemy-approach samples reduced Beans from 243 to 242 and Iron from 243 to 241 lag NMIs. Burns and Smith kept their counts. Sonic's counts also remain unchanged. These are bounded opening scenes, not full level clears.
 
 ## Verification and remaining work
 
@@ -34,7 +38,11 @@ The uniform approach script does not suit every moveset. Some runs end when the 
 
 Iron's measured 240th-update endpoint is exactly equal before and after the CF change. A later terminal snapshot differed by one pixel because it may include an additional unmeasured partial update. Both observations are preserved.
 
-Next work is larger savings from repeated dispatch, inactive actors and private callback transport, then remaining character-specific bottlenecks. Heavy upgraded weapons, populated rooms beyond the opening and long gameplay runs still need verification. Bowser and additional transport candidates are private until qualified.
+Next work is larger savings from repeated dispatch and music-active interrupt work, then remaining character-specific bottlenecks. Mr. Gimmick's full and busy music interrupts are costly; their separate source costs must not be added to an interrupt-inclusive native Main measurement. Heavy upgraded weapons, populated rooms beyond the opening and long gameplay runs still need verification.
+
+The latest bundle passed 27 baseline/candidate native comparisons: opening, attack/jump and enemy approach for both Bowsers, all four Contra Force members, Sonic, Super Sonic and Mini Mario. Logical measured endpoints match. All nine actual Downloads attack/jump receipts match the private candidate. The four Contra Force airborne images and Burns' projectile image also match exactly. The empty-actor source receipt retains a narrower Mario interrupt scope; an additional review of current music-handler scratch-register dependence is in progress.
+
+The subsequent Sonic floor-query return passed six more native comparisons and both actual Downloads attack/jump checks. It saves another 78 source cycles per update, measured as 80 cycles in the native samples; lag counts stay unchanged. Its change is confined to Sonic's existing code envelope and coherent cache identity.
 
 Three GPT-6.1 Sol helpers handle source investigations; root owns the single Mesen queue. Tests use bounded aggregate receipts without videos or image sequences. Superseded generated baseline/Quick/Arthur receipts were removed only after preserving their exact contents in Git-tracked documentation. Their former build paths are not current inputs.
 
@@ -45,6 +53,8 @@ Three GPT-6.1 Sol helpers handle source investigations; root owns the single Mes
 - [Metal Storm source evidence](metal-warm-header-lag-1214.json)
 - [Shared renderer source and delivery evidence](shared-attribute-render-lag-1214.json)
 - [Full native observations and delivery checks](global-lag-progress-1214.json)
+- [Latest combined source, native and Downloads evidence](shared-lag-bundle-1214.json)
+- [Sonic floor-query source and native evidence](sonic-two-query-lag-1214.json)
 - [Anonymous tester-download byte verification](shared-nightly-current.json)
 
 Current optimizations assume normally initialized, matching-build producers. They do not promise compatibility with corrupted immutable headers or old savestates. Source comparisons and actual native controls retain their individual scopes in the receipts.

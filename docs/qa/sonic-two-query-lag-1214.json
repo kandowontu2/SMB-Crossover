@@ -1,0 +1,2483 @@
+{
+  "source": {
+    "parent_SHA256": "623ed09e9165eabd4cb71bcd8fd9001b5241b97104dbde615c6cf80e5f8a07fa",
+    "candidate_SHA256": "06e99b302add3c580323b6370d1eaa5972c82a095a6986a31499fbc84097c350",
+    "source_SHA256": "067b1e5fc3d463958b9ec2a340af4d4fc1a53fd1e36279479014080707a300af",
+    "parent_source_SHA256": "1cc51a484d71f1e05297f23fbb50e01aea4ecd3c8842ca8393d1cb97b9d2f61f",
+    "derived_proof_source_SHA256": "3994e4cae8df9145622a7088ce692a87106c81ec5d07ec948ca445ba63c7105b",
+    "worker_bytes": 208,
+    "existing_owned_envelope_bytes": 209,
+    "source": "\n.segment \"EXIT\"\nWorker:\n cpx #43\n beq Maybe\n jmp $b082\nMaybe:\n tsx\n lda $0104,x\n cmp #$c1\n bne Fallback\n lda $0105,x\n cmp #$3c\n bne Fallback\n lda $0106,x\n cmp #$a7\n bne Fallback\n jmp Accepted\nFallback:\n ldx #43\n jmp $b082\nAccepted:\n lda #3\n sta $0145\n sta $5115\n lda $bfe0\n cmp #$a7\n bne CodeMiss\n lda $bfe1\n cmp #43\n bne CodeMiss\n lda $0107,x\n cmp #42\n beq Contact\n cmp #105\n beq Contact35\n sta $016c\n lda #$d1\n sta $016d\n lda #3\n sta $0162\n lda $0101,x\n sta $0179\n lda $0110,x\n sta $016a\n inx\n inx\n inx\n inx\n inx\n inx\n inx\n txs\n lda #$ab\n pha\n lda #$3a\n pha\n lda #$c1\n pha\n ldy $0107,x\n lda $010a,x\n pha\n lda $0108,x\n tax\n plp\n lda $016a\n jmp $016b\nCodeMiss:\n lda #$d5\n sta $0145\n sta $5115\n ldx #43\n jmp $b082\n\nContact35:\n lda $0111,x\n pha\n ldy $010e,x\n plp\n jsr $d2e9\n jmp ContactReturn\nContact:\n lda $0111,x\n pha\n ldy $010e,x\n plp\n jsr $d2f5\nContactReturn:\n php\n tsx\n sta $0111,x\n tya\n sta $010f,x\n lda $0101,x\n sta $0112,x\n lda #0\n sta $0110,x\n inx\n inx\n inx\n inx\n inx\n inx\n inx\n inx\n txs\n lda #$c1\n sta $0145\n sta $5115\n jmp $ab4f\n",
+    "worker_SHA256": "f3a1f66e1d5c214140758c64a682509b69ea6a155beb3eb248cec04ad9cddebd",
+    "old_payload_SHA256": "e6d1df65081495b8dd999197a1040c592b6c262903ee561a0a2f981ab6e45ad1",
+    "new_payload_SHA256": "e13b16b1d849f6bc09af13cce0209745fd549b9ab3d154e8e5a5fb44032be35f",
+    "cookie": "a72b01e13b16b1d849f6bc09af13cce0",
+    "proof": {
+      "passed": true,
+      "cohorts": [
+        {
+          "name": "SONIC",
+          "actual_separate_current_cold": true,
+          "complete_Main_pairs": {
+            "warm": 4,
+            "idle": 8,
+            "walk": 8,
+            "B+A": 8,
+            "left": 8
+          }
+        },
+        {
+          "name": "SUPER SONIC",
+          "actual_separate_current_cold": true,
+          "complete_Main_pairs": {
+            "warm": 4,
+            "idle": 8,
+            "walk": 8,
+            "B+A": 8,
+            "left": 8
+          }
+        }
+      ],
+      "saving_histogram": {
+        "78": 72
+      },
+      "actual_interrupt_cuts": {
+        "busyNMI": 1934,
+        "pending_A_port_continuations": 38,
+        "IRQ": 1934
+      },
+      "unique_reached_cut_heads": 1934,
+      "minimum_interrupt_SP": 180,
+      "all8_actual_music_banks": true,
+      "original_auth_checks_unchanged": true,
+      "full_state_AXYP_live_stack_and_ordered_IO_exact": true,
+      "scope": "Two separately source-cold-constructed current forms and36 complete Main pairs each. Actual IRQ/busyNMI at all reached old/new worker heads preserves architectural/live caller/SMC/maps/actorWRAM; current music state may tick. No native cadence, earned positive terrain or arbitrary interior/stack-wrap claim."
+    },
+    "native": false,
+    "installed": false,
+    "ROM_files": 0
+  },
+  "native": {
+    "parent": "623ed09e9165eabd4cb71bcd8fd9001b5241b97104dbde615c6cf80e5f8a07fa",
+    "image": "06e99b302add3c580323b6370d1eaa5972c82a095a6986a31499fbc84097c350",
+    "rows": {
+      "SONIC": {
+        "opening": {
+          "baseline": {
+            "Main_return_histogram": {
+              "0": 32,
+              "1": 64
+            },
+            "ROM_SHA256": "623ed09e9165eabd4cb71bcd8fd9001b5241b97104dbde615c6cf80e5f8a07fa",
+            "baseline_marker": {
+              "actual_PC_SP_mapping_acknowledged": true,
+              "bank": 126,
+              "entry": 33497,
+              "returns": [
+                33470,
+                33488
+              ]
+            },
+            "character": "SONIC",
+            "controller_only": true,
+            "counted_completions": 64,
+            "inclusive_Main_costs": {
+              "idle": {
+                "calls": 48,
+                "cycles": 1669595,
+                "maximum": 38597
+              },
+              "right": {
+                "calls": 16,
+                "cycles": 556635,
+                "maximum": 38260
+              }
+            },
+            "inclusive_video_frames": 96,
+            "input_polls": 808,
+            "literal_controller_reads": 512,
+            "literal_read_histogram": {
+              "0": 64,
+              "16": 32
+            },
+            "maximum_Main_per_frame": 1,
+            "measured_Main": 64,
+            "native_lag_NMI": 64,
+            "no_controller_read_frames": 64,
+            "output_files": 0,
+            "passed": true,
+            "phases": [
+              {
+                "after": {
+                  "cycle": 3,
+                  "enemies": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "engine": 8,
+                  "frame": 784,
+                  "lives": 2,
+                  "power": 0,
+                  "raw": 43,
+                  "skipped": 82,
+                  "ticks": 48,
+                  "x": 40,
+                  "y": 176
+                },
+                "before": {
+                  "cycle": 3,
+                  "enemies": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "engine": 8,
+                  "frame": 713,
+                  "lives": 2,
+                  "power": 0,
+                  "raw": 43,
+                  "skipped": 34,
+                  "ticks": 0,
+                  "x": 40,
+                  "y": 176
+                },
+                "name": "idle48"
+              },
+              {
+                "after": {
+                  "cycle": 3,
+                  "enemies": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "engine": 8,
+                  "frame": 808,
+                  "lives": 2,
+                  "power": 0,
+                  "raw": 43,
+                  "skipped": 98,
+                  "ticks": 64,
+                  "x": 48,
+                  "y": 176
+                },
+                "before": {
+                  "cycle": 3,
+                  "enemies": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "engine": 8,
+                  "frame": 784,
+                  "lives": 2,
+                  "power": 0,
+                  "raw": 43,
+                  "skipped": 82,
+                  "ticks": 48,
+                  "x": 40,
+                  "y": 176
+                },
+                "name": "Right16"
+              }
+            ],
+            "physical_frames": 809,
+            "physical_input_polls": 96,
+            "qm": {},
+            "reason": "Natural roster empty64-Main profile",
+            "scope": "64 actual Main completions in an inclusive physical-frame interval, four settled updates, naturally zero enemies, idle48 then Right16. Literal4016/4017 reads and inclusive Main cycles (interrupts/DMA included). Boundary frames can be partial. No cadence acceptance assumed.",
+            "script_RAM_writes": false,
+            "settled_Main": 4,
+            "terminal": {
+              "cycle": 3,
+              "enemies": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "engine": 8,
+              "frame": 809,
+              "lives": 2,
+              "power": 0,
+              "raw": 43,
+              "skipped": 98,
+              "ticks": 64,
+              "x": 48,
+              "y": 176
+            },
+            "zero_completion_frames": 32
+          },
+          "candidate": {
+            "Main_return_histogram": {
+              "0": 32,
+              "1": 64
+            },
+            "ROM_SHA256": "06e99b302add3c580323b6370d1eaa5972c82a095a6986a31499fbc84097c350",
+            "baseline_marker": {
+              "actual_PC_SP_mapping_acknowledged": true,
+              "bank": 126,
+              "entry": 33497,
+              "returns": [
+                33470,
+                33488
+              ]
+            },
+            "character": "SONIC",
+            "controller_only": true,
+            "counted_completions": 64,
+            "inclusive_Main_costs": {
+              "idle": {
+                "calls": 48,
+                "cycles": 1665755,
+                "maximum": 38519
+              },
+              "right": {
+                "calls": 16,
+                "cycles": 555355,
+                "maximum": 38182
+              }
+            },
+            "inclusive_video_frames": 96,
+            "input_polls": 808,
+            "literal_controller_reads": 512,
+            "literal_read_histogram": {
+              "0": 64,
+              "16": 32
+            },
+            "maximum_Main_per_frame": 1,
+            "measured_Main": 64,
+            "native_lag_NMI": 64,
+            "no_controller_read_frames": 64,
+            "output_files": 0,
+            "passed": true,
+            "phases": [
+              {
+                "after": {
+                  "cycle": 3,
+                  "enemies": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "engine": 8,
+                  "frame": 784,
+                  "lives": 2,
+                  "power": 0,
+                  "raw": 43,
+                  "skipped": 82,
+                  "ticks": 48,
+                  "x": 40,
+                  "y": 176
+                },
+                "before": {
+                  "cycle": 3,
+                  "enemies": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "engine": 8,
+                  "frame": 713,
+                  "lives": 2,
+                  "power": 0,
+                  "raw": 43,
+                  "skipped": 34,
+                  "ticks": 0,
+                  "x": 40,
+                  "y": 176
+                },
+                "name": "idle48"
+              },
+              {
+                "after": {
+                  "cycle": 3,
+                  "enemies": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "engine": 8,
+                  "frame": 808,
+                  "lives": 2,
+                  "power": 0,
+                  "raw": 43,
+                  "skipped": 98,
+                  "ticks": 64,
+                  "x": 48,
+                  "y": 176
+                },
+                "before": {
+                  "cycle": 3,
+                  "enemies": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "engine": 8,
+                  "frame": 784,
+                  "lives": 2,
+                  "power": 0,
+                  "raw": 43,
+                  "skipped": 82,
+                  "ticks": 48,
+                  "x": 40,
+                  "y": 176
+                },
+                "name": "Right16"
+              }
+            ],
+            "physical_frames": 809,
+            "physical_input_polls": 96,
+            "qm": {},
+            "reason": "Natural roster empty64-Main profile",
+            "scope": "64 actual Main completions in an inclusive physical-frame interval, four settled updates, naturally zero enemies, idle48 then Right16. Literal4016/4017 reads and inclusive Main cycles (interrupts/DMA included). Boundary frames can be partial. No cadence acceptance assumed.",
+            "script_RAM_writes": false,
+            "settled_Main": 4,
+            "terminal": {
+              "cycle": 3,
+              "enemies": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "engine": 8,
+              "frame": 809,
+              "lives": 2,
+              "power": 0,
+              "raw": 43,
+              "skipped": 98,
+              "ticks": 64,
+              "x": 48,
+              "y": 176
+            },
+            "zero_completion_frames": 32
+          }
+        },
+        "ability": {
+          "baseline": {
+            "Main_return_histogram": {
+              "0": 32,
+              "1": 64
+            },
+            "ROM_SHA256": "623ed09e9165eabd4cb71bcd8fd9001b5241b97104dbde615c6cf80e5f8a07fa",
+            "baseline_marker": {
+              "actual_PC_SP_mapping_acknowledged": true,
+              "bank": 126,
+              "entry": 33497,
+              "returns": [
+                33470,
+                33488
+              ]
+            },
+            "character": "SONIC",
+            "controller_only": true,
+            "counted_completions": 64,
+            "inclusive_Main_costs": {
+              "idle": {
+                "calls": 48,
+                "cycles": 1669403,
+                "maximum": 38591
+              },
+              "right": {
+                "calls": 16,
+                "cycles": 549253,
+                "maximum": 37701
+              }
+            },
+            "inclusive_video_frames": 96,
+            "input_polls": 808,
+            "literal_controller_reads": 512,
+            "literal_read_histogram": {
+              "0": 64,
+              "16": 32
+            },
+            "maximum_Main_per_frame": 1,
+            "measured_Main": 64,
+            "native_lag_NMI": 64,
+            "no_controller_read_frames": 64,
+            "output_files": 0,
+            "passed": true,
+            "phases": [
+              {
+                "after": {
+                  "cycle": 3,
+                  "enemies": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "engine": 8,
+                  "frame": 784,
+                  "lives": 2,
+                  "power": 0,
+                  "raw": 43,
+                  "skipped": 82,
+                  "ticks": 48,
+                  "x": 40,
+                  "y": 176
+                },
+                "before": {
+                  "cycle": 3,
+                  "enemies": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "engine": 8,
+                  "frame": 713,
+                  "lives": 2,
+                  "power": 0,
+                  "raw": 43,
+                  "skipped": 34,
+                  "ticks": 0,
+                  "x": 40,
+                  "y": 176
+                },
+                "name": "idle48"
+              },
+              {
+                "after": {
+                  "cycle": 3,
+                  "enemies": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "engine": 8,
+                  "frame": 808,
+                  "lives": 2,
+                  "power": 0,
+                  "raw": 43,
+                  "skipped": 98,
+                  "ticks": 64,
+                  "x": 55,
+                  "y": 130
+                },
+                "before": {
+                  "cycle": 3,
+                  "enemies": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "engine": 8,
+                  "frame": 784,
+                  "lives": 2,
+                  "power": 0,
+                  "raw": 43,
+                  "skipped": 82,
+                  "ticks": 48,
+                  "x": 40,
+                  "y": 176
+                },
+                "name": "Right16"
+              }
+            ],
+            "physical_frames": 809,
+            "physical_input_polls": 96,
+            "qm": {},
+            "reason": "Natural roster empty64-Main profile",
+            "scope": "64 actual Main completions in an inclusive physical-frame interval, four settled updates, naturally zero enemies, idle48 then Right16. Literal4016/4017 reads and inclusive Main cycles (interrupts/DMA included). Boundary frames can be partial. No cadence acceptance assumed.",
+            "script_RAM_writes": false,
+            "settled_Main": 4,
+            "terminal": {
+              "cycle": 3,
+              "enemies": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "engine": 8,
+              "frame": 809,
+              "lives": 2,
+              "power": 0,
+              "raw": 43,
+              "skipped": 98,
+              "ticks": 64,
+              "x": 55,
+              "y": 130
+            },
+            "zero_completion_frames": 32
+          },
+          "candidate": {
+            "Main_return_histogram": {
+              "0": 32,
+              "1": 64
+            },
+            "ROM_SHA256": "06e99b302add3c580323b6370d1eaa5972c82a095a6986a31499fbc84097c350",
+            "baseline_marker": {
+              "actual_PC_SP_mapping_acknowledged": true,
+              "bank": 126,
+              "entry": 33497,
+              "returns": [
+                33470,
+                33488
+              ]
+            },
+            "character": "SONIC",
+            "controller_only": true,
+            "counted_completions": 64,
+            "inclusive_Main_costs": {
+              "idle": {
+                "calls": 48,
+                "cycles": 1665563,
+                "maximum": 38513
+              },
+              "right": {
+                "calls": 16,
+                "cycles": 547973,
+                "maximum": 37623
+              }
+            },
+            "inclusive_video_frames": 96,
+            "input_polls": 808,
+            "literal_controller_reads": 512,
+            "literal_read_histogram": {
+              "0": 64,
+              "16": 32
+            },
+            "maximum_Main_per_frame": 1,
+            "measured_Main": 64,
+            "native_lag_NMI": 64,
+            "no_controller_read_frames": 64,
+            "output_files": 0,
+            "passed": true,
+            "phases": [
+              {
+                "after": {
+                  "cycle": 3,
+                  "enemies": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "engine": 8,
+                  "frame": 784,
+                  "lives": 2,
+                  "power": 0,
+                  "raw": 43,
+                  "skipped": 82,
+                  "ticks": 48,
+                  "x": 40,
+                  "y": 176
+                },
+                "before": {
+                  "cycle": 3,
+                  "enemies": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "engine": 8,
+                  "frame": 713,
+                  "lives": 2,
+                  "power": 0,
+                  "raw": 43,
+                  "skipped": 34,
+                  "ticks": 0,
+                  "x": 40,
+                  "y": 176
+                },
+                "name": "idle48"
+              },
+              {
+                "after": {
+                  "cycle": 3,
+                  "enemies": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "engine": 8,
+                  "frame": 808,
+                  "lives": 2,
+                  "power": 0,
+                  "raw": 43,
+                  "skipped": 98,
+                  "ticks": 64,
+                  "x": 55,
+                  "y": 130
+                },
+                "before": {
+                  "cycle": 3,
+                  "enemies": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "engine": 8,
+                  "frame": 784,
+                  "lives": 2,
+                  "power": 0,
+                  "raw": 43,
+                  "skipped": 82,
+                  "ticks": 48,
+                  "x": 40,
+                  "y": 176
+                },
+                "name": "Right16"
+              }
+            ],
+            "physical_frames": 809,
+            "physical_input_polls": 96,
+            "qm": {},
+            "reason": "Natural roster empty64-Main profile",
+            "scope": "64 actual Main completions in an inclusive physical-frame interval, four settled updates, naturally zero enemies, idle48 then Right16. Literal4016/4017 reads and inclusive Main cycles (interrupts/DMA included). Boundary frames can be partial. No cadence acceptance assumed.",
+            "script_RAM_writes": false,
+            "settled_Main": 4,
+            "terminal": {
+              "cycle": 3,
+              "enemies": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "engine": 8,
+              "frame": 809,
+              "lives": 2,
+              "power": 0,
+              "raw": 43,
+              "skipped": 98,
+              "ticks": 64,
+              "x": 55,
+              "y": 130
+            },
+            "zero_completion_frames": 32
+          }
+        },
+        "populated": {
+          "baseline": {
+            "Main_return_histogram": {
+              "0": 132,
+              "1": 240
+            },
+            "ROM_SHA256": "623ed09e9165eabd4cb71bcd8fd9001b5241b97104dbde615c6cf80e5f8a07fa",
+            "baseline_marker": {
+              "actual_PC_SP_mapping_acknowledged": true,
+              "bank": 126,
+              "entry": 33497,
+              "returns": [
+                33470,
+                33488
+              ]
+            },
+            "character": "SONIC",
+            "controller_only": true,
+            "counted_completions": 240,
+            "inclusive_Main_costs": {
+              "idle": {
+                "calls": 48,
+                "cycles": 1669595,
+                "maximum": 38597
+              },
+              "right": {
+                "calls": 192,
+                "cycles": 7045890,
+                "maximum": 45535
+              }
+            },
+            "inclusive_video_frames": 372,
+            "input_polls": 1084,
+            "literal_controller_reads": 2112,
+            "literal_read_histogram": {
+              "0": 240,
+              "16": 132
+            },
+            "maximum_Main_per_frame": 1,
+            "measured_Main": 240,
+            "native_lag_NMI": 240,
+            "no_controller_read_frames": 240,
+            "output_files": 0,
+            "passed": true,
+            "phases": [
+              {
+                "after": {
+                  "cycle": 3,
+                  "enemies": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "engine": 8,
+                  "frame": 784,
+                  "lives": 2,
+                  "power": 0,
+                  "raw": 43,
+                  "skipped": 82,
+                  "ticks": 48,
+                  "x": 40,
+                  "y": 176
+                },
+                "before": {
+                  "cycle": 3,
+                  "enemies": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "engine": 8,
+                  "frame": 713,
+                  "lives": 2,
+                  "power": 0,
+                  "raw": 43,
+                  "skipped": 34,
+                  "ticks": 0,
+                  "x": 40,
+                  "y": 176
+                },
+                "name": "idle48"
+              },
+              {
+                "after": {
+                  "cycle": 3,
+                  "enemies": [
+                    1,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "engine": 8,
+                  "frame": 1084,
+                  "lives": 2,
+                  "power": 0,
+                  "raw": 43,
+                  "skipped": 18,
+                  "ticks": 240,
+                  "x": 250,
+                  "y": 176
+                },
+                "before": {
+                  "cycle": 3,
+                  "enemies": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "engine": 8,
+                  "frame": 784,
+                  "lives": 2,
+                  "power": 0,
+                  "raw": 43,
+                  "skipped": 82,
+                  "ticks": 48,
+                  "x": 40,
+                  "y": 176
+                },
+                "name": "Right192"
+              }
+            ],
+            "physical_frames": 1085,
+            "physical_input_polls": 372,
+            "qm": {
+              "audio_addresses": {
+                "16384": 78,
+                "16386": 78,
+                "16387": 78,
+                "16388": 52,
+                "16390": 35,
+                "16391": 35,
+                "16392": 44,
+                "16394": 44,
+                "16395": 44,
+                "16396": 326,
+                "16398": 41,
+                "16399": 41,
+                "16401": 371,
+                "16405": 371,
+                "20501": 371
+              },
+              "audio_writes": 2009,
+              "clear_cost": {
+                "calls": 110,
+                "cycles": 3867480,
+                "maximum": 40542
+              },
+              "enemy_cost": {
+                "calls": 130,
+                "cycles": 4848005,
+                "maximum": 45535
+              },
+              "enemy_updates": 130,
+              "peak_enemies": 1
+            },
+            "reason": "Natural populated240-Main approach",
+            "scope": "240 Main updates, idle48 then Right+B192 and A132..149; actual natural enemy approach, music enabled; aggregate audio writes; no RAM edits or route-clear claim",
+            "script_RAM_writes": false,
+            "settled_Main": 4,
+            "terminal": {
+              "cycle": 3,
+              "enemies": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "engine": 8,
+              "frame": 1085,
+              "lives": 2,
+              "power": 0,
+              "raw": 43,
+              "skipped": 18,
+              "ticks": 240,
+              "x": 250,
+              "y": 176
+            },
+            "zero_completion_frames": 132
+          },
+          "candidate": {
+            "Main_return_histogram": {
+              "0": 132,
+              "1": 240
+            },
+            "ROM_SHA256": "06e99b302add3c580323b6370d1eaa5972c82a095a6986a31499fbc84097c350",
+            "baseline_marker": {
+              "actual_PC_SP_mapping_acknowledged": true,
+              "bank": 126,
+              "entry": 33497,
+              "returns": [
+                33470,
+                33488
+              ]
+            },
+            "character": "SONIC",
+            "controller_only": true,
+            "counted_completions": 240,
+            "inclusive_Main_costs": {
+              "idle": {
+                "calls": 48,
+                "cycles": 1665755,
+                "maximum": 38519
+              },
+              "right": {
+                "calls": 192,
+                "cycles": 7030668,
+                "maximum": 45469
+              }
+            },
+            "inclusive_video_frames": 372,
+            "input_polls": 1084,
+            "literal_controller_reads": 2112,
+            "literal_read_histogram": {
+              "0": 240,
+              "16": 132
+            },
+            "maximum_Main_per_frame": 1,
+            "measured_Main": 240,
+            "native_lag_NMI": 240,
+            "no_controller_read_frames": 240,
+            "output_files": 0,
+            "passed": true,
+            "phases": [
+              {
+                "after": {
+                  "cycle": 3,
+                  "enemies": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "engine": 8,
+                  "frame": 784,
+                  "lives": 2,
+                  "power": 0,
+                  "raw": 43,
+                  "skipped": 82,
+                  "ticks": 48,
+                  "x": 40,
+                  "y": 176
+                },
+                "before": {
+                  "cycle": 3,
+                  "enemies": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "engine": 8,
+                  "frame": 713,
+                  "lives": 2,
+                  "power": 0,
+                  "raw": 43,
+                  "skipped": 34,
+                  "ticks": 0,
+                  "x": 40,
+                  "y": 176
+                },
+                "name": "idle48"
+              },
+              {
+                "after": {
+                  "cycle": 3,
+                  "enemies": [
+                    1,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "engine": 8,
+                  "frame": 1084,
+                  "lives": 2,
+                  "power": 0,
+                  "raw": 43,
+                  "skipped": 18,
+                  "ticks": 240,
+                  "x": 250,
+                  "y": 176
+                },
+                "before": {
+                  "cycle": 3,
+                  "enemies": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "engine": 8,
+                  "frame": 784,
+                  "lives": 2,
+                  "power": 0,
+                  "raw": 43,
+                  "skipped": 82,
+                  "ticks": 48,
+                  "x": 40,
+                  "y": 176
+                },
+                "name": "Right192"
+              }
+            ],
+            "physical_frames": 1085,
+            "physical_input_polls": 372,
+            "qm": {
+              "audio_addresses": {
+                "16384": 78,
+                "16386": 78,
+                "16387": 78,
+                "16388": 52,
+                "16390": 35,
+                "16391": 35,
+                "16392": 44,
+                "16394": 44,
+                "16395": 44,
+                "16396": 326,
+                "16398": 41,
+                "16399": 41,
+                "16401": 371,
+                "16405": 371,
+                "20501": 371
+              },
+              "audio_writes": 2009,
+              "clear_cost": {
+                "calls": 110,
+                "cycles": 3858770,
+                "maximum": 40542
+              },
+              "enemy_cost": {
+                "calls": 130,
+                "cycles": 4837653,
+                "maximum": 45469
+              },
+              "enemy_updates": 130,
+              "peak_enemies": 1
+            },
+            "reason": "Natural populated240-Main approach",
+            "scope": "240 Main updates, idle48 then Right+B192 and A132..149; actual natural enemy approach, music enabled; aggregate audio writes; no RAM edits or route-clear claim",
+            "script_RAM_writes": false,
+            "settled_Main": 4,
+            "terminal": {
+              "cycle": 3,
+              "enemies": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "engine": 8,
+              "frame": 1085,
+              "lives": 2,
+              "power": 0,
+              "raw": 43,
+              "skipped": 18,
+              "ticks": 240,
+              "x": 250,
+              "y": 176
+            },
+            "zero_completion_frames": 132
+          }
+        }
+      },
+      "SUPER SONIC": {
+        "opening": {
+          "baseline": {
+            "Main_return_histogram": {
+              "0": 32,
+              "1": 64
+            },
+            "ROM_SHA256": "623ed09e9165eabd4cb71bcd8fd9001b5241b97104dbde615c6cf80e5f8a07fa",
+            "baseline_marker": {
+              "actual_PC_SP_mapping_acknowledged": true,
+              "bank": 126,
+              "entry": 33497,
+              "returns": [
+                33470,
+                33488
+              ]
+            },
+            "character": "SUPER SONIC",
+            "controller_only": true,
+            "counted_completions": 64,
+            "inclusive_Main_costs": {
+              "idle": {
+                "calls": 48,
+                "cycles": 1669623,
+                "maximum": 38393
+              },
+              "right": {
+                "calls": 16,
+                "cycles": 555446,
+                "maximum": 37842
+              }
+            },
+            "inclusive_video_frames": 96,
+            "input_polls": 808,
+            "literal_controller_reads": 512,
+            "literal_read_histogram": {
+              "0": 64,
+              "16": 32
+            },
+            "maximum_Main_per_frame": 1,
+            "measured_Main": 64,
+            "native_lag_NMI": 64,
+            "no_controller_read_frames": 64,
+            "output_files": 0,
+            "passed": true,
+            "phases": [
+              {
+                "after": {
+                  "cycle": 4,
+                  "enemies": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "engine": 8,
+                  "frame": 784,
+                  "lives": 2,
+                  "power": 0,
+                  "raw": 43,
+                  "skipped": 82,
+                  "ticks": 48,
+                  "x": 40,
+                  "y": 176
+                },
+                "before": {
+                  "cycle": 4,
+                  "enemies": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "engine": 8,
+                  "frame": 713,
+                  "lives": 2,
+                  "power": 0,
+                  "raw": 43,
+                  "skipped": 34,
+                  "ticks": 0,
+                  "x": 40,
+                  "y": 176
+                },
+                "name": "idle48"
+              },
+              {
+                "after": {
+                  "cycle": 4,
+                  "enemies": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "engine": 8,
+                  "frame": 808,
+                  "lives": 2,
+                  "power": 0,
+                  "raw": 43,
+                  "skipped": 98,
+                  "ticks": 64,
+                  "x": 48,
+                  "y": 176
+                },
+                "before": {
+                  "cycle": 4,
+                  "enemies": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "engine": 8,
+                  "frame": 784,
+                  "lives": 2,
+                  "power": 0,
+                  "raw": 43,
+                  "skipped": 82,
+                  "ticks": 48,
+                  "x": 40,
+                  "y": 176
+                },
+                "name": "Right16"
+              }
+            ],
+            "physical_frames": 809,
+            "physical_input_polls": 96,
+            "qm": {},
+            "reason": "Natural roster empty64-Main profile",
+            "scope": "64 actual Main completions in an inclusive physical-frame interval, four settled updates, naturally zero enemies, idle48 then Right16. Literal4016/4017 reads and inclusive Main cycles (interrupts/DMA included). Boundary frames can be partial. No cadence acceptance assumed.",
+            "script_RAM_writes": false,
+            "settled_Main": 4,
+            "terminal": {
+              "cycle": 4,
+              "enemies": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "engine": 8,
+              "frame": 809,
+              "lives": 2,
+              "power": 0,
+              "raw": 43,
+              "skipped": 98,
+              "ticks": 64,
+              "x": 48,
+              "y": 176
+            },
+            "zero_completion_frames": 32
+          },
+          "candidate": {
+            "Main_return_histogram": {
+              "0": 32,
+              "1": 64
+            },
+            "ROM_SHA256": "06e99b302add3c580323b6370d1eaa5972c82a095a6986a31499fbc84097c350",
+            "baseline_marker": {
+              "actual_PC_SP_mapping_acknowledged": true,
+              "bank": 126,
+              "entry": 33497,
+              "returns": [
+                33470,
+                33488
+              ]
+            },
+            "character": "SUPER SONIC",
+            "controller_only": true,
+            "counted_completions": 64,
+            "inclusive_Main_costs": {
+              "idle": {
+                "calls": 48,
+                "cycles": 1665783,
+                "maximum": 38315
+              },
+              "right": {
+                "calls": 16,
+                "cycles": 554166,
+                "maximum": 37764
+              }
+            },
+            "inclusive_video_frames": 96,
+            "input_polls": 808,
+            "literal_controller_reads": 512,
+            "literal_read_histogram": {
+              "0": 64,
+              "16": 32
+            },
+            "maximum_Main_per_frame": 1,
+            "measured_Main": 64,
+            "native_lag_NMI": 64,
+            "no_controller_read_frames": 64,
+            "output_files": 0,
+            "passed": true,
+            "phases": [
+              {
+                "after": {
+                  "cycle": 4,
+                  "enemies": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "engine": 8,
+                  "frame": 784,
+                  "lives": 2,
+                  "power": 0,
+                  "raw": 43,
+                  "skipped": 82,
+                  "ticks": 48,
+                  "x": 40,
+                  "y": 176
+                },
+                "before": {
+                  "cycle": 4,
+                  "enemies": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "engine": 8,
+                  "frame": 713,
+                  "lives": 2,
+                  "power": 0,
+                  "raw": 43,
+                  "skipped": 34,
+                  "ticks": 0,
+                  "x": 40,
+                  "y": 176
+                },
+                "name": "idle48"
+              },
+              {
+                "after": {
+                  "cycle": 4,
+                  "enemies": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "engine": 8,
+                  "frame": 808,
+                  "lives": 2,
+                  "power": 0,
+                  "raw": 43,
+                  "skipped": 98,
+                  "ticks": 64,
+                  "x": 48,
+                  "y": 176
+                },
+                "before": {
+                  "cycle": 4,
+                  "enemies": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "engine": 8,
+                  "frame": 784,
+                  "lives": 2,
+                  "power": 0,
+                  "raw": 43,
+                  "skipped": 82,
+                  "ticks": 48,
+                  "x": 40,
+                  "y": 176
+                },
+                "name": "Right16"
+              }
+            ],
+            "physical_frames": 809,
+            "physical_input_polls": 96,
+            "qm": {},
+            "reason": "Natural roster empty64-Main profile",
+            "scope": "64 actual Main completions in an inclusive physical-frame interval, four settled updates, naturally zero enemies, idle48 then Right16. Literal4016/4017 reads and inclusive Main cycles (interrupts/DMA included). Boundary frames can be partial. No cadence acceptance assumed.",
+            "script_RAM_writes": false,
+            "settled_Main": 4,
+            "terminal": {
+              "cycle": 4,
+              "enemies": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "engine": 8,
+              "frame": 809,
+              "lives": 2,
+              "power": 0,
+              "raw": 43,
+              "skipped": 98,
+              "ticks": 64,
+              "x": 48,
+              "y": 176
+            },
+            "zero_completion_frames": 32
+          }
+        },
+        "ability": {
+          "baseline": {
+            "Main_return_histogram": {
+              "0": 32,
+              "1": 64
+            },
+            "ROM_SHA256": "623ed09e9165eabd4cb71bcd8fd9001b5241b97104dbde615c6cf80e5f8a07fa",
+            "baseline_marker": {
+              "actual_PC_SP_mapping_acknowledged": true,
+              "bank": 126,
+              "entry": 33497,
+              "returns": [
+                33470,
+                33488
+              ]
+            },
+            "character": "SUPER SONIC",
+            "controller_only": true,
+            "counted_completions": 64,
+            "inclusive_Main_costs": {
+              "idle": {
+                "calls": 48,
+                "cycles": 1669431,
+                "maximum": 38393
+              },
+              "right": {
+                "calls": 16,
+                "cycles": 548064,
+                "maximum": 37927
+              }
+            },
+            "inclusive_video_frames": 96,
+            "input_polls": 808,
+            "literal_controller_reads": 512,
+            "literal_read_histogram": {
+              "0": 64,
+              "16": 32
+            },
+            "maximum_Main_per_frame": 1,
+            "measured_Main": 64,
+            "native_lag_NMI": 64,
+            "no_controller_read_frames": 64,
+            "output_files": 0,
+            "passed": true,
+            "phases": [
+              {
+                "after": {
+                  "cycle": 4,
+                  "enemies": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "engine": 8,
+                  "frame": 784,
+                  "lives": 2,
+                  "power": 0,
+                  "raw": 43,
+                  "skipped": 82,
+                  "ticks": 48,
+                  "x": 40,
+                  "y": 176
+                },
+                "before": {
+                  "cycle": 4,
+                  "enemies": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "engine": 8,
+                  "frame": 713,
+                  "lives": 2,
+                  "power": 0,
+                  "raw": 43,
+                  "skipped": 34,
+                  "ticks": 0,
+                  "x": 40,
+                  "y": 176
+                },
+                "name": "idle48"
+              },
+              {
+                "after": {
+                  "cycle": 4,
+                  "enemies": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "engine": 8,
+                  "frame": 808,
+                  "lives": 2,
+                  "power": 0,
+                  "raw": 43,
+                  "skipped": 98,
+                  "ticks": 64,
+                  "x": 55,
+                  "y": 130
+                },
+                "before": {
+                  "cycle": 4,
+                  "enemies": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "engine": 8,
+                  "frame": 784,
+                  "lives": 2,
+                  "power": 0,
+                  "raw": 43,
+                  "skipped": 82,
+                  "ticks": 48,
+                  "x": 40,
+                  "y": 176
+                },
+                "name": "Right16"
+              }
+            ],
+            "physical_frames": 809,
+            "physical_input_polls": 96,
+            "qm": {},
+            "reason": "Natural roster empty64-Main profile",
+            "scope": "64 actual Main completions in an inclusive physical-frame interval, four settled updates, naturally zero enemies, idle48 then Right16. Literal4016/4017 reads and inclusive Main cycles (interrupts/DMA included). Boundary frames can be partial. No cadence acceptance assumed.",
+            "script_RAM_writes": false,
+            "settled_Main": 4,
+            "terminal": {
+              "cycle": 4,
+              "enemies": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "engine": 8,
+              "frame": 809,
+              "lives": 2,
+              "power": 0,
+              "raw": 43,
+              "skipped": 98,
+              "ticks": 64,
+              "x": 55,
+              "y": 130
+            },
+            "zero_completion_frames": 32
+          },
+          "candidate": {
+            "Main_return_histogram": {
+              "0": 32,
+              "1": 64
+            },
+            "ROM_SHA256": "06e99b302add3c580323b6370d1eaa5972c82a095a6986a31499fbc84097c350",
+            "baseline_marker": {
+              "actual_PC_SP_mapping_acknowledged": true,
+              "bank": 126,
+              "entry": 33497,
+              "returns": [
+                33470,
+                33488
+              ]
+            },
+            "character": "SUPER SONIC",
+            "controller_only": true,
+            "counted_completions": 64,
+            "inclusive_Main_costs": {
+              "idle": {
+                "calls": 48,
+                "cycles": 1665591,
+                "maximum": 38315
+              },
+              "right": {
+                "calls": 16,
+                "cycles": 546784,
+                "maximum": 37849
+              }
+            },
+            "inclusive_video_frames": 96,
+            "input_polls": 808,
+            "literal_controller_reads": 512,
+            "literal_read_histogram": {
+              "0": 64,
+              "16": 32
+            },
+            "maximum_Main_per_frame": 1,
+            "measured_Main": 64,
+            "native_lag_NMI": 64,
+            "no_controller_read_frames": 64,
+            "output_files": 0,
+            "passed": true,
+            "phases": [
+              {
+                "after": {
+                  "cycle": 4,
+                  "enemies": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "engine": 8,
+                  "frame": 784,
+                  "lives": 2,
+                  "power": 0,
+                  "raw": 43,
+                  "skipped": 82,
+                  "ticks": 48,
+                  "x": 40,
+                  "y": 176
+                },
+                "before": {
+                  "cycle": 4,
+                  "enemies": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "engine": 8,
+                  "frame": 713,
+                  "lives": 2,
+                  "power": 0,
+                  "raw": 43,
+                  "skipped": 34,
+                  "ticks": 0,
+                  "x": 40,
+                  "y": 176
+                },
+                "name": "idle48"
+              },
+              {
+                "after": {
+                  "cycle": 4,
+                  "enemies": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "engine": 8,
+                  "frame": 808,
+                  "lives": 2,
+                  "power": 0,
+                  "raw": 43,
+                  "skipped": 98,
+                  "ticks": 64,
+                  "x": 55,
+                  "y": 130
+                },
+                "before": {
+                  "cycle": 4,
+                  "enemies": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "engine": 8,
+                  "frame": 784,
+                  "lives": 2,
+                  "power": 0,
+                  "raw": 43,
+                  "skipped": 82,
+                  "ticks": 48,
+                  "x": 40,
+                  "y": 176
+                },
+                "name": "Right16"
+              }
+            ],
+            "physical_frames": 809,
+            "physical_input_polls": 96,
+            "qm": {},
+            "reason": "Natural roster empty64-Main profile",
+            "scope": "64 actual Main completions in an inclusive physical-frame interval, four settled updates, naturally zero enemies, idle48 then Right16. Literal4016/4017 reads and inclusive Main cycles (interrupts/DMA included). Boundary frames can be partial. No cadence acceptance assumed.",
+            "script_RAM_writes": false,
+            "settled_Main": 4,
+            "terminal": {
+              "cycle": 4,
+              "enemies": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "engine": 8,
+              "frame": 809,
+              "lives": 2,
+              "power": 0,
+              "raw": 43,
+              "skipped": 98,
+              "ticks": 64,
+              "x": 55,
+              "y": 130
+            },
+            "zero_completion_frames": 32
+          }
+        },
+        "populated": {
+          "baseline": {
+            "Main_return_histogram": {
+              "0": 132,
+              "1": 240
+            },
+            "ROM_SHA256": "623ed09e9165eabd4cb71bcd8fd9001b5241b97104dbde615c6cf80e5f8a07fa",
+            "baseline_marker": {
+              "actual_PC_SP_mapping_acknowledged": true,
+              "bank": 126,
+              "entry": 33497,
+              "returns": [
+                33470,
+                33488
+              ]
+            },
+            "character": "SUPER SONIC",
+            "controller_only": true,
+            "counted_completions": 240,
+            "inclusive_Main_costs": {
+              "idle": {
+                "calls": 48,
+                "cycles": 1669623,
+                "maximum": 38393
+              },
+              "right": {
+                "calls": 192,
+                "cycles": 7034418,
+                "maximum": 44620
+              }
+            },
+            "inclusive_video_frames": 372,
+            "input_polls": 1084,
+            "literal_controller_reads": 2112,
+            "literal_read_histogram": {
+              "0": 240,
+              "16": 132
+            },
+            "maximum_Main_per_frame": 1,
+            "measured_Main": 240,
+            "native_lag_NMI": 240,
+            "no_controller_read_frames": 240,
+            "output_files": 0,
+            "passed": true,
+            "phases": [
+              {
+                "after": {
+                  "cycle": 4,
+                  "enemies": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "engine": 8,
+                  "frame": 784,
+                  "lives": 2,
+                  "power": 0,
+                  "raw": 43,
+                  "skipped": 82,
+                  "ticks": 48,
+                  "x": 40,
+                  "y": 176
+                },
+                "before": {
+                  "cycle": 4,
+                  "enemies": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "engine": 8,
+                  "frame": 713,
+                  "lives": 2,
+                  "power": 0,
+                  "raw": 43,
+                  "skipped": 34,
+                  "ticks": 0,
+                  "x": 40,
+                  "y": 176
+                },
+                "name": "idle48"
+              },
+              {
+                "after": {
+                  "cycle": 4,
+                  "enemies": [
+                    1,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "engine": 8,
+                  "frame": 1084,
+                  "lives": 2,
+                  "power": 0,
+                  "raw": 43,
+                  "skipped": 18,
+                  "ticks": 240,
+                  "x": 250,
+                  "y": 176
+                },
+                "before": {
+                  "cycle": 4,
+                  "enemies": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "engine": 8,
+                  "frame": 784,
+                  "lives": 2,
+                  "power": 0,
+                  "raw": 43,
+                  "skipped": 82,
+                  "ticks": 48,
+                  "x": 40,
+                  "y": 176
+                },
+                "name": "Right192"
+              }
+            ],
+            "physical_frames": 1085,
+            "physical_input_polls": 372,
+            "qm": {
+              "audio_addresses": {
+                "16384": 50,
+                "16386": 22,
+                "16387": 22,
+                "16388": 53,
+                "16390": 28,
+                "16391": 28,
+                "16392": 45,
+                "16394": 45,
+                "16395": 45,
+                "16396": 340,
+                "16398": 35,
+                "16399": 35,
+                "16401": 371,
+                "16405": 371,
+                "20501": 371
+              },
+              "audio_writes": 1861,
+              "clear_cost": {
+                "calls": 110,
+                "cycles": 3861955,
+                "maximum": 41586
+              },
+              "enemy_cost": {
+                "calls": 130,
+                "cycles": 4842086,
+                "maximum": 44620
+              },
+              "enemy_updates": 130,
+              "peak_enemies": 1
+            },
+            "reason": "Natural populated240-Main approach",
+            "scope": "240 Main updates, idle48 then Right+B192 and A132..149; actual natural enemy approach, music enabled; aggregate audio writes; no RAM edits or route-clear claim",
+            "script_RAM_writes": false,
+            "settled_Main": 4,
+            "terminal": {
+              "cycle": 4,
+              "enemies": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "engine": 8,
+              "frame": 1085,
+              "lives": 2,
+              "power": 0,
+              "raw": 43,
+              "skipped": 18,
+              "ticks": 240,
+              "x": 250,
+              "y": 176
+            },
+            "zero_completion_frames": 132
+          },
+          "candidate": {
+            "Main_return_histogram": {
+              "0": 132,
+              "1": 240
+            },
+            "ROM_SHA256": "06e99b302add3c580323b6370d1eaa5972c82a095a6986a31499fbc84097c350",
+            "baseline_marker": {
+              "actual_PC_SP_mapping_acknowledged": true,
+              "bank": 126,
+              "entry": 33497,
+              "returns": [
+                33470,
+                33488
+              ]
+            },
+            "character": "SUPER SONIC",
+            "controller_only": true,
+            "counted_completions": 240,
+            "inclusive_Main_costs": {
+              "idle": {
+                "calls": 48,
+                "cycles": 1665783,
+                "maximum": 38315
+              },
+              "right": {
+                "calls": 192,
+                "cycles": 7019196,
+                "maximum": 44554
+              }
+            },
+            "inclusive_video_frames": 372,
+            "input_polls": 1084,
+            "literal_controller_reads": 2112,
+            "literal_read_histogram": {
+              "0": 240,
+              "16": 132
+            },
+            "maximum_Main_per_frame": 1,
+            "measured_Main": 240,
+            "native_lag_NMI": 240,
+            "no_controller_read_frames": 240,
+            "output_files": 0,
+            "passed": true,
+            "phases": [
+              {
+                "after": {
+                  "cycle": 4,
+                  "enemies": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "engine": 8,
+                  "frame": 784,
+                  "lives": 2,
+                  "power": 0,
+                  "raw": 43,
+                  "skipped": 82,
+                  "ticks": 48,
+                  "x": 40,
+                  "y": 176
+                },
+                "before": {
+                  "cycle": 4,
+                  "enemies": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "engine": 8,
+                  "frame": 713,
+                  "lives": 2,
+                  "power": 0,
+                  "raw": 43,
+                  "skipped": 34,
+                  "ticks": 0,
+                  "x": 40,
+                  "y": 176
+                },
+                "name": "idle48"
+              },
+              {
+                "after": {
+                  "cycle": 4,
+                  "enemies": [
+                    1,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "engine": 8,
+                  "frame": 1084,
+                  "lives": 2,
+                  "power": 0,
+                  "raw": 43,
+                  "skipped": 18,
+                  "ticks": 240,
+                  "x": 250,
+                  "y": 176
+                },
+                "before": {
+                  "cycle": 4,
+                  "enemies": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "engine": 8,
+                  "frame": 784,
+                  "lives": 2,
+                  "power": 0,
+                  "raw": 43,
+                  "skipped": 82,
+                  "ticks": 48,
+                  "x": 40,
+                  "y": 176
+                },
+                "name": "Right192"
+              }
+            ],
+            "physical_frames": 1085,
+            "physical_input_polls": 372,
+            "qm": {
+              "audio_addresses": {
+                "16384": 50,
+                "16386": 22,
+                "16387": 22,
+                "16388": 53,
+                "16390": 28,
+                "16391": 28,
+                "16392": 45,
+                "16394": 45,
+                "16395": 45,
+                "16396": 340,
+                "16398": 35,
+                "16399": 35,
+                "16401": 371,
+                "16405": 371,
+                "20501": 371
+              },
+              "audio_writes": 1861,
+              "clear_cost": {
+                "calls": 110,
+                "cycles": 3853245,
+                "maximum": 41586
+              },
+              "enemy_cost": {
+                "calls": 130,
+                "cycles": 4831734,
+                "maximum": 44554
+              },
+              "enemy_updates": 130,
+              "peak_enemies": 1
+            },
+            "reason": "Natural populated240-Main approach",
+            "scope": "240 Main updates, idle48 then Right+B192 and A132..149; actual natural enemy approach, music enabled; aggregate audio writes; no RAM edits or route-clear claim",
+            "script_RAM_writes": false,
+            "settled_Main": 4,
+            "terminal": {
+              "cycle": 4,
+              "enemies": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "engine": 8,
+              "frame": 1085,
+              "lives": 2,
+              "power": 0,
+              "raw": 43,
+              "skipped": 18,
+              "ticks": 240,
+              "x": 250,
+              "y": 176
+            },
+            "zero_completion_frames": 132
+          }
+        }
+      }
+    },
+    "previous": []
+  },
+  "delivery": {
+    "passed": true,
+    "parent": "623ed09e9165eabd4cb71bcd8fd9001b5241b97104dbde615c6cf80e5f8a07fa",
+    "image": "06e99b302add3c580323b6370d1eaa5972c82a095a6986a31499fbc84097c350",
+    "before_guard": {
+      "passed": true,
+      "ROM": "C:\\Users\\kando\\Downloads\\SMB-Crossover-Latest-WIP-MMC5.nes",
+      "ROM_sha256": "623ed09e9165eabd4cb71bcd8fd9001b5241b97104dbde615c6cf80e5f8a07fa",
+      "matching_patch_files": []
+    },
+    "inverse_exact": true,
+    "logical_phase_endpoints_equal": true,
+    "installed": {
+      "SONIC": {
+        "Main_return_histogram": {
+          "0": 32,
+          "1": 64
+        },
+        "ROM_SHA256": "06e99b302add3c580323b6370d1eaa5972c82a095a6986a31499fbc84097c350",
+        "baseline_marker": {
+          "actual_PC_SP_mapping_acknowledged": true,
+          "bank": 126,
+          "entry": 33497,
+          "returns": [
+            33470,
+            33488
+          ]
+        },
+        "character": "SONIC",
+        "controller_only": true,
+        "counted_completions": 64,
+        "inclusive_Main_costs": {
+          "idle": {
+            "calls": 48,
+            "cycles": 1665563,
+            "maximum": 38513
+          },
+          "right": {
+            "calls": 16,
+            "cycles": 547973,
+            "maximum": 37623
+          }
+        },
+        "inclusive_video_frames": 96,
+        "input_polls": 808,
+        "literal_controller_reads": 512,
+        "literal_read_histogram": {
+          "0": 64,
+          "16": 32
+        },
+        "maximum_Main_per_frame": 1,
+        "measured_Main": 64,
+        "native_lag_NMI": 64,
+        "no_controller_read_frames": 64,
+        "output_files": 0,
+        "passed": true,
+        "phases": [
+          {
+            "after": {
+              "cycle": 3,
+              "enemies": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "engine": 8,
+              "frame": 784,
+              "lives": 2,
+              "power": 0,
+              "raw": 43,
+              "skipped": 82,
+              "ticks": 48,
+              "x": 40,
+              "y": 176
+            },
+            "before": {
+              "cycle": 3,
+              "enemies": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "engine": 8,
+              "frame": 713,
+              "lives": 2,
+              "power": 0,
+              "raw": 43,
+              "skipped": 34,
+              "ticks": 0,
+              "x": 40,
+              "y": 176
+            },
+            "name": "idle48"
+          },
+          {
+            "after": {
+              "cycle": 3,
+              "enemies": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "engine": 8,
+              "frame": 808,
+              "lives": 2,
+              "power": 0,
+              "raw": 43,
+              "skipped": 98,
+              "ticks": 64,
+              "x": 55,
+              "y": 130
+            },
+            "before": {
+              "cycle": 3,
+              "enemies": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "engine": 8,
+              "frame": 784,
+              "lives": 2,
+              "power": 0,
+              "raw": 43,
+              "skipped": 82,
+              "ticks": 48,
+              "x": 40,
+              "y": 176
+            },
+            "name": "Right16"
+          }
+        ],
+        "physical_frames": 809,
+        "physical_input_polls": 96,
+        "qm": {},
+        "reason": "Natural roster empty64-Main profile",
+        "scope": "64 actual Main completions in an inclusive physical-frame interval, four settled updates, naturally zero enemies, idle48 then Right16. Literal4016/4017 reads and inclusive Main cycles (interrupts/DMA included). Boundary frames can be partial. No cadence acceptance assumed.",
+        "script_RAM_writes": false,
+        "settled_Main": 4,
+        "terminal": {
+          "cycle": 3,
+          "enemies": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "engine": 8,
+          "frame": 809,
+          "lives": 2,
+          "power": 0,
+          "raw": 43,
+          "skipped": 98,
+          "ticks": 64,
+          "x": 55,
+          "y": 130
+        },
+        "zero_completion_frames": 32
+      },
+      "SUPER SONIC": {
+        "Main_return_histogram": {
+          "0": 32,
+          "1": 64
+        },
+        "ROM_SHA256": "06e99b302add3c580323b6370d1eaa5972c82a095a6986a31499fbc84097c350",
+        "baseline_marker": {
+          "actual_PC_SP_mapping_acknowledged": true,
+          "bank": 126,
+          "entry": 33497,
+          "returns": [
+            33470,
+            33488
+          ]
+        },
+        "character": "SUPER SONIC",
+        "controller_only": true,
+        "counted_completions": 64,
+        "inclusive_Main_costs": {
+          "idle": {
+            "calls": 48,
+            "cycles": 1665591,
+            "maximum": 38315
+          },
+          "right": {
+            "calls": 16,
+            "cycles": 546784,
+            "maximum": 37849
+          }
+        },
+        "inclusive_video_frames": 96,
+        "input_polls": 808,
+        "literal_controller_reads": 512,
+        "literal_read_histogram": {
+          "0": 64,
+          "16": 32
+        },
+        "maximum_Main_per_frame": 1,
+        "measured_Main": 64,
+        "native_lag_NMI": 64,
+        "no_controller_read_frames": 64,
+        "output_files": 0,
+        "passed": true,
+        "phases": [
+          {
+            "after": {
+              "cycle": 4,
+              "enemies": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "engine": 8,
+              "frame": 784,
+              "lives": 2,
+              "power": 0,
+              "raw": 43,
+              "skipped": 82,
+              "ticks": 48,
+              "x": 40,
+              "y": 176
+            },
+            "before": {
+              "cycle": 4,
+              "enemies": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "engine": 8,
+              "frame": 713,
+              "lives": 2,
+              "power": 0,
+              "raw": 43,
+              "skipped": 34,
+              "ticks": 0,
+              "x": 40,
+              "y": 176
+            },
+            "name": "idle48"
+          },
+          {
+            "after": {
+              "cycle": 4,
+              "enemies": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "engine": 8,
+              "frame": 808,
+              "lives": 2,
+              "power": 0,
+              "raw": 43,
+              "skipped": 98,
+              "ticks": 64,
+              "x": 55,
+              "y": 130
+            },
+            "before": {
+              "cycle": 4,
+              "enemies": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "engine": 8,
+              "frame": 784,
+              "lives": 2,
+              "power": 0,
+              "raw": 43,
+              "skipped": 82,
+              "ticks": 48,
+              "x": 40,
+              "y": 176
+            },
+            "name": "Right16"
+          }
+        ],
+        "physical_frames": 809,
+        "physical_input_polls": 96,
+        "qm": {},
+        "reason": "Natural roster empty64-Main profile",
+        "scope": "64 actual Main completions in an inclusive physical-frame interval, four settled updates, naturally zero enemies, idle48 then Right16. Literal4016/4017 reads and inclusive Main cycles (interrupts/DMA included). Boundary frames can be partial. No cadence acceptance assumed.",
+        "script_RAM_writes": false,
+        "settled_Main": 4,
+        "terminal": {
+          "cycle": 4,
+          "enemies": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "engine": 8,
+          "frame": 809,
+          "lives": 2,
+          "power": 0,
+          "raw": 43,
+          "skipped": 98,
+          "ticks": 64,
+          "x": 55,
+          "y": 130
+        },
+        "zero_completion_frames": 32
+      }
+    },
+    "after_guard": {
+      "passed": true,
+      "ROM": "C:\\Users\\kando\\Downloads\\SMB-Crossover-Latest-WIP-MMC5.nes",
+      "ROM_sha256": "06e99b302add3c580323b6370d1eaa5972c82a095a6986a31499fbc84097c350",
+      "matching_patch_files": []
+    },
+    "public_download": {
+      "passed": true,
+      "authenticated": false,
+      "source": "C:\\Users\\kando\\Downloads\\SMB-Crossover-Latest-WIP-MMC5.nes",
+      "file_id": "1B0E83IyBxbL-jfQm5_-cTYsmdlNlfs19",
+      "view_url": "https://drive.google.com/file/d/1B0E83IyBxbL-jfQm5_-cTYsmdlNlfs19/view",
+      "url": "https://drive.google.com/uc?export=download&id=1B0E83IyBxbL-jfQm5_-cTYsmdlNlfs19",
+      "installed_SHA256": "06e99b302add3c580323b6370d1eaa5972c82a095a6986a31499fbc84097c350",
+      "expected_bytes": 2097168,
+      "outputs": 0,
+      "http_status": 200,
+      "final_URL": "https://drive.usercontent.google.com/download?id=1B0E83IyBxbL-jfQm5_-cTYsmdlNlfs19&export=download",
+      "response_bytes": 2097168,
+      "response_SHA256": "06e99b302add3c580323b6370d1eaa5972c82a095a6986a31499fbc84097c350"
+    }
+  }
+}
