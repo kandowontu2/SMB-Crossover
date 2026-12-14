@@ -59,7 +59,7 @@ def alias_inventory(raw,table):
         assert len(sites)==1,(name,sites)
         bound[name]=dict(reader=sites[0][0],table=sites[0][1],pages=[x|1 for x in other[name]])
     legacy=[]
-    for bank in (119,120,125,127):
+    for bank in (43,109,110,119,120,125,127):
         at=16+8192*bank+0xe36;data=raw[at:at+256]
         assert len(data)==256 and set(FREED).isdisjoint(data)
         legacy.append(dict(bank=bank,offset=at,hash=H(data)))
@@ -70,7 +70,8 @@ def alias_inventory(raw,table):
         scope='Named installed legacy, Samus, remaining-weapon and Giant selectors. Normal initialized families; no corrupted selector tuples.')
 
 
-def build(raw):
+def build(raw,*,parent_sha=None):
+    if parent_sha is not None:assert H(raw)==parent_sha,'Unexpected explicit parent'
     assert len(raw)==2097168 and raw[:4]==b'NES\x1a'
     text=source('special_art.inc')
     families=bytes(map(number,values(text,'SsArtFamilies')))
