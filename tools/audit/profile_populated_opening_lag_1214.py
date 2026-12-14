@@ -7,7 +7,7 @@ import trace_gb_audio_1214 as T
 from check_ff_stdout_controller_source_1110 import LuaRuntime
 
 
-def controller(raw, row):
+def controller(raw, row, walk_first=False):
     with T.patch.object(T.Q, 'WATCH', 'qm={}\n'):
         text = T.Q.controller(raw, row, 0x25)
     if row['name'] in ('VIC VIPER', 'OCTOPUS', 'TWINBEE', 'PENTAROU'):
@@ -39,25 +39,34 @@ end
   ''' + mark)
     # Establish motion, then jump during the approach to the first enemy.
     text = text.replace('right=pad&1~=0', 'a=ticks>=132 and ticks<150,b=ticks>=48,right=pad&1~=0')
+    if walk_first:
+        # Inhale/aim modes can intentionally prevent horizontal movement.
+        # Reach the approach before holding the character's attack button.
+        text = text.replace('b=ticks>=48,', 'b=ticks>=48 and x()>180,')
     text = text.replace('Right16', 'Right192').replace('Right48', 'Right192')
     text = text.replace('Natural roster empty64-Main profile', 'Natural populated240-Main approach')
     text = text.replace('Natural roster empty96-Main profile', 'Natural populated240-Main approach')
     text = text.replace('Natural roster empty32-Main profile', 'Natural populated240-Main approach')
     text, count = re.subn(r"scope='[^']*'", "scope='240 Main updates, idle48 then Right+B192 and A132..149; actual natural enemy approach, music enabled; aggregate audio writes; no RAM edits or route-clear claim'", text)
     assert count == 1
+    if walk_first:
+        text = text.replace('Right+B192', 'Right192 with B only after world X180')
     assert 'ticks>=240' in text and 'ticks==48' in text
     LuaRuntime().compile(text)
     return text
 
 
 def run(names):
+    walk_first = '--walk-first' in names
+    names = [name for name in names if name != '--walk-first']
     raw = T.B.ROM.read_bytes()
     script, target = T.B.SHARED / 'controller.lua', T.B.SHARED / 'candidate.nes'
     idle = script.read_bytes()
     assert idle.startswith(b'-- Shared Mesen queue idle.') and target.read_bytes() == raw
     path = Path('build/global-lag-1214/dispatch.json')
     q = json.loads(path.read_bytes())
-    group = q.setdefault('populated_approach', {}).setdefault(T.H(raw), {})
+    bucket = 'walk_first_approach' if walk_first else 'populated_approach'
+    group = q.setdefault(bucket, {}).setdefault(T.H(raw), {})
     rows = T.Q.R.PREV.roster(raw)
     if names == ['--remaining']:
         # Keep earlier observations bound to their own images. A build change
@@ -66,7 +75,7 @@ def run(names):
         names = [name for name in rows if name not in observed][:16]
     try:
         for name in names:
-            scene = controller(raw, rows[name])
+            scene = controller(raw, rows[name], walk_first=walk_first)
             # Preserve genuine gameplay failures as observations, not passes.
             script.write_text(scene)
             outcome = T.B.Native.run(script, target, T.B.SHARED / 'capture', T.H(raw),
