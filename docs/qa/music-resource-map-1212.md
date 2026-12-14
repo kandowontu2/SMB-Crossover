@@ -336,3 +336,18 @@ rows in Mesen for the measured playback window and label checks. See
 indexed-menu-1214.json and indexed-loader-1214.json. The nine new stream
 indexes still need real scores, allocation and character dispatch. Keep
 the installed nightly at 9b40ce93 until a character update is ready.
+
+### Candidate suffixes on 9b40ce93
+
+The 101 roster openings in music-tails-1214.json recorded reads beyond
+the visible art on pages 21, 43, 433, 512, 687, 729 and 733. Exclude those
+pages. Also exclude page 300 for transparent Darkwing tiles, 511 for the
+Thomas loader, 636 for the WWF executable template and 679 for a River City
+record mismatch. Page 318 remains part of the Contra Force archive.
+
+The ten page offsets in music-packing-1214.json total 6,912 candidate bytes.
+The source records matched installed PRG and the pages matched source CHR
+in music-suffixes-1214.json. The CPU test decoded synthetic single and double
+bank streams and restored Arthur, Celeste and Sunny. The 101 openings did
+not exercise every attack, death or item. Before assigning these bytes,
+verify those paths and protect the suffixes from full-page art regeneration.
