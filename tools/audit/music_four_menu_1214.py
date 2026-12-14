@@ -22,11 +22,11 @@ end),emu.callbackType.write,0x4000,0x4013)
 """
 
 
-def menu(image,index):
+def menu(image,index,count=72):
     with patch.object(M,'watch',lambda *_:WATCH):
         text=M.menu_controller(image,{},False)
     text=M.G.one(text,"for i=66,66,-1 do\n press('up')",
-        f"for i={index},{index},-1 do\n for j=1,{73-index} do press('up') end")
+        f"for i={index},{index},-1 do\n for j=1,{count+1-index} do press('up') end")
     text=M.G.one(text,'if active then irqCount=irqCount+1',
         'if active and bank(L.IrqScrollSplit)==126 then irqCount=irqCount+1')
     text=M.G.one(text,"press('a');wait(45);active=true;wait(275)",

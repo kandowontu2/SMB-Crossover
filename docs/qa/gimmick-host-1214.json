@@ -1,0 +1,64 @@
+{
+  "passed": true,
+  "source_recipe": "tools/audit/gimmick_host_1214.py",
+  "source_recipe_SHA256": "0484b2e51ea544f705e39b7153ed09ed8865910b110a470803198ea611cdaaff",
+  "dependencies": {
+    "tools/audit/gimmick_music_component_1214.py": "bcd9bf6552fbbfc4db8cf0f0614be1d27696633a0c5cc11c0032081283072231",
+    "tools/audit/gimmick_music_1214.py": "6b932c891de1155efa0ec6362c6d1907c046d5e6ecfc359e3dc82d2074a11256"
+  },
+  "source_ROM_SHA256": "61be90519a54af61dd9969e46d21832eed06ee04b450d06074bc3bb118297afd",
+  "proof": "build/gimmick-host-1214/proof.json",
+  "proof_SHA256": "d06af0cc30d1ad6f21d8e1de3e5459caebdf0319b0f80f9420c00849dc50b19c",
+  "package": {
+    "API": "package() returns banks (two 8192-byte images), entry, symbols, core, addon and archive geometry. No ROM or shared file is written.",
+    "bytes": 16384,
+    "WRAM5_CPU_half_open": [40960,49152],
+    "WRAM6_CPU_half_open": [49152,57344],
+    "WRAM5_SHA256": "8e83d483d131367e59f84a8f91ac5f3df731e21267de5e7523d30d797094144b",
+    "WRAM6_SHA256": "97fd5be29d2197f3e8ad4c44cf449b85257c72bb2da19efc8c54a3a6040d37e9",
+    "entry_CPU": 57088,
+    "return_CPU": 39436,
+    "required_E_ROM_bank": 110,
+    "owner": 26,
+    "guest_active_tag": 177,
+    "source_score_pages": 65,
+    "decoded_cache_pages": 8,
+    "archive_bytes": 7612,
+    "archive_capacity": 7936,
+    "layout": "A000..A7FF eight decoded cache pages; A800..BFFF first archive extent; C000..CEFA shared driver; CF00..D5FF second archive extent; D600..DAC8 adapter; DC00..DDFF native audio RAM; DE00..DEFF projected ZP, cache/region/host state reservation; DF00..DF50 host. DFF0..DFFF remains available for the caller's loader cookie."
+  },
+  "slots": [
+    ["overworld",3],["underwater",2],["underground",4],["castle",0],["sky",8],
+    ["pipe-intro",11],["star",11],["death",12],["game-over",67],["victory",8],
+    ["castle-clear",11],["alt-game-over",67],["level-clear",12],["time-low","last area"]
+  ],
+  "arrangement": "Five distinct original area themes, genuine music cues11/12 as fanfares and cue67 as game-over music. Victory shares the sky theme, clear contexts share fanfares, Star uses125% fanfare and Time Low uses125% of the last area. Death clips cue12 after96 source ticks. No sound-effect cues are selected. These are explicit SMB usage adaptations, not a claim of original Gimmick scene labels.",
+  "capacity_tradeoff": "The tested selection with thirteen independent music cues required12686 page-archive bytes before the3825-byte kernel, host, state or cache. The feasible two-bank suite shares event music across14 slots and uses eight source cues.",
+  "host": "Consumes actual0101/0102 area/event bits, drains0101..0105, preserves SP/all ZP, honors0777 pause, stops negative-bit requests, keeps all five hurry area identities. Uses actual resident E110 EC14 writer and72E5/72E6 native-mask merge.",
+  "region": {
+    "source": "NES2 PAL; original driver advances five times per four source video frames.",
+    "NTSC_cadence": "One source tick per host call plus16-bit phase increment2628; carry adds a second tick. Faster Star/Time Low increment19669. Counts verified independently against the phase formula.",
+    "pulse_triangle_period": "Ptarget=min(2047,Psource+round((Psource+1)*313/4096)). Original length/control bits retained; changed high timer bits publish dirty state. No audible low-frequency clamp was observed in the full corpus.",
+    "noise_DMC_rates": "Retain the source rate index as the nearest available NTSC timer setting. DMC timbre is deliberately adapted to the resident CF kit.",
+    "references": ["https://www.nesdev.org/wiki/Cycle_reference_chart","https://www.nesdev.org/wiki/APU_DMC","https://www.nesdev.org/wiki/CPU_ALL"]
+  },
+  "DMC": "No new samples. Original bank/start/rate intents choose a resident E110 CF attack at F940..FC40. Sample address/length come from a six-entry kit map. Bank changes are resolved after original descriptor writes, at the real enable request. Initial source4015=1F is disarmed until a genuine sample request, preventing stale sample playback. Actual kit bytes are bound against the original CF sample extractor.",
+  "qualification": {
+    "host_frames": 43681,
+    "reported_source_ticks_including_resume_controls": 47192,
+    "sampled_ordered_source_APU_writes": 481710,
+    "all65_pages_assembled_6502_decoded_exact": true,
+    "complete_selected_tunes_or_natural_end": true,
+    "all_source_projected_state_APU_AY_bank_intents_exact": true,
+    "actual_resident_writer_and_kit_bound": true,
+    "all14_slots_pause_resume_stop_and_full_ZP_passed": true,
+    "all5_hurry_area_and_warm_crosscue_transitions_passed": true,
+    "audible_pitch_clamp_writes": 0,
+    "warm_mean_cycles_range": [2548.53,7113.21],
+    "rare_warm_peak_cycles": 63740,
+    "cold_peak_cycles": 102814
+  },
+  "limits": "CPU-only two-bank package. Rare page fills can exceed a video frame, especially during cold starts; mean cost is not a native lag claim. Physical DMA/mixer audio, IRQ/NMI ownership and actual playback require root's Mesen queue. No Mesen run, shared source edit, ROM output, install, push or delivery was performed.",
+  "native_integration_qualified": false,
+  "installed": false
+}

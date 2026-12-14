@@ -110,17 +110,27 @@ GbOld:
 """
 
 
-def build(raw,gb=False):
+def build(raw,gb=False,*,buster=False,sonic=False):
     OUT.mkdir(exist_ok=True)
     assert S.H(raw)==Jay.receipt('silius-package')['parent']
     with patch.object(G,'OUT',OUT):
         base=G.prior(raw)
     art,special=Art.build(raw)
-    art,mega=Mega.build(art,parent_sha=special['candidate'])
+    if buster:
+        import mega_buster_repack_1214 as Buster
+        import darkwing_graphics_music_repack_1214 as Dark
+        art,mega=Buster.build(art)
+        art,dark=Dark.build(art)
+    else:
+        art,mega=Mega.build(art,parent_sha=special['candidate'])
     image=bytearray(art)
     pages=list(map(tuple,Jay.receipt('silius-package')['pages']))
     pages.extend(tuple(x) for x in Jay.receipt('music-small-probe')['accepted'] if tuple(x) not in pages)
-    pages.extend((p,0) for p in Art.FREED+Mega.FREED)
+    pages.extend((p,0) for p in (*Art.FREED,*mega['freed_pages']))
+    if buster:
+        pages.extend((p,0) for p in dark['freed_pages'])
+        pages.extend((row['page'],32*row['patterns']) for pack in (dark,mega)
+                     for row in pack['groups'] if row['patterns']<32)
     names=NAMES
     if gb:
         import parodius_music_repack_1214 as Para
@@ -147,15 +157,23 @@ def build(raw,gb=False):
         rest=(start+length+4+31)//32*32
         if rest<1024:spans.insert(0,(p,rest,1024))
         report[name]=dict(parts=parts)
-    obj=A.routes(dirs,transform=gb_route if gb else Chain.linked)
+    if sonic:
+        import music_sonic_route_1214 as U
+        extra_dirs,extra_scores,parts=U.store(image,raw)
+        dirs.update(extra_dirs)
+        scores.update(extra_scores)
+        names=tuple(n for n in A.NAMES if n in dirs)
+        for name,key in [('SONIC','sonic'),('SUPER SONIC','super')]:
+            report[name]=dict(parts=parts[key]+parts['common'])
+    obj=A.routes(dirs,transform=U.route if sonic else gb_route if gb else Chain.linked)
     with patch.object(I,'PIN',S.H(image)):
         image,z=G.R.L.build(bytes(image),obj)
     rows,extra=A.P.proposed(base)
     active=rows+[r for r in extra if A.P.label(r) in scores]
-    assert tuple(map(A.P.label,active[-4:]))==NAMES
+    assert tuple(map(A.P.label,active[len(rows):]))==tuple(n for n in names if n!='GB PIT')
     image=bytes(A.P.M.apply(image,A.P.M.make(image,active)['records']))
     assert list(A.P.M.read_rows(image))==active
-    image=mount(image,z,gb)
+    image=U.mount(image,z) if sonic else mount(image,z,gb)
     m=I.machine(image,obj)
     for i in (*range(len(names)),0):
         result=I.run(m,8+i)

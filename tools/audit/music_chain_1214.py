@@ -34,7 +34,7 @@ ReadyByte:
 Read:''')
 
 
-def store(image,spans,banks):
+def store(image,spans,banks,*,shared_tail=None):
     if len(banks) not in (1,2) or any(len(b)!=8192 for b in banks):
         raise ValueError('Expected complete banks')
     blob=b''.join(map(S.encode,banks))
@@ -53,6 +53,9 @@ def store(image,spans,banks):
     for i,(page,start,size) in enumerate(selected):
         dest=S.CHR+page*1024+start
         p,s,_=selected[(i+1)%len(selected)]
+        if shared_tail is not None and i+1==len(selected):
+            assert len(banks)==1 and shared_tail[0]==1
+            p,s=shared_tail[1][0]
         header=bytes((size&255,size>>8,p&255,(p>>8)|(s>>3)))
         data=header+blob[:size]
         blob=blob[size:]
@@ -63,7 +66,7 @@ def store(image,spans,banks):
         chunks.append((dest,data))
     for dest,data in chunks:
         image[dest:dest+len(data)]=data
-    return (len(banks),[selected[0][:2]]),selected
+    return (len(banks)+int(shared_tail is not None),[selected[0][:2]]),selected
 
 
 def test():
