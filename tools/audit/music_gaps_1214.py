@@ -5,6 +5,10 @@ from pathlib import Path
 import audit_celeste_tails_1214 as A
 
 OUT=Path('build/music-gaps-1214/proof.json')
+# Fixed archives, known transparent fetches, executables and mismatched records.
+EXCLUDE={21,43,433,511,512,636,679,687,729,733,300,686,
+         *range(111,114),*range(308,319),*range(421,425),
+         *range(476,494),*range(740,756)}
 
 def gaps(raw):
     owned={p for p,_ in json.loads(Path('docs/qa/silius-dispatch-1214.json').read_bytes())['stats']['directory']['JAY MCCRAY'][1]}
@@ -23,10 +27,17 @@ def gaps(raw):
     return result
 
 
-def controller(raw,row,spans):
+def controller(raw,row,spans,observed):
     text=A.Q.R.Open.controller(raw,row)
     init=['local seen={}']
     for i,(p,a,b) in enumerate(spans):
+        if p in EXCLUDE:continue
+        # Already observed edge tiles cannot be allocated. Skip them to avoid
+        # millions of repeated callbacks on blank sprite fetches.
+        mask=observed.get('i'+str(i),0)
+        while a<b and mask&(1<<(a//32)):a+=32
+        while a<b and mask&(1<<(b//32-1)):b-=32
+        if a>=b:continue
         init.append(f"""emu.addMemoryCallback(function(addr)
  local tile=(addr%1024)//32
  local k='i{i}'
@@ -52,7 +63,11 @@ def main():
     try:
         for name,row in roster.items():
             if name in result['rows']:continue
-            observed=A.native(script,A.B.ROM,raw,controller(raw,row,spans))['seen']
+            used={}
+            for previous in result['rows'].values():
+                for key,value in previous.items():used[key]=used.get(key,0)|value
+            observed=A.native(script,A.B.ROM,raw,controller(raw,row,spans,used))['seen'] or {}
+            result['scope']='Cumulative masks only. Known excluded pages and previously seen edge tiles skipped after first batch. No allocation.'
             for k,v in observed.items():
                 _,a,b=spans[int(k[1:])]
                 assert not v & ~((1<<(b//32))-(1<<(a//32)))
