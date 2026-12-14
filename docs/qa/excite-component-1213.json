@@ -1,0 +1,146 @@
+{
+  "passed": true,
+  "physical_PRG_bank": 57,
+  "host_only": false,
+  "recipe": "component(layout={'EB_CORE':(0xb180,768),'EB_SCORE':(0xb480,534)})",
+  "source_ROM_SHA256": "4eac85fdf79ffb931103d910d6f9ae3b0db0affd1df833d5e2511055a5698489",
+  "source_recipe_SHA256": "9318f10664236b5213aceef78483a8aef2919b16953aa7ff8ed8f157e74f3700",
+  "layout": {
+    "EB_CORE": {
+      "start": 45440,
+      "end": 46206,
+      "capacity": 768,
+      "bytes": 766,
+      "SHA256": "7c54214600d69ed6ec82ba92b74771e9a15342245ab43292c37c8ec1ab5826f6"
+    },
+    "EB_SCORE": {
+      "start": 46208,
+      "end": 46742,
+      "capacity": 534,
+      "bytes": 534,
+      "SHA256": "eccfb9f04f2c7893ff34d519e0d14403abeeac8e8cbbd858d6335a3ac91a7bb6"
+    }
+  },
+  "exports": {
+    "EbMusicInit": 46137,
+    "EbMusicCue": 46156,
+    "EbMusicTick": 46160
+  },
+  "active_byte": 28481,
+  "pending_byte": 28485,
+  "state_bytes": 23,
+  "qualification": {
+    "passed": true,
+    "paired_ticks": 48344,
+    "music": [
+      {
+        "mask": 1,
+        "ticks": 481,
+        "ordered_APU_intents": 444,
+        "ordered_SHA256": "2af2c995e16d1a503a83aa7d1e2d481ed5124aa41c8cb32d75eb07721a069ab0",
+        "peak_component_cycles": 1032
+      },
+      {
+        "mask": 2,
+        "ticks": 449,
+        "ordered_APU_intents": 471,
+        "ordered_SHA256": "3f1730eb096288f9388e35ba2828359f31ea5d52fbfc8109d197f0907cf661a3",
+        "peak_component_cycles": 1004
+      },
+      {
+        "mask": 4,
+        "ticks": 451,
+        "ordered_APU_intents": 390,
+        "ordered_SHA256": "eef9d93017a7b0ec60408af2f5bd58ff2ccddcaad7b6cd4ee9cfd3190646d48d",
+        "peak_component_cycles": 1074
+      },
+      {
+        "mask": 8,
+        "ticks": 449,
+        "ordered_APU_intents": 471,
+        "ordered_SHA256": "3f1730eb096288f9388e35ba2828359f31ea5d52fbfc8109d197f0907cf661a3",
+        "peak_component_cycles": 1018
+      },
+      {
+        "mask": 16,
+        "ticks": 449,
+        "ordered_APU_intents": 471,
+        "ordered_SHA256": "3f1730eb096288f9388e35ba2828359f31ea5d52fbfc8109d197f0907cf661a3",
+        "peak_component_cycles": 1025
+      },
+      {
+        "mask": 32,
+        "ticks": 225,
+        "ordered_APU_intents": 23,
+        "ordered_SHA256": "2729c18f13563b4c2cd3fa9c0bee9db47e7bbc8e6b41fe849384235c0e5975ff",
+        "peak_component_cycles": 793
+      },
+      {
+        "mask": 64,
+        "ticks": 11,
+        "ordered_APU_intents": 9,
+        "ordered_SHA256": "27a1c6ab75807ad122e56c2e2c3d953c0e1c881acc3ce693ae27709f4b464a56",
+        "peak_component_cycles": 800
+      },
+      {
+        "mask": 128,
+        "ticks": 61,
+        "ordered_APU_intents": 35,
+        "ordered_SHA256": "b126638ef9d82e31cf82b5fd3bd359937210bcf1b45f3187093fde00d8ffff5b",
+        "peak_component_cycles": 880
+      }
+    ],
+    "all64_mid_song_transitions": true,
+    "more_than256_acquisitions_cover_original_counter_wrap": true,
+    "complete_source_state_and_ordered_APU_intents_exact": true,
+    "original_source4017_host_owned": true,
+    "physical_public_AXYP_SP_and_foreground_pointer_restored": true,
+    "write_extent": {
+      "APU_buffer_half_open": [
+        29314,
+        29330
+      ],
+      "dirty_buffer_half_open": [
+        29354,
+        29370
+      ],
+      "observed_APU_offsets": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        10,
+        11,
+        12,
+        14,
+        15
+      ],
+      "observed_dirty_offsets": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        10,
+        11,
+        12,
+        14,
+        15
+      ],
+      "outside16B_buffer_writes_rejected_during_every_store": true,
+      "virtual_DAC_private": null,
+      "no_physical_APU_or_mixer_following_field_writes": true
+    },
+    "no_DPCM_or_DAC_output_in_admitted_music": true
+  },
+  "scope": "Exact proposed A57 CPU placement with all setters. No ROM write, mapper or native qualification."
+}

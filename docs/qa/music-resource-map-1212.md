@@ -1,5 +1,31 @@
 # Expanded MMC5 music resource reservations — December 12
 
+## December 13 Excitebike and shared stream change
+
+On 826a467f, bank 38 $CB65 is 2. The match length is the five-bit
+field plus two, or the next byte plus two when the field is zero.
+The change covers all 52 retained streams. The original 2 KiB history
+and flags stay intact. The CPU check decoded 492,660 bytes. See
+music-bias-1213.json for original offsets and replacement lengths.
+The 15 streams in file offsets [423260,472922) now start at 423260 and
+run consecutively in their old order. Follow the live pointer table at
+C38 $C0FC for current offsets. Other live roots stay fixed. Record 44
+uses optimal parsing to stay within its old span. Rebuild the Ice parent
+with install_excite_music_1213.inverse and the delivery journal.
+
+The old whole-bank hashes for 100, 101 and 115 no longer apply. The
+installer checks the complete Chip source payload ranges, entry, host,
+and relocated code against the original component instead. The Mesen
+comparison covered the first 50 menu entries for the opening preview
+only. It checked register sequence, ticks and menu pixels.
+
+Bank 47 $DFD1..<$E000 handles the shared dispatch for DK Jr, the Ice
+Climbers and Excitebike. Bank 57 holds the Excitebike host at $B0A8,
+core at $B180..<$B47E and score at $B480..<$B696. Preserve the Rygar
+auxiliary data starting at $B74C. Row 51 uses raw 37. Two short cues
+lead into longer looping selections. This release still uses the
+six-bit text menu. The separate packed metadata proof predates row 51.
+
 ## December 13 Ice Climber and Music Test
 
 The Ice build on parent 91c643aa uses Popo and Nana rows 49 and 50.
