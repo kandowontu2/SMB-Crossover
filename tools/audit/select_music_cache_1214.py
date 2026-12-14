@@ -102,13 +102,15 @@ Hit:
 """
 def route(src,extra):
     assert len(extra)==9
+    return typed_route(src,extra,BROWSER,GAME)
+def typed_route(src,extra,browser,game):
     text=I.plan(src,extra)
     before,tail=text.split(' lda $73c9\n cmp #67')
     _,tail=tail.split(' lda $73c9\n cmp #10')
-    text=before+' lda $73c9'+BROWSER+' cmp #10'+tail
+    text=before+' lda $73c9'+browser+' cmp #10'+tail
     before,tail=text.split('\nGame:\n pha')
     _,tail=tail.split('\nGameLoad:')
-    text=before+'\nGame:\n pha\n txa\n pha'+GAME+'GameLoad:'+tail
+    text=before+'\nGame:\n pha\n txa\n pha'+game+'GameLoad:'+tail
     text=text.replace('Confirm:\n pla','Confirm:\n pla\n tax\n pla')
     text=text.replace(' lda $00\n pha\n lda $01\n pha\n lda $02\n pha\n lda $03\n pha',''' ldx #3
 SaveZ:
