@@ -134,3 +134,28 @@ and FF echo optimizations only. Eight candidate openings and three installed
 Downloads openings passed. Public download bytes match exactly. Native
 heavy-character lag is unchanged. Renderer and Prince reader remain private.
 Authoritative delivery evidence is docs/qa/global-lag-first-1214.json.
+
+Baseline collection continues on82ae8f9f. profile_global_lag_1214.py keeps
+the prior33rows under previous_builds keyed by full ROM hash. Eight more
+identities now measured: RogueDawn,Lance,ZeldaIILink,Grant,Sypha,Alucard,
+GetsuFuma,GBPit. Total41unique identities. Character/ability sweep remains
+incomplete. Three agents now target larger movement/collision and drawing
+costs in Prince/FF/Arthur; small delivered savings did not fix their lag.
+
+Baseline now49identities. New batch Karnov/Scrooge/Darkwing/Roll/QuickMan/
+Shinobi/Thomas/Sophia completed on82ae. Karnov idle1585472/48 (~33031/update),
+QuickMan1475523/48 (~30740/update) are additional heavy idle cases.
+FF larger targets under audit: accepted-key forwarding (~715/update proposal)
+and side-query transport that eventually invokes nativeBlockBufferColli_Side.
+No admission or authentication checks may be removed without equivalence.
+
+Baseline now57identities after MetalStorm/MetaKnight/Chip/Dale/DocLouis/
+MikeTyson/Jay/Steve. Current Arthur admission probe:800B866calls per64Main,
+Y00/01/09/0A/0C/0D/1D/22 each64,Y02=32,Y0E=256. CookieC7B9 reached960times
+including other ingress. Source evidence/row in dispatch.json arthur_admission_probe.
+Agent render is evaluating repeatedY0E forwarding first. No candidate yet.
+
+Baseline now65identities after SMB3Luigi/Toad/Peach,Raphael/Michelangelo/
+Donatello,Popo/Nana. FF accepted-route18-edit candidate4421241e is built
+and inverse-checked, with four-class and foreign-control Main/NMI source
+comparisons running. It is not installed or native-qualified yet.

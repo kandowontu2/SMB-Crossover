@@ -28,7 +28,11 @@ def run(names):
                 OUT.mkdir(exist_ok=True)
                 path=OUT/'dispatch.json'
                 current=json.loads(path.read_bytes()) if path.exists() else dict(image=receipt['image'],rows={})
-                assert current['image']==receipt['image']
+                if current['image']!=receipt['image']:
+                    prior=current.setdefault('previous_builds',{})
+                    prior[current['image']]=current.pop('rows')
+                    current['image']=receipt['image']
+                    current['rows']={}
                 current['rows'][name]=result
                 path.write_text(json.dumps(current))
     finally:
