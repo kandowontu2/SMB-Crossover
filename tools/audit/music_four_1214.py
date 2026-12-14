@@ -12,7 +12,7 @@ OUT=S.ROOT/'build/music-four-1214'
 NAMES=('GETSU FUMA','SHINOBI','JAY MCCRAY','STEVE HERMANN')
 
 
-def mount(image,z):
+def mount(image,z,gb=False):
     src=f"""
 .segment "GATE"
  cpx #9
@@ -55,6 +55,14 @@ Old:
 End:
  rts
 """
+    if gb:
+        src=src.replace('Solo:\n txa\n adc #$56',f'''Solo:
+ cpx #12
+ bcc OtherSolo
+ jmp {z['GbEntry']}
+OtherSolo:
+ txa
+ adc #$57''').replace('Old:\n lda #$a6\n jmp $9a06',f"Old:\n jmp {z['GbOld']}")
     images=S.M.assemble(src,{'GATE':(0xa140,58),'MIKE':(0xc4d3,16)})['images']
     data=bytearray(image)
     for bank,pc,old,new in [(50,0xc13b,b'\x08',b'\x0b'),
@@ -64,10 +72,45 @@ End:
         pos=S.M.off(bank,pc)
         assert image[pos:pos+len(old)]==old
         data[pos:pos+len(new)]=new
+    if gb:
+        for bank,addr,old,new in ((102,0xbee8,2,1),(50,0xc13b,8,12),(50,0xc153,0xb7,6)):
+            pos=S.M.off(bank,addr)
+            assert image[pos]==old
+            data[pos]=new
     return bytes(data)
 
 
-def build(raw):
+def gb_route(src):
+    # Both rejected alternate checks can reach the shared confirmation tail.
+    src=src.replace('bne Miss16_64','bne Confirm').replace('Miss16_64:\n jmp Confirm','')
+    src=src.replace('bne Miss6_1','bne Confirm').replace('Miss6_1:\n jmp Confirm','')
+    return Chain.linked(src)+"""
+.segment "HOOK"
+GbEntry:
+ ldx #1
+ cpx $5fe0
+ bne GbOld
+ cpx $0771
+ bne GbOld
+ lda $7307
+ cmp #8
+ bne GbRun
+ lda $73ca
+ bne GbOld
+GbRun:
+ lda #4
+ sta $5116
+ lda $dff0
+ cmp #$65
+ bne GbOld
+ jmp Arthur
+GbOld:
+ lda #$a6
+ jmp $9a06
+"""
+
+
+def build(raw,gb=False):
     OUT.mkdir(exist_ok=True)
     assert S.H(raw)==Jay.receipt('silius-package')['parent']
     with patch.object(G,'OUT',OUT):
@@ -78,6 +121,14 @@ def build(raw):
     pages=list(map(tuple,Jay.receipt('silius-package')['pages']))
     pages.extend(tuple(x) for x in Jay.receipt('music-small-probe')['accepted'] if tuple(x) not in pages)
     pages.extend((p,0) for p in Art.FREED+Mega.FREED)
+    names=NAMES
+    if gb:
+        import parodius_music_repack_1214 as Para
+        art,info=Para.build(art)
+        image=bytearray(art)
+        names=NAMES+('GB PIT',)
+        pages.extend((p,0) for p in info['freed_pages'])
+        pages.extend((row['page'],row['patterns']*32) for row in special['groups'])
     assert len({p for p,_ in pages})==len(pages)
     spans=[(p,s,1024) for p,s in sorted(pages,key=lambda pair:pair[1])]
     scores={name:Host.component(name)[0] for name in Host.TRACKS}
@@ -86,14 +137,17 @@ def build(raw):
     assert list(map(S.H,scores[NAMES[2]]))==ev['hashes']
     dirs={}
     report={}
-    for name in NAMES:
+    if gb:
+        import gbpit_music_1214 as Pit
+        scores['GB PIT']=[Pit.component()[0]]
+    for name in names:
         dirs[name],parts=Chain.store(image,spans,scores[name])
         del spans[:len(parts)]
         p,start,length=parts[-1]
         rest=(start+length+4+31)//32*32
         if rest<1024:spans.insert(0,(p,rest,1024))
         report[name]=dict(parts=parts)
-    obj=A.routes(dirs,transform=Chain.linked)
+    obj=A.routes(dirs,transform=gb_route if gb else Chain.linked)
     with patch.object(I,'PIN',S.H(image)):
         image,z=G.R.L.build(bytes(image),obj)
     rows,extra=A.P.proposed(base)
@@ -101,13 +155,13 @@ def build(raw):
     assert tuple(map(A.P.label,active[-4:]))==NAMES
     image=bytes(A.P.M.apply(image,A.P.M.make(image,active)['records']))
     assert list(A.P.M.read_rows(image))==active
-    image=mount(image,z)
+    image=mount(image,z,gb)
     m=I.machine(image,obj)
-    for i in (0,1,2,3,0):
+    for i in (*range(len(names)),0):
         result=I.run(m,8+i)
-        banks=scores[NAMES[i]]
+        banks=scores[names[i]]
         assert result['banks'][5:5+len(banks)]==list(map(S.H,banks))
-        report[NAMES[i]]['cycles']=result['cycles']
+        report[names[i]]['cycles']=result['cycles']
     return image,dict(parent=S.H(raw),image=S.H(image),tracks=report,remaining=spans,
         scope='Combined cold load test. Native playback and repacked graphics pending.')
 

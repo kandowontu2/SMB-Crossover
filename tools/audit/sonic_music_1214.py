@@ -147,9 +147,10 @@ def extend(track,end):
     return sorted((t,n)for t,n in events if t<end)
 
 
-def arrange(raw,song,*,voices=(2,4,1,0),quantum=3,max_rows=None):
+def arrange(raw,song,*,voices=(2,4,1,0),quantum=3,max_rows=None,source_timing=False):
     meta,_=header(raw,song)
-    selected=[decode(raw,meta,meta['channels'][i])for i in voices]
+    selected=[decode(raw,meta,meta['channels'][i])if i is not None else
+              dict(events=[],loop=None,ticks=0,commands={},tempos=[])for i in voices]
     loops=[r['loop']for r in selected if r['loop']]
     loop_start=ceil(max((x[0]for x in loops),default=0)/(64*quantum))*64
     period=lcm(*(b-a for a,b in loops),quantum) if loops else 0
@@ -169,7 +170,8 @@ def arrange(raw,song,*,voices=(2,4,1,0),quantum=3,max_rows=None):
     tempo=meta['tempo'];changes=dict(tempos);acc=0;last_frames=None
     # Error-diffused row durations preserve the initial source overflow tempo
     # to one frame; note positions use the documented three-tick quantization.
-    for row in range(rows):
+    fractional=source_timing and not tempos
+    for row in range(rows)if not fractional else ():
         for t,v in tempos:
             if row*quantum<=t<(row+1)*quantum:tempo=v
         acc+=quantum*256/(256-tempo)
@@ -177,7 +179,7 @@ def arrange(raw,song,*,voices=(2,4,1,0),quantum=3,max_rows=None):
         if frames!=last_frames:
             ev=event_rows.setdefault((row,0),[row%64,0,90,0,0])
             ev[3:]=[15,frames];last_frames=frames
-    initial=event_rows[0,0][4]if event_rows[0,0][3]==15 else 3
+    initial=quantum if fractional else event_rows[0,0][4]if event_rows[0,0][3]==15 else 3
     if loops or truncated:
         at=rows-1
         # Preserve a final-row tempo effect by using another channel's slot.
@@ -192,20 +194,21 @@ def arrange(raw,song,*,voices=(2,4,1,0),quantum=3,max_rows=None):
         PulseDuty=128,PulseMod=0,WaveLength=0)
     receipt=dict(id=song,name=meta['name'],rom=meta['rom'],bank=meta['bank'],
         source_tempo=meta['tempo'],quantum=quantum,voices=list(voices),rows=rows,
+        frame_skip=meta['tempo']if fractional else 0,
         loop_start=loop_start,period_ticks=period,truncated=truncated,
         channels=[dict(ticks=t['ticks'],loop=t['loop'],events=len(t['events']),
                        commands=t['commands'])for t in selected])
     return score,receipt
 
 
-def scores(which='sonic',raw=None,*,voices=(2,4,1,0),max_rows=None):
+def scores(which='sonic',raw=None,*,voices=(2,4,1,0),max_rows=None,source_timing=False):
     raw=source()if raw is None else raw
     assert sha256(raw).hexdigest()==SOURCE_SHA
     cues=SONIC_CUES if which=='sonic'else SUPER_CUES if which=='super'else None
     assert cues
     tracks=[];ids=[];receipts=[]
     for song in dict.fromkeys(cues):
-        track,receipt=arrange(raw,song,voices=voices,max_rows=max_rows)
+        track,receipt=arrange(raw,song,voices=voices,max_rows=max_rows,source_timing=source_timing)
         tracks.append(track);ids.append(song);receipts.append(receipt)
     return dict(tracks=tracks,cues=[ids.index(cue)for cue in cues]),receipts
 
