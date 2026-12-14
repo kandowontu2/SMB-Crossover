@@ -96,7 +96,7 @@ Skip:
  rts
 Index: .byte 0
 """
-def assemble(pages=PAGES):
+def assemble(pages=PAGES,extend=None):
     parts=[bytes(n)for n in PARTS]
     old=program(parts,True)
     assert old.count(RESTORE)==1
@@ -132,6 +132,7 @@ OtherOwner:''')
     src+='LegacyRoute:'+legacy.replace('jsr Decode','jsr OldDecode')
     src+='\nOldDecode:'+decode_text+'\n'
     src+='Decode:'+decode_text.replace('$d9e1','Fetch').replace('Next','ExtNext').replace('Match','ExtMatch').replace('Lit','ExtLit').replace('Advance','ExtAdvance').replace('Short','ExtShort').replace('Copy','ExtCopy')
+    if extend:src=extend(src)
     return M.assemble(src,{'HOOK':(START,END-START),'EXT':(0xdc00,512)})
 
 def candidate(raw,banks,pages=PAGES):

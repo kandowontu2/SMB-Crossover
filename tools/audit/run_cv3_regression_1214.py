@@ -41,7 +41,7 @@ emu.addMemoryCallback(guarded(sample),emu.callbackType.write,0x5000,0x5015)
         text=G.one(text,'  results[#results].events=events','  results[#results].first=first;results[#results].last=last\n  results[#results].events=events')
         text=G.one(text,'wait(130)','wait(95)')
         text=G.one(text,'ticks>=130','ticks>=95')
-    if len(names)==66:
+    if len(names)>=66:
         # The first Contra Force selection swaps WRAM banks under forced blank.
         text=G.one(text,"active=true;press('a');wait(95)","sunny=name=='SUNNY';armed=sunny;press('a');for w=1,200 do if r('SoundTestPlaying')==1 and r('SoundTestCommand')==0 then break end;wait(0)end;wait(45);active=true;wait(sunny and 500 or 110);if sunny then assert(events==1500,'Sunny sequence')end")
         text=G.one(text,'frame<16000','frame<26000')
