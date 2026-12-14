@@ -1,0 +1,40 @@
+{
+  "passed": true,
+  "source_ROM": "C:/NES/Shinobi (USA) (Unl).nes",
+  "source_ROM_SHA256": "24e1e425b84776ab2116b4dd1a85545f78e9a507caa8367a490cc77adab46874",
+  "source_recipe": "tools/audit/shinobi_music_component_1214.py",
+  "source_recipe_SHA256": "bd352baf098516b42690adc217d4893ec791350d209aebf1f2cd1ecb80efd7db",
+  "census_recipe": "tools/audit/shinobi_music_1214.py",
+  "census_recipe_SHA256": "7f67ae466a3e3e840e12b263e4ae72e500ffb8b49ecc15c756faf45c50a24354",
+  "receipt": "build/shinobi-music-1214/proof.json",
+  "receipt_SHA256": "d522af871d79c5935380c5e4cd465a477496340ab4cbf6f0eabf336b085eee57",
+  "API": "component(layout=None, fields=None) returns an in-memory assembled image. ShMusic A=1..10 clears private state and starts the original cue; A=0 runs one original tick. Entire ZP and caller AXYP/SP are preserved. Literal APU stores are default. Optional write_callback receives A=value, Y=register offset and must preserve A/X/SP; flags/Y may change.",
+  "default_layout": {
+    "image_CPU_start": 49152,
+    "image_bytes": 5674,
+    "image_SHA256": "81661f6981b2dcb278caac9a961293fcb06401271005306fe790762052e26ee3",
+    "private_CPU_half_open": [56832, 57045],
+    "private_bytes": 213,
+    "live_music_mask": 56837
+  },
+  "qualification": {
+    "literal_APU_paired_frames": 60376,
+    "callback_paired_frames": 60376,
+    "callback_fixture_address": 32256,
+    "callback_image_bytes": 5848,
+    "callback_image_SHA256": "342fcdd786d544bddcd59517540f3ebb1aa5b0f61b43955c73d6e7eac1d3c4eb",
+    "all_projected_source_state_bytes_exact": true,
+    "ordered_APU_stores_exact": true,
+    "caller_AXYP_SP_and_all_ZP_exact": true,
+    "uses_DMC": false,
+    "peak_literal_port_cycles": 10968,
+    "peak_callback_fixture_cycles": 11484,
+    "cue_frames": [2722, 3298, 1594, 2626, 5128, 226, 274, 11254, 454, 32800],
+    "source_loop_intro_and_period_frames": [[386, 2304], [1730, 1536], [26, 1536], [290, 2304], [1736, 3360], null, null, [470, 10752], [38, 384], null],
+    "source_ended_at": {"6": 194, "7": 242},
+    "cue10_scope": "Finite 32800-frame port comparison; no complete-loop claim."
+  },
+  "scope": "Original ten-music-cue CPU-only port. The original nonnegative-volume BPL at A112 is factored as a jump in this valid music profile. Self-modifying translated reads stay private in the WRAM image. No current host mapping, IRQ/NMI, live SFX mixing, native playback, installed ROM or delivery qualification.",
+  "native_integration_qualified": false,
+  "installed": false
+}
