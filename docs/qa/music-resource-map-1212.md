@@ -302,3 +302,22 @@ PRG50 adds owner 32 at $C14F. PRG102 $BE56 through $BE5F handles keepalive.
 The five area choices use cues 2, 4, 3, 5 and 13. Event cues are adapted.
 The delivery receipt covers the installed 1-1 opening, candidate room openings,
 Music Test and comparison against the previous 67 rows.
+
+### Loader options for the next soundtrack
+
+The installed Arthur nightly still uses the 459-byte extension. The shared
+decoder in shared_decode_music_1214.py takes 394 bytes with the original
+page table. The more flexible scatter_music_1214.py version takes 400 bytes
+and accepts any 32-byte aligned start in a 1 KiB page. That leaves 112 bytes
+for more descriptors and dispatch code. Each additional page costs two bytes.
+
+Reassemble and install both HOOK and EXT together. Internal jump targets move.
+The split reader patches four JSR operands in WRAM4 on each split cold load.
+Every non-Sunny cold load must reload the extension before dispatch.
+Keep the Sunny restore path separate.
+
+The CPU tests in shared-decode-1214.json and scatter-1214.json compare ten
+transitions against the installed loader. They cover all eight cache tags.
+The synthetic boundary test does not grant ownership of any graphics page.
+Check live tile references, including transparent tiles, before assigning
+storage. Run the emulator tests on the resulting combined build.
