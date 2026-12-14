@@ -45,7 +45,7 @@ Skip43:'''+tail
     s=s.replace(' cmp #0\n bne More',' tax\n bne More')
     s=s.replace('RestoreSunny:\n lda #0','RestoreSunny:')
     # Keep the WRAM switch itself in bank 14. Bank 50 supplies validated tag and bank.
-    return s+'''
+    s=s+'''
 GbEntry:
  jsr $dd93
  beq GbOld
@@ -60,10 +60,14 @@ GbOld:
  lda #$a6
  jmp $9a06
 '''
+    if start==13:
+        s=s.replace('Bypass:\n jmp Confirm','').replace('Bypass','Confirm')
+        s=s.replace(' bne GbOld\n lda #$ee',' bne GbOld\n cmp #$65\n beq $a580\n lda #$ee')
+    return s
 
 
-def mount(image,z):
-    data=bytearray(F.mount(image,z,True))
+def mount(image,z,full=False):
+    data=bytearray(F.mount(image,z,True,full))
     # Raw 43 was explicitly sent to the SMB fallback before the guest table.
     at=S.M.off(63,0xb574)
     assert data[at:at+4]==bytes.fromhex('c92bf0ed')
@@ -103,6 +107,37 @@ Reject:
  lda #0
  rts
 """
+    if full:
+        at=S.M.off(50,0xc4b4)
+        assert data[at:at+3]==bytes.fromhex('4c37c1')
+        data[at]=0x20
+        at=S.M.off(50,0xc13b)
+        ids=data[at+12:at+26]+bytes([26])
+        assert len(ids)==15 and ids[-3:]==bytes([6,43,26])
+        data[at:at+26]=bytes.fromhex('0e dd 45 c1 f0 ee ca 10 f8 60')+ids+b'\xea'
+        assert data[S.M.off(14,0xa580):S.M.off(14,0xa58d)]==bytes.fromhex('a9ee8d1751a9068d16514c00df')
+        src=src.split('Ready:')[0].replace('lda $0771\n cmp #1','ldy $0771\n dey')+'''Ready:
+ ldy #6
+ lda #$65
+ cpx #14
+ beq Hedgehog
+ bcs Return
+ dey
+ ldx $5fe0
+ dex
+ bne Reject
+ lda #$68
+ bne Return
+Hedgehog:
+ lda $5ffe
+ adc #$62
+Return:
+ ldx #4
+ rts
+Reject:
+ lda #0
+ rts
+'''
     at=S.M.off(50,0xdd93)
     assert data[at:at+50]==b'\xea'*50
     code=S.M.assemble(src,{'ALT':(0xdd93,50)})['images']['ALT']

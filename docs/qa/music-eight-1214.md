@@ -1,0 +1,47 @@
+# December 14 MMC5 music import
+
+The eight remaining roster entries have 14 Music Test choices apiece. Some
+events reuse themes. The menu has 75 rows because some characters share a
+playlist and Game Boy Pit already had a row.
+
+| Row | Character | Music source | Adaptation |
+|---|---|---|---|
+| 42 | Game Boy Pit | Kid Icarus: Of Myths and Monsters | Handheld score converted for NES playback |
+| 69 | Getsu Fuma | Getsu Fūma Den | Original driver and score with new area and event assignments |
+| 70 | Shinobi | Shinobi, US unlicensed NES version | Five area cues and shorter event cues |
+| 71 | Jay McCray | Journey to Silius | Original score with a remapped sample kit |
+| 72 | Steve Hermann | Shatterhand | Five area cues and adapted event assignments |
+| 73 | Mr. Gimmick | Mr. Gimmick, European NES version | Eight source themes, region conversion and adapted percussion. Time Low speeds up the current area. |
+| 74 | Sonic | Sonic the Hedgehog 3 | Four NES voices, Act 1 arrangements |
+| 75 | Super Sonic | Sonic the Hedgehog 3 | Four NES voices, Act 2 arrangements with shared event music |
+
+## Verification
+
+The [combined receipt](music-eight-1214.json) covers the reconstructed banks,
+112 menu selections, the eight 1-1 openings and eight comparison characters.
+Menu tests check the selected song, audio writes, stable sampled pixels and
+the Stop command. The checks do not assess every transition by ear or cover
+full playthroughs. Some scene choices are provisional.
+
+Mr. Gimmick needs an interrupt guard when a score cache miss lasts beyond a
+frame. The largest measured interval in the menu was 55,896 CPU cycles. One
+overworld test also saw a missed tick and a HUD interrupt. These counts are
+in the receipt. A separate percussion keepalive experiment halved the tick
+rate and broke Stop. It was discarded. Rebuilding restored the tested SHA-256.
+The sample player fetched data in the opening, but sample tails still need
+listening checks.
+
+The [graphics comparison](music-art-check-1214.json) samples six frames during
+attacks and movement. The Mega Man repack retains the first 13 projectile
+patterns on each body page. Roll showed timing differences with the new
+program. Using the old program with the new graphics reproduced her original
+six-frame hash. This is a limited comparison, not a full graphics audit.
+
+## Reproduction
+
+Use the bounded runner with output directory `build/music-eight-1214` and
+`python -B tools/audit/music_eight_1214.py build menu play` on the 6074f145
+parent. Keep the root emulator queue exclusive. The installer requires the
+matching receipts and rejects automatic sidecar patches. The inverse function
+in `tools/audit/install_music_eight_1214.py` reconstructs the parent in memory
+from the installed image, the delivery journal and existing graphics assets.
