@@ -6,7 +6,7 @@ from component_music_switch_1214 import RESTORE,D,SOURCE,originals
 TAGS=(0x53,0x43,0x4d,0x31,0x32,0x33)
 START=0xa2ec
 END=0xa580
-def program(parts):
+def program(parts,source_only=False):
     starts=[sum(map(len,parts[:i]))for i in (1,2,3)]
     # Rows 10-12 use raw 5 and variants 1-3. The browser is zero based.
     front=M.HOOK.split('Tags:')[0].replace(' lda $73c9',''' lda $73c9
@@ -103,6 +103,7 @@ Loaded:
  rts
 """
     text='FirstRow=61\nPastRow=65\n'+front+tables+route+'Decode:'+SOURCE.split('Decode:')[1]+RESTORE
+    if source_only:return text
     return M.assemble(text,{'HOOK':(START,END-START)})
 
 def compose(raw):
