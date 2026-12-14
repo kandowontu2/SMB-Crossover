@@ -1,0 +1,398 @@
+{
+  "source_ROM_SHA256": "ba5337367a2140c72ae40826ff4fb9b86a38798ed129edc9bd519aec8818abfa",
+  "source_recipe_SHA256": "88724607c006c349a38fcf3804fc86d3422d3236aac3d25e00a8a552af025975",
+  "layout": {
+    "CF_DATA": {
+      "start": 40960,
+      "bytes": 10249,
+      "SHA256": "edfce23e2e3c60bf767e79d21b45a1fb4b60fe5815d99c3962e6a66c290b894d"
+    },
+    "CF_CORE": {
+      "start": 51216,
+      "bytes": 4362,
+      "SHA256": "adb17e408cec413be9a7782916c6e55736853bb06525465b90be3f19fc73bda5"
+    },
+    "CF_DPCM": {
+      "start": 56064,
+      "bytes": 832,
+      "SHA256": "56d590ff6bea759b6732d03d973a7d713e232b158b2484825c4234997c5a9f21"
+    }
+  },
+  "exports": {
+    "CfMusicInit": 55422,
+    "CfMusicCue": 55467,
+    "CfMusicTick": 55507,
+    "CfMusicStop": 55534
+  },
+  "state_bytes": 257,
+  "private_bytes": 261,
+  "source_data_chunks": [
+    [
+      32792,
+      32854,
+      40984
+    ],
+    [
+      32870,
+      32884,
+      41062
+    ],
+    [
+      33353,
+      33362,
+      41289
+    ],
+    [
+      33629,
+      33854,
+      41309
+    ],
+    [
+      34137,
+      34149,
+      41561
+    ],
+    [
+      34195,
+      34285,
+      41619
+    ],
+    [
+      35224,
+      35300,
+      41880
+    ],
+    [
+      36775,
+      42533,
+      42151
+    ],
+    [
+      42988,
+      43535,
+      48108
+    ],
+    [
+      43588,
+      43594,
+      48708
+    ],
+    [
+      45544,
+      45631,
+      48872
+    ],
+    [
+      46036,
+      46038,
+      49108
+    ],
+    [
+      46080,
+      47571,
+      49152
+    ],
+    [
+      49153,
+      49185,
+      50689
+    ],
+    [
+      52992,
+      53020,
+      50944
+    ],
+    [
+      53068,
+      53108,
+      51020
+    ],
+    [
+      53149,
+      53218,
+      51101
+    ],
+    [
+      65021,
+      65033,
+      51197
+    ]
+  ],
+  "host_reserved": [
+    57088,
+    57344
+  ],
+  "scope": "Original source component only. No host, mapper, IRQ, DMC waveform, ROM or native qualification.",
+  "packed_bank_bytes_without_samples": [
+    5583,
+    4828
+  ],
+  "packed_bank_bytes_with_samples": [
+    5583,
+    5272
+  ],
+  "DPCM": {
+    "source_ranges": [
+      [
+        49216,
+        49233
+      ],
+      [
+        49536,
+        49777
+      ],
+      [
+        49856,
+        49889
+      ],
+      [
+        49984,
+        50209
+      ],
+      [
+        50304,
+        50321
+      ],
+      [
+        50432,
+        50497
+      ]
+    ],
+    "relocation": {
+      "49216": 56064,
+      "49536": 56128,
+      "49856": 56384,
+      "49984": 56448,
+      "50304": 56704,
+      "50432": 56768
+    },
+    "reserved": [
+      56064,
+      56896
+    ],
+    "required_bytes": 598,
+    "source4012_intents_unchanged": true,
+    "host_must_translate4012": true
+  },
+  "qualification": {
+    "passed": true,
+    "paired_ticks": 40500,
+    "music": [
+      {
+        "request": 116,
+        "name": "stage1-ground",
+        "frames": 3783,
+        "source_state_repeat": [
+          1597,
+          2186
+        ],
+        "ended_at": null,
+        "ordered_APU_intents": 11893,
+        "ordered_SHA256": "7c9c81eb193dc302d9fcf042bfc6a87f5069097fa5d63b1aa91a7704329c068c",
+        "peak_component_cycles": 15676
+      },
+      {
+        "request": 124,
+        "name": "stage2-water",
+        "frames": 5365,
+        "source_state_repeat": [
+          2677,
+          2688
+        ],
+        "ended_at": null,
+        "ordered_APU_intents": 13712,
+        "ordered_SHA256": "42fcc66610b595c3ef660e8162f4975e8ce42b94d8ee29baef05e70741a64b67",
+        "peak_component_cycles": 15555
+      },
+      {
+        "request": 128,
+        "name": "stage3-underground",
+        "frames": 3025,
+        "source_state_repeat": [
+          1009,
+          2016
+        ],
+        "ended_at": null,
+        "ordered_APU_intents": 8842,
+        "ordered_SHA256": "a38cf42fa6ac5eb85904be3e067c980251ab5e5a4d672c551f87cd45a5d58dc7",
+        "peak_component_cycles": 15959
+      },
+      {
+        "request": 132,
+        "name": "stage4-castle",
+        "frames": 3073,
+        "source_state_repeat": [
+          1153,
+          1920
+        ],
+        "ended_at": null,
+        "ordered_APU_intents": 9638,
+        "ordered_SHA256": "609fba4f6d14ede246f725fe54f3a840259c1debb5083caf71694d9e1ec504e1",
+        "peak_component_cycles": 16319
+      },
+      {
+        "request": 136,
+        "name": "stage5-sky",
+        "frames": 3607,
+        "source_state_repeat": [
+          1471,
+          2136
+        ],
+        "ended_at": null,
+        "ordered_APU_intents": 12764,
+        "ordered_SHA256": "4b9b34f924dffb77cf13b50caf4ed89fa14c3a9d68a1cbf68f47e975d1ec1f7a",
+        "peak_component_cycles": 17526
+      },
+      {
+        "request": 144,
+        "name": "boss-hurry",
+        "frames": 1686,
+        "source_state_repeat": [
+          806,
+          880
+        ],
+        "ended_at": null,
+        "ordered_APU_intents": 5836,
+        "ordered_SHA256": "9ea649c45b54737e98a77e043d8d461da70555ed3fc59996506d16e054d7bd2b",
+        "peak_component_cycles": 15941
+      },
+      {
+        "request": 112,
+        "name": "player-select-star",
+        "frames": 1324,
+        "source_state_repeat": [
+          64,
+          1260
+        ],
+        "ended_at": null,
+        "ordered_APU_intents": 3756,
+        "ordered_SHA256": "ea6e0492baf6f1e467cb089c320c8cacf66d601cfc7596848f4b00d1797b2306",
+        "peak_component_cycles": 14998
+      },
+      {
+        "request": 103,
+        "name": "pause",
+        "frames": 2237,
+        "source_state_repeat": [
+          977,
+          1260
+        ],
+        "ended_at": null,
+        "ordered_APU_intents": 6378,
+        "ordered_SHA256": "0118015876d9eb4d557afe1dfdb99303fc26f81558df10e04b16af9cd098545c",
+        "peak_component_cycles": 15003
+      },
+      {
+        "request": 156,
+        "name": "stage-clear",
+        "frames": 219,
+        "source_state_repeat": null,
+        "ended_at": 219,
+        "ordered_APU_intents": 551,
+        "ordered_SHA256": "0ff3da4635b6d318fb826592ca995d192a4f014d857ea9081cdd9b8742e8d6f7",
+        "peak_component_cycles": 11408
+      },
+      {
+        "request": 164,
+        "name": "game-over",
+        "frames": 8192,
+        "source_state_repeat": null,
+        "ended_at": null,
+        "ordered_APU_intents": 383,
+        "ordered_SHA256": "e1a3eed3c4ffa70c6ef10250e00db27d3fe9e873716cdbc6af9d91099011df95",
+        "peak_component_cycles": 5020
+      },
+      {
+        "request": 160,
+        "name": "dialog",
+        "frames": 2228,
+        "source_state_repeat": [
+          436,
+          1792
+        ],
+        "ended_at": null,
+        "ordered_APU_intents": 5416,
+        "ordered_SHA256": "3ced0e37013b2d6ae6853bf2de88a1653d73d62b9e4fddd880c4023091509261",
+        "peak_component_cycles": 17594
+      },
+      {
+        "request": 93,
+        "name": "death",
+        "frames": 97,
+        "source_state_repeat": null,
+        "ended_at": 97,
+        "ordered_APU_intents": 140,
+        "ordered_SHA256": "fa6185c2683d7fce84078cf953839e254592863e9fc76089580368026f76db4c",
+        "peak_component_cycles": 2595
+      }
+    ],
+    "directed_transitions": 144,
+    "source_state_bytes": 257,
+    "source_state_and_ordered_APU_intents_exact": true,
+    "physical_AXYP_SP_and_foreground_ZP_preserved": true,
+    "strict_owned_write_extent": true,
+    "source_DPCM_ranges": [
+      [
+        49216,
+        49233
+      ],
+      [
+        49536,
+        49777
+      ],
+      [
+        49856,
+        49889
+      ],
+      [
+        49984,
+        50209
+      ],
+      [
+        50304,
+        50321
+      ],
+      [
+        50432,
+        50497
+      ]
+    ],
+    "source_DPCM_bytes": 598,
+    "descriptors": [
+      [
+        1,
+        1
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        6,
+        15
+      ],
+      [
+        11,
+        2
+      ],
+      [
+        13,
+        14
+      ],
+      [
+        15,
+        6
+      ],
+      [
+        18,
+        1
+      ],
+      [
+        20,
+        4
+      ]
+    ],
+    "paired_original_stop_checks": 12,
+    "callback_contract": "Typed flag/AXY-preserving A/Y register writer only. Original4012 remains unchanged; actual host must translate4012 through DPCM_relocation. Actual mixer/DMC hardware not qualified."
+  }
+}

@@ -258,3 +258,9 @@ defer parsing until the next frame. Do not reset the player twice on entry.
 Private RAM spans $6F3D..<$7054. The 52,032 paired ticks cover three
 loops and transitions. Mesen checks cover room openings, not full levels.
 Alternate room indexes 1 and 2 kept X=40 under both builds.
+
+## December 14 Contra Force
+
+Rows 62–65 share five distinct area requests and adapted events. Physical CHR pages 308–318 now hold the compressed music after the Zelda II pose repack. Keep pages 319–320 for the poses. A14 $A2EC through $A77A contains the reader and hooks called from bank 66. Preserve the routing edits in banks 50, 70, 99 and 102, including $BE56 through $BE5F in 102. E110 $F940 through $FC7F holds DPCM samples. Do not overlay the earlier private Ryu trial.
+
+The $DFF0 cache tag switches between $43 for Contra Force and $53 for Sunny. Switching families reloads WRAM with rendering off. The Sunny source archive stays intact. Mesen matched 1,500 audio writes after the first nonzero pitch write on both repeat and restore. See cf-switch-1214.json and cf-delivery-1214.json. Tests covered room openings, not entire levels.

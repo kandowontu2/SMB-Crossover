@@ -1,5 +1,6 @@
 {
   "music_1213": {
+    "cf": "Rows 62-65. install_cf_music_1214.inverse with cf-delivery-1214.json undo returns ae7eca3d. Five area tracks for Burns, Smith, Iron and Beans.",
     "karnov": "Row 61. install_karnov_music_1213.inverse with karnov-delivery-1213.json undo returns e958fa4d. Three loops, repeated events. See music-resource-map-1212.md.",
     "prince": "Row 60. install_prince_music_1213.inverse with prince-delivery-1213.json undo returns 035fc60a. PRG11 now Prince, MM3 and Proto share PRG64. Live N7:N108 counts verified.",
     "metal": "Row 59. install_metal_music_1213.inverse with metal-delivery-1213.json undo returns a1609d86. See music-resource-map-1212.md.",
@@ -10,13 +11,13 @@
     "ice": "Rows 49 and 50. install_ice_music_1213.inverse with ice-delivery-1213.json undo returns 91c643aa. Keep A99 AD80 through AEBF intact. See music-resource-map-1212.md.",
     "zelda2": "Music row 48. install_zelda2_music_1213.inverse(image, delivery[\u0027undo\u0027]) returns DK Jr. See zelda2-delivery-1213.json and music-resource-map-1212.md.",
     "quick_man": "Music delivered locally on the 44-row build. See docs/qa/quick-music-1213.md. Lag explicitly deferred by user. Focus only on music.",
-    "local_nightly": "ae7eca3d789bebb6898babe71e090487d3df12e17cca729f69ba57524339c4e6",
+    "local_nightly": "f0491d2716ca2e79c9f12c67170d38a80f6e941b909edc4a48da55ec844205a5",
     "dk": "Donkey Kong music and compact menu delivered locally. Row 46. See dk-music-1213.md. install_dk_music_1213.inverse(image, json.loads(Path('docs/qa/dk-delivery-1213.json').read_bytes())['undo']) recovers 744aed5c.",
     "delivered_locally": "Goku Dragon Power music, 14 BGM and 9 common SFX, seven installed gameplay openings and five candidate area starts. Music Test now has 45 rows.",
     "goku_recovery": "install_goku_music_1213.reverse(image, json.loads(Path('docs/qa/goku-delivery-1213.json').read_bytes())['undo']) returns d908 before the Quick Man recovery below.",
-    "drive": "ae7eca3d verified anonymously after replacing the existing Drive file.",
+    "drive": "f0491d27 verified anonymously after replacing the existing Drive file.",
     "recovery": "check_quick_music_1213.reverse(image, json.loads(Path('docs/qa/quick-music-source-1213.json').read_bytes())['undo']) returns 00b68. compose_turtle_variants_1213.inverse on that parent returns EFE9.",
-    "status": "Music only. Local music tracker changes since December 12 are Quick Man, Goku, Donkey Kong, Donkey Kong Jr., Zelda II Link, Popo, Nana, Excitebike, Thomas, Alex, Ryan, Rash, Zitz, Bub, Bob, Metal Storm Prince of Persia, Supermaaa Mario and Karnov completed (adapted events). Totals 82 completed, 2 partial, 16 not done and 1 needing review. Drive and Sheet verified. Music rows 12, 25, 34, 39, 42, 44, 67, 68, 69, 70, 76, 77, 87, 88, 93, 94, 101, 102 and 108 updated."
+    "status": "Music only. Local music tracker changes since December 12 are Quick Man, Goku, Donkey Kong, Donkey Kong Jr., Zelda II Link, Popo, Nana, Excitebike, Thomas, Alex, Ryan, Rash, Zitz, Bub, Bob, Metal Storm Prince of Persia, Supermaaa Mario Karnov, Burns, Smith, Iron and Beans completed (adapted events). Totals 86 completed, 2 partial, 12 not done and 1 needing review. Drive and Sheet verified. Music rows 12, 25, 34, 39, 42, 44, 67, 68, 69, 70, 76, 77, 87, 88, 93, 94, 101, 102 and 108 plus the four Contra Force rows updated."
   },
   "MUSIC_PRIORITY_1211": {
     "ff_area_gameplay_1212": "On 0ccae9e2 all 20 FF starts matched the prior nightly. 2,333 driver calls and 10,775 ordered audio register requests matched. 28 Audio Test choices matched 8,764 calls with 14 distinct pitch sequences. All 20 gameplay starts still had 64 lag frames in 64 updates. See docs/qa/tmnt-delivery-1212.json.",

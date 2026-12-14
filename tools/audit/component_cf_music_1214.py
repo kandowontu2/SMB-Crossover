@@ -24,7 +24,7 @@ HOST_START=0xdf00
 TRACKS=Original.TRACKS
 DPCM_RANGES=((0xc040,0xc051),(0xc180,0xc271),(0xc2c0,0xc2e1),
              (0xc340,0xc421),(0xc480,0xc491),(0xc500,0xc541))
-DPCM_START=0xd400
+DPCM_START=0xdb00
 
 def samples(raw):
  image=bytearray(832);cursor=DPCM_START;mapping={}
@@ -100,13 +100,22 @@ def component(layout=None,fields=None):
  def byte(a):return raw[(0x10010+a-0x8000)if a<0xc000 else(0x18010+a-0xc000)]
  cursor=0xa000;mapping={};chunks=[]
  for lo,hi in ranges:
+  cursor+=(lo-cursor)&255
   chunks.append((lo,hi,cursor));mapping.update({a:cursor+a-lo for a in range(lo,hi)})
   cursor+=hi-lo
  core=(cursor+15)&~15
  layout=dict(layout or dict(CF_DATA=(0xa000,cursor-0xa000),CF_CORE=(core,DPCM_START-core),
                            CF_DPCM=(DPCM_START,832)))
  lines=['\n'.join(f'{k}=${v:04x}'for k,v in fields.items()),'.segment "CF_DATA"']
- lines+=['.byte '+','.join(str(byte(a))for lo,hi,_ in chunks for a in range(lo,hi)),'.segment "CF_CORE"']
+ pages=[0]*128
+ data=bytearray(cursor-0xa000)
+ for src,dest in mapping.items():
+  assert (src&255)==(dest&255)
+  page=(src>>8)-128
+  assert pages[page] in (0,dest>>8)
+  pages[page]=dest>>8
+  data[dest-0xa000]=byte(src)
+ lines+=['.byte '+','.join(map(str,data)),'.segment "CF_CORE"']
  dispatch=sorted({byte(a)|byte(a+1)<<8 for lo,hi in ((0x8018,0x8056),(0x8066,0x8074))for a in range(lo,hi,2)})
  assert all(a in code for a in dispatch)
  readptrs=set();apu=[]
@@ -135,44 +144,24 @@ def component(layout=None,fields=None):
    line=f'{name.lower()} ${mapping[value]:04x}{suffix}'
   lines.append(' '+line)
   if name not in('RTS','JMP'):assert pc+size in code,('Unclassified fallthrough',hex(pc),q)
- # Reads retain the original numeric script pointers in private RAM. Add Y
- # before translation, so a crossing of a packed chunk edge remains exact.
+ # Low bytes stay native. Select the mapped page of pointer+Y, including
+ # carries across discontiguous pages. The actual indirect read still adds Y.
  for pointer in sorted(readptrs):
-  lines +=[f'CfRead{pointer:02X}:',' php',f' lda ${projection[pointer]:04x}',f' cmp ${cache_lo:04x}',
-   f' bne CfReadMiss{pointer:02X}',f' lda ${projection[pointer+1]:04x}',f' cmp ${cache_hi:04x}',
-   f' bne CfReadMiss{pointer:02X}',' plp',' lda ($03),y',' rts',f'CfReadMiss{pointer:02X}:',
-   f' lda ${projection[pointer]:04x}',f' sta ${cache_lo:04x}',f' lda ${projection[pointer+1]:04x}',f' sta ${cache_hi:04x}',
-   ' tya',' clc',f' adc ${projection[pointer]:04x}',' sta $03',
-           f' lda ${projection[pointer+1]:04x}',' adc #0',' sta $04',' jmp CfReadTranslate']
- lines+=['CfReadTranslate:',' txa',' pha',' lda $04',' cmp #$8f',' bcc CfSlowRead',
-  ' cmp #$a6',' bcc CfFastRead0',' cmp #$a7',' bcc CfSlowRead',
-  ' cmp #$ab',' bcc CfFastRead1',' cmp #$b4',' bcc CfSlowRead',' cmp #$ba',' bcc CfFastRead2',
-  'CfSlowRead:',' ldx #0','CfFind:',
-  ' lda $04',' cmp CfEndHi,x',' bcc CfFound',' bne CfNext',' lda $03',' cmp CfEndLo,x',' bcc CfFound',
-  'CfNext:',' inx',f' cpx #{len(chunks)}',' bne CfFind',' brk','CfFound:',
-  ' lda $03',' clc',' adc CfDeltaLo,x',' sta $03',' lda $04',' adc CfDeltaHi,x',' sta $04',
-  'CfReadDone:',' pla',' tax',' plp',' lda ($03),y',' rts']
- # Replace the final load with a flag/AXY preserving zero-index read helper.
- # Saved source flags remain below the saved X on the CPU stack.
- end=lines.index(' pla',lines.index('CfReadTranslate:'))
- lines[end:end+5]=[' pla',' tax',f' sty ${fields["RgAudioRam"]+len(STATE):04x}',
-  ' lda $03',' sec',f' sbc ${fields["RgAudioRam"]+len(STATE):04x}',' sta $03',
-  ' lda $04',' sbc #0',' sta $04',' plp',' lda ($03),y',' rts']
- for i,lo in enumerate((0x8fa7,0xa7ec,0xb400)):
-  delta=mapping[lo]-lo
-  lines +=[f'CfFastRead{i}:',' lda $03',' clc',f' adc #${delta&255:02x}',' sta $03',
-   ' lda $04',f' adc #${(delta>>8)&255:02x}',' sta $04',' jmp CfReadDone']
- for label,values in [('CfEndLo',[hi&255 for lo,hi,at in chunks]),('CfEndHi',[hi>>8 for lo,hi,at in chunks]),
-   ('CfDeltaLo',[(at-lo)&255 for lo,hi,at in chunks]),('CfDeltaHi',[((at-lo)&65535)>>8 for lo,hi,at in chunks])]:
-  lines +=[label+':','.byte '+','.join(map(str,values))]
- lines+=['CfDispatch:',' php',' pha',' txa',' pha',' ldx #0','CfDispatchFind:',
-  f' lda ${projection[0xe2]:04x}',' cmp CfOldLo,x',' bne CfDispatchNext',
-  f' lda ${projection[0xe3]:04x}',' cmp CfOldHi,x',' beq CfDispatchFound','CfDispatchNext:',
-  ' inx',f' cpx #{len(dispatch)}',' bne CfDispatchFind',' brk','CfDispatchFound:',
-  ' lda CfNewLo,x',' sta $03',' lda CfNewHi,x',' sta $04',' lda #0',f' sta ${cache_hi:04x}',
-  ' pla',' tax',' pla',' plp',' jmp ($03)']
- for label,values in [('CfOldLo',[str(a&255)for a in dispatch]),('CfOldHi',[str(a>>8)for a in dispatch]),
-  ('CfNewLo',[f'<CfP{a:04X}'for a in dispatch]),('CfNewHi',[f'>CfP{a:04X}'for a in dispatch])]:
+  lines +=[f'CfRead{pointer:02X}:',' php',f' stx ${cache_lo:04x}',f' lda ${projection[pointer]:04x}',
+   ' sta $03',f' ldx ${projection[pointer+1]:04x}',' tya',' clc',' adc $03',' jmp CfPage']
+ lines+=['CfPage:',' bcs CfCarry',' lda CfPages-128,x',' jmp CfMapped',
+  'CfCarry:',' lda CfPages-127,x',' sbc #1','CfMapped:',' sta $04',f' ldx ${cache_lo:04x}',
+  ' plp',' lda ($03),y',' rts','CfPages:','.byte '+','.join(map(str,pages))]
+ # The 23 dispatch targets have unique low bytes. Preserve source PCs in
+ # private RAM and translate through a sparse index instead of scanning.
+ assert len({a&255 for a in dispatch})==len(dispatch)
+ indices=[255]*256
+ for i,addr in enumerate(dispatch):indices[addr&255]=i
+ lines+=['CfDispatch:',' php',' pha',f' stx ${cache_lo:04x}',
+  f' ldx ${projection[0xe2]:04x}',' lda CfIndex,x',' tax',' lda CfNewLo,x',' sta $03',
+  ' lda CfNewHi,x',' sta $04',f' ldx ${cache_lo:04x}',' pla',' plp',' jmp ($03)',
+  'CfIndex:','.byte '+','.join(map(str,indices))]
+ for label,values in [('CfNewLo',[f'<CfP{a:04X}'for a in dispatch]),('CfNewHi',[f'>CfP{a:04X}'for a in dispatch])]:
   lines +=[label+':','.byte '+','.join(values)]
  for value,mode in sorted({(v,m)for _,v,m in apu}):
   suffix='X'if mode=='abx'else''
@@ -181,8 +170,7 @@ def component(layout=None,fields=None):
   # A is below saved Y; use a private temp rather than touching caller stack.
   lines +=[' jmp CfWriteCommon']
  lines +=['CfWriteCommon:',' pla',f' sta ${fields["RgAudioRam"]+len(STATE)+1:04x}',' pla',' jsr GuestNativeSTA',
-    ' pha',' lda #0',f' sta ${cache_hi:04x}',' pla',
-    ' php',f' ldy ${fields["RgAudioRam"]+len(STATE)+1:04x}',' plp',' plp',' rts']
+    f' ldy ${fields["RgAudioRam"]+len(STATE)+1:04x}',' plp',' rts']
  # The writer helper saves A before deriving the register index; callbacks
  # preserve A/X/Y/P. Restore source flags after restoring original Y.
  def public(label,body):
@@ -246,6 +234,7 @@ OriginalCode={}
 def qualify(p,frames=8192):
  global OriginalCode
  OriginalCode=p['source_code'];raw=original();total=0;rows=[];sample_reads=set();extent=set()
+ descriptors=set()
  def compare(s,d):
   for at in STATE:assert s[at]==d[p['projection'][at]],('Source state',total,hex(at),s[at],d[p['projection'][at]])
  def pair():
@@ -264,6 +253,7 @@ def qualify(p,frames=8192):
   for a,v in left:
    if a==0x4015 and v&0x10:
     start=0xc000+s[0x4012]*64;length=s[0x4013]*16+1;sample_reads.update(range(start,start+length))
+    descriptors.add((s[0x4012],s[0x4013]))
   return cycles,left
  for request,name in TRACKS:
   s,sc,d,dc=pair();command(s,sc,d,dc,request);seen={};repeat=None;ended=None;peak=0;stores=0;digest=sha256()
@@ -296,7 +286,7 @@ def qualify(p,frames=8192):
  return dict(passed=True,paired_ticks=total,music=rows,directed_transitions=transitions,
    source_state_bytes=len(STATE),source_state_and_ordered_APU_intents_exact=True,
    physical_AXYP_SP_and_foreground_ZP_preserved=True,strict_owned_write_extent=True,
-   source_DPCM_ranges=Original.ranges(sample_reads),source_DPCM_bytes=len(sample_reads),
+   source_DPCM_ranges=Original.ranges(sample_reads),source_DPCM_bytes=len(sample_reads),descriptors=sorted(descriptors),
    paired_original_stop_checks=len(TRACKS),
    callback_contract='Typed flag/AXY-preserving A/Y register writer only. Original4012 remains unchanged; actual host must translate4012 through DPCM_relocation. Actual mixer/DMC hardware not qualified.')
 

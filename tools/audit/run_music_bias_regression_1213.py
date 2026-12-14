@@ -67,7 +67,10 @@ def main(C=C,count=50,labels=False):
 
 if __name__=='__main__':
     import sys
-    if '--karnov' in sys.argv:
+    if '--cf' in sys.argv:
+        import compose_cf_music_1214 as CF
+        main(CF,61,True)
+    elif '--karnov' in sys.argv:
         import compose_karnov_music_1213 as Karnov
         main(Karnov,60,True)
     elif '--prince' in sys.argv:
