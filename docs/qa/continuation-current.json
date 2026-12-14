@@ -1,10 +1,10 @@
 {
   "music_1213": {
-    "quick_man": "Partial. See docs/qa/quick-score-1213.md. Two private hosts passed five gameplay song requests but regressed opening lag. Do not install. Target the music hot path or Quick gameplay cost, then verify effects, event lifecycle, mappings and Music Test.",
-    "local_nightly": "00b68b6c6e0cf9e0796f8af43e3e61fee86077a298c702a6b32dd97f44e092dd",
-    "delivered_locally": "Four TMNT playlists, 15 songs, 56 Downloads choices exact. See docs/qa/turtle-music-1213.md.",
+    "quick_man": "Music delivered locally on the 44-row build. See docs/qa/quick-music-1213.md. Lag explicitly deferred by user. Focus only on music.",
+    "local_nightly": "d908c53272151bbb1030ef389f5f5c42965c063f09f55b37094bac383934f761",
+    "delivered_locally": "Quick Man MM2 stage and additional music, 14 BGM and 24 SFX checks. Previous Turtle playlists retained.",
     "drive": "Pending browser access. Use Manage versions on the existing tester file and verify the anonymous download. Last verified public version EFE9.",
-    "recovery": "compose_turtle_variants_1213.inverse(image) returns EFE9 in memory.",
+    "recovery": "check_quick_music_1213.reverse(image, json.loads(Path('docs/qa/quick-music-source-1213.json').read_bytes())['undo']) returns 00b68. compose_turtle_variants_1213.inverse on that parent returns EFE9.",
     "status": "User resumed and lifted the usage cutoff. Goku group research only. Music across the roster remains unfinished."
   },
   "MUSIC_PRIORITY_1211": {
