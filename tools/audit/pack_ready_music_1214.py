@@ -4,7 +4,7 @@ import incremental_music_1214 as A
 G,S=A.G,A.S
 I=G.I
 OUT=S.ROOT/'build/ready-music-1214'
-def pack(raw,scores,*,silius=False):
+def pack(raw,scores,*,silius=False,host=None):
     if not scores or set(scores)-set(A.NAMES):raise ValueError('Unknown music identity')
     with G.patch.object(G,'OUT',OUT):
         base=G.prior(raw)
@@ -16,6 +16,11 @@ def pack(raw,scores,*,silius=False):
         assert S.H(raw)==evidence['parent'] and set(scores)=={'JAY MCCRAY'}
         assert list(map(S.H,scores['JAY MCCRAY']))==evidence['hashes']
         pages=list(map(tuple,evidence['pages']))
+        if host is not None:
+            small=json.loads((S.ROOT/'docs/qa/music-small-probe-1214.json').read_bytes())
+            assert small['parent']==S.H(raw)
+            pages.extend(tuple(x) for x in small['accepted'] if tuple(x) not in pages)
+            scores=host.embed(scores)
         assert len(set(p for p,_ in pages))==len(pages)
         plan['capacity']=sum(1024-start for _,start in pages)
     data=bytearray(raw)
@@ -58,6 +63,9 @@ def pack(raw,scores,*,silius=False):
     active=rows+[row for row in extra if A.P.label(row) in scores]
     image=bytes(A.P.M.apply(image,A.P.M.make(image,active)['records']))
     assert list(A.P.M.read_rows(image))==active
+    if host is not None:
+        assert silius
+        image=host.mount(image,z)
     return image,obj,dict(bytes=cursor,free=plan['capacity']-cursor,unique=len(streams),directory=dirs)
 def test(raw):
     player,entry,_=G.G.fixture()
