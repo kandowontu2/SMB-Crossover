@@ -34,14 +34,14 @@ Tick:
 Run:
  php
  sei
- ldx #$fd
+ ldx #$ee
  stx $5117
  ldx #5
  stx $5114
  inx
  stx $5115
  jsr $bc00
- ; Keep the E125 kit visible while the DMC fetches the rest of its sample.
+ ; Keep the gameplay-compatible E110 sample bank mapped for asynchronous DMA.
  lda #$fe
  sta $5114
  lda #$8e
@@ -65,6 +65,14 @@ Songs:
 
 def embed(scores):
     a,b=scores['JAY MCCRAY']
+    # Translate the five provisional attacks to the fixed gameplay kit.
+    # Slots count 64-byte offsets from the first CF sample at $F940.
+    b=bytearray(b)
+    attacks={219:(1,3),220:(6,3),221:(11,3),224:(5,2),225:(10,1)}
+    for i in range(0x1e02,0x1ed0,4):
+        slot,length=attacks[b[i]]
+        b[i:i+2]=bytes((0xe5+slot,length))
+    b=bytes(b)
     code=S.M.assemble(SRC,{'HOST':(0xdb00,240)})['images']['HOST']
     assert not any(b[0x1b00:0x1c00])
     return {'JAY MCCRAY':(a,b[:0x1b00]+code+b[0x1b00+len(code):])}
@@ -107,14 +115,14 @@ Old:
 WATCH="""
 qm={calls=0,songs={},pitches=0}
 emu.addMemoryCallback(guarded(function()
- if bankAt(0xe000)==125 and emu.read(0xbc00,emu.memType.nesDebug)==0xa8 and emu.read(0xbc01,emu.memType.nesDebug)==0xa2 then
+ if bankAt(0xe000)==110 and emu.read(0xbc00,emu.memType.nesDebug)==0xa8 and emu.read(0xbc01,emu.memType.nesDebug)==0xa2 then
   qm.calls=qm.calls+1
   local song=emu.read(0xdbf0,emu.memType.nesDebug)
   qm.songs['s'..song]=(qm.songs['s'..song] or 0)+1
  end
 end),emu.callbackType.exec,0xbc00)
 emu.addMemoryCallback(guarded(function()
- if bankAt(0xe000)==125 then qm.pitches=qm.pitches+1 end
+ if bankAt(0xe000)==110 then qm.pitches=qm.pitches+1 end
 end),emu.callbackType.write,0x4002)
 """
 
