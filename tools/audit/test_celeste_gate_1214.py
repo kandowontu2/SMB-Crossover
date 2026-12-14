@@ -15,7 +15,7 @@ def run(mem,pc,stop):
     raise AssertionError(hex(c.pc))
 def check(raw,image):
     mem=bytearray(65536)
-    for bank in (109,110,119,120,125,127):
+    for bank in (43,109,110,119,120,125,127):
         load(image,bank,0xe000,mem)
         load(image,63,0xa000,mem)
         for owner in range(64):
@@ -56,4 +56,4 @@ if __name__=='__main__':
     check_front(image,z)
     check(raw,image)
     print('PASS',S.H(image))
-    (OUT/'gate.json').write_text(json.dumps(dict(candidate=S.H(image),gate=1024,fixed=3840,pause=103))+'\n')
+    (OUT/'gate.json').write_text(json.dumps(dict(candidate=S.H(image),gate=1024,fixed=4480,pause=103))+'\n')

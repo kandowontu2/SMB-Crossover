@@ -26,9 +26,10 @@ def check_front(image,z):
     for i in range(67):
         mem[0x7308]=128
         mem[0x73c9]=i
-        mem[0x73ca]=0
-        c=run(z['Browser'])
-        assert (c.pc==z['LoadIfNeeded'] and c.a==6)==(i==66),i
+        for kind in (0,1):
+            mem[0x73ca]=kind
+            c=run(z['Browser'])
+            assert (c.pc==z['LoadIfNeeded'] and c.a==6)==(i==66),i
     for raw in range(64):
         for variant in range(16):
             mem[0x6002]=raw

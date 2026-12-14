@@ -105,12 +105,17 @@ def assemble(pages=PAGES):
     # Keep the existing decoder for the prior tags in the extension as
     # well. The only shared fetch for them is Sunny's installed D9E1.
     start,legacy=front.split('\nRoute:')
-    start=start.replace(' lda $73c9',''' lda $73c9
+    # Vanilla effects share AAAC with music. A cold SFX audition also
+    # needs the resident player, even when no track was queued.
+    start=start.replace(' lda $73ca\n bne ButtonDone\n lda $73c9',''' lda $73c9
  cmp #66
  bne EarlierRow
  lda #6
  bne Prep
-EarlierRow:''').replace(' lda $6002',''' lda $6002
+EarlierRow:
+ lda $73ca
+ bne ButtonDone
+ lda $73c9''').replace(' lda $6002',''' lda $6002
  bne OtherOwner
  lda $730a
  cmp #4
@@ -119,7 +124,7 @@ EarlierRow:''').replace(' lda $6002',''' lda $6002
  bne GameLoad
 OtherOwner:''')
     start=start.replace('Tags: .byte 83,67,77,49,50,51','Tags: .byte 83,67,77,49,50,51,90')
-    assert '51,90' in start
+    assert '51,90' in start and 'EarlierRow:' in start
     src=start+BOOT+RESTORE
     src+=READ
     for name,values in [('Offset',[STARTS[x] for x in pages]),('Upper',[x>>8 for x in pages]),('Lower',[x&255 for x in pages])]:

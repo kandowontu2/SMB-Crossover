@@ -209,7 +209,10 @@ def build(raw,*,capture=None):
     data[a-8]=0x12 # Other owners used to fall through eight NOPs.
     assert data[a:a+11]==bytes.fromhex('4cd8f0')+b'\xea'*8
     data[a:a+11]=bytes.fromhex('ad0a7349040d02604cd8f0')
-    for bank in (109,110,119,120,125,127):
+    # Pit switches to E43 inside the call. Every return PC must agree.
+    mirrors=tuple(b for b in range(128) if raw[16+8192*b+0x10d8:16+8192*b+0x10ee]==bytes.fromhex('a9008d1550ad450148a9858d15512023aa688d155160'))
+    assert mirrors==(43,109,110,119,120,125,127)
+    for bank in mirrors:
         a=S.M.off(bank,0xf0d8)
         assert data[a:a+22]==bytes.fromhex('a9008d1550ad450148a9858d15512023aa688d155160')
         assert data[a-10:a-5]==bytes.fromhex('688d155160')
