@@ -1,6 +1,9 @@
 """Stream additional two-bank scores from split CHR runs with the installed CV3 archive."""
 from compose_cv3_loader_1214 import START,END,CHR,ROM,ROOT,H,M,D,RESTORE,program,TAGS
-from audit_celeste_tails_1214 import PIN,PAGES
+from audit_celeste_tails_1214 import PIN,PAGES as PROBED_PAGES
+# Excitebike reads page 733 even though the tail is blank. Leave the
+# Parodius page untouched too while the two compressed images fit.
+PAGES=tuple(p for p in PROBED_PAGES if p not in (733,855))
 from test_cv3_loader_1214 import decode,originals
 from component_fast_music_1214 import encode
 import json

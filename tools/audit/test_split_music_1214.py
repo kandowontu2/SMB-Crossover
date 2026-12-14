@@ -4,6 +4,10 @@ import pack_celeste_music_1214 as Cel
 from unittest.mock import patch
 OUT=ROOT/'build/split-test-1214'
 def test():
+    audit=json.loads((ROOT/'docs/qa/celeste-tails-1214.json').read_bytes())
+    assert audit['parent']==PIN and len(audit['reads'])==101
+    assert set(PAGES)<=set(audit['pages'])
+    assert all(not row.get(str(p)) for row in audit['reads'].values() for p in PAGES)
     raw=ROM.read_bytes()
     with patch.object(Cel,'OUT',OUT/'component.json'):
         _,_,player,score,_=Cel.assemble()
