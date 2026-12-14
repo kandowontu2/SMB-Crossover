@@ -1,0 +1,180 @@
+{
+  "passed": true,
+  "physical_banks": {
+    "TH_CORE": 42,
+    "TH_SCORE": 114
+  },
+  "host_only": false,
+  "recipe": "component(layout={'TH_CORE':(0xa324,800),'TH_SCORE':(0xdb9d,741)})",
+  "source_ROM_SHA256": "2275213352411a23df7428496ad03991348ddee3034ac6db83d2d16f0d1f8554",
+  "source_recipe_SHA256": "fde7fcd324b509b75d9d634f6d75da767d666c6d88c9758ce675e3d71d2c56ae",
+  "layout": {
+    "TH_CORE": {
+      "start": 41764,
+      "end": 42562,
+      "capacity": 800,
+      "bytes": 798,
+      "SHA256": "677b9b43c39c30f1c02892e3257a9acc9932b9a5d6de63294327120ec15678ab"
+    },
+    "TH_SCORE": {
+      "start": 56221,
+      "end": 56962,
+      "capacity": 741,
+      "bytes": 741,
+      "SHA256": "fdeb5c1e28a70691d298cb45c7f151075ba4e44788ad56d9bc53ee4c71d94eb0"
+    }
+  },
+  "exports": {
+    "ThMusicInit": 42493,
+    "ThMusicCue": 42512,
+    "ThMusicTick": 42516
+  },
+  "active_byte": 28482,
+  "pending_byte": 28487,
+  "state_bytes": 27,
+  "qualification": {
+    "passed": true,
+    "paired_ticks": 138170,
+    "music": [
+      {
+        "mask": 1,
+        "ticks": 2881,
+        "source_cycle": [
+          1,
+          960
+        ],
+        "ordered_APU_intents": 8409,
+        "ordered_SHA256": "eafcef91a8de2f43f18639e4095bc77081f887ab224afa09738c02c7e9b2cdd5",
+        "peak_component_cycles": 900
+      },
+      {
+        "mask": 2,
+        "ticks": 181,
+        "source_cycle": [
+          1,
+          60
+        ],
+        "ordered_APU_intents": 414,
+        "ordered_SHA256": "ea397df596da3b106eb562f3fa59693e611ffb243bd21436fb0f863c6579046e",
+        "peak_component_cycles": 746
+      },
+      {
+        "mask": 4,
+        "ticks": 274,
+        "source_cycle": [
+          209,
+          1
+        ],
+        "ordered_APU_intents": 120,
+        "ordered_SHA256": "50c54641121168ecf4f823dfd8a417bd5c7e7d93fedd76ab344974a18de65e5b",
+        "peak_component_cycles": 861
+      },
+      {
+        "mask": 8,
+        "ticks": 339,
+        "source_cycle": [
+          274,
+          1
+        ],
+        "ordered_APU_intents": 290,
+        "ordered_SHA256": "43bc63a58d87b526af7afe3f218fcece67ae435312e5031978916b36ba7afcf8",
+        "peak_component_cycles": 1058
+      },
+      {
+        "mask": 16,
+        "ticks": 258,
+        "source_cycle": [
+          193,
+          1
+        ],
+        "ordered_APU_intents": 179,
+        "ordered_SHA256": "9f7802bac5ad95379cccaaeb1bdc6e91a5b785d6b88705e18e94beca6afafeaa",
+        "peak_component_cycles": 1065
+      },
+      {
+        "mask": 32,
+        "ticks": 633,
+        "source_cycle": [
+          568,
+          1
+        ],
+        "ordered_APU_intents": 1045,
+        "ordered_SHA256": "22609c0c46fdfbf39d27f833fbae99ed5238c163534785630301661c3ba4ef15",
+        "peak_component_cycles": 1123
+      },
+      {
+        "mask": 64,
+        "ticks": 82,
+        "source_cycle": [
+          17,
+          1
+        ],
+        "ordered_APU_intents": 36,
+        "ordered_SHA256": "e85a8909fa7a4b6dc28df984d9a318dc267351f0f0df6e7ef3374fdc163c0949",
+        "peak_component_cycles": 726
+      },
+      {
+        "mask": 128,
+        "ticks": 82,
+        "source_cycle": [
+          17,
+          1
+        ],
+        "ordered_APU_intents": 36,
+        "ordered_SHA256": "1b681d4659e261eece336febdc314e47da7c61b20bc3422412b96cfe170c5123",
+        "peak_component_cycles": 726
+      }
+    ],
+    "all64_mid_song_transitions": true,
+    "complete_source_state_and_ordered_APU_intents_exact": true,
+    "original_source4017_host_owned": true,
+    "physical_public_AXYP_SP_and_foreground_pointer_restored": true,
+    "write_extent": {
+      "APU_buffer_half_open": [
+        29314,
+        29330
+      ],
+      "dirty_buffer_half_open": [
+        29354,
+        29370
+      ],
+      "observed_APU_offsets": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        10,
+        11,
+        12,
+        14,
+        15
+      ],
+      "observed_dirty_offsets": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        10,
+        11,
+        12,
+        14,
+        15
+      ],
+      "outside16B_buffer_writes_rejected_during_every_store": true,
+      "virtual_DAC_private": null,
+      "no_physical_APU_or_mixer_following_field_writes": true
+    },
+    "no_DPCM_DAC_or_voice_output_in_admitted_music": true
+  },
+  "scope": "Exact proposed A42/C114 CPU placement with all setters. No ROM write, mapper or native qualification."
+}

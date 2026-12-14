@@ -1,8 +1,8 @@
-"""Matched controller route over all 50 previous music rows. No capture files."""
+"""Matched controller route over the parent music menu. No capture files."""
 import json
 from run_excite_music_1213 import B,C,G,H,Q,native
 
-def controller(image,names):
+def controller(image,names,labels=False):
     text=G.Quick.Menu.controller(image)
     text=text[:text.index('local heroes={')]+'local heroes='+Q.R.PREV.Timing.value(names)+text[text.index('\nlocal frame,'):]
     watch="""
@@ -22,31 +22,51 @@ emu.addMemoryCallback(guarded(sample),emu.callbackType.write,0x5000,0x5015)
                 ("  active=true;press","  events,hash=0,2166136261\n  active=true;press"),
                 ("  active=false;press('start')","  results[#results].events=events;results[#results].hash=hash\n  active=false;press('start')")]:
         text=G.one(text,a,b)
+    if labels:
+        text=G.one(text,' for i,name in ipairs(heroes)do',""" for i,name in ipairs(heroes)do
+  press('select')
+  assert(r('SoundTestKind')==1,'effects '..name)
+  local first=pixels()
+  press('left')
+  local last=pixels()
+  press('right')
+  assert(first==pixels(),'effect label '..name)
+  press('select')
+  assert(r('SoundTestKind')==0,'music '..name)""")
+        text=G.one(text,'  results[#results].events=events','  results[#results].first=first;results[#results].last=last\n  results[#results].events=events')
+        text=G.one(text,'wait(130)','wait(95)')
+        text=G.one(text,'ticks>=130','ticks>=95')
     return text
 
-def main():
+def main(C=C,count=50,labels=False):
     raw=B.ROM.read_bytes()
     image,_=C.build(raw)
     target,script=B.SHARED/'candidate.nes',B.SHARED/'controller.lua'
     idle=script.read_bytes()
     assert target.read_bytes()==raw and idle.startswith(b'-- Shared Mesen queue idle.')
     rows=C.Menu.read_rows(raw)
-    assert len(rows)==50 and list(C.Menu.read_rows(image))[:50]==list(rows)
+    assert len(rows)==count and list(C.Menu.read_rows(image))[:count]==list(rows)
     names=[''.join(chr(v+48) if v<10 else chr(v+55) if v<36 else ' ' for v in r['name']).rstrip() for r in rows]
     tests=[]
     try:
         for rom in (raw,image):
             target.write_bytes(rom)
-            results=native(script,target,rom,controller(rom,names))['results']
+            results=native(script,target,rom,controller(rom,names,labels))['results']
             print(H(rom),len(results),flush=True)
-            assert len(results)==50
+            assert len(results)==count
             tests.append(results)
     finally:
         target.write_bytes(raw)
         script.write_bytes(idle)
-    delta=[a['character'] for a,b in zip(*tests) if any(a[k]!=b[k] for k in ('character','events','hash','ticks','pixel_hash'))]
+    fields=('character','events','hash','ticks','pixel_hash')+(('first','last') if labels else ())
+    delta=[a['character'] for a,b in zip(*tests) if any(a[k]!=b[k] for k in fields)]
     report=dict(parent=H(raw),candidate=H(image),differences=delta,rows=tests[1],passed=not delta)
     (C.OUT/'regression.json').write_text(json.dumps(report)+'\n')
     assert not delta,delta
 
-if __name__=='__main__':main()
+if __name__=='__main__':
+    import sys
+    if '--thomas' in sys.argv:
+        import compose_thomas_music_1213 as Thomas
+        main(Thomas,51,True)
+    else:main()

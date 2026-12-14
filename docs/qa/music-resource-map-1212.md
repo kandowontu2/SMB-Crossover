@@ -1,5 +1,24 @@
 # Expanded MMC5 music resource reservations — December 12
 
+## December 13 Thomas and packed Music Test metadata
+
+On 797bde6e use component_music_menu_packed_1213 for all future appends.
+Keep its accessor at $AD74..<$AD80 and the Ice data immediately after it.
+The 51 previous Music Test rows matched the parent for register writes,
+ticks, menu pixels and the first and last SFX labels. The menu capacity
+exercise used synthetic rows with shared SFX profiles. Check the actual
+data end after each addition.
+
+The shared streams in [319504,345865) and [917520,941884) are now
+consecutive within each span, in their previous order. Re-read bank 38's
+three descriptor columns before locating any of them. Bank 42 holds the
+Kung Fu core at $A324..<$A642 and host at $A642. Bank 114 contains
+the score at $DB9D..<$DE82 and the two selection tables at $DE82..<$DE97.
+C50 $C4C6 redirects to $C118 for the raw 10 alternate check.
+Thomas requires ($5FE5 AND $44) equal to $40. Other variants return to
+the legacy dispatcher. The adapter supports music only. Short intros
+lead into the main theme. No sampled voice channel is enabled.
+
 ## December 13 Excitebike and shared stream change
 
 On 826a467f, bank 38 $CB65 is 2. The match length is the five-bit
