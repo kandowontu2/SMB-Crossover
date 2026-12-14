@@ -162,7 +162,7 @@ Mark2:
         # The Mini score's instrument 9 and track 6 have custom overrides.
         src=src[:src.index(' lda Instruments,x\n and #$f0')]+src[src.index('Set:\n lda Step,x'):]
     instruments=Audio.instruments() if tables is None else Audio.instrument_tables(tables)
-    code,_=Audio.S.compile_score(src+instruments,True,0xc000,tracks)
+    code,_=Audio.S.compile_score(src+instruments,True,0xc000 if tracks is None else 0xc003,tracks)
     if len(code['images']['PLAYER'])>0x1f00:
         raise ValueError('Player overlaps private state')
     return code,obj['images']['WRITE']

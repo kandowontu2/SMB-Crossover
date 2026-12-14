@@ -37,9 +37,9 @@ def compile_bank(score,owner):
     host=M.HOST[M.HOST.index(' lda $0777'):].split('Tracks:')[0]
     host=host.replace('lda #41',f'lda #{owner}').replace('$6f37','$df2b')
     asm+='.segment "HOST"\n'+host+'Tracks: .byte '+','.join(map(str,score['cues']))+'\n'
-    pos=0xc000+len(code)
+    pos=0xc003+len(code)
     add=M.assemble(asm,{'HOST':(pos,0xdf00-pos)})
-    bank=(code+bytes(add['images']['HOST'])).ljust(8192,b'\0')
+    bank=(b'\x4c'+pos.to_bytes(2,'little')+code+bytes(add['images']['HOST'])).ljust(8192,b'\0')
     return bank,pos,writes
 
 def fixture():

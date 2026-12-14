@@ -7,12 +7,13 @@ import celeste_five_areas_1214 as F
 import run_music_select_1214 as R
 I,S=R.I,R.S
 PIN='0be7153cb346181af23a49078c30c265d10775258cdc185017627fd8f5d8cac5'
+STAR='810e3b39422327ae0e3ba8eb483d99d54775379833746fcdfc735e59c5806802'
 OUT=S.ROOT/'build/stage-gb-1214'
 
 def prior(raw):
     # Recover the pre-Celeste baseline in memory. A matching digest proves
     # that all screened CHR tails and selector addresses stayed unchanged.
-    assert S.H(raw)==PIN
+    assert S.H(raw) in (PIN,STAR)
     with patch.object(H,'OUT',OUT):
         a,b,*_=H.original_banks()
     packed=S.encode(a)+S.encode(b)
@@ -25,7 +26,7 @@ def prior(raw):
     assert not packed and S.H(data)==I.PIN
     return bytes(data)
 
-def test(raw):
+def test(raw,*,mount=False):
     base=prior(raw)
     plan=json.loads((S.ROOT/'docs/qa/music-packing-screened-1214.json').read_bytes())
     assert S.H(base)==plan['parent']
@@ -38,7 +39,7 @@ def test(raw):
     starts=other+[(p,o+160)for p,o in other[:3]]
     directory=[(1,[x])for x in starts]+[(1,[first,second])]
     obj=R.C.assemble(directory)
-    with patch.object(I,'PIN',PIN):
+    with patch.object(I,'PIN',S.H(raw)):
         image,z=R.L.build(raw,obj)
     rows,new=R.P.proposed(base)
     assert R.P.M.read_rows(raw)==R.P.M.read_rows(base)
@@ -62,7 +63,8 @@ def test(raw):
         if target>=8:
             expect=player if target==16 else bytes([I.EXTRA[target-8]])*8192
             assert bytes(m[0].ram[5])==expect
-    return dict(parent=PIN,restored=S.H(base),sizes={k:len(v)for k,v in obj['images'].items()},
+    if mount:return bytes(data),entry,z
+    return dict(parent=S.H(raw),restored=S.H(base),sizes={k:len(v)for k,v in obj['images'].items()},
                 entry=entry,encoded=len(payload),pages=[first,second],player=S.H(player),
                 scope='Private CPU cold loads, synthetic score and 8 markers. No live audio dispatch or release.')
 if __name__=='__main__':
