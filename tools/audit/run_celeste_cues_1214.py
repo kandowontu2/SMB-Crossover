@@ -50,13 +50,15 @@ emu.addMemoryCallback(guarded(sample),emu.callbackType.write,0x4000,0x4015)
 emu.addMemoryCallback(guarded(sample),emu.callbackType.write,0x5117)
 emu.addMemoryCallback(sample,emu.callbackType.write,0x5000,0x5015)
 """
-def run(image,z,raw):
+def run(image,z,raw,*,tracks=(23,54,55,56,58,25,59,32,32,35,10,32,35,9),up=1):
     script=P.B.SHARED/'controller.lua'
     target=P.B.SHARED/'candidate.nes'
     idle=script.read_bytes()
     assert idle.startswith(b'-- Shared Mesen queue idle.') and target.read_bytes()==raw
     with patch.object(P.Mini,'watch',lambda *_:WATCH%(z['m_play'],z['songinit'])):
         t=P.Mini.menu_controller(image,z,False).replace('for i=66,66,-1','for i=67,67,-1').replace('Mini ','Celeste ')
+    assert len(tracks)==14 and up>=1
+    t=P.G.one(t,"for i=67,67,-1 do\n press('up')","for i=67,67,-1 do\n "+";".join(["press('up')"]*up))
     try:
         target.write_bytes(image)
         rows=P.native(script,target,image,t)['results']
@@ -66,7 +68,7 @@ def run(image,z,raw):
     assert len(rows)==14
     for i,r in enumerate(rows):print(i,{k:r['driver'][k] for k in ('requests','samples','lost','muted')},flush=True)
     (OUT/'cues.json').write_text(json.dumps(dict(candidate=S.H(image),rows=rows),indent=2)+'\n')
-    for r,song in zip(rows,(23,54,55,56,58,25,59,32,32,35,10,32,35,9)):
+    for r,song in zip(rows,tracks):
         d=r['driver']
         expected=[254,song] if song!=9 else [254,9,254,23]
         assert d['ticks']>=275 and d['requests'][-len(expected):]==expected and d['vol'],d

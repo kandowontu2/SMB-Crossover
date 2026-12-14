@@ -20,9 +20,9 @@ emu.addMemoryCallback(guarded(function(pc,v)
  end
 end),emu.callbackType.write,0x5000,0x5015)
 """
-def run(image,z,installed=False):
+def run(image,z,installed=False,*,areas=(23,54,55,56,58)):
     with patch.multiple(R,WATCH=WATCH%(z['m_play'],z['songinit']),NAMES=['CELESTE MARIO'],
-                        GROUPS=[dict(cues=[23,54,55,56,58])],cues=lambda r:r):
+                        GROUPS=[dict(cues=list(areas))],cues=lambda r:r):
         rows=R.run(image,installed)
     assert all(r['driver']['muted']==0 for r in rows)
     return rows
