@@ -8,11 +8,15 @@ import run_music_select_1214 as R
 I,S=R.I,R.S
 PIN='0be7153cb346181af23a49078c30c265d10775258cdc185017627fd8f5d8cac5'
 STAR='810e3b39422327ae0e3ba8eb483d99d54775379833746fcdfc735e59c5806802'
+CF_SETS='5bdad8fcb95f4cb9b6b30a7c316942ffe35e216f7241857b460ec84ab7912b33'
 OUT=S.ROOT/'build/stage-gb-1214'
 
 def prior(raw):
     # Recover the pre-Celeste baseline in memory. A matching digest proves
     # that all screened CHR tails and selector addresses stayed unchanged.
+    if S.H(raw)==CF_SETS:
+        import cf_area_sets_1214 as CF
+        raw=CF.build(raw,reverse=True)
     assert S.H(raw) in (PIN,STAR)
     with patch.object(H,'OUT',OUT):
         a,b,*_=H.original_banks()

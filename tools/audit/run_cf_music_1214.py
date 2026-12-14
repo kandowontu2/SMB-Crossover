@@ -67,7 +67,7 @@ def menu_controller(image,z,brief):
   if cue<%d then press('right')end
  end"""%(0 if brief else 13))
     return t.replace("'Audio advances once per physical frame '..name","'CF cadence '..name..' '..ticks..'/'..nmis..' max '..maxCycles")
-def run(image,z,brief=False,installed=False,game_only=False):
+def run(image,z,brief=False,installed=False,game_only=False,*,sets=None):
     raw=B.ROM.read_bytes()
     shared,script=B.SHARED/'candidate.nes',B.SHARED/'controller.lua'
     idle=script.read_bytes()
@@ -77,11 +77,17 @@ def run(image,z,brief=False,installed=False,game_only=False):
     try:
         if not installed:target.write_bytes(image)
         if not game_only:
-            rows=native(script,target,image,menu_controller(image,z,brief))['results']
+            text=menu_controller(image,z,brief)
+            if sets:
+                text=G.one(text,'for i=65,62,-1 do',"for j=1,3 do press('up')end\n for i=65,62,-1 do")
+                text=text.replace("if cue<13 then press('right')end","if cue<13 then press('right');wait(15)end")
+                text=text.replace('frame<26000','frame<36000')
+            rows=native(script,target,image,text)['results']
             assert len(rows)==(4 if brief else 56)
             for i,row in enumerate(rows):
                 d=row['driver'];print(row['character'],d,flush=True)
-                assert d['requests'][-1]==C.TRACKS[0 if brief else i%14] and d['ticks'] and d['pitch']
+                tracks=sets[3-i//(1 if brief else 14)] if sets else C.TRACKS
+                assert d['requests'][-1]==tracks[0 if brief else i%14] and d['ticks'] and d['pitch']
             result['menu']=rows
         roster=Q.R.PREV.roster(raw)
         for name in C.NAMES:
@@ -95,7 +101,8 @@ def run(image,z,brief=False,installed=False,game_only=False):
                 if role:text=G.one(text,"ticks==64 and phases[2].after.x>phases[2].before.x,'Right moves through the empty opening'","ticks==64,'Complete alternate room sample'")
                 d=native(script,target,scene,G.one(text,'qm=qm,audio=audio','qm=cf,audio=audio'))['qm']
                 print(name,role,d,flush=True)
-                assert d['ticks']>=64 and d['requests'][0]==C.TRACKS[role] and d['pitch']
+                tracks=sets[C.NAMES.index(name)] if sets else C.TRACKS
+                assert d['ticks']>=64 and d['requests'][0]==tracks[role] and d['pitch']
                 result['rooms'].append(dict(name=name,role=role,driver=d))
     finally:
         if not installed:target.write_bytes(raw)
