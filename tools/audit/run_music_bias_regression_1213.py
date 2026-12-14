@@ -67,7 +67,10 @@ def main(C=C,count=50,labels=False):
 
 if __name__=='__main__':
     import sys
-    if '--metal' in sys.argv:
+    if '--prince' in sys.argv:
+        import compose_prince_music_1213 as Prince
+        main(Prince,59,True)
+    elif '--metal' in sys.argv:
         import compose_metal_music_1213 as Metal
         main(Metal,58,True)
     elif '--bubble' in sys.argv:

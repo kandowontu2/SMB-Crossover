@@ -1,5 +1,27 @@
 # Expanded MMC5 music resource reservations — December 12
 
+## December 13 Mega Man 3, Proto Man and Prince
+
+From parent 035fc60a, Mega Man and Proto Man use the same PRG64
+driver. PRG12 $D455 selects it. The directory reader at PRG64 $A0EF
+checks the original null entries before reading the expanded directory.
+Keep its guard at $AA39 and preserve the logical owner at $73DD.
+The source comparison observed at most 85 more cycles per call and
+two extra stack bytes. The verified player requests and output hashes
+are recorded in mm3-controls-1213.json.
+
+Prince occupies PRG11 $A000..<$B349 with its playback adapter at
+$B400..<$B500. Preserve the intervening manual platform helper
+$B378..<$B400, including its existing entry addresses. PRG16 $DF05
+and PRG114 $DE97 hold the eight-byte Prince and Thomas bridges.
+The dispatcher starts at PRG50 $C118. Its upper roster entry is
+$C137. PRG14 $A140 selects a bridge after identifying the character.
+
+The seven original cues are numbered 0–6. Zero plays music. The stop
+request is $80. The bonus room switches from cue 3 to cue 5 when the
+fanfare ends. Other uses of the same fanfare finish normally. The
+selector uses $6FC5, just beyond the private music state.
+
 ## December 13 Metroid consolidation and Bubble Bobble
 
 Build a1609d86 consolidates Metroid audio onto PRG17. All seven E-bank

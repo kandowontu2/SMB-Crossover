@@ -1,0 +1,139 @@
+{
+  "source_ROM_SHA256": "5f14d4d31cc588ddcdfb2b4d46eb7051b06d02655c9208037ef7ae137c4740e4",
+  "source_recipe_SHA256": "823deed7912bf1b0fe89a7c4eef239e57d337d02c21c48dc666a55ffb9bdfcec",
+  "layout": {
+    "PR_CORE": {
+      "start": 40960,
+      "bytes": 4937,
+      "SHA256": "c57f50f2eb91728c7c2b7e5ba31e3f3b46e6e05c6032088ebb303bce2b5213a9"
+    }
+  },
+  "exports": {
+    "PrMusicInit": 42124,
+    "PrMusicCue": 42175,
+    "PrMusicTick": 42218
+  },
+  "private_bytes": 136,
+  "live_flags": [
+    28556,
+    28557,
+    28558,
+    28559
+  ],
+  "live_mask": 1,
+  "stop_command": 128,
+  "passed": true,
+  "qualification": {
+    "passed": true,
+    "paired_ticks": 142048,
+    "music": [
+      {
+        "cue": 0,
+        "frames": 32768,
+        "ordered_APU_intents": 21301,
+        "ordered_SHA256": "c18295d1e7f8201e4f056675899449ba8892ad5b41c2cdee6dccb1422d49d756",
+        "first_inactive_frame": null,
+        "first135byte_state_repeat": null,
+        "peak_component_model_cycles": 5671
+      },
+      {
+        "cue": 1,
+        "frames": 8192,
+        "ordered_APU_intents": 111,
+        "ordered_SHA256": "4d5666e711662e5cc1c3b778bc8f06cfd2f7c5662cfcdc7c3dd793001c642b4f",
+        "first_inactive_frame": 241,
+        "first135byte_state_repeat": {
+          "first": 241,
+          "repeat": 242,
+          "period": 1
+        },
+        "peak_component_model_cycles": 4345
+      },
+      {
+        "cue": 2,
+        "frames": 8192,
+        "ordered_APU_intents": 12,
+        "ordered_SHA256": "18ddc2c64d4ab28e9a83956685d993f6c8386c18eb47874f5514890df59db427",
+        "first_inactive_frame": 14,
+        "first135byte_state_repeat": {
+          "first": 14,
+          "repeat": 15,
+          "period": 1
+        },
+        "peak_component_model_cycles": 1245
+      },
+      {
+        "cue": 3,
+        "frames": 8192,
+        "ordered_APU_intents": 174,
+        "ordered_SHA256": "bf14851893a44811e9ed6900e11cfaac1e24ecc735b1a41d371b61d72af163a0",
+        "first_inactive_frame": 289,
+        "first135byte_state_repeat": {
+          "first": 289,
+          "repeat": 290,
+          "period": 1
+        },
+        "peak_component_model_cycles": 4346
+      },
+      {
+        "cue": 4,
+        "frames": 8192,
+        "ordered_APU_intents": 10044,
+        "ordered_SHA256": "166ed6612559f4ab02937b030f5a23da275bbc52d751da852e0076d132bbaeac",
+        "first_inactive_frame": null,
+        "first135byte_state_repeat": {
+          "first": 2,
+          "repeat": 1538,
+          "period": 1536
+        },
+        "peak_component_model_cycles": 5671
+      },
+      {
+        "cue": 5,
+        "frames": 32768,
+        "ordered_APU_intents": 20964,
+        "ordered_SHA256": "88881c72c3570abaaf08f168b294ea52b09f6fe2ca1f7ec19d784e119977f7a0",
+        "first_inactive_frame": null,
+        "first135byte_state_repeat": null,
+        "peak_component_model_cycles": 5671
+      },
+      {
+        "cue": 6,
+        "frames": 32768,
+        "ordered_APU_intents": 17341,
+        "ordered_SHA256": "ad637c42d46dca82c856857f1a69b79cf9d124f15b110ae050d4da5928b3ceac",
+        "first_inactive_frame": null,
+        "first135byte_state_repeat": null,
+        "peak_component_model_cycles": 5096
+      }
+    ],
+    "directed_music_transitions": 49,
+    "dirty_RAM_constructors": 256,
+    "source_state_bytes": 135,
+    "source_state_and_ordered_APU_exact": true,
+    "physical_AXYP_SP_and_foreground_pointer_preserved": true,
+    "source_heads": 423,
+    "source_indirect_ROM_bytes": 3023,
+    "strict_write_extent": {
+      "private": [
+        28477,
+        28613
+      ],
+      "cpu_scratch": [
+        29149,
+        29152
+      ],
+      "APU": [
+        29314,
+        29330
+      ],
+      "dirty": [
+        29354,
+        29370
+      ]
+    },
+    "DPCM_DAC_writes": false,
+    "status_read": "The retained ORA4015 result is overwritten by LDY0/LDA(pointer),Y before use.",
+    "callbacks": "Typed AXYP-preserving status/buffer CPU models only; current mapper/mixer/IRQ/native playback remain caller-owned."
+  }
+}
