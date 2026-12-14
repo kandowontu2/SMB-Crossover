@@ -17,6 +17,17 @@ playlist and Game Boy Pit already had a row.
 
 ## Verification
 
+The 10:58 AM nightly `e2586e84` changes one byte at file offset 1854436
+from the first delivery. The Gimmick music host defers IRQ restoration
+until the outer interrupt return. The [first room check](music-eight-rooms-1214.json)
+had 39 matches and hung on Mr. Gimmick underground. The [retest](music-eight-fixed-1214.json)
+passed all five of his rooms and all 14 cues. Other characters retain their
+earlier checks. [Public download verification](shared-nightly-current.json)
+matches the [installed file](music-eight-delivery-1214.json).
+
+Jay McCray is reopened for audible playback review. The register checks
+below did not establish that the intended composition was audible.
+
 The [combined receipt](music-eight-1214.json) covers the reconstructed banks,
 112 menu selections, the eight 1-1 openings and eight comparison characters.
 Menu tests check the selected song, audio writes, stable sampled pixels and

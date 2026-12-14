@@ -174,12 +174,13 @@ def build(raw,gb=False,*,buster=False,sonic=False,full=False):
         spans.sort(key=lambda v:v[1])
         # A page-cache miss can span multiple vblanks. Re-entry would restore
         # PRG38 while the decoder is still executing in the WRAM6 window.
+        # Consume saved P without enabling pending IRQs until the outer RTI.
         source=Gm.addon_source
         def nonreentrant(*args):
             s=source(*args)
             assert s.count('.segment "HOST"')==s.count('HostReturn:')==1
             return s.replace('.segment "HOST"','.segment "HOST"\n php\n sei\n lda $0779\n and #$7f\n sta $2000').replace(
-                'HostReturn:','HostReturn:\n bit $2002\n lda $0779\n sta $2000\n plp')
+                'HostReturn:','HostReturn:\n bit $2002\n lda $0779\n sta $2000\n pla')
         with patch.object(Gm,'addon_source',nonreentrant):
             scores['MR GIMMICK']=Gm.package()['banks']
         names=names+('MR GIMMICK',)
