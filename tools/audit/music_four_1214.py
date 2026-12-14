@@ -154,6 +154,14 @@ def build(raw,gb=False,*,buster=False,sonic=False,full=False):
     ev=Jay.receipt('silius-events')
     scores[NAMES[2]]=Events.component(Path('C:/NES/Journey to Silius (USA).nes').read_bytes(),ev)
     assert list(map(S.H,scores[NAMES[2]]))==ev['hashes']
+    if full:
+        # Jay writes directly to the APU. Keep the mixer's enable and
+        # last-published masks synchronized without retriggering DPCM.
+        host=Events.HOST.replace(' jsr $bc00',' jsr $bc00\n lda #15\n sta $72e5\n sta $72e6').replace(
+            ' sta $4015',' sta $4015\n sta $72e5\n sta $72e6')
+        from unittest.mock import patch as replace_host
+        with replace_host.object(Events,'HOST',host):
+            scores[NAMES[2]]=Events.component(Path('C:/NES/Journey to Silius (USA).nes').read_bytes(),ev)
     dirs={}
     report={}
     if gb:

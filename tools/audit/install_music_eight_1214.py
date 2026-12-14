@@ -60,10 +60,12 @@ def install():
     raw=S.ROM.read_bytes()
     image=ROM.read_bytes()
     proof=json.loads(PROOF.read_bytes())
-    assert S.H(raw)==proof['parent'] and S.H(image)==proof['image']
+    assert S.H(raw)==proof.get('previous_install',proof['parent']) and S.H(image)==proof['image']
     assert set(proof['menu'])==set(NAMES) and all(len(v)==14 for v in proof['menu'].values())
     assert set(proof['play'])==set(NAMES+CONTROLS)
-    receipt=journal(raw,image)
+    parent=raw if S.H(raw)==proof['parent'] else inverse(raw,json.loads((ROOT/'docs/qa/music-eight-delivery-1214.json').read_bytes()))
+    assert S.H(parent)==proof['parent']
+    receipt=journal(parent,image)
     receipt['before']=check(S.ROM)
     target,script=T.B.SHARED/'candidate.nes',T.B.SHARED/'controller.lua'
     idle=script.read_bytes()
@@ -77,13 +79,13 @@ def install():
         roster=T.Q.R.PREV.roster(image)
         installed={}
         with patch.object(T.Q,'WATCH',WATCH):
-            for name in ('MR GIMMICK','SONIC'):
+            for name in ('JAY MCCRAY','MR GIMMICK','SONIC'):
                 scene=T.Q.controller(image,roster[name],0x25)
                 result=T.native(script,S.ROM,image,scene)['qm']
                 assert result==proof['play'][name],(name,result)
                 installed[name]=result
         assert S.ROM.read_bytes()==target.read_bytes()==image
-        receipt.update(passed=True,openings=installed,scope='Installed paths, two real 1-1 openings. Full cue and control coverage recorded separately.')
+        receipt.update(passed=True,openings=installed,scope='Installed paths, three real 1-1 openings. Full cue and control coverage recorded separately.')
         (OUT/'delivery.json').write_text(json.dumps(receipt,separators=(',',':'))+'\n')
         print('Installed',proof['image'],flush=True)
     except BaseException:

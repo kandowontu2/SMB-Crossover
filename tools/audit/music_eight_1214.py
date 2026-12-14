@@ -30,10 +30,15 @@ def save(q):
 
 def build():
     raw=S.ROM.read_bytes()
+    from install_music_eight_1214 import inverse
+    previous=S.H(raw)
+    if previous=='e2586e840e8f1dcc78a8b9bfce23e2d1c631342ccb609bc735cb0937975c52aa':
+        raw=inverse(raw,json.loads((ROOT/'docs/qa/music-eight-delivery-1214.json').read_bytes()))
     with patch.object(F,'OUT',OUT):
         image,q=F.build(raw,gb=True,buster=True,sonic=True,full=True)
     assert S.H(image)==q['image']
     ROM.write_bytes(image)
+    q['previous_install']=previous
     q.update(menu={},play={},scope='All eight cold bank sets. Native coverage listed by row.')
     save(q)
     print(q['image'],flush=True)
@@ -60,10 +65,29 @@ def gm_menu(image):
     return rows
 
 
+def levels(key):
+    # Sample the last physical enable write at the next tick, after mixing.
+    return """
+local enabled=nil
+emu.addMemoryCallback(guarded(function(a,v)
+ enabled=v%16
+end),emu.callbackType.write,0x4015)
+emu.addMemoryCallback(guarded(function()
+ if enabled and ROW.calls>1 and emu.convertAddress(0xdb00).address//8192==6 then
+  local k='enabled'..enabled
+  ROW[k]=(ROW[k] or 0)+1
+ end
+end),emu.callbackType.exec,0xdb00)
+""".replace('ROW',key)
+
+
+WATCH+=levels('qm')
+
+
 def test(mode):
     q=json.loads(PROOF.read_bytes())
     image=ROM.read_bytes()
-    assert q['image']==S.H(image) and q['parent']==S.H(S.ROM.read_bytes())
+    assert q['image']==S.H(image) and q.get('previous_install',q['parent'])==S.H(S.ROM.read_bytes())
     if mode=='play':
         for name in (*NAMES,*CONTROLS):
             if name in q['play']:continue
@@ -88,7 +112,10 @@ def test(mode):
                         rows=Menu.menu(image,42,75)
                     cues=range(14)
                 else:
-                    rows=Menu.menu(image,69+F.NAMES.index(name),75)
+                    with patch.object(Menu,'WATCH',Menu.WATCH+levels('cf')):
+                        rows=Menu.menu(image,69+F.NAMES.index(name),75)
+                    if name=='JAY MCCRAY':
+                        assert all(r.get('enabled15',0)>=270 for r in rows),rows
                     cues=F.Host.TRACKS.get(name,F.Events.TRACKS)
                 for i,(r,cue) in enumerate(zip(rows,cues,strict=True)):
                     assert r['songs'].get('s'+str(cue),0)>=275 and r['stores'],(name,i,r)

@@ -25,8 +25,14 @@ passed all five of his rooms and all 14 cues. Other characters retain their
 earlier checks. [Public download verification](shared-nightly-current.json)
 matches the [installed file](music-eight-delivery-1214.json).
 
-Jay McCray is reopened for audible playback review. The register checks
-below did not establish that the intended composition was audible.
+Jay's mixer fix shipped in c8376609. The previous mixer disabled all four
+music voices on each of 366 ticks. The corrected host synchronizes both
+enable masks. All 14 cues passed the channel check. The [overworld check](jay-mix-1214.json)
+matched 299 of 300 ticks of source pulse, triangle and noise writes. Tick
+one contained extra startup writes. This is a register comparison only.
+The short substitute samples still lack the original pitched bass. The
+optional shadow adapter is a separate experiment outside this build.
+See [candidate tests](jay-proof-1214.json) and [installed tests and inverse](jay-delivery-1214.json).
 
 The [combined receipt](music-eight-1214.json) covers the reconstructed banks,
 112 menu selections, the eight 1-1 openings and eight comparison characters.
