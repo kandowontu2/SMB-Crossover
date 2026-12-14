@@ -1,0 +1,205 @@
+{
+  "source_ROM_SHA256": "e34901acf6917495890ef79ddb33e4641ea309a803d777a27a198e8802c9b4a0",
+  "source_recipe_SHA256": "12a7ba73ac2d919e96aac2ac3df5aca4f585d1499f31f2d7483294bad25a3f7b",
+  "layout": {
+    "BB_CORE": {
+      "start": 45206,
+      "bytes": 3929,
+      "SHA256": "872580b59bd22227d9e25efcbe4fb3b11aa9176126655d63c80dc88d502b980b"
+    }
+  },
+  "exports": {
+    "BbMusicInit": 46269,
+    "BbMusicCue": 46318,
+    "BbMusicTick": 46364,
+    "BbMusicStop": 46401
+  },
+  "private_bytes": 60,
+  "channel_statuses": [
+    28493,
+    28503,
+    28513,
+    28522
+  ],
+  "passed": true,
+  "qualification": {
+    "passed": true,
+    "paired_ticks": 66752,
+    "music": [
+      {
+        "command": 28,
+        "frames": 8192,
+        "ordered_APU_intents": 15932,
+        "ordered_SHA256": "890005f8abc02e6fc622be291448fd785dbe595f4c3ed661837fc046ff15120e",
+        "first_all_channels_inactive_frame": null,
+        "first55byte_state_repeat": {
+          "first": 1,
+          "repeat": 801,
+          "period": 800
+        },
+        "peak_component_model_cycles": 4368
+      },
+      {
+        "command": 29,
+        "frames": 8192,
+        "ordered_APU_intents": 3455,
+        "ordered_SHA256": "48c5484bef923997fb9e6c276d0a927573f857d12874240c085a7a3fe5767aae",
+        "first_all_channels_inactive_frame": 1611,
+        "first55byte_state_repeat": {
+          "first": 1611,
+          "repeat": 1612,
+          "period": 1
+        },
+        "peak_component_model_cycles": 3510
+      },
+      {
+        "command": 30,
+        "frames": 8192,
+        "ordered_APU_intents": 13271,
+        "ordered_SHA256": "343e953dd5e7a52d2419887e33f70ed5a6fe3989334893e4c139a02676ac8dd0",
+        "first_all_channels_inactive_frame": 5265,
+        "first55byte_state_repeat": {
+          "first": 5265,
+          "repeat": 5266,
+          "period": 1
+        },
+        "peak_component_model_cycles": 3511
+      },
+      {
+        "command": 31,
+        "frames": 8192,
+        "ordered_APU_intents": 19282,
+        "ordered_SHA256": "a72f06fe1e34b7ee02751aea15ced383d3e8956692608e771c6d34407938ac3a",
+        "first_all_channels_inactive_frame": null,
+        "first55byte_state_repeat": {
+          "first": 1,
+          "repeat": 3601,
+          "period": 3600
+        },
+        "peak_component_model_cycles": 4368
+      },
+      {
+        "command": 32,
+        "frames": 8192,
+        "ordered_APU_intents": 483,
+        "ordered_SHA256": "ef98bb5c00a0a8056d819b31f7fc263517c7d4fcb6465d0bda11587556ba7c21",
+        "first_all_channels_inactive_frame": 221,
+        "first55byte_state_repeat": {
+          "first": 221,
+          "repeat": 222,
+          "period": 1
+        },
+        "peak_component_model_cycles": 1294
+      },
+      {
+        "command": 33,
+        "frames": 8192,
+        "ordered_APU_intents": 79,
+        "ordered_SHA256": "b8047a1d08ecc86f6770c4ad4a7cd13250f6facd72551914efead8af3eb799e9",
+        "first_all_channels_inactive_frame": 53,
+        "first55byte_state_repeat": {
+          "first": 53,
+          "repeat": 54,
+          "period": 1
+        },
+        "peak_component_model_cycles": 727
+      },
+      {
+        "command": 34,
+        "frames": 8192,
+        "ordered_APU_intents": 4812,
+        "ordered_SHA256": "fd0f89c6fe10a89efa97015347dba98e9e45739d0eb73c42efac3af9a2d93bad",
+        "first_all_channels_inactive_frame": null,
+        "first55byte_state_repeat": {
+          "first": 687,
+          "repeat": 3375,
+          "period": 2688
+        },
+        "peak_component_model_cycles": 4382
+      }
+    ],
+    "directed_music_transitions": 49,
+    "dirty_RAM_constructors": 256,
+    "source_state_bytes": 55,
+    "source_state_and_ordered_APU_exact": true,
+    "physical_AXYP_SP_and_foreground_pointer_preserved": true,
+    "source_heads": 353,
+    "source_data_writes": [
+      0,
+      1,
+      2,
+      3,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      15,
+      202,
+      203,
+      204,
+      205,
+      206,
+      207,
+      208,
+      209,
+      210,
+      211,
+      212,
+      213,
+      214,
+      215,
+      216,
+      217,
+      218,
+      219,
+      220,
+      221,
+      222,
+      223,
+      224,
+      225,
+      226,
+      227,
+      228,
+      229,
+      230,
+      231,
+      232,
+      233,
+      234,
+      235,
+      236,
+      237,
+      238,
+      239,
+      240
+    ],
+    "strict_write_extent": {
+      "private": [
+        28477,
+        28537
+      ],
+      "cpu_scratch": [
+        29149,
+        29152
+      ],
+      "APU": [
+        29314,
+        29330
+      ],
+      "dirty": [
+        29354,
+        29370
+      ],
+      "virtual_DMC": [
+        28532,
+        28536
+      ]
+    },
+    "DMC_init_only_zero": true,
+    "status_read": "Original LDA4015 OR15 is projected as DMC-off LDA0 OR15; no selected cue enables DMC.",
+    "callbacks": "Typed AXYP-preserving status/buffer models only; actual current host/mixer/IRQ/native playback unqualified."
+  }
+}

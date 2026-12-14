@@ -61,12 +61,19 @@ def main(C=C,count=50,labels=False):
     fields=('character','events','hash','ticks','pixel_hash')+(('first','last') if labels else ())
     delta=[a['character'] for a,b in zip(*tests) if any(a[k]!=b[k] for k in fields)]
     report=dict(parent=H(raw),candidate=H(image),differences=delta,rows=tests[1],passed=not delta)
+    C.OUT.mkdir(exist_ok=True,parents=True)
     (C.OUT/'regression.json').write_text(json.dumps(report)+'\n')
     assert not delta,delta
 
 if __name__=='__main__':
     import sys
-    if '--bt' in sys.argv:
+    if '--metal' in sys.argv:
+        import compose_metal_music_1213 as Metal
+        main(Metal,58,True)
+    elif '--bubble' in sys.argv:
+        import compose_bubble_music_1213 as BB
+        main(BB,56,True)
+    elif '--bt' in sys.argv:
         import compose_battletoads_music_1213 as Bt
         main(Bt,52,True)
     elif '--rcr' in sys.argv:
