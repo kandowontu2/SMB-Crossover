@@ -1,0 +1,85 @@
+{
+  "passed": true,
+  "native": false,
+  "installed": false,
+  "parent_SHA256": "d97a43f79298d25f0666b2df50f061d12cda4ae8317644e8f9ac3c10b5d4ed81",
+  "candidate_SHA256": "5499b4e826b8f89c2ef7332dbfafb06cc05e42094baf27414af825dba4b35de1",
+  "source_SHA256": "cec56e73715df77aa12f540736600681a5ff60e30e8ea87f9d0e449c2d4b4c5b",
+  "changed_byte": {
+    "physical_PRG": 25,
+    "CPU": 49097,
+    "old": 15,
+    "new": 3
+  },
+  "header": "a7232fc62354dfbde732156cd49e287a",
+  "source": {
+    "passed": true,
+    "actual_cold": [
+      {
+        "cycles": 536179,
+        "reads": 24600,
+        "invalidations": {
+          "2": 1,
+          "3": 0
+        },
+        "first_payload": 2
+      },
+      {
+        "cycles": 536179,
+        "reads": 24600,
+        "invalidations": {
+          "2": 1,
+          "3": 0
+        },
+        "first_payload": 2
+      }
+    ],
+    "warm_cases": 7168,
+    "saved_cycles_per_call": {
+      "360": 7168
+    },
+    "actual_retire_reload": [
+      {
+        "cycles": 536404,
+        "reads": 24600
+      },
+      {
+        "cycles": 536224,
+        "reads": 24600
+      }
+    ],
+    "actual_IRQ": {
+      "injections": {
+        "0": 182,
+        "1": 62
+      },
+      "reached_heads": 40,
+      "minimum_SP": 213,
+      "vector_code_SHA256": "8af1e8156ac2ae750a69466fd0437f18d089645a0df552b01f02345b8a3e55b9",
+      "exact": "AXYP(B-only), PC/SP, all ZP/native0100..017A/33SMC, live caller stack, all4 WRAM and mappings at every reached checker instruction. Actual IRQ legitimately writes PPU registers; injected timing is not a performance sample."
+    },
+    "current_music": {
+      "exact_installed_extent": {
+        "start": 53248,
+        "bytes": 3845,
+        "end": 57093,
+        "SHA256": "d71085a811956950f6559beec89d174f0f2ee37a4a7b8931141fdf075fe2c0ae"
+      },
+      "physical_PRG": 16,
+      "recipe_SHA256": "1612bc137329de498ef660a733cdd3b567744ae4c76267ea9bf3816f3c6bf717",
+      "inherited_receipt_SHA256": "0cc106478ef6a8979d06ce874463bf52b9b2a772ce6c49abd1f7810a6db96fb5",
+      "projected_fields": {
+        "RgAudioRam": 28477,
+        "RgAudioCpuZp": 29149,
+        "GuestNativeApu": 29314,
+        "GuestNativeDirty": 29354,
+        "GuestNativeStatusSTA": 60651
+      },
+      "scope": "Exact installed projected native music driver binding, native-state/APU storage outside WRAM2/3 header tails. Current initialized busy-NMI execution remains root footer-controller qualification."
+    },
+    "exact": "Complete current actor/renderer WRAM, ordered private writes, AXYP/SP/PC, native ZP/SMC/live frame, maps and PPU.",
+    "immutable_tail_writes": 0,
+    "source_bus": "Existing four-bank bus; no current music/NMI execution claimed.",
+    "scope": "Normal current initialized Metal actor constructors and valid warm predicate; real unconditional retirement/reload. No arbitrary damaged tails or private-failure-Y equivalence."
+  }
+}
