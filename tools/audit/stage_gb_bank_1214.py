@@ -14,6 +14,9 @@ OUT=S.ROOT/'build/stage-gb-1214'
 def prior(raw):
     # Recover the pre-Celeste baseline in memory. A matching digest proves
     # that all screened CHR tails and selector addresses stayed unchanged.
+    if S.H(raw)=='6074f145eb60d3b1b4de25dc04e5da471e9607044dc4a77ad5710a28d1d6476f':
+        import roll_music_1214 as Roll
+        raw=Roll.build(raw,reverse=True)
     if S.H(raw)==CF_SETS:
         import cf_area_sets_1214 as CF
         raw=CF.build(raw,reverse=True)
