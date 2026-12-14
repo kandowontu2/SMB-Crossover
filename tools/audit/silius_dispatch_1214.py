@@ -41,8 +41,7 @@ Run:
  inx
  stx $5115
  jsr $bc00
- lda #$ff
- sta $5117
+ ; Keep the E125 kit visible while the DMC fetches the rest of its sample.
  lda #$fe
  sta $5114
  lda #$8e
@@ -108,7 +107,7 @@ Old:
 WATCH="""
 qm={calls=0,songs={},pitches=0}
 emu.addMemoryCallback(guarded(function()
- if bankAt(0xe000)==125 then
+ if bankAt(0xe000)==125 and emu.read(0xbc00,emu.memType.nesDebug)==0xa8 and emu.read(0xbc01,emu.memType.nesDebug)==0xa2 then
   qm.calls=qm.calls+1
   local song=emu.read(0xdbf0,emu.memType.nesDebug)
   qm.songs['s'..song]=(qm.songs['s'..song] or 0)+1
