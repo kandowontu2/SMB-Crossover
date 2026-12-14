@@ -159,3 +159,21 @@ Baseline now65identities after SMB3Luigi/Toad/Peach,Raphael/Michelangelo/
 Donatello,Popo/Nana. FF accepted-route18-edit candidate4421241e is built
 and inverse-checked, with four-class and foreign-control Main/NMI source
 comparisons running. It is not installed or native-qualified yet.
+
+Native accepted-route4421241e now passes all4FF openings and Mario/Prince
+controls. FF save exactly612cycles/update versus82ae. Lag remains64forFF.
+Mario matches. Prince is42cycles/update slower idle and47slower walking,
+same96lag. Record as a tradeoff, not a global-free improvement. Agent is
+checking whether foreign guard layout can avoid that regression. Receipt
+dispatch.json ff_accepted_trial. No installation yet.
+
+Baseline now73identities after Alex/Ryan/Rash/Zitz and all4SMB2 identities.
+Arthur next candidate is an unchanged-cookie directC70 verifier bracket
+inCF, avoiding an extraA85farcall (~1125cycles/update estimate). Current
+CFfunding is unresolved; no code or performance claim yet. Dispatch agent
+is shifting from unfundedFFsideguard to heavyQuickMan-specific transport.
+
+Baseline now81identities after Doki4,Bub,Bob,SMB3Bowser,SMB1Bowser. SMB3Bowser idle1734688/48 (~36139/update). FFaccepted source receipt passed; foreign tradeoff remains explicit. Arthur agent authorized normal initialized producer qualification for warmheader plus fullcold verified tail, preserving real invalidation before owner writes. Arbitrary corrupted-tail behavior is outside gameplay acceptance; actual cold/header ownership invariants must be proven.
+
+
+Delivered4421241e FFaccepted route:612cycles saved/update all4FF;Prince+42/47cycles overhead;lag unchanged. Six candidate openings and three installed checks pass. StableDrive upload bytes verified. New IRQ narrowcheck still in progress as additional coverage; full pairedMain/NMI passed. Recovery compose_ff_accepted_route_lag_1214.inverse restores82ae8f9f.

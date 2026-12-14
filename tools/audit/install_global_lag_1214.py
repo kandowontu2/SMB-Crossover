@@ -1,5 +1,6 @@
 """Install the exact eight-opening-tested visibility and FF candidate."""
 import json
+import sys
 from pathlib import Path
 import trace_gb_audio_1214 as T
 import compose_ff_echo_lag_1214 as F
@@ -10,11 +11,21 @@ OUT=Path('build/global-lag-1214')
 
 def main():
     raw=T.B.ROM.read_bytes()
-    image=V.transform(F.compose(raw))
-    assert F.inverse(V.transform(image,True))==raw
-    q=json.loads((OUT/'dispatch.json').read_bytes())['combined_trial']
-    assert q['image']==T.H(image) and len(q['rows'])==8
-    for p in ('build/ff-echo-lag-1214/receipt.json','build/shared-visible-frame-1214/receipt.json'):
+    accepted='--accepted' in sys.argv
+    if accepted:
+        import compose_ff_accepted_route_lag_1214 as A
+        image=A.compose(raw)
+        assert A.inverse(image)==raw
+        key='ff_accepted_trial'
+        receipts=('build/ff-accepted-route-lag-1214/receipt.json',)
+    else:
+        image=V.transform(F.compose(raw))
+        assert F.inverse(V.transform(image,True))==raw
+        key='combined_trial'
+        receipts=('build/ff-echo-lag-1214/receipt.json','build/shared-visible-frame-1214/receipt.json')
+    q=json.loads((OUT/'dispatch.json').read_bytes())[key]
+    assert q['image']==T.H(image) and len(q['rows'])==(6 if accepted else 8)
+    for p in receipts:
         assert json.loads(Path(p).read_bytes())['passed']
     script,target=T.B.SHARED/'controller.lua',T.B.SHARED/'candidate.nes'
     idle=script.read_bytes()
@@ -37,7 +48,7 @@ def main():
             print('Installed check',name,flush=True)
         report['passed']=True
         source=json.loads((OUT/'dispatch.json').read_bytes())
-        source['delivery']=report
+        source['accepted_delivery' if accepted else 'delivery']=report
         (OUT/'dispatch.json').write_text(json.dumps(source))
     except BaseException:
         T.B.ROM.write_bytes(raw)
