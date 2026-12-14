@@ -126,7 +126,11 @@ HostReturn:
  jmp $9a0c
 Tracks:
  .byte """+','.join(map(str,TRACKS))+'\n'
-def player():
+def player(tracks=None,tables=None):
+    if (tracks is None)!=(tables is None):
+        raise ValueError('Supply both score and instrument tables')
+    if tracks is not None and len(tracks)!=len(tables['PulseGain']):
+        raise ValueError('Each track requires an instrument row')
     src=Audio.PLAYER.replace('$bf','$df').replace('sta $4000,y','jsr $ec14').replace('sta $4003,y','jsr $a590').replace('sta $4002,y','jsr $a595')
     src=src.replace('sta $4015','jsr $a59a')
     helpers='.segment "WRITE"\n'
@@ -154,7 +158,13 @@ Mark2:
     for label,pc in obj['symbols'].items():
         if re.fullmatch('W[0-9a-f]{2}',label):src=src.replace('sta $40'+label[1:],f'jsr ${pc:04x}')
     assert 'sta $40' not in src
-    code,_=Audio.S.compile_score(src+Audio.instruments(),True,0xc000)
+    if tracks is not None:
+        # The Mini score's instrument 9 and track 6 have custom overrides.
+        src=src[:src.index(' lda Instruments,x\n and #$f0')]+src[src.index('Set:\n lda Step,x'):]
+    instruments=Audio.instruments() if tables is None else Audio.instrument_tables(tables)
+    code,_=Audio.S.compile_score(src+instruments,True,0xc000,tracks)
+    if len(code['images']['PLAYER'])>0x1f00:
+        raise ValueError('Player overlaps private state')
     return code,obj['images']['WRITE']
 def build(raw):
     code,stores=player()

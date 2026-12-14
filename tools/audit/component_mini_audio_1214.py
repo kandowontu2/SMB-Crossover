@@ -218,6 +218,14 @@ def instruments():
         tables['PulseMod'].append(int(bool(lo|hi) and addr!=0x14852))
         length=raw[bank+wave]
         tables['WaveLength'].append(max(1,round((256-length)*60/256)) if raw[bank+wave+5]&64 else 0)
+    return instrument_tables(tables)
+
+def instrument_tables(tables):
+    tables=dict(tables)
+    if set(tables)!={'PulseGain','PulseLength','PulseDuty','PulseMod','WaveLength'}:
+        raise ValueError('Missing or unknown instrument column')
+    if not tables['PulseGain'] or len({len(col) for col in tables.values()})!=1:
+        raise ValueError('Inconsistent instrument column lengths')
     for prefix,divider in [('Triangle',32),('Pulse',16)]:
         values=[round(1789773/(divider*440*2**((n-33)/12)))-1 for n in range(90)]
         assert min(values)>=0 and max(values)<2048

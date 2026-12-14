@@ -34,14 +34,20 @@ def sources():
 def intern(table,value):
     if value not in table:table.append(value)
     return table.index(value)
-def pack():
+def pack(tracks=None):
     events=[EMPTY]
     patterns=[]
     orders=[]
-    for tempo,sequence in sources():
+    for tempo,sequence in sources() if tracks is None else tracks:
+        if not 1<=tempo<=255 or not 1<=len(sequence)<=255:
+            raise ValueError('Tempo and order count must be nonzero bytes')
         orders.append((tempo,[intern(patterns,p) for p in sequence]))
+    if not orders or sum(2+len(seq) for _,seq in orders)>256:
+        raise ValueError('Order directory must fit one indexed page')
     streams=[]
     for pattern in patterns:
+        if len(pattern)!=64 or any(len(row)!=4 for row in pattern):
+            raise ValueError('Each pattern must have 64 four-channel rows')
         stream=bytearray()
         skip=0
         for row in pattern:
@@ -212,8 +218,8 @@ Advance:
 Done:
  rts
 """
-def compile_score(extension="",private=False,origin=0xa000):
-    events,patterns,orders,streams=pack()
+def compile_score(extension="",private=False,origin=0xa000,tracks=None):
+    events,patterns,orders,streams=pack(tracks)
     def table(name,values):
         return name+': .byte '+','.join(map(str,values))+'\n'
     labels=['P'+str(i) for i in range(len(streams))]
