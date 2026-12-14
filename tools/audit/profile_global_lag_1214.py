@@ -7,7 +7,7 @@ import run_global_opening_lag_1129 as G
 
 OUT=Path('build/global-lag-1214')
 
-def run(names):
+def run(names,light=False):
     raw=T.B.ROM.read_bytes()
     script,target=T.B.SHARED/'controller.lua',T.B.SHARED/'candidate.nes'
     idle=script.read_bytes()
@@ -17,8 +17,12 @@ def run(names):
     try:
         with T.patch.object(G.Cadence,'controller',lambda image,row:T.Q.controller(image,row,0x25)):
             for name in names:
-                text=G.dispatch_controller(raw,roster[name],costs=True)
-                assert 'shared_dispatch=dispatchReport()' in text
+                if light:
+                    with T.patch.object(T.Q,'WATCH','qm={}\n'):
+                        text=T.Q.controller(raw,roster[name],0x25)
+                else:
+                    text=G.dispatch_controller(raw,roster[name],costs=True)
+                    assert 'shared_dispatch=dispatchReport()' in text
                 result=T.native(script,target,raw,text)
                 result.pop('audio',None)
                 receipt['rows'][name]=result
@@ -48,4 +52,4 @@ def run(names):
     path.write_text(json.dumps(receipt))
 
 if __name__=='__main__':
-    run(sys.argv[1:] or ['MARIO','MINI MARIO','PRINCE PERSIA'])
+    run([s for s in sys.argv[1:] if s!='--light'] or ['MARIO','MINI MARIO','PRINCE PERSIA'],light='--light' in sys.argv)

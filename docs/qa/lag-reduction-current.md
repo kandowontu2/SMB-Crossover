@@ -177,3 +177,28 @@ Baseline now81identities after Doki4,Bub,Bob,SMB3Bowser,SMB1Bowser. SMB3Bowser i
 
 
 Delivered4421241e FFaccepted route:612cycles saved/update all4FF;Prince+42/47cycles overhead;lag unchanged. Six candidate openings and three installed checks pass. StableDrive upload bytes verified. New IRQ narrowcheck still in progress as additional coverage; full pairedMain/NMI passed. Recovery compose_ff_accepted_route_lag_1214.inverse restores82ae8f9f.
+
+Baseline91/101identities confirmed from actual compiled roster union. Remaining:VicViper,Octopus,TwinBee,Pentarou,MrGimmick,Sonic,SuperSonic,Iron,Beans,Goku. Light observer completed all6wrestlers; detailed farcall observer timeout was instrumentation overhead. Wrestler samples48idle+48walk; do not compare totalcost against16walking samples. Burns/Smith alsoheavy32-33kidle.
+
+
+Idle/walk initial baseline101/101identities complete across retained build-hashed groups. FinalSonic/SuperSonic each~35794idlecycles/update; light observer resolved oldtimeout. Ships use16idle+16walk samples, so do not compare rawtotals with48idle identities. Full abilities/populatedscreen/transition sweeps remain. Goal not complete. Quick candidate4ba7e639 source78688cases qualified, pending native; no nightly change.
+
+
+Quick4ba7e639 native paired opening passes: idle1475523->1427557/48, walk498970->485225/16, lag64->62. ActualB8..39+A48..51 test costsreduce with identicalterminalx68y160frame746, lag64unchanged duringabilities. Receiptquick_trial/ability. No installation; sourceactiveprojectile/IRQ/NMI checks and recovery recipe remain. Arthur realcold/readback/retire plus7otherowner transitions passed initializedproducer proof; finiteIRQ remains.
+
+
+Ability sweep now8initial identities via profile_roster_abilities_1214.py. ActualB duringticks8..39,A48..51 plusright, nativecontroller; noRAMwrites/captures. Mario/Mini/Mega/Samus/Bill/Pit0lag samples;Link10,Simon5. Shortdeclaredinitialpower opening only, not everyupgrade/maxprojectile stress. Source/ability_samples keyed4ba7hash. Idle101baseline doesnotcompletefullgoal.
+
+
+Abilitysamples16identitiescomplete at4ba7. Newlag:Rygar3,Scrooge9,Bass41,Ryu7,Sophia29,Kirby16,Chip4,Mac0 in64updates. Sourceinputsinitialpower attacks+jump only; spikesneedseparatepopulation/upgrade coverage. Quickwarmalready4byte andKarnovepochtags alreadyoptimized, so agentdispatch shiftingtoKarnovcontext/routing. NoextraROMchanges.
+
+
+Ability24identitiescomplete:Mike0lag,SMB3Mario5,Leonardo1,all4FF64,Arthur64 inshortopeningattack/jump samples. WWF newcandidate avoids copying/rebuilding19bytehardwareframes3times/update (~1800cycleestimate), preserving deeperliveframe; stackdepth/IRQ proof required. ArthurQuickconstructorroundtrip passed realversion7 coldcode; old4bank sourceNMI fixture fails8bankmusicmodel, no candidateNMIfailure established.
+
+
+Ability32identitiescomplete. Proto/Lance/ZeldaIILink0lag;Rogue30,Grant4,Sypha3,Alucard7,Getsu1 in64updates. Arthurirqstagepassed on1e1c3adf; oldremaininglistnotcurrentaudit, rootnative/ownershipalreadyobserved andfinalscopebeingreconciled. No install claim until installedbytes test.
+
+
+Ability40identitiescomplete. Newlag GBPit0,Karnov64,Darkwing28,Roll8,Jay32,Steve43,MetaKnight18,Dale3. Eachshortinitialpower native attack+jump sample; nofullupgrades/populatedclaims. Arthurstageownership+irq-nmi pass flags recorded, qualifiedfalse includes stalegenericlist pendingfinalsourceownerreport.
+
+Delivered1e1c3adf addsArthur1155cycle/update warmheader savings toQuick4ba. InstalledArthur/Quick andstablepublicbytesverified. Normalinitializedproducer scope, fullcoldverification retained. Arthurstill64lag. RecoveryArthur transform(reverse=True) restores4ba. Ability40/101, idle101/101. Goalactive.
