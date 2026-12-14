@@ -270,3 +270,11 @@ The $DFF0 cache tag switches between $43 for Contra Force and $53 for Sunny. Swi
 Music Test row 66 uses eleven Game Boy tracker arrangements adapted for NES pulse, triangle and noise. The percussion and envelopes approximate the original. The installed cue table reuses the star track for bonus, with repeated clear and game-over events. The five openings and 14 selections passed, along with a 65-row comparison and three-family reload test. No full-level or waveform equivalence claim.
 
 Physical CHR 110 contains all 24 Samus death pieces. CHR 111 through 113 now store Mini music. Samus draws from PRG10 and PRG13 were repacked together. The 43 Mesen frame hashes matched after first enemy contact. The WRAM4 tag $4D selects Mini in WRAM5 at $C000, with state at $DF00. Preserve PRG14 through $A77A, the PRG50 owner list and the PRG63, 66, 99 and 102 dispatch changes. See mini-samus-1214.json, mini-switch-1214.json and mini-delivery-1214.json.
+
+## December 14 Castlevania III
+
+Music Test rows 11 through 13 use a shared player in WRAM5 and distinct score sets in WRAM6. The five area requests for Grant, Sypha and Alucard are unique across the three sets. Bonus and event slots reuse cues. Preserve physical CHR 460 through 475 for the repacked poses and 476 through 493 for the 17,901-byte archive. Leave the 531-byte tail reserved.
+
+PRG14 $A2EC through $A57E hosts the shared loader. PRG66 dispatches to it for game and browser. Cache tags $31, $32 and $33 select the three sets. Preserve the PRG28 wrapper hooks and PRG83 and PRG85 pose records. E125 percussion starts at $F880, $F8C0 and $F9C0. Bass retains his full E127 sample.
+
+Mesen verified all 42 music selections, 15 room openings and three B-button attacks. The 66-row comparison aligns Sunny at the first nonzero pitch because it reloads after CV3. The three installed openings matched the private tests. Full levels and hardware playback remain untested. See cv3-delivery-1214.json and cv3-regression-1214.json.
