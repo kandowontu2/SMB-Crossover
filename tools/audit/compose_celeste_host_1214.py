@@ -159,6 +159,17 @@ def build(raw):
     code[0x1b00:0x1b00+len(host)]=host
     image,z=S.candidate(raw,[score,code])
     data=bytearray(image)
+    # B565 dispatches vanilla audio. Use the adjacent padding to pass
+    # Z=Celeste and X=0 through JMP, preserving the shared return address.
+    a=S.M.off(63,0xb565)
+    assert data[a-9:a-7]==bytes.fromhex('d00a')
+    data[a-8]=0x12 # Other owners used to fall through eight NOPs.
+    assert data[a:a+11]==bytes.fromhex('4cd8f0')+b'\xea'*8
+    data[a:a+10]=bytes.fromhex('a200ad0a73c9044cd8f0')
+    for bank in (109,110,119,120,125,127):
+        a=S.M.off(bank,0xf0d8)
+        assert data[a:a+5]==bytes.fromhex('a9008d1550')
+        data[a:a+5]=bytes.fromhex('f0038e1550')
     for pc,before,after in [(0xbb95,b'\xea'*18,obj['images']['GATE']),(0xaaac,bytes.fromhex('2022ae'),bytes.fromhex('2095bb'))]:
         a=S.M.off(5,pc)
         assert data[a:a+len(before)]==before and len(after)==len(before)
