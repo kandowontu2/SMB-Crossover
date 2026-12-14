@@ -7,6 +7,7 @@ import run_goku_menu_1213 as G
 from run_quick_host_1213 import B,H
 
 def watch(symbols,menu):
+    jr=symbols['DkActive']==0x6f4f
     data='''
 local function readDK(at)return emu.read(at,emu.memType.nesDebug)end
 local dk={ticks=0,pitch=0,requests={},hash=2166136261}
@@ -30,13 +31,15 @@ emu.addMemoryCallback(guarded(function(pc,v)
  end
 end),emu.callbackType.write,0x4000,0x400f)
 '''
+    if jr:data=data.replace('==47','==48').replace('==28','==40')
     return (data.replace('ENABLED','active' if menu else 'true')
             .replace('BANK','bank' if menu else 'bankAt')
             .replace('CUE',str(symbols['DkMusicCue'])).replace('TICK',str(symbols['DkMusicTick'])))
 
 def controller(image,symbols):
     rows=C.Menu.read_rows(image)
-    assert len(rows)==46 and rows[-1]['name']==C.Labels.tiles('DONKEY KONG')
+    jr=symbols['DkActive']==0x6f4f
+    assert len(rows)==46+jr and rows[-1]['name']==C.Labels.tiles('DONKEY KONG JR' if jr else 'DONKEY KONG')
     text=G.Quick.Menu.controller(image)
     names=[''.join(chr(v+48) if v<10 else chr(v+55) if v<36 else ' ' for v in r['name']).rstrip() for r in rows]
     text=text[:text.index('local heroes={')]+'local heroes='+Q.R.PREV.Timing.value(names)+text[text.index('\nlocal frame,'):]
@@ -53,6 +56,7 @@ def controller(image,symbols):
   active=false;press('start');assert(r('SoundTestPlaying')==0,'Stop responds '..name)
   if cue<13 then press('right')end""")]:
         text=G.one(text,a,b)
+    if jr:text=text.replace('local i=46','local i=47').replace('readDK(0x73c9)==45','readDK(0x73c9)==46')
     Q.R.PREV.LuaRuntime().compile(text)
     return text
 
@@ -73,18 +77,35 @@ def run(image,symbols,masks,installed=False):
     roster=Q.R.PREV.roster(image)
     rows=[]
     try:
-        for name in ['DONKEY KONG','DONKEY KONG JR','GOKU','MARIO','QUICK MAN']:
-            for role in range(5 if name=='DONKEY KONG' and not installed else 1):
+        names=['DONKEY KONG','DONKEY KONG JR','GOKU','MARIO','QUICK MAN']
+        if symbols['DkActive']==0x6f4f:
+            names=['DONKEY KONG JR','DONKEY KONG']+[n for n in roster if n.startswith('FF ')]
+        for name in names:
+            for role in range(5 if name==names[0] and not installed else 1):
                 scene,room=Q.R.scene(image,role)
                 if installed:assert raw==scene
                 else:target.write_bytes(scene)
                 setup,callbacks=watch(symbols,False).split('emu.addMemoryCallback',1)
                 with patch.object(Q,'WATCH','emu.addMemoryCallback'+callbacks),patch.object(Q,'OBS',Q.OBS+setup):
                     text=Q.controller(scene,roster[name],room)
+                compare_motion=name=='DONKEY KONG JR' and role==1
+                if compare_motion:
+                    # The underwater entrance can hold Jr in place. Compare
+                    # controller endpoints to the delivered build directly.
+                    text=G.one(text,"ticks==64 and phases[2].after.x>phases[2].before.x,'Right moves through the empty opening'",
+                        "ticks==64,'Complete underwater audio sample'")
+                    prior,_=Q.R.scene(raw,role)
+                    target.write_bytes(prior)
+                    baseline=native(script,target,prior,text.replace(H(scene),H(prior)))
+                    target.write_bytes(scene)
                 obs=native(script,target,scene,G.one(text,'qm=qm,audio=audio','qm=dk,audio=audio'))
                 d=obs['qm']
+                if compare_motion:
+                    for result in (baseline,obs):
+                        print('Water X',result['phases'][1]['before']['x'],result['phases'][1]['after']['x'],flush=True)
+                    assert all(baseline['phases'][1][k]['x']==obs['phases'][1][k]['x'] for k in ('before','after'))
                 print(name,role,d,flush=True)
-                if name=='DONKEY KONG':
+                if name==names[0]:
                     assert d['requests'][-1]==masks[role] and d['ticks']>=64 and d['pitch']>0
                 else:assert not d['ticks'] and not d['requests']
                 rows.append(dict(name=name,role=role,dk=d))
@@ -101,7 +122,10 @@ def run(image,symbols,masks,installed=False):
         assert raw==shared.read_bytes()==B.ROM.read_bytes()
 
 if __name__=='__main__':
+    import sys
+    if '--jr' in sys.argv:import compose_dkjr_music_1213 as C
     image,symbols=C.build(B.ROM.read_bytes())
     print(H(image),symbols,flush=True)
     result=run(image,symbols,C.MASKS)
+    C.OUT.mkdir(exist_ok=True,parents=True)
     (C.OUT/'candidate.json').write_text(json.dumps(result)+'\n')

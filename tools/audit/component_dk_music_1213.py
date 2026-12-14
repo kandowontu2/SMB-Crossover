@@ -62,13 +62,6 @@ def component(layout=None,fields=None,*,spec=None):
  heads,initial=spec.get('source_heads',source_heads)(prg);occupied=set(heads)
  state=spec.get('state',STATE)
  projected={a:fields['RgAudioRam']+i for i,a in enumerate(state)}
- # Keep every inline stream whole. The 141-byte eighth cue has its own slot.
- groups=[(0xfe59,0xfe8f),(0xfe8f,0xfeb0),(0xfeb0,0xfecf),(0xfecf,0xff05),
-         (0xff05,0xff20),(0xffad,0xffbe),(0xffbe,0xffc4),(0xffc4,0xffcd)]
- data1={};cursor=layout['DK_DATA1'][0]
- for a,z in groups:
-  for at in range(a,z):data1[at]=cursor;cursor+=1
- data2={at:layout['DK_DATA2'][0]+at-0xff20 for at in range(0xff20,0xffad)}
  # Pitch and duration lookup rows stay source-exact; place them in the core.
  tables={at:f'DkData{at:04X}' for at in range(*spec.get('tables',(0xfb00,0xfb62)))}
  mapping={at:f'DkInline{at:04X}'for at in range(*spec.get('data',(0xfe59,0xffcd)))}
@@ -82,6 +75,7 @@ def component(layout=None,fields=None,*,spec=None):
  writes=[]
  for pc in heads:
   if pc==spec.get('split_pc'):
+   lines.append(f' jmp DkP{pc:04X}')
    lines.append('.segment "DK_HELPERS"')
   op=source_byte(prg,pc);name,mode=MPU.disassemble[op];n=SIZE[mode]
   value=source_byte(prg,pc+1)if n==2 else source_byte(prg,pc+1)|source_byte(prg,pc+2)<<8 if n==3 else None
@@ -104,8 +98,12 @@ def component(layout=None,fields=None,*,spec=None):
    assert name in ('STA','STX','STY')
    if value==0x4017:
     assert pc==spec.get('frame_pc',0xfa4a);line='nop' # Host owns the APU frame sequencer.
+   elif value==0x4011:
+    assert 'dac_address'in spec and name=='STA'and mode=='abs',('Unleased DAC intent',hex(pc))
+    line=f"sta ${spec['dac_address']:04x}" # Private logical DAC; never a mixer-buffer offset.
    else:
     index=value-0x4000;suffix=',x'if mode=='abx'else',y'if mode=='aby'else''
+    assert 0<=index<16,('APU ABI extent',hex(pc),hex(value))
     line=f'{name.lower()} GuestNativeApu+{index}{suffix}\n php\n inc GuestNativeDirty+{index}{suffix}\n plp'
     writes.append((pc,name,value,mode))
   else:
@@ -117,11 +115,14 @@ def component(layout=None,fields=None,*,spec=None):
    lines.append(' jmp DkForbidden')
  lines+=['DkForbidden:',' brk']
  if 'DK_HELPERS'in layout:lines.append('.segment "DK_HELPERS"')
+ if 'tables_segment'in spec:lines.append(f".segment \"{spec['tables_segment']}\"")
  for at in tables:lines +=[tables[at]+':',f'.byte {source_byte(prg,at)}']
+ if 'DK_HELPERS'in layout:lines.append('.segment "DK_HELPERS"')
  initname='DkMusicInit';cuename='DkMusicCue';tickname='DkMusicTick'
  initial_tail=['lda #1','sta RgAudioRam+21']if 'initial_tail'not in spec else spec['initial_tail']
  clear_tail=['sta RgAudioRam+23']if not spec else[]
- lines +=[initname+':',' php',' pha',' txa',' pha',f' ldx #{22 if not spec else len(state)}',' lda #0','DkClear:',
+ if 'dac_address'in spec:clear_tail.append(f"sta ${spec['dac_address']:04x}")
+ lines +=[initname+':',' php',' pha',' txa',' pha',f' ldx #{22 if not spec else len(state)-1}',' lda #0','DkClear:',
           ' sta RgAudioRam,x',' dex',' bpl DkClear',*clear_tail,*initial_tail,
           ' pla',' tax',' pla',' plp',' rts',cuename+':',f' sta ${projected[0xfd]:04x}',' rts',
           tickname+':',' php',' pha',' txa',' pha',' tya',' pha',' lda $03',
@@ -155,25 +156,29 @@ def component(layout=None,fields=None,*,spec=None):
  else:raise AssertionError('Long branch convergence')
  return dict(program,layout=layout,fields=fields,projection=projected,source_initial=initial,
              source_heads=heads,source_writes=writes,data_mapping={at:program['symbols'][name]for at,name in mapping.items()},
-             original_ROM_SHA256=Oracle.ROM_SHA256,private_bytes=24)
+             original_ROM_SHA256=Oracle.ROM_SHA256,private_bytes=len(state)+(0 if spec else 1),
+             dac_address=spec.get('dac_address'))
 
 class PortBus(list):
  def __init__(self,p):
-  super().__init__([0]*65536);self.p=p;self.events=[];self.writes=[];self.ready=False
+  super().__init__([0]*65536);self.p=p;self.events=[];self.writes=[];self.touched=set();self.ready=False
   for name,image in p['images'].items():
    at=p['layout'][name][0];list.__setitem__(self,slice(at,at+len(image)),image)
   self.ready=True
  def __setitem__(self,a,v):
   assert isinstance(a,int)
   if self.ready:
-   allowed=(0x100<=a<0x200 or a in (3,4)or self.p['fields']['RgAudioRam']<=a<self.p['fields']['RgAudioRam']+24
+   allowed=(0x100<=a<0x200 or a in (3,4)or self.p['fields']['RgAudioRam']<=a<self.p['fields']['RgAudioRam']+self.p['private_bytes']
        or self.p['fields']['RgAudioCpuZp']<=a<self.p['fields']['RgAudioCpuZp']+2
-       or self.p['fields']['GuestNativeApu']<=a<self.p['fields']['GuestNativeApu']+40
-       or self.p['fields']['GuestNativeDirty']<=a<self.p['fields']['GuestNativeDirty']+40)
+       or self.p['fields']['GuestNativeApu']<=a<self.p['fields']['GuestNativeApu']+16
+       or self.p['fields']['GuestNativeDirty']<=a<self.p['fields']['GuestNativeDirty']+16
+       or a==self.p.get('dac_address'))
    assert allowed,('Unowned port write',hex(a),v)
    self.writes.append((a,v))
+   self.touched.add(a)
    base=self.p['fields']['GuestNativeApu']
-   if base<=a<base+40:self.events.append((0x4000+a-base,v))
+   if base<=a<base+16:self.events.append((0x4000+a-base,v))
+   elif a==self.p.get('dac_address'):self.events.append((0x4011,v))
   return list.__setitem__(self,a,v)
 
 def port_call(c,name,a=0,x=2,y=0,pflags=0x24):
@@ -191,7 +196,7 @@ def port_call(c,name,a=0,x=2,y=0,pflags=0x24):
  return c.processorCycles-before,list(m.events)
 
 def qualify(p):
- prg=original();rows=[];initial=seed(prg);total=0
+ prg=original();rows=[];initial=seed(prg);total=0;write_union=set()
  for mask in Oracle.MASKS:
   source=Oracle.SourceBus(prg);sc=NesMPU(memory=source)
   for at,v in zip(STATE,initial):list.__setitem__(source,at&0x7ff,v)
@@ -218,6 +223,7 @@ def qualify(p):
    assert actual==[(a,v)for a,v in expected if a!=0x4017]
    assert not source[0x102]and not port[p['projection'][0x102]]
   total+=frame+1+64
+  write_union|=port.touched
   rows.append(dict(mask=mask,ticks=frame+1,ordered_APU_intents=stores,values_SHA256=dig.hexdigest(),maximum_component_cycles=peak))
  # Every numeric mask and 64 mid-song transitions use actual original CPU
  # state; no bus alias translates the executable's projected RAM accesses.
@@ -234,6 +240,7 @@ def qualify(p):
   list.__setitem__(port,3,(serial*19)&255);list.__setitem__(port,4,(serial*23)&255)
   flags=(0x20,0x21,0x24,0x28,0x60,0xa0,0xe7,0xef)[serial&7]
   _,actual=port_call(pc,'DkMusicTick',a=serial&255,x=(serial*17)&255,y=(serial*31)&255,pflags=flags)
+  write_union.update(port.touched)
   assert actual==[(a,v)for a,v in expected if a!=0x4017],('Transition ordered APU',serial)
   for at in STATE:
    if at in (0xf7,0xf8):continue
@@ -255,11 +262,22 @@ def qualify(p):
     if not source[0x102]:break
    else:raise AssertionError(('Transition did not finish',left,right))
  return dict(passed=True,rows=rows,paired_ticks=total+transition_ticks,
+             exact_write_extent=write_extent(p,write_union),
              all256_masks_16tick_sustained_sequence=True,all64_37tick_mid_song_transitions=True,
              varied_physical_flags_AXY_and_foreground_ZP_restoration=True,
              source_original_stop_and64quiet_ticks=True,
              projected_state_and_ordered_APU_intents_exact=True,physical_public_AXYP_SP_preserved=True,
              source4017_C0_suppressed_for_host_frame_control=True)
+
+def write_extent(p,addresses):
+ apu=p['fields']['GuestNativeApu'];dirty=p['fields']['GuestNativeDirty']
+ apo=sorted(a-apu for a in addresses if apu<=a<apu+16)
+ dto=sorted(a-dirty for a in addresses if dirty<=a<dirty+16)
+ return dict(APU_buffer_half_open=[apu,apu+16],dirty_buffer_half_open=[dirty,dirty+16],
+             observed_APU_offsets=apo,observed_dirty_offsets=dto,
+             outside16B_buffer_writes_rejected_during_every_store=True,
+             virtual_DAC_private=p.get('dac_address'),
+             no_physical_APU_or_mixer_following_field_writes=True)
 
 def main():
  p=component();q=qualify(p);out=ROOT/'build/cf-music-1213'

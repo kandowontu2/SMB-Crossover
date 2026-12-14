@@ -1,0 +1,182 @@
+{
+  "passed": true,
+  "source_ROM_SHA256": "1bc7fdc98c29b2c51438c3ce92ca37fac61b939a7cf100c644fed37206cf2cf6",
+  "source_file_SHA256": "a7bb66e0a35f0f46901eae5a679f1b436a6a50881b210f85ddfce816d628737f",
+  "generator_SHA256": "92f60804a7d09808db31c62fa74e3695c5a834e98a30d940b0e9d115385acfe0",
+  "layout": {
+    "DK_CORE": {
+      "start": 55978,
+      "bytes": 550,
+      "limit": 56736,
+      "SHA256": "36271d76169d926b95c09d3c9828eb77f1101073c16baed976195aedd15474f0"
+    },
+    "DK_HELPERS": {
+      "start": 46453,
+      "bytes": 202,
+      "limit": 46736,
+      "SHA256": "12a0d087ec81c617e2f2432c031347d65435dae7752c24f54a474359700a5038"
+    },
+    "DK_TABLES": {
+      "start": 46806,
+      "bytes": 110,
+      "limit": 46958,
+      "SHA256": "7957370e179f07740578b49ede1cb353573318bc4825503ccec6d19ce3e0911e"
+    },
+    "DK_DATA1": {
+      "start": 45934,
+      "bytes": 358,
+      "limit": 46336,
+      "SHA256": "bf235d926e45d699991a4337d3b81e8c32335efabeead8fb009e78f446d83830"
+    }
+  },
+  "exports": {
+    "JrMusicInit": 46583,
+    "JrMusicCue": 46605,
+    "JrMusicTick": 46609
+  },
+  "active_byte": 28495,
+  "pending_byte": 28485,
+  "private_state": {
+    "0": 28477,
+    "240": 28478,
+    "247": 28479,
+    "248": 28480,
+    "249": 28481,
+    "250": 28482,
+    "251": 28483,
+    "252": 28484,
+    "253": 28485,
+    "254": 28486,
+    "255": 28487,
+    "1666": 28488,
+    "1677": 28489,
+    "1681": 28490,
+    "1685": 28491,
+    "1686": 28492,
+    "1688": 28493,
+    "1697": 28494,
+    "1698": 28495,
+    "1714": 28496,
+    "1718": 28497,
+    "1728": 28498,
+    "1745": 28499,
+    "1777": 28500
+  },
+  "state_bytes": 24,
+  "fields": {
+    "RgAudioRam": 28477,
+    "RgAudioCpuZp": 29149,
+    "GuestNativeApu": 29314,
+    "GuestNativeDirty": 29354
+  },
+  "virtual_DAC_private_byte": 28502,
+  "APU_and_dirty_buffer_bytes": 16,
+  "qualification": {
+    "passed": true,
+    "rows": [
+      {
+        "mask": 1,
+        "ticks": 205,
+        "ordered_APU_intents": 289,
+        "ordered_SHA256": "d7a15543f398f8ad6b27a3fd0c31ce10d837234b4492cabf86074cb2fc35add4",
+        "maximum_component_cycles": 851
+      },
+      {
+        "mask": 2,
+        "ticks": 321,
+        "ordered_APU_intents": 420,
+        "ordered_SHA256": "833d45e960c5e5163f87b34d2a709d60dc3879dc341d2e3476ec6984afc5b513",
+        "maximum_component_cycles": 941
+      },
+      {
+        "mask": 4,
+        "ticks": 311,
+        "ordered_APU_intents": 423,
+        "ordered_SHA256": "bc9e248080b63fecc9b51fefb8a53f659b62ac9199142906a825f726b23b613c",
+        "maximum_component_cycles": 917
+      },
+      {
+        "mask": 8,
+        "ticks": 381,
+        "ordered_APU_intents": 511,
+        "ordered_SHA256": "7261e60b8bbc3ff8c2dd4c268092b3b6d53f549521c367cf83621be41e8c4cfd",
+        "maximum_component_cycles": 914
+      },
+      {
+        "mask": 16,
+        "ticks": 321,
+        "ordered_APU_intents": 418,
+        "ordered_SHA256": "2454d878aaa20582b3be0ed827083eca25b8a24bf284d18aade5d2a4916a5c12",
+        "maximum_component_cycles": 908
+      },
+      {
+        "mask": 32,
+        "ticks": 31,
+        "ordered_APU_intents": 53,
+        "ordered_SHA256": "eac2c4c9af41f55cd2095976750cce691a66313d51fc4757e4c8681d15289ab1",
+        "maximum_component_cycles": 712
+      },
+      {
+        "mask": 64,
+        "ticks": 46,
+        "ordered_APU_intents": 74,
+        "ordered_SHA256": "d1cad4a6c2e9852bd9fe5e2ba516c8a93254172d5930b1c5de59c7bf499d8f7b",
+        "maximum_component_cycles": 703
+      },
+      {
+        "mask": 128,
+        "ticks": 769,
+        "ordered_APU_intents": 1083,
+        "ordered_SHA256": "55c0996acd20bb920b825715052851c732e3e67091f5a565fa4dc80206125e1c",
+        "maximum_component_cycles": 1008
+      }
+    ],
+    "paired_ticks": 28441,
+    "eight_complete_cues_and64quiet_tails": true,
+    "exact_write_extent": {
+      "APU_buffer_half_open": [
+        29314,
+        29330
+      ],
+      "dirty_buffer_half_open": [
+        29354,
+        29370
+      ],
+      "observed_APU_offsets": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        10,
+        11
+      ],
+      "observed_dirty_offsets": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        10,
+        11
+      ],
+      "outside16B_buffer_writes_rejected_during_every_store": true,
+      "virtual_DAC_private": 28502,
+      "no_physical_APU_or_mixer_following_field_writes": true
+    },
+    "all256_numeric_masks": true,
+    "all64_mid_song_transitions": true,
+    "ordered_original_APU_and_state_exact": true,
+    "public_physical_AXYP_SP_and_foreground_ZP_restored": true,
+    "original4017_intent_suppressed_for_host_frame_control": true
+  },
+  "scope": "FD-only original DK Jr CPU component. Logical DAC4011 private at6F56; no physical DAC. C48 placement conditional; no mapper/native proof."
+}

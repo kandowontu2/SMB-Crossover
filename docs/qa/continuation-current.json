@@ -1,13 +1,13 @@
 {
   "music_1213": {
     "quick_man": "Music delivered locally on the 44-row build. See docs/qa/quick-music-1213.md. Lag explicitly deferred by user. Focus only on music.",
-    "local_nightly": "9866b85ade43ac0e0b0587043b61f088701688dea12a0299caf2d67a01123196",
+    "local_nightly": "60a46a2b1d3ece2bb4fa1e19e7d4c768a90fdda3e4b0d0524e74ae82fe9b0adf",
     "dk": "Donkey Kong music and compact menu delivered locally. Row 46. See dk-music-1213.md. install_dk_music_1213.inverse(image, json.loads(Path('docs/qa/dk-delivery-1213.json').read_bytes())['undo']) recovers 744aed5c.",
     "delivered_locally": "Goku Dragon Power music, 14 BGM and 9 common SFX, seven installed gameplay openings and five candidate area starts. Music Test now has 45 rows.",
     "goku_recovery": "install_goku_music_1213.reverse(image, json.loads(Path('docs/qa/goku-delivery-1213.json').read_bytes())['undo']) returns d908 before the Quick Man recovery below.",
-    "drive": "9866b85a verified anonymously after replacing the existing Drive file.",
+    "drive": "60a46a2b verified anonymously after replacing the existing Drive file.",
     "recovery": "check_quick_music_1213.reverse(image, json.loads(Path('docs/qa/quick-music-source-1213.json').read_bytes())['undo']) returns 00b68. compose_turtle_variants_1213.inverse on that parent returns EFE9.",
-    "status": "Music only. Local music tracker changes since December 12 are Quick Man, Goku and Donkey Kong completed (adapted events). Totals 66 completed, 2 partial, 31 not done and 2 needing review. Drive and Sheet verified. Music rows 39, 93 and 108 updated."
+    "status": "Music only. Local music tracker changes since December 12 are Quick Man, Goku, Donkey Kong and Donkey Kong Jr. completed (adapted events). Totals 67 completed, 2 partial, 30 not done and 2 needing review. Drive and Sheet verified. Music rows 39, 93, 94 and 108 updated."
   },
   "MUSIC_PRIORITY_1211": {
     "ff_area_gameplay_1212": "On 0ccae9e2 all 20 FF starts matched the prior nightly. 2,333 driver calls and 10,775 ordered audio register requests matched. 28 Audio Test choices matched 8,764 calls with 14 distinct pitch sequences. All 20 gameplay starts still had 64 lag frames in 64 updates. See docs/qa/tmnt-delivery-1212.json.",
