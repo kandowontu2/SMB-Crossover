@@ -128,3 +128,9 @@ busyNMI publication timing cannot use a moved-interrupt oracle. FF source
 Fighter/White/Black64pairedNMI each pass62active*223cycle savings and2paused
 unchanged. White additionally passes20actualIRQ vectors. Thief/rawP pending.
 These are partial qualification results; no nightly delivery yet.
+
+First delivery82ae8f9f is now installed and public. It combines visibility
+and FF echo optimizations only. Eight candidate openings and three installed
+Downloads openings passed. Public download bytes match exactly. Native
+heavy-character lag is unchanged. Renderer and Prince reader remain private.
+Authoritative delivery evidence is docs/qa/global-lag-first-1214.json.
