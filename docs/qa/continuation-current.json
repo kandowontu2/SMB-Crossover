@@ -1,14 +1,15 @@
 {
   "music_1213": {
+    "ice": "Rows 49 and 50. install_ice_music_1213.inverse with ice-delivery-1213.json undo returns 91c643aa. Keep A99 AD80 through AEBF intact. See music-resource-map-1212.md.",
     "zelda2": "Music row 48. install_zelda2_music_1213.inverse(image, delivery[\u0027undo\u0027]) returns DK Jr. See zelda2-delivery-1213.json and music-resource-map-1212.md.",
     "quick_man": "Music delivered locally on the 44-row build. See docs/qa/quick-music-1213.md. Lag explicitly deferred by user. Focus only on music.",
-    "local_nightly": "91c643aafd622570c154f84161c8e1263998c59b7ceeed9539dbde2b22f9ecdf",
+    "local_nightly": "874ba2268036e6ab17498ac765b84dcefde1d3f64b80f38508cc8c2a92058ac7",
     "dk": "Donkey Kong music and compact menu delivered locally. Row 46. See dk-music-1213.md. install_dk_music_1213.inverse(image, json.loads(Path('docs/qa/dk-delivery-1213.json').read_bytes())['undo']) recovers 744aed5c.",
     "delivered_locally": "Goku Dragon Power music, 14 BGM and 9 common SFX, seven installed gameplay openings and five candidate area starts. Music Test now has 45 rows.",
     "goku_recovery": "install_goku_music_1213.reverse(image, json.loads(Path('docs/qa/goku-delivery-1213.json').read_bytes())['undo']) returns d908 before the Quick Man recovery below.",
-    "drive": "91c643aa verified anonymously after replacing the existing Drive file.",
+    "drive": "874ba226 verified anonymously after replacing the existing Drive file.",
     "recovery": "check_quick_music_1213.reverse(image, json.loads(Path('docs/qa/quick-music-source-1213.json').read_bytes())['undo']) returns 00b68. compose_turtle_variants_1213.inverse on that parent returns EFE9.",
-    "status": "Music only. Local music tracker changes since December 12 are Quick Man, Goku, Donkey Kong, Donkey Kong Jr. and Zelda II Link completed (adapted events). Totals 68 completed, 2 partial, 29 not done and 2 needing review. Drive and Sheet verified. Music rows 25, 39, 93, 94 and 108 updated."
+    "status": "Music only. Local music tracker changes since December 12 are Quick Man, Goku, Donkey Kong, Donkey Kong Jr., Zelda II Link, Popo and Nana completed (adapted events). Totals 70 completed, 2 partial, 27 not done and 2 needing review. Drive and Sheet verified. Music rows 25, 39, 67, 68, 93, 94 and 108 updated."
   },
   "MUSIC_PRIORITY_1211": {
     "ff_area_gameplay_1212": "On 0ccae9e2 all 20 FF starts matched the prior nightly. 2,333 driver calls and 10,775 ordered audio register requests matched. 28 Audio Test choices matched 8,764 calls with 14 distinct pitch sequences. All 20 gameplay starts still had 64 lag frames in 64 updates. See docs/qa/tmnt-delivery-1212.json.",

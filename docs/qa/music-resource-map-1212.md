@@ -1,5 +1,34 @@
 # Expanded MMC5 music resource reservations — December 12
 
+## December 13 Ice Climber and Music Test
+
+The Ice build on parent 91c643aa uses Popo and Nana rows 49 and 50.
+Both use raw ID 20 and variant $5FEC. The adapter selects stage music,
+title loop, mountain preview, title introduction and mountain completion
+for the five area roles. The original title intro leads to the same title
+loop. Preview and completion are short cues. Death and game over use the
+game's original sound queues. No claim is made for unrelated action effects.
+
+Keep bank 99 $AD80..<$AEC0 intact when rebuilding the six-bit text menu.
+On a change of music owner C48 copies this 320-byte area to $6F60..<$70A0.
+It contains 319 live bytes, including one header overread from the original.
+The 28 bytes $6F3D..<$6F59 contain the driver's state and private DAC value.
+The program uses half-open intervals in the following physical banks.
+
+| Bank | CPU range | Use |
+| --- | --- | --- |
+| C50 | $C4B7..<$C4BB | Route raw IDs 20 and above through the common gate |
+| C47 | $DFD5..<$DFD8 and $DFE8..<$DFFA | Select the ice host or retain the fallback |
+| C48 | $C2C1..<$C385 | Host in the unused FF score span |
+| A50 | $AAA1..<$AC73 | Ice code and tables |
+| C49 | $D661..<$D89C and $DED4..<$DFFE | Ice code, score and exit |
+
+See ice-component-1213.json for original CPU comparisons and
+music-menu-text-1213.json for the 48-row parent menu regression.
+The simulated menu capacity in that test predates the $AD80 reservation.
+Use the packed menu reader when appending rows and check the data end
+before restoring the reserved bytes. The driver depends on that copy.
+
 ## December 13 joint cache update for Zelda II
 
 On 91c643aa the loader decodes Sunny first, then three Zelda II records.

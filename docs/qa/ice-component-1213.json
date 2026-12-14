@@ -1,0 +1,346 @@
+{
+  "layout": {
+    "IC_CORE": [
+      43681,
+      459
+    ],
+    "IC_MUSIC": [
+      54881,
+      331
+    ],
+    "IC_TABLES": [
+      57044,
+      136
+    ],
+    "IC_DATA_FD22": [
+      28512,
+      43
+    ],
+    "IC_HEADER_PAD": [
+      28555,
+      1
+    ],
+    "IC_DATA_FD4D": [
+      57180,
+      162
+    ],
+    "IC_DATA_FDEF": [
+      28556,
+      91
+    ],
+    "IC_DATA_FE4A": [
+      55212,
+      111
+    ],
+    "IC_DATA_FEB9": [
+      28647,
+      184
+    ],
+    "IC_DATA_FF71": [
+      55323,
+      97
+    ],
+    "IC_DATA_FFD2": [
+      44140,
+      6
+    ],
+    "IC_DATA_FFD8": [
+      44146,
+      1
+    ],
+    "IC_DATA_FFD9": [
+      55420,
+      32
+    ]
+  },
+  "total_bytes": 1654,
+  "state_bytes": 28,
+  "DAC": 28504,
+  "exports": {
+    "IcMusicTick": 57126,
+    "IcMusicExit": 57172
+  },
+  "ROM_banks": {
+    "IC_CORE": 50,
+    "IC_MUSIC": 49,
+    "IC_TABLES": 49,
+    "IC_DATA_FD4D": 49,
+    "IC_DATA_FE4A": 49,
+    "IC_DATA_FF71": 49,
+    "IC_DATA_FFD2": 50,
+    "IC_DATA_FFD8": 50,
+    "IC_DATA_FFD9": 49
+  },
+  "ram_sections": [
+    "IC_DATA_FD22",
+    "IC_HEADER_PAD",
+    "IC_DATA_FDEF",
+    "IC_DATA_FEB9"
+  ],
+  "ram_copy_destination": 28512,
+  "ram_copy_bytes": 319,
+  "ram_copy_SHA256": "b56bdf9aebd9bf08c4c610cc82d9bfc5d3bef4e9424a8be7e42a9f7cf2051d61",
+  "passed": true,
+  "profile": "music_events",
+  "qualification": {
+    "passed": true,
+    "paired_ticks": 146819,
+    "music": [
+      {
+        "mask": 1,
+        "name": "mountain preview",
+        "paired_ticks": 506,
+        "exact_original_cycle": [
+          441,
+          1
+        ],
+        "ordered_APU_intents": 857,
+        "ordered_SHA256": "be6021a81ccd515cf90ce9d25dbfd121f8049091ba2ac5cf52a1c7be17c20e19",
+        "maximum_component_cycles": 1085
+      },
+      {
+        "mask": 2,
+        "name": "background stage loop",
+        "paired_ticks": 1921,
+        "exact_original_cycle": [
+          1,
+          640
+        ],
+        "ordered_APU_intents": 2748,
+        "ordered_SHA256": "8ebc3aee01dbdf5c9991caf51f0b6a0defded5bc2aa8cd6a87f6b0562bcca54a",
+        "maximum_component_cycles": 893
+      },
+      {
+        "mask": 4,
+        "name": "title introduction then title loop",
+        "paired_ticks": 2928,
+        "exact_original_cycle": [
+          48,
+          960
+        ],
+        "ordered_APU_intents": 8525,
+        "ordered_SHA256": "4ec07acaaf08a7cc9762a22d5d5e1a8da997e1c5bb5abd93c0332547ff179139",
+        "maximum_component_cycles": 1196
+      },
+      {
+        "mask": 8,
+        "name": "title loop",
+        "paired_ticks": 2928,
+        "exact_original_cycle": [
+          48,
+          960
+        ],
+        "ordered_APU_intents": 8557,
+        "ordered_SHA256": "1d8d189155dd535d6b10c1684c3e311fc088cf8c9f02d9bc5c91b6eb7a62b2b7",
+        "maximum_component_cycles": 1196
+      },
+      {
+        "mask": 16,
+        "name": "mountain complete",
+        "paired_ticks": 386,
+        "exact_original_cycle": [
+          321,
+          1
+        ],
+        "ordered_APU_intents": 695,
+        "ordered_SHA256": "84904538360fece4782234678f76b01af12a668e6460acf0af9f91d6a8ee42dc",
+        "maximum_component_cycles": 1111
+      },
+      {
+        "mask": 32,
+        "name": "pause",
+        "paired_ticks": 126,
+        "exact_original_cycle": [
+          61,
+          1
+        ],
+        "ordered_APU_intents": 148,
+        "ordered_SHA256": "073d4f2ebca7246ad191dcf3245ab8f5bf57686c3e9f00d6498472ec8a04239b",
+        "maximum_component_cycles": 781
+      },
+      {
+        "mask": 64,
+        "name": "resume",
+        "paired_ticks": 126,
+        "exact_original_cycle": [
+          61,
+          1
+        ],
+        "ordered_APU_intents": 148,
+        "ordered_SHA256": "073d4f2ebca7246ad191dcf3245ab8f5bf57686c3e9f00d6498472ec8a04239b",
+        "maximum_component_cycles": 775
+      },
+      {
+        "mask": 128,
+        "name": "silence",
+        "paired_ticks": 66,
+        "exact_original_cycle": [
+          1,
+          1
+        ],
+        "ordered_APU_intents": 68,
+        "ordered_SHA256": "f258ce321973e2993a87a5d6d85a4a7cc1dfc2348e1021530898e623edc42249",
+        "maximum_component_cycles": 631
+      }
+    ],
+    "all64_music_transitions_with_death_and_gameover": true,
+    "original_private_state_and_ordered_logical_APU_exact": true,
+    "original_physical_DAC_and_frame_control_host_owned": true,
+    "public_physical_AXYP_SP_and_foreground_pointer_preserved": true,
+    "write_extent": {
+      "APU_buffer": [
+        29314,
+        29330
+      ],
+      "dirty_buffer": [
+        29354,
+        29370
+      ],
+      "observed_APU_offsets": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        10,
+        11,
+        12,
+        14,
+        15
+      ],
+      "observed_dirty_offsets": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        10,
+        11,
+        12,
+        14,
+        15
+      ],
+      "strict_each_store_whitelist": true,
+      "virtual_DAC_private_byte": 28504,
+      "DAC_values": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48
+      ]
+    }
+  },
+  "bindings": {
+    "C:\\NES\\Ice Climber (USA, Europe, Korea) (En).nes": "491898c9b0bf6b242d08bb0841141ca404f8e54383a1814cdb7feab451da8701",
+    "chr\\characters\\ice-climbers-source-bank_FF.asm": "767733b27d9c9537a4ad93339d4d49a2db7099da27f551335d74611db921caa0",
+    "tools\\audit\\component_ice_music_1213.py": "94469ae4be451ab3533ae3add67f33f4098dbfb80176abc8680167e0bc1c6901"
+  },
+  "images": {
+    "IC_CORE": {
+      "bytes": 459,
+      "SHA256": "2624d5130c3795ad948e11cc587be0109ecceecd44c92690957aff7f1dbb1089"
+    },
+    "IC_MUSIC": {
+      "bytes": 331,
+      "SHA256": "c9922c5aba07173ccd511bee91eac8e8dc4a9cfe276c459e684421a088df94a4"
+    },
+    "IC_TABLES": {
+      "bytes": 136,
+      "SHA256": "2d91862c0338041a8c73865072242163a96a396661de77afd05310dcd1a8122b"
+    },
+    "IC_DATA_FD22": {
+      "bytes": 43,
+      "SHA256": "363e0ef66cc07b68f55279ddb571c249c1cbbf3573cf199bccb26daf70f44bce"
+    },
+    "IC_HEADER_PAD": {
+      "bytes": 1,
+      "SHA256": "df7e70e5021544f4834bbee64a9e3789febc4be81470df629cad6ddb03320a5c"
+    },
+    "IC_DATA_FD4D": {
+      "bytes": 162,
+      "SHA256": "a223bc91b30148431d55bb04c2762915cc821eea40d3ea530a2d065f88cfdcb4"
+    },
+    "IC_DATA_FDEF": {
+      "bytes": 91,
+      "SHA256": "7249e7b922b7e85368e2ba81875e2ad0f99aa3c5951dee1c80ad25c450fef448"
+    },
+    "IC_DATA_FE4A": {
+      "bytes": 111,
+      "SHA256": "2d0e43379e4ae56d7ee34ff47bcb694b89147c86029559f266018df1e296d88a"
+    },
+    "IC_DATA_FEB9": {
+      "bytes": 184,
+      "SHA256": "5c04fd1840d666d95130b067cb7f61438a55225de12c19430abed859d2ecb808"
+    },
+    "IC_DATA_FF71": {
+      "bytes": 97,
+      "SHA256": "0dc7118c7d4d0e487bbaebc9d3018bfbc0a6725989e2d3712f3f3118ce47f0c1"
+    },
+    "IC_DATA_FFD2": {
+      "bytes": 6,
+      "SHA256": "2af7846fbfa2172390433e0e3df2bab8e8b9062fcb94ae027f7be91db876a9f7"
+    },
+    "IC_DATA_FFD8": {
+      "bytes": 1,
+      "SHA256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    "IC_DATA_FFD9": {
+      "bytes": 32,
+      "SHA256": "33dbe70873b7b41e652e9af33a461eb0a2ed1a0ced6c722ceb48d2328ed75f92"
+    }
+  },
+  "scope": "Source CPU component only; placement, mapper, IRQ, current mixer and native qualification remain caller-owned."
+}
