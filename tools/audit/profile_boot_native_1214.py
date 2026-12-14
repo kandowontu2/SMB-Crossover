@@ -55,7 +55,7 @@ end),emu.eventType.endFrame)
 '''
 
 
-def main(module_name=None):
+def main(module_name=None,installed=False):
     raw=T.B.ROM.read_bytes();image=raw
     if module_name:
         layer=importlib.import_module(module_name)
@@ -66,13 +66,16 @@ def main(module_name=None):
     assert idle.startswith(b'-- Shared Mesen queue idle.')and target.read_bytes()==raw
     try:
         target.write_bytes(image)
-        receipt=T.native(script,target,image,controller(image))
+        receipt=T.native(script,T.B.ROM if installed else target,image,controller(image))
         path=Path('build/global-lag-1214/dispatch.json');q=json.loads(path.read_bytes())
         q.setdefault('native_boot_profile',{})[T.H(image)]=receipt
+        if installed:q['native_boot_Downloads_verified']=dict(image=T.H(image),receipt=receipt)
         path.write_text(json.dumps(q))
         print(json.dumps(receipt),flush=True)
     finally:
         script.write_bytes(idle);target.write_bytes(raw)
 
 
-if __name__=='__main__':main(sys.argv[1]if len(sys.argv)>1 else None)
+if __name__=='__main__':
+    args=[a for a in sys.argv[1:]if a!='--downloads']
+    main(args[0]if args else None,'--downloads'in sys.argv)

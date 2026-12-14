@@ -15,19 +15,35 @@ def main(module_name):
     assert layer.transform(image,reverse=True)==raw
     native=q['component_native'][module_name]
     assert native['parent']==T.H(raw) and native['image']==T.H(image)
+    incomplete=[]
     for name,modes in native['rows'].items():
         for mode in ('opening','ability','populated'):
             pair=modes[mode]
-            assert all(pair[tag]['passed']for tag in('baseline','candidate'))
+            if not pair['baseline']['passed']:
+                assert module_name=='compose_fast_music_boot_1214'and name=='CELESTE MARIO'and mode=='populated'
+                assert not pair['candidate']['passed']and pair['baseline']['reason']==pair['candidate']['reason']
+                terminal=lambda tag:{k:v for k,v in pair[tag]['terminal'].items()if k!='frame'}
+                assert terminal('baseline')==terminal('candidate')
+                assert pair['baseline']['measured_Main']==194 and terminal('baseline')['engine']==11 and terminal('baseline')['x']==301
+                incomplete.append(dict(name=name,mode=mode,reason='Both builds enter the death engine at the same194th update/worldX301; this uniform approach is incomplete, not a level-clear test.'))
+            else:
+                assert pair['candidate']['passed']
             for a,b in zip(pair['baseline']['phases'],pair['candidate']['phases']):
+                assert a.keys()==b.keys()
                 for edge in ('before','after'):
+                    if edge not in a:
+                        assert not pair['baseline']['passed']and edge=='after'
+                        continue
                     assert {k:v for k,v in a[edge].items()if k not in('frame','skipped')}=={k:v for k,v in b[edge].items()if k not in('frame','skipped')},(name,mode,edge)
     rows=T.Q.R.PREV.roster(raw)
     script,target=T.B.SHARED/'controller.lua',T.B.SHARED/'candidate.nes'
     idle=script.read_bytes()
     assert idle.startswith(b'-- Shared Mesen queue idle.')and target.read_bytes()==raw
     delivery=dict(passed=False,parent=T.H(raw),image=T.H(image),before_guard=Guard.check(T.B.ROM),
-                  inverse_exact=True,logical_phase_endpoints_equal=True,installed={})
+                  inverse_exact=True,logical_phase_endpoints_equal=True,unchanged_incomplete_observations=incomplete,installed={})
+    if module_name=='compose_fast_music_boot_1214':
+        assert q['boot_music_menu']['matched']
+        assert q['native_boot_profile'][T.H(image)]['passed']
     q.setdefault('native_layer_delivery',{})[module_name]=delivery
     def save():path.write_text(json.dumps(q))
     save()

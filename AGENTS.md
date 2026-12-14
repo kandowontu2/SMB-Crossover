@@ -73,6 +73,17 @@
   receipt before changing these ranges. The storage grant alone is not a
   final playback or delivery qualification.
 
+- December14 compatible decoder update: shared RAM4 `$D800` now uses a
+  sentinel bit buffer and inline 4/8-bit reader. Its five-byte restore tail
+  occupies `$D8F9..<$D8FE`, beyond the exactly16-byte dictionary at
+  `$D8E9..<$D8F9`. Retain the optimized prefix in physical CHR743; do not
+  regenerate the older decoder over it. Compressed scores, tables and archive
+  size are unchanged. The current joint Sunny/Zelda archive cookie is
+  `$53,$59,$0B,$03`; `$0A,$03` above describes the earlier Sunny-only revision.
+  All new music loaders still require the full existing reset bootstrap;
+  the experimental partial/lazy bootstrap is not installed. See
+  `docs/qa/fast-music-boot-1214.json` for exact inverses and qualifications.
+
 ## Reserved Contra Force resources (December 14)
 
 - Physical CHR **935–949** holds the compressed CF code and its 512-byte

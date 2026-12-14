@@ -2,9 +2,13 @@
 
 The goal is active. Shared optimizations come first, followed by each character and alternate. Music remains enabled.
 
-The user's current queue is: first shorten cold boot or provide a loading screen; then take a detour to audit and repair every character and alternate on the lives-left screen, including consistent names throughout the game; then resume lag reduction. The current native cold-boot trace reaches the visible title at frame 393. Most of that time is the expanded music archive constructor. Boot changes are still private investigations.
+The boot fix is delivered. The active user detour is now to audit and repair every character and alternate on the lives-left screen, including consistent names throughout the game. Lag reduction resumes afterward.
 
-The verified nightly is **06e99b30** in `C:/Users/kando/Downloads/SMB-Crossover-Latest-WIP-MMC5.nes`. The same bytes are available from the [stable tester link](https://drive.google.com/file/d/1B0E83IyBxbL-jfQm5_-cTYsmdlNlfs19/view), anonymously byte-verified after its December 14, 5:58 PM update. GitHub releases remain empty.
+The verified nightly is **a9d81864** in `C:/Users/kando/Downloads/SMB-Crossover-Latest-WIP-MMC5.nes`. The same bytes are available from the [stable tester link](https://drive.google.com/file/d/1B0E83IyBxbL-jfQm5_-cTYsmdlNlfs19/view), anonymously byte-verified after its December 14, 6:39 PM update. GitHub releases remain empty.
+
+The shared archive decoder now uses a sentinel bit buffer and an inline reader. Actual Downloads cold boot reaches the visible title in 336 frames instead of 393: 57 frames, about0.95seconds, saved. The complete archive is still loaded at boot; all11 decoded records and shared streamed Sunny restoration retain their exact outputs and public state. No loading screen or lazy loading was introduced.
+
+Six representative owners passed the short opening/ability comparisons and exact installed replays. The longer Celeste approach still ends in the same death at Main194/worldX301 in both builds; it is retained as an incomplete observation. All28 Sunny/ZeldaII Music Test choices and nine Sunny SFX choices passed, with matching static pixels, audio-tick counts and APU-write counts. Raw maximum NMI times differ by at most one cycle; three added native checks confirm OAM DMA phase alignment accounts for that tolerance. Waveform equivalence is not claimed by the menu test.
 
 ## Delivered improvements
 
@@ -60,6 +64,7 @@ Three GPT-6.1 Sol helpers handle source investigations; root owns the single Mes
 - [Latest combined source, native and Downloads evidence](shared-lag-bundle-1214.json)
 - [Sonic floor-query source and native evidence](sonic-two-query-lag-1214.json)
 - [Shared empty-actor music-interrupt review](shared-empty-music-m0-1214.json)
+- [Faster cold boot and audio regression evidence](fast-music-boot-1214.json)
 - [Anonymous tester-download byte verification](shared-nightly-current.json)
 
 Current optimizations assume normally initialized, matching-build producers. They do not promise compatibility with corrupted immutable headers or old savestates. Source comparisons and actual native controls retain their individual scopes in the receipts.

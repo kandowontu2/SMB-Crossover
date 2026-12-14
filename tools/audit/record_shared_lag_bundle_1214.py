@@ -9,7 +9,8 @@ def main():
     delivery = q['lag_bundle_delivery']
     assert delivery['passed']
     extra=q.get('native_layer_delivery',{}).get('compose_sonic_two_query_native_1214')
-    latest=extra if extra and extra['passed'] else delivery
+    boot=q.get('native_layer_delivery',{}).get('compose_fast_music_boot_1214')
+    latest=boot if boot and boot['passed'] else extra if extra and extra['passed'] else delivery
     shared = json.loads(Path('build/shared-nightly-download-1212/receipt.json').read_bytes())
     assert shared['passed'] and shared['installed_SHA256'] == latest['image']
     (root/'shared-nightly-current.json').write_text(json.dumps(shared,indent=2)+'\n')
@@ -40,6 +41,15 @@ def main():
             source=metal['Sonic_two_query_exit_1214'],
             native=q['component_native']['compose_sonic_two_query_native_1214'],
             delivery=extra),indent=2)+'\n')
+    if boot and boot['passed']:
+        (root/'fast-music-boot-1214.json').write_text(json.dumps(dict(
+            parent=boot['parent'],image=boot['image'],
+            source={key:value for key,value in metal.items()if key in('Sunny_sentinel_bit_reader_1214','Sunny_inline_bits_1214')},
+            native=q['component_native']['compose_fast_music_boot_1214'],
+            boot_before=q['native_boot_profile'][boot['parent']],
+            boot_after=q['native_boot_Downloads_verified'],
+            menu=q['boot_music_menu'],DMA_phase_diagnostic=q['boot_music_menu_DMA_parity'],
+            delivery=boot,public_download=shared),indent=2)+'\n')
     p=root/'continuation-current.json'
     continuation=json.loads(p.read_bytes())
     continuation['lag_1214_current'] = dict(image=latest['image'],
@@ -59,6 +69,17 @@ def main():
         second='After the boot fix, DETOUR from lag reduction: test and fix lives-left sprite and top name for every character and alternate. Names must be consistent across character select, HUD, lives-left and other game screens.',
         then='Return to the active full-roster lag-reduction goal. Preserve music and gameplay. Three Sol6.1 xhigh helpers; root owns Mesen queue.',
         boot_candidates='Partial lazy loader is SOURCE-ONLY/HOLD until generic decoder readiness and Music/SFX Test full-Sunny/Zelda initialization are preserved. A sentinel bitreader may speed the existing lossless codec without deferral. No boot candidate delivered yet.')
+    if boot and boot['passed']:
+        continuation['lag_1214_current'].update(
+            scope='ACTIVE lag goal temporarily detoured by user to all-character lives-left sprites and consistent names. Boot codec delivered a9d81864, verified393to336frames from Downloads; full eager archive retained.37 Music/SFX choices match static output/APUcounts, raw peak timing differs at most1DMA-phase cycle;18 gameplay comparisons include unchanged Celeste death atMain194.',
+            inverse='compose_fast_music_boot_1214.inverse first returns06e99, then Sonic208 inverse623ed, then sharedbundle inverse6e72.',
+            receipt='docs/qa/fast-music-boot-1214.json',
+            next=['NOW: all101 lives-left sprites and canonical names. Source audit finds5blank portraits and75HUD names differ; source work remains private until nativeverified.',
+                  'Then resume lag reduction. Gimmick multiplier candidate is private HOLD pending full ownership/native checks; do not install blindly.'])
+        continuation['current_user_queue_1214'].update(
+            first='DONE: full archive decoder optimized and delivered a9d81864. Native title393to336frames,57saved; allsource/output-data contracts retained. No splash added.',
+            active='Lives-left presentation for all101 identities and alternates, then names consistent across the game.',
+            boot_candidates='Delivered sentinel+inline decoder. Lazy loading remains held/not installed. Do not apply partial owner gate.')
     p.write_text(json.dumps(continuation,indent=2)+'\n')
     p=Path('AGENTS.md');text=p.read_bytes()
     text=text.replace(b'14,962 bytes',b'14,975 bytes').replace(b'remaining 398 bytes',b'remaining 385 bytes').replace(b'external CF cookie is version 06',b'external CF cookie is version 07')
