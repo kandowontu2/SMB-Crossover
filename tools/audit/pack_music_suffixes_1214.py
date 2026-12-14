@@ -8,13 +8,28 @@ OUT=Screen.OUT
 def directory(raw,observation):
     assert observation['parent']==PIN==S.H(raw) and len(observation['reads'])==101
     observed=dict(zip(observation['pages'],observation['starts'],strict=True))
+    cases=[]
+    for name in ('gameplay','poses','contact'):
+        report=json.loads((S.ROOT/f'docs/qa/music-{name}-1214.json').read_bytes())
+        assert report['parent']==PIN
+        if name=='gameplay':assert len(report['rows'])==13
+        if name=='poses':
+            thief=report['rows']['FF THIEF']
+            assert thief['power']==2 and thief['hurt']
+        if name=='contact':assert report['rows']['ROGUE DAWN']['reads']['p686']['tail']
+        cases.extend(report['rows'].values())
+    assert len(cases)==18
     accepted=[]
     for p,row in Screen.check(raw)['rows'].items():
         if not row['bytes']:continue
         start=row['exclusive_end']
         assert start==observed[p] and p not in observation['excluded']
         if any(str(p) in v for v in observation['reads'].values()):continue
+        reads=[d['reads']['p'+str(p)] for d in cases if 'p'+str(p) in d['reads']]
+        if not reads or any(r['tail'] or r['last']>=start for r in reads):continue
+        assert sum(r['hits'] for r in reads)>0
         accepted.append((p,start))
+    assert {p for p,_ in accepted}=={120,246,335,425,849,858,787}
     return accepted
 
 def place(raw,pages,blob):

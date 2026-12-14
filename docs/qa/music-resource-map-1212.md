@@ -351,3 +351,22 @@ in music-suffixes-1214.json. The CPU test decoded synthetic single and double
 bank streams and restored Arthur, Celeste and Sunny. The 101 openings did
 not exercise every attack, death or item. Before assigning these bytes,
 verify those paths and protect the suffixes from full-page art regeneration.
+
+### Gameplay screening supersedes the ten-page estimate
+
+Use music-packing-screened-1214.json for planning. Keep music-packing-1214.json
+only as the original ten-page probe input. The 18 gameplay probes narrow
+the estimate to **4,672 bytes** on pages 120, 246, 335, 425, 849, 858 and 787.
+Both single-bank and two-bank synthetic streams decoded and restored the
+previous owners. No music payload has been installed in these regions.
+
+* music-gameplay-1214.json covers 13 characters and 620 frames each after
+  the opening. It records controller polls, game states and physical reads.
+* music-poses-1214.json includes the Thief at tier two using Full Power in
+  Cheats. Enemy contact triggered the hurt pose and reads of page 787.
+* music-contact-1214.json shows why page 686 is excluded. Left-facing inputs
+  followed by a fall in 1-3 produced 384 reads beyond the expected end of
+  Rogue Dawn's sprite records, reaching byte 895. Pages 689 and 855 remain
+  unverified because none of these tests demonstrated a read on either.
+
+These checks cover specific routes. They do not certify every game state.
