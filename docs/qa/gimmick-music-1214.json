@@ -1,0 +1,56 @@
+{
+  "passed": true,
+  "source_ROM": "C:/NES/Mr. Gimmick (Europe).nes",
+  "source_ROM_SHA256": "61be90519a54af61dd9969e46d21832eed06ee04b450d06074bc3bb118297afd",
+  "source_recipe": "tools/audit/gimmick_music_component_1214.py",
+  "source_recipe_SHA256": "bcd9bf6552fbbfc4db8cf0f0614be1d27696633a0c5cc11c0032081283072231",
+  "census_recipe": "tools/audit/gimmick_music_1214.py",
+  "census_recipe_SHA256": "6b932c891de1155efa0ec6362c6d1907c046d5e6ecfc359e3dc82d2074a11256",
+  "receipt": "build/gimmick-music-1214/proof.json",
+  "receipt_SHA256": "c7046830b2e09d30a05753d163c312ea3c287bcf269e39a80e3983ab0af1113b",
+  "API": "component(cue, layout=None, fields=None) returns a cue-scoped in-memory WRAM image. GmMusic A=1 restarts its fixed cue, A=0 runs one original source tick. Caller AXYP/SP and all 256 ZP bytes are preserved.",
+  "callbacks": {
+    "write_callback": "A=original value, Y=APU register offset0..23. Must preserve A/X/SP; flags/Y may change. Zero selects literal APU stores.",
+    "bank_callback": "A=original FME7 source bank, Y=10(score) or11(DMC). Must preserve A/X/SP; flags/Y may change. Score data is already private; a source score-bank request does not request a host mapper change.",
+    "fixture_addresses": [32256, 32259]
+  },
+  "default_image_CPU_start": 49152,
+  "default_code_budget_end": 56320,
+  "private_CPU_half_open": [56320, 56877],
+  "private_bytes": 557,
+  "bank_backed_cues": [0,1,2,3,4,5,6,7,8,9,10,11,12,26,43,44,60,61,62,63,67,110],
+  "alias": {"63": 60},
+  "source_sound_test_order": [61,6,3,2,4,0,5,1,8,9,26,7,60,11,12,44,67,62],
+  "source_sound_test_binding": "Physical PRG27:1DD9, selected at1D65 by source index $0F. Names and gameplay area mapping are not inferred from directory order.",
+  "qualification": {
+    "paired_ticks": 89271,
+    "ordered_APU_stores": 909092,
+    "all_projected_source_state_bytes_exact": true,
+    "all_ordered_APU_and_AY_intents_exact": true,
+    "all_ordered_source_score_and_DMC_bank_requests_exact": true,
+    "caller_AXYP_SP_and_entire_ZP_preserved": true,
+    "image_bytes_range": [3146,6036],
+    "peak_port_cycles_with_zero_instruction_callback_stubs": 13000,
+    "ended_source_cues": {"61":4774,"62":5953,"67":2645,"110":241},
+    "all_other_cues": "Complete initialized driver-state cycle plus 32 further ticks; cue63 matches cue60.",
+    "example_cue0": {"bytes":5009,"paired_ticks":6741,"peak_cycles":12186,"image_SHA256":"e79028eb28e674a6d6094989a81278fa8047634c3fbfd35e41f9511bbac0ce02"},
+    "stage_mapping_pending": true
+  },
+  "PAL_NTSC": {
+    "source_header": "NES2 PAL",
+    "source_cadence": "Five original driver ticks per four physical PAL frames. Exact source loops at fixed31:EA92..EAAB and EC58..EC71.",
+    "component_cadence": "One exposed call is one source tick; no region adaptation is silently applied.",
+    "NTSC_requirement": "Caller must select an explicit cadence policy and convert PAL APU timer pitch. Physical DMC rates/samples also need a region policy. One tick per NTSC frame is not an exact recreation of the PAL source timing."
+  },
+  "DMC": {
+    "external_mapping_required": true,
+    "constructor_policy": "Original init requests4015=1F before clearing source RAM and later requests0F. Host acquisition should suppress that first DMC enable until a genuine source sample request exists, to avoid briefly playing stale hardware sample registers.",
+    "sample_banks": [12,13,14,15],
+    "initial_16_cue_sample_footprint_lower_bound_bytes": 23498,
+    "scope": "Original bank/start/length/rate requests are retained. No DMC sample ROM space is allocated or written. The existing CF kit may provide adapted attacks, as requested by root; that is an arrangement and does not retain original DMC fidelity."
+  },
+  "AY": "The 18 source sound-test-order cues emit only muted AY register7=FF. Additional bank-backed cue110 emits AY tones. Its exact intents are retained in private AY latch/value shadows for source comparison, but this component supplies no AY synthesizer or MMC5 arrangement; cue110 must not be presented as qualified audible playback.",
+  "scope": "Cue-specific initialized source CPU closures with external callback fixtures. Native pointers retain original values; original ROM reads are translated into private packed data. Unobserved source paths trap. No physical DMC DMA, ISR ownership, SFX mixing, native playback, installed ROM or delivery qualification.",
+  "native_integration_qualified": false,
+  "installed": false
+}
