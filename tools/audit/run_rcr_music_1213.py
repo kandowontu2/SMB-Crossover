@@ -16,7 +16,7 @@ def watch(z,menu):
 def menu_controller(image,z):
     text=G.Quick.Menu.controller(image)
     names=[''.join(chr(v+48) if v<10 else chr(v+55) if v<36 else ' ' for v in r['name']).rstrip() for r in C.Menu.read_rows(image)]
-    assert len(names) in (54,56) and names[52:54]==['ALEX','RYAN']
+    assert len(names) in (54,56,61) and names[52:54]==['ALEX','RYAN']
     text=text[:text.index('local heroes={')]+'local heroes='+Q.R.PREV.Timing.value(names)+text[text.index('\nlocal frame,'):]
     for a,b in [('wait(70);press','wait(420);press'),
                 ('local function wait(n)',watch(z,True)+'\nlocal function wait(n)'),
@@ -35,8 +35,8 @@ def menu_controller(image,z):
   assert(readDK(0x5fed)==prior,'River variant restore')
   if cue<13 then press('right')end\n end\n if i==54 then press('right')end""")]:
         text=G.one(text,a,b)
-    if len(names)==56:
-        text=G.one(text,'local prior=readDK(0x5fed)',"press('up');press('up');local prior=readDK(0x5fed)")
+    if len(names)>54:
+        text=G.one(text,'local prior=readDK(0x5fed)',"press('up');"*(len(names)-54)+"local prior=readDK(0x5fed)")
     return text
 
 def run(image,z,installed=False,controls=False,menu_only=False):
