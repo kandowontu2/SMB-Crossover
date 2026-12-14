@@ -278,3 +278,13 @@ Music Test rows 11 through 13 use a shared player in WRAM5 and distinct score se
 PRG14 $A2EC through $A57E hosts the shared loader. PRG66 dispatches to it for game and browser. Cache tags $31, $32 and $33 select the three sets. Preserve the PRG28 wrapper hooks and PRG83 and PRG85 pose records. E125 percussion starts at $F880, $F8C0 and $F9C0. Bass retains his full E127 sample.
 
 Mesen verified all 42 music selections, 15 room openings and three B-button attacks. The 66-row comparison aligns Sunny at the first nonzero pitch because it reloads after CV3. The three installed openings matched the private tests. Full levels and hardware playback remain untested. See cv3-delivery-1214.json and cv3-regression-1214.json.
+
+### Celeste Mario, December 14
+
+Nightly 87bf42bb adds Music Test row 67. The original Karmic player uses two MMC5 pulses, both NES pulses, triangle, noise and seven shortened DPCM attacks. Failure also covers Game Over. The low-time cue returns to the area theme after 48 ticks. This is an adaptation. The original sampled voice is absent.
+
+Cache tag $5A loads the score into WRAM5 and player into WRAM6. WRAM4 $DC00 through $DDFF receives the loader extension from CHR493 offset 512. The 10,212-byte stream occupies part of the 10,528 bytes listed in audit_celeste_tails_1214.STARTS. Protect these suffixes when changing art. Darkwing 300 and Excitebike 733 are excluded. The 101-character read check covers selection and opening only.
+
+PRG 5 hosts the vanilla hook. Bank 63 checks the active owner before entering the shared return path. Keep the return instruction aligned in all seven E mirrors, including Pit 43. E125 $F6C0 through $F87F holds the new kit before CV3 percussion. Preserve Bass in E127. The menu uses a shared bit in the address and value indices. See component_music_menu_packed_1213.py.
+
+Mesen covered five room openings, all 14 menu cues, effect-first and mixed player switches, plus 66 prior rows. CPU tests covered paused playback, variant isolation and SFX ownership. Downloads 1-1 matched the tested opening. No full-level or hardware qualification. See celeste-delivery-1214.json and celeste-regression-1214.json.
