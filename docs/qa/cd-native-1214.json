@@ -1,0 +1,53 @@
+{
+  "parent": "87bf42bb7d06086724018d4ed848dd32b01adc244ac3303920738fcd33f5c865",
+  "candidate": "3a9e325b54f681423efce21f600ba2ddf9d9cfd44dcc535c1d5fcb2a49dea4ea",
+  "passed": true,
+  "art": {
+    "parent": "87bf42bb7d06086724018d4ed848dd32b01adc244ac3303920738fcd33f5c865",
+    "poses": 120,
+    "cells": 661,
+    "available": 3680,
+    "counts": [
+      32,
+      32,
+      31,
+      31,
+      32,
+      32,
+      32,
+      32,
+      32,
+      13
+    ],
+    "scope": "Independent pixel comparison per sprite in original OAM order"
+  },
+  "checks": {
+    "CHIP": {
+      "frames": 711,
+      "before": {
+        "412": true,
+        "413": true
+      },
+      "after": {
+        "417": true,
+        "418": true,
+        "419": true
+      },
+      "digest": "02fd11412b5329e6bf6e1fd32d97c64fe88115347ceca2190014f52db09fd38b"
+    },
+    "DALE": {
+      "frames": 732,
+      "before": {
+        "412": true,
+        "418": true,
+        "419": true
+      },
+      "after": {
+        "414": true,
+        "419": true
+      },
+      "digest": "1acebdc0f287902e310da7d8aa89613c2ca9927f7469f0da4fffb31c87a704fb"
+    }
+  },
+  "scope": "Frame hashes up to end of opening walk, no new music routing."
+}
