@@ -14,9 +14,9 @@ class Bus(list):
         super().__setitem__(address, value)
 
 
-def probe(raw, song, frames=36000, *, bus=Bus):
+def probe(raw, song, frames=36000, *, bus=Bus, cpu=MPU, state=0x700):
     b=raw[16:16+raw[4]*16384]
-    m=MPU(memory=bus([0]*65536))
+    m=cpu(memory=bus([0]*65536))
     m.memory.events=bytearray()
     a=m.memory
     a[32768:]=b[81920:98304]+b[-16384:]
@@ -42,10 +42,10 @@ def probe(raw, song, frames=36000, *, bus=Bus):
         peak=max(peak,call(0x8000))
         pitches.add(tuple(a[0x4002:0x400b:4]))
         digest.update(bytes(a.events)+b'\xff')
-        if not any(a[0x702:0x70a]):
+        if not any(a[state+2:state+10]):
             kind='ended'
             break
-        key=bytes(a[0x700:0x800]+a[0xe0:0x100])
+        key=bytes(a[state:state+256]+a[0xe0:0x100])
         if key in seen:
             first=seen[key]
             repeat=[first+1,i-first]
