@@ -5,7 +5,7 @@ import trace_gb_audio_1214 as T
 import run_mini_music_1214 as Mini
 S=G.S
 OUT=S.ROOT/'build/gb-mount-1214'
-def mount(image,entry,z):
+def mount(image,entry,z,tag=G.I.EXTRA[-1]):
     data=bytearray(image)
     def replace(bank,pc,old,new):
         pos=S.M.off(bank,pc)
@@ -35,7 +35,7 @@ Run:
  lda #4
  sta $5116
  lda $dff0
- cmp #{G.I.EXTRA[-1]}
+ cmp #{tag}
  bne Other
  jmp {z['Arthur']}
 Other:
@@ -47,7 +47,7 @@ Other:
     obj=S.M.assemble(src,{'GB':(0xa140,58)})
     replace(14,0xa140,b'\x4c'+z['ArthurEntry'].to_bytes(2,'little'),obj['images']['GB'])
     return bytes(data)
-def menu(raw,image,entry):
+def menu(raw,image,entry,count=75,periods=None):
     watch="""
 local function fresh()return {active=0,pitches={},writes=0,calls=0,ticks=0,changes={}}end
 local cf=fresh()
@@ -68,7 +68,7 @@ end),emu.callbackType.write,0x4002)
 """
     with T.patch.object(Mini,'watch',lambda *_:watch):
         t=Mini.menu_controller(image,{},False)
-    t=Mini.G.one(t,"for i=66,66,-1 do\n press('up')","for i=42,42,-1 do\n for j=1,34 do press('up') end")
+    t=Mini.G.one(t,"for i=66,66,-1 do\n press('up')",f"for i=42,42,-1 do\n for j=1,{count-41} do press('up') end")
     target,script=T.B.SHARED/'candidate.nes',T.B.SHARED/'controller.lua'
     idle=script.read_bytes()
     assert target.read_bytes()==raw and idle.startswith(b'-- Shared Mesen queue idle.')
@@ -78,7 +78,7 @@ end),emu.callbackType.write,0x4002)
     finally:
         target.write_bytes(raw)
         script.write_bytes(idle)
-    periods=json.loads((S.ROOT/'docs/qa/gb-music-1214.json').read_bytes())['periods']
+    if periods is None:periods=json.loads((S.ROOT/'docs/qa/gb-music-1214.json').read_bytes())['periods']
     rows=[row['driver'] for row in result]
     for i,(d,period) in enumerate(zip(rows,periods,strict=True)):
         print(i,d,flush=True)
