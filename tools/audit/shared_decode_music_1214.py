@@ -23,9 +23,9 @@ def share(src):
     prefix=prefix.replace('Extended:\n pha\n','Extended:\n pha\n'+stores)
     return prefix+'\nDecode:\nOldDecode:'+body
 
-def compare(image):
+def compare(image,transform=None):
     orig=S.assemble(extend=A.extend)
-    new=S.assemble(extend=lambda src:share(A.extend(src)))
+    new=S.assemble(extend=transform or (lambda src:share(A.extend(src))))
     assert len(new['images']['HOOK'])==len(orig['images']['HOOK'])
     for name in ('Game','Browser','ArthurEntry'):
         assert new['symbols'][name]==orig['symbols'][name]
