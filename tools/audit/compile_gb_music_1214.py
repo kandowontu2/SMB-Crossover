@@ -42,11 +42,7 @@ def compile_bank(score,owner):
     bank=(code+bytes(add['images']['HOST'])).ljust(8192,b'\0')
     return bank,pos,writes
 
-def test(raw):
-    assert S.H(raw)==PIN
-    old,w=M.player()
-    assert bytes(old['images']['PLAYER']).ljust(8192,b'\0')==bytes(S.decode(raw,111,1)[0])
-    assert w==raw[M.off(14,0xa590):M.off(14,0xa590)+len(w)]
+def fixture():
     # Independent synthetic scales for each cue. No commercial score data.
     tracks=[]
     for i in range(14):
@@ -55,7 +51,14 @@ def test(raw):
         tracks.append(dict(tempo=3,patterns=[events],PulseGain=12,PulseLength=4,
                            PulseDuty=(i%4)*64,PulseMod=0,WaveLength=6))
     score=dict(tracks=tracks,cues=list(range(14)))
-    data,entry,stores=compile_bank(score,6)
+    return compile_bank(score,6)
+
+def test(raw):
+    assert S.H(raw)==PIN
+    old,w=M.player()
+    assert bytes(old['images']['PLAYER']).ljust(8192,b'\0')==bytes(S.decode(raw,111,1)[0])
+    assert w==raw[M.off(14,0xa590):M.off(14,0xa590)+len(w)]
+    data,entry,stores=fixture()
     assert stores==w
     mem=[0]*65536
     mem[0xc000:0xe000]=data

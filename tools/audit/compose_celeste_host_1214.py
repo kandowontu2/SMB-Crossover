@@ -181,7 +181,7 @@ Pop:
 Tracks:
  .byte 23,54,55,56,58,25,59,32,32,35,10,32,35,9
 """
-def build(raw,*,capture=None):
+def original_banks():
     with patch.object(Cel,'OUT',OUT/'component.json'):
         _,donor,player,score,_=Cel.assemble()
     sy=player['symbols']
@@ -198,7 +198,11 @@ def build(raw,*,capture=None):
     host=obj['images']['HOST']
     assert player['used']<0x1b00
     code[0x1b00:0x1b00+len(host)]=host
-    if capture is not None:capture.extend([score,bytes(code)])
+    return score,bytes(code),obj,donor,sy
+
+def build(raw,*,capture=None):
+    score,code,obj,donor,sy=original_banks()
+    if capture is not None:capture.extend([score,code])
     image,z=S.candidate(raw,[score,code])
     data=bytearray(image)
     Kit.overlay(data,donor)
