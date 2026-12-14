@@ -5,7 +5,7 @@ import re
 from screen_music_suffixes_1214 import S, source, record
 from pack_music_suffixes_1214 import place, I
 
-def screen(raw):
+def screen(raw, max_start=896):
     ff=source('final_fantasy_art.inc')
     art=(S.ROOT/'chr/characters/final-fantasy.chr').read_bytes()
     prg=raw[16:S.CHR]
@@ -16,7 +16,7 @@ def screen(raw):
     for page in range(32):
         body=art[page*1024:(page+1)*1024]
         start=(len(body.rstrip(b'\0'))+31)//32*32
-        if start>896 or page==31:
+        if start>max_start or page==31:
             continue
         at=S.CHR+(756+page)*1024
         if len(body)!=1024 or raw[at:at+1024]!=body:
