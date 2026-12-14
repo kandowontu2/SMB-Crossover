@@ -1,0 +1,216 @@
+{
+  "source_ROM_SHA256": "2cc2a9afae9b9e875f0fd2f36affb615d81ce4301dbf530336fc23add999e63d",
+  "source_score_SHA256": "047891a6391c241a9fb57f1f01a64010ce8c2359d2956d312f59c71a2470a965",
+  "source_recipe_SHA256": "5f4da82627b2b496571b80729bc2223f8ee77f3db749e4db1637aa1e3da55f31",
+  "layout": {
+    "BT_CORE": {
+      "start": 41160,
+      "bytes": 1294,
+      "limit": 43008,
+      "SHA256": "2041cd21c86925a694fada6762cd7eef050cb5e8fff45471a5f4e5defa6b1600"
+    },
+    "BT_SCORE_A": {
+      "start": 43008,
+      "bytes": 1506,
+      "limit": 45056,
+      "SHA256": "07fb84d8100cfe069d6c6b65d139994573b9a337f03d98e4ed91995ed5242bc9"
+    },
+    "BT_SCORE_C": {
+      "start": 49152,
+      "bytes": 3412,
+      "limit": 53248,
+      "SHA256": "e63f3091c3dbbf64429bea4af5b81892d4d2d15bfbce81f6d70c252e47e42f62"
+    }
+  },
+  "total_bytes": 6212,
+  "private_state_bytes": 190,
+  "observed_source_ram_bytes": 143,
+  "exports": {
+    "BtMusicInit": 42334,
+    "BtMusicCue": 42355,
+    "BtMusicTick": 42408
+  },
+  "fields": {
+    "RgAudioRam": 28477,
+    "RgAudioCpuZp": 29149,
+    "GuestNativeApu": 29314,
+    "GuestNativeDirty": 29354
+  },
+  "active_bytes": [
+    28489,
+    28493,
+    28497,
+    28501
+  ],
+  "logical_physical_fixture": {
+    "A": 15,
+    "C": 16,
+    "host_reserved": [
+      40960,
+      41160
+    ]
+  },
+  "source_songs": {
+    "1": "Turbo Tunnel",
+    "3": "Ragnarok's Canyon",
+    "4": "Wookie Hole",
+    "10": "Continue",
+    "11": "Boss",
+    "13": "Surf City",
+    "18": "Intermission"
+  },
+  "area_playlist": {
+    "ground": 3,
+    "water": 13,
+    "underground": 4,
+    "castle": 11,
+    "bonus": 1
+  },
+  "event_choices": {
+    "intro": 18,
+    "death": 10,
+    "game_over": 10,
+    "win": 18,
+    "win_castle": 18,
+    "star": 11,
+    "hurry": 1
+  },
+  "event_scope": "Continue/Intermission are authentic donor tracks assigned to host events; not original death/victory semantics.",
+  "scope": "Initialized private music API only. Source SFX queues remain zero. No physical bank grant, mapper, host, IRQ, native or delivery qualification.",
+  "passed": true,
+  "qualification": {
+    "passed": true,
+    "paired_ticks": 47313,
+    "music": [
+      {
+        "song": 1,
+        "name": "Turbo Tunnel",
+        "ticks": 734,
+        "whole_score_bytes_read": 246,
+        "ordered_APU_intents": 4304,
+        "ordered_SHA256": "24a1fb2a4b0025cd0cf85abc69b1ff1321ee6b5eced7581175a933b99d5679a1",
+        "peak_component_cycles": 3160,
+        "native_stopped_at_tick": null
+      },
+      {
+        "song": 3,
+        "name": "Ragnarok's Canyon",
+        "ticks": 4291,
+        "whole_score_bytes_read": 1016,
+        "ordered_APU_intents": 23264,
+        "ordered_SHA256": "dcb4b978f67595b270f8874b1e80bdafc1e006f6456e40177543c44d4d97c3eb",
+        "peak_component_cycles": 2064,
+        "native_stopped_at_tick": null
+      },
+      {
+        "song": 4,
+        "name": "Wookie Hole",
+        "ticks": 6290,
+        "whole_score_bytes_read": 776,
+        "ordered_APU_intents": 44513,
+        "ordered_SHA256": "8e9cbe9b76e111b8512150263956932e3fdbcad17ff83fca6e5ce9ca24354113",
+        "peak_component_cycles": 2324,
+        "native_stopped_at_tick": null
+      },
+      {
+        "song": 10,
+        "name": "Continue",
+        "ticks": 1027,
+        "whole_score_bytes_read": 264,
+        "ordered_APU_intents": 5050,
+        "ordered_SHA256": "247f3f2a95412b06cf1822b2165f8bf533ea8a2a17eb161307df3690c5fc5f4f",
+        "peak_component_cycles": 2195,
+        "native_stopped_at_tick": null
+      },
+      {
+        "song": 11,
+        "name": "Boss",
+        "ticks": 856,
+        "whole_score_bytes_read": 357,
+        "ordered_APU_intents": 4800,
+        "ordered_SHA256": "aadf4a311acbb2153305f71af4dccf067a71e131a08472c34273c04b77e14742",
+        "peak_component_cycles": 2341,
+        "native_stopped_at_tick": null
+      },
+      {
+        "song": 13,
+        "name": "Surf City",
+        "ticks": 3704,
+        "whole_score_bytes_read": 1505,
+        "ordered_APU_intents": 20288,
+        "ordered_SHA256": "2c936e431166f53f29a7e6fe2972128e4379d9ac4b192d7ba2a19be4de7b55ee",
+        "peak_component_cycles": 2171,
+        "native_stopped_at_tick": null
+      },
+      {
+        "song": 18,
+        "name": "Intermission",
+        "ticks": 3461,
+        "whole_score_bytes_read": 128,
+        "ordered_APU_intents": 20758,
+        "ordered_SHA256": "207b7af7b8a9e7c21b47bf725404e78b4a3cd570684d09e1af9e35d2e9811ee7",
+        "peak_component_cycles": 2744,
+        "native_stopped_at_tick": 3204
+      }
+    ],
+    "all49_mid_song_transitions": true,
+    "dirty_private_RAM_Init_all_bytes_zero_and_host_buffers_untouched": true,
+    "complete_selected_score_byte_coverage": true,
+    "source_state_and_ordered_APU_intents_exact": true,
+    "physical_public_AXYP_SP_and_foreground_pointer_restored": true,
+    "no_DPCM_DAC_or_voice_output_in_admitted_music": true,
+    "write_extent": {
+      "APU_buffer_half_open": [
+        29314,
+        29330
+      ],
+      "dirty_buffer_half_open": [
+        29354,
+        29370
+      ],
+      "observed_APU_offsets": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "observed_dirty_offsets": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "outside16B_buffer_writes_rejected_during_every_store": true,
+      "virtual_DAC_private": null,
+      "no_physical_APU_or_mixer_following_field_writes": true
+    }
+  },
+  "helper_bindings": {
+    "tools\\audit\\component_dk_music_1213.py": "92f60804a7d09808db31c62fa74e3695c5a834e98a30d940b0e9d115385acfe0",
+    "tools\\audit\\component_ice_music_1213.py": "94469ae4be451ab3533ae3add67f33f4098dbfb80176abc8680167e0bc1c6901"
+  }
+}
