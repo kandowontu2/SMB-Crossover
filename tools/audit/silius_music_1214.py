@@ -14,9 +14,9 @@ class Bus(list):
         super().__setitem__(address, value)
 
 
-def probe(raw, song, frames=36000):
+def probe(raw, song, frames=36000, *, bus=Bus):
     b=raw[16:16+raw[4]*16384]
-    m=MPU(memory=Bus([0]*65536))
+    m=MPU(memory=bus([0]*65536))
     m.memory.events=bytearray()
     a=m.memory
     a[32768:]=b[81920:98304]+b[-16384:]
