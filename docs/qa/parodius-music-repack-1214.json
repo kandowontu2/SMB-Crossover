@@ -1,0 +1,96 @@
+{
+  "passed": true,
+  "parent": "6074f145eb60d3b1b4de25dc04e5da471e9607044dc4a77ad5710a28d1d6476f",
+  "candidate": "01c51363591e2683cd3d25f267ea2976353238640e5426092bd06084b7b9aa3f",
+  "freed_pages": [
+    850,
+    855,
+    859
+  ],
+  "freed_bytes": 3072,
+  "groups": [
+    {
+      "pages": [
+        835,
+        850,
+        859
+      ],
+      "destination": 835,
+      "patterns": 30
+    },
+    {
+      "pages": [
+        853,
+        855
+      ],
+      "destination": 853,
+      "patterns": 22
+    }
+  ],
+  "records": 1413,
+  "sprite_parts": 3789,
+  "remapped_cells": 193,
+  "physical_table": 634091,
+  "selector_readers": {
+    "BodyLo": [
+      637414,
+      637470,
+      637529
+    ],
+    "BodyHi": [
+      637417
+    ],
+    "SpecialLo": [
+      637356
+    ],
+    "SpecialHi": [
+      637359
+    ],
+    "PickupLo": [
+      637385
+    ],
+    "PickupHi": [
+      637388
+    ]
+  },
+  "reservation": {
+    "path": "docs\\qa\\silius-dispatch-1214.json",
+    "hash": "3b79210ece06326cbd13c3983e0bc0f8ddd82e23f5e17adb1780b573c9fd7635"
+  },
+  "preserved_reserved_pages": [
+    120,
+    246,
+    335,
+    425,
+    743,
+    744,
+    745,
+    746,
+    747,
+    748,
+    749,
+    750,
+    751,
+    752,
+    753,
+    754,
+    755,
+    766,
+    771,
+    772,
+    773,
+    775,
+    776,
+    777,
+    778,
+    779,
+    782,
+    785,
+    787,
+    849,
+    858
+  ],
+  "source_recipe_SHA256": "14a3bfa70633dae52bb72111403d1acf112693fd7c2be202be70ac9b31e74855",
+  "source_art_SHA256": "a65cea50ae03ac7e79f56b07c375b891f0baad3f37b537a19e8c9f8ced15d2ef",
+  "scope": "Static actual-pointer/record/selector and full 8x16 pattern preservation. Three pickup/weapon pages only; no code/RAM/cycle changes. All listed Silius reservations and death pages literal. No Mesen or full runtime publisher qualification."
+}
