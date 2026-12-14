@@ -4,7 +4,9 @@ from shared_decode_music_1214 import S,A,share,PIN,OUT,compare
 
 def table(entries):
     assert 0<len(entries)<=256
-    assert len(set(p for p,_ in entries))==len(entries)
+    # Separate streams may begin on the same page. The packer must check
+    # each compressed extent before writing the page.
+    assert len(set(entries))==len(entries)
     meta=[]
     for p,start in entries:
         assert 0<=p<1024 and 0<=start<1024 and start%32==0

@@ -389,3 +389,19 @@ See music-variants-1214.json, music-layout-1214.json and music-menu-1214.json.
 * Jay and Steve use raw 16 with $730B equal to 32 or 64. Mike uses zero.
 * Sonic and Super Sonic use raw 43 with $5FFE equal to 3 or 4.
 * Shinobi uses raw 36, $5FE5 equal to 4. Mr Gimmick uses raw 26.
+
+### Private combined selector test
+
+The nine pending entries can select cache tags $61 through $69 in this order:
+Getsu Fuma, Shinobi, Jay, Steve, Mr Gimmick, Sonic, Super Sonic, Roll, GB Pit.
+Do not install the marker fixture. It verifies selection and decoding only.
+The shipped nightly still uses its original 68 rows and eight cache tags.
+
+The maximum tested directory uses 659 of 660 bytes in A14 and 509 of 512
+in the extension with 36 extra descriptors. The nine-marker Mesen test
+uses fewer descriptors. Different starts on a single page require disjoint
+compressed extents. The fixture checks every occupied byte before copying.
+
+See music-select-1214.json for 900 menu and 1,580 gameplay CPU cases,
+music-select-menu-1214.json for 18 Mesen requests including replay and
+restoration, and music-select-game-1214.json for 27 natural roster launches.

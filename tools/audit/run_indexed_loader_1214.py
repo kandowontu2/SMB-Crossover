@@ -4,9 +4,9 @@ import run_cv3_regression_1214 as R
 import sys
 S=I.S
 NAMES=()
-def build(raw):
+def build(raw,obj=None):
     assert S.H(raw)==I.PIN
-    obj=I.assemble([])
+    if obj is None:obj=I.assemble([])
     old=S.assemble(extend=I.A.extend)
     image=bytearray(raw)
     for key,start,size in [('HOOK',S.M.off(14,S.START),S.END-S.START),('EXT',S.EXT,512)]:
