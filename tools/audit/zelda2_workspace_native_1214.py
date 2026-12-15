@@ -15,7 +15,8 @@ def compose(raw):return C.transform(raw,grant=True)
 def inverse(raw):return C.transform(raw,True,grant=True)
 
 def controller(image):
-    rows=list(A.PackedMenu.read_rows(image));names=list(map(A.label,rows))
+    import component_bgm_remote_names_1214 as Packed
+    rows=list(Packed.read_rows(image));names=list(map(A.label,rows))
     z=A.Zelda.split_component(dict(GuestFrameCounterSTA='Z2CallbackNoop1',GuestDmcInitSTA00X='Z2CallbackNoop2'))
     declarations=''.join(f'{k}=${v:04x}\n'for k,v in z['exports'].items())
     obj=A.Route.assemble(declarations+A.Route.GATE+A.Route.HOST+'.byte '+','.join(map(str,A.Route.INDICES))+'\n',{'GATE':(0xdc00,85),'ZHOST':(0xac8f,136)})
