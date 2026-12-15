@@ -1,5 +1,12 @@
 # Workspace storage rules
 
+- Physical PRG108 CF32..<D000 (206 bytes, A aliasAF32..<B000) is a
+  source-only child lease for Jay/Steve cooperative lives loading. Preserve
+  all joint Kirby/SMB3 Ccore belowCF32 and original raw page8 atD000.
+  Reader closure and exact preimage are bound in
+  `docs/qa/allocations/jay-lives-c108-tail-1215.json`. Do not replay a full
+  joint-host composer over this child or infer any other free PRG range.
+
 - Jay/Steve cooperative-loading source experiments may reuse only the
   existing retired RAM1 B800..<BFE0 arena and existing10048-byte packet,
   with a1280-byte executable mount,256-byte FIFO,two128-byte genuine
