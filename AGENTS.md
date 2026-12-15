@@ -1,5 +1,13 @@
 # Workspace storage rules
 
+- Prince byte-codec source experiments may execute the temporary helper
+  in existing WRAM2 C26A..<C2BA, already inside its verified512-byte
+  bootstrap, with source staging wrapping atC2C0. The helper must retire
+  before final state overwritesC100 upward; independently remount/verify
+  the254-byte prior decoder first. No new ROM/RAM lease is granted.
+  See `docs/qa/allocations/prince-byte-codec-1215.json` for required fault,
+  validator, interrupt and native gates before any installation.
+
 - December15 menu NMI header: `compose_menu_nmi_header_1215.py` owns the
   source-qualified 19-byte helper in PRG116 CE5B..<CE6E after equivalent
   branch relaxation of its existing CD28..<CE70 function, and the retired
