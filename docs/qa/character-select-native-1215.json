@@ -1,0 +1,23 @@
+{
+  "status": "Private native regression passed; not installed",
+  "candidate_SHA256": "bdfd90c8789ed2a9efd62740eb4f0354c8f039f4f321d6af21c8b3f1973d6dd0",
+  "composition": "Qualified UI373fa132 plus compose_menu_nmi_header_1215",
+  "aggregate": "build/global-lag-1214/dispatch.json",
+  "fixture": "tools/audit/audit_character_select_flicker_native_1214.py revision6",
+  "identities": 101,
+  "unique_input_cases": 505,
+  "complete_slot_chunks": ["0:0", "1:8", "9:15", "16:22", "23:27", "28:28", "29:31"],
+  "extra_Rash_Zitz_cases": 10,
+  "extra_Mini_short_input_phases": 16,
+  "flicker_indicators": {
+    "blank_frames": 0,
+    "fixed_header_pixel_changes": 0,
+    "visible_CHR_writes": 0,
+    "visible_PPU_writes": 0,
+    "visible_render_enable_writes": 0,
+    "visible_render_disable_writes": 0,
+    "busy_NMI_CHR_changes": 0
+  },
+  "scope": "Actual D-pad and Select controls through the normal title and character-select menu, including every authored alternate. No script RAM writes, screenshots or video. Mini phase test covers Select into Mini and Left back into retained Mini at eight input delays. This qualifies the tested input schedules, not arbitrary corrupted state or every possible interrupt phase.",
+  "remaining": "Combine later lives-palette and cold-loader children, verify their changed paths and final installed launch context. Downloads and Drive still contain a9d81864."
+}
