@@ -10,6 +10,8 @@ import wait_for_native_title_1214 as Title
 
 def controller(raw,held=False,focus=False):
     text=Menu.controller(raw)
+    text=text.replace('local function r(n)',
+        'L.SoundTestIndex='+str(Menu.E.W.address(Menu.E.W.Symbols.bundle(),'SoundTestIndex'))+'\nlocal function r(n)',1)
     text=text.replace('local results={}','local results={}\nlocal navigationDiagnostics={}',1)
     text=text.replace('characters=#results,results=results,','characters=#results,results=results,navigation_diagnostics=navigationDiagnostics,',1)
     text=text.replace("local function r(n)return emu.read(assert(L[n],n),emu.memType.nesDebug)end", "local function r(n)local a=assert(L[n],n);if a>=0x6000 and a<0x8000 then return emu.read(a&8191,emu.memType.nesWorkRam)end;return emu.read(a,emu.memType.nesDebug)end")
@@ -19,6 +21,23 @@ def controller(raw,held=False,focus=False):
 local hardwareMask=0
 local controllerReads=0
 local function Eview()local p=emu.convertAddress(0xe000);return p and p.address//8192 or -1 end
+local pendingNMI=nil
+local chrUpper,chrMode,chrRegs=0,0,{}
+emu.addMemoryCallback(guarded(function(a,v)
+ if a==0x5130 then chrUpper=v&3
+ elseif a==0x5101 then chrMode=v
+ elseif a>=0x5120 and a<=0x512b then chrRegs[tostring(a)]=v+256*chrUpper end
+end),emu.callbackType.write,0x5101,0x5130)
+emu.addMemoryCallback(guarded(function()
+ pendingNMI=nil
+ if not nav or emu.read(0x139,emu.memType.nesDebug)&128~=0 or emu.read(0x4af,emu.memType.nesDebug)==0 then return end
+ if nav.critical_flushes and #nav.critical_flushes>=4 then return end
+ local s=emu.getState();pendingNMI={entry_cycle=s['cpu.cycleCount'],entry_scanline=s['ppu.scanline'],E=Eview(),
+  target_hero=r('SoundTestHero'),queue_offset=emu.read(0x4ae,emu.memType.nesDebug),queue={},CHR_state_12={},CHR_metadata_15={},reload=emu.read(0x146,emu.memType.nesDebug)}
+ for i=0,84 do local v=emu.read(0x4af+i,emu.memType.nesDebug);pendingNMI.queue[#pendingNMI.queue+1]=v end
+ for i=0,11 do pendingNMI.CHR_state_12[#pendingNMI.CHR_state_12+1]=emu.read(0x147+i,emu.memType.nesDebug)end
+ for i=0,14 do pendingNMI.CHR_metadata_15[#pendingNMI.CHR_metadata_15+1]=emu.read(0x13e0+i,emu.memType.nesWorkRam)end
+end),emu.callbackType.exec,NMI_ENTRY)
 emu.addMemoryCallback(guarded(function()controllerReads=controllerReads+1 end),emu.callbackType.read,0x4016)
 local function chromePixels()
  local h=2166136261;local p=emu.getScreenBuffer()
@@ -46,6 +65,12 @@ emu.addMemoryCallback(guarded(function(a,v)
   if v&24~=0 then
    local line=emu.getState()['ppu.scanline']
    if line>=0 and line<240 then nav.visible_render_enable_writes=nav.visible_render_enable_writes+1 end
+   if pendingNMI then
+    local s=emu.getState();pendingNMI.mask_enable_cycles=s['cpu.cycleCount']-pendingNMI.entry_cycle
+    pendingNMI.mask_enable_scanline=line;pendingNMI.hardware_CHR={};pendingNMI.hardware_CHR_mode=chrMode
+    for key,value in pairs(chrRegs)do pendingNMI.hardware_CHR[key]=value end
+    nav.critical_flushes=nav.critical_flushes or {};nav.critical_flushes[#nav.critical_flushes+1]=pendingNMI;pendingNMI=nil
+   end
   end
  elseif a>=0x2005 and a<=0x2007 then
   local line=emu.getState()['ppu.scanline']
@@ -73,6 +98,8 @@ end),emu.eventType.endFrame)
 local task=coroutine.create(function()
  wait(420);press('down');press('start');for i=1,3 do press('down')end;press('a')
  assert(r('CrossoverMenuState')==8,'Real BGM Test opens')
+ wait(3);navigationDiagnostics.entry_sprite_P2={}
+ for i=0,2 do navigationDiagnostics.entry_sprite_P2[#navigationDiagnostics.entry_sprite_P2+1]=emu.read(0x3f19+i,emu.memType.nesPpuDebug)end
  local first=r('SoundTestHero')
  for index=1,128 do
   local hero=r('SoundTestHero')
@@ -110,14 +137,24 @@ local task=coroutine.create(function()
  error('Bounded BGM roster wrap')
 end)
 '''
+    task=task.replace('NMI_ENTRY',str(Menu.E.W.address(Menu.E.W.Symbols.bundle(),'NonMaskableInterrupt')))
     text=text[:start]+task+text[end:]
     text=text.replace("frame<16000,'Bounded sustained playback test'", "frame<40000,'Bounded BGM navigation test'")
     if held:
         text=text.replace('    press(direction)',"    buttons={[direction]=true};wait(45);buttons={};wait(10)",1)
         text=text.replace('frame<40000','frame<80000')
+    if '--cue3'in sys.argv:
+        text=text.replace('    local loadWait=0',"    for n=1,16 do if r('SoundTestIndex')==3 then break end;press('right')end\n    assert(r('SoundTestIndex')==3,'Nonzero cue restored before every direction')\n    local loadWait=0",1)
     if focus:
         text=text.replace(" local first=r('SoundTestHero')", " navigationDiagnostics.to_GBPit={}\n for n=1,128 do navigationDiagnostics.to_GBPit[#navigationDiagnostics.to_GBPit+1]=r('SoundTestHero');if r('SoundTestHero')==41 then break end;press('down')end\n assert(r('SoundTestHero')==41,'GBPit stable playback identity')\n press('a');wait(180);press('start')\n navigationDiagnostics.to_Sunny={}\n for n=1,128 do navigationDiagnostics.to_Sunny[#navigationDiagnostics.to_Sunny+1]={hero=r('SoundTestHero'),kind=r('SoundTestKind'),mode=r('CrossoverMenuState'),command=r('SoundTestCommand'),playing=r('SoundTestPlaying'),mask=hardwareMask,polls=controllerReads,NmiDisable=emu.read(0x139,emu.memType.nesDebug),PC=emu.getState()['cpu.pc']};if r('SoundTestHero')==42 then break end;press('down')end\n assert(r('SoundTestHero')==42,'Sunny stable playback identity')\n local first=r('SoundTestHero')",1)
         text=text.replace("if r('SoundTestHero')==first then",'if index==1 then',1)
+    if '--hero-range'in sys.argv:
+        assert not focus,'Hero batches and Sunny focus are separate fixtures'
+        begin,end=map(int,sys.argv[sys.argv.index('--hero-range')+1].split(':'))
+        assert 0<=begin<=end<72
+        text=text.replace(" local first=r('SoundTestHero')",
+            f" for n=1,{begin} do press('down')end\n local first=r('SoundTestHero')",1)
+        text=text.replace("if r('SoundTestHero')==first then",f'if index=={end-begin+1} then',1)
     text=text.replace("PC=emu.getState()['cpu.pc']};if r('SoundTestHero')==42", "PC=emu.getState()['cpu.pc'],E=Eview()};if r('SoundTestHero')==42",1)
     return Title.apply(text)
 
@@ -141,16 +178,26 @@ def main():
         assert not response['images']
         path=Path('build/global-lag-1214/dispatch.json')
         q=json.loads(path.read_bytes())
-        bucket='BGM_navigation_sunny_held_native'if focus else'BGM_navigation_held_native'if held else'BGM_navigation_native'
-        old=q.get(bucket,{}).get(T.H(image))
-        if old and old.get('fixture_revision')!=4:
+        bucket='BGM_navigation_sunny_cue3_native'if focus and '--cue3'in sys.argv else'BGM_navigation_cue3_native'if '--cue3'in sys.argv else'BGM_navigation_sunny_held_native'if focus else'BGM_navigation_held_native'if held else'BGM_navigation_native'
+        hero_range=sys.argv[sys.argv.index('--hero-range')+1]if '--hero-range'in sys.argv else None
+        if hero_range:bucket='BGM_navigation_batches_native'
+        records=q.setdefault(bucket,{}).setdefault(T.H(image),{})if hero_range else q.setdefault(bucket,{})
+        record_key=hero_range or T.H(image)
+        old=records.get(record_key)
+        if old and old.get('fixture_revision')!=7:
             q.setdefault('BGM_navigation_prior_fixtures',{})[bucket+':'+str(old.get('fixture_revision',1))+':'+T.H(image)]=old
-        response['receipt']['fixture_revision']=4
+        response['receipt']['fixture_revision']=7
+        response['receipt']['native_execution']={key:response[key]for key in
+            ('ROM_SHA256','script_SHA256','emulator_SHA256','seconds','returncode')}
         response['receipt']['identity_scope']='Physical WRAM0 browser variables, including temporary cold-loader mappings; playback retriggered before each direction.'
-        q.setdefault(bucket,{})[T.H(image)]=response['receipt']
+        response['receipt']['hero_range']=hero_range
+        records[record_key]=response['receipt']
         path.write_text(json.dumps(q))
         assert response['passed'],response['receipt']['reason']
         rows=response['receipt']['results']
+        if hero_range:
+            begin,end=map(int,hero_range.split(':'));expected=end-begin+1
+            assert len(rows)==expected*8 and len({row['hero']for row in rows})==expected
         offenders=[dict(hero=r['hero'],playing=r['playing'],direction=r['direction'],
                         counters={key:r[key]for key in ('chrome_changed_frames','render_disabled_endframes',
                             'visible_render_disable_writes','visible_render_enable_writes','visible_PPU_writes','visible_PPU_reads')})

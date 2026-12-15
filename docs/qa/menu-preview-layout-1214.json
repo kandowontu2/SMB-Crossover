@@ -1,0 +1,53 @@
+{
+  "status": "SOURCE_QUALIFIED_NATIVE_PENDING",
+  "scope": "Character-select colored previews only. Extend blue through the former floor row and align all101 authored opaque bottoms at y199. Name row y200, silhouettes, gameplay and lives are retained.",
+  "parent_ROM_SHA256": "a9d81864da88692eb58f1c594ba3ec6f93c75850082c7f8675ed22e6e52949d8",
+  "palette_parent_SHA256": "94cd3888b9e6d2b8b97c58dc494bb37ccdfbb3e5f7b057b33c34f5bf1a44d980",
+  "alignment_standalone_SHA256": "7aeb78fd6e80e515e2b374c76321c9455b3b7c03c67041bfb79c2688c553de12",
+  "floor_standalone_SHA256": "d89c5c1b58f253ec920aee353c37d6074d5f2256463b739373bd362a999e7859",
+  "sources": {
+    "tools/audit/compose_menu_preview_alignment_1214.py": "0f065b74a0df3cafa7d495304a42ad6b1f2482dbb06f4e4412799f1cdc7930fd",
+    "tools/audit/compose_menu_preview_floor_1214.py": "f9a117758ba5f10665e4baf7063e388903d71f41b19bba2f1c905896a9b2fe70",
+    "tools/audit/qualify_menu_preview_alignment_1214.py": "45b878213a46ce58c004fa980f142d9186380e9c1ce094044a15b4263580076a",
+    "tools/audit/qualify_menu_preview_alignment_isr_1214.py": "c094d190bbe741a846321948e7c62f7ccba295d9d43dfe9ce1f6e35f442df508",
+    "tools/audit/qualify_menu_preview_alignment_bgm_1214.py": "b7a93897209e6ceac398e4aa5d858f23fdf4d4593524d23cef37a77850386e5f"
+  },
+  "resource_grants": {
+    "path": "docs/qa/bgm-ui-grants-1214.json",
+    "keys": ["menu_hint_writer_release", "menu_hint_text_release", "menu_palette_drop_nested_alignment"],
+    "physical_PRG": 66,
+    "compact_hint": "$ABC2..<$ABEC exact42B prerequisite",
+    "alignment": "$ABEC..<$AC7D:139B core, remaining6B EA",
+    "exception_leaf": "$ACA5..<$ACB5:16B, final4B text lease reserved",
+    "directory": "$BCB2..<$BCCA:24B, preserve126B DROP and1/2 surrounding EA bytes",
+    "hook": "$BB70..<$BB73 JSR alignment, alignment first calls original $BB8E validator",
+    "protected": "Sonic $AC7D..<$ACA5 literal; NotReady $A564 stays A90060. Private walking145B alternative held. No new RAM/CHR allocation."
+  },
+  "floor": {
+    "changed_file_offsets": [544289, 544652],
+    "changes": ["SelectPalette BGpalette1 shade2:30->21", "Floor RLE run FE->26"],
+    "current_existing_tile": 38,
+    "affected_nametable_cells": [780, 781, 782, 783, 784, 785, 786, 787],
+    "blue_frame": {"left":96,"right_inclusive":159,"top":160,"bottom_inclusive":199},
+    "proof": "Only floor row24 cols12..19 uses the changed source run. Existing tile $26 is solid colorcode2; all current other palette1 cells, dynamic name glyphs0..36, marker63 and cursor253 do not use that shade. No art bytes or sprite palettes change."
+  },
+  "source_qualification": {
+    "aggregate": "build/ff-main-hot-lag-1214/receipt.json",
+    "authoritative_namespace": "Menu_preview_layout_final_1214",
+    "all101_namespace": "Menu_preview_alignment_all101_1214",
+    "all101": "PASS actual GetAreaPalette->normalNMI->blankBuildScreen, all32 slots/101 Select identities, normal empty-queue publications. All opaque bottoms199; exact normalized pixels/X/tiles/attributes/CHR/palettes/publicAXYP/fullVRAM/queue/actor+music WRAM and ordered APU. Zero external alias reads of released writer/text/directory.",
+    "OAM_domain": "Inspect all64 Y cells and retain hidden Y>=239. QuickMan emits visible OAM with CurrentOAMOffset0; Supermaaa retains hidden authored parts. No prefix-count or all-parts-visible assumption.",
+    "stage_namespace": "Menu_preview_alignment_stage_1214",
+    "stage_controls": ["MARIO", "QUICK MAN", "SMB1 BOWSER", "RAPHAEL", "FF WHITE MAGE", "BURNS"],
+    "stage": "PASS full initializer, actual Select/Start/lives and first4 stage updates. OAM/VRAM/Buffer2, actor+music state/maps exact. PlayerY is never borrowed.",
+    "ISR_namespace": "Menu_preview_alignment_ISR_1214",
+    "ISR": {"actual_routes":11,"distinct_new_heads":77,"IRQ_cuts":603,"busy_NMI_cuts":603,"minimum_SP":194,"result":"PASS rawAXYP/liveframe/all33SMC/maps/standardISR effects; nativeR0..M1/OAM exact; no partial OAMDMA or queue publication"},
+    "BGM_namespace": "Menu_preview_alignment_BGM_1214",
+    "BGM": "PASS actual stopped Sunny publisher enters helper withState8, performs zero OAM scans, and retains the entire canonical picture/queue/CHR/palettes/preferences/music8WRAM/maps/NMI result."
+  },
+  "composition": "UI/Facing first; PaletteBudget then Alignment; Floor last. Inverse Floor then Alignment then PaletteBudget then UI. Exact local compose/inverse/idempotence passed. No parent/child commutation or Walking co-composition claim.",
+  "reproduction": "Use the shared bounded runner --output build/ff-main-hot-lag-1214 --resume --max-files1 for the composer, all101 qualifier, --stage six named controls, ISR qualifier, BGM qualifier and finalizer. Fixtures/ROMs stay in memory; only the existing aggregate is written.",
+  "limits": "Normal initialized menuState2 producers, ScreenPalette resets PlayerStatus0/PlayerSize1 and DrawSelectionPreview clears OAM before the authored callback. No arbitrary corrupted identities/OAM, old savestates, full campaign or physical frame timing claim. Root owns native screenshots, Mesen queue and delivery.",
+  "native": {"qualified":false,"pending":"Final integrated floor/feet native screenshots and menu/lives controls"},
+  "installed": false
+}

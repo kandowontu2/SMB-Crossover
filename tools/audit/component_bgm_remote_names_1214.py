@@ -1,8 +1,10 @@
-"""Reuse bound canonical16 menu strings through a typed E127 data-window leaf.
+"""Reuse bound canonical16 menu strings through a saved C data-window loan.
 
 Presentation pointers have13 offset bits and3 bank-tag bits. Tag0 is a local
 Huffman exception; the seven remote tags identify actual authored menu data.
 SFX profiles get a separate byte column. Playback IDs/cues/variants stay exact.
+The standalone build retains its historical E-copy allocation journal; the
+final component_bgm_pictures builder uses only the C reader and writes no copy.
 """
 from pathlib import Path
 from hashlib import sha256
