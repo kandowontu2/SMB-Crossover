@@ -142,15 +142,37 @@
   canonical normal-producer contract. Root assigned `$E4F0..<$E4FF` (15 bytes)
   to the busy-CHR guard for initialized character-select mode2 and BGM mode8,
   superseding the proposed first11-byte guard. Preserve carry/overflow and
-  non-menu behavior. Root also assigned `$E4E2..<$E4F0` (14 bytes) to
-  the remote canonical-name data-window copy leaf; `$E4D7..<$E4E2` and
-  `$E4FF..<$E508` stay unassigned. Bind the seven A data banks, exact16-glyph source spans,
-  VRAM bounds and actual FarCall/NMI/IRQ behavior before qualification. Prove each
+  non-menu behavior. On December15 the unshipped E-window name-copy lease was
+  superseded by the qualified C-window loan. Root assigned `$E4D7..<$E4E0`
+  (9 bytes) to the BGM deferred-detail queue-empty gate and `$E4E1..<$E4F0`
+  (15 bytes) to the character-select deferred-name R3-preserving leaf.
+  Root also assigned `$E4FF..<$E506` (7 bytes) to a Mode2-only Changed-path
+  pending-marker reset; `$E4E0..<$E4E1` and `$E506..<$E508` stay unassigned.
+  These new leaves
+  are source-only grants until their typed producers, actual Main continuations,
+  queue-empty admission, pending-state lifetimes and IRQ/NMI paths qualify.
+  Deferred text must never append to an unconsumed first-phase packet. Prove each
   helper executes with physical E127 mapped. Imported E-bank copies and
   adjacent bytes are not included. Non-BGM behavior and public flags/registers
   must be retained. See `docs/qa/bgm-ui-grants-1214.json`.
+- The December15 source-only Mode2 deferred-name proposal may use retired
+  HandlePalette11 `$BB30..<$BB50` (32 bytes) only after its actual entry/data
+  reader closure passes. Its pending bit is hidden OAM X `$02FB` bit7, shared
+  temporally with Mode8 Delta. Clear on fresh BuildScreen and each actual
+  Mode2 Changed ingress, never inside Mode8's private Mini producer. Preserve
+  the ordinary Selected0 immediate name path. All101 producers, fast retained
+  Mini navigation, multiple Main updates before NMI, actual Main/NMI scratch
+  lifetimes and joint Delta composition must qualify before installation.
 
 ## Reserved Contra Force resources (December 14)
+
+- December15 source-only lives funding: after canonical Names, the exact16B
+  ProtoStatusName replacement at PRG66 `$A2C8..<$A2D8` releases84 bytes
+  `$A2D8..<$A32C` for remaining lives palette/Thomas/ready-publication fixes.
+  Root reviewed32704 public leaf cases and1010 real text calls proving the
+  retired R0 index is overwritten before any read. Preserve canonical
+  `$A32C..<$A3BF` entirely. Invert the child before Names; the grant alone
+  does not qualify its runtime or delivery. See the scoped JSON grant above.
 
 - Root's menu walking-preview grant releases physical PRG66
   `$ABEC..<$AC7D` (145 bytes) only after the exact42-byte compact hint writer
@@ -160,6 +182,20 @@
   `$AC7D..<$ACA5` and text `$ACA5..<$ACB9`. This is not a claim that all hints
   are dead. The idle hook and interrupt behavior still require qualification.
   See `docs/qa/bgm-ui-grants-1214.json`.
+  December15 rescope: the145-byte tail now belongs to all101 menu foot
+  alignment; the private two-owner walking worker is held and cannot be
+  composed concurrently. With the same42-byte replacement, root also
+  releases `$ACA5..<$ACB9` (20 bytes) for a maximum16-byte alignment exception
+  leaf; four bytes stay reserved. The original NotReady hook `$A564` stays
+  `A9 00 60`. All13 actual text readers were in the replaced writer; the
+  protected Sonic guard jumps beyond it and75 canonical name spans exclude
+  it. Runtime alias-read and normal-caller/ISR proof remain required.
+  Root additionally releases physical66 `$BCB2..<$BCCA` (24 bytes) only as a
+  data child of the corrected126-byte palette DROP at`$BC33..<$BCB1`.
+  All101 actualMain-busy menu cases read/execute none of the27-byte padding.
+  Preserve its leading one/trailing two bytes. Budget composes first and
+  alignment second; undo in reverse. Parent source14e90c8f and exactEA
+  preimage bind the grant. This does not qualify the child at runtime.
 
 - Physical CHR **935–949** holds the compressed CF code and its 512-byte
   temporary decoder prefix. The current archive uses 14,975 bytes; its

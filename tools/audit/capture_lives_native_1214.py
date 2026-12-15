@@ -97,7 +97,7 @@ def hud_source_check(output):
     print('LIVES_NATIVE_HUD_OBSERVER_SOURCE',len(bindings),len(witnesses),flush=True)
 
 
-def controller(raw,row,diagnostic=False,transition=False,settled=False,walk=False):
+def controller(raw,row,diagnostic=False,transition=False,settled=False,walk=False,foot=False):
     with T.patch.object(T.Q,'WATCH','qm={}\n'):text=T.Q.controller(raw,row,0x25)
     donor=Path('tools/playthroughs/ff_full_stage_stdout_1110_v5.lua').read_text()
     begin=donor.index("local alphabet='ABCDEFGHIJKLMNOPQRSTUVWXYZ")
@@ -120,6 +120,22 @@ local hardwareNmiStart=nil
 local hardwareMask=0
 local controllerRead=false
 emu.addMemoryCallback(guarded(function()controllerRead=true end),emu.callbackType.read,0x4016)
+local function loadingConstructor(a)
+ if not lifeArmed then return end
+ local p=emu.convertAddress(a)
+ if not p then return end
+ if a==0xa154 and p.memType==emu.memType.nesPrgRom and p.address==62*8192+0x154
+ or a==0xd900 and p.memType==emu.memType.nesWorkRam and p.address==4*8192+0x1900 then
+  qm.loading_constructors=qm.loading_constructors or {}
+  if #qm.loading_constructors<8 then
+   local cookie={};for i=0,3 do cookie[#cookie+1]=emu.read(4*8192+0x1ff0+i,emu.memType.nesWorkRam)end
+   qm.loading_constructors[#qm.loading_constructors+1]={PC=a,frame=frame,cycle=emu.getState()['cpu.cycleCount'],cookie=cookie,owner=r(0x6002),menu=r(0x6004)}
+  end
+ end
+end
+for _,entry in ipairs({0xa154,0xd900})do
+ emu.addMemoryCallback(guarded(loadingConstructor),emu.callbackType.exec,entry)
+end
 emu.addMemoryCallback(guarded(function(a,v)
  hardwareMask=v
  if lifeSeen then
@@ -188,6 +204,9 @@ end),emu.callbackType.write,0x2005)
     before=' identity()\n press(16);menuDone=true'
     assert text.count(before)==1
     text=text.replace(before," identity()\n qm.menu_name_tiles={}\n for i=0,15 do qm.menu_name_tiles[#qm.menu_name_tiles+1]=emu.read(0x2328+i,emu.memType.nesPpuDebug)end\n print('SMB_NATIVE_IMAGE '..base64(emu.takeScreenshot()))\n lifeArmed=true\n press(16);menuDone=true",1)
+    if foot:
+        text=text.replace(' identity()\n qm.menu_name_tiles={}',
+            ' identity()\n for n=1,8 do coroutine.yield()end\n qm.menu_name_tiles={}',1)
     if walk:
         walk_observer='''local walkActive=false
 emu.addEventCallback(guarded(function()
@@ -209,6 +228,15 @@ end),emu.eventType.endFrame)
   qm.controller_frame_phases=qm.controller_frame_phases or {}
   local q=qm.controller_frame_phases[phase] or {frames=0,input_free_frames=0}
   q.frames=q.frames+1;if not controllerRead then q.input_free_frames=q.input_free_frames+1 end
+  if not lifeSeen then
+   local pc=emu.getState()['cpu.pc'];local p=emu.convertAddress(pc)
+   local key=p and(tostring(p.memType)..':'..tostring(p.address//256))or string.format('%04x',pc)
+   qm.loading_PC_pages=qm.loading_PC_pages or {};qm.loading_PC_pages[key]=(qm.loading_PC_pages[key]or 0)+1
+   if not qm.loading_kernel_prefix and p and p.memType==emu.memType.nesWorkRam and p.address//256==64 then
+    local bytes={};for i=0,127 do bytes[#bytes+1]=string.format('%02x',emu.read(2*8192+i,emu.memType.nesWorkRam))end
+    qm.loading_kernel_prefix=table.concat(bytes)
+   end
+  end
   qm.controller_frame_phases[phase]=q
  end
  controllerRead=false
@@ -288,19 +316,23 @@ def main(names):
     canonical='--canonical'in names
     settled='--settled'in names
     walk='--walk'in names
+    foot='--foot'in names
+    installed='--downloads'in names
+    assert not(walk and foot),'Walking alternative and all101 alignment are separate compositions'
     assert not(diagnostic and transition)
-    names=[name for name in names if name not in ('--diagnostic','--transition','--canonical','--settled','--walk')]
+    names=[name for name in names if name not in ('--diagnostic','--transition','--canonical','--settled','--walk','--foot','--downloads')]
     raw=T.B.ROM.read_bytes();image=raw
     if '--component'in names:
         at=names.index('--component');module=importlib.import_module(names[at+1])
         names=names[:at]+names[at+2:]
         image=module.compose(raw)
         assert module.inverse(image)==raw
+    assert not installed or image==raw,'Downloads launch must test installed bytes, not a private candidate'
     rows=T.Q.R.PREV.roster(raw)
     script,target=T.B.SHARED/'controller.lua',T.B.SHARED/'candidate.nes';idle=script.read_bytes()
     assert idle.startswith(b'-- Shared Mesen queue idle.')and target.read_bytes()==raw
     path=Path('build/global-lag-1214/dispatch.json');q=json.loads(path.read_bytes())
-    group=q.setdefault('lives_native_walk'if walk else'lives_native_settled'if settled else'lives_native_transitions'if transition else'lives_native_diagnostics'if diagnostic else'lives_native',{}).setdefault(T.H(image),{})
+    group=q.setdefault('lives_native_foot'if foot else'lives_native_walk'if walk else'lives_native_settled'if settled else'lives_native_transitions'if transition else'lives_native_diagnostics'if diagnostic else'lives_native',{}).setdefault(T.H(image),{})
     if names==['--remaining']:
         names=[name for name in rows if name not in group or len(group[name]['images'])!=2][:16]
     for name in names:
@@ -309,8 +341,9 @@ def main(names):
     try:
         target.write_bytes(image)
         for name in names:
-            script.write_text(controller(image,rows[name],diagnostic,transition,settled,walk),encoding='utf8')
-            response=T.B.Native.run(script,target,T.B.SHARED/'capture',T.H(image),180)
+            script.write_text(controller(image,rows[name],diagnostic,transition,settled,walk,foot),encoding='utf8')
+            response=T.B.Native.run(script,T.B.ROM if installed else target,T.B.SHARED/'capture',T.H(image),180)
+            response['launch_context']='Downloads'if installed else'shared_private_candidate'
             receipt=response['receipt'];receipt.pop('audio',None)
             if canonical:
                 state=receipt.get('qm',{})
@@ -323,8 +356,22 @@ def main(names):
                         state.get('stage_top_name_row',[]),state.get('stage_hud_values',{}))
                     state['stage_name_matches_canonical_menu']=state['stage_display_contract']['canonical_name_exact']
             group[name]=dict(receipt=receipt,images=response['images'])
+            if foot and response['passed']and len(response['images'])==2:
+                import base64,io
+                from PIL import Image
+                pixels=Image.open(io.BytesIO(base64.b64decode(response['images'][0]['base64']))).convert('RGB')
+                blue=pixels.getpixel((100,168));black=pixels.getpixel((16,180))
+                same_floor=pixels.getpixel((100,196))==blue
+                points=[(x,y)for y in range(153,200)for x in range(64,192)
+                        if pixels.getpixel((x,y))!=(blue if 96<=x<160 and y>=160 else black)]
+                receipt['menu_foot_pixels']=dict(blue_frame_RGB=blue,floor_matches_blue=same_floor,
+                    bounds=[min(x for x,y in points),min(y for x,y in points),max(x for x,y in points),max(y for x,y in points)]if points else None,
+                    scope='Actual settled native screenshot RGB compared with unchanged black/blue card backgrounds; invisible same-color sprite pixels remain source-qualified separately.')
             path.write_text(json.dumps(q))
             assert response['passed']and len(response['images'])==2,(name,receipt.get('reason'))
+            if foot:
+                witness=receipt['menu_foot_pixels']
+                assert witness['floor_matches_blue']and witness['bounds']and witness['bounds'][3]==199,(name,witness)
             if walk:
                 witness=receipt['qm']['walk_preview'];assert witness['frames']==40,witness
                 if name in('MARIO','MEGA MAN'):assert len(witness['pose_counts'])>=3,(name,witness)
