@@ -17,6 +17,26 @@
     "reserved_unassigned": [{"start":58583,"end_exclusive":58594,"capacity":11},{"start":58623,"end_exclusive":58632,"capacity":9}],
     "conditions": "Only physical127. No imported E copies or adjacent bytes. Helpers require actual caller-E127 residency and unchanged non-BGM semantics/flags/registers. Storage grant is not runtime or delivery qualification."
   },
+  "menu_hint_writer_release": {
+    "granted": true,
+    "physical_PRG": 66,
+    "writer_start": 43970,
+    "writer_end_exclusive": 44157,
+    "writer_preimage_SHA256": "17b899938b7be4bce692bd38a844b0a2e3cb881be5daf9bc42a48f6b0d4558d9",
+    "replacement_start": 43970,
+    "replacement_end_exclusive": 44012,
+    "replacement_hex": "a9239daf04a9469db004a9149db104a000a9249db204e8c8c014d0f78a186903aaa9009daf048eae0460",
+    "released_start": 44012,
+    "released_end_exclusive": 44157,
+    "released_capacity": 145,
+    "released_preimage_SHA256": "13b3d6a01e1ec75ca6f0cdc284e12e2cd929aed2f9a3eff12d13ac4c81dcbde9",
+    "owner": "Menu-only authored walking-preview publisher; audio helper owns implementation",
+    "evidence_source": "tools/audit/study_menu_hint_funding_1214.py",
+    "evidence_source_SHA256": "82e0e3780c94834c647feea922b245a096015ecf6055104ab945010a6138dd76",
+    "evidence_namespace": "Menu_hint_writer_funding_1214",
+    "root_review": "All three authored QueueVariantHint references are the definition, QueueSelection call and unchanged gate jump+3. Physical66 absolute JSR/JMP targets into the released tail originate only within the replaced187-byte writer (including ABE5 in its first42 bytes). All101 actual initialized producers execute/read none of the released tail after the42-byte replacement; coupled final queue/OAM/CHR/maps, actor/music WRAM, actual caller returns and normal-NMI publication match.",
+    "conditions": "The145-byte tail is available only with the exact42-byte replacement installed. This preserves CF's literal20-blank fallback; it does not declare all hints dead. Preserve MenuQueueValidate, initial direct legend and33-byte gate, protected Sonic AC7D..<ACA5 and retained text ACA5..<ACB9. Bind the new idle hook, actual caller/prefs/stack and interrupt/publication contracts before qualification. No arbitrary identity/queue corruption or old-savestate claim; no adjacent allocation."
+  },
   "canonical_auxiliary_nested": {
     "physical_PRG": 111,
     "start": 49048,

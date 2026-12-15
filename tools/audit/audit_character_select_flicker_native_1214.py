@@ -8,7 +8,7 @@ import run_sound_menu_current_1130 as Menu
 import wait_for_native_title_1214 as Title
 
 
-def controller(raw,phase=False):
+def controller(raw,phase=False,slot_range=None):
     text=Menu.controller(raw)
     symbols=Menu.E.W.Symbols.bundle()
     nmi=Menu.E.W.address(symbols,'NonMaskableInterrupt')
@@ -29,6 +29,11 @@ def controller(raw,phase=False):
     task='local cycles={'+','.join('[%d]=%d'%item for item in cycles.items())+'}\n'+r'''local nav=nil
 local mask=0
 local chr={}
+local function headerPixels()
+ local p=emu.getScreenBuffer();local h=2166136261
+ for y=0,31 do for x=0,255 do h=((h~p[y*256+x+1])*16777619)&0xffffffff end end
+ return h
+end
 local busyNMI=false
 emu.addMemoryCallback(guarded(function()
  busyNMI=emu.read(0x139,emu.memType.nesDebug)&128~=0
@@ -53,7 +58,11 @@ local function observeWrite(a,v)
   nav.mask_off_writes=nav.mask_off_writes+1
   if line>=0 and line<240 then nav.visible_mask_off=nav.visible_mask_off+1 end
  end
- if a==0x2001 and v&24~=0 and line>=0 and line<240 then nav.visible_mask_on=nav.visible_mask_on+1 end
+ if a==0x2001 and v&24~=0 and line>=0 and line<240 then
+  nav.visible_mask_on=nav.visible_mask_on+1
+  local s=emu.getState();local p=emu.convertAddress(s['cpu.pc'])
+  nav.ppu_producers[#nav.ppu_producers+1]={register=a,value=v,line=line,PC=s['cpu.pc'],physical=p and p.address}
+ end
  if a>=0x2005 and a<=0x2007 and line>=0 and line<240 then
   nav.visible_PPU_writes=nav.visible_PPU_writes+1
   if #nav.ppu_producers<8 then
@@ -74,6 +83,7 @@ emu.addMemoryCallback(guarded(observeWrite),emu.callbackType.write,0x5120,0x5130
 emu.addEventCallback(guarded(function()
  if not nav then return end
  nav.frames=nav.frames+1
+ if headerPixels()~=nav.header_hash then nav.header_changed_frames=nav.header_changed_frames+1 end
  if mask&24==0 then nav.blank_frames=nav.blank_frames+1 end
 end),emu.eventType.endFrame)
 local task=coroutine.create(function()
@@ -87,6 +97,7 @@ local task=coroutine.create(function()
   for _,direction in ipairs({'left','right','up','down','select'})do
    nav={before=before,input=direction,frames=0,blank_frames=0,mask_off_writes=0,busy_CHR_changes=0,busy_producers={},visible_mask_on=0,visible_PPU_writes=0,ppu_producers={},
         visible_mask_off=0,visible_CHR_writes=0,producers={}}
+   nav.header_hash=headerPixels();nav.header_changed_frames=0
    press(direction);wait(4)
    nav.after=position();results[#results+1]=nav;nav=nil
    if direction~='select' then
@@ -102,6 +113,15 @@ local task=coroutine.create(function()
  finish(true,'All32 slots and authored alternate counts, actual D-pad and Select; raw flicker evidence retained')
 end)
 '''
+    if slot_range is not None:
+        first_slot,last_slot=slot_range
+        assert 0<=first_slot<=last_slot<32
+        task=task.replace('for i=1,32 do',f'for i=1,{last_slot+1} do',1)
+        task=task.replace('  for alternate=1,assert(cycles[slot])do',
+            f"  print('SMB_NATIVE_PROGRESS slot '..slot..' frame '..frame)\n  if slot>={first_slot} then\n  for alternate=1,assert(cycles[slot])do",1)
+        task=task.replace("  press('right');wait(4)","  end\n  press('right');wait(4)",1)
+        task=task.replace('All32 slots and authored alternate counts, actual D-pad and Select; raw flicker evidence retained',
+            f'Slots{first_slot} through{last_slot}, all authored alternate counts and actual D-pad/Select; frame evidence retained')
     if phase:
         begin=task.index(' local first=w(0x7309)')
         stop=task.index('\nend)\n',begin)
@@ -111,6 +131,7 @@ end)
   nav={before=position(),input=key,phase_delay=delay,label=label,frames=0,blank_frames=0,
        mask_off_writes=0,busy_CHR_changes=0,busy_producers={},visible_mask_on=0,
        visible_PPU_writes=0,ppu_producers={},visible_mask_off=0,visible_CHR_writes=0,producers={}}
+  nav.header_hash=headerPixels();nav.header_changed_frames=0
   pulse(key);wait(12);nav.after=position();results[#results+1]=nav;nav=nil
  end
  for _,delay in ipairs({0,1,2,3,5,8,13,21})do
@@ -123,6 +144,22 @@ end)
   assert(w(0x7309)==0 and w(0x730a)==8,'Retained Mini8 selected')
  end
  finish(true,'Closed short-pulse Mini Select/Left phase schedule, actual controls only')
+'''+task[stop:]
+        if '--late-mask'in sys.argv:
+            begin=task.index(' local function pulse(')
+            stop=task.index('\nend)\n',begin)
+            task=task[:begin]+r'''
+ for _,target in ipairs({0,1,4})do
+  for n=1,8 do if w(0x7309)==target then break end;press('right')end
+  assert(w(0x7309)==target,'Top row source slot')
+  nav={before=position(),input='up',frames=0,blank_frames=0,mask_off_writes=0,busy_CHR_changes=0,
+       busy_producers={},visible_mask_on=0,visible_PPU_writes=0,ppu_producers={},visible_mask_off=0,
+       visible_CHR_writes=0,producers={}}
+  nav.header_hash=headerPixels();nav.header_changed_frames=0
+  press('up');wait(8);nav.after=position();results[#results+1]=nav;nav=nil
+  press('down');wait(8)
+ end
+ finish(true,'Three actual top-row Up transitions with late-mask producer trace')
 '''+task[stop:]
     task=task.replace('NMI_ENTRY',str(nmi)).replace('NMI_RTI',str(pc))
     text=text[:start]+task+text[end:]
@@ -141,20 +178,38 @@ def main():
     idle=script.read_bytes()
     assert idle.startswith(b'-- Shared Mesen queue idle.')and target.read_bytes()==raw
     try:
-        phase='--phase'in sys.argv
-        target.write_bytes(image);script.write_text(controller(image,phase),encoding='utf8')
+        phase='--phase'in sys.argv or '--late-mask'in sys.argv
+        slot_range=tuple(map(int,sys.argv[sys.argv.index('--slots')+1].split(':')))if '--slots'in sys.argv else None
+        assert not(phase and slot_range)
+        target.write_bytes(image);script.write_text(controller(image,phase,slot_range),encoding='utf8')
         response=T.B.Native.run(script,target,T.B.SHARED/'capture',T.H(image),360,long_no_capture=True)
         assert not response['images']
         path=Path('build/global-lag-1214/dispatch.json');q=json.loads(path.read_bytes())
-        bucket=q.setdefault('character_select_phase_native'if phase else'character_select_flicker_native',{})
-        if T.H(image)in bucket:
-            q.setdefault('character_select_flicker_prior_fixtures',{})[T.H(image)]=bucket[T.H(image)]
-        response['receipt']['fixture_revision']=5
+        bucket=q.setdefault('character_select_phase_native'if phase else'character_select_flicker_chunks_native'if slot_range else'character_select_flicker_native',{})
+        if slot_range:
+            bucket=bucket.setdefault(T.H(image),{})
+            key=':'.join(map(str,slot_range))
+        else:key=T.H(image)
+        if key in bucket:
+            q.setdefault('character_select_flicker_prior_fixtures',{})[T.H(image)+':'+key]=bucket[key]
+        response['receipt']['fixture_revision']=6
+        response['receipt']['native_execution']={key:response[key]for key in
+            ('ROM_SHA256','script_SHA256','emulator_SHA256','seconds','returncode')}
         response['receipt']['busy_CHR_scope']='NmiDisable bit7 latched at real NMI entry until RTI. Normal ContinueNMI decrement does not count as a busy interrupt.'
-        bucket[T.H(image)]=response['receipt']
+        response['receipt']['slot_range']=slot_range
+        bucket[key]=response['receipt']
         path.write_text(json.dumps(q))
         assert response['passed'],response['receipt']['reason']
         rows=response['receipt']['results']
+        if slot_range:
+            roster=T.Q.R.PREV.roster(raw)
+            expected=5*sum(max(v['cycle']for v in roster.values()if v['slot']==slot)+1
+                           for slot in range(slot_range[0],slot_range[1]+1))
+            assert len(rows)==expected and {r['before']['slot']for r in rows}==set(range(slot_range[0],slot_range[1]+1))
+        fields=('blank_frames','header_changed_frames','visible_CHR_writes','visible_mask_on','visible_mask_off','visible_PPU_writes','busy_CHR_changes')
+        response['receipt']['flicker_indicators']={key:sum(r[key]for r in rows)for key in fields}
+        path.write_text(json.dumps(q))
+        if image!=raw:assert not any(response['receipt']['flicker_indicators'].values()),response['receipt']['flicker_indicators']
         print(json.dumps(dict(candidate=T.H(image),samples=len(rows),
             blank_frames=sum(r['blank_frames']for r in rows),
             visible_CHR_writes=sum(r['visible_CHR_writes']for r in rows),

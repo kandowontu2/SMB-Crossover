@@ -10,11 +10,16 @@ import wait_for_native_title_1214 as Title
 
 def controller(raw,held=False,focus=False):
     text=Menu.controller(raw)
+    text=text.replace('local results={}','local results={}\nlocal navigationDiagnostics={}',1)
+    text=text.replace('characters=#results,results=results,','characters=#results,results=results,navigation_diagnostics=navigationDiagnostics,',1)
     text=text.replace("local function r(n)return emu.read(assert(L[n],n),emu.memType.nesDebug)end", "local function r(n)local a=assert(L[n],n);if a>=0x6000 and a<0x8000 then return emu.read(a&8191,emu.memType.nesWorkRam)end;return emu.read(a,emu.memType.nesDebug)end")
     start=text.index('local task=coroutine.create(function()')
     end=text.index('\nemu.addEventCallback(guarded(function()\n frame=',start)
     task='''local nav=nil
 local hardwareMask=0
+local controllerReads=0
+local function Eview()local p=emu.convertAddress(0xe000);return p and p.address//8192 or -1 end
+emu.addMemoryCallback(guarded(function()controllerReads=controllerReads+1 end),emu.callbackType.read,0x4016)
 local function chromePixels()
  local h=2166136261;local p=emu.getScreenBuffer()
  for y=0,239 do
@@ -37,6 +42,10 @@ emu.addMemoryCallback(guarded(function(a,v)
    nav.render_disable_writes=nav.render_disable_writes+1
    local line=emu.getState()['ppu.scanline']
    if line>=0 and line<240 then nav.visible_render_disable_writes=nav.visible_render_disable_writes+1 end
+  end
+  if v&24~=0 then
+   local line=emu.getState()['ppu.scanline']
+   if line>=0 and line<240 then nav.visible_render_enable_writes=nav.visible_render_enable_writes+1 end
   end
  elseif a>=0x2005 and a<=0x2007 then
   local line=emu.getState()['ppu.scanline']
@@ -80,7 +89,7 @@ local task=coroutine.create(function()
      wait(3)
     end
     nav={hero=hero,playing=playing,direction=direction,frames=0,mask_writes=0,
-     render_disable_writes=0,visible_render_disable_writes=0,visible_PPU_writes=0,render_disabled_endframes=0,
+     render_disable_writes=0,visible_render_disable_writes=0,visible_render_enable_writes=0,visible_PPU_writes=0,render_disabled_endframes=0,
      visible_PPU_reads=0,visible_write_producers={},visible_read_producers={},
      cold_wait_frames=loadWait,hardware_mask_at_start=hardwareMask,
      chrome_hash=chromePixels(),chrome_changed_frames=0}
@@ -107,8 +116,9 @@ end)
         text=text.replace('    press(direction)',"    buttons={[direction]=true};wait(45);buttons={};wait(10)",1)
         text=text.replace('frame<40000','frame<80000')
     if focus:
-        text=text.replace(" local first=r('SoundTestHero')", " for n=1,128 do if r('SoundTestHero')==41 then break end;press('down')end\n press('a');wait(180);press('start');press('down')\n assert(r('SoundTestHero')==42,'Sunny stable playback identity')\n local first=r('SoundTestHero')",1)
+        text=text.replace(" local first=r('SoundTestHero')", " navigationDiagnostics.to_GBPit={}\n for n=1,128 do navigationDiagnostics.to_GBPit[#navigationDiagnostics.to_GBPit+1]=r('SoundTestHero');if r('SoundTestHero')==41 then break end;press('down')end\n assert(r('SoundTestHero')==41,'GBPit stable playback identity')\n press('a');wait(180);press('start')\n navigationDiagnostics.to_Sunny={}\n for n=1,128 do navigationDiagnostics.to_Sunny[#navigationDiagnostics.to_Sunny+1]={hero=r('SoundTestHero'),kind=r('SoundTestKind'),mode=r('CrossoverMenuState'),command=r('SoundTestCommand'),playing=r('SoundTestPlaying'),mask=hardwareMask,polls=controllerReads,NmiDisable=emu.read(0x139,emu.memType.nesDebug),PC=emu.getState()['cpu.pc']};if r('SoundTestHero')==42 then break end;press('down')end\n assert(r('SoundTestHero')==42,'Sunny stable playback identity')\n local first=r('SoundTestHero')",1)
         text=text.replace("if r('SoundTestHero')==first then",'if index==1 then',1)
+    text=text.replace("PC=emu.getState()['cpu.pc']};if r('SoundTestHero')==42", "PC=emu.getState()['cpu.pc'],E=Eview()};if r('SoundTestHero')==42",1)
     return Title.apply(text)
 
 
@@ -143,9 +153,9 @@ def main():
         rows=response['receipt']['results']
         offenders=[dict(hero=r['hero'],playing=r['playing'],direction=r['direction'],
                         counters={key:r[key]for key in ('chrome_changed_frames','render_disabled_endframes',
-                            'visible_render_disable_writes','visible_PPU_writes','visible_PPU_reads')})
+                            'visible_render_disable_writes','visible_render_enable_writes','visible_PPU_writes','visible_PPU_reads')})
                    for r in rows if any(r[key]for key in ('chrome_changed_frames','render_disabled_endframes',
-                       'visible_render_disable_writes','visible_PPU_writes','visible_PPU_reads'))]
+                       'visible_render_disable_writes','visible_render_enable_writes','visible_PPU_writes','visible_PPU_reads'))]
         response['receipt']['Dpad_flicker_check']=dict(passed=not offenders,offenders=offenders,
             scope='Every observed physical frame: fixed header/footer pixels, actual rendering mask, visible PPU access. Character picture atomicity is checked separately.')
         path.write_text(json.dumps(q))

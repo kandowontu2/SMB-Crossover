@@ -152,6 +152,15 @@
 
 ## Reserved Contra Force resources (December 14)
 
+- Root's menu walking-preview grant releases physical PRG66
+  `$ABEC..<$AC7D` (145 bytes) only after the exact42-byte compact hint writer
+  replaces `$ABC2..<$ABEC`. All101 normal initialized producers retain final
+  queue/OAM/CHR/prefs and actual return behavior, including CF's live20-blank
+  fallback. Preserve the validator, initial legend/gate, Sonic query guard
+  `$AC7D..<$ACA5` and text `$ACA5..<$ACB9`. This is not a claim that all hints
+  are dead. The idle hook and interrupt behavior still require qualification.
+  See `docs/qa/bgm-ui-grants-1214.json`.
+
 - Physical CHR **935–949** holds the compressed CF code and its 512-byte
   temporary decoder prefix. The current archive uses 14,975 bytes; its
   remaining 385 bytes are reserved, not free artwork space.

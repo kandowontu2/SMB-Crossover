@@ -97,7 +97,7 @@ def hud_source_check(output):
     print('LIVES_NATIVE_HUD_OBSERVER_SOURCE',len(bindings),len(witnesses),flush=True)
 
 
-def controller(raw,row,diagnostic=False,transition=False,settled=False):
+def controller(raw,row,diagnostic=False,transition=False,settled=False,walk=False):
     with T.patch.object(T.Q,'WATCH','qm={}\n'):text=T.Q.controller(raw,row,0x25)
     donor=Path('tools/playthroughs/ff_full_stage_stdout_1110_v5.lua').read_text()
     begin=donor.index("local alphabet='ABCDEFGHIJKLMNOPQRSTUVWXYZ")
@@ -188,6 +188,19 @@ end),emu.callbackType.write,0x2005)
     before=' identity()\n press(16);menuDone=true'
     assert text.count(before)==1
     text=text.replace(before," identity()\n qm.menu_name_tiles={}\n for i=0,15 do qm.menu_name_tiles[#qm.menu_name_tiles+1]=emu.read(0x2328+i,emu.memType.nesPpuDebug)end\n print('SMB_NATIVE_IMAGE '..base64(emu.takeScreenshot()))\n lifeArmed=true\n press(16);menuDone=true",1)
+    if walk:
+        walk_observer='''local walkActive=false
+emu.addEventCallback(guarded(function()
+ if not walkActive then return end
+ local p=emu.getScreenBuffer();local h=2166136261
+ for y=144,195 do for x=112,147 do h=((h~p[y*256+x+1])*16777619)&0xffffffff end end
+ local key=string.format('%08x',h);local q=qm.walk_preview
+ q.frames=q.frames+1;q.pose_counts[key]=(q.pose_counts[key]or 0)+1
+end),emu.eventType.endFrame)
+'''
+        text=text.replace(marker,walk_observer+'\n'+marker,1)
+        text=text.replace(' identity()\n qm.menu_name_tiles={}',
+            " identity()\n qm.walk_preview={frames=0,pose_counts={},pixel_rect={112,144,147,195}}\n walkActive=true;for n=1,40 do coroutine.yield()end;walkActive=false\n qm.menu_name_tiles={}",1)
     frame=" frame=frame+1;assert(frame<=2000,'Physical bound')"
     assert text.count(frame)==1
     text=text.replace(frame,frame+'''
@@ -262,7 +275,10 @@ end),emu.callbackType.exec,0x82be,0x82d0)
   finish(true,'Actual lives screen through first four ordinary stage Main completions; intentional timer hold reported separately');return
  end""",1)
         fields=('Z2HudCacheValid','Z2HudCacheHp','Z2HudCacheMp','CdHealth','DwHealth','DwGas','DwMode','DwAdaptor','InvHudAmmo')
-        text=text.replace('HUD_VALUES',','.join(n+'=r('+str(Menu.E.W.address(bundle,n))+')'for n in fields))
+        def hud_read(n):
+            at=Menu.E.W.address(bundle,n)
+            return ('emu.read('+str(at&8191)+',emu.memType.nesWorkRam)'if 0x6000<=at<0x8000 else'r('+str(at)+')')
+        text=text.replace('HUD_VALUES',','.join(n+'='+hud_read(n)for n in fields))
     return text
 
 
@@ -271,8 +287,9 @@ def main(names):
     transition='--transition'in names
     canonical='--canonical'in names
     settled='--settled'in names
+    walk='--walk'in names
     assert not(diagnostic and transition)
-    names=[name for name in names if name not in ('--diagnostic','--transition','--canonical','--settled')]
+    names=[name for name in names if name not in ('--diagnostic','--transition','--canonical','--settled','--walk')]
     raw=T.B.ROM.read_bytes();image=raw
     if '--component'in names:
         at=names.index('--component');module=importlib.import_module(names[at+1])
@@ -283,7 +300,7 @@ def main(names):
     script,target=T.B.SHARED/'controller.lua',T.B.SHARED/'candidate.nes';idle=script.read_bytes()
     assert idle.startswith(b'-- Shared Mesen queue idle.')and target.read_bytes()==raw
     path=Path('build/global-lag-1214/dispatch.json');q=json.loads(path.read_bytes())
-    group=q.setdefault('lives_native_settled'if settled else'lives_native_transitions'if transition else'lives_native_diagnostics'if diagnostic else'lives_native',{}).setdefault(T.H(image),{})
+    group=q.setdefault('lives_native_walk'if walk else'lives_native_settled'if settled else'lives_native_transitions'if transition else'lives_native_diagnostics'if diagnostic else'lives_native',{}).setdefault(T.H(image),{})
     if names==['--remaining']:
         names=[name for name in rows if name not in group or len(group[name]['images'])!=2][:16]
     for name in names:
@@ -292,7 +309,7 @@ def main(names):
     try:
         target.write_bytes(image)
         for name in names:
-            script.write_text(controller(image,rows[name],diagnostic,transition,settled),encoding='utf8')
+            script.write_text(controller(image,rows[name],diagnostic,transition,settled,walk),encoding='utf8')
             response=T.B.Native.run(script,target,T.B.SHARED/'capture',T.H(image),180)
             receipt=response['receipt'];receipt.pop('audio',None)
             if canonical:
@@ -308,6 +325,10 @@ def main(names):
             group[name]=dict(receipt=receipt,images=response['images'])
             path.write_text(json.dumps(q))
             assert response['passed']and len(response['images'])==2,(name,receipt.get('reason'))
+            if walk:
+                witness=receipt['qm']['walk_preview'];assert witness['frames']==40,witness
+                if name in('MARIO','MEGA MAN'):assert len(witness['pose_counts'])>=3,(name,witness)
+                if name=='LUIGI':assert len(witness['pose_counts'])==1,(name,witness)
             if transition:assert receipt.get('qm',{}).get('lives_to_stage_frames')is not None,(name,'Missing true stage Main witness')
             if canonical:assert receipt['qm']['name_matches_canonical_menu'],(name,'Lives name differs from actual character-select name')
             if canonical and transition:assert receipt['qm']['stage_display_contract']['passed'],(name,'Gameplay display differs from canonical name plus source-owned native HUD',receipt['qm']['stage_display_contract'])
