@@ -166,6 +166,16 @@
 
 ## Reserved Contra Force resources (December 14)
 
+- December15 Rogue status funding: PRG121 `$BC99..<$BCD3` remains a live
+  public status API through row138. Only the proved duplicate authentication
+  and foreign branch may be removed under its exact guarded raw2/RdVariant1
+  ingress. The exact29-byte replacement preserves all messages and the A0
+  seven-glyph writer, releasing `$BCB6..<$BCD3` (29 bytes) for a late lives
+  palette helper. This is not a full58-byte retirement. Preserve the preceding
+  full16-glyph name and following `$BCD3` entry. Root reviewed65536 ABI cases,
+  actual callers and82 IRQ/82 NMI cuts with selector restoration. A new helper
+  still needs its own runtime and native qualification; see the JSON grant.
+
 - December15 source-only lives funding: after canonical Names, the exact16B
   ProtoStatusName replacement at PRG66 `$A2C8..<$A2D8` releases84 bytes
   `$A2D8..<$A32C` for remaining lives palette/Thomas/ready-publication fixes.
@@ -173,6 +183,11 @@
   retired R0 index is overwritten before any read. Preserve canonical
   `$A32C..<$A3BF` entirely. Invert the child before Names; the grant alone
   does not qualify its runtime or delivery. See the scoped JSON grant above.
+- After refreshed1010 text and101 menu/Select alias checks, root also granted
+  the nine EA bytes at PRG66 `$A3B6..<$A3BF` for an optional late lives helper.
+  Preserve all live canonical code `$A32C..<$A3B6`; its last instruction is
+  RTS at `$A3B5`. Restore the child before the frozen Names inverse. Unused
+  bytes remain reserved; no neighboring allocation follows from this grant.
 
 - Root's menu walking-preview grant releases physical PRG66
   `$ABEC..<$AC7D` (145 bytes) only after the exact42-byte compact hint writer

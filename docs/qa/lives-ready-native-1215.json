@@ -1,0 +1,21 @@
+{
+  "installed": false,
+  "native_positive_controls_passed": true,
+  "full_source_qualification_pending": true,
+  "composer": "tools/audit/compose_lives_ready_1215.py",
+  "composer_SHA256": "3287b30ac3f8a30840e76e72c70d3b877fcc6dbd0b348c4fbe149a297101c51f",
+  "component_candidate": "352a37596acc1a26af95f098629442b81c2e1a302db7603de75a1d99301dbe33",
+  "combined_UI_candidate": "b679a542419a0f05cea2f65fcab93f0268a4fcac9f2686d15c5b7427a16efae5",
+  "receipt": "build/global-lag-1214/dispatch.json",
+  "settled8_visible_frames": {
+    "MARIO": {"first_actual_mask_enable_scanline":249,"canonical_names_and_first4Main":true},
+    "DONKEY KONG": {"first_actual_mask_enable_scanline":249,"canonical_names_and_first4Main":true,"actual_P0":[48,54,6]},
+    "THOMAS": {"first_actual_mask_enable_scanline":249,"canonical_names_and_first4Main":true}
+  },
+  "early2_visible_frames": {
+    "GETSU FUMA": {"first_actual_mask_enable_scanline":248,"WORLD_pixel_stamp_y":[80],"canonical_names_and_first4Main":true},
+    "PRINCE PERSIA": {"first_actual_mask_enable_scanline":249,"WORLD_pixel_stamp_y":[80],"canonical_names_and_first4Main":true}
+  },
+  "behavior": "Task6 stages lives with screen disabled and timer0. Normal NMI drains the existing text/CHR/OAM publication. Task7 releases only after queue head and CHR reload are both clear, then starts the original timer. Nonzero timer holds retain the original short native path.",
+  "scope": "Five real-control positive integrations and two actual early text-pixel stamps. This does not qualify all101 identities, every interrupt cut or the unrelated remaining palette/Thomas-placement fixes. No installed or delivered-nightly claim."
+}

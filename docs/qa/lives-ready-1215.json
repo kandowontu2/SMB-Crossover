@@ -1,0 +1,56 @@
+{
+  "status": "SOURCE_AND_ROOT_NATIVE_QUALIFIED_PRIVATE_INTEGRATION",
+  "installed": false,
+  "composer": "tools/audit/compose_lives_ready_1215.py",
+  "composer_SHA256": "3287b30ac3f8a30840e76e72c70d3b877fcc6dbd0b348c4fbe149a297101c51f",
+  "base_SHA256": "a9d81864da88692eb58f1c594ba3ec6f93c75850082c7f8675ed22e6e52949d8",
+  "component_parent_SHA256": "ef24fc8ee7e8ebc64525569fc23fb0b4a41f4fe25ed39633b5f00c22f60d0d44",
+  "component_candidate_SHA256": "352a37596acc1a26af95f098629442b81c2e1a302db7603de75a1d99301dbe33",
+  "root_UI_candidate_SHA256": "b679a542419a0f05cea2f65fcab93f0268a4fcac9f2686d15c5b7427a16efae5",
+  "behavior": {
+    "lives_reveal": "Task6 publishes while DisableScreenFlag remains1 and ScreenTimer becomes0. Task7 releases only after VRAM_Buffer1[0] at04AF and ReloadCHRBank at0146 are both0. The next small normalNMI enables the completed screen; the original visible hold starts without advancing task7.",
+    "DK_palette": "Reuse76:BCA3/Y51, changing only the lives P0 shade27 to36: final30,36,06 hex. No redraw or added CHR loan.",
+    "foreign_paths": "Actual TimeUp retains task5/Flag0/Timer7. NoTimeUp skips task5. Title, AltEntrance and disabled intermediate skip directly to8. GameOver keeps its separate path.",
+    "timer_hot_path": "Native nonzero guard remains13cycles.",
+    "limitations": "Rogue palette and Thomas black backdrop remain separate work. Thomas's UI-origin change and cold actor loading optimizations are separate children. This is not a nightly installation claim."
+  },
+  "resources": {
+    "existing_PRG111": ["BE1A..<BEFA", "BFBA..<BFFA"],
+    "compact_Proto_leaf": "66:A2C8..<A2D8,16B",
+    "owned_lives_helper": "66:A2D8..<A32C,84B",
+    "grant": "docs/qa/bgm-ui-grants-1214.json:lives_proto_nested_1215",
+    "canonical_A32C_A3BF": "Literal in this component; optional later9B child grant is not used.",
+    "CHR": "All literal.",
+    "ordering": "Names and qualified six-portrait parent FIRST, Ready SECOND. Inverse Ready FIRST. Local transform is idempotent and returns the exact parent."
+  },
+  "source_proof": {
+    "aggregate": "build/ff-main-hot-lag-1214/receipt.json:Lives_ready_final_1215",
+    "actual_cold_and_first4_stage": ["MARIO", "DONKEY KONG", "GETSU FUMA", "PRINCE PERSIA", "THOMAS"],
+    "warm_after32_actual_B_A_updates": ["GETSU FUMA", "PRINCE PERSIA", "DONKEY KONG", "THOMAS", "ROGUE DAWN"],
+    "IRQ_cuts": 653,
+    "busy_NMI_cuts": 653,
+    "minimum_SP": 197,
+    "compact_leaf_public_cases": 32704,
+    "actual_text_calls": 1010,
+    "actual_menu_Select_identities": 101,
+    "released84_and_optional9_alias_reads": 0,
+    "normal_timer_and_TimeUp_cases": 384,
+    "ISR_scope": "Actual initialized mode1/task6–7 heads, current IRQ and busyNMI. RawAXYP, live stack,33SMC, ZP03..0A, OAM, full queue, CHR loan, actor/maps preserved. Native raw0 retains its original BankSwitchCHR behavior; guest busyNMI retains hardwareCHR."
+  },
+  "root_native": {
+    "aggregate": "build/global-lag-1214/dispatch.json",
+    "settled_bucket": "lives_native_settled",
+    "settled_characters": ["MARIO", "DONKEY KONG", "THOMAS"],
+    "early_bucket": "lives_native_transitions",
+    "early_characters": ["GETSU FUMA", "PRINCE PERSIA"],
+    "respawn_bucket": "lives_respawn_native_1215",
+    "scope": "All five passed canonical menu/lives/HUD/first4Main. Actual initial enables were in vblank at scanline248/249, with early WORLD glyphs at original y80. Mario controller-only natural deaths/GameOver also passed. No script RAM writes.",
+    "owner": "Root single Mesen queue"
+  },
+  "reproducers": [
+    "tools/audit/study_lives_proto_name_funding_1215.py --callers / --menus",
+    "tools/audit/qualify_lives_ready_1215.py [names] / --isr [names]",
+    "tools/audit/qualify_lives_ready_contracts_1215.py --abi / [warm names]",
+    "tools/audit/finalize_lives_ready_1215.py"
+  ]
+}
