@@ -1,0 +1,698 @@
+{
+  "schema": "cold-speed-qualification-1215/v1",
+  "qualified": true,
+  "installed": false,
+  "public_tester_updated": false,
+  "parent_SHA256": "0a43ee36a366b47ce9e2b7e0da851873ce557224488c59397b00e8b3ed297301",
+  "image_SHA256": "b27a46ed9d378f2d48e7b42f559d6546bda590f59937874c21f1082287147b61",
+  "sources": [
+    {
+      "path": "docs/qa/allocations/prince-byte-codec-1215.json",
+      "SHA256": "0cd3371b0b2cca3ee1e93acaf10b601d327841b3722f89ee1f45e99e65acf4c6"
+    },
+    {
+      "path": "tools/audit/audit_prince_byte_restore_lifetime_1215.py",
+      "SHA256": "ccfde6d708ec1f13fa51954c9420ee11b5792b0578e37ea9fa77d1db2d5f1397"
+    },
+    {
+      "path": "tools/audit/capture_lives_native_1214.py",
+      "SHA256": "1d70add1355c1a918aa28f4de8862b717710f2eed21405f4e215ec3c189fbd61"
+    },
+    {
+      "path": "tools/audit/check_prince_cold_header_compact_1130.py",
+      "SHA256": "dab740116d34e7b1d2eb4c48936679b187088fe6b808a0a522a25c5389aa6115"
+    },
+    {
+      "path": "tools/audit/compose_cf_cold_batch_1215.py",
+      "SHA256": "fd1c422b6da0ac1e0175e0ed1e2d4049c8c10f78ba15fd5d19bbea2e02690762"
+    },
+    {
+      "path": "tools/audit/compose_cold_speed_bundle_1215.py",
+      "SHA256": "2db8306b709a03850480d019013bf7de93d0ddca81c68f20f5a21f98c0f6ba0e"
+    },
+    {
+      "path": "tools/audit/compose_prince_byte_restore_1215.py",
+      "SHA256": "b2b1a47d32d859b9509f88069b2eba2a7ebe76313f77f56c89c27e16eb43dc33"
+    },
+    {
+      "path": "tools/audit/compose_shared_pair_header_1214.py",
+      "SHA256": "4ecd29c681128436e507ea22cf4d4b2a906b435e1a7faa562ccdd9831b1e1567"
+    },
+    {
+      "path": "tools/audit/finalize_cf_cold_batch_1215.py",
+      "SHA256": "e26f35b350f8d70aec8135c463e67a978b18f9ff1d321ffef2756fc7c0593cd2"
+    },
+    {
+      "path": "tools/audit/finalize_prince_byte_restore_1215.py",
+      "SHA256": "879b335964dd310a0da778e4ad34c96cba2dfeb61dd2383ae78083f7f3c8cff1"
+    },
+    {
+      "path": "tools/audit/install_cold_speed_nightly_1215.py",
+      "SHA256": "147c96a108a4178379c1e6c5df514d5c91a8d5985d1a5cac8236713b82765739"
+    },
+    {
+      "path": "tools/audit/prince_cold_packet_1111.py",
+      "SHA256": "ddaec6fc44b54c9839faac960928436267644444f4867e48476163de9b124213"
+    },
+    {
+      "path": "tools/audit/prince_packet_optimal_1129.py",
+      "SHA256": "beef0202478a8291aac288d679f7ae8f544eaf9f7378366b2bab565ba91f8ffd"
+    },
+    {
+      "path": "tools/audit/profile_boot_native_1214.py",
+      "SHA256": "36280544c3d8ebb3b3a48ef4a3e2e4114631921f62bc717b5c9adcbd3b3d7687"
+    },
+    {
+      "path": "tools/audit/qualify_cf_cold_batch_1215.py",
+      "SHA256": "c1db826b517a3f1d717f6b97c5ae8d8a2dee5b33bded6634cda1cc72649d4bed"
+    },
+    {
+      "path": "tools/audit/qualify_cf_cold_batch_isr_1215.py",
+      "SHA256": "f1df60ea0dbb77fd505d80dc6a3b3a895a9c448a7961c19d00e297b723fca566"
+    },
+    {
+      "path": "tools/audit/qualify_cf_cold_batch_transaction_1215.py",
+      "SHA256": "6891980356a50a60ed40412b45ee31b84fac54bb0f2c5a07591079f431d68cc8"
+    },
+    {
+      "path": "tools/audit/qualify_empty_actor_music_m0_1214.py",
+      "SHA256": "cec8180f4d0f96b8921fb7e111581aac75881f2b59f7ccebcf91bca92679655a"
+    },
+    {
+      "path": "tools/audit/qualify_lives_portrait_isr_1214.py",
+      "SHA256": "815fda0efa28fd93aa9f76480b7a852e0bb786ea80fce49231e7a75bbb9fe639"
+    },
+    {
+      "path": "tools/audit/qualify_prince_byte_lifetime_1215.py",
+      "SHA256": "3996e24bcc2c9e317d4d6e57e5228514f8cb1333d9825cb902594a2d19451682"
+    },
+    {
+      "path": "tools/audit/qualify_prince_byte_mount_faults_1215.py",
+      "SHA256": "994c12a78e6cbfd3a054eb5b982db89246116d06eb057907e15ea2fdd520cd27"
+    },
+    {
+      "path": "tools/audit/qualify_prince_byte_restore_faults_1215.py",
+      "SHA256": "fc0e3987b08a960652ef84f1fa8eb4ebc3838987d228fa4e4668d9c5c7ac4a60"
+    },
+    {
+      "path": "tools/audit/qualify_prince_byte_restore_isr_1215.py",
+      "SHA256": "deffffdbeaf32e7d53270b159b8edbaed44d0e913b41838e7328f79a29c42307"
+    },
+    {
+      "path": "tools/audit/qualify_prince_cold_bit_reader_1215.py",
+      "SHA256": "263fb2d677a4dccbfb50c8a24af0631fedb86b36580585709a68f5c051527449"
+    },
+    {
+      "path": "tools/audit/qualify_prince_cold_bit_reader_faults_1215.py",
+      "SHA256": "a8780e8c0a48fa58988bc8d2d53e2726d29a223b99525370ca8956e572a5477f"
+    },
+    {
+      "path": "tools/audit/qualify_prince_cold_bit_reader_isr_1215.py",
+      "SHA256": "92176df4ca6cc29bf7ed2adf334df8cdbf538b1e3fd9531ee053d0e5761766f8"
+    },
+    {
+      "path": "tools/audit/record_cold_speed_qualification_1215.py",
+      "SHA256": "53e990765977b1cfbc855a5d6ce679d611e0784817d2f2b9f647d366daec0af7"
+    },
+    {
+      "path": "tools/audit/study_cf_cold_batch_1215.py",
+      "SHA256": "6c9920deb37740adb7b64f35cd82b56f8080f461cc99a07b730539875eef6ec3"
+    },
+    {
+      "path": "tools/audit/study_cf_main_hot_lag_1214.py",
+      "SHA256": "3504e2e9aeae6e44f30b0cd8753a21336fd8c7a73d0ef3a864b39dfb66e38d31"
+    },
+    {
+      "path": "tools/audit/study_cold_byte_codecs_1215.py",
+      "SHA256": "02502f0868f64aadb143fbe51ab14011a27412d830ddfaad98d8c6f427727dc2"
+    },
+    {
+      "path": "tools/audit/study_prince_byte_group_1215.py",
+      "SHA256": "a254bea06cc6cc3e9a4af19380b3e0c8a0d20981b6719f3233367b5070617dd6"
+    },
+    {
+      "path": "tools/audit/study_prince_byte_restore_1215.py",
+      "SHA256": "cfaaca8c8fdaa37d5ac1c1d37635f1da18ac9e79377f34051d8c0b874ca7a221"
+    }
+  ],
+  "source_evidence": [
+    {
+      "aggregate": "build/shared-attribute-render-1214/receipt.json",
+      "namespace": "Prince_byte_restore_final_1215",
+      "evidence_SHA256": "37f68d79ae23e23913801415c431bcb51bbb9fea96768e2b8d50b1c859794e28",
+      "observed_parent_SHA256": "0a43ee36a366b47ce9e2b7e0da851873ce557224488c59397b00e8b3ed297301",
+      "observed_candidate_SHA256": "97ad1c20383ea47fba4cf57cdbf592d27f575e741f83e482a18b63e152a999bb",
+      "source_qualified": true,
+      "private_native_qualified": true,
+      "source_CPU": {
+        "parent": 9596898,
+        "candidate": 6208214,
+        "saved": 3388684
+      },
+      "interrupts": {
+        "reached_cuts": 2121,
+        "busy_NMI": 6363,
+        "hardware_masked_IRQ_checks": 6363,
+        "minimum_SP": 170
+      },
+      "scope": "Same four decoded images and normal initialized current Prince producers only. Full cold constructor, complete remount+readback, failures/retries/foreign retirement, actual reached busyNMI/maskedIRQ and native initial menu/lives/HUD/fourMain controls. Source format changes only original47carriers and own16B cookie; all other image bytes literal. No arbitrary corruption/savestate, zero-loading-time or broader gameplay promise.",
+      "external_gate_receipts": [
+        {
+          "aggregate": "build\\metal-warm-header-1214\\receipt.json",
+          "namespace": "Prince_byte_restore_independent_lifetime_1215",
+          "evidence_SHA256": "a5c37fd81b1090dee034e566cd14aee7a16b0e9240d1c4432493442057d13d5d",
+          "source_path": "tools/audit/audit_prince_byte_restore_lifetime_1215.py",
+          "source_SHA256": "ccfde6d708ec1f13fa51954c9420ee11b5792b0578e37ea9fa77d1db2d5f1397"
+        }
+      ]
+    },
+    {
+      "aggregate": "build/ff-main-hot-lag-1214/receipt.json",
+      "namespace": "CF_cold_batch_final_1215",
+      "evidence_SHA256": "a14d94563e4f57e18641bb345e15a664afe55afc7bc3a7ad38934e109e687eac",
+      "observed_parent_SHA256": "0a43ee36a366b47ce9e2b7e0da851873ce557224488c59397b00e8b3ed297301",
+      "observed_candidate_SHA256": "5576b0f28737583731b8ada55d3c7a7b197fc7018f3688cc255cc2f046cf9a2b",
+      "source_qualified": true,
+      "private_native_qualified": true,
+      "source_CPU": {
+        "actual_entry": [
+          115,
+          48952
+        ],
+        "cycles": [
+          4173559,
+          3958851
+        ],
+        "saved": 214708,
+        "atomic_scope": "Actual whole constructor, all stores/readbacks/1280FF restore/final header. Separate from physical-frame native observation.",
+        "PPUDATA_reads": 29473,
+        "stores": 23296,
+        "independent_readbacks": 23296,
+        "raw_leaf_cases": 6576,
+        "persistent_kernel_faults": 9,
+        "kernel_cases": 13,
+        "real_resident_faults_and_clean_retries": 5,
+        "forms_and_retire_full_reloads": 4,
+        "all_native_8WRAM_SMC_live_stack_hardware_PPU_maps_publicflags_exact": true
+      },
+      "interrupts": {
+        "actual_initialized_owners": [
+          "BURNS",
+          "SMITH",
+          "IRON",
+          "BEANS"
+        ],
+        "cuts": 4993,
+        "busy_NMIs": 14979,
+        "masked_IRQ_checks": 14979,
+        "minimum_SP": 142,
+        "scope": "Actual I=1 cold wrapper: hardware IRQ masked; busy NMI at newGetByte/history/commit/failure/source-wrap heads. No unmasked-IRQ claim. No borrowed80..89 or1280B prefix access; incomingV/AXC variants preserve all persistent state/APU/hardware/timing."
+      },
+      "scope": "Current normal initialized four-CF cold/write/readback/retire/callback contract. No malformed tuples, old savestate, zero-loading, zero-lag or complete1-1 traversal claim.",
+      "external_gate_receipts": []
+    }
+  ],
+  "private_native_controls": {
+    "PRINCE PERSIA": {
+      "parent": {
+        "receipt_SHA256": "85d8395d7ed66281ff5e9fbc4f6901a14a5fa8b6153b811a2ef3a12e04d3e772",
+        "native_execution": {
+          "ROM_SHA256": "0a43ee36a366b47ce9e2b7e0da851873ce557224488c59397b00e8b3ed297301",
+          "script_SHA256": "f4cf6dcaa56d5e50396a64b9210cfe1a81b1dc7ea7eac2ef401e5eaa240fd3fc",
+          "emulator_SHA256": "8b92daa209ee5052845e02a663aeb1afd6194eca55d86e6628c51114c61da0a9",
+          "seconds": 3.402,
+          "returncode": 0
+        },
+        "launch_context": "Downloads",
+        "confirm_to_lives_frames": 324,
+        "lives_to_stage_frames": 141,
+        "stage_Main_costs": [
+          16932,
+          32557,
+          25212,
+          31378
+        ],
+        "images_SHA256": [
+          "4b066c5b9f1eb9a391f8e110b0436666f001136d267740c607d69841916916b9",
+          "9cf5a9e21c75bf1c45778e46ca1587529d93d1c0d3daf02b68a4e5b7b7859520"
+        ],
+        "canonical_menu_lives_stage_HUD_and_bottom199_passed": true
+      },
+      "single_child": {
+        "receipt_SHA256": "b4ba5947339f50f11959baa0ae617cb156cf43383a3682b6a494dbf257ad5a38",
+        "native_execution": {
+          "ROM_SHA256": "97ad1c20383ea47fba4cf57cdbf592d27f575e741f83e482a18b63e152a999bb",
+          "script_SHA256": "3358fedaaed3e54bbfc6ee1f0c3480c6eb275d5f6dea664aecb031edb8d0648c",
+          "emulator_SHA256": "8b92daa209ee5052845e02a663aeb1afd6194eca55d86e6628c51114c61da0a9",
+          "seconds": 3.386,
+          "returncode": 0
+        },
+        "launch_context": "shared_private_candidate",
+        "confirm_to_lives_frames": 203,
+        "lives_to_stage_frames": 141,
+        "stage_Main_costs": [
+          16932,
+          32557,
+          25212,
+          31378
+        ],
+        "images_SHA256": [
+          "4b066c5b9f1eb9a391f8e110b0436666f001136d267740c607d69841916916b9",
+          "9cf5a9e21c75bf1c45778e46ca1587529d93d1c0d3daf02b68a4e5b7b7859520"
+        ],
+        "canonical_menu_lives_stage_HUD_and_bottom199_passed": true
+      },
+      "combined": {
+        "receipt_SHA256": "718601604b8860296972d980fc4b8918f0ce0affaa25bb6cbf73a9762767fd59",
+        "native_execution": {
+          "ROM_SHA256": "b27a46ed9d378f2d48e7b42f559d6546bda590f59937874c21f1082287147b61",
+          "script_SHA256": "abcefeba7e6d8b8bceb80812c04abcf8dfe9a84bcfe6624f8ada489a70cc5a8c",
+          "emulator_SHA256": "8b92daa209ee5052845e02a663aeb1afd6194eca55d86e6628c51114c61da0a9",
+          "seconds": 3.466,
+          "returncode": 0
+        },
+        "launch_context": "shared_private_candidate",
+        "confirm_to_lives_frames": 203,
+        "lives_to_stage_frames": 141,
+        "stage_Main_costs": [
+          16932,
+          32557,
+          25212,
+          31378
+        ],
+        "images_SHA256": [
+          "4b066c5b9f1eb9a391f8e110b0436666f001136d267740c607d69841916916b9",
+          "9cf5a9e21c75bf1c45778e46ca1587529d93d1c0d3daf02b68a4e5b7b7859520"
+        ],
+        "canonical_menu_lives_stage_HUD_and_bottom199_passed": true
+      },
+      "frames_saved": 121
+    },
+    "BURNS": {
+      "parent": {
+        "receipt_SHA256": "dfc2112031f04aa953d6d07bf70faef14a71d520438ac0945b84287f0de9df5c",
+        "native_execution": {
+          "ROM_SHA256": "0a43ee36a366b47ce9e2b7e0da851873ce557224488c59397b00e8b3ed297301",
+          "script_SHA256": "3d046df4a69071bd19f6bacab48d0b87994bf3e6d749610fbc29c37a0e79893e",
+          "emulator_SHA256": "8b92daa209ee5052845e02a663aeb1afd6194eca55d86e6628c51114c61da0a9",
+          "seconds": 3.432,
+          "returncode": 0
+        },
+        "launch_context": "Downloads",
+        "confirm_to_lives_frames": 206,
+        "lives_to_stage_frames": 141,
+        "stage_Main_costs": [
+          31661,
+          10230,
+          35231,
+          24899
+        ],
+        "images_SHA256": [
+          "fc104852df83bc13954d3c1d1b845d6ce78c27fda791935a324248b2151d3029",
+          "5fa996d34d17b48b3f74f3ef592cf0c7634e53e7b243143ac9baeed5ac14ec53"
+        ],
+        "canonical_menu_lives_stage_HUD_and_bottom199_passed": true
+      },
+      "single_child": {
+        "receipt_SHA256": "01e71d24c175a117bbef1a040e048e3660aeef13d6d64a87e7c41491504d0a5b",
+        "native_execution": {
+          "ROM_SHA256": "5576b0f28737583731b8ada55d3c7a7b197fc7018f3688cc255cc2f046cf9a2b",
+          "script_SHA256": "cb61390656862b8d5348869658c275f175adf3f66caabb07d41c6628ee699b64",
+          "emulator_SHA256": "8b92daa209ee5052845e02a663aeb1afd6194eca55d86e6628c51114c61da0a9",
+          "seconds": 3.384,
+          "returncode": 0
+        },
+        "launch_context": "shared_private_candidate",
+        "confirm_to_lives_frames": 198,
+        "lives_to_stage_frames": 141,
+        "stage_Main_costs": [
+          31665,
+          10231,
+          35204,
+          24899
+        ],
+        "images_SHA256": [
+          "fc104852df83bc13954d3c1d1b845d6ce78c27fda791935a324248b2151d3029",
+          "5fa996d34d17b48b3f74f3ef592cf0c7634e53e7b243143ac9baeed5ac14ec53"
+        ],
+        "canonical_menu_lives_stage_HUD_and_bottom199_passed": true
+      },
+      "combined": {
+        "receipt_SHA256": "de7ab06630343ac4089738917fbe3438037326017af6d3efcb0003011f576630",
+        "native_execution": {
+          "ROM_SHA256": "b27a46ed9d378f2d48e7b42f559d6546bda590f59937874c21f1082287147b61",
+          "script_SHA256": "1d86f033cb26852241a577d136f08a965cc6066e3197f54cb717226a003ba8b5",
+          "emulator_SHA256": "8b92daa209ee5052845e02a663aeb1afd6194eca55d86e6628c51114c61da0a9",
+          "seconds": 3.212,
+          "returncode": 0
+        },
+        "launch_context": "shared_private_candidate",
+        "confirm_to_lives_frames": 198,
+        "lives_to_stage_frames": 141,
+        "stage_Main_costs": [
+          31665,
+          10231,
+          35204,
+          24899
+        ],
+        "images_SHA256": [
+          "fc104852df83bc13954d3c1d1b845d6ce78c27fda791935a324248b2151d3029",
+          "5fa996d34d17b48b3f74f3ef592cf0c7634e53e7b243143ac9baeed5ac14ec53"
+        ],
+        "canonical_menu_lives_stage_HUD_and_bottom199_passed": true
+      },
+      "frames_saved": 8
+    },
+    "SMITH": {
+      "parent": {
+        "receipt_SHA256": "0a9a2119ffefcd41777c83afb4fe90332fc7a4b4b0f8914b2f7f1179c2104591",
+        "native_execution": {
+          "ROM_SHA256": "0a43ee36a366b47ce9e2b7e0da851873ce557224488c59397b00e8b3ed297301",
+          "script_SHA256": "bce82c3bea6c796699975d025da8f5e345c015b928b189fc4c808f3523a5ddb2",
+          "emulator_SHA256": "8b92daa209ee5052845e02a663aeb1afd6194eca55d86e6628c51114c61da0a9",
+          "seconds": 3.365,
+          "returncode": 0
+        },
+        "launch_context": "Downloads",
+        "confirm_to_lives_frames": 206,
+        "lives_to_stage_frames": 150,
+        "stage_Main_costs": [
+          38899,
+          14149,
+          36654,
+          24944
+        ],
+        "images_SHA256": [
+          "4f425039f815253935ba696eb702e78cd9ae35c2d84f6028f8aaaff0862342a8",
+          "ff9c49cd9137c5b2a7a551d0c268861733b92d64f67091fc1ae338a42689a662"
+        ],
+        "canonical_menu_lives_stage_HUD_and_bottom199_passed": true
+      },
+      "single_child": {
+        "receipt_SHA256": "5301e02be220fa693ec4faffed4fb88248ce5de8f34feca8d16522a099012a96",
+        "native_execution": {
+          "ROM_SHA256": "5576b0f28737583731b8ada55d3c7a7b197fc7018f3688cc255cc2f046cf9a2b",
+          "script_SHA256": "13250d2cfe9f0c8cdc928f5232c4df23185c1bef3228df0ff56a8c26e051070d",
+          "emulator_SHA256": "8b92daa209ee5052845e02a663aeb1afd6194eca55d86e6628c51114c61da0a9",
+          "seconds": 3.539,
+          "returncode": 0
+        },
+        "launch_context": "shared_private_candidate",
+        "confirm_to_lives_frames": 198,
+        "lives_to_stage_frames": 150,
+        "stage_Main_costs": [
+          38903,
+          14145,
+          36653,
+          24943
+        ],
+        "images_SHA256": [
+          "4f425039f815253935ba696eb702e78cd9ae35c2d84f6028f8aaaff0862342a8",
+          "ff9c49cd9137c5b2a7a551d0c268861733b92d64f67091fc1ae338a42689a662"
+        ],
+        "canonical_menu_lives_stage_HUD_and_bottom199_passed": true
+      },
+      "combined": {
+        "receipt_SHA256": "0751ace10642d962dcacf2d2c2666dba7e27a00d0ede8af95a0059ba43601eab",
+        "native_execution": {
+          "ROM_SHA256": "b27a46ed9d378f2d48e7b42f559d6546bda590f59937874c21f1082287147b61",
+          "script_SHA256": "5c8362fdb4b07b6c562a0d74291dfe332ce7ad6ec50f19639a9d8f53efa33f76",
+          "emulator_SHA256": "8b92daa209ee5052845e02a663aeb1afd6194eca55d86e6628c51114c61da0a9",
+          "seconds": 3.399,
+          "returncode": 0
+        },
+        "launch_context": "shared_private_candidate",
+        "confirm_to_lives_frames": 198,
+        "lives_to_stage_frames": 150,
+        "stage_Main_costs": [
+          38903,
+          14145,
+          36653,
+          24943
+        ],
+        "images_SHA256": [
+          "4f425039f815253935ba696eb702e78cd9ae35c2d84f6028f8aaaff0862342a8",
+          "ff9c49cd9137c5b2a7a551d0c268861733b92d64f67091fc1ae338a42689a662"
+        ],
+        "canonical_menu_lives_stage_HUD_and_bottom199_passed": true
+      },
+      "frames_saved": 8
+    },
+    "IRON": {
+      "parent": {
+        "receipt_SHA256": "ed4aafa9ce4db132c9b346463d134b88e5408913cd8cb639fd69b3e6dea6070b",
+        "native_execution": {
+          "ROM_SHA256": "0a43ee36a366b47ce9e2b7e0da851873ce557224488c59397b00e8b3ed297301",
+          "script_SHA256": "351b2f48bc33638e30e452f1ef91baaa15c6206d54352e64a4267cb3c9e7fd7a",
+          "emulator_SHA256": "8b92daa209ee5052845e02a663aeb1afd6194eca55d86e6628c51114c61da0a9",
+          "seconds": 3.673,
+          "returncode": 0
+        },
+        "launch_context": "Downloads",
+        "confirm_to_lives_frames": 206,
+        "lives_to_stage_frames": 138,
+        "stage_Main_costs": [
+          40277,
+          16543,
+          39199,
+          25731
+        ],
+        "images_SHA256": [
+          "c535d152f7e40fefc37e9a3980e65d033b567e674b7135e57ec5a24114f4ef78",
+          "8ece1ff5e8ad5a5f5db0e7ecf8bdbb235c3209971c9e1c6a2cdeaef27bf1ae34"
+        ],
+        "canonical_menu_lives_stage_HUD_and_bottom199_passed": true
+      },
+      "single_child": {
+        "receipt_SHA256": "4ee0fe5e9ced61f66bdd9b6f9bc6e4b1dd25645b7486ca1981f586b37155d272",
+        "native_execution": {
+          "ROM_SHA256": "5576b0f28737583731b8ada55d3c7a7b197fc7018f3688cc255cc2f046cf9a2b",
+          "script_SHA256": "4fac50a488d96b0cc3f6ed35b4a9f3986cf8c69cad0fe65442bd4fba6cb9a9ea",
+          "emulator_SHA256": "8b92daa209ee5052845e02a663aeb1afd6194eca55d86e6628c51114c61da0a9",
+          "seconds": 3.514,
+          "returncode": 0
+        },
+        "launch_context": "shared_private_candidate",
+        "confirm_to_lives_frames": 198,
+        "lives_to_stage_frames": 138,
+        "stage_Main_costs": [
+          40273,
+          16546,
+          39204,
+          25748
+        ],
+        "images_SHA256": [
+          "c535d152f7e40fefc37e9a3980e65d033b567e674b7135e57ec5a24114f4ef78",
+          "8ece1ff5e8ad5a5f5db0e7ecf8bdbb235c3209971c9e1c6a2cdeaef27bf1ae34"
+        ],
+        "canonical_menu_lives_stage_HUD_and_bottom199_passed": true
+      },
+      "combined": {
+        "receipt_SHA256": "cd7a4869d5024b9fff7b46bf44dbfec7351a69d3c618fb72f3d4cf16fe1f7fce",
+        "native_execution": {
+          "ROM_SHA256": "b27a46ed9d378f2d48e7b42f559d6546bda590f59937874c21f1082287147b61",
+          "script_SHA256": "84d9f414373c1f5b8bcd5a61725415c278f787343104878ad997336b23bf4c4f",
+          "emulator_SHA256": "8b92daa209ee5052845e02a663aeb1afd6194eca55d86e6628c51114c61da0a9",
+          "seconds": 3.606,
+          "returncode": 0
+        },
+        "launch_context": "shared_private_candidate",
+        "confirm_to_lives_frames": 198,
+        "lives_to_stage_frames": 138,
+        "stage_Main_costs": [
+          40273,
+          16546,
+          39204,
+          25748
+        ],
+        "images_SHA256": [
+          "c535d152f7e40fefc37e9a3980e65d033b567e674b7135e57ec5a24114f4ef78",
+          "8ece1ff5e8ad5a5f5db0e7ecf8bdbb235c3209971c9e1c6a2cdeaef27bf1ae34"
+        ],
+        "canonical_menu_lives_stage_HUD_and_bottom199_passed": true
+      },
+      "frames_saved": 8
+    },
+    "BEANS": {
+      "parent": {
+        "receipt_SHA256": "cacc31801c0588bfa78c69ccfc8ed3bf1143fd14789d8c32a412e117992dbb28",
+        "native_execution": {
+          "ROM_SHA256": "0a43ee36a366b47ce9e2b7e0da851873ce557224488c59397b00e8b3ed297301",
+          "script_SHA256": "4f88a9d6eb32aa45818cdd43c4b07203096bbccb642a368ca09cf0ecbeb3c7b4",
+          "emulator_SHA256": "8b92daa209ee5052845e02a663aeb1afd6194eca55d86e6628c51114c61da0a9",
+          "seconds": 3.329,
+          "returncode": 0
+        },
+        "launch_context": "Downloads",
+        "confirm_to_lives_frames": 206,
+        "lives_to_stage_frames": 147,
+        "stage_Main_costs": [
+          39927,
+          14981,
+          35144,
+          24964
+        ],
+        "images_SHA256": [
+          "05f128c7d4d9ac88a77b2262fcac840bd81dae969b2d9cda74ecba89d8d51724",
+          "08f6e8968b440317eba08aa3118fd728633f2cd30947e917ab5efcf1364a613c"
+        ],
+        "canonical_menu_lives_stage_HUD_and_bottom199_passed": true
+      },
+      "single_child": {
+        "receipt_SHA256": "5d8237481163928558fb2da69b21ed47b514174971d00a47d674d83002f15f04",
+        "native_execution": {
+          "ROM_SHA256": "5576b0f28737583731b8ada55d3c7a7b197fc7018f3688cc255cc2f046cf9a2b",
+          "script_SHA256": "84f1bb34638c682c7fd62144a3ae47326b6bb0d3374da010858750c7e4e30343",
+          "emulator_SHA256": "8b92daa209ee5052845e02a663aeb1afd6194eca55d86e6628c51114c61da0a9",
+          "seconds": 3.486,
+          "returncode": 0
+        },
+        "launch_context": "shared_private_candidate",
+        "confirm_to_lives_frames": 198,
+        "lives_to_stage_frames": 147,
+        "stage_Main_costs": [
+          39928,
+          14981,
+          35143,
+          24962
+        ],
+        "images_SHA256": [
+          "05f128c7d4d9ac88a77b2262fcac840bd81dae969b2d9cda74ecba89d8d51724",
+          "08f6e8968b440317eba08aa3118fd728633f2cd30947e917ab5efcf1364a613c"
+        ],
+        "canonical_menu_lives_stage_HUD_and_bottom199_passed": true
+      },
+      "combined": {
+        "receipt_SHA256": "5708f1aae73b68eb92dfd7b25355a96ce855b2298bad6989d77c101564fa0448",
+        "native_execution": {
+          "ROM_SHA256": "b27a46ed9d378f2d48e7b42f559d6546bda590f59937874c21f1082287147b61",
+          "script_SHA256": "dc518d3f1b311fa015f220d45458fa503697da9c3ad102c98d87b2dd4b256168",
+          "emulator_SHA256": "8b92daa209ee5052845e02a663aeb1afd6194eca55d86e6628c51114c61da0a9",
+          "seconds": 3.477,
+          "returncode": 0
+        },
+        "launch_context": "shared_private_candidate",
+        "confirm_to_lives_frames": 198,
+        "lives_to_stage_frames": 147,
+        "stage_Main_costs": [
+          39928,
+          14981,
+          35143,
+          24962
+        ],
+        "images_SHA256": [
+          "05f128c7d4d9ac88a77b2262fcac840bd81dae969b2d9cda74ecba89d8d51724",
+          "08f6e8968b440317eba08aa3118fd728633f2cd30947e917ab5efcf1364a613c"
+        ],
+        "canonical_menu_lives_stage_HUD_and_bottom199_passed": true
+      },
+      "frames_saved": 8
+    },
+    "MARIO": {
+      "combined": {
+        "receipt_SHA256": "8cdf3e2a33796458fabce51b282129d1e730f711fecbec1c8f969dbf66e41685",
+        "native_execution": {
+          "ROM_SHA256": "b27a46ed9d378f2d48e7b42f559d6546bda590f59937874c21f1082287147b61",
+          "script_SHA256": "af009df24121279fe716185177f6d0af568073bec86b4b35a839e555c30b5579",
+          "emulator_SHA256": "8b92daa209ee5052845e02a663aeb1afd6194eca55d86e6628c51114c61da0a9",
+          "seconds": 2.768,
+          "returncode": 0
+        },
+        "launch_context": "shared_private_candidate",
+        "confirm_to_lives_frames": 18,
+        "lives_to_stage_frames": 144,
+        "stage_Main_costs": [
+          11493,
+          9801,
+          15110,
+          15234
+        ],
+        "images_SHA256": [
+          "81291757880732628c9fb26dc47aacf002faad1a03cc4b345d33a19d3d6e4bc9",
+          "69442bf8e701cc63468a25e9200797de1103b61a38e2040db160dd196be2af7b"
+        ],
+        "canonical_menu_lives_stage_HUD_and_bottom199_passed": true
+      },
+      "unchanged_parent_code_and_assets": true
+    }
+  },
+  "parent_UI": {
+    "qualification_path": "docs\\qa\\ui-nightly-qualification-1215.json",
+    "qualification_SHA256": "a07773bdcb01197303bec29c8f42de83a2c9cf6603d6cc5d590af73247ca8254",
+    "delivery_path": "docs\\qa\\ui-nightly-delivery-1215.json",
+    "delivery_SHA256": "d3730a13ca0d8032e81ffec53c93ef5639adff1b13214b5225f69bcaef1b48ce",
+    "observed_image_SHA256": "0a43ee36a366b47ce9e2b7e0da851873ce557224488c59397b00e8b3ed297301",
+    "reuse_scope": "Prior qualified101 menu/lives names and portraits, frame alignment, navigation, Zelda music and splash keep their original evidence hashes. These two cold-loader children change only existing owned packet/prefix bytes and the Prince full16 cookie; decoded runtime, metadata, art and public state stay exact. Fresh combined controls cover the five changed actors and Mario. This is not a new101 native replay."
+  },
+  "closure": {
+    "Prince_changed_bytes": 16714,
+    "CF_changed_bytes": 213,
+    "total_changed_bytes": 16927,
+    "Prince_carrier_pages": [
+      341,
+      343,
+      345,
+      347,
+      349,
+      351,
+      353,
+      355,
+      357,
+      359,
+      361,
+      365,
+      369,
+      373,
+      377,
+      381,
+      383,
+      385,
+      387,
+      389,
+      391,
+      393,
+      544,
+      545,
+      605,
+      607,
+      609,
+      611,
+      613,
+      615,
+      617,
+      619,
+      621,
+      623,
+      625,
+      627,
+      690,
+      691,
+      692,
+      693,
+      695,
+      795,
+      291,
+      514,
+      329,
+      931,
+      932
+    ],
+    "Prince_cookie_file_offset": 535471,
+    "CF_owned_code_prefix_file_offset": 2006032,
+    "CF_owned_code_prefix_size": 480,
+    "disjoint_footprints": true,
+    "composition_commutes": true,
+    "all_other_bytes_literal": true,
+    "inverse_exact_to_verified_UI_parent": true,
+    "extra_ROM_CHR_RAM_allocations": 0,
+    "audio_scores_and_timing_not_removed": true
+  },
+  "remaining": [
+    "Cold loading is faster, but still takes visible time, especially Prince, Jay and Steve. No zero-loading or zero-gameplay-lag claim.",
+    "Root must verify the actual Downloads launch and patch guards before reporting this child delivered.",
+    "Same-file Drive upload and anonymous byte verification are separate. GitHub releases must remain empty.",
+    "Highlighted walking and full101 Sound Test catalog expansion remain outside this child."
+  ],
+  "Mesen_invoked_here": false,
+  "ROM_files": 0
+}
