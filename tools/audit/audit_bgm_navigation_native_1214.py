@@ -11,6 +11,15 @@ def controller(raw):
     start=text.index('local task=coroutine.create(function()')
     end=text.index('\nemu.addEventCallback(guarded(function()\n frame=',start)
     task='''local nav=nil
+local function chromePixels()
+ local h=2166136261;local p=emu.getScreenBuffer()
+ for y=0,239 do
+  if y<48 or y>=216 then
+   for x=0,255 do h=((h~p[y*256+x+1])*16777619)&0xffffffff end
+  end
+ end
+ return h
+end
 emu.addMemoryCallback(guarded(function(a,v)
  if not nav then return end
  if a==0x2001 then
@@ -28,6 +37,7 @@ end),emu.callbackType.write,0x2001,0x2007)
 emu.addEventCallback(guarded(function()
  if nav then
   nav.frames=nav.frames+1
+  if chromePixels()~=nav.chrome_hash then nav.chrome_changed_frames=nav.chrome_changed_frames+1 end
   if emu.read(0x77a,emu.memType.nesDebug)&24==0 then nav.render_disabled_endframes=nav.render_disabled_endframes+1 end
  end
 end),emu.eventType.endFrame)
@@ -41,7 +51,8 @@ local task=coroutine.create(function()
    for _,direction in ipairs({'left','right','up','down'})do
     if playing then press('a');wait(45)end
     nav={hero=hero,playing=playing,direction=direction,frames=0,mask_writes=0,
-     render_disable_writes=0,visible_render_disable_writes=0,visible_PPU_writes=0,render_disabled_endframes=0}
+     render_disable_writes=0,visible_render_disable_writes=0,visible_PPU_writes=0,render_disabled_endframes=0,
+     chrome_hash=chromePixels(),chrome_changed_frames=0}
     press(direction)
     nav.result_hero=r('SoundTestHero');results[#results+1]=nav;nav=nil
     -- Restore the browsing identity using its inverse, outside the sample.
@@ -75,9 +86,9 @@ def main():
         path=Path('build/global-lag-1214/dispatch.json')
         q=json.loads(path.read_bytes())
         old=q.get('BGM_navigation_native',{}).get(T.H(raw))
-        if old and old.get('fixture_revision')!=2:
+        if old and old.get('fixture_revision')!=3:
             q.setdefault('BGM_navigation_mapped_read_fixture',{})[T.H(raw)]=old
-        response['receipt']['fixture_revision']=2
+        response['receipt']['fixture_revision']=3
         response['receipt']['identity_scope']='Physical WRAM0 browser variables, including temporary cold-loader mappings; playback retriggered before each direction.'
         q.setdefault('BGM_navigation_native',{})[T.H(raw)]=response['receipt']
         path.write_text(json.dumps(q))
