@@ -1,0 +1,47 @@
+{
+  "installed": false,
+  "source_qualified": true,
+  "source_parent": "a9d81864da88692eb58f1c594ba3ec6f93c75850082c7f8675ed22e6e52949d8",
+  "source_component": "60abfb33ec24090b32f987ee4973ba82e1829e8b7eeaf90e12846ba361f67b33",
+  "combined_UI_candidate": "70234fb1977674109f7d15557cdd0112f6e9f34ead7fb5fec1441643711d36a3",
+  "composer": "tools/audit/compose_prince_cold_bit_reader_1215.py",
+  "composer_SHA256": "9ead1da3e4e30b2b704498919e699f1299ef1f3a1b29302744537e52d27aae69",
+  "source_receipt": "build/shared-attribute-render-1214/receipt.json",
+  "source_namespace": "Prince_cold_bit_reader_final_1215",
+  "source_namespace_SHA256": "4ccf8cb7bf750b77a28f767b4df7b3b3f61272ff4c969a917cf103e7a670c80b",
+  "changes": {
+    "decoder_physical_CHR": 617,
+    "decoder_page_offset": 352,
+    "decoder_envelope": 254,
+    "decoder_actual_changed_bytes": 35,
+    "cookie_file_offset": 535471,
+    "cookie_bytes": 16,
+    "total_changed_bytes": 51,
+    "all_packed_streams_and_other_carriers_unchanged": true
+  },
+  "full_typed_source": {
+    "parent_cycles": 11076680,
+    "candidate_cycles": 9582519,
+    "cycles_saved": 1494161,
+    "exact_initialized_native_and_all8WRAM_OAM_PPU_maps": true,
+    "fail_closed_faults_and_clean_retries": 6,
+    "actual_retire_and_reload_routes": 2,
+    "reached_interrupt_cuts": 152,
+    "actual_busy_NMIs": 304,
+    "hardware_masked_IRQ_checks": 304,
+    "minimum_SP": 170,
+    "unchanged_legacy_fault": "Permanent RAM1:A000 corruption traps the original and candidate at PC1904/SP188 with both headers unpublished; this component does not repair that existing error path."
+  },
+  "native": {
+    "receipt": "build/global-lag-1214/dispatch.json",
+    "candidate_group": "lives_native_settled/70234fb1977674109f7d15557cdd0112f6e9f34ead7fb5fec1441643711d36a3",
+    "Prince_confirm_to_settled_lives_frames": [391, 323],
+    "Prince_busy_E127_NMIs_before_lives": [376, 308],
+    "physical_frames_saved": 68,
+    "canonical_menu_lives_HUD_and_first4Main_passed": ["PRINCE PERSIA", "JAY MCCRAY", "STEVE HERMANN"],
+    "Jay_and_Steve_timing_unchanged": true,
+    "comparison_scope": "Prince baseline is the18064 UI predecessor. The373fa queue fence changes only Mode8 BGM paths and retired name-table data not consumed by Prince's normal start. All loading measurements use ordinary controls and the same8-visible-frame settled-lives protocol. No whole-level or hardware-cartridge playthrough claim."
+  },
+  "recovery": "Remove the Prince child with compose_prince_cold_bit_reader_1215.inverse before compose_delta_menu_checkpoint_1214.inverse; the latter uses its retained parent-relative journal.",
+  "remaining": "Other heavy cold loaders, remaining lives palettes and ready qualification, character-select flicker closure, final local Downloads and same-file Drive delivery."
+}
