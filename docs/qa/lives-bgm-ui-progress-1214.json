@@ -28,9 +28,9 @@
     "confirmed": [
       "Donkey Kong lives icon colors differ from the authored selection portrait",
       "Rogue Dawn lives icon retains the Samus palette",
-      "Turtle lives colors do not distinguish all four selected turtles",
       "Thomas retains a sky-blue lives-screen background and his tall image overlaps WORLD"
     ],
+    "variant_review": "Turtle alternate identity and weapon differences need comparison with the authored source. Shared headband colors occur on the menu too and alone do not establish a bug.",
     "loading_transition": "28 early captures had displaced background text. Delayed hardware-visible captures show the displacement settles correctly for the sampled affected owners. No persistent scroll fix or IRQ diagnosis is claimed."
   },
   "Zelda_II_music": {
@@ -48,9 +48,20 @@
     "visible_render_disable_writes": 0,
     "fixed_header_footer_pixel_changes": 0,
     "dynamic_portraits_and_new_browser_not_yet_qualified": true,
-    "held_input_check": "Running separately"
+    "held_input_check": "600 samples across75 entries, stopped/playing, after actual hardware-mask restoration and command consumption: zero fixed-chrome changes, visible scroll/address/data writes, visible render-disable writes or render-disabled endframes. Prior45-frame-only Sunny checks sampled cold-load completion and are retained as invalid navigation evidence."
   },
-  "boot_splash": "Source layout and lifetime investigation only; no visible splash implemented or delivered yet.",
+  "boot_splash": "Private candidate implemented and source-qualified. Native fresh boot first displays LOADING at frame6; frames12,144 and380 are pixel-identical. Title settles at438. Native warm reset retains the music cache and reaches the settled title in46frames. Intermediate037f507c also passes fresh boot. Not installed yet.",
+  "intermediate_UI_candidate": {
+    "SHA256": "037f507c8eebfd8170c999b0cd022a3b543969f84247b6e29e9dba23e98b4e5a",
+    "scope": "Canonical lives names, six repaired lives portraits, Zelda II score-loader workspace repair and visible loading splash; not the unfinished organized BGM browser or global portrait layout.",
+    "native": "Fresh splash/title passed. Zelda II all15 choices with96 original-driver ticks each passed. Seven menu/lives/stage integrations passed; Zelda II lives name passed but stage observer must account for its intentional HP/MP HUD replacement before remaining integrations resume.",
+    "installed": false
+  },
+  "character_select_flicker": "User report added. Expanded32-slot/all-alternate run completed505 input samples with zero mask-end blank frames and zero visible CHR writes. This does not rule out intermediate mismatched sprite/palette frames. Source trace found Mini temporarily stages Selected0/MarioVariant0, admitting busy-NMI CHR publication without OAM DMA. A shared guard for character select mode2 and BGM mode8 is being qualified; it is not installed.",
+  "character_select_presentation": {
+    "requested": "Every silhouette, highlighted color sprite and Select alternate faces right. Animate the bottom highlighted color sprite walking where authored frames support it; silhouettes stay static.",
+    "status": "Source orientation and authored animation-route audit in progress. No universal flip or invented animation frames have been installed."
+  },
   "root_native_receipts": "build/global-lag-1214/dispatch.json",
   "storage": "One bounded aggregate per worker; two PNGs per lives run held inside the aggregate. No video, per-frame capture forest, ROM backup or release asset."
 }

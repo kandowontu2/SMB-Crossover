@@ -5,6 +5,7 @@ import sys
 from pathlib import Path
 import trace_gb_audio_1214 as T
 import run_sound_menu_current_1130 as Menu
+import wait_for_native_title_1214 as Title
 
 
 def controller(raw,held=False,focus=False):
@@ -108,7 +109,7 @@ end)
     if focus:
         text=text.replace(" local first=r('SoundTestHero')", " for n=1,128 do if r('SoundTestHero')==41 then break end;press('down')end\n press('a');wait(180);press('start');press('down')\n assert(r('SoundTestHero')==42,'Sunny stable playback identity')\n local first=r('SoundTestHero')",1)
         text=text.replace("if r('SoundTestHero')==first then",'if index==1 then',1)
-    return text
+    return Title.apply(text)
 
 
 def main():
@@ -140,6 +141,15 @@ def main():
         path.write_text(json.dumps(q))
         assert response['passed'],response['receipt']['reason']
         rows=response['receipt']['results']
+        offenders=[dict(hero=r['hero'],playing=r['playing'],direction=r['direction'],
+                        counters={key:r[key]for key in ('chrome_changed_frames','render_disabled_endframes',
+                            'visible_render_disable_writes','visible_PPU_writes','visible_PPU_reads')})
+                   for r in rows if any(r[key]for key in ('chrome_changed_frames','render_disabled_endframes',
+                       'visible_render_disable_writes','visible_PPU_writes','visible_PPU_reads'))]
+        response['receipt']['Dpad_flicker_check']=dict(passed=not offenders,offenders=offenders,
+            scope='Every observed physical frame: fixed header/footer pixels, actual rendering mask, visible PPU access. Character picture atomicity is checked separately.')
+        path.write_text(json.dumps(q))
+        assert not offenders,('D-pad flicker or unsafe visible PPU access',offenders[:8])
         print(json.dumps(dict(ROM=T.H(image),samples=len(rows),held=held,
             render_disable_writes=sum(r['render_disable_writes']for r in rows),
             disabled_endframes=sum(r['render_disabled_endframes']for r in rows),

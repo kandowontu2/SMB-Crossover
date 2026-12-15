@@ -3,6 +3,7 @@ import json
 import importlib
 import sys
 from pathlib import Path
+from hashlib import sha256
 import trace_gb_audio_1214 as T
 import run_sound_menu_current_1130 as Menu
 
@@ -13,6 +14,87 @@ def name_glyphs(tiles):
     while tiles and tiles[0]==36:tiles.pop(0)
     while tiles and tiles[-1]==36:tiles.pop()
     return tiles
+
+
+def stage_display_contract(name,row,menu,stage,values):
+    """Keep canonical names except for the source-owned native HUD cells.
+
+    These are narrow payload checks, not an exemption for a whole owner or
+    HUD row. All canonical-name cells outside the authored packet stay exact.
+    """
+    menu,stage=list(menu),list(stage)
+    canonical=bool(menu)and name_glyphs(menu)==name_glyphs(stage[:18])
+    if canonical:return dict(passed=True,kind='canonical_name',canonical_name_exact=True)
+    assert len(menu)==16 and len(stage)==32,('Incomplete stage name observation',name)
+    expected=menu+[36]
+    def patch(start,data,source):
+        wanted=expected[:];wanted[start-1:start-1+len(data)]=data
+        return dict(passed=stage[1:18]==wanted,kind='native_HUD_override',
+            canonical_name_exact=False,PPU_start=0x2040+start,payload=data,
+            source=source,all_other_canonical_name_cells_exact=all(
+                stage[i]==expected[i-1]for i in range(1,18)if not start<=i<start+len(data)))
+    def decimal3(value):return [value//100,(value//10)%10,value%10]
+    if name=='ZELDA II LINK':
+        assert values.get('Z2HudCacheValid')==1,('Unpublished Zelda II HUD cache',values)
+        data=[17,25]+decimal3(values['Z2HudCacheHp'])+[36,22,25]+decimal3(values['Z2HudCacheMp'])+[36]*3
+        return patch(2,data,'src/zelda2_link_ui.s:Z2Hud ($2042,14), HPddd MPddd')
+    if name in('CHIP','DALE'):
+        return patch(11,[36,17,25,values['CdHealth']],
+            'src/chip_hud_queue.s:CdQueueHud ($204B,4)')
+    if name=='DARKWING DUCK':
+        gas=values['DwGas'];mode=values['DwAdaptor']if values['DwMode']&1 else 0
+        assert mode in range(4),('Typed Darkwing HUD mode',mode)
+        return patch(9,[17,values['DwHealth'],36,16,gas//10,gas%10,36,[23,17,10,29][mode]],
+            'src/darkwing_pickups.s:DwHud ($2049,8)')
+    # The current legacy inventory owners can publish only the seven-cell
+    # weapon meter here. Roll/Z2/private owners bypass this old inventory;
+    # owner-specific packets above are checked before this base-ID route.
+    if row['raw']in(1,2,3,4,5,9,10,11):
+        ammo=values['InvHudAmmo'];segments=(0 if ammo==255 else ammo)>>3;data=[]
+        for _ in range(7):
+            data.append(47 if segments>=2 else 46 if segments else 36)
+            segments=max(0,segments-2)
+        return patch(10,data,'src/inventory.s:InventoryHud::Meter ($204A,7)')
+    return dict(passed=False,kind='unexpected_stage_name_change',canonical_name_exact=False)
+
+
+def hud_source_check(output):
+    """Bound the HUD exception cells to current source, without Mesen."""
+    raw=T.B.ROM.read_bytes();bundle=Menu.E.W.Symbols.bundle();bindings=[]
+    for name,start,end in (('Z2Hud',0,465),('CdQueueHud',0,56),('DwHud',0,115),('InventoryHud',59,350)):
+        symbol=bundle['syms'][name];segment=bundle['segs'][symbol['seg']]
+        at=int(segment['ooffs'])+int(symbol['val'],0)-int(segment['start'],0)+start
+        blob=raw[at:at+end-start]
+        assert blob==bundle['raw'][at:at+end-start],('Native HUD publisher binding changed',name,start,end)
+        bindings.append(dict(name=name,function_offsets=[start,end],file_offset=at,bytes=end-start,SHA256=sha256(blob).hexdigest()))
+    fields=('Z2HudCacheValid','Z2HudCacheHp','Z2HudCacheMp','CdHealth','DwHealth','DwGas','DwMode','DwAdaptor','InvHudAmmo')
+    addresses={n:Menu.E.W.address(bundle,n)for n in fields}
+    # Recheck the root's real initial-stage Zelda row against the authored
+    # cold HP/MP values. Do not manufacture a replacement native receipt.
+    records=json.loads(Path('build/global-lag-1214/dispatch.json').read_bytes());witnesses=[]
+    for image,rows in (item for group in ('lives_native_transitions','lives_native_settled')for item in records.get(group,{}).items()):
+        row=rows.get('ZELDA II LINK',{}).get('receipt',{}).get('qm',{})
+        menu=row.get('menu_name_tiles',[]);stage=row.get('stage_top_name_row',[])
+        if len(menu)!=16 or len(stage)!=32 or stage[2:16]!=[17,25,1,2,7,36,22,25,1,2,7,36,36,36]:continue
+        values=dict(Z2HudCacheValid=1,Z2HudCacheHp=127,Z2HudCacheMp=127)
+        result=stage_display_contract('ZELDA II LINK',{'raw':4},menu,stage,values)
+        assert result['passed'],('Actual root Zelda stage display',image,result)
+        bad=stage[:];bad[16]=10 if stage[16]!=10 else 11
+        assert not stage_display_contract('ZELDA II LINK',{'raw':4},menu,bad,values)['passed']
+        witnesses.append(dict(image_SHA256=image,authored_initial_HP=127,authored_initial_MP=127,
+            exact_root_row_passed=True,non_HUD_corruption_rejected=True,
+            scope='Existing real root capture; the old observer did not snapshot HUD caches. New native rerun must supply the live cache fields.'))
+    assert witnesses,'Expected retained root Zelda native stage-row witness'
+    result=dict(passed=True,source_only=True,Mesen=False,ROM_files=0,ROM_SHA256=sha256(raw).hexdigest(),
+        source_SHA256=sha256(Path(__file__).read_bytes()).hexdigest(),current_publisher_bindings=bindings,
+        native_snapshot_fields=addresses,actual_Zelda_root_witnesses=witnesses,
+        HUD_overrides=dict(ZeldaII=['2042..204F','HPddd MPddd and three spaces'],ChipDale=['204B..204E','space HP health'],
+            Darkwing=['2049..2050','H health space G gas2 space adaptor'],legacy_inventory=['204A..2050','exact seven-cell ammo meter']),
+        strict_name_owners='All others including Sunny. CV3/River City/Mac/TMNT/SMB3/Parodius health meters occupy higher HUD rows, not2041..2051.',
+        canonical_menu_and_lives_assertions_unchanged=True,native_updated_observer_qualification_pending=True)
+    path=Path(output)/'receipt.json';aggregate=json.loads(path.read_bytes());aggregate['Lives_native_HUD_observer_1214']=result
+    path.write_text(json.dumps(aggregate,separators=(',',':'))+'\n')
+    print('LIVES_NATIVE_HUD_OBSERVER_SOURCE',len(bindings),len(witnesses),flush=True)
 
 
 def controller(raw,row,diagnostic=False,transition=False,settled=False):
@@ -36,7 +118,23 @@ def controller(raw,row,diagnostic=False,transition=False,settled=False):
 local lifeArmed,lifeSeen,lifeNmi,lifeReady,lifeFrames=false,false,false,false,0
 local hardwareNmiStart=nil
 local hardwareMask=0
-emu.addMemoryCallback(guarded(function(a,v)hardwareMask=v end),emu.callbackType.write,0x2001)
+local controllerRead=false
+emu.addMemoryCallback(guarded(function()controllerRead=true end),emu.callbackType.read,0x4016)
+emu.addMemoryCallback(guarded(function(a,v)
+ hardwareMask=v
+ if lifeSeen then
+  local s=emu.getState();local pc=s['cpu.pc'];local p=pc and emu.convertAddress(pc)
+  qm.recent_lives_mask_writes=qm.recent_lives_mask_writes or {}
+  local list=qm.recent_lives_mask_writes
+  if #list>=12 then table.remove(list,1)end
+  local point={value=v,frame=frame,scanline=s['ppu.scanline'],PC=pc,physical_type=p and p.memType,physical_address=p and p.address}
+  list[#list+1]=point
+  if v&24~=0 then
+   qm.first_lives_mask_enables=qm.first_lives_mask_enables or {}
+   if #qm.first_lives_mask_enables<4 then qm.first_lives_mask_enables[#qm.first_lives_mask_enables+1]=point end
+  end
+ end
+end),emu.callbackType.write,0x2001)
 local chrUpper,chrRegs=0,{}
 emu.addMemoryCallback(guarded(function(a,v)
  if a==0x5130 then chrUpper=v&3 else chrRegs[tostring(a)]=v+256*chrUpper end
@@ -93,14 +191,24 @@ end),emu.callbackType.write,0x2005)
     frame=" frame=frame+1;assert(frame<=2000,'Physical bound')"
     assert text.count(frame)==1
     text=text.replace(frame,frame+'''
+ if lifeArmed then
+  local phase=not lifeSeen and 'before_lives' or qm.first_stage_frame and 'stage' or qm.first_hardware_visible_frame and 'visible_lives' or 'loading_lives'
+  qm.controller_frame_phases=qm.controller_frame_phases or {}
+  local q=qm.controller_frame_phases[phase] or {frames=0,input_free_frames=0}
+  q.frames=q.frames+1;if not controllerRead then q.input_free_frames=q.input_free_frames+1 end
+  qm.controller_frame_phases[phase]=q
+ end
+ controllerRead=false
  local visibleLives=lifeSeen and r(0x77a)&24~=0
  for i,tile in ipairs({0x20,0x18,0x1b,0x15,0x0d})do
   visibleLives=visibleLives and emu.read(0x214a+i,emu.memType.nesPpuDebug)==tile
  end
+ if visibleLives and hardwareMask&24~=0 and not qm.first_hardware_visible_frame then qm.first_hardware_visible_frame=frame end
  if visibleLives then
   lifeFrames=lifeFrames+1
   if lifeFrames==2 then
-   qm.lives={frame=frame,owner=r(0x6002),normal_NMI_observed=lifeReady,visible_WORLD_text=visibleLives,mask=r(0x77a),screen_task=r(0x73f),screen_timer=r(0x79d),CHR=chrRegs,hardware_oam={},palette={},top_name_row={},world_name_row={},software_VRAM_queue={}}
+   local frozenCHR={};for key,value in pairs(chrRegs)do frozenCHR[key]=value end
+   qm.lives={frame=frame,owner=r(0x6002),normal_NMI_observed=lifeReady,visible_WORLD_text=visibleLives,mask=r(0x77a),screen_task=r(0x73f),screen_timer=r(0x79d),CHR=frozenCHR,hardware_oam={},palette={},top_name_row={},world_name_row={},software_VRAM_queue={}}
    qm.lives.actual_hardware_mask=hardwareMask
    for i=0,63 do
     local cell={};for j=0,3 do cell[#cell+1]=emu.read(4*i+j,emu.memType.nesSpriteRam)end
@@ -150,8 +258,11 @@ end),emu.callbackType.exec,0x82be,0x82d0)
   qm.lives_to_stage_frames=qm.first_stage_frame-qm.lives.frame
   qm.stage_top_name_row={}
   for i=0,31 do qm.stage_top_name_row[#qm.stage_top_name_row+1]=emu.read(0x2040+i,emu.memType.nesPpuDebug)end
+  qm.stage_hud_values={HUD_VALUES}
   finish(true,'Actual lives screen through first four ordinary stage Main completions; intentional timer hold reported separately');return
  end""",1)
+        fields=('Z2HudCacheValid','Z2HudCacheHp','Z2HudCacheMp','CdHealth','DwHealth','DwGas','DwMode','DwAdaptor','InvHudAmmo')
+        text=text.replace('HUD_VALUES',','.join(n+'=r('+str(Menu.E.W.address(bundle,n))+')'for n in fields))
     return text
 
 
@@ -190,15 +301,22 @@ def main(names):
                 top=state.get('lives',{}).get('top_name_row',[])
                 state['canonical_glyph_padding_exact']=menu==top[1:17]
                 state['name_matches_canonical_menu']=bool(menu)and name_glyphs(menu)==name_glyphs(top[:18])
-                if transition:state['stage_name_matches_canonical_menu']=bool(menu)and name_glyphs(menu)==name_glyphs(state.get('stage_top_name_row',[])[:18])
+                if transition:
+                    state['stage_display_contract']=stage_display_contract(name,rows[name],menu,
+                        state.get('stage_top_name_row',[]),state.get('stage_hud_values',{}))
+                    state['stage_name_matches_canonical_menu']=state['stage_display_contract']['canonical_name_exact']
             group[name]=dict(receipt=receipt,images=response['images'])
             path.write_text(json.dumps(q))
             assert response['passed']and len(response['images'])==2,(name,receipt.get('reason'))
             if transition:assert receipt.get('qm',{}).get('lives_to_stage_frames')is not None,(name,'Missing true stage Main witness')
             if canonical:assert receipt['qm']['name_matches_canonical_menu'],(name,'Lives name differs from actual character-select name')
-            if canonical and transition:assert receipt['qm']['stage_name_matches_canonical_menu'],(name,'Gameplay HUD name differs from actual character-select name')
+            if canonical and transition:assert receipt['qm']['stage_display_contract']['passed'],(name,'Gameplay display differs from canonical name plus source-owned native HUD',receipt['qm']['stage_display_contract'])
             print(name,'menu/lives captured',flush=True)
     finally:script.write_bytes(idle);target.write_bytes(raw)
 
 
-if __name__=='__main__':main(sys.argv[1:])
+if __name__=='__main__':
+    if '--source-hud-check'in sys.argv:
+        assert sys.argv[1:]and'--output'in sys.argv
+        hud_source_check(sys.argv[sys.argv.index('--output')+1])
+    else:main(sys.argv[1:])

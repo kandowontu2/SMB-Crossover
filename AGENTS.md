@@ -97,6 +97,22 @@
   `docs/qa/zelda2-workspace-grant-1214.json`; this grant does not substitute
   for root's native playback and delivery checks.
 
+- December14 reset splash grant: CHR933 offset `$265..<$400` stores the
+  exact 411-byte Sunny compressed head formerly at CHR743's same offset.
+  CHR743 offset `$265..<$400` supplies boot-only code: RAM4
+  `$DA65..<$DB00` contains the persistent reader (143 bytes used), and
+  `$DB00..<$DC00` contains the initializer (171 bytes used), retired before
+  the fresh Zelda secondary-loader mount. RAM4 `$DF68..<$DFE8` is the
+  128-byte cache and `$DFE8` alone saves X; `$DFE9..<$DFF0` is ungranted.
+  Restore the original three-byte `$D9E1` ingress before publishing the
+  full version11 cookie. The generic warm extension may then overwrite the
+  boot code. Preserve CHR933's existing payload and 164-byte gap, all 11
+  decoded outputs, and every cookie byte. Splash rendering applies only
+  before the actual `$07C4` warm-boot marker becomes `$A5`; other full cold
+  entries use the normal reader. See `docs/qa/visible-boot-splash-grant-1214.json`.
+  Root accepted the measured approximately94-NTSC-frame startup cost for
+  visible loading; native visibility and delivery remain separate checks.
+
 ## December14 UI code reservation
 
 - Root qualified physical PRG111's tail against the complete current joint
@@ -111,6 +127,28 @@
   offsets alias `$FE1A..<$FFFA`. The grant does not authorize C/E-window
   execution or relaxing helper/native verification. See
   `docs/qa/ui-prg111-grant-1214.json` for the exact current reader closure.
+- Root additionally granted a nested34-byte shared lives/BGM preview worker
+  at PRG111 `$BF98..<$BFBA`, after the canonical auxiliary's final RTS.
+  Keep live canonical code `$BEFA..<$BF98` literal and retain the parent
+  192-byte names envelope. Compose names before this nested worker and invert
+  the worker before the frozen names transform; no commutation is implied.
+  The shared worker may omit its first argument store only under the actual
+  FarCall entry invariant `A == SafecallA`: the omitted store writes the same
+  value already present. A direct same-bank JSR must establish that equality.
+  Other argument omissions require public A-dead and transport dead-temporary
+  proofs. See `docs/qa/bgm-ui-grants-1214.json`.
+- Root granted only physical PRG127 `$E4D7..<$E508` (49 bytes), the retired
+  authored CharacterNames table, for BGM UI helpers under the current expanded
+  canonical normal-producer contract. Root assigned `$E4F0..<$E4FF` (15 bytes)
+  to the busy-CHR guard for initialized character-select mode2 and BGM mode8,
+  superseding the proposed first11-byte guard. Preserve carry/overflow and
+  non-menu behavior. Root also assigned `$E4E2..<$E4F0` (14 bytes) to
+  the remote canonical-name data-window copy leaf; `$E4D7..<$E4E2` and
+  `$E4FF..<$E508` stay unassigned. Bind the seven A data banks, exact16-glyph source spans,
+  VRAM bounds and actual FarCall/NMI/IRQ behavior before qualification. Prove each
+  helper executes with physical E127 mapped. Imported E-bank copies and
+  adjacent bytes are not included. Non-BGM behavior and public flags/registers
+  must be retained. See `docs/qa/bgm-ui-grants-1214.json`.
 
 ## Reserved Contra Force resources (December 14)
 
