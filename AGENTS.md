@@ -1,5 +1,13 @@
 # Workspace storage rules
 
+- Jay/Steve cooperative-loading source experiments may reuse only the
+  existing retired RAM1 B800..<BFE0 arena and existing10048-byte packet,
+  with a1280-byte executable mount,256-byte FIFO,two128-byte genuine
+  stack buffers and224-byte context. Preserve history and original header.
+  This is not a production grant or extra ROM/RAM allocation. See
+  `docs/qa/allocations/jay-lives-coroutine-1215.json` for exact ranges,
+  native-input/frame, transport, timing and failure requirements.
+
 - Prince byte-codec source experiments may execute the temporary helper
   in existing WRAM2 C26A..<C2BA, already inside its verified512-byte
   bootstrap, with source staging wrapping atC2C0. The helper must retire

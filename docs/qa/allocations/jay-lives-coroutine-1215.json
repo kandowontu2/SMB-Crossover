@@ -1,0 +1,45 @@
+{
+  "schema": "jay-lives-coroutine-source-grant-1215/v1",
+  "status": "Source experiments only; not permission to install an unqualified coroutine",
+  "baseline_ROM_SHA256": "9e7b32ae8ad8594a15bb86fd3f0ee286144f39e84356c56bb2c9b4a4871cb068",
+  "owner": "Jay McCray / Steve Hermann current AA10 shared cold packet",
+  "basis": "Existing RAM1 B800..<C000 retired kernel/source-head arena; current22 scatter outputs write RAM1 only A000..<A778. A800..<B800 remains the original history ring. No additional WRAM bank or CHR page is allocated.",
+  "permitted_source_ranges": [
+    {"physical_WRAM_bank": 1, "CPU_half_open": [47104, 48384], "role": "B800..<BD00 kernel, at most1280 bytes"},
+    {"physical_WRAM_bank": 1, "CPU_half_open": [48384, 48640], "role": "BD00..<BE00 bounded256-byte input FIFO"},
+    {"physical_WRAM_bank": 1, "CPU_half_open": [48640, 48768], "role": "BE00..<BE80 genuine saved cold live stack, at most128 bytes"},
+    {"physical_WRAM_bank": 1, "CPU_half_open": [48768, 48896], "role": "BE80..<BF00 genuine outer scheduler live stack, at most128 bytes"},
+    {"physical_WRAM_bank": 1, "CPU_half_open": [48896, 49120], "role": "BF00..<BFE0 registers,33 SMC bytes,R0..7,mapping/context and typed job state"}
+  ],
+  "preserved_ranges": [
+    "RAM1 A000..<A778: initialized metadata/output",
+    "RAM1 A800..<B800: complete4096-byte history ring",
+    "RAM1 BFE0..<C000: original header area; full16-byte cache publication remains last",
+    "All other RAM1..7 and native RAM ranges retain existing owners"
+  ],
+  "ROM_packet_budget": {
+    "existing_capacity_bytes": 10048,
+    "current_header_bytes": 1024,
+    "current_encoded_stream_bytes": 8763,
+    "maximum_new_header_bytes": 1280,
+    "predicted_maximum_used_bytes": 10043,
+    "predicted_spare_bytes": 5,
+    "scope": "Use only existing nine full packet CHR pages plus the existing832-byte suffix. Current source descriptor stages CHR371 header1KiB in RAM3 and separate CHR331 metadata1KiB in RAM2; it is NOT a contiguous2KiB header. Explicitly fetch and independently readback-verify the additional256 header bytes from CHR375 before mounting/executing the fifth256-byte page. Preserve both old staged rows and original first1KiB path. Do not read unstaged A400 or infer a larger verified source span."
+  },
+  "required_before_installation": [
+    "Bound current immutable preimage, original22 rows, output extents and every saved-stack/context lifetime; no arbitrary corrupted tuple or old-savestate claim",
+    "Capture and restore genuine producer/caller stacks and native inputs; no fabricated A6AA return frame",
+    "Compare the genuine complete cold constructor, warm paths, failure/retry and header-last publication against the current ROM",
+    "Prove actual bounded Main quanta and real controller/timer progression. Do not mask lag counters with artificial controller reads or add a second hidden wait",
+    "Keep correct native lives portrait/palette/names. Early presentation must be source-derived; existing ordinary actor initialization side effects still occur exactly once",
+    "Qualify PPU source transport and CHR/v/t/latch/scroll restoration before rendering; no $2007 reads while visible rendering is enabled",
+    "Busy NMI and any raster path must preserve all live registers/stack/SMC/mappings/audio and suppress the gameplay split only in the exact typed loading lifetime",
+    "Root owns native queue, actual Downloads validation, exact-byte delivery and rollback. No private candidate is published"
+  ],
+  "not_granted": [
+    "Additional PRG intervals or the206-byte FF candidate in physical PRG108",
+    "Any of the six inventoried candidate CHR pages",
+    "WRAM4..7 music resources or an expanded packet/archive beyond its original capacity",
+    "Larger stack saves, execution aboveBD00 or writes into the header before final publication"
+  ]
+}
