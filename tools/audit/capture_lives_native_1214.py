@@ -325,10 +325,11 @@ def main(names):
     settled='--settled'in names
     walk='--walk'in names
     foot='--foot'in names
+    foot_review='--allow-foot-review'in names
     installed='--downloads'in names
     assert not(walk and foot),'Walking alternative and all101 alignment are separate compositions'
     assert not(diagnostic and transition)
-    names=[name for name in names if name not in ('--diagnostic','--transition','--canonical','--settled','--walk','--foot','--downloads')]
+    names=[name for name in names if name not in ('--diagnostic','--transition','--canonical','--settled','--walk','--foot','--downloads','--allow-foot-review')]
     raw=T.B.ROM.read_bytes();image=raw
     if '--component'in names:
         at=names.index('--component');module=importlib.import_module(names[at+1])
@@ -342,7 +343,7 @@ def main(names):
     path=Path('build/global-lag-1214/dispatch.json');q=json.loads(path.read_bytes())
     group=q.setdefault('lives_native_foot'if foot else'lives_native_walk'if walk else'lives_native_settled'if settled else'lives_native_transitions'if transition else'lives_native_diagnostics'if diagnostic else'lives_native',{}).setdefault(T.H(image),{})
     if names==['--remaining']:
-        names=[name for name in rows if name not in group or len(group[name]['images'])!=2][:16]
+        names=[name for name in rows if name not in group or len(group[name]['images'])!=2 or not group[name]['receipt'].get('passed')][:16]
     for name in names:
         if name in group and len(group[name]['images'])!=2:
             q.setdefault('lives_native_invalid_observer_fixtures',{})[name]=group.pop(name)
@@ -353,6 +354,9 @@ def main(names):
             response=T.B.Native.run(script,T.B.ROM if installed else target,T.B.SHARED/'capture',T.H(image),180)
             response['launch_context']='Downloads'if installed else'shared_private_candidate'
             receipt=response['receipt'];receipt.pop('audio',None)
+            receipt['native_execution']={key:response[key]for key in
+                ('ROM_SHA256','script_SHA256','emulator_SHA256','seconds','returncode')}
+            receipt['launch_context']=response['launch_context']
             if canonical:
                 state=receipt.get('qm',{})
                 menu=state.get('menu_name_tiles',[])
@@ -379,7 +383,9 @@ def main(names):
             assert response['passed']and len(response['images'])==2,(name,receipt.get('reason'))
             if foot:
                 witness=receipt['menu_foot_pixels']
-                assert witness['floor_matches_blue']and witness['bounds']and witness['bounds'][3]==199,(name,witness)
+                correct=witness['floor_matches_blue']and witness['bounds']and witness['bounds'][3]==199
+                if not foot_review:assert correct,(name,witness)
+                elif not correct:print('FOOT_REVIEW_REQUIRED',name,witness,flush=True)
             if walk:
                 witness=receipt['qm']['walk_preview'];assert witness['frames']==40,witness
                 if name in('MARIO','MEGA MAN'):assert len(witness['pose_counts'])>=3,(name,witness)

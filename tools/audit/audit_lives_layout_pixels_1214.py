@@ -11,7 +11,8 @@ from PIL import Image
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('--image',default='a9d81864da88692eb58f1c594ba3ec6f93c75850082c7f8675ed22e6e52949d8')
-    parser.add_argument('--bucket',default='lives_native',choices=('lives_native','lives_native_transitions','lives_native_settled'))
+    parser.add_argument('--bucket',default='lives_native',choices=('lives_native','lives_native_transitions','lives_native_settled','lives_native_foot'))
+    parser.add_argument('--require-correct',action='store_true')
     args=parser.parse_args()
     path=Path('build/global-lag-1214/dispatch.json')
     q=json.loads(path.read_bytes())
@@ -37,6 +38,7 @@ def main():
     path.write_text(json.dumps(q))
     print(json.dumps(dict(checked=len(result),wrong={n:r['WORLD_y']for n,r in result.items()if not r['correct']},
         palette_review={n:[r['menu_colors'],r['lives_colors']]for n,r in result.items()if not r['palette_subset']})))
+    if args.require_correct:assert result and all(r['correct']for r in result.values()),'Lives WORLD position differs from the native y80 layout'
 
 
 if __name__=='__main__':main()
