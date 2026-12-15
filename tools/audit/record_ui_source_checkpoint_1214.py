@@ -34,6 +34,15 @@ def main():
         selected_names_namespace_SHA256=sha256(json.dumps(selected,sort_keys=True).encode()).hexdigest(),
         selected_native_names_namespace_SHA256=sha256(json.dumps(rows,sort_keys=True).encode()).hexdigest(),
         scope='Names and Zelda II source/native checkpoints. Broader portrait fixes, loading splash and revised BGM browser remain unfinished; no delivered UI claim.')
+    dispatch_path=Path('build/metal-warm-header-1214/receipt.json')
+    audio_path=Path('build/ff-main-hot-lag-1214/receipt.json')
+    dispatch=json.loads(dispatch_path.read_bytes());audio=json.loads(audio_path.read_bytes())
+    guard={key:dispatch[key]for key in('character_select_atomicity_1214','menu_chr_atomicity_component_1214')}
+    assert all(v['source_qualified']for v in guard.values())
+    result['menu_atomicity_source']=guard
+    result['menu_right_silhouettes_source']=audio['Menu_right_silhouettes_1214']
+    result['input_aggregates'].update({str(p):sha256(p.read_bytes()).hexdigest()for p in(dispatch_path,audio_path)})
+    result['scope']='Qualified names101, Zelda II original-driver comparison, interrupted menu CHR guard and two exclusive silhouette corrections. Native integration scope is recorded separately; organized BGM portraits and walking preview remain unfinished. No delivered UI claim.'
     args.output.mkdir(exist_ok=True)
     (args.output/'receipt.json').write_text(json.dumps(result,indent=2)+'\n')
     print('Qualified names101 and ZeldaII1440 ticks checkpointed; no images or ROM copies')

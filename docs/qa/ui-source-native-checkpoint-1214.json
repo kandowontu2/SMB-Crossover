@@ -16922,7 +16922,7 @@
   },
   "ZeldaII_native": {
     "parent": "a9d81864da88692eb58f1c594ba3ec6f93c75850082c7f8675ed22e6e52949d8",
-    "candidate": "5067f6c9a45ee74402f7e6e1ff6891351f68db918b2d15ac0bf75b6f0c90f6e3",
+    "candidate": "037f507c8eebfd8170c999b0cd022a3b543969f84247b6e29e9dba23e98b4e5a",
     "comparison": {
       "passed": true,
       "rows": [
@@ -17051,10 +17051,664 @@
     }
   },
   "input_aggregates": {
-    "build\\shared-attribute-render-1214\\receipt.json": "2b94f53a4e8d730bb22383f4ef8e396119de587a546ff0dd381e1f341c5f8b6e",
-    "build\\global-lag-1214\\dispatch.json": "204596d0f162b49d17a904061b85355bf084787afe8b6aee68f5e3079645cb6d"
+    "build\\shared-attribute-render-1214\\receipt.json": "37476dfcc77ebec24f7522bfbf4e2d746f21cc8eb802a6e6ad0dce7ae5b7edf8",
+    "build\\global-lag-1214\\dispatch.json": "10d1ff3fc8fa2175771c2d216241add781b3e89c08807e9416c149c4c96f9db4",
+    "build\\metal-warm-header-1214\\receipt.json": "d101a8d1d45ad8a3b4ea5db192e43a8661b5be47dfbd710091d82ae773139eb6",
+    "build\\ff-main-hot-lag-1214\\receipt.json": "c60eeaf52aff430de2f99744d0023e19e16cfe94eaeaa3df184eb263d9b1f139"
   },
   "selected_names_namespace_SHA256": "634c1ed87eecda9b3ea526bd7e7ba0654c7b3561adf0029a69c92c3e31fc1a14",
   "selected_native_names_namespace_SHA256": "5dd628ae939eb429000d768fd546c6aad4996aa7601c1cb9ea6fda0b579df405",
-  "scope": "Names and Zelda II source/native checkpoints. Broader portrait fixes, loading splash and revised BGM browser remain unfinished; no delivered UI claim."
+  "scope": "Qualified names101, Zelda II original-driver comparison, interrupted menu CHR guard and two exclusive silhouette corrections. Native integration scope is recorded separately; organized BGM portraits and walking preview remain unfinished. No delivered UI claim.",
+  "menu_atomicity_source": {
+    "character_select_atomicity_1214": {
+      "parent_SHA256": "a9d81864da88692eb58f1c594ba3ec6f93c75850082c7f8675ed22e6e52949d8",
+      "source_model_candidate_SHA256": "859a54a5e421ebdf5962a5fa6cbd1dfe838c1a1e054cee0836a2e8bcb745ec3a",
+      "source_SHA256": "238da6c9e70a01ddf473322695645cb2fef053cdec2b1091fcae0c783582f99a",
+      "source_only": true,
+      "Mesen": false,
+      "ROM_files": 0,
+      "guard_PC": 58608,
+      "guard": "ad07734902f007490af0034c928060",
+      "rows": {
+        "select_into_Mini": {
+          "passed": true,
+          "initial": "MARIO",
+          "pre_keys": [
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32
+          ],
+          "input": 32,
+          "before": "",
+          "after": "",
+          "bad_old_busy_cuts": [],
+          "foreground_cycles": null,
+          "normal_final_publication_exact": true,
+          "final_selected": 41,
+          "final_MarioVariant": 8,
+          "scope": "Genuine initialized menu producers with current archive/audio, source-only instruction cuts. Mixed image is offline old committedOAM/new hardwareCHR projection. Native physical scheduling/visual reproduction remains root-owned."
+        },
+        "left_into_Mini": {
+          "passed": true,
+          "initial": "MINI MARIO",
+          "pre_keys": [
+            1
+          ],
+          "input": 2,
+          "before": "",
+          "after": "",
+          "bad_old_busy_cuts": [
+            {
+              "point": [
+                204,
+                48130
+              ],
+              "selected": 0,
+              "MarioVariant": 0,
+              "old_hardware_CHR": [
+                53,
+                16,
+                17,
+                18,
+                19,
+                20,
+                21,
+                21,
+                0,
+                0,
+                0,
+                0
+              ],
+              "busy_old": {
+                "cycles": 664,
+                "minimum_SP": 197,
+                "APU": [
+                  [
+                    20501,
+                    0
+                  ],
+                  [
+                    16405,
+                    0
+                  ]
+                ],
+                "NMI_entry": [
+                  255,
+                  58172
+                ],
+                "heads": [
+                  [
+                    [
+                      255,
+                      58172
+                    ],
+                    "488a48",
+                    18,
+                    36
+                  ],
+                  [
+                    [
+                      255,
+                      58221
+                    ],
+                    "20a585",
+                    0,
+                    34
+                  ],
+                  [
+                    [
+                      255,
+                      58226
+                    ],
+                    "209280",
+                    0,
+                    160
+                  ],
+                  [
+                    [
+                      254,
+                      32914
+                    ],
+                    "ad4601",
+                    0,
+                    160
+                  ]
+                ],
+                "CHR_registers": [
+                  [
+                    20784,
+                    0
+                  ],
+                  [
+                    20768,
+                    14
+                  ],
+                  [
+                    20769,
+                    16
+                  ],
+                  [
+                    20770,
+                    17
+                  ],
+                  [
+                    20771,
+                    18
+                  ],
+                  [
+                    20772,
+                    19
+                  ],
+                  [
+                    20773,
+                    20
+                  ],
+                  [
+                    20774,
+                    21
+                  ],
+                  [
+                    20775,
+                    21
+                  ],
+                  [
+                    20776,
+                    0
+                  ],
+                  [
+                    20777,
+                    0
+                  ],
+                  [
+                    20778,
+                    0
+                  ],
+                  [
+                    20779,
+                    0
+                  ]
+                ],
+                "Reload": 0,
+                "DMA": false
+              },
+              "busy_guarded": {
+                "cycles": 425,
+                "minimum_SP": 197,
+                "APU": [
+                  [
+                    20501,
+                    0
+                  ],
+                  [
+                    16405,
+                    0
+                  ]
+                ],
+                "NMI_entry": [
+                  255,
+                  58172
+                ],
+                "heads": [
+                  [
+                    [
+                      255,
+                      58172
+                    ],
+                    "488a48",
+                    18,
+                    36
+                  ],
+                  [
+                    [
+                      255,
+                      58221
+                    ],
+                    "20a585",
+                    0,
+                    34
+                  ],
+                  [
+                    [
+                      255,
+                      58226
+                    ],
+                    "20f0e4",
+                    0,
+                    160
+                  ],
+                  [
+                    [
+                      255,
+                      58608
+                    ],
+                    "ad0773",
+                    0,
+                    160
+                  ],
+                  [
+                    [
+                      255,
+                      58611
+                    ],
+                    "4902f0",
+                    2,
+                    32
+                  ],
+                  [
+                    [
+                      255,
+                      58622
+                    ],
+                    "60100e",
+                    0,
+                    34
+                  ]
+                ],
+                "CHR_registers": [],
+                "Reload": 1,
+                "DMA": false
+              },
+              "mixed_old_OAM_new_CHR_indexed_SHA256": "ed7ceb9953ba14291f30603bc84a9adb2cf15ffcba5dcacb2f0292bfc7c03a0a",
+              "preceding_committed_indexed_SHA256": "ee8d1c2fae6c0f179a9b0d64cc49ef4a8b38fdebbbb70203b8d7cda33612e0d0"
+            }
+          ],
+          "foreground_cycles": null,
+          "normal_final_publication_exact": true,
+          "final_selected": 41,
+          "final_MarioVariant": 8,
+          "scope": "Genuine initialized menu producers with current archive/audio, source-only instruction cuts. Mixed image is offline old committedOAM/new hardwareCHR projection. Native physical scheduling/visual reproduction remains root-owned."
+        },
+        "right_into_Mario": {
+          "passed": true,
+          "initial": "MARIO",
+          "pre_keys": [
+            2
+          ],
+          "input": 1,
+          "before": "",
+          "after": "",
+          "bad_old_busy_cuts": [
+            {
+              "point": [
+                204,
+                48130
+              ],
+              "selected": 0,
+              "MarioVariant": 0,
+              "old_hardware_CHR": [
+                130,
+                16,
+                17,
+                18,
+                19,
+                20,
+                21,
+                21,
+                0,
+                0,
+                0,
+                0
+              ],
+              "busy_old": {
+                "cycles": 664,
+                "minimum_SP": 199,
+                "APU": [
+                  [
+                    20501,
+                    0
+                  ],
+                  [
+                    16405,
+                    0
+                  ]
+                ],
+                "NMI_entry": [
+                  255,
+                  58172
+                ],
+                "heads": [
+                  [
+                    [
+                      255,
+                      58172
+                    ],
+                    "488a48",
+                    18,
+                    36
+                  ],
+                  [
+                    [
+                      255,
+                      58221
+                    ],
+                    "20a585",
+                    0,
+                    34
+                  ],
+                  [
+                    [
+                      255,
+                      58226
+                    ],
+                    "209280",
+                    0,
+                    160
+                  ],
+                  [
+                    [
+                      254,
+                      32914
+                    ],
+                    "ad4601",
+                    0,
+                    160
+                  ]
+                ],
+                "CHR_registers": [
+                  [
+                    20784,
+                    0
+                  ],
+                  [
+                    20768,
+                    14
+                  ],
+                  [
+                    20769,
+                    16
+                  ],
+                  [
+                    20770,
+                    17
+                  ],
+                  [
+                    20771,
+                    18
+                  ],
+                  [
+                    20772,
+                    19
+                  ],
+                  [
+                    20773,
+                    20
+                  ],
+                  [
+                    20774,
+                    21
+                  ],
+                  [
+                    20775,
+                    21
+                  ],
+                  [
+                    20776,
+                    0
+                  ],
+                  [
+                    20777,
+                    0
+                  ],
+                  [
+                    20778,
+                    0
+                  ],
+                  [
+                    20779,
+                    0
+                  ]
+                ],
+                "Reload": 0,
+                "DMA": false
+              },
+              "busy_guarded": {
+                "cycles": 425,
+                "minimum_SP": 199,
+                "APU": [
+                  [
+                    20501,
+                    0
+                  ],
+                  [
+                    16405,
+                    0
+                  ]
+                ],
+                "NMI_entry": [
+                  255,
+                  58172
+                ],
+                "heads": [
+                  [
+                    [
+                      255,
+                      58172
+                    ],
+                    "488a48",
+                    18,
+                    36
+                  ],
+                  [
+                    [
+                      255,
+                      58221
+                    ],
+                    "20a585",
+                    0,
+                    34
+                  ],
+                  [
+                    [
+                      255,
+                      58226
+                    ],
+                    "20f0e4",
+                    0,
+                    160
+                  ],
+                  [
+                    [
+                      255,
+                      58608
+                    ],
+                    "ad0773",
+                    0,
+                    160
+                  ],
+                  [
+                    [
+                      255,
+                      58611
+                    ],
+                    "4902f0",
+                    2,
+                    32
+                  ],
+                  [
+                    [
+                      255,
+                      58622
+                    ],
+                    "60100e",
+                    0,
+                    34
+                  ]
+                ],
+                "CHR_registers": [],
+                "Reload": 1,
+                "DMA": false
+              },
+              "mixed_old_OAM_new_CHR_indexed_SHA256": "6ac2e4d00ffa8d2018eff1bb0c2dc4ed9286cf39312686e533f3cb7cdf4b1d80",
+              "preceding_committed_indexed_SHA256": "77bb37372e38f6b39ac0cce1edb2ae90bf08a6d4cde386fd30dfbd1f3639f6bd"
+            }
+          ],
+          "foreground_cycles": null,
+          "normal_final_publication_exact": true,
+          "final_selected": 0,
+          "final_MarioVariant": 0,
+          "scope": "Genuine initialized menu producers with current archive/audio, source-only instruction cuts. Mixed image is offline old committedOAM/new hardwareCHR projection. Native physical scheduling/visual reproduction remains root-owned."
+        },
+        "select_out_of_Mini": {
+          "passed": true,
+          "initial": "MINI MARIO",
+          "pre_keys": [],
+          "input": 32,
+          "before": "",
+          "after": "",
+          "bad_old_busy_cuts": [],
+          "foreground_cycles": null,
+          "normal_final_publication_exact": true,
+          "final_selected": 0,
+          "final_MarioVariant": 9,
+          "scope": "Genuine initialized menu producers with current archive/audio, source-only instruction cuts. Mixed image is offline old committedOAM/new hardwareCHR projection. Native physical scheduling/visual reproduction remains root-owned."
+        }
+      },
+      "source_qualified": true
+    },
+    "menu_chr_atomicity_component_1214": {
+      "source_only": true,
+      "Mesen": false,
+      "ROM_files": 0,
+      "source_qualified": true,
+      "parent_SHA256": "a9d81864da88692eb58f1c594ba3ec6f93c75850082c7f8675ed22e6e52949d8",
+      "candidate_SHA256": "859a54a5e421ebdf5962a5fa6cbd1dfe838c1a1e054cee0836a2e8bcb745ec3a",
+      "source_SHA256": "552774bf1d9a052d1656a858f9b1780bd3a8ba7af59f014ce1071dd9b4bf30dd",
+      "grant_SHA256": "2c2dda91ee3397664d449969c16167a8c48f25757e382c85be97966379ddb85c",
+      "physical_PRG": 127,
+      "hook_PC": 58226,
+      "hook_before": "209280",
+      "hook_after": "20f0e4",
+      "guard_PC": 58608,
+      "guard_end_exclusive": 58623,
+      "guard": "ad07734902f007490af0034c928060",
+      "guard_before": "2424241c181911120a241c0c1b1818",
+      "changed_bytes": 16,
+      "contract": "Actual E127 busy-only call after current126:85A5 admits native0/MarioVariant<2. MenuState2 or8 retains hardwareCHR/reload until complete normalNMI. Other states tailcall the exact original8092; XORs preserveC/V/D/I, and8092 overwritesA/N/Z.",
+      "pending": "Root native physical scheduling/visual controls; all505 naturalbaseline samples did not reproduce the source-admitted phase race.",
+      "public_leaf": {
+        "passed": true,
+        "cases": 65536,
+        "all256_menu_state_bytes": true,
+        "all64_physical_flags": true,
+        "reload_samples": [
+          0,
+          1,
+          128,
+          255
+        ],
+        "skip_cases": 512,
+        "non_menu_cases": 65024,
+        "no_memory_writes": true,
+        "normal_helper_reentry": "All non2/8 states tailcall exact8092; after its source-boundLDA0146, rawAXYP/SP/livecallerframe are identical. Original normalNMI and126:85A5 remain literal.",
+        "proof_scope": "Leaf classification and public nonmenu reentry. The genuine current interruptedMini/audio/finalpublication test is separate."
+      },
+      "actual_cut_evidence": "character_select_atomicity_1214",
+      "actual_cut_source_SHA256": "238da6c9e70a01ddf473322695645cb2fef053cdec2b1091fcae0c783582f99a",
+      "genuine_actual_bad_cuts": 2,
+      "native_qualified": false
+    }
+  },
+  "menu_right_silhouettes_source": {
+    "passed": true,
+    "source_only": true,
+    "Mesen": false,
+    "ROM_files": 0,
+    "parent_SHA256": "a9d81864da88692eb58f1c594ba3ec6f93c75850082c7f8675ed22e6e52949d8",
+    "candidate_SHA256": "2337072c01fd6f7759472539b6bbb20e7c09f535c2a1049036065ef8846d5e62",
+    "source_SHA256": "327b61408c840da29470967d09492b8fbbb90f77753643944c7b1e40672c3a39",
+    "root_scope_grant": "Root: proceed scoped silhouette16/26 correction after exact source pool proof; no new resource allocation.",
+    "owners": [
+      {
+        "slot": 16,
+        "nametable_cells": [
+          388,
+          389,
+          420,
+          421,
+          452,
+          453
+        ],
+        "tiles": [
+          151,
+          152,
+          153,
+          154,
+          155,
+          156
+        ],
+        "foreign_references": {
+          "151": 0,
+          "152": 0,
+          "153": 0,
+          "154": 0,
+          "155": 0,
+          "156": 0
+        },
+        "physical_CHR_pages": [
+          6
+        ]
+      },
+      {
+        "slot": 26,
+        "nametable_cells": [
+          522,
+          523,
+          554,
+          555,
+          586,
+          587
+        ],
+        "tiles": [
+          205,
+          206,
+          207,
+          208,
+          209,
+          210
+        ],
+        "foreign_references": {
+          "205": 0,
+          "206": 0,
+          "207": 0,
+          "208": 0,
+          "209": 0,
+          "210": 0
+        },
+        "physical_CHR_pages": [
+          7
+        ]
+      }
+    ],
+    "existing_pattern_bytes": 192,
+    "changed_bytes": 132,
+    "PRG_header_WRAM_archive_and_all_other_CHR_exact": true,
+    "menu_stream_SHA256": "01ceac2a7b466f2a071514b2d5d6386d0633299a36beb7d6e65b15e3ee1178a1",
+    "menu_stream_bytes": 440,
+    "nametable_and_attributes_exact": true,
+    "all32_silhouette_rasters_exact_except_two_horizontal_mirrors": true,
+    "affected_selectors": [
+      "SMB3 MARIO",
+      "SMB3 LUIGI",
+      "SMB3 TOAD",
+      "SMB3 PEACH",
+      "SMB3 BOWSER",
+      "SMB1 BOWSER"
+    ],
+    "all101_colored_preview_CHR_page_domains_disjoint": true,
+    "preview_inventory_parent_SHA256": "a9d81864da88692eb58f1c594ba3ec6f93c75850082c7f8675ed22e6e52949d8",
+    "preview_inventory_path": "build\\shared-attribute-render-1214\\receipt.json",
+    "preview_inventory_source_SHA256": "5fe3867cb482f50c7b53bef0cb09ecf5afcc708b4f7133abc427727eb53a7d03",
+    "allocation": {
+      "new_tiles": 0,
+      "new_pages": 0,
+      "new_PRG": 0,
+      "new_RAM": 0
+    },
+    "native_qualification_pending": true,
+    "scope": "Exact source raster/ownership proof. Root native before/after menu check remains required; no gameplay facing or live sprite publication changed."
+  }
 }
