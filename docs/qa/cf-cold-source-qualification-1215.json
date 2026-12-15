@@ -1,0 +1,432 @@
+{
+  "schema": "cf-cold-source-qualification-1215/v1",
+  "qualified": true,
+  "installed": false,
+  "public_tester_updated": false,
+  "parent_SHA256": "67fc429e9990498aae489b458688fc39e4aff0b85d0a5ef9c43a153198a3d078",
+  "image_SHA256": "9e7b32ae8ad8594a15bb86fd3f0ee286144f39e84356c56bb2c9b4a4871cb068",
+  "sources": [
+    {
+      "path": "tools/audit/capture_lives_native_1214.py",
+      "SHA256": "1d70add1355c1a918aa28f4de8862b717710f2eed21405f4e215ec3c189fbd61"
+    },
+    {
+      "path": "tools/audit/compose_cf_cold_source_fast_1215.py",
+      "SHA256": "8058e945a422a1c6e2fbfc90904f2f6dba6065c81595fdac0d56c5dda10555cf"
+    },
+    {
+      "path": "tools/audit/finalize_cf_cold_source_fast_1215.py",
+      "SHA256": "75a3d4118c8d271749bf2bd43846252633f5e32fbe761bea7fa222f5b3bf8110"
+    },
+    {
+      "path": "tools/audit/install_cf_cold_source_nightly_1215.py",
+      "SHA256": "14a31dc3f8c8199142509da846b89ecc14cb8a99caaa91336de0a27097c78b72"
+    },
+    {
+      "path": "tools/audit/install_verified_nightly_v1.py",
+      "SHA256": "8fbac12e1836da7fc9e82d2fd9b1d424917f74fd3aa92e8ec1239e39501f449c"
+    },
+    {
+      "path": "tools/audit/profile_boot_native_1214.py",
+      "SHA256": "36280544c3d8ebb3b3a48ef4a3e2e4114631921f62bc717b5c9adcbd3b3d7687"
+    },
+    {
+      "path": "tools/audit/qualify_cf_cold_batch_1215.py",
+      "SHA256": "c1db826b517a3f1d717f6b97c5ae8d8a2dee5b33bded6634cda1cc72649d4bed"
+    },
+    {
+      "path": "tools/audit/qualify_cf_cold_put_actual_faults_1215.py",
+      "SHA256": "bf4e2b6868b2d641844939f444d985bc151e2416e1b5e2fc0afaeb41e669c3f3"
+    },
+    {
+      "path": "tools/audit/qualify_cf_cold_put_isr_1215.py",
+      "SHA256": "3bd67cf66603bc953503ee1557c26510fdc1880912e3c48a0087b512f4c0653a"
+    },
+    {
+      "path": "tools/audit/qualify_cf_cold_put_loops_1215.py",
+      "SHA256": "79c187314e20c42e28103dcf6d58febecb7d3e228a572ece70cb0f9e8136d99e"
+    },
+    {
+      "path": "tools/audit/qualify_cf_cold_source_fast_1215.py",
+      "SHA256": "6fd195a04d249fcb3788a17415d46124b4509f9cfd14f396863edd52bcd4c12a"
+    },
+    {
+      "path": "tools/audit/qualify_cf_cold_source_fast_isr_1215.py",
+      "SHA256": "3549978ffd9709d6f055b7b1606e938879e885a38f8cccb4e6a3eb24e74777fe"
+    },
+    {
+      "path": "tools/audit/qualify_empty_actor_music_m0_1214.py",
+      "SHA256": "cec8180f4d0f96b8921fb7e111581aac75881f2b59f7ccebcf91bca92679655a"
+    },
+    {
+      "path": "tools/audit/record_cf_cold_source_qualification_1215.py",
+      "SHA256": "9fb65306f341e5de7f077fb9acd8ce2f2127d9bb017782cd4c154cd3558acc98"
+    },
+    {
+      "path": "tools/audit/study_cf_cold_source_fast_1215.py",
+      "SHA256": "08e509b944d52c50aea5816a1ef2e7171304a99fda83399722dc41401ad1905c"
+    },
+    {
+      "path": "tools/audit/study_cf_main_hot_lag_1214.py",
+      "SHA256": "3504e2e9aeae6e44f30b0cd8753a21336fd8c7a73d0ef3a864b39dfb66e38d31"
+    }
+  ],
+  "source_evidence": {
+    "aggregate": "build/ff-main-hot-lag-1214/receipt.json",
+    "namespace": "CF_cold_source_fast_final_1215",
+    "evidence_SHA256": "dd1f7d67adf08ba8784c2b7d57cb6d0eb91a7aa39daa3ebc9ad30983d6e068eb",
+    "per_gate_receipt_SHA256": {
+      "recipe": {
+        "receipt": "build/ff-main-hot-lag-1214/receipt.json",
+        "namespace": "CF_cold_source_fast_qualification_1215.stages.recipe",
+        "SHA256": "f52adb800efa78d73a7e39e0603a8eb8e5ed71e9f3f9675a27e71a8f739c74d1"
+      },
+      "callers": {
+        "receipt": "build/ff-main-hot-lag-1214/receipt.json",
+        "namespace": "CF_cold_source_fast_qualification_1215.stages.callers",
+        "SHA256": "081c9e38812b553a579c7189a1506b9ac9875061859c2afa05ab2c60f39f95d7"
+      },
+      "forms": {
+        "receipt": "build/ff-main-hot-lag-1214/receipt.json",
+        "namespace": "CF_cold_source_fast_qualification_1215.stages.forms",
+        "SHA256": "9494c4eda43e3f5ce83d1e6b15bb66abce3c3b57c4f7b15e0621379b79485424"
+      },
+      "faults": {
+        "receipt": "build/ff-main-hot-lag-1214/receipt.json",
+        "namespace": "CF_cold_source_fast_qualification_1215.stages.faults",
+        "SHA256": "b8ac76b61b5d71c27182ddf32ca74739df418fb4e31b034566056939a2fb9245"
+      },
+      "ISR": {
+        "receipt": "build/ff-main-hot-lag-1214/receipt.json",
+        "namespace": "CF_cold_source_fast_ISR_1215",
+        "SHA256": "fe21c0807c881d88b3c2064f541c036a8b94df1d2d0520f3a3d741b691a7b5f1"
+      },
+      "root_native": {
+        "receipt": "build/global-lag-1214/dispatch.json",
+        "namespace": "lives_native_foot[parent/candidate][four names].receipt",
+        "parent_SHA256": "67fc429e9990498aae489b458688fc39e4aff0b85d0a5ef9c43a153198a3d078",
+        "candidate_SHA256": "9e7b32ae8ad8594a15bb86fd3f0ee286144f39e84356c56bb2c9b4a4871cb068",
+        "names": [
+          "BURNS",
+          "SMITH",
+          "IRON",
+          "BEANS"
+        ],
+        "SHA256": "063771fece33c50badce63ad10b697859403f6f55052825e73e4a941e1e35faf",
+        "images_excluded": true
+      }
+    },
+    "scope": "Normal initialized fourCF public/callback/cold contracts; source plus rootprivate native controls. Existing512Bcode grant only, frozenpreviousCF/WWF unchanged. Not a Downloads/Drive delivery claim."
+  },
+  "private_native_controls": {
+    "BURNS": {
+      "candidate": {
+        "receipt_SHA256": "e9000f250574a68becde4e0abe47c6b7fade48fec8ecf95cb3b615709ff34e12",
+        "native_execution": {
+          "ROM_SHA256": "9e7b32ae8ad8594a15bb86fd3f0ee286144f39e84356c56bb2c9b4a4871cb068",
+          "script_SHA256": "3a01362dcf186a4d81bb46ba2e7991ab378ef0d317cdf1b2fcee75aa7b40dd6e",
+          "emulator_SHA256": "8b92daa209ee5052845e02a663aeb1afd6194eca55d86e6628c51114c61da0a9",
+          "seconds": 3.3,
+          "returncode": 0
+        },
+        "launch_context": "shared_private_candidate",
+        "images_SHA256": [
+          "fc104852df83bc13954d3c1d1b845d6ce78c27fda791935a324248b2151d3029",
+          "5fa996d34d17b48b3f74f3ef592cf0c7634e53e7b243143ac9baeed5ac14ec53"
+        ],
+        "confirm_to_lives_frames": 192,
+        "lives_to_stage_frames": 141,
+        "stage_Main_costs": [
+          31665,
+          10230,
+          35204,
+          24899
+        ],
+        "canonical_menu_lives_HUD_and_bottom199_passed": true
+      },
+      "parent": {
+        "receipt_SHA256": "2a3e320e7581cfc64034e020c55e811450c9521f4f38b4badc93d1c38afa1421",
+        "native_execution": {
+          "ROM_SHA256": "67fc429e9990498aae489b458688fc39e4aff0b85d0a5ef9c43a153198a3d078",
+          "script_SHA256": "394daadd0fb96cbc2e9e15c5d6e22095ca4a952fb07d573b3b37c7d71a59c35b",
+          "emulator_SHA256": "8b92daa209ee5052845e02a663aeb1afd6194eca55d86e6628c51114c61da0a9",
+          "seconds": 3.2,
+          "returncode": 0
+        },
+        "launch_context": "Downloads",
+        "images_SHA256": [
+          "fc104852df83bc13954d3c1d1b845d6ce78c27fda791935a324248b2151d3029",
+          "5fa996d34d17b48b3f74f3ef592cf0c7634e53e7b243143ac9baeed5ac14ec53"
+        ],
+        "confirm_to_lives_frames": 198,
+        "lives_to_stage_frames": 141,
+        "stage_Main_costs": [
+          31665,
+          10231,
+          35204,
+          24899
+        ],
+        "canonical_menu_lives_HUD_and_bottom199_passed": true
+      },
+      "frames_saved": 6,
+      "raw_stage_cycle_deltas": [
+        0,
+        -1,
+        0,
+        0
+      ],
+      "stage_cycle_scope": "Raw inclusive native timings retained exactly; differences are bounded to4cycles. No exact stage-cycle-array equality claim."
+    },
+    "SMITH": {
+      "candidate": {
+        "receipt_SHA256": "735ea722c22b9a073521bc2a74f269995ea8ee7ba38a3f5099a45ec1b0900add",
+        "native_execution": {
+          "ROM_SHA256": "9e7b32ae8ad8594a15bb86fd3f0ee286144f39e84356c56bb2c9b4a4871cb068",
+          "script_SHA256": "1c2710bd5ec9dd09b0810a9571e11f01de75f950c30d406391e11484b1d690aa",
+          "emulator_SHA256": "8b92daa209ee5052845e02a663aeb1afd6194eca55d86e6628c51114c61da0a9",
+          "seconds": 3.208,
+          "returncode": 0
+        },
+        "launch_context": "shared_private_candidate",
+        "images_SHA256": [
+          "4f425039f815253935ba696eb702e78cd9ae35c2d84f6028f8aaaff0862342a8",
+          "ff9c49cd9137c5b2a7a551d0c268861733b92d64f67091fc1ae338a42689a662"
+        ],
+        "confirm_to_lives_frames": 192,
+        "lives_to_stage_frames": 150,
+        "stage_Main_costs": [
+          38903,
+          14145,
+          36654,
+          24944
+        ],
+        "canonical_menu_lives_HUD_and_bottom199_passed": true
+      },
+      "parent": {
+        "receipt_SHA256": "35bde2f28ec8a480267cd6b70fe347af5848de458476d8de2e606524547f9bb8",
+        "native_execution": {
+          "ROM_SHA256": "67fc429e9990498aae489b458688fc39e4aff0b85d0a5ef9c43a153198a3d078",
+          "script_SHA256": "079f7e06a8f314f52cf13892875249c68ec07b704c7baf5a202b21c0523ad3b9",
+          "emulator_SHA256": "8b92daa209ee5052845e02a663aeb1afd6194eca55d86e6628c51114c61da0a9",
+          "seconds": 3.416,
+          "returncode": 0
+        },
+        "launch_context": "Downloads",
+        "images_SHA256": [
+          "4f425039f815253935ba696eb702e78cd9ae35c2d84f6028f8aaaff0862342a8",
+          "ff9c49cd9137c5b2a7a551d0c268861733b92d64f67091fc1ae338a42689a662"
+        ],
+        "confirm_to_lives_frames": 198,
+        "lives_to_stage_frames": 150,
+        "stage_Main_costs": [
+          38903,
+          14145,
+          36653,
+          24943
+        ],
+        "canonical_menu_lives_HUD_and_bottom199_passed": true
+      },
+      "frames_saved": 6,
+      "raw_stage_cycle_deltas": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "stage_cycle_scope": "Raw inclusive native timings retained exactly; differences are bounded to4cycles. No exact stage-cycle-array equality claim."
+    },
+    "IRON": {
+      "candidate": {
+        "receipt_SHA256": "8f792e4bf61ce829c7deea1960a7ba7e3599344036205db44fec85b353d42e1c",
+        "native_execution": {
+          "ROM_SHA256": "9e7b32ae8ad8594a15bb86fd3f0ee286144f39e84356c56bb2c9b4a4871cb068",
+          "script_SHA256": "cac6c1d2a029366c071e5e40e337df6199fc7d43a94c8479fa928d4bb976a671",
+          "emulator_SHA256": "8b92daa209ee5052845e02a663aeb1afd6194eca55d86e6628c51114c61da0a9",
+          "seconds": 3.341,
+          "returncode": 0
+        },
+        "launch_context": "shared_private_candidate",
+        "images_SHA256": [
+          "c535d152f7e40fefc37e9a3980e65d033b567e674b7135e57ec5a24114f4ef78",
+          "8ece1ff5e8ad5a5f5db0e7ecf8bdbb235c3209971c9e1c6a2cdeaef27bf1ae34"
+        ],
+        "confirm_to_lives_frames": 192,
+        "lives_to_stage_frames": 138,
+        "stage_Main_costs": [
+          40277,
+          16542,
+          39200,
+          25751
+        ],
+        "canonical_menu_lives_HUD_and_bottom199_passed": true
+      },
+      "parent": {
+        "receipt_SHA256": "3b9da829d3f265a6276e9f9db59bead647e8cfb04fd0f714ccbf83f329090420",
+        "native_execution": {
+          "ROM_SHA256": "67fc429e9990498aae489b458688fc39e4aff0b85d0a5ef9c43a153198a3d078",
+          "script_SHA256": "73a078d7ba3b1ce14a223401abcec1dbffdbc47e835459c9b0b26995ec117d5c",
+          "emulator_SHA256": "8b92daa209ee5052845e02a663aeb1afd6194eca55d86e6628c51114c61da0a9",
+          "seconds": 3.272,
+          "returncode": 0
+        },
+        "launch_context": "Downloads",
+        "images_SHA256": [
+          "c535d152f7e40fefc37e9a3980e65d033b567e674b7135e57ec5a24114f4ef78",
+          "8ece1ff5e8ad5a5f5db0e7ecf8bdbb235c3209971c9e1c6a2cdeaef27bf1ae34"
+        ],
+        "confirm_to_lives_frames": 198,
+        "lives_to_stage_frames": 138,
+        "stage_Main_costs": [
+          40273,
+          16546,
+          39204,
+          25748
+        ],
+        "canonical_menu_lives_HUD_and_bottom199_passed": true
+      },
+      "frames_saved": 6,
+      "raw_stage_cycle_deltas": [
+        4,
+        -4,
+        -4,
+        3
+      ],
+      "stage_cycle_scope": "Raw inclusive native timings retained exactly; differences are bounded to4cycles. No exact stage-cycle-array equality claim."
+    },
+    "BEANS": {
+      "candidate": {
+        "receipt_SHA256": "f1bd11f6ebd3ad375c295934498f1e88bd0174483d97c4bb245a9ae357d51272",
+        "native_execution": {
+          "ROM_SHA256": "9e7b32ae8ad8594a15bb86fd3f0ee286144f39e84356c56bb2c9b4a4871cb068",
+          "script_SHA256": "e44ab4b2c16b046c5874a3af3b2ab23e5901de5ee073a51e7a71c73be78cdea0",
+          "emulator_SHA256": "8b92daa209ee5052845e02a663aeb1afd6194eca55d86e6628c51114c61da0a9",
+          "seconds": 3.463,
+          "returncode": 0
+        },
+        "launch_context": "shared_private_candidate",
+        "images_SHA256": [
+          "05f128c7d4d9ac88a77b2262fcac840bd81dae969b2d9cda74ecba89d8d51724",
+          "08f6e8968b440317eba08aa3118fd728633f2cd30947e917ab5efcf1364a613c"
+        ],
+        "confirm_to_lives_frames": 192,
+        "lives_to_stage_frames": 147,
+        "stage_Main_costs": [
+          39928,
+          14979,
+          35146,
+          24964
+        ],
+        "canonical_menu_lives_HUD_and_bottom199_passed": true
+      },
+      "parent": {
+        "receipt_SHA256": "b26c80b408f364f839a1185c141624067f71eb6b0f46d4241e91b0bae27e3c5c",
+        "native_execution": {
+          "ROM_SHA256": "67fc429e9990498aae489b458688fc39e4aff0b85d0a5ef9c43a153198a3d078",
+          "script_SHA256": "1814115bb5715cac95394f86a4839f2380205e1c391a0584b5c4d949e4950e44",
+          "emulator_SHA256": "8b92daa209ee5052845e02a663aeb1afd6194eca55d86e6628c51114c61da0a9",
+          "seconds": 3.172,
+          "returncode": 0
+        },
+        "launch_context": "Downloads",
+        "images_SHA256": [
+          "05f128c7d4d9ac88a77b2262fcac840bd81dae969b2d9cda74ecba89d8d51724",
+          "08f6e8968b440317eba08aa3118fd728633f2cd30947e917ab5efcf1364a613c"
+        ],
+        "confirm_to_lives_frames": 198,
+        "lives_to_stage_frames": 147,
+        "stage_Main_costs": [
+          39928,
+          14981,
+          35143,
+          24962
+        ],
+        "canonical_menu_lives_HUD_and_bottom199_passed": true
+      },
+      "frames_saved": 6,
+      "raw_stage_cycle_deltas": [
+        0,
+        -2,
+        3,
+        2
+      ],
+      "stage_cycle_scope": "Raw inclusive native timings retained exactly; differences are bounded to4cycles. No exact stage-cycle-array equality claim."
+    },
+    "MARIO": {
+      "candidate": {
+        "receipt_SHA256": "bd0437783220c17fd8f91cce6e2c140639bbed2a7d0f9450add39ca6e8a410bb",
+        "native_execution": {
+          "ROM_SHA256": "9e7b32ae8ad8594a15bb86fd3f0ee286144f39e84356c56bb2c9b4a4871cb068",
+          "script_SHA256": "9ecb21724414e62b8b18d9c134e5dfb4bfa5cd060605d652a1fe25bd2c3b6aa7",
+          "emulator_SHA256": "8b92daa209ee5052845e02a663aeb1afd6194eca55d86e6628c51114c61da0a9",
+          "seconds": 2.598,
+          "returncode": 0
+        },
+        "launch_context": "shared_private_candidate",
+        "images_SHA256": [
+          "81291757880732628c9fb26dc47aacf002faad1a03cc4b345d33a19d3d6e4bc9",
+          "69442bf8e701cc63468a25e9200797de1103b61a38e2040db160dd196be2af7b"
+        ],
+        "confirm_to_lives_frames": 18,
+        "lives_to_stage_frames": 144,
+        "stage_Main_costs": [
+          11493,
+          9801,
+          15110,
+          15234
+        ],
+        "canonical_menu_lives_HUD_and_bottom199_passed": true
+      }
+    },
+    "PRINCE PERSIA": {
+      "candidate": {
+        "receipt_SHA256": "74530df637705948456d7139a8d98e19920983d72b8544e34b7b24e5558b5f08",
+        "native_execution": {
+          "ROM_SHA256": "9e7b32ae8ad8594a15bb86fd3f0ee286144f39e84356c56bb2c9b4a4871cb068",
+          "script_SHA256": "d30527d1b69a48edd8a3e9399c8fa86fa90e56691f52d281370e2f61817a881f",
+          "emulator_SHA256": "8b92daa209ee5052845e02a663aeb1afd6194eca55d86e6628c51114c61da0a9",
+          "seconds": 3.206,
+          "returncode": 0
+        },
+        "launch_context": "shared_private_candidate",
+        "images_SHA256": [
+          "4b066c5b9f1eb9a391f8e110b0436666f001136d267740c607d69841916916b9",
+          "9cf5a9e21c75bf1c45778e46ca1587529d93d1c0d3daf02b68a4e5b7b7859520"
+        ],
+        "confirm_to_lives_frames": 203,
+        "lives_to_stage_frames": 141,
+        "stage_Main_costs": [
+          16932,
+          32557,
+          25212,
+          31378
+        ],
+        "canonical_menu_lives_HUD_and_bottom199_passed": true
+      }
+    }
+  },
+  "closure": {
+    "physical_CHR": 935,
+    "prefix_bytes": 512,
+    "code_bytes_before_after": [
+      476,
+      480
+    ],
+    "changed_bytes": 264,
+    "fixed_A1E0_footer_and_all_other_bytes_literal": true,
+    "exact_inverse_to_verified_67fc": true,
+    "new_ROM_CHR_RAM_allocations": 0,
+    "compressed_data_art_music_cookies_and_mount_sizes_literal": true
+  },
+  "inherited_delivery": {
+    "path": "docs\\qa\\loading-followup-delivery-1215.json",
+    "SHA256": "b8c07729f877000b0e39b88c135d89695fd57d15fe5afbde7df37f3b4281ca2e",
+    "observed_image_SHA256": "67fc429e9990498aae489b458688fc39e4aff0b85d0a5ef9c43a153198a3d078",
+    "scope": "Prior101 UI tests and prior19 integrated starts retain their exact hashes. This change affects only the temporary CF cold-kernel code, restored to FF before publication. New four-CF and Mario/Prince native starts are separately bound; no new101 replay."
+  },
+  "remaining": [
+    "Actual Downloads launch/guards and same-file Drive update are separate delivery steps.",
+    "Cold loading remains visible; no zero-loading/zero-gameplay-lag or complete1-1 claim."
+  ],
+  "Mesen_invoked_here": false,
+  "ROM_files": 0
+}
