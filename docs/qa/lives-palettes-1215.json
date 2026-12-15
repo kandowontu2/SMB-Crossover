@@ -1,0 +1,73 @@
+{
+  "status": "SOURCE_QUALIFIED_ROOT_FINAL_INTEGRATION_PENDING",
+  "installed": false,
+  "aggregate": "build/ff-main-hot-lag-1214/receipt.json",
+  "final_namespaces": [
+    "Thomas_late_lives_palette_final_1215",
+    "Rogue_late_lives_palette_final_1215"
+  ],
+  "Thomas": {
+    "composer": "tools/audit/compose_thomas_lives_palette_1215.py",
+    "composer_SHA256": "a749192675acd13ee5e980a47a53f312ffa8584e6d6976e837b32a27d3ddb103",
+    "parent_SHA256": "4814a9a6ad15a19d5729a25e6c0dbdb35c4e205895bbb527c03d73465c94a263",
+    "candidate_SHA256": "828b8fd560357205b91c3d87b121d0f5f67d8c5d2ff5ccb592a378a6290af95a",
+    "scope": "Replace one18-byte own cached ThStatusName A1/Y30 call site at file1485818, retaining its size and all surrounding branches/name data. Remove only the unused SafecallA store, call original native3:B2C7 SetupIntermediate, repay its task increment with DEC073F. Native setup restores BackgroundColorCtrl/PlayerStatus and calls the same owning ThColors.",
+    "result": "Lives universal background becomes0F; body P0 remains27,30,0F. Queue remains37B. R0..R7, publicAXYP, OAM, CHR, actor/music state and first4 stage behavior remain exact apart from own immutable code/cookie.",
+    "cookie": "a70a4005983c8a75fd59f7582638c7f0",
+    "cookie_recipe": "Revision5 plus SHA256(current6144B kernel + retained2048B kernel tail + retained8192B state) first12B. Original revision4 is reconstructed by the exact inverse. Both physical bank2/3 headers are checked after genuine construction.",
+    "new_space": 0,
+    "source_gates": {
+      "public_API_cases": 448,
+      "native_UI_PlayerStatus_A1": [0, 1, 2],
+      "all64_flags": true,
+      "warm_actual_B_A_updates": 32,
+      "IRQ_cuts": 404,
+      "busy_NMI_cuts": 404,
+      "minimum_SP": 160,
+      "pending_mapper_seams_per_vector": 9,
+      "cold_lives_first4stage": true,
+      "Thomas_Ryu_Shinobi_menus_exact": true
+    },
+    "pose_child": {
+      "composer": "tools/audit/compose_thomas_lives_pose_1215.py",
+      "composer_SHA256": "51d4d624b2346cf08900471ed46ed1d0bf2b420541a92c1ed13bbaf2f858c347",
+      "change": "Own ROM-only standing UI origin85:B81E, SBC49→SBC41. No gameplay drawing path changes.",
+      "lives_bounds_y": [89, 127],
+      "WORLD_y": [80, 87],
+      "menu_pixels_and_foot199": "Exact; the existing maxY175→183 lookup changes its delta8→0.",
+      "BGM_bounds_y": [89, 127],
+      "BGM_change": "Intentional8px down inside existing81..128 image window; original shape/colors retained."
+    }
+  },
+  "Rogue": {
+    "composer": "tools/audit/compose_lives_rogue_palette_1215.py",
+    "composer_SHA256": "74a3e231e2ee2ef81a8143d2e19248b06c5e0a0b3e191b470a0db017d0ce010a",
+    "parent_SHA256": "84e87404f0d8b62ceee6384ebbac537d9e2aceb9796b5c0a3cba9dba0b70d233",
+    "candidate_SHA256": "b918d9ae799afd39b7b779fbd3059a80f8edecdc27100aa4efc21d27497da00d",
+    "result": "Only normal raw2/RdVariant1 appends its owning palette after A1 and original portrait work:0F,0C,00,36. Samus and foreign presentations remain unchanged. R1 is explicitly saved in the66 Output frame; no dead-scratch assumption or new RAM loan.",
+    "bytes": {"LIVES": 224, "LIVES_TAIL": 64, "READY_EXTRA": 83, "ROGUE_LATE": 29, "RETURN": 7},
+    "grants": ["lives_proto_nested_1215", "rogue_status_partial_1215", "canonical9_lives_child_1215"],
+    "packing": "Same15 descending hidden non-Y OAM offsets generated arithmetically. Task6LSR/onlysixA7 publication supports task7 bit7 test. MoveSprites overwrites unusedA before any read. The sole native A1 producer returnsX0, restored by the private helper. The final STAflag/PLP/LDA0/RTS moves to7 of the granted9B; twoEA stay reserved.",
+    "public_status_head": "121:BC99..<BCB6 retains live public144 row138 and complete7-glyph A0 output. This is not retirement of the original58B.",
+    "source_gates": {
+      "cold_lives_first4stage_owners": 11,
+      "warm32_B_A_owners": 5,
+      "IRQ_cuts": 1600,
+      "busy_NMI_cuts": 1600,
+      "minimum_SP": 165,
+      "ordinary_and_hot_timer_cases": 384,
+      "nonzero_timer_cycles": 13,
+      "R0_R7_and_public_flags_exact": true,
+      "all_six_CHR_loan_owners": true,
+      "Samus_foreign_control_exact": true
+    },
+    "ordering": "Ready and RoguePartialFunding FIRST; RoguePalette SECOND. Inverse RoguePalette FIRST, restoringEA29 andEA9 before either parent inverse. Canonical66:A32C..<A3B6 and all CHR bytes stay literal."
+  },
+  "root_native_scope": "Root verified targeted Rogue/Samus/GetSu/Thomas settled controls and the combined101 menu/lives/canonicalHUD/first4Main pass. Thomas black backdrop and position were visually confirmed. Root independently records the exact final integrated hash, overlays, final smoke, patch guards, Downloads installation and public download; none is inferred from these source gates.",
+  "reproducers": [
+    "tools/audit/qualify_thomas_lives_pose_1215.py",
+    "tools/audit/qualify_thomas_lives_palette_1215.py [--api|--isr|--warm]",
+    "tools/audit/qualify_lives_rogue_palette_1215.py [--isr|--warm|--abi] [names]",
+    "tools/audit/finalize_lives_palettes_1215.py"
+  ]
+}
