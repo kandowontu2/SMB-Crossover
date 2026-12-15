@@ -1,0 +1,37 @@
+{
+  "status": "SOURCE_AND_PRIVATE_NATIVE_QUALIFIED_NOT_INSTALLED",
+  "parent_SHA256": "b27a46ed9d378f2d48e7b42f559d6546bda590f59937874c21f1082287147b61",
+  "candidate_SHA256": "62834bf087f64dac6a5d4a7c585dfb6dd83fa55ca1d6715ee9245dde74dc5354",
+  "installed": false,
+  "scope": "Existing owned WWF cold code only: physical PRG96, C-view DD46..<DD8C, exactly70 bytes. Pair-unroll source copy and shorten two in-range conditionals. No new storage, SMC, asset/cookie/score change, timer reduction or gameplay callback change.",
+  "compose": "tools/audit/compose_wwf_cold_pair_copy_1215.py compose(raw)/inverse(raw)",
+  "old70_SHA256": "8215bffec5e775e1651c2b9be5e78e013a6004c0e89bb09686c85b4b3ed8a32e",
+  "new70_SHA256": "91d090ac4c4889c0fc25f6f37f47df3714d67629e78241f80a480e5c0e1c776d",
+  "whole_Hogan_cold_core_CPU": [865502, 804061],
+  "saved_cycles_per_six_owner_load": 61441,
+  "source_gates": {
+    "receipt": "build/ff-main-hot-lag-1214/receipt.json",
+    "qualification_namespace": "WWF_cold_pair_copy_qualification_1215",
+    "final_namespace": "WWF_cold_pair_copy_final_1215",
+    "six_genuine_typed_inner_loads": "Current WfScene B8E7 calls A9FD using its existing protected frame. Separately checked actual public A9D1/auth/retire/reload wrappers and four incoming P envelopes.",
+    "faults": "Nine: first/middle/last byte (1,12289,24576) source-copy corruption, destination-write corruption and independent readback corruption. First failure/partial writes/raw return/invalidation/PPU cursor exact; invalid authentication rejected and each clean retry passed.",
+    "ISR": "537 genuine reached busy-NMIs and537 actual masked-IRQ checks; minimum SP167. All changed heads plus first/last pages and Y/index completion cases. No unmasked IRQ claim.",
+    "unchanged_mapper_handoff": "Failure code writes CurrentBank before its immediate STA5115. At DDC4/DDD1 NMI may install that new shadow early; fixed C96 code/raw registers stay exact and the original next store reaches the same coherent endpoint. Existing transient behavior is preserved, not repaired.",
+    "preserved": "All eight WRAM banks, byte-ordered private/MMIO writes, independent second PPUDATA pass, first failing byte, full header-last publication, six variant patch validators, live native33-SMC/stack, PPU and maps, raw public return. Only below-live-frame low bytes of relocated private JSR returns may differ.",
+    "binding": "Final binder verifies current frozen composer/prototype hashes and each passed stage's complete active function/class hash against the current qualifier. Observed per-stage module hashes remain recorded separately."
+  },
+  "root_native": {
+    "receipt": "build/global-lag-1214/dispatch.json",
+    "namespace": "lives_native_foot[parent_SHA256/candidate_SHA256]",
+    "owners": ["HULK HOGAN", "TED DIBIASE", "BAM BAM BIGELOW", "HONKY TONK MAN", "RANDY SAVAGE", "ANDRE THE GIANT"],
+    "confirm_to_lives_frames_all_six": [54, 52],
+    "unchanged_lives_to_stage_frames_in_owner_order": [144, 153, 141, 150, 138, 147],
+    "passed": "Actual paired settled8 menu/lives/canonical HUD/first4Main. Each stage_Main_costs array exactly matches its parent. Root alone ran Mesen; this worker created no ROM/capture files."
+  },
+  "frozen_sources": {
+    "tools/audit/study_wwf_cold_pair_copy_1215.py": "d7629fbe168350899f56470bd13b2b299b0c02f8ee0d1fb017728e2b47937b33",
+    "tools/audit/compose_wwf_cold_pair_copy_1215.py": "a40001bbbe08d2cfeb55a701a9e49b0cbe3e18f831fbedb100f27f4a42ada076",
+    "tools/audit/qualify_wwf_cold_pair_copy_1215.py": "9eb308b5fbdf6b114fbbad4d1be24a21dd9915540628b6c66e41dac5b17d5fde",
+    "tools/audit/finalize_wwf_cold_pair_copy_1215.py": "4a219268364115b82bf5cb715f079c89ce78c815739191c8d30c32c65cfe1b9b"
+  }
+}
