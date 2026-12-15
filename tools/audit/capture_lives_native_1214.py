@@ -1,12 +1,13 @@
 """Real menu and initial lives-screen screenshots; two images per native run."""
 import json
+import importlib
 import sys
 from pathlib import Path
 import trace_gb_audio_1214 as T
 import run_sound_menu_current_1130 as Menu
 
 
-def controller(raw,row):
+def controller(raw,row,diagnostic=False):
     with T.patch.object(T.Q,'WATCH','qm={}\n'):text=T.Q.controller(raw,row,0x25)
     donor=Path('tools/playthroughs/ff_full_stage_stdout_1110_v5.lua').read_text()
     begin=donor.index("local alphabet='ABCDEFGHIJKLMNOPQRSTUVWXYZ")
@@ -50,42 +51,60 @@ end),emu.callbackType.exec,NMI_RTI)
     text=text.replace(marker,observer+'\n'+marker,1)
     before=' identity()\n press(16);menuDone=true'
     assert text.count(before)==1
-    text=text.replace(before," identity()\n print('SMB_NATIVE_IMAGE '..base64(emu.takeScreenshot()))\n lifeArmed=true\n press(16);menuDone=true",1)
+    text=text.replace(before," identity()\n qm.menu_name_tiles={}\n for i=0,15 do qm.menu_name_tiles[#qm.menu_name_tiles+1]=emu.read(0x2328+i,emu.memType.nesPpuDebug)end\n print('SMB_NATIVE_IMAGE '..base64(emu.takeScreenshot()))\n lifeArmed=true\n press(16);menuDone=true",1)
     frame=" frame=frame+1;assert(frame<=2000,'Physical bound')"
     assert text.count(frame)==1
     text=text.replace(frame,frame+'''
- if lifeReady and r(0x77a)&24~=0 then
+ local visibleLives=lifeSeen and r(0x77a)&24~=0
+ for i,tile in ipairs({0x20,0x18,0x1b,0x15,0x0d})do
+  visibleLives=visibleLives and emu.read(0x214a+i,emu.memType.nesPpuDebug)==tile
+ end
+ if visibleLives then
   lifeFrames=lifeFrames+1
   if lifeFrames==2 then
-   qm.lives={frame=frame,owner=r(0x6002),CHR=chrRegs,hardware_oam={},palette={},top_name_row={}}
+   qm.lives={frame=frame,owner=r(0x6002),normal_NMI_observed=lifeReady,visible_WORLD_text=visibleLives,mask=r(0x77a),screen_task=r(0x73f),screen_timer=r(0x79d),CHR=chrRegs,hardware_oam={},palette={},top_name_row={},world_name_row={},software_VRAM_queue={}}
    for i=0,63 do
     local cell={};for j=0,3 do cell[#cell+1]=emu.read(4*i+j,emu.memType.nesSpriteRam)end
     qm.lives.hardware_oam[#qm.lives.hardware_oam+1]=cell
    end
+   for i=0,8 do qm.lives.world_name_row[#qm.lives.world_name_row+1]=emu.read(0x214b+i,emu.memType.nesPpuDebug)end
+   for i=0,84 do qm.lives.software_VRAM_queue[#qm.lives.software_VRAM_queue+1]=r(0x4af+i)end
    for i=0,31 do
     qm.lives.palette[#qm.lives.palette+1]=emu.read(0x3f00+i,emu.memType.nesPpuDebug)
     qm.lives.top_name_row[#qm.lives.top_name_row+1]=emu.read(0x2040+i,emu.memType.nesPpuDebug)
    end
    print('SMB_NATIVE_IMAGE '..base64(emu.takeScreenshot()))
-   finish(true,'Actual selected menu and initial lives screen after normal NMI');return
+   finish(true,'Actual selected menu and visible initial lives screen after WORLD text flush');return
   end
  end''',1)
+    if diagnostic:text=text.replace('if visibleLives then','if lifeSeen and frame>=qm.lives_entry.frame+12 then',1)
     return text
 
 
 def main(names):
-    raw=T.B.ROM.read_bytes();rows=T.Q.R.PREV.roster(raw)
+    diagnostic='--diagnostic'in names
+    names=[name for name in names if name!='--diagnostic']
+    raw=T.B.ROM.read_bytes();image=raw
+    if '--component'in names:
+        at=names.index('--component');module=importlib.import_module(names[at+1])
+        names=names[:at]+names[at+2:]
+        image=module.compose(raw)
+        assert module.inverse(image)==raw
+    rows=T.Q.R.PREV.roster(raw)
     script,target=T.B.SHARED/'controller.lua',T.B.SHARED/'candidate.nes';idle=script.read_bytes()
     assert idle.startswith(b'-- Shared Mesen queue idle.')and target.read_bytes()==raw
     path=Path('build/global-lag-1214/dispatch.json');q=json.loads(path.read_bytes())
-    group=q.setdefault('lives_native',{}).setdefault(T.H(raw),{})
+    group=q.setdefault('lives_native_diagnostics'if diagnostic else'lives_native',{}).setdefault(T.H(image),{})
+    if names==['--remaining']:
+        names=[name for name in rows if name not in group or len(group[name]['images'])!=2][:16]
     for name in names:
         if name in group and len(group[name]['images'])!=2:
-            q.setdefault('lives_native_invalid_unarmed_fixture',{})[name]=group.pop(name)
+            q.setdefault('lives_native_invalid_observer_fixtures',{})[name]=group.pop(name)
     try:
+        target.write_bytes(image)
         for name in names:
-            script.write_text(controller(raw,rows[name]),encoding='utf8')
-            response=T.B.Native.run(script,target,T.B.SHARED/'capture',T.H(raw),180)
+            script.write_text(controller(image,rows[name],diagnostic),encoding='utf8')
+            response=T.B.Native.run(script,target,T.B.SHARED/'capture',T.H(image),180)
             receipt=response['receipt'];receipt.pop('audio',None)
             group[name]=dict(receipt=receipt,images=response['images'])
             path.write_text(json.dumps(q))
