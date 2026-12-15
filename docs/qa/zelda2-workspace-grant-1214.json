@@ -1,0 +1,20 @@
+{
+  "status": "ROOT_GRANTED_SOURCE_AND_NATIVE_QUALIFIED_INSTALL_PENDING_UI_BUNDLE",
+  "date": "2026-12-14",
+  "authority": "Root explicitly granted both warm leases after reviewing ZeldaII_workspace_qualification_1214; source-only audio worker records the grant, root owns native and delivery.",
+  "parent_SHA256": "a9d81864da88692eb58f1c594ba3ec6f93c75850082c7f8675ed22e6e52949d8",
+  "candidate_SHA256": "5067f6c9a45ee74402f7e6e1ff6891351f68db918b2d15ac0bf75b6f0c90f6e3",
+  "composer": "tools/audit/compose_zelda2_loader_workspace_1214.py",
+  "composer_SHA256": "f6cc697b1720f568f27da7fa5a1290302bdfc11fdf164a815ba0c6c91718e778",
+  "qualifier": "tools/audit/qualify_zelda2_loader_workspace_1214.py",
+  "qualifier_SHA256": "648bbb36a0a7fc2fb594406e0b5e4e9476e8e68a4f9c222756720d778f9a00d1",
+  "source_receipt": "build/ff-main-hot-lag-1214/receipt.json#ZeldaII_workspace_qualification_1214",
+  "RAM4_physical_C_view_half_open": {"directory_and_index": [55143,55168], "extension": [55852,56318]},
+  "ROM_owned_rewrite": {"PRG14_CPU_half_open": [41708,42368], "CHR_physical_1KiB_page": 493, "CHR_offset_half_open": [512,1024]},
+  "lifetime": "Only initialized complete version11 archive producers. A62 whole1024-byte copy/readback precedes D900; fresh256-byte secondary loader precedes DB00; version11 publication follows all original/Zelda decoded outputs. Each generic cold request recopies491 bytes before Dispatch.",
+  "preserved": "Sunny core endsD767, public wrapper beginsD780. Live69-byte D9E1 reader and DA26..DA2B state stay exact. ZeldaII scoreDC00..DF67, all5 split chunks, score drivers, notes, cookie, archive pages and all other owners remain unchanged.",
+  "source_qualification": {"all16_cache_tags_complete_outputs_exact": true, "generic_UI_return_chains": 15, "additional_Sunny_Zelda_requests": 28, "Sunny_area_hurry_setter_cases": 13824, "fullcookie_and4_individual_invalid_cookie_reentries": true, "warm_Sunny_Zelda_lease_reads": 0, "original_NSF_note_private_state_and_APU_comparisons": "All14 cues x96 actual ticks after MR GIMMICK. Existing buffered InitClear57 policy mirrored for NSF24 reference only; prior APU retained.", "forward_reverse_and_idempotence_exact": true},
+  "root_native_qualification": {"passed": true, "receipt": "build/global-lag-1214/dispatch.json#ZeldaII_workspace_native_1214", "controller_adapter": "tools/audit/zelda2_workspace_native_1214.py", "root_runner": "tools/audit/qualify_zelda2_workspace_native_1214.py", "choices": 15, "actual_ticks_per_choice": 96, "total_actual_ticks": 1440, "mismatched_private_state_or_APU_ticks": 0, "sequence": "Genuine Gimmick->all14ZeldaII cues; Sunny->Gimmick->ZeldaII ground", "captures": 0, "files_written_by_Lua": 0, "installed": false, "public_delivery": false},
+  "exclusions": ["No arbitrary corrupted tuples or old savestates", "No new ROM/CHR/WRAM allocation", "No install, public-download or full-waveform claim"],
+  "recovery": "compose_zelda2_loader_workspace_1214.transform(image, reverse=True, grant=True) reconstructs exact local preimages, preserves disjoint layers, and is idempotent. Forward uses transform(raw, grant=True)."
+}

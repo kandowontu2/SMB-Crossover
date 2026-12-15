@@ -84,6 +84,34 @@
   the experimental partial/lazy bootstrap is not installed. See
   `docs/qa/fast-music-boot-1214.json` for exact inverses and qualifications.
 
+- December14 Zelda II repair grant: the generic cold-music extension may
+  borrow physical RAM4 `$D767..<$D780` (25 bytes, exactly between the
+  source-bound Sunny core and public wrapper) and `$DA2C..<$DBFE` (466
+  bytes, retired cold tables/secondary-loader workspace). This is a warm
+  lease after the complete version11 archive producer; A62 must copy and
+  verify the entire original 1 KiB bootstrap before reentering `$D900`.
+  Preserve live reader state `$DA26..<$DA2C`, Sunny public `$D780`, and
+  Zelda II's live score `$DC00..<$DF68`. Every generic cold load recopies
+  its extension before execution. Only existing PRG14 `$A2EC..<$A580`
+  and CHR493 offset512 source bytes fund the repair. See
+  `docs/qa/zelda2-workspace-grant-1214.json`; this grant does not substitute
+  for root's native playback and delivery checks.
+
+## December14 UI code reservation
+
+- Root qualified physical PRG111's tail against the complete current joint
+  music producer/readers on a9d81864. Preserve its music pool
+  `$A000..<$BE1A` and vector suffix `$BFFA..<$C000`.
+- `$BE1A..<$BEFA` (224 bytes) belongs to the lives-portrait bridge.
+- `$BEFA..<$BFBA` (192 bytes) belongs to canonical-name auxiliary helpers.
+- `$BFBA..<$BFFA` (64 bytes) belongs to the lives-portrait CHR-loan tail,
+  explicitly assigned by root after the224-byte main helper was full.
+  Canonical-name helpers retain their complete192-byte range.
+- These are A-window addresses (raw PRG tag `$EF`); their physical E-window
+  offsets alias `$FE1A..<$FFFA`. The grant does not authorize C/E-window
+  execution or relaxing helper/native verification. See
+  `docs/qa/ui-prg111-grant-1214.json` for the exact current reader closure.
+
 ## Reserved Contra Force resources (December 14)
 
 - Physical CHR **935–949** holds the compressed CF code and its 512-byte

@@ -1,16 +1,19 @@
 """Controller-only BGM browsing checks; aggregate counters, no capture files."""
 import json
+import importlib
+import sys
 from pathlib import Path
 import trace_gb_audio_1214 as T
 import run_sound_menu_current_1130 as Menu
 
 
-def controller(raw):
+def controller(raw,held=False,focus=False):
     text=Menu.controller(raw)
     text=text.replace("local function r(n)return emu.read(assert(L[n],n),emu.memType.nesDebug)end", "local function r(n)local a=assert(L[n],n);if a>=0x6000 and a<0x8000 then return emu.read(a&8191,emu.memType.nesWorkRam)end;return emu.read(a,emu.memType.nesDebug)end")
     start=text.index('local task=coroutine.create(function()')
     end=text.index('\nemu.addEventCallback(guarded(function()\n frame=',start)
     task='''local nav=nil
+local hardwareMask=0
 local function chromePixels()
  local h=2166136261;local p=emu.getScreenBuffer()
  for y=0,239 do
@@ -20,7 +23,12 @@ local function chromePixels()
  end
  return h
 end
+local function producer(a,v)
+ local s=emu.getState();local pc=s['cpu.pc'];local p=pc and emu.convertAddress(pc)
+ return {register=a,value=v,PC=pc,physical_type=p and p.memType,physical_address=p and p.address,scanline=s['ppu.scanline']}
+end
 emu.addMemoryCallback(guarded(function(a,v)
+ if a==0x2001 then hardwareMask=v end
  if not nav then return end
  if a==0x2001 then
   nav.mask_writes=nav.mask_writes+1
@@ -31,14 +39,25 @@ emu.addMemoryCallback(guarded(function(a,v)
   end
  elseif a>=0x2005 and a<=0x2007 then
   local line=emu.getState()['ppu.scanline']
-  if line>=0 and line<240 then nav.visible_PPU_writes=nav.visible_PPU_writes+1 end
+  if line>=0 and line<240 then
+   nav.visible_PPU_writes=nav.visible_PPU_writes+1
+   if #nav.visible_write_producers<16 then nav.visible_write_producers[#nav.visible_write_producers+1]=producer(a,v)end
+  end
  end
 end),emu.callbackType.write,0x2001,0x2007)
+emu.addMemoryCallback(guarded(function(a,v)
+ if not nav then return end
+ local line=emu.getState()['ppu.scanline']
+ if line>=0 and line<240 then
+  nav.visible_PPU_reads=nav.visible_PPU_reads+1
+  if #nav.visible_read_producers<6 then nav.visible_read_producers[#nav.visible_read_producers+1]=producer(a,v)end
+ end
+end),emu.callbackType.read,0x2007)
 emu.addEventCallback(guarded(function()
  if nav then
   nav.frames=nav.frames+1
   if chromePixels()~=nav.chrome_hash then nav.chrome_changed_frames=nav.chrome_changed_frames+1 end
-  if emu.read(0x77a,emu.memType.nesDebug)&24==0 then nav.render_disabled_endframes=nav.render_disabled_endframes+1 end
+  if hardwareMask&24==0 then nav.render_disabled_endframes=nav.render_disabled_endframes+1 end
  end
 end),emu.eventType.endFrame)
 local task=coroutine.create(function()
@@ -49,15 +68,27 @@ local task=coroutine.create(function()
   local hero=r('SoundTestHero')
   for _,playing in ipairs({false,true})do
    for _,direction in ipairs({'left','right','up','down'})do
-    if playing then press('a');wait(45)end
+    local loadWait=0
+    if playing then
+     press('a');wait(45)
+     for n=1,600 do
+      if hardwareMask&24~=0 and r('SoundTestCommand')==0 then break end
+      loadWait=loadWait+1;wait(1)
+     end
+     assert(hardwareMask&24~=0 and r('SoundTestCommand')==0,'Actual playback loader returned before navigation')
+     wait(3)
+    end
     nav={hero=hero,playing=playing,direction=direction,frames=0,mask_writes=0,
      render_disable_writes=0,visible_render_disable_writes=0,visible_PPU_writes=0,render_disabled_endframes=0,
+     visible_PPU_reads=0,visible_write_producers={},visible_read_producers={},
+     cold_wait_frames=loadWait,hardware_mask_at_start=hardwareMask,
      chrome_hash=chromePixels(),chrome_changed_frames=0}
     press(direction)
     nav.result_hero=r('SoundTestHero');results[#results+1]=nav;nav=nil
     -- Restore the browsing identity using its inverse, outside the sample.
     local inverse={left='right',right='left',up='down',down='up'}
     press(inverse[direction])
+    assert(r('SoundTestHero')==hero,'Navigation identity restored before next sample')
    end
    press('start');assert(r('SoundTestPlaying')==0,'Stop responds')
   end
@@ -71,35 +102,51 @@ end)
 '''
     text=text[:start]+task+text[end:]
     text=text.replace("frame<16000,'Bounded sustained playback test'", "frame<40000,'Bounded BGM navigation test'")
+    if held:
+        text=text.replace('    press(direction)',"    buttons={[direction]=true};wait(45);buttons={};wait(10)",1)
+        text=text.replace('frame<40000','frame<80000')
+    if focus:
+        text=text.replace(" local first=r('SoundTestHero')", " for n=1,128 do if r('SoundTestHero')==41 then break end;press('down')end\n press('a');wait(180);press('start');press('down')\n assert(r('SoundTestHero')==42,'Sunny stable playback identity')\n local first=r('SoundTestHero')",1)
+        text=text.replace("if r('SoundTestHero')==first then",'if index==1 then',1)
     return text
 
 
 def main():
     raw=T.B.ROM.read_bytes()
+    image=raw
+    held='--held'in sys.argv
+    focus='--sunny-only'in sys.argv
+    if '--component'in sys.argv:
+        module=importlib.import_module(sys.argv[sys.argv.index('--component')+1])
+        image=module.compose(raw)
+        assert module.inverse(image)==raw
     script,target=T.B.SHARED/'controller.lua',T.B.SHARED/'candidate.nes'
     idle=script.read_bytes()
     assert idle.startswith(b'-- Shared Mesen queue idle.') and target.read_bytes()==raw
     try:
-        script.write_text(controller(raw),encoding='utf8')
-        response=T.B.Native.run(script,target,T.B.SHARED/'capture',T.H(raw),240)
+        target.write_bytes(image)
+        script.write_text(controller(image,held,focus),encoding='utf8')
+        response=T.B.Native.run(script,target,T.B.SHARED/'capture',T.H(image),360 if held else 240,long_no_capture=held)
         assert not response['images']
         path=Path('build/global-lag-1214/dispatch.json')
         q=json.loads(path.read_bytes())
-        old=q.get('BGM_navigation_native',{}).get(T.H(raw))
-        if old and old.get('fixture_revision')!=3:
-            q.setdefault('BGM_navigation_mapped_read_fixture',{})[T.H(raw)]=old
-        response['receipt']['fixture_revision']=3
+        bucket='BGM_navigation_sunny_held_native'if focus else'BGM_navigation_held_native'if held else'BGM_navigation_native'
+        old=q.get(bucket,{}).get(T.H(image))
+        if old and old.get('fixture_revision')!=4:
+            q.setdefault('BGM_navigation_prior_fixtures',{})[bucket+':'+str(old.get('fixture_revision',1))+':'+T.H(image)]=old
+        response['receipt']['fixture_revision']=4
         response['receipt']['identity_scope']='Physical WRAM0 browser variables, including temporary cold-loader mappings; playback retriggered before each direction.'
-        q.setdefault('BGM_navigation_native',{})[T.H(raw)]=response['receipt']
+        q.setdefault(bucket,{})[T.H(image)]=response['receipt']
         path.write_text(json.dumps(q))
         assert response['passed'],response['receipt']['reason']
         rows=response['receipt']['results']
-        print(json.dumps(dict(ROM=T.H(raw),samples=len(rows),
+        print(json.dumps(dict(ROM=T.H(image),samples=len(rows),held=held,
             render_disable_writes=sum(r['render_disable_writes']for r in rows),
             disabled_endframes=sum(r['render_disabled_endframes']for r in rows),
             visible_PPU_writes=sum(r['visible_PPU_writes']for r in rows))))
     finally:
         script.write_bytes(idle)
+        target.write_bytes(raw)
         assert target.read_bytes()==raw
 
 

@@ -1,0 +1,56 @@
+{
+  "installed_nightly": "a9d81864da88692eb58f1c594ba3ec6f93c75850082c7f8675ed22e6e52949d8",
+  "new_UI_installed": false,
+  "active_work": [
+    "Lives-screen portraits, consistent character names and loading/exit behavior for every character and alternate",
+    "Visible splash during the eager title-loading constructor",
+    "Zelda II BGM repair, organized BGM navigation, duplicate shared soundtrack entries, character portraits and flicker checks"
+  ],
+  "native_baseline": {
+    "identities": 101,
+    "menu_and_initial_lives_captures": 101,
+    "lives_to_first_four_complete_stage_Main_checks": 101,
+    "intentional_lives_timer_is_not_classified_as_CPU_lag": true
+  },
+  "canonical_names": {
+    "private_candidate": "f159cf21e895b3d1a139280c8596cf275e9acffae7c186e5885250fe7564665e",
+    "native_lives_names_matching_actual_menu": 101,
+    "comparison": "All letters and internal spaces match. Outer padding is ignored; Contra Force's existing A1 writer centers its names one column left of the common canonical writer.",
+    "source_checks": "17088 leaf cases, 1010 message cases, 404 warm cases across all101 identities, and25146 actual NMI plus25146 IRQ injections. Only the three bound dead Contra Force transport fields are normalized."
+  },
+  "six_portrait_repairs": {
+    "portrait_layer": "208e76cbe509df2f4da87ff29c64aed8111bb782fd11d86678fbe298fe450a43",
+    "combined_with_names": "ef24fc8ee7e8ebc64525569fc23fb0b4a41f4fe25ed39633b5f00c22f60d0d44",
+    "native_passed": ["GETSU FUMA", "SHINOBI", "METAL STORM", "DONKEY KONG JR", "EXCITEBIKE", "PRINCE PERSIA"],
+    "scope": "Actual menu, initial lives portrait, canonical lives and gameplay HUD names, and first four ordinary stage Main completions. Source separately checks CHR and palette restoration and warm busy-NMI/IRQ handling."
+  },
+  "additional_portrait_work": {
+    "confirmed": [
+      "Donkey Kong lives icon colors differ from the authored selection portrait",
+      "Rogue Dawn lives icon retains the Samus palette",
+      "Turtle lives colors do not distinguish all four selected turtles",
+      "Thomas retains a sky-blue lives-screen background and his tall image overlaps WORLD"
+    ],
+    "loading_transition": "28 early captures had displaced background text. Delayed hardware-visible captures show the displacement settles correctly for the sampled affected owners. No persistent scroll fix or IRQ diagnosis is claimed."
+  },
+  "Zelda_II_music": {
+    "private_candidate": "5067f6c9a45ee74402f7e6e1ff6891351f68db918b2d15ac0bf75b6f0c90f6e3",
+    "cause": "The generic music loader overwrites part of Zelda II's score tail after another generic soundtrack, such as Mr. Gimmick, is played.",
+    "native_passed": "15 actual controller-driven choices,96 ticks each. All14 Zelda selections after Gimmick, plus Sunny-to-Gimmick-to-Zelda. Every tick's55 normalized original-driver state bytes and16 buffered APU bytes match the original NSF interpreter.",
+    "hardware_waveform_comparison": false,
+    "installed": false
+  },
+  "BGM_navigation_baseline": {
+    "entries": 75,
+    "tap_samples": 600,
+    "scope": "Four directions, stopped and playback retriggered before each playing-direction sample. Physical WRAM0 browser fields are observed even during cold-loader bank mappings.",
+    "visible_scroll_address_data_writes": 0,
+    "visible_render_disable_writes": 0,
+    "fixed_header_footer_pixel_changes": 0,
+    "dynamic_portraits_and_new_browser_not_yet_qualified": true,
+    "held_input_check": "Running separately"
+  },
+  "boot_splash": "Source layout and lifetime investigation only; no visible splash implemented or delivered yet.",
+  "root_native_receipts": "build/global-lag-1214/dispatch.json",
+  "storage": "One bounded aggregate per worker; two PNGs per lives run held inside the aggregate. No video, per-frame capture forest, ROM backup or release asset."
+}
