@@ -1,0 +1,69 @@
+{
+  "date": "2026-12-15",
+  "passed": true,
+  "component": "WWF lives-only portrait origin",
+  "composer": "tools/audit/compose_wwf_lives_origin_1215.py",
+  "composer_SHA256": "5658764601dde60e0dd1abfc924a53af0e330df55a73247a7fbf04a2a28261c4",
+  "qualifier": "tools/audit/qualify_wwf_lives_origin_1215.py",
+  "qualifier_SHA256": "f2e03a1869e087c95023ac20ad95e923ffc5aebd0fc185467234c366ba6a34da",
+  "parent_SHA256": "cda17c3a157f760f63b378899e55e3fdc918d9167aadb879b4bdd84c4e145616",
+  "candidate_SHA256": "0a43ee36a366b47ce9e2b7e0da851873ce557224488c59397b00e8b3ed297301",
+  "API": {
+    "forward": "compose(raw)",
+    "reverse": "inverse(raw, expected_parent=None)",
+    "order": "compose_ui_frame_checkpoint_1215 then WWF; inverse WWF first",
+    "idempotent": true,
+    "exact_roundtrip_to_frame_parent_and_original_a9_base": true
+  },
+  "change": {
+    "physical_PRG": 96,
+    "CPU_operand": "BFE3",
+    "instruction": "ADC immediate at BFE2",
+    "old_hex": "18",
+    "new_hex": "30",
+    "visible_Y_delta": 24,
+    "owned_procedure": "WfColdBody BFA6..<BFFF,89 bytes",
+    "only_internal_caller": "96:B67A from ColdPortrait/service17 at E0:B646",
+    "public144_and_RDA224_direct_body_ingresses": 0,
+    "new_code_bytes": 0,
+    "new_RAM_or_CHR": 0,
+    "extra_cycles": 0
+  },
+  "source_evidence": {
+    "receipt": "build/metal-warm-header-1214/receipt.json",
+    "namespace": "WWF_lives_origin_1215",
+    "source_qualified": true,
+    "actual_lives_owners": 6,
+    "actual_menu_Select_owners": 6,
+    "exact": "ColdBody entry/result AXYP/SP/cycles, A1 caller and DisplayIntermediate return, indexed art/colors/tiles/attributes/X, all actor/music WRAM, native persistent state, full PPU/CHR/maps; only visible lives OAMY increases24. Natural task7 expiry and first4 actual gameplay Main updates match in all native fields, OAM, PPU, actor/music WRAM and maps.",
+    "menu": "All6 actual menu/Select publishers use unchanged static A4 indices18..23; zero reads of96:BFE3 through any CPU ROM alias. Menu pixels, palettes, OAM,8WRAM,maps and publicAXYP match.",
+    "BGM": "The actual75-row BGM directory contains no raw29/WWF entry. Eight representative actual BGM routes [0,4,27,51,61,65,68,72], both BGM/SFX kinds and both publication phases, preserve exact queue/reload/mask budgets. Changed-byte alias reads are forbidden in menu/BGM. Maximum tested hero mask deadline2103, details1489, including514-cycle DMA.",
+    "gameplay": "The distinct WfDrawBody gameplay origin remains unchanged. Four actual Main updates after natural stage entry match for each wrestler.",
+    "reuse": {
+      "six_lives_fixture_original_SHA256": "a46afdae47157b3c1fb4645e362ce4a7193a7170e20a758a0be5845256b8b556",
+      "unchanged_recorder_watcher_one_functions_SHA256": "6a15faa789e42a532e40b2341c2a3567c5f7a3d519f176264725cc00a58126b6",
+      "explanation": "Only the invalid assumption that BGM has six WWF rows was replaced. The six completed lives/stage function bodies, composer and both image hashes remain identical. Original source attribution is retained in the receipt."
+    },
+    "scope": "Normal initialized authored menu/Start/lives producers. No arbitrary corrupted tuples or old savestates. No fresh broad ISR claim: vector and transport bytes are unchanged, no instruction or stack depth is added. Native physical timing is root-owned."
+  },
+  "bounds": [
+    {"name":"HULK HOGAN","old_Y":[73,120],"new_Y":[97,144],"X":[97,115],"ColdBody_cycles":1222},
+    {"name":"TED DIBIASE","old_Y":[73,120],"new_Y":[97,144],"X":[97,115],"ColdBody_cycles":1379},
+    {"name":"BAM BAM BIGELOW","old_Y":[70,113],"new_Y":[94,137],"X":[97,117],"ColdBody_cycles":1553},
+    {"name":"HONKY TONK MAN","old_Y":[73,118],"new_Y":[97,142],"X":[98,119],"ColdBody_cycles":1466},
+    {"name":"RANDY SAVAGE","old_Y":[73,118],"new_Y":[97,142],"X":[97,115],"ColdBody_cycles":1387},
+    {"name":"ANDRE THE GIANT","old_Y":[65,118],"new_Y":[89,142],"X":[97,118],"ColdBody_cycles":1224}
+  ],
+  "native_evidence": {
+    "receipt": "build/global-lag-1214/dispatch.json",
+    "namespaces": ["lives_native_foot","lives_native_layout_pixels_current"],
+    "observed_SHA256": "0a43ee36a366b47ce9e2b7e0da851873ce557224488c59397b00e8b3ed297301",
+    "actual_owners_passed": 6,
+    "menu_foot": 199,
+    "WORLD_template_y": 80,
+    "WORLD_all6_exact": true,
+    "first4_Main_and_canonical_lives_HUD": true,
+    "prior49e": "The original101 observations retain their observed49e hash, including six WORLD occlusion failures. Only these six fresh final0a43 observations replace those layout failures in the final recorder. No relabeling of prior tests."
+  },
+  "delivery": "Source qualification only; helper performed no Mesen run, ROM write, install, upload or Git operation. Root owns final delivery and public verification."
+}
