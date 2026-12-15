@@ -18,9 +18,22 @@
     "reserved_unassigned": [{"start":58592,"end_exclusive":58593,"capacity":1},{"start":58630,"end_exclusive":58632,"capacity":2}],
     "conditions": "Only physical127. No imported E copies or adjacent bytes. Helpers require actual caller-E127 residency and unchanged non-BGM semantics/flags/registers. Storage grant is not runtime or delivery qualification."
   },
+  "menu_nmi_header_1215": {
+    "granted": true,
+    "source_qualified": true,
+    "composer": "tools/audit/compose_menu_nmi_header_1215.py",
+    "composer_SHA256": "45086c97ce77d43a2462505aa45f71c62a4089a7c86e7eeaa951c22f9ad5ccb5",
+    "replaces_rejected_reservation": "menu2_name_defer_1215 worker BB30..<BB50 only; do not compose the rejected deferred-name transform or its E-window helpers.",
+    "owned_function": "PRG116 CD28..<CE70,328B PnHudPreUpdateScreen. Seven equivalent branch relaxations reduce it to307B. Helper CE5B..<CE6E uses19 of21 released bytes; final two remain padding.",
+    "admission": "PRG66 BB30..<BB50,28B plus4 padding, and BB75 JSR operand. Original MenuRemoveHint remains first. Only initialized MenuState2, mirror nametable/stride bits0/2 clear, and an existing nonzero CHR reload may produce private marker81.",
+    "transport": "PRG126 804E..<8051 JMP helper; generic8051..<8092 literal. PRG116 C999..<C9FC reassembles its redundant SEC removal within99B; all public entries preserved. No palette capture, CHR, music or E-window changes.",
+    "evidence": "909 actual menu schedules,1024 generic and378 literal transport cases,144 HUD controls,12IRQ and12busyNMI cuts,6 retained-E contexts and7 queued foreign deadline controls passed. See docs/qa/menu-nmi-header-1215.md.",
+    "conditions": "Apply after corrected palette Budget, invert before Budget. Exact CMP81 only. Normal NMI retained E109/E110/E127:E3C9 STA2000 restores temporary nametable bits before DMA/mask. No standalone fast-UpdateScreen t-equivalence claim. Generic commands add15 cycles; queued Parodius capture is measured2080 versus2375 reference. Root native phase/pixel qualification and final integration remain required; this is not delivery."
+  },
   "menu2_name_defer_1215": {
     "granted": true,
     "source_only": true,
+    "status": "REJECTED; BB30 worker reservation superseded by menu_nmi_header_1215. Do not compose.",
     "physical_PRG": 66,
     "worker_half_open": [47920,47952],
     "worker_capacity": 32,

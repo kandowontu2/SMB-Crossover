@@ -1,5 +1,14 @@
 # Workspace storage rules
 
+- December15 menu NMI header: `compose_menu_nmi_header_1215.py` owns the
+  source-qualified 19-byte helper in PRG116 CE5B..<CE6E after equivalent
+  branch relaxation of its existing CD28..<CE70 function, and the retired
+  PRG66 BB30..<BB50 worker. This supersedes the rejected deferred-name
+  worker reservation; do not compose that trial. Preserve generic/capture
+  paths and exact post-header PPU t restoration. See
+  `docs/qa/bgm-ui-grants-1214.json:menu_nmi_header_1215` for the complete
+  scoped grant and remaining native requirements.
+
 ## Current gameplay priority
 
 - Use GPT-6.1 Sol (`gpt-6.1-sol`) with `xhigh` reasoning for helper agents,
