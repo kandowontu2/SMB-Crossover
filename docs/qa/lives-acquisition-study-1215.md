@@ -116,7 +116,14 @@ must be checked against the actual four-stream order `[0,3,1,2]`.
 Jay/Steve's 2KiB copied prefix has a941-byte kernel/header at B800..<BBAD.
 The remaining1,107 bytes are the original compressed-input head, not an
 approved unused gap. Any reuse requires actual alias/data reader closure
-and exact restoration. Contra Force's already invalid FF BSS scratch
+and exact restoration. The later actual mount census distinguishes this
+2KiB generic staging copy from the secondary **1KiB** executable mount at
+B800..<BC00. The qualified byte-codec child uses only the83 bytes from
+BBAD..<BC00, for an exactly1,024-byte header. It shifts the compressed-input
+start and keeps both original mount protocols; it does not authorize
+execution aboveBC00 or invent a stronger mount-fault guarantee.
+
+Contra Force's already invalid FF BSS scratch
 prefix spans A000..<A500; its executable mount occupies A000..<A200.
 A200..<A500 is a concrete existing cold-workspace candidate, with the
 current resident's full1,280-byte FF restore/readback before cookie
@@ -155,3 +162,9 @@ time while retaining the existing forced-blank lifetime and caller
 contracts; it is a smaller next experiment than a shared coroutine. Keep
 all current payload bytes, independent readback and publication guarantees
 as the oracle. No such codec candidate was made in this study.
+
+The subsequent qualified deliveries are recorded in
+`cold-speed-delivery-1215.json` (Prince/CF) and
+`loading-followup-delivery-1215.json` (Jay/Steve, WWF and common copy).
+Those reduce CPU work under the existing forced-blank protocol. They do
+not implement the cooperative visible-lives pipeline described above.
