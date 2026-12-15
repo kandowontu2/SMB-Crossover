@@ -1,0 +1,35 @@
+{
+  "status": "SOURCE_QUALIFIED_AND_THREE_NATIVE_EXAMPLES_PASSED",
+  "date": "2026-12-15",
+  "source": {
+    "path": "tools/audit/compose_menu_card_contrast_1215.py",
+    "SHA256": "d945dfe26c87a99ec549ec4cacc00dce1d090db21591b20fb13805aafecaf08d",
+    "API": "compose(raw); inverse(raw, expected_parent=None)",
+    "ordering": "Frozen Floor first, Contrast second. Undo Contrast before Floor. Exact16-byte SelectPalette preimage; disjoint descendants accepted."
+  },
+  "authorization": "Root approved the presentation-only two-byte frame/floor shade change after all101 actual-publisher bottom-color census confirmed contrast. No executable or storage allocation.",
+  "changes": [
+    {"file_offset": 544289, "physical_PRG": 66, "CPU_address": "$AE11", "role": "SelectPalette index6, PPU$3F06, floor", "before": "$21", "after": "$31"},
+    {"file_offset": 544296, "physical_PRG": 66, "CPU_address": "$AE18", "role": "SelectPalette index13, PPU$3F0D, card", "before": "$21", "after": "$31"}
+  ],
+  "problem": "FF Black Mage's actual opaque feet already reach y199. Rows195..199 use sprite color$21, identical to the previous card, so the RGB-visible bottom was194. Moving the portrait down would push opaque pixels into the name row. A contrasting card shade preserves all authored geometry and colors.",
+  "pixel_ownership": {
+    "card": {"pixels": 2048, "bounds_inclusive": [96,160,159,191]},
+    "floor": {"pixels": 512, "bounds_inclusive": [96,192,159,199]},
+    "proof": "Bound RLE nametable, exact background CHR and attribute/color decoding. Both changed shades have no static use outside the64x40 card/floor. All101 final dynamic nametables also have no use outside it. Palette index15 remains$21 and literal."
+  },
+  "source_evidence": {
+    "aggregate": "build/shared-attribute-render-1214/receipt.json",
+    "authoritative_namespace": "Menu_card_contrast_child_1215",
+    "exploratory_census_namespace": "Menu_card_contrast_1215",
+    "paired_actual_initialized_publishers": 101,
+    "result": "PASS all101 opaque and RGB-visible bottoms199; exact complete indexed sprite pixels, sprite palettes, OAM positions, tiles/flips/order, publicAXYP, all8 WRAM, maps and orderedAPU. Entire final PPU VRAM differs only at$3F06 and$3F0D. Native state differs only in disposable stack/queue residues. Exact local compose/inverse/idempotence pass; all CHR, art, executable code and other ROM bytes remain literal.",
+    "source_fixture_parent_SHA256": "90fb319fcec5d7c083afb1256742d3f8c193ea5a5d98fb293b0473da683969d2",
+    "source_fixture_candidate_SHA256": "7b647c246341826c9e08fbb6ef55fea8c82c0e446f2f3e51b8f68e81bc872a53",
+    "fixture_scope": "Frozen alignment+palette-budget+floor over installed a9 source. Final49e native evidence retains its own identity; applying this child does not relabel those captures.",
+    "reproduce": "python tools/audit/run_bounded_build_v1.py --output build/shared-attribute-render-1214 --resume --max-files 2 --timeout 600 -- python -B tools/audit/compose_menu_card_contrast_1215.py --output build/shared-attribute-render-1214"
+  },
+  "limits": "Normal initialized101 authored character-select producers. Source projection compares actual NES sprite colors against spatial card/black backgrounds; no arbitrary corrupt palettes, old savestates or new physical timing claim. All existing code and instruction timings are unchanged. Root owns fresh native examples, combined composition and delivery.",
+  "native": {"qualified": true, "candidate_SHA256": "cda17c3a157f760f63b378899e55e3fdc918d9167aadb879b4bdd84c4e145616", "examples": ["FF BLACK MAGE", "MARIO", "SONIC"], "aggregate": "build/global-lag-1214/dispatch.json:lives_native_foot", "scope": "Actual settled menu RGB bottom199 and blue floor, canonical lives/HUD names and first4 stage Main. Eight Sunny held-input cue3 BGM navigation samples also passed zero flicker indicators on this integration. Not an all101 new-hash native replay or installation claim."},
+  "installed": false
+}
