@@ -1,0 +1,24 @@
+{
+  "status": "Source and native checks passed; private integration only",
+  "installed": false,
+  "composer": "tools/audit/compose_thomas_lives_pose_1215.py",
+  "composer_SHA256": "51d4d624b2346cf08900471ed46ed1d0bf2b420541a92c1ed13bbaf2f858c347",
+  "candidate_SHA256": "4814a9a6ad15a19d5729a25e6c0dbdb35c4e205895bbb527c03d73465c94a263",
+  "change": "One operand in physical PRG85 at B81E changes subtraction49 to41. The ROM-only standing UI portrait moves eight pixels down. Gameplay uses separate rendering routines.",
+  "source": {
+    "aggregate": "build/ff-main-hot-lag-1214/receipt.json:Thomas_standing_UI_origin_qualification_1215",
+    "lives_bounds": [89, 127],
+    "WORLD_bounds": [80, 87],
+    "menu_checks": ["THOMAS", "RYU HAYABUSA", "SHINOBI", "MARIO"],
+    "menu_pixels_unchanged": true,
+    "first_four_stage_updates_unchanged": true,
+    "BGM_image_fits_existing_window": true
+  },
+  "native": {
+    "aggregate": "build/global-lag-1214/dispatch.json",
+    "lives_bucket": "lives_native_settled",
+    "portrait_bucket": "BGM_portrait_native_1215",
+    "BGM_hero": 51,
+    "scope": "Actual Thomas menu, lives screen, canonical names and first four stage updates passed. The settled BGM portrait was separately captured through actual controls and visually checked. No RAM writes or cheats. This does not qualify playback or the remaining blue lives-screen backdrop."
+  }
+}

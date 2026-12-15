@@ -236,6 +236,14 @@ end),emu.eventType.endFrame)
     local bytes={};for i=0,127 do bytes[#bytes+1]=string.format('%02x',emu.read(2*8192+i,emu.memType.nesWorkRam))end
     qm.loading_kernel_prefix=table.concat(bytes)
    end
+   if p and p.memType==emu.memType.nesWorkRam and p.address//256>=56 and p.address//256<=58 then
+    qm.loading_kernel_code=qm.loading_kernel_code or {}
+    local page=p.address//256
+    if not qm.loading_kernel_code[tostring(page)]then
+     local bytes={};for i=0,63 do bytes[#bytes+1]=string.format('%02x',emu.read(page*256+i,emu.memType.nesWorkRam))end
+     qm.loading_kernel_code[tostring(page)]={CPU_PC=pc,physical_page=page,first_frame=frame,code_prefix=table.concat(bytes)}
+    end
+   end
   end
   qm.controller_frame_phases[phase]=q
  end
