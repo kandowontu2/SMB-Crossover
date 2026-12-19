@@ -25,7 +25,13 @@ def frc(tag,target,tail=False,safe=False):
 
 
 def program():
-    context,labels=Mount.assemble(Mount.CONTEXT.replace(' ldy #96\n jmp Load','RestoreOuter:\n ldy #96\n jmp Load'),Mount.CORE)
+    # After the mapper call there are no pushes or subroutine calls until
+    # the incoming stack is restored. Copy strictly above its SP so interrupt
+    # pushes grow away from the copy. This also removes the patched LDX.
+    src=Mount.CONTEXT.replace(' ldy #96\n jmp Load','RestoreOuter:\n ldy #96\n jmp Load')
+    src=src.replace(' sta SetSp+1\n tax',' tax\n txs').replace('SetSp:\n ldx #0\n txs','SetSp:')
+    assert 'SetSp+' not in src and src.count(' txs')==1
+    context,labels=Mount.assemble(src,Mount.CORE)
     extra='''BootOrContinue:
  cpx #48
  beq AllMounted
@@ -44,6 +50,8 @@ Suspend:
 ContinueCold:
  jmp $b859
 AllMounted:
+ lda #84
+ sta ReloadQuota+1
  rts
 FirstYield:
  php
@@ -70,7 +78,8 @@ Quota:
  bcc Count
  dec $bfc3
  bne Count
- lda #64
+ReloadQuota:
+ lda #184
  sta $bfc3
  jsr Yield
 Count:
