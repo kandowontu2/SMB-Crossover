@@ -1,7 +1,6 @@
 """Source-only first pending return and correct early-ROM lives frontend.
 
-Private CPU experiment with one blocking resume. Visible PPU transport
-and bounded per-frame scheduling are still absent.
+Private CPU experiment with output quotas. Visible PPU transport is absent.
 """
 from pathlib import Path
 from hashlib import sha256
@@ -26,7 +25,7 @@ def frc(tag,target,tail=False,safe=False):
 
 
 def program():
-    context,labels=Mount.assemble(Mount.CONTEXT,Mount.CORE)
+    context,labels=Mount.assemble(Mount.CONTEXT.replace(' ldy #96\n jmp Load','RestoreOuter:\n ldy #96\n jmp Load'),Mount.CORE)
     extra='''BootOrContinue:
  cpx #48
  beq AllMounted
@@ -34,20 +33,13 @@ def program():
  pla
  cpx #8
  bne ContinueCold
- lda $0771
- cmp #1
- bne ContinueCold
- lda $073f
- ora $0757
- bne ContinueCold
- lda $0753
- cmp #3
- beq Suspend
- lda $076e
+ lda $bfcb
+ cmp #2
  bne ContinueCold
 Suspend:
- lda #1
- sta $bfcb
+ dec $bfcb
+ jsr $b836
+ sta $b8a4
  jsr FirstYield
 ContinueCold:
  jmp $b859
@@ -72,9 +64,17 @@ ReturnCold:
  jsr $b9e1
 ReturnInstruction:
  rts
-RestoreOuter:
- ldy #96
- jmp Load
+Quota:
+ lda $bfcb
+ lsr
+ bcc Count
+ dec $bfc3
+ bne Count
+ lda #64
+ sta $bfc3
+ jsr Yield
+Count:
+ jmp $babf
 '''
     code,more=Mount.assemble(extra,Mount.CORE+len(context),labels);labels|=more;core=context+code
     source='''SceneGate:
@@ -94,8 +94,9 @@ Eligible:
  pha
  lda #1
  jsr $80c2
- lda #0
+ lda #2
  sta $dfcb
+ sta $dfc3
  pla
  jsr $80c2
  pla
@@ -111,8 +112,8 @@ AfterScene:
  ldx $dfcb
  pla
  jsr $80c2
- cpx #128
- bcs Completed
+ txa
+ bmi Completed
  pla
  plp
  rts
@@ -156,7 +157,7 @@ ScreenGate:
  ldx $dfcb
  pla
  jsr $80c2
- cpx #1
+ dex
  bne Standard
  pla
  plp
@@ -173,6 +174,17 @@ ScreenGate:
 def prototype(raw):
     image,info=Mount.prototype(raw);head=bytearray(info['header']);core,labels,front,fl,fit=program()
     head[1032:]=core.ljust(248,b'\xea')
+    assert head[0x28e:0x291]==bytes.fromhex('20bfba')
+    head[0x28f:0x291]=labels['Quota'].to_bytes(2,'little')
+    # The first direct row mounts the quota code itself. Redirect its
+    # counter only after the independent readback of that entire row.
+    assert head[0xa2:0xa5]==bytes.fromhex('20bfba')
+    init,_=Mount.assemble(f'''lda #{labels['Quota']&255}
+ sta $b8a3
+ lda #{labels['Quota']>>8}
+ rts
+''',0xb836)
+    head[0x36:0x36+len(init)]=init
     head[0xbf:0xc3]=bytes((0x20,labels['BootOrContinue']&255,labels['BootOrContinue']>>8,0xea))
     head[0x1db:0x1e1]=bytes((0x4c,labels['Complete']&255,labels['Complete']>>8,0xea,0xea,0xea))
     import compose_jay_steve_byte_group_1215 as P
@@ -242,20 +254,28 @@ def early(image, name, variant=None):
                 if self.pc==eligible_pc and m.rawtags[1]==0xec:
                     eligible.append(m[0x730b]&96)
                 if self.pc==0x82d9 and m[0x771]==1 and m[0x73f]==7:
-                    cards.append((m.ram[1][0x1fcb],len(m.jay_passes)))
+                    cards.append((m.ram[1][0x1fcb],len(m.jay_passes),m.jay_cycles))
             return super().step()
+    import inspect
+    driver=S.T.Q.P
+    fixture=inspect.getsource(driver.start)
+    assert fixture.count('range(300)')==1
+    scope=dict(vars(driver))
+    exec(fixture.replace('range(300)','range(1600)'),scope)
     try:
-        with patch.object(S,'CPU',CPU):
+        with patch.object(S,'CPU',CPU),patch.object(driver,'start',scope['start']):
             m,observed=S.cold(image,name)
     except Exception as exc:
-        print(hits,list(recent),str(exc)[:240],flush=True)
+        print(hits,len(cards),cards[-3:],list(recent),str(exc)[:240],flush=True)
         raise
     if not variant:
         assert eligible==[32 if name=='JAY MCCRAY' else 64]
-        assert hits and suspended==[suspend_pc] and cards[0]==(1,0)
-        assert returns==[0,1] and (128,2) in cards
-        print(name,cards[:3],m.jay_cycles,flush=True)
-        return dict(name=name,gate=hits,cycles=m.jay_cycles,first=cards[0],last=cards[-1])
+        assert hits and suspended==[suspend_pc] and cards[0][:2]==(1,0)
+        assert returns==[0,1] and cards[-1][:2]==(128,2)
+        spans=[b[2]-a[2] for a,b in zip(cards,cards[1:]) if a[0]==1]
+        assert len(spans)>2
+        print(name,len(spans),max(spans),spans[:4],flush=True)
+        return dict(name=name,gate=hits,cycles=m.jay_cycles,first=cards[0],last=cards[-1],spans=spans)
     assert hits and not eligible and not suspended and len(m.jay_passes)==2
     assert m.jay_returns[0]['carry']==1
     return dict(name=name,gate=hits,cycles=m.jay_cycles,pending=False)
@@ -268,7 +288,7 @@ def layout(output):
         grant_SHA256=info['grant_SHA256'],fit=info['fit'],kernel_labels=info['labels'],frontend_labels=info['frontend_labels'],
         stage6_macro_file=info['stage6_macro_file'],frontend_SHA256=H(info['frontend_source']),
         source_contract='NativeFarCall entry givesA==016A. Identity/C-mapper are near calls and leave016A unchanged; originalA/P is restored before the original scene forwarder. Completion uses full18B because nested original constructor may change016A.',
-        scope='CPU start through stage with one blocking Task 7 resume. Two skip cases use injected source header flags. No visible PPU transport, per-frame budget or native qualification.')
+        scope='CPU start through stage with direct and decode quotas. Two skip cases use injected source header flags. No visible PPU transport, per-frame budget or native qualification.')
     q['early']=[early(image,name) for name in ('JAY MCCRAY','STEVE HERMANN')]
     q['skip']=[early(image,'JAY MCCRAY',{0x76e:1}),early(image,'STEVE HERMANN',{0x757:1})]
     path=output/'receipt.json';outer=json.loads(path.read_bytes());outer['Jay_lives_pending_layout_1215']=q
