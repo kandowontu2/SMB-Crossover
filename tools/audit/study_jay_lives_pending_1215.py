@@ -31,38 +31,35 @@ def program():
     src=Mount.CONTEXT.replace(' ldy #96\n jmp Load','RestoreOuter:\n ldy #96\n jmp Load')
     src=src.replace(' sta SetSp+1\n tax',' tax\n txs').replace('SetSp:\n ldx #0\n txs','SetSp:')
     assert 'SetSp+' not in src and src.count(' txs')==1
+    src=src.replace('RestoreOuter:', ''' lda $bfcb
+ lsr
+ bcs RestoreOuter
+ dec $bfcb
+ jmp $b9b4
+RestoreOuter:''')
     context,labels=Mount.assemble(src,Mount.CORE)
     extra='''BootOrContinue:
- cpx #48
- beq AllMounted
- pla
- pla
- cpx #8
- bne ContinueCold
  lda $bfcb
- cmp #2
- bne ContinueCold
+ beq ContinueCold
 Suspend:
- dec $bfcb
  jsr $b836
  sta $b8a4
- jsr FirstYield
+ jsr Yield
 ContinueCold:
  jmp $b859
 AllMounted:
- lda #84
- sta ReloadQuota+1
+ ldy #32
+ ldx #12
+ jmp $bad0
+NextPage:
+ inc $bad5
+ inc $bad8
+ lda $bfcb
+ beq NoYield
+ jsr Yield
+NoYield:
+ dex
  rts
-FirstYield:
- php
- pha
- txa
- pha
- tya
- pha
- ldy #0
- jsr Save
- jmp $b9b4
 Complete:
  bcc ReturnCold
  lda #128
@@ -195,7 +192,60 @@ def prototype(raw):
  rts
 ''',0xb836)
     head[0x36:0x36+len(init)]=init
-    head[0xbf:0xc3]=bytes((0x20,labels['BootOrContinue']&255,labels['BootOrContinue']>>8,0xea))
+    assert head[0xa7:0xc3]==bytes.fromhex('aecdbaadcebad006eeceba4c59b8a9008dceba8a186908aa20e1bcea')
+    dispatch,_=Mount.assemble('''ldx $bacd
+ lsr $bace
+ bcs Advance
+ inc $bace
+ bne $b859
+Advance:
+ txa
+ adc #7
+ tax
+ cpx #48
+ beq $b8c3
+ cpx #8
+ bne $b859
+ jmp BootOrContinue''',0xb8a7,labels)
+    assert len(dispatch)==28
+    head[0xa7:0xc3]=dispatch
+    # Call with C3 mapped after clearing the tail. C3:C400..CFDF
+    # aliases A3:A400..AFDF. Retire this loop before decoder init.
+    assert head[0x2d0:0x2e7]==bytes(23) and head[0x26e:0x271]==bytes.fromhex('4cb4b9')
+    copier,_=Mount.assemble('''CopyPage:
+ lda $c3e0,y
+ sta $d3e0,y
+ cmp $d3e0,y
+ bne $ba6e
+ iny
+ bne CopyPage
+ inc $bad2
+ jsr NextPage
+ bne CopyPage
+ rts''',0xbad0,labels)
+    assert len(copier)==23
+    head[0x2d0:0x2e7]=copier
+    assert head[0xd2:0xe6]==bytes.fromhex('a90220e1b9a9c08d6c01a9a78d6d01a903205a01')
+    assert head[0xc8:0xd2]==bytes.fromhex('a900a04099bfd38810fa')
+    head[0xc8:0xd7]=bytes.fromhex('98a04099bfd38810fa')+Mount.assemble('jsr AllMounted\n jsr ReturnCold',0xb8d1,labels)[0]
+    head[0xd8]=0xf1
+    assert raw[1048592+222*1024+1009:1048592+222*1024+1012]==bytes.fromhex('4c00d0')
+    # Group the existing zero stores at each decode pass to fund the
+    # quota change. Pass two enters at B8F0 and must retain BACE.
+    assert head[0xf0:0x10b]==bytes.fromhex('a90085078dd2ba8dd0ba8d72baa9a88d73baa900850aa9008dcfba')
+    init_pass,_=Mount.assemble('''lda #84
+ sta ReloadQuota+1
+ asl
+ sta $ba73
+ lda #0
+ sta $07
+ sta $bad2
+ sta $bad0
+ sta $ba72
+ sta $0a
+ sta $bacf''',0xb8f0,labels)
+    assert len(init_pass)==27
+    head[0xf0:0x10b]=init_pass
     head[0x1db:0x1e1]=bytes((0x4c,labels['Complete']&255,labels['Complete']>>8,0xea,0xea,0xea))
     import compose_jay_steve_byte_group_1215 as P
     provisional=bytes.fromhex('aa102014')+sha256(b'Jay genuine pending prototype1215\0'+bytes(head)+front+info['encoded']).digest()[:12]
@@ -238,6 +288,7 @@ def early(image, name, variant=None):
     eligible=[]
     suspended=[]
     returns=[]
+    pages=[]
     suspend_pc=program()[1]['Suspend']
     return_pc=program()[1]['ReturnInstruction']
     eligible_pc=program()[3]['Eligible']
@@ -258,7 +309,11 @@ def early(image, name, variant=None):
                     hits.append([m[i] for i in (0x6002,0x730b,0x771,0x757,0x753,0x76e)])
                 if self.pc==suspend_pc and m.rawtags[1]==1:
                     suspended.append(self.pc)
-                if self.pc==return_pc and m.rawtags[1]==1:
+                if self.pc==0xb8d4 and m.rawtags[1]==1:
+                    bank=m.ram[3]
+                    assert bytes(bank[0x400:0xfe0])==bytes(bank[0x1400:0x1fe0])
+                    pages.append(len(cards))
+                if self.pc==return_pc and m.rawtags[1]==1 and (m[0x101+self.sp],m[0x102+self.sp])!=(0xd6,0xb8):
                     assert m[self.pc]==0x60
                     returns.append(self.p&1)
                     if self.p&1:
@@ -297,10 +352,11 @@ def early(image, name, variant=None):
         assert hits and suspended==[suspend_pc] and cards[0][:2]==(1,0)
         assert returns==[0,1] and cards[-1][:2]==(128,2)
         spans=[b[2]-a[2] for a,b in zip(cards,cards[1:]) if a[0]==1]
-        assert len(spans)>2
+        assert len(pages)==1 and pages[0]>=13
+        assert max(spans[pages[0]-13:pages[0]-1])<29780
         print(name,len(spans),max(spans),spans[:4],flush=True)
-        return dict(name=name,gate=hits,cycles=m.jay_cycles,first=cards[0],last=cards[-1],spans=spans,slow=slow)
-    assert hits and not eligible and not suspended and len(m.jay_passes)==2
+        return dict(name=name,gate=hits,cycles=m.jay_cycles,first=cards[0],last=cards[-1],spans=spans,slow=slow,copy_verified=pages)
+    assert hits and not eligible and not suspended and len(m.jay_passes)==2 and pages==[0]
     assert m.jay_returns[0]['carry']==1
     return dict(name=name,gate=hits,cycles=m.jay_cycles,pending=False)
 
