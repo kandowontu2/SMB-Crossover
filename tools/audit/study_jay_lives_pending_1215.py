@@ -82,18 +82,20 @@ Count:
  pha
  jsr Identity
  bcc ForeignScene
- lda $0757
- bne ForeignScene
- lda $0753
- cmp #3
- beq Eligible
- lda $076e
- bne ForeignScene
-Eligible:
  lda $7da1
  pha
  lda #1
  jsr $80c2
+ lda #0
+ sta $dfcb
+ lda $0757
+ bne SkipCard
+ lda $0753
+ cmp #3
+ beq Eligible
+ lda $076e
+ bne SkipCard
+Eligible:
  lda #2
  sta $dfcb
  sta $dfc3
@@ -105,22 +107,27 @@ Eligible:
 AfterScene:
  php
  pha
+ jsr ReadState
+ txa
+ bmi Completed
+ pla
+ plp
+ rts
+ReadState:
  lda $7da1
  pha
  lda #1
  jsr $80c2
  ldx $dfcb
  pla
- jsr $80c2
- txa
- bmi Completed
- pla
- plp
- rts
+ jmp $80c2
 Completed:
  pla
  plp
-'''+frc(1,labels['RestoreOuter'],tail=True,safe=True)+'''ForeignScene:
+'''+frc(1,labels['RestoreOuter'],tail=True,safe=True)+'''SkipCard:
+ pla
+ jsr $80c2
+ForeignScene:
  pla
  plp
 OriginalScene:
@@ -150,13 +157,7 @@ ScreenGate:
  bne Standard
  jsr Identity
  bcc Standard
- lda $7da1
- pha
- lda #1
- jsr $80c2
- ldx $dfcb
- pla
- jsr $80c2
+ jsr ReadState
  dex
  bne Standard
  pla
@@ -221,6 +222,9 @@ def prototype(raw):
 def early(image, name, variant=None):
     S=Inputs.S
     cards=[]
+    from collections import Counter
+    hotspots=Counter()
+    slow=[]
     hits=[]
     eligible=[]
     suspended=[]
@@ -239,6 +243,7 @@ def early(image, name, variant=None):
                     # Source fixture only. Exercise the real branches after
                     # providing a different level header at InitScreen.
                     if variant:
+                        m.ram[1][0x1fcb]=2
                         for address,value in variant.items():
                             m[address]=value
                     hits.append([m[i] for i in (0x6002,0x730b,0x771,0x757,0x753,0x76e)])
@@ -254,7 +259,17 @@ def early(image, name, variant=None):
                 if self.pc==eligible_pc and m.rawtags[1]==0xec:
                     eligible.append(m[0x730b]&96)
                 if self.pc==0x82d9 and m[0x771]==1 and m[0x73f]==7:
+                    if cards and m.jay_cycles-cards[-1][2]>29780:
+                        slow.append((len(cards)-1,hotspots.most_common(8)))
+                    hotspots.clear()
                     cards.append((m.ram[1][0x1fcb],len(m.jay_passes),m.jay_cycles))
+                if cards and cards[-1][0]==1:
+                    tag,pc=S.T.point(self)
+                    key=f'{tag}:{pc&0xffe0:04x}'
+                    before=self.processorCycles
+                    out=super().step()
+                    hotspots[key]+=self.processorCycles-before
+                    return out
             return super().step()
     import inspect
     driver=S.T.Q.P
@@ -275,7 +290,7 @@ def early(image, name, variant=None):
         spans=[b[2]-a[2] for a,b in zip(cards,cards[1:]) if a[0]==1]
         assert len(spans)>2
         print(name,len(spans),max(spans),spans[:4],flush=True)
-        return dict(name=name,gate=hits,cycles=m.jay_cycles,first=cards[0],last=cards[-1],spans=spans)
+        return dict(name=name,gate=hits,cycles=m.jay_cycles,first=cards[0],last=cards[-1],spans=spans,slow=slow)
     assert hits and not eligible and not suspended and len(m.jay_passes)==2
     assert m.jay_returns[0]['carry']==1
     return dict(name=name,gate=hits,cycles=m.jay_cycles,pending=False)
