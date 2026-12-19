@@ -70,13 +70,13 @@ ReturnCold:
 ReturnInstruction:
  rts
 Quota:
+ dec $bfc3
+ bne Count
  lda $bfcb
  lsr
  bcc Count
- dec $bfc3
- bne Count
 ReloadQuota:
- lda #184
+ lda #191
  sta $bfc3
  jsr Yield
 Count:
@@ -233,9 +233,9 @@ Advance:
     # Group the existing zero stores at each decode pass to fund the
     # quota change. Pass two enters at B8F0 and must retain BACE.
     assert head[0xf0:0x10b]==bytes.fromhex('a90085078dd2ba8dd0ba8d72baa9a88d73baa900850aa9008dcfba')
-    init_pass,_=Mount.assemble('''lda #84
+    init_pass,_=Mount.assemble('''lda #92
  sta ReloadQuota+1
- asl
+ lda #168
  sta $ba73
  lda #0
  sta $07
@@ -243,9 +243,19 @@ Advance:
  sta $bad0
  sta $ba72
  sta $0a
- sta $bacf''',0xb8f0,labels)
+ tay
+ nop''',0xb8f0,labels)
     assert len(init_pass)==27
     head[0xf0:0x10b]=init_pass
+    # Establish Y once per pass. The quota switch saves and restores Y.
+    assert head[0x261:0x263]==bytes.fromhex('a000')
+    assert head[0x1ff:0x20c]==bytes.fromhex('a9008dd3bae607eecfba4c36ba')
+    assert [i for i in range(len(head)) if head[i:i+3]==bytes.fromhex('2061ba')]==[0x143,0x151,0x195]
+    for call in (0x143,0x151,0x195):
+        head[call+1]=0x63
+    # A=0 survives the final STA and NOP at the sole InitInput caller.
+    assert head[0x10b:0x10e]==bytes.fromhex('20ffb9')
+    head[0x1ff:0x20c]=bytes.fromhex('8dd3bae607a9018dcfba4c36ba')
     head[0x1db:0x1e1]=bytes((0x4c,labels['Complete']&255,labels['Complete']>>8,0xea,0xea,0xea))
     import compose_jay_steve_byte_group_1215 as P
     provisional=bytes.fromhex('aa102014')+sha256(b'Jay genuine pending prototype1215\0'+bytes(head)+front+info['encoded']).digest()[:12]
@@ -278,7 +288,7 @@ Advance:
         stage6_macro_file=at,frontend_source=front,grant_SHA256=H(GRANT.read_bytes()))
 
 
-def early(image, name, variant=None):
+def early(image, name, variant=None, *, expected=None):
     S=Inputs.S
     cards=[]
     from collections import Counter
@@ -289,6 +299,7 @@ def early(image, name, variant=None):
     suspended=[]
     returns=[]
     pages=[]
+    streams=[bytearray(),bytearray()]
     suspend_pc=program()[1]['Suspend']
     return_pc=program()[1]['ReturnInstruction']
     eligible_pc=program()[3]['Eligible']
@@ -309,6 +320,9 @@ def early(image, name, variant=None):
                     hits.append([m[i] for i in (0x6002,0x730b,0x771,0x757,0x753,0x76e)])
                 if self.pc==suspend_pc and m.rawtags[1]==1:
                     suspended.append(self.pc)
+                if self.pc==0xba63 and m.rawtags[1]==1:
+                    assert self.y==0
+                    streams[m.ram[1][0x1ace]].append(self.a)
                 if self.pc==0xb8d4 and m.rawtags[1]==1:
                     bank=m.ram[3]
                     assert bytes(bank[0x400:0xfe0])==bytes(bank[0x1400:0x1fe0])
@@ -347,6 +361,10 @@ def early(image, name, variant=None):
     except Exception as exc:
         print(hits,len(cards),cards[-3:],list(recent),str(exc)[:240],flush=True)
         raise
+    assert len(streams[0])==10855 and streams[0]==streams[1]
+    if expected is not None:
+        assert streams[0]==expected
+    proof=dict(lengths=list(map(len,streams)),SHA256=H(streams[0]),matched_source=expected is not None)
     if not variant:
         assert eligible==[32 if name=='JAY MCCRAY' else 64]
         assert hits and suspended==[suspend_pc] and cards[0][:2]==(1,0)
@@ -354,11 +372,12 @@ def early(image, name, variant=None):
         spans=[b[2]-a[2] for a,b in zip(cards,cards[1:]) if a[0]==1]
         assert len(pages)==1 and pages[0]>=13
         assert max(spans[pages[0]-13:pages[0]-1])<29780
-        print(name,len(spans),max(spans),spans[:4],flush=True)
-        return dict(name=name,gate=hits,cycles=m.jay_cycles,first=cards[0],last=cards[-1],spans=spans,slow=slow,copy_verified=pages)
+        assert [i for i,_ in slow]==[pages[0]-1]
+        print(name,len(spans),max(spans),sum(spans),proof['lengths'],flush=True)
+        return dict(name=name,gate=hits,cycles=m.jay_cycles,first=cards[0],last=cards[-1],spans=spans,slow=slow,copy_verified=pages,output=proof)
     assert hits and not eligible and not suspended and len(m.jay_passes)==2 and pages==[0]
     assert m.jay_returns[0]['carry']==1
-    return dict(name=name,gate=hits,cycles=m.jay_cycles,pending=False)
+    return dict(name=name,gate=hits,cycles=m.jay_cycles,pending=False,output=proof)
 
 
 def layout(output):
@@ -369,8 +388,9 @@ def layout(output):
         stage6_macro_file=info['stage6_macro_file'],frontend_SHA256=H(info['frontend_source']),
         source_contract='NativeFarCall entry givesA==016A. Identity/C-mapper are near calls and leave016A unchanged; originalA/P is restored before the original scene forwarder. Completion uses full18B because nested original constructor may change016A.',
         scope='CPU start through stage with direct and decode quotas. Two skip cases use injected source header flags. No visible PPU transport, per-frame budget or native qualification.')
-    q['early']=[early(image,name) for name in ('JAY MCCRAY','STEVE HERMANN')]
-    q['skip']=[early(image,'JAY MCCRAY',{0x76e:1}),early(image,'STEVE HERMANN',{0x757:1})]
+    q['early']=[early(image,name,expected=info['decoded']) for name in ('JAY MCCRAY','STEVE HERMANN')]
+    q['skip']=[early(image,name,flags,expected=info['decoded']) for name,flags in
+        [('JAY MCCRAY',{0x76e:1}),('STEVE HERMANN',{0x757:1})]]
     path=output/'receipt.json';outer=json.loads(path.read_bytes());outer['Jay_lives_pending_layout_1215']=q
     path.write_text(json.dumps(outer,separators=(',',':'))+'\n')
     print('JAY_PENDING_LAYOUT',info['fit'],H(image),flush=True)
