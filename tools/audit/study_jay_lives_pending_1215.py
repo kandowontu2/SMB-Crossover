@@ -1,7 +1,7 @@
 """Source-only first pending return and correct early-ROM lives frontend.
 
-Still a private staged experiment. The actual scheduler/pump/native NMI
-interfaces are not hooked here, so this is not a deliverable loading job.
+Private CPU experiment with one blocking resume. Visible PPU transport
+and bounded per-frame scheduling are still absent.
 """
 from pathlib import Path
 from hashlib import sha256
@@ -34,6 +34,18 @@ def program():
  pla
  cpx #8
  bne ContinueCold
+ lda $0771
+ cmp #1
+ bne ContinueCold
+ lda $073f
+ ora $0757
+ bne ContinueCold
+ lda $0753
+ cmp #3
+ beq Suspend
+ lda $076e
+ bne ContinueCold
+Suspend:
  lda #1
  sta $bfcb
  jsr FirstYield
@@ -58,6 +70,7 @@ Complete:
 ReturnCold:
  lda #2
  jsr $b9e1
+ReturnInstruction:
  rts
 RestoreOuter:
  ldy #96
@@ -95,33 +108,31 @@ AfterScene:
  pha
  lda #1
  jsr $80c2
- lda $dfcb
- bmi Completed
+ ldx $dfcb
  pla
  jsr $80c2
+ cpx #128
+ bcs Completed
  pla
  plp
  rts
 Completed:
- pla
- jsr $80c2
  pla
  plp
 '''+frc(1,labels['RestoreOuter'],tail=True,safe=True)+'''ForeignScene:
  pla
  plp
 OriginalScene:
-'''+frc(0xd4,0xbe00)+'''rts
+'''+frc(0xd4,0xbe00,tail=True)+'''
 Identity:
  lda $6002
  cmp #16
  bne No
  lda $730b
  and #96
- cmp #32
- beq CheckMode
- cmp #64
- bne No
+ beq No
+ cmp #96
+ beq No
 CheckMode:
  lda $0771
  cmp #1
@@ -130,7 +141,29 @@ CheckMode:
 No:
  clc
  rts
-'''
+ScreenGate:
+ php
+ pha
+ lda $073f
+ cmp #7
+ bne Standard
+ jsr Identity
+ bcc Standard
+ lda $7da1
+ pha
+ lda #1
+ jsr $80c2
+ ldx $dfcb
+ pla
+ jsr $80c2
+ cpx #1
+ bne Standard
+ pla
+ plp
+'''+frc(1,labels['Resume'],tail=True)+'''Standard:
+ pla
+ plp
+'''+frc(0x83,0xb21e,tail=True)
     front,fl=Mount.assemble(source,ORIGIN)
     assert len(front)<=206,('Resident frontend funding',len(front),206)
     assert len(core)<=248,('Kernel funding',len(core),248)
@@ -153,6 +186,11 @@ def prototype(raw):
     lease=json.loads(GRANT.read_bytes());lo,hi=lease['file_half_open']
     assert H(raw[lo:hi])==lease['required_preimage_SHA256'] and len(raw[lo:hi])==206
     result[lo:hi]=front.ljust(206,b'\xff')
+    hook=0xfc763-13
+    assert raw[hook:hook+18]==bytes.fromhex('8d6a01a91e8d6c01a9b28d6d01a9834c5a01')
+    result[hook+4]=fl['ScreenGate']&255
+    result[hook+9]=fl['ScreenGate']>>8
+    result[hook+14]=0xec
     # Exact existing InitScreen farcall operands; all subsequent NT setup is literal.
     base=16+3*8192
     assert raw[base+0x124a:base+0x125c]==bytes.fromhex('8d6a01a9008d6c01a9be8d6d01a9d4205a01')
@@ -168,12 +206,15 @@ def prototype(raw):
         stage6_macro_file=at,frontend_source=front,grant_SHA256=H(GRANT.read_bytes()))
 
 
-def early(image, name):
+def early(image, name, variant=None):
     S=Inputs.S
-    class Card(Exception):
-        pass
+    cards=[]
     hits=[]
     eligible=[]
+    suspended=[]
+    returns=[]
+    suspend_pc=program()[1]['Suspend']
+    return_pc=program()[1]['ReturnInstruction']
     eligible_pc=program()[3]['Eligible']
     from collections import deque
     recent=deque(maxlen=18)
@@ -183,36 +224,53 @@ def early(image, name):
             if isinstance(m,S.Bus):
                 recent.append((hex(self.pc),self.sp))
                 if self.pc==ORIGIN and m.rawtags[1]==0xec:
+                    # Source fixture only. Exercise the real branches after
+                    # providing a different level header at InitScreen.
+                    if variant:
+                        for address,value in variant.items():
+                            m[address]=value
                     hits.append([m[i] for i in (0x6002,0x730b,0x771,0x757,0x753,0x76e)])
+                if self.pc==suspend_pc and m.rawtags[1]==1:
+                    suspended.append(self.pc)
+                if self.pc==return_pc and m.rawtags[1]==1:
+                    assert m[self.pc]==0x60
+                    returns.append(self.p&1)
+                    if self.p&1:
+                        m.jay_returns.append(dict(AXYP_SP=S.T.regs(self),carry=self.p&1))
+                        m.jay_active=False
+                        m.jay_after=True
                 if self.pc==eligible_pc and m.rawtags[1]==0xec:
                     eligible.append(m[0x730b]&96)
                 if self.pc==0x82d9 and m[0x771]==1 and m[0x73f]==7:
-                    raise Card(m)
+                    cards.append((m.ram[1][0x1fcb],len(m.jay_passes)))
             return super().step()
     try:
         with patch.object(S,'CPU',CPU):
-            S.cold(image,name)
-    except Card as event:
-        m=event.args[0]
-        print(name,hits,m.ram[1][0x1fcb],m.jay_cycles,flush=True)
-        assert eligible==[32 if name=='JAY MCCRAY' else 64]
-        assert hits and m.ram[1][0x1fcb]==1 and not m.jay_passes
-        return dict(name=name,gate=hits,cycles=m.jay_cycles,pending=True)
+            m,observed=S.cold(image,name)
     except Exception as exc:
         print(hits,list(recent),str(exc)[:240],flush=True)
         raise
-    raise AssertionError('Did not reach lives card')
+    if not variant:
+        assert eligible==[32 if name=='JAY MCCRAY' else 64]
+        assert hits and suspended==[suspend_pc] and cards[0]==(1,0)
+        assert returns==[0,1] and (128,2) in cards
+        print(name,cards[:3],m.jay_cycles,flush=True)
+        return dict(name=name,gate=hits,cycles=m.jay_cycles,first=cards[0],last=cards[-1])
+    assert hits and not eligible and not suspended and len(m.jay_passes)==2
+    assert m.jay_returns[0]['carry']==1
+    return dict(name=name,gate=hits,cycles=m.jay_cycles,pending=False)
 
 
 def layout(output):
     raw=Inputs.current();image,info=prototype(raw)
-    q=dict(passed=True,layout_only=True,source_qualified=False,Mesen=False,ROM_files=0,
+    q=dict(passed=True,layout_only=False,source_qualified=False,Mesen=False,ROM_files=0,
         parent_SHA256=H(raw),candidate_SHA256=H(image),source_SHA256=H(Path(__file__).read_bytes()),
         grant_SHA256=info['grant_SHA256'],fit=info['fit'],kernel_labels=info['labels'],frontend_labels=info['frontend_labels'],
         stage6_macro_file=info['stage6_macro_file'],frontend_SHA256=H(info['frontend_source']),
         source_contract='NativeFarCall entry givesA==016A. Identity/C-mapper are near calls and leave016A unchanged; originalA/P is restored before the original scene forwarder. Completion uses full18B because nested original constructor may change016A.',
-        scope='Code fit and exact hook/resource preimages only. No pending UI machine, actual timer/Main resume, FIFO/bottom-band transport or NMI qualification yet.')
+        scope='CPU start through stage with one blocking Task 7 resume. Two skip cases use injected source header flags. No visible PPU transport, per-frame budget or native qualification.')
     q['early']=[early(image,name) for name in ('JAY MCCRAY','STEVE HERMANN')]
+    q['skip']=[early(image,'JAY MCCRAY',{0x76e:1}),early(image,'STEVE HERMANN',{0x757:1})]
     path=output/'receipt.json';outer=json.loads(path.read_bytes());outer['Jay_lives_pending_layout_1215']=q
     path.write_text(json.dumps(outer,separators=(',',':'))+'\n')
     print('JAY_PENDING_LAYOUT',info['fit'],H(image),flush=True)
