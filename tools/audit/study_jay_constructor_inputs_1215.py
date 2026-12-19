@@ -1,0 +1,89 @@
+"""Actual native first-read census for the typed Jay constructor input loan.
+
+No frontend or machine changes. Stack returnwords are observed, never supplied.
+"""
+from pathlib import Path
+from hashlib import sha256
+from collections import Counter
+from unittest.mock import patch
+import argparse,json
+import study_jay_steve_cold_bit_reader_1215 as S
+
+H=lambda b:sha256(b).hexdigest()
+
+
+def current():
+    raw=S.T.ROM.read_bytes()
+    if H(raw)!='9e7b32ae8ad8594a15bb86fd3f0ee286144f39e84356c56bb2c9b4a4871cb068':
+        import compose_jay_output_tail_1215 as Tail
+        raw=Tail.inverse(raw)
+    assert H(raw)=='9e7b32ae8ad8594a15bb86fd3f0ee286144f39e84356c56bb2c9b4a4871cb068'
+    return raw
+
+
+def canonical(m,at):
+    if not isinstance(at,int):return None
+    if 0<=at<0x2000:return at&0x7ff
+    if 0x6000<=at<0x8000 and m.low_bank==0:return at
+    if 0x8000<=at<=0xffff:
+        tag=m.rawtags[(at-0x8000)//8192]
+        if tag==0:return 0x6000+(at&8191)
+    return None
+
+
+class Bus(S.Bus):
+    watching=False
+    def __getitem__(self,at):
+        value=super().__getitem__(at)
+        if self.watching:
+            p=canonical(self,at)
+            if p is not None and not 0x100<=p<0x200:
+                self.input_reads[p]+=1
+                if p not in self.input_written and p not in self.input_first:
+                    self.input_first[p]=dict(address=p,value=value,point=self.input_point)
+        return value
+    def __setitem__(self,at,value):
+        if self.watching:
+            p=canonical(self,at)
+            if p is not None and not 0x100<=p<0x200:
+                self.input_written.add(p);self.input_writes[p]+=1
+        return super().__setitem__(at,value)
+
+
+def run(output):
+    raw=current();rows=[];Base=S.CPU
+    class CPU(Base):
+        def step(self):
+            m=self.memory;point=S.T.point(self)
+            if isinstance(m,Bus):
+                if point==(0xc1,0xa696) and not getattr(m,'input_capture_done',False):
+                    low=m[0x101+self.sp];high=m[0x102+self.sp]
+                    m.input_stop=(((low|high<<8)+1)&65535,(self.sp+2)&255)
+                    m.input_first={};m.input_written=set();m.input_reads=Counter();m.input_writes=Counter()
+                    m.input_entry=dict(point=point,registers=S.T.regs(self),returnword=[low,high],
+                        task=m[0x73f],mode=m[0x771],alt=m[0x730b],source_raw=m[0x6002])
+                    m.watching=True
+                if m.watching and (self.pc,self.sp)==m.input_stop:
+                    m.watching=False;m.input_capture_done=True
+                    rows.append(dict(name='JAY MCCRAY',entry=m.input_entry,return_point=point,
+                        public_return=S.T.regs(self),first_reads=list(m.input_first.values()),
+                        incoming_native_bytes=len(m.input_first),all_native_read_bytes=len(m.input_reads),
+                        all_native_write_bytes=len(m.input_writes)))
+                m.input_point=point
+            return super().step()
+    with patch.object(S,'Bus',Bus),patch.object(S,'CPU',CPU):m,observed=S.cold(raw,'JAY MCCRAY')
+    assert len(rows)==1 and m.input_capture_done,('Actual capture',len(rows),getattr(m,'input_entry',None),getattr(m,'input_stop',None))
+    row=rows[0]
+    q=dict(passed=True,source_only=True,source_qualified=False,Mesen=False,ROM_files=0,
+        parent_SHA256=H(raw),source_SHA256=H(Path(__file__).read_bytes()),rows=rows,cold=observed,
+        fixed_saved_context_bytes=86,job_state_capacity=224,
+        incoming_ZP03_0A_already_context=[r for r in row['first_reads']if 3<=r['address']<=10],
+        scope='Genuine current initialized Jay first65:A696 call, all executed native RAM read-before-write bytes excluding stack/SMC already covered by the context core. This census determines a snapshot obligation; it is not a complete source read-closure proof or a visible frontend qualification.')
+    path=output/'receipt.json';outer=json.loads(path.read_bytes());outer['Jay_constructor_input_census_1215']=q
+    path.write_text(json.dumps(outer,separators=(',',':'))+'\n')
+    print('JAY_INPUT_CENSUS',row['incoming_native_bytes'],[(hex(r['address']),r['value'],r['point'])for r in row['first_reads']],flush=True)
+    return q
+
+
+if __name__=='__main__':
+    p=argparse.ArgumentParser();p.add_argument('--output',required=True,type=Path);run(p.parse_args().output)
