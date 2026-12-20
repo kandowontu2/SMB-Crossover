@@ -3,11 +3,14 @@ from py65.devices.mpu6502 import MPU
 import study_jay_lives_pending_1215 as pending
 
 
+QUOTA = 112
+
+
 def kernel():
     labels = pending.program()[1]
     # Existing NextPage suffix checks eligibility and decrements a dead X.
     call = pending.frc(1, labels['NoYield']-8)
-    text = '''
+    text = f'''
  lda $08
  pha
  lda $09
@@ -21,6 +24,8 @@ def kernel():
  sta $05
  lda #$a0
  sta $06
+ lda #{QUOTA}
+ sta $c038
 Token:
  lda $05
  cmp #$c0
@@ -137,9 +142,10 @@ Write:
  bne Check
  inc $06
 Check:
- lda $05
- and #63
+ dec $c038
  bne OK
+ lda #{QUOTA}
+ sta $c038
 ''' + call + '''
  sec
  rts'''
@@ -169,11 +175,40 @@ def run(stream, code):
     return (cpu.p & 1, bytes(m[0xa000:0xa8c0]), m[3:7]), spans, cpu.processorCycles
 
 
+def check_counts(head):
+    # Exercise both row setup paths and the real counter down to every
+    # terminal byte, including page multiples and the short last row.
+    cpu = MPU()
+    m = cpu.memory
+    m[0xb800:0xbd00] = head
+    for direct in (True, False):
+        for x in range(0,48 if direct else 110,8 if direct else 5):
+            addr = (0xbaed if direct else 0xbb3a)+x
+            length = m[addr] + 256*m[addr+1]
+            cpu.x = x
+            cpu.pc = 0xb87b if direct else 0xbaad
+            stop = 0xb888 if direct else 0xbac2
+            for _ in range(16):
+                if cpu.pc == stop:
+                    break
+                cpu.step()
+            assert cpu.pc == stop and length > 0
+            for left in range(length-1,-1,-1):
+                cpu.pc = 0xbac3
+                while cpu.pc != 0xbac9:
+                    assert 0xbac3 <= cpu.pc < 0xbac9
+                    cpu.step()
+                assert bool(cpu.p & cpu.ZERO) == (left == 0)
+                assert m[5] == left%256 and m[6] == (left+255)//256
+    print('All 28 counters passed')
+
+
 def integrated(code, expected):
     from unittest.mock import patch
     s = pending.Inputs.S
     raw = pending.Inputs.current()
-    image, info = pending.prototype(raw)
+    image, info = pending.prototype(raw, quotas=(225,98))
+    check_counts(info['header'])
     completed = []
     class Bus(s.Bus):
         overlay = False
@@ -194,8 +229,9 @@ def integrated(code, expected):
                 m.overlay = False
             return super().step()
     def timing(spans, slow, pages):
-        assert not slow and len(spans)==337
-        print('inner maximum',max(spans[pages[0]-1:pages[0]+34]),flush=True)
+        inner = spans[pages[0]-1:pages[0]-1+2240//QUOTA]
+        print('inner',len(inner),'maximum',max(inner),'slow',slow,flush=True)
+        assert not slow and len(spans)<322
     with patch.object(s,'CPU',CPU), patch.object(s,'Bus',Bus):
         for name, flag in (('JAY MCCRAY',0x76e),('STEVE HERMANN',0x757)):
             pending.early(image,name,expected=info['decoded'],inner_fixture=timing)
@@ -212,7 +248,7 @@ if __name__ == '__main__':
     assert len(code)<=257
     baseline,_,ticks = run(stream,stream[:257])
     trial,spans,total = run(stream,code)
-    assert baseline[0] and baseline==trial and len(spans)==35
+    assert baseline[0] and baseline==trial and len(spans)==2240//QUOTA
     print(ticks,total,len(spans),max(spans))
     import sys
     if '--integrated' in sys.argv:

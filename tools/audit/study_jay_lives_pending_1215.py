@@ -178,7 +178,49 @@ ScreenGate:
     return core,labels,front,fl,dict(core=len(core),core_spare=248-len(core),resident=len(front),resident_spare=206-len(front))
 
 
-def prototype(raw):
+def fast_counts(head, labels, direct, decoded):
+    """Round high counters up once. Keep all packet descriptors literal."""
+    rows = head[0x2e7:0x317]
+    assert list(rows[::8]) == [0]*6 and list(rows[6::8]) == [0]*5+[191]
+    assert head[0x5c:0x61] == bytes.fromhex('bde7ba8503')
+    assert head[0x87:0x8e] == bytes.fromhex('36baad0720a000')
+    # All six direct destinations are page aligned. BA36 preserves Y.
+    raw = (bytes.fromhex('a0008403') + head[0x61:0x81] + b'\x0a' +
+           head[0x81:0x84] + bytes.fromhex('6900') + head[0x84:0x8c])
+    assert len(raw)==0x8e-0x5c
+    head[0x5c:0x8e]=raw
+    assert head[0xa2:0xa7]==bytes.fromhex('20bfbad0e2')
+    head[0xa2:0xa7]=bytes.fromhex('20c3bad0e4')
+    assert head[0x291:0x29a]==bytes.fromhex('d02bad d0ba c96e f024')
+    head[0x292]=0x2f
+    head[0x299]=0x28
+    assert head[0x2ad:0x2cc]==bytes.fromhex('bd3abb8505bd3bbb85068a1869058d d0ba60a505d002c606c605a505050660')
+    block,_=Mount.assemble('''lda $bb3a,x
+ sta $05
+ cmp #1
+ lda $bb3b,x
+ adc #0
+ sta $06
+ txa
+ clc
+ adc #5
+ sta $bad0
+ rts
+ dec $05
+ bne End
+ dec $06
+End:
+ rts''',0xbaad)
+    head[0x2ad:0x2cc]=block.ljust(31,b'\xea')
+    i=labels['Count']-0xb800
+    assert head[i:i+3]==bytes.fromhex('4cbfba')
+    head[i+1]=0xc3
+    assert head[0xf1]==92 and head[labels['ReloadQuota']-0xb800+1]==191
+    head[0xf1]=decoded
+    head[labels['ReloadQuota']-0xb800+1]=direct
+
+
+def prototype(raw, quotas=None):
     image,info=Mount.prototype(raw);head=bytearray(info['header']);core,labels,front,fl,fit=program()
     head[1032:]=core.ljust(248,b'\xea')
     assert head[0x28e:0x291]==bytes.fromhex('20bfba')
@@ -257,6 +299,8 @@ Advance:
     assert head[0x10b:0x10e]==bytes.fromhex('20ffb9')
     head[0x1ff:0x20c]=bytes.fromhex('8dd3bae607a9018dcfba4c36ba')
     head[0x1db:0x1e1]=bytes((0x4c,labels['Complete']&255,labels['Complete']>>8,0xea,0xea,0xea))
+    if quotas:
+        fast_counts(head,labels,*quotas)
     import compose_jay_steve_byte_group_1215 as P
     provisional=bytes.fromhex('aa102014')+sha256(b'Jay genuine pending prototype1215\0'+bytes(head)+front+info['encoded']).digest()[:12]
     head[0x3a5:0x3b5]=provisional
