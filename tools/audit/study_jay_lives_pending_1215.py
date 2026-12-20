@@ -288,7 +288,7 @@ Advance:
         stage6_macro_file=at,frontend_source=front,grant_SHA256=H(GRANT.read_bytes()))
 
 
-def early(image, name, variant=None, *, expected=None):
+def early(image, name, variant=None, *, expected=None, inner_fixture=None):
     S=Inputs.S
     cards=[]
     from collections import Counter
@@ -372,7 +372,10 @@ def early(image, name, variant=None, *, expected=None):
         spans=[b[2]-a[2] for a,b in zip(cards,cards[1:]) if a[0]==1]
         assert len(pages)==1 and pages[0]>=13
         assert max(spans[pages[0]-13:pages[0]-1])<29780
-        assert [i for i,_ in slow]==[pages[0]-1]
+        if inner_fixture is None:
+            assert [i for i,_ in slow]==[pages[0]-1]
+        else:
+            inner_fixture(spans, slow, pages)
         print(name,len(spans),max(spans),sum(spans),proof['lengths'],flush=True)
         return dict(name=name,gate=hits,cycles=m.jay_cycles,first=cards[0],last=cards[-1],spans=spans,slow=slow,copy_verified=pages,output=proof)
     assert hits and not eligible and not suspended and len(m.jay_passes)==2 and pages==[0]
