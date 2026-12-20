@@ -43,6 +43,11 @@ if visibleLives and hardwareMask&24~=0 and jayJob()==128 and r(0x775)==0 and r(0
  if not qm.ready_hardware_visible_frame then qm.ready_hardware_visible_frame=frame end
 '''
     lua=lua.replace(old,new,1)
+    old='if qm.lives_captured and qm.stage_Main_costs and #qm.stage_Main_costs>=4 then'
+    assert lua.count(old)==1
+    lua=lua.replace(old,'if qm.lives_captured and qm.stage_Main_costs and #qm.stage_Main_costs>=16 and frame>=qm.first_stage_frame+24 then',1)
+    lua=lua.replace('Actual lives screen through first four ordinary stage Main completions; intentional timer hold reported separately',
+                    'Actual early/ready lives through at least24 physical stage frames and16 Main completions; intentional timer hold separate')
     return lua
 
 
@@ -87,7 +92,7 @@ def run(out,component,name):
         component_SHA256=T.H(Path(component.__file__).read_bytes()),
         script_SHA256=result.get('script_SHA256'),receipt=result.get('receipt'),
         image_hashes=[i.get('SHA256') for i in images],
-        scope='Actual menu to early text, ready portrait and first four stage Main completions. Diagnostic only; no delivery.')
+        scope='Actual menu to early text, ready portrait and at least24 physical stage frames/16 Main completions. Diagnostic only; no delivery.')
     (out/'receipt.json').write_text(json.dumps(proof,indent=2)+'\n')
     print(json.dumps(proof['receipt']),flush=True)
     return proof

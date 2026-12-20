@@ -2,7 +2,7 @@
   "private_research": true,
   "installable": false,
   "goal_complete": false,
-  "FIFO_Mesen": false,
+  "FIFO_Mesen": true,
   "compact_control_Mesen": true,
   "installed_ROM_unchanged_SHA256": "a1464b5bae60663f3bf586fcfa0691d82fd3ecd8f875912a82cfcf556789e8f1",
   "proofs": {
@@ -20,7 +20,7 @@
     },
     "jay-kernel-space-1215": {
       "path": "docs/qa/jay-kernel-space-1215.json",
-      "SHA256": "eaa7a96bd8cca3f4b9179af00b66817609ea4a048fd10701c125c51bdf8b9399"
+      "SHA256": "22a5e44bfd42ed59ce89c36a23b11f554ff545e9ff518ada4f4c6c7aff42dcb0"
     },
     "jay-compact-current-1215": {
       "path": "docs/qa/jay-compact-current-1215.json",
@@ -31,8 +31,8 @@
       "SHA256": "a44d0b57c5ec0e3801d0158cb1bb1a16d11b8bf22c6a5f3dffb067537341edc7"
     }
   },
-  "recorder_SHA256": "fdd6ea92b356291aa7a19074f5638d2705a00cb126116c39e3d62a1e12d54e21",
-  "scope": "Six exact8763-byte synthetic FIFO comparisons. Consumer23B, producer167B, mapping32B. Full executable mount/NMI/lifecycle/PPU/native qualification remains open.",
+  "recorder_SHA256": "49bff7674b490dae77f3484bd8a69b82c0ccb707d0fe8c285ab39f7c0b5ca59d",
+  "scope": "Connected private FIFO has actual native controls. Smaller32-byte refills preserve stable exact early text;64-byte refills overrun rendering and distort it. No installation qualification or goal-complete claim.",
   "private_compact_native_control": {
     "candidate_SHA256": "73e4250890cd7a332fc46b514b552e320d60561f6d72863ba2c5c75d9d9bc08b",
     "image_hashes": [
@@ -58,5 +58,340 @@
       }
     },
     "note": "Correct cards/stage, but five loading missed-input frames regress from the initial private scheduler. Not qualified or delivered. This control contains no FIFO or NMI bridge."
+  },
+  "native_controls": {
+    "jay-fifo-native-1215": {
+      "candidate_SHA256": "306f11000a293fcc26a4fa3a061710e6ab796d6967fa1a04f519c4e27995d1b6",
+      "phases": {
+        "before_lives": {
+          "frames": 35,
+          "input_free_frames": 27
+        },
+        "loading_lives": {
+          "frames": 567,
+          "input_free_frames": 1
+        },
+        "stage": {
+          "frames": 23,
+          "input_free_frames": 10
+        },
+        "visible_lives": {
+          "frames": 149,
+          "input_free_frames": 0
+        }
+      },
+      "checks": {
+        "native_controller_passed": true,
+        "no_script_RAM_writes": true,
+        "three_images": true,
+        "early_text": true,
+        "early_timer_held": true,
+        "early_hardware_OAM_hidden": true,
+        "no_visible_PPU_source_reads": true,
+        "final_card_exact": true,
+        "loading_lives_no_missed_inputs": false,
+        "visible_lives_no_missed_inputs": true,
+        "stage_no_missed_inputs": false
+      },
+      "loading_crop_hashes": null,
+      "source": "jay-fifo-native-1215.json",
+      "SHA256": "88667a3f71b2c32448902bf355dbc538f58a698bec7ed76ee440543cd08c2401"
+    },
+    "jay-stage-installed-1215": {
+      "candidate_SHA256": "a1464b5bae60663f3bf586fcfa0691d82fd3ecd8f875912a82cfcf556789e8f1",
+      "phases": {
+        "before_lives": {
+          "frames": 151,
+          "input_free_frames": 143
+        },
+        "loading_lives": {
+          "frames": 3,
+          "input_free_frames": 0
+        },
+        "stage": {
+          "frames": 23,
+          "input_free_frames": 10
+        },
+        "visible_lives": {
+          "frames": 146,
+          "input_free_frames": 0
+        }
+      },
+      "checks": null,
+      "loading_crop_hashes": null,
+      "source": "jay-stage-installed-1215.json",
+      "SHA256": "a7f3e4251f35252b6c302bbfbc035560cf3b18233b849aac6add319e7a509874"
+    },
+    "jay-fifo32-native-1215": {
+      "candidate_SHA256": "b7eb51ef0ed350d505406babe1b4eb785f0c781e59351a2e4fb8e4f4abcbb9ec",
+      "phases": {
+        "before_lives": {
+          "frames": 35,
+          "input_free_frames": 27
+        },
+        "loading_lives": {
+          "frames": 835,
+          "input_free_frames": 0
+        },
+        "stage": {
+          "frames": 23,
+          "input_free_frames": 10
+        },
+        "visible_lives": {
+          "frames": 154,
+          "input_free_frames": 0
+        }
+      },
+      "checks": {
+        "native_controller_passed": true,
+        "no_script_RAM_writes": true,
+        "three_images": true,
+        "early_text": true,
+        "early_timer_held": true,
+        "early_hardware_OAM_hidden": true,
+        "no_visible_PPU_source_reads": true,
+        "final_card_exact": true,
+        "loading_lives_no_missed_inputs": true,
+        "visible_lives_no_missed_inputs": true,
+        "stage_no_missed_inputs": false
+      },
+      "loading_crop_hashes": null,
+      "source": "jay-fifo32-native-1215.json",
+      "SHA256": "59e639b3ffeb8ad90a0c745dbe09b159a5ec39f07eb71b068462c23edbb242b9"
+    },
+    "jay-fifo-visible-1215": {
+      "candidate_SHA256": "b7eb51ef0ed350d505406babe1b4eb785f0c781e59351a2e4fb8e4f4abcbb9ec",
+      "phases": {
+        "before_lives": {
+          "frames": 35,
+          "input_free_frames": 27
+        },
+        "loading_lives": {
+          "frames": 835,
+          "input_free_frames": 0
+        },
+        "stage": {
+          "frames": 23,
+          "input_free_frames": 10
+        },
+        "visible_lives": {
+          "frames": 154,
+          "input_free_frames": 0
+        }
+      },
+      "checks": {
+        "native_controller_passed": true,
+        "no_script_RAM_writes": true,
+        "three_images": true,
+        "early_text": true,
+        "early_timer_held": true,
+        "early_hardware_OAM_hidden": true,
+        "no_visible_PPU_source_reads": true,
+        "final_card_exact": true,
+        "loading_lives_no_missed_inputs": true,
+        "visible_lives_no_missed_inputs": true,
+        "stage_no_missed_inputs": false,
+        "loading_text_pixels_exact": true,
+        "loading_crop_stable": true
+      },
+      "loading_crop_hashes": {
+        "0eee27a2": 749
+      },
+      "source": "jay-fifo-visible-1215.json",
+      "SHA256": "2fc3afc0d0156288b3eec4a6dc3a67026e8434fab9780e7ea7266bbd6c8c4602"
+    },
+    "jay-fifo-budget-native-1215": {
+      "candidate_SHA256": "8f1d0a4a7167ba4ad27520da701ea37b98862beef5da9a2859a6943a81d54e31",
+      "phases": {
+        "before_lives": {
+          "frames": 35,
+          "input_free_frames": 27
+        },
+        "loading_lives": {
+          "frames": 589,
+          "input_free_frames": 0
+        },
+        "stage": {
+          "frames": 23,
+          "input_free_frames": 10
+        },
+        "visible_lives": {
+          "frames": 148,
+          "input_free_frames": 0
+        }
+      },
+      "checks": {
+        "native_controller_passed": true,
+        "no_script_RAM_writes": true,
+        "three_images": true,
+        "early_text": true,
+        "early_timer_held": true,
+        "early_hardware_OAM_hidden": true,
+        "no_visible_PPU_source_reads": true,
+        "final_card_exact": true,
+        "loading_lives_no_missed_inputs": true,
+        "visible_lives_no_missed_inputs": true,
+        "stage_no_missed_inputs": false,
+        "loading_text_pixels_exact": true,
+        "loading_crop_stable": false
+      },
+      "loading_crop_hashes": {
+        "0a9c43ac": 16,
+        "0eee27a2": 233,
+        "22665a91": 18,
+        "23e23e51": 18,
+        "31417044": 18,
+        "60ba8e96": 36,
+        "7abcc4a2": 14,
+        "886e5b97": 2,
+        "a1a8b5c5": 84,
+        "b9e85e19": 18,
+        "c87b8049": 14,
+        "ed7030c9": 14,
+        "fcba5dc4": 18
+      },
+      "source": "jay-fifo-budget-native-1215.json",
+      "SHA256": "a408fae787f938289d46cabcbd7073a4dd4c7160f42e19de8d7b3a13b0103079"
+    },
+    "jay-fifo-quanta-1215": {
+      "candidate_SHA256": "306f11000a293fcc26a4fa3a061710e6ab796d6967fa1a04f519c4e27995d1b6",
+      "phases": {
+        "before_lives": {
+          "frames": 35,
+          "input_free_frames": 27
+        },
+        "loading_lives": {
+          "frames": 567,
+          "input_free_frames": 1
+        },
+        "stage": {
+          "frames": 23,
+          "input_free_frames": 10
+        },
+        "visible_lives": {
+          "frames": 149,
+          "input_free_frames": 0
+        }
+      },
+      "checks": null,
+      "loading_crop_hashes": null,
+      "source": "jay-fifo-quanta-1215.json",
+      "SHA256": "1f288c22f424839feace7f3c8ab79c919996d15585b24c840ee372c4f5628300"
+    }
+  },
+  "native_findings": [
+    "Settled8-frame32-byte control: early image equals final image at every pixel outside hidden16x32 portrait. Portrait area is black;749 observed loading crop frames share one hash.",
+    "Initial black early screenshot was framebuffer latency. Do not infer a persistent black display from that first screenshot.",
+    "64-byte88-output control: zero loading missed inputs, but13 loading crop states; rejected for rendering distortion. One correct screenshot does not qualify stability.",
+    "Extended24-frame stage controls expose10 missed inputs in23 classified stage frames on both installedA146 and privateFIFO. Existing idle lag, not a new FIFO-only regression.",
+    "Pre-card27 missed inputs remain. Actual largest pre-cardMain is704879 inclusive CPU cycles for music; initial loader mount136522. No remaining-lag completion claim.",
+    "V2 NMI bridge adds8 header pixel changes during retained Mini Left transitions; same16-pulse installed control has0. Do not deliver V2. Mode-gated V3 passes all16 native cases with0 changes, as well as49 source full-NMI comparisons. These are component controls, not final delivery qualification."
+  ],
+  "actual_joined_source": {
+    "path": "docs/qa/jay-joined-source-1215.json",
+    "SHA256": "cce1c62482bab19b8d00ebf7d0a6f0593ea2d138e57c6c6320c048efc63e50ae",
+    "rows": [
+      "JAY MCCRAY"
+    ],
+    "note": "Real normal NMI provides all refills. Both complete decoded passes and all three final cache headers match; no physical-frame assertion."
+  },
+  "menu_regression_controls": {
+    "jay-fifo-menu-1215": {
+      "candidate_SHA256": "b7eb51ef0ed350d505406babe1b4eb785f0c781e59351a2e4fb8e4f4abcbb9ec",
+      "checks": {
+        "native_passed": true,
+        "sixteen_phase_pulses": true,
+        "no_flicker_indicators": false,
+        "no_capture_files": true,
+        "installed_unchanged": true
+      },
+      "indicators": {
+        "blank_frames": 0,
+        "header_changed_frames": 8,
+        "visible_CHR_writes": 0,
+        "visible_mask_on": 0,
+        "visible_mask_off": 0,
+        "visible_PPU_writes": 0,
+        "busy_CHR_changes": 0
+      }
+    },
+    "jay-fifo-menu-installed-1215": {
+      "candidate_SHA256": "a1464b5bae60663f3bf586fcfa0691d82fd3ecd8f875912a82cfcf556789e8f1",
+      "checks": {
+        "native_passed": true,
+        "sixteen_phase_pulses": true,
+        "no_flicker_indicators": true,
+        "no_capture_files": true,
+        "installed_unchanged": true
+      },
+      "indicators": {
+        "blank_frames": 0,
+        "header_changed_frames": 0,
+        "visible_CHR_writes": 0,
+        "visible_mask_on": 0,
+        "visible_mask_off": 0,
+        "visible_PPU_writes": 0,
+        "busy_CHR_changes": 0
+      }
+    },
+    "jay-fifo-menu-v3-1215": {
+      "candidate_SHA256": "24b85608f41c3a1239f61f43cd0bb9ad638834486d18324d05ce70f7ebd1699b",
+      "checks": {
+        "native_passed": true,
+        "sixteen_phase_pulses": true,
+        "no_flicker_indicators": true,
+        "no_capture_files": true,
+        "installed_unchanged": true
+      },
+      "indicators": {
+        "blank_frames": 0,
+        "header_changed_frames": 0,
+        "visible_CHR_writes": 0,
+        "visible_mask_on": 0,
+        "visible_mask_off": 0,
+        "visible_PPU_writes": 0,
+        "busy_CHR_changes": 0
+      }
+    }
+  },
+  "BG11_native_control": {
+    "candidate_SHA256": "bfd432a48b60c70624b138a0d28cab0108cad6f7fd70dbd17c21d95050604560",
+    "checks": {
+      "native_controller_passed": true,
+      "no_script_RAM_writes": true,
+      "three_images": true,
+      "early_text": true,
+      "early_timer_held": true,
+      "early_hardware_OAM_hidden": true,
+      "no_visible_PPU_source_reads": true,
+      "final_card_exact": true,
+      "loading_lives_no_missed_inputs": true,
+      "visible_lives_no_missed_inputs": true,
+      "stage_no_missed_inputs": false,
+      "loading_text_pixels_exact": true,
+      "loading_crop_stable": true
+    },
+    "phases": {
+      "before_lives": {
+        "frames": 35,
+        "input_free_frames": 27
+      },
+      "loading_lives": {
+        "frames": 589,
+        "input_free_frames": 0
+      },
+      "stage": {
+        "frames": 23,
+        "input_free_frames": 10
+      },
+      "visible_lives": {
+        "frames": 148,
+        "input_free_frames": 0
+      }
+    },
+    "loading_crop_hashes": {
+      "0eee27a2": 503
+    },
+    "note": "64-byte refill/88-output quanta with V3 gate.503 loading crops stable, zero loading/display misses,589 loading frames. Exact final card. All-domain state/fallback/lifecycle proof and remaining before/stage lag still open."
   }
 }

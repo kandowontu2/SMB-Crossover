@@ -1,0 +1,94 @@
+{
+  "passed": true,
+  "source_only": true,
+  "Mesen": false,
+  "installable": false,
+  "parent_SHA256": "a1464b5bae60663f3bf586fcfa0691d82fd3ecd8f875912a82cfcf556789e8f1",
+  "candidate_SHA256": "b7eb51ef0ed350d505406babe1b4eb785f0c781e59351a2e4fb8e4f4abcbb9ec",
+  "source_SHA256": "b983b18c489d42179892206128d65d677c48a48e1a05cadb824616b9e1af7fdc",
+  "component_SHA256": "001af9a17f42e5d5e20583a78fab24d01fdbfd10e34d7ae044b5cf641d924375",
+  "inverse_exact": true,
+  "logical_service_callback": false,
+  "rows": [
+    {
+      "name": "JAY MCCRAY",
+      "result": {
+        "name": "JAY MCCRAY",
+        "CPU": 16295140,
+        "quanta": 979,
+        "returns": [
+          0,
+          1,
+          1
+        ],
+        "output_SHA256": "966b8a3cb9bded031dd3e87e0efe9fd439a3e666fa381f3d06ae98a27ef0c318",
+        "mount_first_row_visits": 512,
+        "public_return": [
+          {
+            "AXYP_SP": [
+              2,
+              1,
+              255,
+              53,
+              182,
+              47182
+            ],
+            "carry": 1
+          }
+        ],
+        "source": {
+          "name": "JAY MCCRAY",
+          "total_CPU": 16295140,
+          "instructions": 4735847,
+          "passes": [
+            {
+              "compare": 0,
+              "AXYP_SP": [
+                0,
+                0,
+                0,
+                55,
+                182,
+                47374
+              ]
+            },
+            {
+              "compare": 1,
+              "AXYP_SP": [
+                0,
+                0,
+                0,
+                53,
+                182,
+                47374
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "AXYP_SP": [
+                2,
+                1,
+                255,
+                53,
+                182,
+                47182
+              ],
+              "carry": 1
+            }
+          ],
+          "PPU_reads": 42815,
+          "post_cold_private_access": []
+        },
+        "extra_page_independently_readback_verified_before_execution": true
+      },
+      "pump_calls": 835,
+      "nonempty_pump_calls": 548,
+      "normal_NMI_only_service": true,
+      "complete_exact_decoded_payload": true,
+      "three_headers_committed": true,
+      "job_complete": 128
+    }
+  ],
+  "scope": "Actual source normal NMI and Main, no synthetic Pump service. Physical timing/PPU visibility remains separately measured."
+}

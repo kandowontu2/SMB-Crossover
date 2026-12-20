@@ -8,10 +8,14 @@ The installed Downloads and shared tester build remains `A1464B5B`. Private rese
 | Visible startup splash | Delivered. Appears on frame 5; title appears on frame 427 in the measured NTSC cold start. |
 | Remove all loading and exit lag | In progress. Installed roster totals are 1,704 missed-input frames before cards and 40 across the measured first four gameplay updates. These are sums across the roster. |
 
-The private Jay and Steve test displays the correct cards and misses no input frames during loading, display or measured exit. It still has 27/26 missed frames before loading and 304 blank loading frames. It is not ready for delivery.
+The private buffered Jay loader now shows stable lives-screen text while it works, then displays the correct portrait. A settled image matches the finished card at every pixel outside the hidden portrait. Across 749 observed loading frames, the text has one unchanged pixel hash. Loading and card display miss no input frames in this test. This is a real Mesen controller test; it is not delivered.
 
-A later compacted-loader control retains the exact Jay card but adds five missed-input frames during loading. That regression must be addressed before delivery. The initial 35-byte NMI bridge prototype was rejected after an A/C bank-shadow mix-up; its replacement uses the actual A shadow and protects title-data mapping.
+That stable version still spends 835 frames loading, with 27 missed input frames before the card begins. A larger buffer refill reduces the wait, but crosses the graphics deadline and distorts the text. It is rejected. The current work is to improve refill scheduling and restoration so the faster version remains visually stable.
 
-The buffer passes six complete source-stream comparisons and rejects invalid source pages. Existing code can be compacted to fund its NMI bridge. The combined loader still needs executable-space, lifecycle, PPU, timing and Mesen checks before it can keep a valid image visible while loading.
+The newer CHR restore fixes that distortion in the private 64-byte refill test: 589 loading frames, 503 unchanged text samples, no missed input frames during loading/display, and the exact final portrait. This saves 246 frames against the stable smaller-refill control. The revised Mode1-only NMI hook also passes all 16 Mini Mario menu timing cases with no flicker indicators. Neither change is installed yet; source-domain and lifecycle checks continue.
 
-Next: finish and verify the combined loader, address the remaining long constructors and stage-entry spikes, then repeat the roster checks. The goal remains open.
+A longer stage check exposed ongoing idle lag: both installed A146 and the private loader miss 10 input frames in the same 23 classified stage frames. Earlier four-update checks did not reveal this. The installed roster totals above retain their original measurement scope; they do not establish lag-free gameplay.
+
+The pre-card timing profile identifies two pauses: music setup costs 704,879 CPU cycles including interrupts, and the initial actor-loader mount costs 136,522. These are being handled separately from buffer scheduling. The combined source-machine constructor now also runs through the actual NMI refill path without a synthetic producer callback, preserving both complete decoded output passes.
+
+Next: shorten the stable loading path, address the music/mount pauses and remaining constructors, then repeat the affected roster and exit checks. The goal remains open. Downloads and the shared tester file are unchanged.

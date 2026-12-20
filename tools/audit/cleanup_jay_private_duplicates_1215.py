@@ -1,0 +1,39 @@
+"""Remove only byte-identical, retained copies from named private study roots."""
+from pathlib import Path
+from hashlib import sha256
+import json
+
+ROOT=Path(__file__).resolve().parents[2]
+BUILD=(ROOT/'build').resolve()
+H=lambda b:sha256(b).hexdigest()
+NAMES=('jay-fifo-visible-1215','jay-fifo-native-1215','jay-fifo32-native-1215',
+       'jay-fifo-budget-native-1215','jay-stage-installed-1215','jay-fifo-quanta-1215')
+
+
+def main():
+    removed=[];seen={}
+    for name in NAMES:
+        directory=(BUILD/name).resolve();assert directory.is_relative_to(BUILD)
+        for path in sorted(directory.glob('image-*.png')):
+            assert path.resolve().parent==directory and not path.is_symlink()
+            data=path.read_bytes();digest=H(data)
+            if digest in seen:
+                keeper=seen[digest];assert keeper.read_bytes()==data
+                path.unlink()
+                removed.append(dict(path=path.relative_to(ROOT).as_posix(),bytes=len(data),SHA256=digest,
+                    retained=keeper.relative_to(ROOT).as_posix()))
+            else:seen[digest]=path
+        path=directory/'receipt.json';keeper=ROOT/'docs/qa'/(name+'.json')
+        if path.exists()and keeper.exists():
+            data=path.read_bytes();assert keeper.read_bytes()==data
+            path.unlink()
+            removed.append(dict(path=path.relative_to(ROOT).as_posix(),bytes=len(data),SHA256=H(data),
+                retained=keeper.relative_to(ROOT).as_posix()))
+    q=dict(passed=True,scope='Only exact duplicate files in the six named private roots; all unique images and retained QA receipts preserved.',
+        removed=removed,freed_files=len(removed),freed_bytes=sum(q['bytes']for q in removed),
+        source_SHA256=H(Path(__file__).read_bytes()))
+    (ROOT/'docs/qa/jay-private-duplicate-cleanup-1215.json').write_text(json.dumps(q,indent=2)+'\n')
+    print('JAY_DUPLICATES_REMOVED',q['freed_files'],q['freed_bytes'],flush=True)
+
+
+if __name__=='__main__':main()
