@@ -46,6 +46,14 @@ if __name__ == '__main__':
     assert hook != audit.HOOK
     names = sys.argv[1:]
     build = compose
+    if names[0] == '--bowser-respawn':
+        import study_bowser_respawn_1215 as bowser
+        names = names[1:]
+        build = bowser.compose
+    if names[0] == '--split-five':
+        import study_split_five_1215 as five
+        names = names[1:]
+        build = five.compose
     if names[0] == '--cf-short':
         import study_cf_short_gamma_1215 as cf_short
         names = names[1:]

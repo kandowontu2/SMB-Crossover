@@ -48,18 +48,32 @@ def inverse(raw):
         return parent.inverse(raw)
 
 
-def compare(raw, image):
+def compare(raw, image, complete=False):
     import json
     from pathlib import Path
     from check_lives_reset_comparison_1215 import read
+    from check_lives_phase_cost_1215 import PHASES
+    from capture_lives_native_1214 import T
     groups = json.loads(Path('build/global-lag-1214/dispatch.json').read_bytes())['lives_native_foot']
     base, trial = map(reset.Old.C.H, (raw, image))
     names = groups[trial].keys() & groups[base].keys()
     assert names
+    if complete:
+        assert len(names) == 101 and names == set(T.Q.R.PREV.roster(raw))
+    rows, changed = {}, []
     for name in sorted(names):
         a, b = (read(groups[key][name], key) for key in (base, trial))
-        print(name, a['frames'], b['frames'], 'same images', a['images'] == b['images'])
-        assert a['images'] == b['images']
+        if a['images'] != b['images']:
+            changed.append(name)
+        rows[name] = a['frames'], b['frames']
+    print('Paired', len(rows), 'image differences', changed)
+    for i, phase in enumerate(PHASES):
+        diffs = {name: b[i]-a[i] for name, (a, b) in rows.items()}
+        print(phase, 'misses', [sum(pair[index][i] for pair in rows.values()) for index in (0,1)],
+              'improved', sum(v < 0 for v in diffs.values()),
+              'worse', {k:v for k,v in diffs.items() if v > 0})
+    print('Clean', [sum(not any(pair[index]) for pair in rows.values()) for index in (0,1)])
+    assert not changed
 
 
 if __name__ == '__main__':
@@ -75,5 +89,5 @@ if __name__ == '__main__':
         savings.add(grouped - actual)
     assert savings == set(range(557, 1068, 2))
     print(reset.Old.C.H(image), min(savings), max(savings), program().hex())
-    if '--compare' in sys.argv:
-        compare(raw, image)
+    if '--compare' in sys.argv or '--full' in sys.argv:
+        compare(raw, image, '--full' in sys.argv)

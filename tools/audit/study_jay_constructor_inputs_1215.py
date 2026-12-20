@@ -14,6 +14,9 @@ H=lambda b:sha256(b).hexdigest()
 
 def current():
     raw=S.T.ROM.read_bytes()
+    if H(raw)=='f0213d461dd69448b82bf7ca2a981ab3101203772516c2b14916c029cbdabf7a':
+        import study_bowser_respawn_1215 as Bowser
+        raw=Bowser.inverse(raw)
     if H(raw)=='40011eb0cbd9a3106c73bd2dca81461a49eff5d480923f7f988f247a9b253b3d':
         import study_cf_short_gamma_1215 as Short
         raw=Short.inverse(raw)
