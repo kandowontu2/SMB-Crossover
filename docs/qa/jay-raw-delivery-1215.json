@@ -1,0 +1,129 @@
+{
+  "passed": true,
+  "installed": true,
+  "path": "C:\\Users\\kando\\Downloads\\SMB-Crossover-Latest-WIP-MMC5.nes",
+  "parent_SHA256": "0d00f79e9681dcffe1bbcfa2347e202b15326c5f559bff0fe4ab1fcfc6543115",
+  "image_SHA256": "5a5bc5615a8492be7b4dcb1c42ca6eb755abc094fc8118ae9a551594c86e5561",
+  "proof_SHA256": "2e06739ae7d8104a2eeb5cc7db78c99298593b3d30626493564e74a1a2e456e5",
+  "backup_files_created": 0,
+  "patch_or_release_created": false,
+  "public_tester_updated": false,
+  "patch_guard_before": {
+    "passed": true,
+    "ROM": "C:\\Users\\kando\\Downloads\\SMB-Crossover-Latest-WIP-MMC5.nes",
+    "ROM_sha256": "0d00f79e9681dcffe1bbcfa2347e202b15326c5f559bff0fe4ab1fcfc6543115",
+    "matching_patch_files": []
+  },
+  "patch_guard_after": {
+    "passed": true,
+    "ROM": "C:\\Users\\kando\\Downloads\\SMB-Crossover-Latest-WIP-MMC5.nes",
+    "ROM_sha256": "5a5bc5615a8492be7b4dcb1c42ca6eb755abc094fc8118ae9a551594c86e5561",
+    "matching_patch_files": []
+  },
+  "installed_SHA256": "5a5bc5615a8492be7b4dcb1c42ca6eb755abc094fc8118ae9a551594c86e5561",
+  "boot": {
+    "image": "5a5bc5615a8492be7b4dcb1c42ca6eb755abc094fc8118ae9a551594c86e5561",
+    "receipt": {
+      "ROM_SHA256": "5a5bc5615a8492be7b4dcb1c42ca6eb755abc094fc8118ae9a551594c86e5561",
+      "boot": {
+        "first_title_flag": 427,
+        "first_visible": 5,
+        "physical_frames": 427,
+        "points": {
+          "47:508244:A154": {
+            "calls": 1,
+            "first_cycle": 103174,
+            "first_frame": 3,
+            "last_frame": 3
+          },
+          "47:630995:A0D3": {
+            "calls": 1,
+            "first_cycle": 11843963,
+            "first_frame": 397,
+            "last_frame": 397
+          },
+          "49:39168:D900": {
+            "calls": 1,
+            "first_cycle": 144714,
+            "first_frame": 4,
+            "last_frame": 4
+          }
+        },
+        "sampled_regions": {
+          "47:15120": 1,
+          "47:15886": 1,
+          "47:2578": 1,
+          "47:2725": 1,
+          "47:32277": 27,
+          "47:32532": 1,
+          "47:32533": 1,
+          "47:32544": 1,
+          "47:916": 1,
+          "49:1216": 13,
+          "49:1217": 5,
+          "49:1218": 5,
+          "49:1219": 18,
+          "49:1220": 126,
+          "49:1221": 28,
+          "49:1222": 25,
+          "49:1223": 23,
+          "49:1236": 25,
+          "49:1237": 124
+        },
+        "title_cycle": 12713777,
+        "title_ready": 427
+      },
+      "controller_only": true,
+      "output_files": 0,
+      "passed": true,
+      "reason": "Cold title visible",
+      "script_RAM_writes": false
+    }
+  },
+  "actual_Downloads_characters": {
+    "JAY MCCRAY": {
+      "confirm_to_lives_frames": 182,
+      "lives_to_stage_frames": 141,
+      "stage_Main_costs": [
+        13661,
+        14187,
+        30632,
+        19992
+      ],
+      "native_execution": {
+        "ROM_SHA256": "5a5bc5615a8492be7b4dcb1c42ca6eb755abc094fc8118ae9a551594c86e5561",
+        "script_SHA256": "c19e328232e8604df7136f806f87e42be6833f908e95dfcdea0020adec233db0",
+        "emulator_SHA256": "8b92daa209ee5052845e02a663aeb1afd6194eca55d86e6628c51114c61da0a9",
+        "seconds": 2.725,
+        "returncode": 0
+      },
+      "canonical_menu_lives_HUD_and_bottom199_passed": true
+    },
+    "STEVE HERMANN": {
+      "confirm_to_lives_frames": 181,
+      "lives_to_stage_frames": 150,
+      "stage_Main_costs": [
+        13785,
+        23087,
+        19083,
+        31003,
+        18784
+      ],
+      "native_execution": {
+        "ROM_SHA256": "5a5bc5615a8492be7b4dcb1c42ca6eb755abc094fc8118ae9a551594c86e5561",
+        "script_SHA256": "6595cd1e876f5b090e54209f0001dcdd28464fb97c50673c7867b790e585eadf",
+        "emulator_SHA256": "8b92daa209ee5052845e02a663aeb1afd6194eca55d86e6628c51114c61da0a9",
+        "seconds": 2.697,
+        "returncode": 0
+      },
+      "canonical_menu_lives_HUD_and_bottom199_passed": true
+    }
+  },
+  "final_patch_guard": {
+    "passed": true,
+    "ROM": "C:\\Users\\kando\\Downloads\\SMB-Crossover-Latest-WIP-MMC5.nes",
+    "ROM_sha256": "5a5bc5615a8492be7b4dcb1c42ca6eb755abc094fc8118ae9a551594c86e5561",
+    "matching_patch_files": []
+  },
+  "verification_scope": "Fresh actual Downloads boot plus2 source-bound controller starts: canonical menu/lives/HUD names, floor removed/bottom199, at least4 ordinary stage Main completions. No full-stage traversal or zero-lag claim."
+}

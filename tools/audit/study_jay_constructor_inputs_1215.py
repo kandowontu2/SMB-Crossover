@@ -14,6 +14,9 @@ H=lambda b:sha256(b).hexdigest()
 
 def current():
     raw=S.T.ROM.read_bytes()
+    if H(raw)=='5a5bc5615a8492be7b4dcb1c42ca6eb755abc094fc8118ae9a551594c86e5561':
+        import study_jay_raw_pages_1215 as Pages
+        raw=Pages.inverse(raw)
     if H(raw)=='0d00f79e9681dcffe1bbcfa2347e202b15326c5f559bff0fe4ab1fcfc6543115':
         import compose_music_fetch_only_1215 as Fetch
         raw=Fetch.inverse(raw)
