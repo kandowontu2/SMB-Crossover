@@ -10,6 +10,11 @@ qm.preCard=pre
 local previousPre=nil
 emu.addMemoryCallback(guarded(function(a)
  if not lifeArmed or pre.done then return end
+ local row=pre.frames[#pre.frames]
+ if row and row.frame==frame and not row.pad then row.pad=row.cycles end
+end),emu.callbackType.read,0x4016)
+emu.addMemoryCallback(guarded(function(a)
+ if not lifeArmed or pre.done then return end
  local now=emu.getState()['cpu.cycleCount']
  if previousPre then
   local delta=now-previousPre.start
@@ -25,7 +30,7 @@ emu.addMemoryCallback(guarded(function(a)
    for k,v in pairs(row.regions) do ranked[#ranked+1]={k,v} end
    table.sort(ranked,function(l,r)return l[2]>r[2]end)
    row.regions={}
-   for i=1,math.min(5,#ranked) do row.regions[i]=ranked[i] end
+   for i=1,math.min(12,#ranked) do row.regions[i]=ranked[i] end
   end
   return
  end
@@ -82,4 +87,7 @@ if __name__=='__main__':
     if sys.argv[1]=='--late':
         import study_lives_late_map_1215 as Late
         run(sys.argv[2:],Late)
+    elif sys.argv[1]=='--fill':
+        import study_lives_late_fill_1215 as Fill
+        run(sys.argv[2:],Fill)
     else:run(sys.argv[1:])
