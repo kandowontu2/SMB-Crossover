@@ -23,10 +23,13 @@ local function observe(a,v)
 end
 emu.addMemoryCallback(guarded(observe),emu.callbackType.write,0x4ae)
 emu.addMemoryCallback(guarded(observe),emu.callbackType.write,0x774)
+for _,pc in ipairs({0xe410,0xedc4}) do
+ emu.addMemoryCallback(guarded(function(a) observe(a,r(0x774)) end),emu.callbackType.exec,pc)
+end
 '''
 
 
-def run(names, trace=False):
+def run(names, trace=False, component=None):
     t = capture.T
     raw = t.B.ROM.read_bytes()
     rows = t.Q.R.PREV.roster(raw)
@@ -35,7 +38,13 @@ def run(names, trace=False):
     idle = script.read_bytes()
     assert idle.startswith(b'-- Shared Mesen queue idle.') and target.read_bytes() == raw
     try:
-        for image in (raw, phase.compose(raw)):
+        images = (raw, phase.compose(raw))
+        if component:
+            import importlib
+            trial = importlib.import_module(component)
+            images = (trial.compose(raw),)
+            assert trial.inverse(images[0]) == raw
+        for image in images:
             target.write_bytes(image)
             for name in names:
                 lua = capture.controller(image, rows[name], transition=True, settled=True, foot=True)
@@ -60,4 +69,10 @@ def run(names, trace=False):
 
 
 if __name__ == '__main__':
-    run([n for n in sys.argv[1:] if n != '--trace'], '--trace' in sys.argv)
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--trace', action='store_true')
+    parser.add_argument('--component')
+    parser.add_argument('names', nargs='+')
+    args = parser.parse_args()
+    run(args.names, args.trace, args.component)
