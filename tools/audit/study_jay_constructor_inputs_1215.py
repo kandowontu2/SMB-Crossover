@@ -14,6 +14,9 @@ H=lambda b:sha256(b).hexdigest()
 
 def current():
     raw=S.T.ROM.read_bytes()
+    if H(raw)=='9dbd3b4c6968f0922933134790a90776eaded443bb9ccff2a4f1d3666fcd9983':
+        import study_prince_verify_read_1215 as PrinceRead
+        raw=PrinceRead.inverse(raw)
     if H(raw)=='9412b7048459c4cfaeb09302df98e5158126049bc5c9d8506bf920fb8547e5c4':
         import study_cf_overflow_1215 as Cf
         raw=Cf.inverse(raw)
