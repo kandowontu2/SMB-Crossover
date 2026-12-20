@@ -1,0 +1,62 @@
+{
+  "private_research": true,
+  "installable": false,
+  "goal_complete": false,
+  "FIFO_Mesen": false,
+  "compact_control_Mesen": true,
+  "installed_ROM_unchanged_SHA256": "a1464b5bae60663f3bf586fcfa0691d82fd3ecd8f875912a82cfcf556789e8f1",
+  "proofs": {
+    "jay-fifo-transport-1215": {
+      "path": "docs/qa/jay-fifo-transport-1215.json",
+      "SHA256": "52893557edb7286443090292232674204b5223d90b3b27c418b11564a7e460cd"
+    },
+    "jay-nmi-funding-1215": {
+      "path": "docs/qa/jay-nmi-funding-1215.json",
+      "SHA256": "5c5bdf772ad3637a1b70a8a80af86735caef331dbfd6c4406212e88a2af56705"
+    },
+    "jay-font-nonactor-readers-1215": {
+      "path": "docs/qa/jay-font-nonactor-readers-1215.json",
+      "SHA256": "ee8f4c462bcfd201908c7092e9f0fcd7af12df2bf79b0c1202a42b84e6ad1d2e"
+    },
+    "jay-kernel-space-1215": {
+      "path": "docs/qa/jay-kernel-space-1215.json",
+      "SHA256": "eaa7a96bd8cca3f4b9179af00b66817609ea4a048fd10701c125c51bdf8b9399"
+    },
+    "jay-compact-current-1215": {
+      "path": "docs/qa/jay-compact-current-1215.json",
+      "SHA256": "9c09f1f05528bfbadb62eeef9031e7ebb5277a40485881e883ace86c71ad97ae"
+    },
+    "jay-nmi-compact-callers-1215": {
+      "path": "docs/qa/jay-nmi-compact-callers-1215.json",
+      "SHA256": "a44d0b57c5ec0e3801d0158cb1bb1a16d11b8bf22c6a5f3dffb067537341edc7"
+    }
+  },
+  "recorder_SHA256": "fdd6ea92b356291aa7a19074f5638d2705a00cb126116c39e3d62a1e12d54e21",
+  "scope": "Six exact8763-byte synthetic FIFO comparisons. Consumer23B, producer167B, mapping32B. Full executable mount/NMI/lifecycle/PPU/native qualification remains open.",
+  "private_compact_native_control": {
+    "candidate_SHA256": "73e4250890cd7a332fc46b514b552e320d60561f6d72863ba2c5c75d9d9bc08b",
+    "image_hashes": [
+      "5639ac52214da3ad15e1756af6daa3077caf61e9810466183abf7611f72f51bc",
+      "f17299c1f01dca8fc1c218ef1003d544e713d4b143ad6e7540955fc3c5a44348"
+    ],
+    "phases": {
+      "before_lives": {
+        "frames": 35,
+        "input_free_frames": 27
+      },
+      "loading_lives": {
+        "frames": 304,
+        "input_free_frames": 5
+      },
+      "stage": {
+        "frames": 3,
+        "input_free_frames": 0
+      },
+      "visible_lives": {
+        "frames": 160,
+        "input_free_frames": 0
+      }
+    },
+    "note": "Correct cards/stage, but five loading missed-input frames regress from the initial private scheduler. Not qualified or delivered. This control contains no FIFO or NMI bridge."
+  }
+}

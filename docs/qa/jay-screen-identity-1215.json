@@ -1,0 +1,41 @@
+{
+  "passed": true,
+  "source_only": true,
+  "installable": false,
+  "Mesen": false,
+  "source_SHA256": "893b981a3ac4e2fbffa6169f12969115ac8aabe8c5495e48c22d488c530fcd4f",
+  "frontend_SHA256": "11eee8c7457211897189e286b6bee0bfd26f05917f26c4353cc4bf8534b1df15",
+  "frontend_bytes": 205,
+  "labels": {
+    "SceneGate": 44850,
+    "Eligible": 44887,
+    "AfterScene": 44903,
+    "ReadState": 44914,
+    "Completed": 44930,
+    "SkipCard": 44953,
+    "ForeignScene": 44957,
+    "OriginalScene": 44958,
+    "ScreenIdentity": 44973,
+    "Identity": 44980,
+    "CheckMode": 44998,
+    "No": 45006,
+    "ScreenGate": 45008,
+    "Standard": 45038
+  },
+  "cases": 524288,
+  "admitted": 520,
+  "max_leaf_cycles": 51,
+  "valid_return_A": 1,
+  "fit": {
+    "core": 248,
+    "core_spare": 0,
+    "resident": 205,
+    "resident_spare": 1
+  },
+  "scope": "Pure real-JSR leaf validation only. No ROM composed. ScreenGate continuations, ISR and native caller qualification remain required.",
+  "paired_ScreenGate": {
+    "cases": 8192,
+    "exact_public_AXYP_SP_ZP_SMC_C_mapping_live_stack": true,
+    "scope": "Real JSR to frontend, exact retained native C mapper, stop before existing tail FarCall. Flat source field fixture; complete constructors and actual ISR/native NMI remain separate."
+  }
+}
