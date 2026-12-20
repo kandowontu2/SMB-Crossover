@@ -7,6 +7,7 @@ BASE = '49e805a69f02c5af58a3761c1a3dd593f1f5d5ca2b641cb3dd9b6dd2a02e6094'
 INSTALLED = '44cf561dedf14e71121292fc2c53a5fdf3331d8f90e8c84d43c1c7579dfcf7b1'
 TEST = 'c9e80eeef72f45c0e7badc81fdabba5de91c42626faf68eea431c5d23f04ec93'
 YIELD = 'efd48fb580f295d675f6bda557dca93978be31d385a7d392b77d0e21830c0993'
+MUSIC = '51da340f8e41b31d8a6ce2c96ae2099848a8016c3a03bcdf9760b234cb57437e'
 PHASES = ('before_lives', 'loading_lives', 'visible_lives', 'stage')
 
 
@@ -35,6 +36,11 @@ def report(data, digest, cards_only):
     print('Tested', len(run), 'changed lives screenshots', changed)
     print('Historical controls', len(historical), 'installed controls', len(run)-len(historical))
     print('No missed reads across observed phases', sum(not any(row) for row in missed.values()))
+    if digest == MUSIC:
+        def total(entry):
+            return sum(p['input_free_frames'] for p in entry['receipt']['qm']['controller_frame_phases'].values())
+        delta = {name: sum(row)-total(group[YIELD][name]) for name,row in missed.items()}
+        print('Improved', sum(v<0 for v in delta.values()), 'worse', [n for n,v in delta.items() if v>0])
     for phase, counts in zip(PHASES, zip(*missed.values())):
         print(phase, 'affected', sum(bool(c) for c in counts), 'largest',
               sorted(((c, n) for c, n in zip(counts, missed) if c), reverse=True)[:8])
@@ -56,8 +62,10 @@ def report(data, digest, cards_only):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
-    parser.add_argument('--palette-yield', action='store_true')
+    version = parser.add_mutually_exclusive_group()
+    version.add_argument('--palette-yield', action='store_true')
+    version.add_argument('--early-music', action='store_true')
     parser.add_argument('--cards-only', action='store_true')
     args = parser.parse_args()
     report(json.loads(Path('build/global-lag-1214/dispatch.json').read_bytes()),
-           YIELD if args.palette_yield else TEST, args.cards_only)
+           MUSIC if args.early_music else YIELD if args.palette_yield else TEST, args.cards_only)
