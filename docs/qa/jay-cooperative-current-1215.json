@@ -1,0 +1,93 @@
+{
+  "source_only": true,
+  "native_qualified": false,
+  "installable": false,
+  "installed_parent_SHA256": "a1464b5bae60663f3bf586fcfa0691d82fd3ecd8f875912a82cfcf556789e8f1",
+  "private_rebased_ROM_SHA256": "0d9b1afd8f1aa622f4e3249e8564fe8b321403a57326abcfdce9c591db21a8ab",
+  "kernel_bytes": 256,
+  "kernel_SHA256": "37f8bc26a53a386f0c574e7a28aef7a06c65fdca67663fc074616a425899d5e1",
+  "cases": [
+    {
+      "name": "JAY MCCRAY",
+      "baseline_max_cycles": 304937,
+      "sliced_max_cycles": 28165,
+      "sliced_quanta": 300,
+      "before_quanta": 280,
+      "output": {
+        "lengths": [
+          10855,
+          10855
+        ],
+        "SHA256": "966b8a3cb9bded031dd3e87e0efe9fd439a3e666fa381f3d06ae98a27ef0c318",
+        "matched_source": true
+      },
+      "first_transport_access": {
+        "364": [
+          "write",
+          254,
+          33630
+        ],
+        "365": [
+          "write",
+          254,
+          33635
+        ],
+        "354": [
+          "write",
+          0,
+          346
+        ]
+      },
+      "original_font_return_registers_stack_zero_page_and_scratch": true,
+      "font_SHA256": "81902bfd3f641209e2c47749fbd14377203112545a3f945f9b9b1ba6c70db092"
+    },
+    {
+      "name": "STEVE HERMANN",
+      "baseline_max_cycles": 304963,
+      "sliced_max_cycles": 28191,
+      "sliced_quanta": 300,
+      "before_quanta": 280,
+      "output": {
+        "lengths": [
+          10855,
+          10855
+        ],
+        "SHA256": "966b8a3cb9bded031dd3e87e0efe9fd439a3e666fa381f3d06ae98a27ef0c318",
+        "matched_source": true
+      },
+      "first_transport_access": {
+        "364": [
+          "write",
+          254,
+          33630
+        ],
+        "365": [
+          "write",
+          254,
+          33635
+        ],
+        "354": [
+          "write",
+          0,
+          346
+        ]
+      },
+      "original_font_return_registers_stack_zero_page_and_scratch": true,
+      "font_SHA256": "81902bfd3f641209e2c47749fbd14377203112545a3f945f9b9b1ba6c70db092"
+    }
+  ],
+  "missing": [
+    "PPU transport during visible rendering",
+    "Real NMI/rendering budget and raster gating",
+    "Source-qualified executable font integration",
+    "Native controller/timer and portrait/name checks"
+  ],
+  "scope": "In-memory overlay only. Source-model quanta fit29780 cycles with current busy blanked NMI. This does not prove real-frame timing or visible loading.",
+  "sources": {
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/study_jay_inner_preserve_1215.py": "5edcc26f352f0c78e7b64b195f6a9d6069f0728c5294bdfe06f2541d208912dc",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/study_jay_inner_slice_1215.py": "fc8f5ef755034f9b799fb6bd7a8912476d55900eab7206319da6cfa767148f96",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/study_jay_pending_current_1215.py": "e620ae14a0e80d62326a067169c7d5e087b463a35612e8cc8d074a9310f1f355",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/study_jay_lives_pending_1215.py": "4869e5ddd2ddf23680f40d588b39b7b27df7755ad7a18ef0b20157312816cc92",
+    "C:/Users/kando/Documents/ChatGPT/SMB Crossover/tools/audit/study_jay_lives_coroutine_1215.py": "141b3d710be7c4e06738aabe1e368614105cceaefc94b508c8fe0adb4cc69362"
+  }
+}
