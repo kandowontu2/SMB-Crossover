@@ -27,6 +27,14 @@ emu.addMemoryCallback(guarded(function(a)
   table.insert(m.cache,{frame-m.card,state});m.lastCache=state
  end
 end),emu.callbackType.exec,0xdf3c)
+emu.addMemoryCallback(guarded(function(a)
+ local m=qm.maps
+ if not m or not m.card or (m.entry and frame>m.entry+12) then return end
+ local p=emu.convertAddress(a)
+ if not p or p.memType~=emu.memType.nesWorkRam or p.address//8192~=6 then return end
+ m.missing=m.missing or {}
+ if #m.missing<40 then table.insert(m.missing,{frame-m.card,r(0xde51)}) end
+end),emu.callbackType.exec,0xd644)
 emu.addMemoryCallback(guarded(function() polled=true end),emu.callbackType.read,0x4016)
 local controllerRead=false''').replace(frame,frame+'''
  local cm=qm.maps
@@ -78,16 +86,22 @@ if __name__ == '__main__':
         import study_gimmick_refill_1215 as component
     if '--combined' in sys.argv:
         import study_music_refill_fetch_1215 as component
+    if '--standalone' in sys.argv:
+        import compose_gimmick_refill_only_1215 as component
+    if '--scheduled' in sys.argv:
+        from compose_gimmick_refill_only_1215 import Scheduled as component
     with (patch.object(audit,'extended',route),
           patch.dict(sys.modules,study_lives_mirror_palette_1215=component),
           patch.object(sys,'argv',[__file__,choice,'MR GIMMICK'])):
         runpy.run_module('study_lives_phase_cost_1215',run_name='__main__')
-    if '--refill' in sys.argv or '--combined' in sys.argv:
+    if any(flag in sys.argv for flag in ('--refill','--combined','--standalone','--scheduled')):
         import json
         from pathlib import Path
         data = json.loads(Path('build/global-lag-1214/dispatch.json').read_bytes())
         digest = audit.T.H(component.compose(audit.T.B.ROM.read_bytes()))
         runs = data['lives_init_repeat'][digest]['MR GIMMICK']['maps']
+        print(digest, [m.get('missing') for m in runs])
+        assert [m['lives'] for m in runs]==[2,1,0] and runs[-1]['play']==120
         for m in runs:
             assert m['early']==0 and m['written']==[416]*5
             assert m['cardWindow']['frames']>=140 and m['cardWindow']['misses']==0
