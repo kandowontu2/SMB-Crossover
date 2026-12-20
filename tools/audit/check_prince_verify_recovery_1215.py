@@ -31,16 +31,18 @@ class MountBus(old.mount.Bus):
         return value
 
 
-def run(name):
+def run(name, build=build, namespace='prince_verify_read_1215',
+        expected_parent='9412b7048459c4cfaeb09302df98e5158126049bc5c9d8506bf920fb8547e5c4'):
     raw = build.I.T.ROM.read_bytes()
     parent = build.H(raw)
-    assert parent == '9412b7048459c4cfaeb09302df98e5158126049bc5c9d8506bf920fb8547e5c4'
+    assert parent == expected_parent
     data = json.loads(old.gate.OUT.read_bytes())
-    q = data['prince_verify_read_1215']
+    q = data[namespace]
     assert q['parent'] == parent and q['image'] == build.H(build.compose(raw))
     assert q['source'] == build.H(Path(build.__file__).read_bytes())
     fixture = dict(lifetime=old.lifetime, mount=old.mount, faults=old.faults)[name]
-    trial = SimpleNamespace(Build=build.parent.codec.Build, P=build.P, H=build.H,
+    codec = build.parent.codec if hasattr(build.parent, 'codec') else build.parent.parent.codec
+    trial = SimpleNamespace(Build=codec.Build, P=build.P, H=build.H,
         compose=build.compose, inspect=build.inspect, __file__=build.__file__)
     with (patch.object(fixture, 'Change', trial), patch.object(trial.Build.C, 'INSTALLED', parent),
           patch.object(build.I.Base, 'Transport', build.I.Transport),
@@ -61,7 +63,7 @@ def run(name):
             result = fixture.run(old.Receipt())
     assert result['passed'] and result['candidate_SHA256'] == q['image']
     latest = json.loads(old.gate.OUT.read_bytes())
-    latest['prince_verify_read_1215'][name] = result
+    latest[namespace][name] = result
     old.gate.OUT.write_text(json.dumps(latest))
 
 

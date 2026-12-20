@@ -9,11 +9,12 @@ I = build.I
 OUT = Path('build/global-lag-1214/dispatch.json')
 
 
-def run():
+def run(build=build, namespace='prince_verify_read_1215', extra_scope=False,
+        expected_parent='9412b7048459c4cfaeb09302df98e5158126049bc5c9d8506bf920fb8547e5c4', frames_saved=6):
     raw = I.T.ROM.read_bytes()
     image = build.compose(raw)
     assert build.inverse(image) == raw
-    assert build.H(raw) == '9412b7048459c4cfaeb09302df98e5158126049bc5c9d8506bf920fb8547e5c4'
+    assert build.H(raw) == expected_parent
     old, new = map(build.inspect, (raw, image))
     assert old['chunks'] == new['chunks'] and old['packed'] == new['packed']
     counts, checked = {}, {}
@@ -21,7 +22,10 @@ def run():
     class CPU(I.Base.CPU):
         def step(self):
             m = self.memory
-            if m.rawtags[2] == 2 and 0xc16b <= self.pc < 0xc215 and I.Cold.monitor and len(I.Cold.monitor.completed) < 4:
+            mon = I.Cold.monitor
+            in_decoder = (extra_scope and mon and len(mon.completed) < 3 and
+                          (0xc000 <= self.pc < 0xc0e6 or 0xc26a <= self.pc < 0xc2ba))
+            if m.rawtags[2] == 2 and (0xc16b <= self.pc < 0xc215 or in_decoder) and mon and len(mon.completed) < 4:
                 row, op = m.ram[2][0x215], m.ram[2][0x17a]
                 if self.pc == 0xc177:
                     assert op in (0x91, 0xc9)
@@ -53,16 +57,17 @@ def run():
         q = row['receipt']['qm']
         pairs.append(dict(state=state, delay=q['confirm_to_lives_frames'], exit=q['lives_to_stage_frames']))
     assert pairs[0]['state']['images'] == pairs[1]['state']['images']
-    assert pairs[0]['delay']-pairs[1]['delay'] == 6 and pairs[0]['exit'] == pairs[1]['exit']
-    assert pairs[0]['state']['frames'][0]-pairs[1]['state']['frames'][0] == 6
+    assert pairs[0]['delay']-pairs[1]['delay'] == frames_saved and pairs[0]['exit'] == pairs[1]['exit']
+    assert pairs[0]['state']['frames'][0]-pairs[1]['state']['frames'][0] == frames_saved
     assert pairs[0]['state']['frames'][1:] == pairs[1]['state']['frames'][1:]
     result = dict(parent=build.H(raw), image=build.H(image), bytes_each_pass=sizes,
         cuts=len(checked), minimum_sp=min(checked.values()), native=pairs,
         legacy_accounting_delta=x['total_source_CPU_cycles']-y['total_source_CPU_cycles'],
         note='Legacy accounting assumes old internal entry labels. Native frames are measured separately.',
         source=build.H(Path(build.__file__).read_bytes()), test=build.H(Path(__file__).read_bytes()))
-    data['prince_verify_read_1215'] = result
-    OUT.write_text(json.dumps(data))
+    latest = json.loads(OUT.read_bytes())
+    latest[namespace] = result
+    OUT.write_text(json.dumps(latest))
     print(result, flush=True)
 
 

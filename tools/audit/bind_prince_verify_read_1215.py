@@ -15,21 +15,24 @@ OUT = gate.OUT.parent
 PROOF = 'prince-verify-read-qualification-1215.json'
 
 
-def qualify():
+def qualify(build=build, namespace='prince_verify_read_1215', proof_name=PROOF,
+            expected_parent='9412b7048459c4cfaeb09302df98e5158126049bc5c9d8506bf920fb8547e5c4',
+            expected_child='9dbd3b4c6968f0922933134790a90776eaded443bb9ccff2a4f1d3666fcd9983',
+            cuts=226, saved=6, extra_sources=()):
     raw = install.T.B.ROM.read_bytes()
     image = build.compose(raw)
     parent, child = map(install.H, (raw, image))
-    assert parent == '9412b7048459c4cfaeb09302df98e5158126049bc5c9d8506bf920fb8547e5c4'
-    assert child == '9dbd3b4c6968f0922933134790a90776eaded443bb9ccff2a4f1d3666fcd9983'
+    assert parent == expected_parent and child == expected_child
     assert build.inverse(image) == raw
     with patch.object(previous, 'build', build):
         auth = previous.validate(raw, image)
     data = json.loads(gate.OUT.read_bytes())
-    q = data['prince_verify_read_1215']
+    q = data[namespace]
     assert q['parent'] == parent and q['image'] == child
     assert q['source'] == install.H(Path(build.__file__).read_bytes())
     assert q['test'] == install.H(Path(gate.__file__).read_bytes())
-    assert q['cuts'] == 226 and q['minimum_sp'] >= 170
+    assert q['cuts'] == cuts and q['minimum_sp'] >= 170
+    assert q['native'][0]['delay']-q['native'][1]['delay'] == saved
     assert q['bytes_each_pass'] == [6417, 5620, 1268, 2629, 254]
     for name in ('lifetime', 'mount', 'faults'):
         r = q[name]
@@ -56,19 +59,20 @@ def qualify():
     r = data['lives_init_repeat'][child]['PRINCE PERSIA']
     assert [m['lives'] for m in r['maps']] == [2, 1, 0] and r['maps'][-1]['play'] == 120
     assert all(m.get('dead', 0) > 0 for m in r['maps'][:2])
-    modules = (install, install.Lives, build, build.parent, build.parent.codec,
-               build.parent.codec.Build, build.I, gate, gate.native, recovery, repeat,
+    codec = build.parent.codec if hasattr(build.parent, 'codec') else build.parent.parent.codec
+    modules = (install, install.Lives, build, build.parent, codec,
+               codec.Build, build.I, gate, gate.native, recovery, repeat,
                recovery.old, recovery.old.lifetime, recovery.old.mount, recovery.old.faults,
                previous, previous.validator, maps)
     paths = [Path(__file__), install.ROOT/'docs/qa/allocations/prince-byte-codec-1215.json',
-             *(Path(m.__file__) for m in modules)]
+             *(Path(m.__file__) for m in modules), *map(Path, extra_sources)]
     proof = dict(qualified=True, installed=False, parent_SHA256=parent, image_SHA256=child,
         sources=[dict(path=p.resolve().relative_to(install.ROOT).as_posix(),
                       SHA256=install.H(p.read_bytes())) for p in paths],
         private_native_controls=controls, checks=q, validator=auth,
         repeat_lives=dict(script=r['script'], cards=[m['card'] for m in r['maps']]),
-        scope='Six fewer native pre-card frames for Prince. 226 reached interrupt boundaries, 2560 validator cases, exact actor/source lifetime and 254-byte remount, six mount failures/retries, six general failure/retry pairs, warm and foreign-owner checks, three controller lives and two other character controls. Remaining loading and gameplay lag is open.')
-    (OUT/PROOF).write_text(json.dumps(proof, indent=2)+'\n')
+        scope=f'{saved} fewer native pre-card frames for Prince. {cuts} reached interrupt boundaries, 2560 validator cases, exact actor/source lifetime and 254-byte remount, six mount failures/retries, six general failure/retry pairs, warm and foreign-owner checks, three controller lives and two other character controls. Remaining loading and gameplay lag is open.')
+    (OUT/proof_name).write_text(json.dumps(proof, indent=2)+'\n')
     print('Qualified', child, flush=True)
 
 
