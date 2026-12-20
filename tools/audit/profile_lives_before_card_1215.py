@@ -40,23 +40,30 @@ emu.addMemoryCallback(guarded(function(a)
 end),emu.callbackType.exec,0,0xffff)
 '''
 
-def run(names):
+def run(names,component=None):
     raw=T.B.ROM.read_bytes()
+    original=raw
     sha=T.H(raw)
     script=T.B.SHARED/'controller.lua'
     idle=script.read_bytes()
     assert idle.startswith(b'-- Shared Mesen queue idle.') and (T.B.SHARED/'candidate.nes').read_bytes()==raw
+    target=T.B.SHARED/'candidate.nes' if component else T.B.ROM
+    if component:
+        raw=component.compose(original)
+        assert component.inverse(raw)==original
+        sha=T.H(raw)
     path=Path('build/global-lag-1214/dispatch.json')
     data=json.loads(path.read_bytes())
     group=data.setdefault('before_card_costs_1215',{}).setdefault(sha,{})
     try:
+        if component:target.write_bytes(raw)
         for name in names:
             lua=Base.Lives.controller(raw,T.Q.R.PREV.roster(raw)[name],transition=True,settled=True,foot=True)
             shot="print('SMB_NATIVE_IMAGE '..base64(emu.takeScreenshot()))"
             mark='local task=coroutine.create(function()'
             assert lua.count(shot)==2 and lua.count(mark)==1
             script.write_text(lua.replace(shot,'-- no images').replace(mark,HOOK+mark),encoding='utf8')
-            obs=T.B.Native.run(script,T.B.ROM,T.B.SHARED/'capture',sha,180)
+            obs=T.B.Native.run(script,target,T.B.SHARED/'capture',sha,180)
             assert obs['passed'] and not obs['images'],obs['receipt'].get('reason')
             q=obs['receipt']['qm']
             pre=q['preCard']
@@ -69,5 +76,10 @@ def run(names):
             print(name,pre['input_free'],pre['covered'],flush=True)
     finally:
         script.write_bytes(idle)
+        if component:target.write_bytes(original)
 
-if __name__=='__main__':run(sys.argv[1:])
+if __name__=='__main__':
+    if sys.argv[1]=='--late':
+        import study_lives_late_map_1215 as Late
+        run(sys.argv[2:],Late)
+    else:run(sys.argv[1:])
