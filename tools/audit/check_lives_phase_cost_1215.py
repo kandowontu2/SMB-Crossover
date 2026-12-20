@@ -1,21 +1,23 @@
 """Compare native card captures to the complete historical roster and flag lag."""
 import json
+import argparse
 from pathlib import Path
 
 BASE = '49e805a69f02c5af58a3761c1a3dd593f1f5d5ca2b641cb3dd9b6dd2a02e6094'
 INSTALLED = '44cf561dedf14e71121292fc2c53a5fdf3331d8f90e8c84d43c1c7579dfcf7b1'
 TEST = 'c9e80eeef72f45c0e7badc81fdabba5de91c42626faf68eea431c5d23f04ec93'
+YIELD = 'efd48fb580f295d675f6bda557dca93978be31d385a7d392b77d0e21830c0993'
 PHASES = ('before_lives', 'loading_lives', 'visible_lives', 'stage')
 
 
-def report(data):
+def report(data, digest, cards_only):
     group = data['lives_native_foot']
-    reference, run = group[BASE], group[TEST]
+    reference, run = group[BASE], group[digest]
     assert len(reference) == 101 and run.keys() <= reference.keys()
     changed, missed, historical = [], {}, []
     for name, entry in run.items():
         receipt = entry['receipt']
-        assert receipt['passed'] and receipt['native_execution']['ROM_SHA256'] == TEST, name
+        assert receipt['passed'] and receipt['native_execution']['ROM_SHA256'] == digest, name
         state = receipt['qm']
         assert state['name_matches_canonical_menu'] and state['stage_display_contract']['passed'], name
         assert len(entry['images']) == len(reference[name]['images']) == 2, name
@@ -36,16 +38,26 @@ def report(data):
     for phase, counts in zip(PHASES, zip(*missed.values())):
         print(phase, 'affected', sum(bool(c) for c in counts), 'largest',
               sorted(((c, n) for c, n in zip(counts, missed) if c), reverse=True)[:8])
-    for name, entry in data['lives_init_repeat'][TEST].items():
+    assert reference.keys() == run.keys(), 'Roster incomplete'
+    assert not changed, 'Review different lives screenshots'
+    if cards_only:
+        print('Card comparison only. Repeat and lag gates excluded.')
+        return
+    repeats = data['lives_init_repeat'].get(digest, {})
+    for name, entry in repeats.items():
         maps = entry['maps']
         assert [m['lives'] for m in maps] == [2, 1, 0] and maps[-1]['play'] == 120, name
         assert all(m['early'] == 0 and m['indexedStoreReads'] == 1481
                    and m['written'] == [416]*5 for m in maps), name
-    print('Repeat map checks', len(data['lives_init_repeat'][TEST]))
-    assert reference.keys() == run.keys(), 'Roster incomplete'
-    assert not changed, 'Review different lives screenshots'
+    print('Repeat map checks', len(repeats))
+    assert repeats.keys() == run.keys(), 'Repeat coverage incomplete'
     assert not any(map(any, missed.values())), 'Missed controller reads remain'
 
 
 if __name__ == '__main__':
-    report(json.loads(Path('build/global-lag-1214/dispatch.json').read_bytes()))
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--palette-yield', action='store_true')
+    parser.add_argument('--cards-only', action='store_true')
+    args = parser.parse_args()
+    report(json.loads(Path('build/global-lag-1214/dispatch.json').read_bytes()),
+           YIELD if args.palette_yield else TEST, args.cards_only)
