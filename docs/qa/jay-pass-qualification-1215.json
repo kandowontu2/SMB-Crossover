@@ -1,0 +1,374 @@
+{
+  "qualified": true,
+  "installed": false,
+  "parent_SHA256": "e36fdb22edb9fa7f343ddb0187ba51157aaf825f1b4aeaca55007511c4e46048",
+  "image_SHA256": "898c107ea16b55cf2a4d8e54949ac2df09847f4a90ec4f74808765e515840e57",
+  "sources": [
+    {
+      "path": "tools/audit/bind_jay_pass_1215.py",
+      "SHA256": "aff7633f635f51aa940e57c8e26b72c84afd22158d06fff13e3f54909c0227fa"
+    },
+    {
+      "path": "tools/playthroughs/jay_scroll_stdout_1111.lua",
+      "SHA256": "3491acebcc4d9491063857456cd45a73e9c4f129a0abb4725edd59bd4c66d921"
+    },
+    {
+      "path": "tools/audit/install_verified_nightly_v1.py",
+      "SHA256": "8fbac12e1836da7fc9e82d2fd9b1d424917f74fd3aa92e8ec1239e39501f449c"
+    },
+    {
+      "path": "tools/audit/capture_lives_native_1214.py",
+      "SHA256": "1d70add1355c1a918aa28f4de8862b717710f2eed21405f4e215ec3c189fbd61"
+    },
+    {
+      "path": "tools/audit/study_jay_pass_1215.py",
+      "SHA256": "15c26cd87833dbe125708de55d334258fcc070f672112294e2fd051dde60ea18"
+    },
+    {
+      "path": "tools/audit/study_jay_raw_pages_1215.py",
+      "SHA256": "f6954d4887de43894f5495c90848d20f1d343a971c54011d89c3ceb8febc8a3d"
+    },
+    {
+      "path": "tools/audit/qualify_jay_output_tail_1215.py",
+      "SHA256": "04e83fecfec36e91c87be8136af21885d71a14efb8137246e3f70301ce7e528d"
+    },
+    {
+      "path": "tools/audit/check_jay_pass_interrupts_1215.py",
+      "SHA256": "41376123c3a9a2b628f22247f090fd4d6f758a851b57246a7dfd404486cd0d26"
+    },
+    {
+      "path": "tools/audit/check_jay_pass_faults_1215.py",
+      "SHA256": "381ebfe95dc124d6c69936b9f56af97607b3af77ce748df3d8e2030484507a8f"
+    },
+    {
+      "path": "tools/audit/check_jay_countdown_faults_1215.py",
+      "SHA256": "b28b5ec906ede5ccc07e59ad5078ff896719439af2b90d8cc9eb7e4bdac6d05a"
+    },
+    {
+      "path": "tools/audit/qualify_jay_output_tail_faults_1215.py",
+      "SHA256": "145179690b3f5309602c9dcd2fcd4f80da1faf896e1d4dab79ae7fba4312c928"
+    },
+    {
+      "path": "tools/audit/check_jay_pass_native_1215.py",
+      "SHA256": "e42762e209b1b7d69537c7912d2cf7861e698a0bfe51bd7eea306b6ac6e5b9a0"
+    },
+    {
+      "path": "tools/audit/check_lives_reset_comparison_1215.py",
+      "SHA256": "0ce6ecaf9677a5d0bf5b67b29889812d59340a1abfb44e162b955c730d7e92c3"
+    },
+    {
+      "path": "tools/audit/check_jay_raw_repeat_1215.py",
+      "SHA256": "0db4b0554fc6d9fd314265744dd725b1514dfcee35d96534fbb62b670d7be51c"
+    }
+  ],
+  "private_native_controls": {
+    "JAY MCCRAY": {
+      "candidate": {
+        "native_execution": {
+          "ROM_SHA256": "898c107ea16b55cf2a4d8e54949ac2df09847f4a90ec4f74808765e515840e57",
+          "script_SHA256": "d2258254ed3cd1183b4cfe980dba9f8b9a2f59bfdc42263f560d0188f0d2f91d",
+          "emulator_SHA256": "8b92daa209ee5052845e02a663aeb1afd6194eca55d86e6628c51114c61da0a9",
+          "seconds": 3.006,
+          "returncode": 0
+        },
+        "canonical_menu_lives_HUD_and_bottom199_passed": true,
+        "confirm_to_lives_frames": 161,
+        "lives_to_stage_frames": 139,
+        "stage_Main_costs": [
+          13781,
+          14187,
+          30520,
+          19695
+        ]
+      }
+    },
+    "STEVE HERMANN": {
+      "candidate": {
+        "native_execution": {
+          "ROM_SHA256": "898c107ea16b55cf2a4d8e54949ac2df09847f4a90ec4f74808765e515840e57",
+          "script_SHA256": "5b218f64d16668a6c130af832721264ea818b01f8e42cdbd7145f99c749366f0",
+          "emulator_SHA256": "8b92daa209ee5052845e02a663aeb1afd6194eca55d86e6628c51114c61da0a9",
+          "seconds": 3.09,
+          "returncode": 0
+        },
+        "canonical_menu_lives_HUD_and_bottom199_passed": true,
+        "confirm_to_lives_frames": 160,
+        "lives_to_stage_frames": 148,
+        "stage_Main_costs": [
+          13785,
+          16543,
+          30808,
+          18981
+        ]
+      }
+    },
+    "MARIO": {
+      "candidate": {
+        "native_execution": {
+          "ROM_SHA256": "898c107ea16b55cf2a4d8e54949ac2df09847f4a90ec4f74808765e515840e57",
+          "script_SHA256": "123fa8a638e387772b8f3ab0bf027e14995a6f1da4766b6f04b8c1a1ecf65a8d",
+          "emulator_SHA256": "8b92daa209ee5052845e02a663aeb1afd6194eca55d86e6628c51114c61da0a9",
+          "seconds": 3.038,
+          "returncode": 0
+        },
+        "canonical_menu_lives_HUD_and_bottom199_passed": true,
+        "confirm_to_lives_frames": 18,
+        "lives_to_stage_frames": 142,
+        "stage_Main_costs": [
+          11196,
+          9801,
+          15407,
+          15234
+        ]
+      }
+    },
+    "BURNS": {
+      "candidate": {
+        "native_execution": {
+          "ROM_SHA256": "898c107ea16b55cf2a4d8e54949ac2df09847f4a90ec4f74808765e515840e57",
+          "script_SHA256": "3c2b22680652081cc4dd6e2d994428a1b8a2f5cb8939b0ca5096919fd947efb1",
+          "emulator_SHA256": "8b92daa209ee5052845e02a663aeb1afd6194eca55d86e6628c51114c61da0a9",
+          "seconds": 3.612,
+          "returncode": 0
+        },
+        "canonical_menu_lives_HUD_and_bottom199_passed": true,
+        "confirm_to_lives_frames": 163,
+        "lives_to_stage_frames": 139,
+        "stage_Main_costs": [
+          26087,
+          10207,
+          35204,
+          24602
+        ]
+      }
+    },
+    "PRINCE PERSIA": {
+      "candidate": {
+        "native_execution": {
+          "ROM_SHA256": "898c107ea16b55cf2a4d8e54949ac2df09847f4a90ec4f74808765e515840e57",
+          "script_SHA256": "a921ba831353e19772c1edfd2dac8697b4d25cf5a27a6af11465524299614865",
+          "emulator_SHA256": "8b92daa209ee5052845e02a663aeb1afd6194eca55d86e6628c51114c61da0a9",
+          "seconds": 3.582,
+          "returncode": 0
+        },
+        "canonical_menu_lives_HUD_and_bottom199_passed": true,
+        "confirm_to_lives_frames": 158,
+        "lives_to_stage_frames": 139,
+        "stage_Main_costs": [
+          16932,
+          32413,
+          22382,
+          31081
+        ]
+      }
+    },
+    "MR GIMMICK": {
+      "candidate": {
+        "native_execution": {
+          "ROM_SHA256": "898c107ea16b55cf2a4d8e54949ac2df09847f4a90ec4f74808765e515840e57",
+          "script_SHA256": "0e13e13f8b62ee2e23e65cf9fa4ecba2ca65890ccdb87e67aa13baf86f4dcebb",
+          "emulator_SHA256": "8b92daa209ee5052845e02a663aeb1afd6194eca55d86e6628c51114c61da0a9",
+          "seconds": 3.047,
+          "returncode": 0
+        },
+        "canonical_menu_lives_HUD_and_bottom199_passed": true,
+        "confirm_to_lives_frames": 40,
+        "lives_to_stage_frames": 136,
+        "stage_Main_costs": [
+          14456,
+          13505,
+          32232,
+          17791
+        ]
+      }
+    }
+  },
+  "cpu": {
+    "JAY MCCRAY": {
+      "counts": [
+        10855,
+        10855
+      ],
+      "boundaries": 89,
+      "minimum_sp": 172,
+      "cycles_saved": 184014
+    },
+    "STEVE HERMANN": {
+      "counts": [
+        10855,
+        10855
+      ],
+      "boundaries": 89,
+      "minimum_sp": 172,
+      "cycles_saved": 184014
+    }
+  },
+  "injected_failures": [
+    [
+      "JAY MCCRAY",
+      0,
+      2,
+      49408
+    ],
+    [
+      "JAY MCCRAY",
+      0,
+      2,
+      49646
+    ],
+    [
+      "JAY MCCRAY",
+      0,
+      2,
+      50432
+    ],
+    [
+      "JAY MCCRAY",
+      0,
+      3,
+      57119
+    ],
+    [
+      "JAY MCCRAY",
+      1,
+      2,
+      49408
+    ],
+    [
+      "JAY MCCRAY",
+      1,
+      2,
+      49646
+    ],
+    [
+      "JAY MCCRAY",
+      1,
+      2,
+      50432
+    ],
+    [
+      "JAY MCCRAY",
+      1,
+      3,
+      57119
+    ],
+    [
+      "STEVE HERMANN",
+      0,
+      2,
+      49408
+    ],
+    [
+      "STEVE HERMANN",
+      0,
+      2,
+      49646
+    ],
+    [
+      "STEVE HERMANN",
+      0,
+      2,
+      50432
+    ],
+    [
+      "STEVE HERMANN",
+      0,
+      3,
+      57119
+    ],
+    [
+      "STEVE HERMANN",
+      1,
+      2,
+      49408
+    ],
+    [
+      "STEVE HERMANN",
+      1,
+      2,
+      49646
+    ],
+    [
+      "STEVE HERMANN",
+      1,
+      2,
+      50432
+    ],
+    [
+      "STEVE HERMANN",
+      1,
+      3,
+      57119
+    ]
+  ],
+  "recovery_retries": 4,
+  "native_routes": {
+    "parent": "e36fdb22edb9fa7f343ddb0187ba51157aaf825f1b4aeaca55007511c4e46048",
+    "candidate": "898c107ea16b55cf2a4d8e54949ac2df09847f4a90ec4f74808765e515840e57",
+    "JAY MCCRAY": {
+      "before": {
+        "frames": [
+          150,
+          0,
+          0,
+          0
+        ],
+        "images": [
+          "5639ac52214da3ad15e1756af6daa3077caf61e9810466183abf7611f72f51bc",
+          "f17299c1f01dca8fc1c218ef1003d544e713d4b143ad6e7540955fc3c5a44348"
+        ]
+      },
+      "after": {
+        "frames": [
+          143,
+          0,
+          0,
+          0
+        ],
+        "images": [
+          "5639ac52214da3ad15e1756af6daa3077caf61e9810466183abf7611f72f51bc",
+          "f17299c1f01dca8fc1c218ef1003d544e713d4b143ad6e7540955fc3c5a44348"
+        ]
+      },
+      "script": "9373b1df1c8daddbb8115709be23ff6e1850938cc7fb8b720553054242792af1",
+      "cards": [
+        706,
+        2472,
+        4160
+      ]
+    },
+    "STEVE HERMANN": {
+      "before": {
+        "frames": [
+          149,
+          0,
+          0,
+          0
+        ],
+        "images": [
+          "77ee683184da10a746bbd47b48fbd89ec21fa072168731dd62cdec5db4ac1455",
+          "9fa78a04ecd01bde08251ddbd55a7a6921d6a924d59141c35c49802b527c6472"
+        ]
+      },
+      "after": {
+        "frames": [
+          142,
+          0,
+          0,
+          0
+        ],
+        "images": [
+          "77ee683184da10a746bbd47b48fbd89ec21fa072168731dd62cdec5db4ac1455",
+          "9fa78a04ecd01bde08251ddbd55a7a6921d6a924d59141c35c49802b527c6472"
+        ]
+      },
+      "script": "dfed83ebde390e70c033e9a780c15d5d732b25714ec5d026bc3398d1a471590b",
+      "cards": [
+        717,
+        2298,
+        3872
+      ]
+    }
+  },
+  "scope": "Jay and Steve cold constructors, 89 reached interrupt boundaries each, 16 faults, four retries, three controller lives each and four other character controls. Seven fewer pre-card missed-input frames each. Other loading delays remain."
+}

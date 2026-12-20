@@ -14,6 +14,9 @@ H=lambda b:sha256(b).hexdigest()
 
 def current():
     raw=S.T.ROM.read_bytes()
+    if H(raw)=='898c107ea16b55cf2a4d8e54949ac2df09847f4a90ec4f74808765e515840e57':
+        import study_jay_pass_1215 as Pass
+        raw=Pass.inverse(raw)
     if H(raw)=='e36fdb22edb9fa7f343ddb0187ba51157aaf825f1b4aeaca55007511c4e46048':
         import study_card_entry_1215 as Entry
         raw=Entry.inverse(raw)

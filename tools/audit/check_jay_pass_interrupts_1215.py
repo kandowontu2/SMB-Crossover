@@ -36,6 +36,8 @@ def check(raw, image, name):
     test.Q.equal(a, b, build.OLD, cookie)
     assert counts[0] == counts[1] > 9000 and len(cuts) > 60
     print(name, counts, len(cuts), min(cuts.values()), x['total_CPU'] - y['total_CPU'], flush=True)
+    return dict(counts=counts, boundaries=len(cuts), minimum_sp=min(cuts.values()),
+                cycles_saved=x['total_CPU']-y['total_CPU'])
 
 
 if __name__ == '__main__':

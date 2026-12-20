@@ -30,6 +30,7 @@ def check():
         result[name] = dict(before=a, after=b, script=repeat['script'],
                             cards=[r['card'] for r in runs])
     print(json.dumps(result, indent=2))
+    return result
 
 
 if __name__ == '__main__':
