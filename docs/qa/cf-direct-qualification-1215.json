@@ -1,0 +1,849 @@
+{
+  "qualified": true,
+  "installed": false,
+  "parent_SHA256": "40ec2f546505bb7b4d5daa736472c0e053e9b34e4d2701c0d4c4046c7949d7e8",
+  "image_SHA256": "1478caec166cee2421b5e59a325290b799109c2bb05cc15b144f301a7dec9665",
+  "sources": [
+    {
+      "path": "tools/audit/bind_cf_direct_only_1215.py",
+      "SHA256": "b33192fbb0243ff884852bf17a470ae867898a625a86e629cb69addd9b897d17"
+    },
+    {
+      "path": "tools/audit/install_verified_nightly_v1.py",
+      "SHA256": "8fbac12e1836da7fc9e82d2fd9b1d424917f74fd3aa92e8ec1239e39501f449c"
+    },
+    {
+      "path": "tools/audit/capture_lives_native_1214.py",
+      "SHA256": "1d70add1355c1a918aa28f4de8862b717710f2eed21405f4e215ec3c189fbd61"
+    },
+    {
+      "path": "tools/audit/check_cf_direct_only_1215.py",
+      "SHA256": "5cb64febed8b3561be77413c300b0006bf8bf523404276201d582dde30f9beaa"
+    },
+    {
+      "path": "tools/audit/qualify_cf_history_cursor_1215.py",
+      "SHA256": "7fc8f6d4c4f07254473103e13c14e2dd90f2f281dc99df2f5900c78d15a1be25"
+    },
+    {
+      "path": "tools/audit/qualify_cf_cold_source_fast_isr_1215.py",
+      "SHA256": "3549978ffd9709d6f055b7b1606e938879e885a38f8cccb4e6a3eb24e74777fe"
+    },
+    {
+      "path": "tools/audit/qualify_cf_cold_put_actual_faults_1215.py",
+      "SHA256": "bf4e2b6868b2d641844939f444d985bc151e2416e1b5e2fc0afaeb41e669c3f3"
+    },
+    {
+      "path": "tools/audit/qualify_cf_cold_put_loops_1215.py",
+      "SHA256": "79c187314e20c42e28103dcf6d58febecb7d3e228a572ece70cb0f9e8136d99e"
+    },
+    {
+      "path": "tools/audit/compose_cf_direct_only_1215.py",
+      "SHA256": "a1faee2d3baa27e2c5951cedacb8ccc3d5ae810f48b1a93089d64407bb4bff51"
+    },
+    {
+      "path": "tools/audit/study_cf_direct_runs_1215.py",
+      "SHA256": "0a8de75a6255b4b5998f1e682650dcf013d90f58845d77e1729cd3586cdd972c"
+    },
+    {
+      "path": "tools/audit/study_cf_history_cursor_1215.py",
+      "SHA256": "736802720e46c4ee58e4b02475cd47bc83b6526f58db27fe4e119d3633930c76"
+    },
+    {
+      "path": "tools/audit/study_lives_phase_cost_1215.py",
+      "SHA256": "88c1983bef2bcb0771f032567782c68ee248088bf75400e98c8fdc550f762cc5"
+    }
+  ],
+  "private_native_controls": {
+    "BURNS": {
+      "parent": {
+        "confirm_to_lives_frames": 181,
+        "lives_to_stage_frames": 141,
+        "stage_Main_costs": [
+          31661,
+          10231,
+          35235,
+          24899
+        ],
+        "before_free": 165,
+        "screenshots": [
+          "fc104852df83bc13954d3c1d1b845d6ce78c27fda791935a324248b2151d3029",
+          "5fa996d34d17b48b3f74f3ef592cf0c7634e53e7b243143ac9baeed5ac14ec53"
+        ],
+        "native_execution": {
+          "ROM_SHA256": "40ec2f546505bb7b4d5daa736472c0e053e9b34e4d2701c0d4c4046c7949d7e8",
+          "script_SHA256": "6802d5bc3b08014b14a4d50e6d581cf9628175f389679f97faf54883197802ef",
+          "emulator_SHA256": "8b92daa209ee5052845e02a663aeb1afd6194eca55d86e6628c51114c61da0a9",
+          "seconds": 2.84,
+          "returncode": 0
+        },
+        "canonical_menu_lives_HUD_and_bottom199_passed": true
+      },
+      "candidate": {
+        "confirm_to_lives_frames": 169,
+        "lives_to_stage_frames": 141,
+        "stage_Main_costs": [
+          31660,
+          10227,
+          35204,
+          24899
+        ],
+        "before_free": 153,
+        "screenshots": [
+          "fc104852df83bc13954d3c1d1b845d6ce78c27fda791935a324248b2151d3029",
+          "5fa996d34d17b48b3f74f3ef592cf0c7634e53e7b243143ac9baeed5ac14ec53"
+        ],
+        "native_execution": {
+          "ROM_SHA256": "1478caec166cee2421b5e59a325290b799109c2bb05cc15b144f301a7dec9665",
+          "script_SHA256": "8d27b30c0cd0b67efdc70a792a383ea9dd733c205bef352d79aaa46cb7def932",
+          "emulator_SHA256": "8b92daa209ee5052845e02a663aeb1afd6194eca55d86e6628c51114c61da0a9",
+          "seconds": 2.772,
+          "returncode": 0
+        },
+        "canonical_menu_lives_HUD_and_bottom199_passed": true
+      },
+      "repeat": {
+        "script": "3fff7b654251d0cb2b4d0b2f924da937f029ff2e8dd2a0c700f6e3de950eb7f6",
+        "cards": [
+          714,
+          1355,
+          1994
+        ]
+      }
+    },
+    "SMITH": {
+      "parent": {
+        "confirm_to_lives_frames": 181,
+        "lives_to_stage_frames": 150,
+        "stage_Main_costs": [
+          38903,
+          14145,
+          36652,
+          24944
+        ],
+        "before_free": 165,
+        "screenshots": [
+          "4f425039f815253935ba696eb702e78cd9ae35c2d84f6028f8aaaff0862342a8",
+          "ff9c49cd9137c5b2a7a551d0c268861733b92d64f67091fc1ae338a42689a662"
+        ],
+        "native_execution": {
+          "ROM_SHA256": "40ec2f546505bb7b4d5daa736472c0e053e9b34e4d2701c0d4c4046c7949d7e8",
+          "script_SHA256": "2253fde92fe690b3968c6902eefa412fffe4debf37f1cc38904e4eb4782b82fb",
+          "emulator_SHA256": "8b92daa209ee5052845e02a663aeb1afd6194eca55d86e6628c51114c61da0a9",
+          "seconds": 3.128,
+          "returncode": 0
+        },
+        "canonical_menu_lives_HUD_and_bottom199_passed": true
+      },
+      "candidate": {
+        "confirm_to_lives_frames": 169,
+        "lives_to_stage_frames": 150,
+        "stage_Main_costs": [
+          38899,
+          14149,
+          36653,
+          24942
+        ],
+        "before_free": 153,
+        "screenshots": [
+          "4f425039f815253935ba696eb702e78cd9ae35c2d84f6028f8aaaff0862342a8",
+          "ff9c49cd9137c5b2a7a551d0c268861733b92d64f67091fc1ae338a42689a662"
+        ],
+        "native_execution": {
+          "ROM_SHA256": "1478caec166cee2421b5e59a325290b799109c2bb05cc15b144f301a7dec9665",
+          "script_SHA256": "f4a458f458318d4c142ea92dd70955551ac71baed8a9e5314d7da74159556169",
+          "emulator_SHA256": "8b92daa209ee5052845e02a663aeb1afd6194eca55d86e6628c51114c61da0a9",
+          "seconds": 2.684,
+          "returncode": 0
+        },
+        "canonical_menu_lives_HUD_and_bottom199_passed": true
+      },
+      "repeat": {
+        "script": "a8976ff2f108784616969b2c97f9f1b5b04e5c5aa288194ffe5c87e70b99e83b",
+        "cards": [
+          726,
+          1383,
+          2046
+        ]
+      }
+    },
+    "IRON": {
+      "parent": {
+        "confirm_to_lives_frames": 181,
+        "lives_to_stage_frames": 138,
+        "stage_Main_costs": [
+          40273,
+          16546,
+          39203,
+          25748
+        ],
+        "before_free": 165,
+        "screenshots": [
+          "c535d152f7e40fefc37e9a3980e65d033b567e674b7135e57ec5a24114f4ef78",
+          "8ece1ff5e8ad5a5f5db0e7ecf8bdbb235c3209971c9e1c6a2cdeaef27bf1ae34"
+        ],
+        "native_execution": {
+          "ROM_SHA256": "40ec2f546505bb7b4d5daa736472c0e053e9b34e4d2701c0d4c4046c7949d7e8",
+          "script_SHA256": "eedf44d98cbcc037351dd76a9e8e84216194631e74b5310d978942248f2d8926",
+          "emulator_SHA256": "8b92daa209ee5052845e02a663aeb1afd6194eca55d86e6628c51114c61da0a9",
+          "seconds": 2.658,
+          "returncode": 0
+        },
+        "canonical_menu_lives_HUD_and_bottom199_passed": true
+      },
+      "candidate": {
+        "confirm_to_lives_frames": 169,
+        "lives_to_stage_frames": 138,
+        "stage_Main_costs": [
+          40277,
+          16543,
+          39200,
+          25751
+        ],
+        "before_free": 153,
+        "screenshots": [
+          "c535d152f7e40fefc37e9a3980e65d033b567e674b7135e57ec5a24114f4ef78",
+          "8ece1ff5e8ad5a5f5db0e7ecf8bdbb235c3209971c9e1c6a2cdeaef27bf1ae34"
+        ],
+        "native_execution": {
+          "ROM_SHA256": "1478caec166cee2421b5e59a325290b799109c2bb05cc15b144f301a7dec9665",
+          "script_SHA256": "614dfbdd8634241c22e46a07f832d9a9f20e5ae0eec9aa836fbb1b4267846c5b",
+          "emulator_SHA256": "8b92daa209ee5052845e02a663aeb1afd6194eca55d86e6628c51114c61da0a9",
+          "seconds": 3.037,
+          "returncode": 0
+        },
+        "canonical_menu_lives_HUD_and_bottom199_passed": true
+      },
+      "repeat": {
+        "script": "e356dc8c2af77de06d17b5dcaec48c7fc5cd7beb49d7a94ef350a433ff27ac73",
+        "cards": [
+          738,
+          1396,
+          2063
+        ]
+      }
+    },
+    "BEANS": {
+      "parent": {
+        "confirm_to_lives_frames": 181,
+        "lives_to_stage_frames": 147,
+        "stage_Main_costs": [
+          39927,
+          14981,
+          35142,
+          24964
+        ],
+        "before_free": 165,
+        "screenshots": [
+          "05f128c7d4d9ac88a77b2262fcac840bd81dae969b2d9cda74ecba89d8d51724",
+          "08f6e8968b440317eba08aa3118fd728633f2cd30947e917ab5efcf1364a613c"
+        ],
+        "native_execution": {
+          "ROM_SHA256": "40ec2f546505bb7b4d5daa736472c0e053e9b34e4d2701c0d4c4046c7949d7e8",
+          "script_SHA256": "9ab4c812c79a8040b8e5453cc4e0ac1e9a63521f8b4451a0e0f30c1f31bade23",
+          "emulator_SHA256": "8b92daa209ee5052845e02a663aeb1afd6194eca55d86e6628c51114c61da0a9",
+          "seconds": 3.061,
+          "returncode": 0
+        },
+        "canonical_menu_lives_HUD_and_bottom199_passed": true
+      },
+      "candidate": {
+        "confirm_to_lives_frames": 169,
+        "lives_to_stage_frames": 147,
+        "stage_Main_costs": [
+          39927,
+          14981,
+          35147,
+          24963
+        ],
+        "before_free": 153,
+        "screenshots": [
+          "05f128c7d4d9ac88a77b2262fcac840bd81dae969b2d9cda74ecba89d8d51724",
+          "08f6e8968b440317eba08aa3118fd728633f2cd30947e917ab5efcf1364a613c"
+        ],
+        "native_execution": {
+          "ROM_SHA256": "1478caec166cee2421b5e59a325290b799109c2bb05cc15b144f301a7dec9665",
+          "script_SHA256": "f83004194bb23d3be2882e5fec999f38a106bea3cd66e8b8d04b0cd0d07a60e6",
+          "emulator_SHA256": "8b92daa209ee5052845e02a663aeb1afd6194eca55d86e6628c51114c61da0a9",
+          "seconds": 2.854,
+          "returncode": 0
+        },
+        "canonical_menu_lives_HUD_and_bottom199_passed": true
+      },
+      "repeat": {
+        "script": "275964cbaaae06ccc86fd11abe630cba18f3b0a11ebd1ca00d3cd92191a77296",
+        "cards": [
+          750,
+          1393,
+          2031
+        ]
+      }
+    }
+  },
+  "tests": {
+    "faults": {
+      "passed": true,
+      "rows": [
+        {
+          "fault": [
+            "payload",
+            1,
+            0
+          ],
+          "parent_failure": {
+            "AXYP_SP": [
+              83,
+              71,
+              109,
+              112,
+              224,
+              23296
+            ],
+            "cycles": 676694,
+            "PPUDATA_reads": 5959,
+            "actual_fault_reads": 1,
+            "magic_unpublished": true
+          },
+          "candidate_failure": {
+            "AXYP_SP": [
+              83,
+              71,
+              109,
+              112,
+              224,
+              23296
+            ],
+            "cycles": 609072,
+            "PPUDATA_reads": 5959,
+            "actual_fault_reads": 1,
+            "magic_unpublished": true
+          },
+          "full_retry_CPU": [
+            3539315,
+            3195415
+          ],
+          "actual_admission_rejected_then_complete_retry_exact": true
+        },
+        {
+          "fault": [
+            "payload",
+            2,
+            1280
+          ],
+          "parent_failure": {
+            "AXYP_SP": [
+              83,
+              71,
+              109,
+              112,
+              224,
+              23296
+            ],
+            "cycles": 1860153,
+            "PPUDATA_reads": 15437,
+            "actual_fault_reads": 1,
+            "magic_unpublished": true
+          },
+          "candidate_failure": {
+            "AXYP_SP": [
+              83,
+              71,
+              109,
+              112,
+              224,
+              23296
+            ],
+            "cycles": 1672934,
+            "PPUDATA_reads": 15437,
+            "actual_fault_reads": 1,
+            "magic_unpublished": true
+          },
+          "full_retry_CPU": [
+            3539315,
+            3195415
+          ],
+          "actual_admission_rejected_then_complete_retry_exact": true
+        },
+        {
+          "fault": [
+            "payload",
+            3,
+            8191
+          ],
+          "parent_failure": {
+            "AXYP_SP": [
+              83,
+              71,
+              109,
+              112,
+              224,
+              23296
+            ],
+            "cycles": 3509243,
+            "PPUDATA_reads": 29470,
+            "actual_fault_reads": 1,
+            "magic_unpublished": true
+          },
+          "candidate_failure": {
+            "AXYP_SP": [
+              83,
+              71,
+              109,
+              112,
+              224,
+              23296
+            ],
+            "cycles": 3165347,
+            "PPUDATA_reads": 29470,
+            "actual_fault_reads": 1,
+            "magic_unpublished": true
+          },
+          "full_retry_CPU": [
+            3539315,
+            3195415
+          ],
+          "actual_admission_rejected_then_complete_retry_exact": true
+        },
+        {
+          "fault": [
+            "FF",
+            2,
+            0
+          ],
+          "parent_failure": {
+            "AXYP_SP": [
+              83,
+              71,
+              109,
+              112,
+              224,
+              23296
+            ],
+            "cycles": 3523686,
+            "PPUDATA_reads": 29473,
+            "actual_fault_reads": 1,
+            "magic_unpublished": true
+          },
+          "candidate_failure": {
+            "AXYP_SP": [
+              83,
+              71,
+              109,
+              112,
+              224,
+              23296
+            ],
+            "cycles": 3179786,
+            "PPUDATA_reads": 29473,
+            "actual_fault_reads": 1,
+            "magic_unpublished": true
+          },
+          "full_retry_CPU": [
+            3539315,
+            3195415
+          ],
+          "actual_admission_rejected_then_complete_retry_exact": true
+        },
+        {
+          "fault": [
+            "FF",
+            2,
+            1279
+          ],
+          "parent_failure": {
+            "AXYP_SP": [
+              83,
+              71,
+              109,
+              112,
+              224,
+              23296
+            ],
+            "cycles": 3539070,
+            "PPUDATA_reads": 29473,
+            "actual_fault_reads": 1,
+            "magic_unpublished": true
+          },
+          "candidate_failure": {
+            "AXYP_SP": [
+              83,
+              71,
+              109,
+              112,
+              224,
+              23296
+            ],
+            "cycles": 3195170,
+            "PPUDATA_reads": 29473,
+            "actual_fault_reads": 1,
+            "magic_unpublished": true
+          },
+          "full_retry_CPU": [
+            3539315,
+            3195415
+          ],
+          "actual_admission_rejected_then_complete_retry_exact": true
+        }
+      ],
+      "scope": "Current115BF38 resident, three actual destination C maps plus both endpoints of resident1280FF readback; realCfRetire, cache-admission rejection and full clean retry. All original per-byte independent compares remain. No new checksum or arbitrary corrupted source/write-protection guarantee.",
+      "parent": "40ec2f546505bb7b4d5daa736472c0e053e9b34e4d2701c0d4c4046c7949d7e8",
+      "source": "0a8de75a6255b4b5998f1e682650dcf013d90f58845d77e1729cd3586cdd972c"
+    },
+    "forms": {
+      "passed": true,
+      "rows": [
+        {
+          "form": 0,
+          "cold_CPU": [
+            3539315,
+            3195415
+          ],
+          "cold_saved": 343900,
+          "scene_constructor_CPU": [
+            9838,
+            9838
+          ],
+          "actual_retirement": [
+            {
+              "bank": 69,
+              "PC": 49085,
+              "AXYP_SP": [
+                83,
+                71,
+                109,
+                113,
+                224,
+                23296
+              ],
+              "cycles": 116
+            },
+            {
+              "bank": 69,
+              "PC": 49085,
+              "AXYP_SP": [
+                83,
+                71,
+                109,
+                113,
+                224,
+                23296
+              ],
+              "cycles": 116
+            }
+          ],
+          "reload_CPU": [
+            3539315,
+            3195415
+          ],
+          "reload_saved": 343900,
+          "all_native_8WRAM_SMC_live_stack_PPU_hardware_maps_exact": true
+        },
+        {
+          "form": 1,
+          "cold_CPU": [
+            3539315,
+            3195415
+          ],
+          "cold_saved": 343900,
+          "scene_constructor_CPU": [
+            9838,
+            9838
+          ],
+          "actual_retirement": [
+            {
+              "bank": 69,
+              "PC": 49085,
+              "AXYP_SP": [
+                83,
+                71,
+                109,
+                113,
+                224,
+                23296
+              ],
+              "cycles": 116
+            },
+            {
+              "bank": 69,
+              "PC": 49085,
+              "AXYP_SP": [
+                83,
+                71,
+                109,
+                113,
+                224,
+                23296
+              ],
+              "cycles": 116
+            }
+          ],
+          "reload_CPU": [
+            3539315,
+            3195415
+          ],
+          "reload_saved": 343900,
+          "all_native_8WRAM_SMC_live_stack_PPU_hardware_maps_exact": true
+        },
+        {
+          "form": 2,
+          "cold_CPU": [
+            3539315,
+            3195415
+          ],
+          "cold_saved": 343900,
+          "scene_constructor_CPU": [
+            9838,
+            9838
+          ],
+          "actual_retirement": [
+            {
+              "bank": 69,
+              "PC": 49085,
+              "AXYP_SP": [
+                83,
+                71,
+                109,
+                113,
+                224,
+                23296
+              ],
+              "cycles": 116
+            },
+            {
+              "bank": 69,
+              "PC": 49085,
+              "AXYP_SP": [
+                83,
+                71,
+                109,
+                113,
+                224,
+                23296
+              ],
+              "cycles": 116
+            }
+          ],
+          "reload_CPU": [
+            3539315,
+            3195415
+          ],
+          "reload_saved": 343900,
+          "all_native_8WRAM_SMC_live_stack_PPU_hardware_maps_exact": true
+        },
+        {
+          "form": 3,
+          "cold_CPU": [
+            3539315,
+            3195415
+          ],
+          "cold_saved": 343900,
+          "scene_constructor_CPU": [
+            9838,
+            9838
+          ],
+          "actual_retirement": [
+            {
+              "bank": 69,
+              "PC": 49085,
+              "AXYP_SP": [
+                83,
+                71,
+                109,
+                113,
+                224,
+                23296
+              ],
+              "cycles": 116
+            },
+            {
+              "bank": 69,
+              "PC": 49085,
+              "AXYP_SP": [
+                83,
+                71,
+                109,
+                113,
+                224,
+                23296
+              ],
+              "cycles": 116
+            }
+          ],
+          "reload_CPU": [
+            3539315,
+            3195415
+          ],
+          "reload_saved": 343900,
+          "all_native_8WRAM_SMC_live_stack_PPU_hardware_maps_exact": true
+        }
+      ],
+      "actual_public15_constructors": 4,
+      "actual_retire_full_reloads": 4,
+      "parent": "40ec2f546505bb7b4d5daa736472c0e053e9b34e4d2701c0d4c4046c7949d7e8",
+      "source": "0a8de75a6255b4b5998f1e682650dcf013d90f58845d77e1729cd3586cdd972c"
+    },
+    "isr-literal": {
+      "passed": true,
+      "name": "BURNS",
+      "failure": "literal",
+      "reached_cuts": 277,
+      "busy_NMIs": 831,
+      "masked_IRQ_checks": 831,
+      "minimum_SP": 142,
+      "counts": {
+        "actual": 277,
+        "V": 277,
+        "AXC": 277,
+        "stage_1_0": 250,
+        "stage_1_1": 27
+      },
+      "failure_heads": [
+        41398,
+        41399,
+        41400
+      ],
+      "reached_SHA256": "1357233c0377e2b9d50f22c03edb1dea29af1365df7a4525a5d496e049ab1be6",
+      "scope": "Reached decoder instruction heads, bank/mode/stack context, wrap and failure. IRQ masked.",
+      "parent": "40ec2f546505bb7b4d5daa736472c0e053e9b34e4d2701c0d4c4046c7949d7e8",
+      "source": "0a8de75a6255b4b5998f1e682650dcf013d90f58845d77e1729cd3586cdd972c"
+    },
+    "isr-history": {
+      "passed": true,
+      "name": "BURNS",
+      "failure": "history",
+      "reached_cuts": 322,
+      "busy_NMIs": 966,
+      "masked_IRQ_checks": 966,
+      "minimum_SP": 142,
+      "counts": {
+        "actual": 322,
+        "V": 322,
+        "AXC": 322,
+        "stage_1_0": 250,
+        "stage_1_1": 72
+      },
+      "failure_heads": [
+        41385,
+        41388,
+        41390,
+        41394,
+        41395,
+        41396,
+        41398,
+        41399,
+        41400
+      ],
+      "reached_SHA256": "0310cd1b74fe8f663eb2036d26f41bc6a5fd51af17c6bebe4cb01941b99c2cff",
+      "scope": "Reached decoder instruction heads, bank/mode/stack context, wrap and failure. IRQ masked.",
+      "parent": "40ec2f546505bb7b4d5daa736472c0e053e9b34e4d2701c0d4c4046c7949d7e8",
+      "source": "0a8de75a6255b4b5998f1e682650dcf013d90f58845d77e1729cd3586cdd972c"
+    },
+    "isr-BURNS": {
+      "passed": true,
+      "name": "BURNS",
+      "failure": null,
+      "reached_cuts": 1433,
+      "busy_NMIs": 4299,
+      "masked_IRQ_checks": 4299,
+      "minimum_SP": 142,
+      "counts": {
+        "actual": 1433,
+        "V": 1433,
+        "AXC": 1433,
+        "stage_1_0": 250,
+        "stage_1_1": 251,
+        "stage_2_0": 216,
+        "stage_2_1": 217,
+        "stage_3_0": 249,
+        "stage_3_1": 250
+      },
+      "failure_heads": [],
+      "reached_SHA256": "5c8080b06dc0d962a828c6c54103e0f3b6ebb5ec6eb4227cc7e0811fe06bbd8c",
+      "scope": "Reached decoder instruction heads, bank/mode/stack context, wrap and failure. IRQ masked.",
+      "parent": "40ec2f546505bb7b4d5daa736472c0e053e9b34e4d2701c0d4c4046c7949d7e8",
+      "source": "0a8de75a6255b4b5998f1e682650dcf013d90f58845d77e1729cd3586cdd972c"
+    },
+    "isr-SMITH": {
+      "passed": true,
+      "name": "SMITH",
+      "failure": null,
+      "reached_cuts": 1433,
+      "busy_NMIs": 4299,
+      "masked_IRQ_checks": 4299,
+      "minimum_SP": 142,
+      "counts": {
+        "actual": 1433,
+        "V": 1433,
+        "AXC": 1433,
+        "stage_1_0": 250,
+        "stage_1_1": 251,
+        "stage_2_0": 216,
+        "stage_2_1": 217,
+        "stage_3_0": 249,
+        "stage_3_1": 250
+      },
+      "failure_heads": [],
+      "reached_SHA256": "5c8080b06dc0d962a828c6c54103e0f3b6ebb5ec6eb4227cc7e0811fe06bbd8c",
+      "scope": "Reached decoder instruction heads, bank/mode/stack context, wrap and failure. IRQ masked.",
+      "parent": "40ec2f546505bb7b4d5daa736472c0e053e9b34e4d2701c0d4c4046c7949d7e8",
+      "source": "0a8de75a6255b4b5998f1e682650dcf013d90f58845d77e1729cd3586cdd972c"
+    },
+    "isr-IRON": {
+      "passed": true,
+      "name": "IRON",
+      "failure": null,
+      "reached_cuts": 1433,
+      "busy_NMIs": 4299,
+      "masked_IRQ_checks": 4299,
+      "minimum_SP": 142,
+      "counts": {
+        "actual": 1433,
+        "V": 1433,
+        "AXC": 1433,
+        "stage_1_0": 250,
+        "stage_1_1": 251,
+        "stage_2_0": 216,
+        "stage_2_1": 217,
+        "stage_3_0": 249,
+        "stage_3_1": 250
+      },
+      "failure_heads": [],
+      "reached_SHA256": "5c8080b06dc0d962a828c6c54103e0f3b6ebb5ec6eb4227cc7e0811fe06bbd8c",
+      "scope": "Reached decoder instruction heads, bank/mode/stack context, wrap and failure. IRQ masked.",
+      "parent": "40ec2f546505bb7b4d5daa736472c0e053e9b34e4d2701c0d4c4046c7949d7e8",
+      "source": "0a8de75a6255b4b5998f1e682650dcf013d90f58845d77e1729cd3586cdd972c"
+    },
+    "isr-BEANS": {
+      "passed": true,
+      "name": "BEANS",
+      "failure": null,
+      "reached_cuts": 1433,
+      "busy_NMIs": 4299,
+      "masked_IRQ_checks": 4299,
+      "minimum_SP": 142,
+      "counts": {
+        "actual": 1433,
+        "V": 1433,
+        "AXC": 1433,
+        "stage_1_0": 250,
+        "stage_1_1": 251,
+        "stage_2_0": 216,
+        "stage_2_1": 217,
+        "stage_3_0": 249,
+        "stage_3_1": 250
+      },
+      "failure_heads": [],
+      "reached_SHA256": "5c8080b06dc0d962a828c6c54103e0f3b6ebb5ec6eb4227cc7e0811fe06bbd8c",
+      "scope": "Reached decoder instruction heads, bank/mode/stack context, wrap and failure. IRQ masked.",
+      "parent": "40ec2f546505bb7b4d5daa736472c0e053e9b34e4d2701c0d4c4046c7949d7e8",
+      "source": "0a8de75a6255b4b5998f1e682650dcf013d90f58845d77e1729cd3586cdd972c"
+    },
+    "runs": {
+      "passed": true,
+      "cases": 5120,
+      "faults": 3072,
+      "parent": "40ec2f546505bb7b4d5daa736472c0e053e9b34e4d2701c0d4c4046c7949d7e8",
+      "source": "0a8de75a6255b4b5998f1e682650dcf013d90f58845d77e1729cd3586cdd972c"
+    }
+  },
+  "scope": "Existing CF decoder prefix only. Twelve fewer missed frames before card. Cold delay remains."
+}

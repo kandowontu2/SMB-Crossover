@@ -14,6 +14,9 @@ H=lambda b:sha256(b).hexdigest()
 
 def current():
     raw=S.T.ROM.read_bytes()
+    if H(raw)=='1478caec166cee2421b5e59a325290b799109c2bb05cc15b144f301a7dec9665':
+        import compose_cf_direct_only_1215 as Direct
+        raw=Direct.inverse(raw)
     if H(raw)=='40ec2f546505bb7b4d5daa736472c0e053e9b34e4d2701c0d4c4046c7949d7e8':
         import compose_sunny_death_1215 as Sunny
         raw=Sunny.inverse(raw)
