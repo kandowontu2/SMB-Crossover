@@ -14,6 +14,9 @@ H=lambda b:sha256(b).hexdigest()
 
 def current():
     raw=S.T.ROM.read_bytes()
+    if H(raw)=='f9f5e953b734579772dfce80b006b2f15ed3e0076953d95f578030135d29f375':
+        import compose_lives_death_1215 as Death
+        raw=Death.inverse(raw)
     if H(raw)=='6bbd237498f324b4ae9184d1f71258da291b2fc8bd4ece585b7d950a591eb634':
         import study_lives_reset_1215 as Reset
         raw=Reset.inverse(raw)
