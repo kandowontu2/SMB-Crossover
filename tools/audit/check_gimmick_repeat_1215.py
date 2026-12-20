@@ -76,15 +76,18 @@ if __name__ == '__main__':
     component = gm.parent if '--parent' in sys.argv else gm
     if '--refill' in sys.argv:
         import study_gimmick_refill_1215 as component
+    if '--combined' in sys.argv:
+        import study_music_refill_fetch_1215 as component
     with (patch.object(audit,'extended',route),
           patch.dict(sys.modules,study_lives_mirror_palette_1215=component),
           patch.object(sys,'argv',[__file__,choice,'MR GIMMICK'])):
         runpy.run_module('study_lives_phase_cost_1215',run_name='__main__')
-    if '--refill' in sys.argv:
+    if '--refill' in sys.argv or '--combined' in sys.argv:
         import json
         from pathlib import Path
         data = json.loads(Path('build/global-lag-1214/dispatch.json').read_bytes())
-        runs = data['lives_init_repeat'][component.CHILD]['MR GIMMICK']['maps']
+        digest = audit.T.H(component.compose(audit.T.B.ROM.read_bytes()))
+        runs = data['lives_init_repeat'][digest]['MR GIMMICK']['maps']
         for m in runs:
             assert m['early']==0 and m['written']==[416]*5
             assert m['cardWindow']['frames']>=140 and m['cardWindow']['misses']==0
