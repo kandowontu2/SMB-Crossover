@@ -46,6 +46,10 @@ if __name__ == '__main__':
     assert hook != audit.HOOK
     names = sys.argv[1:]
     build = compose
+    if names[0] == '--cf-short':
+        import study_cf_short_gamma_1215 as cf_short
+        names = names[1:]
+        build = cf_short.compose
     if names[0] == '--cf-only':
         import compose_cf_direct_only_1215 as cf_only
         names = names[1:]
