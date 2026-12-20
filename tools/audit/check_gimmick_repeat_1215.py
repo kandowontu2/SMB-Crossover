@@ -101,11 +101,15 @@ if __name__ == '__main__':
         from compose_gimmick_refill_only_1215 import Scheduled as component
     if '--clear' in sys.argv:
         import study_gimmick_clear_1215 as component
+    if '--stage-refill' in sys.argv:
+        import study_stage_refill_1215 as component
+        if '--tokens' in sys.argv:
+            import study_stage_tokens_1215 as component
     with (patch.object(audit,'extended',route),
           patch.dict(sys.modules,study_lives_mirror_palette_1215=component),
           patch.object(sys,'argv',[__file__,choice,'MR GIMMICK'])):
         runpy.run_module('study_lives_phase_cost_1215',run_name='__main__')
-    if any(flag in sys.argv for flag in ('--refill','--combined','--standalone','--scheduled','--clear')):
+    if any(flag in sys.argv for flag in ('--refill','--combined','--standalone','--scheduled','--clear','--stage-refill')):
         import json
         from pathlib import Path
         data = json.loads(Path('build/global-lag-1214/dispatch.json').read_bytes())
