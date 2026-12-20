@@ -1,0 +1,1058 @@
+{
+  "qualified": true,
+  "installed": false,
+  "parent_SHA256": "dadb04cf7958196ea2eed50f708340f2ae59c90a8bf8ef3b751957ad5c8b80bb",
+  "image_SHA256": "8af0efdcf440797ed04345a06db0559fb0d260c47973b8891a961791e1168426",
+  "sources": [
+    {
+      "path": "tools/audit/bind_prince_stage_pages_1215.py",
+      "SHA256": "b2ba663076b748f3a05fb6c02b181be5f697d3c5e04a486b49f6ee8fb3091723"
+    },
+    {
+      "path": "docs/qa/allocations/prince-byte-codec-1215.json",
+      "SHA256": "0cd3371b0b2cca3ee1e93acaf10b601d327841b3722f89ee1f45e99e65acf4c6"
+    },
+    {
+      "path": "tools/audit/install_verified_nightly_v1.py",
+      "SHA256": "8fbac12e1836da7fc9e82d2fd9b1d424917f74fd3aa92e8ec1239e39501f449c"
+    },
+    {
+      "path": "tools/audit/capture_lives_native_1214.py",
+      "SHA256": "1d70add1355c1a918aa28f4de8862b717710f2eed21405f4e215ec3c189fbd61"
+    },
+    {
+      "path": "tools/audit/study_prince_stage_pages_1215.py",
+      "SHA256": "29e2b406d9b4674500506a62839bd80610d34a1ee7c4afa9003e9aa04681d6a8"
+    },
+    {
+      "path": "tools/audit/compose_prince_byte_restore_1215.py",
+      "SHA256": "b2b1a47d32d859b9509f88069b2eba2a7ebe76313f77f56c89c27e16eb43dc33"
+    },
+    {
+      "path": "tools/audit/study_prince_byte_restore_1215.py",
+      "SHA256": "cfaaca8c8fdaa37d5ac1c1d37635f1da18ac9e79377f34051d8c0b874ca7a221"
+    },
+    {
+      "path": "tools/audit/qualify_prince_byte_restore_isr_1215.py",
+      "SHA256": "deffffdbeaf32e7d53270b159b8edbaed44d0e913b41838e7328f79a29c42307"
+    },
+    {
+      "path": "tools/audit/check_prince_stage_pages_1215.py",
+      "SHA256": "b61d826d4805800fefe3c6b94a021b7c006ee388f413b0bf10c395568faa40b4"
+    },
+    {
+      "path": "tools/audit/check_prince_stage_recovery_1215.py",
+      "SHA256": "206367b632402fd18a7605b750de8debaf8deaefb155540faa210f153460a625"
+    },
+    {
+      "path": "tools/audit/qualify_prince_byte_lifetime_1215.py",
+      "SHA256": "3996e24bcc2c9e317d4d6e57e5228514f8cb1333d9825cb902594a2d19451682"
+    },
+    {
+      "path": "tools/audit/qualify_prince_byte_mount_faults_1215.py",
+      "SHA256": "994c12a78e6cbfd3a054eb5b982db89246116d06eb057907e15ea2fdd520cd27"
+    },
+    {
+      "path": "tools/audit/qualify_prince_byte_restore_faults_1215.py",
+      "SHA256": "fc0e3987b08a960652ef84f1fa8eb4ebc3838987d228fa4e4668d9c5c7ac4a60"
+    },
+    {
+      "path": "tools/audit/audit_prince_byte_restore_lifetime_1215.py",
+      "SHA256": "ccfde6d708ec1f13fa51954c9420ee11b5792b0578e37ea9fa77d1db2d5f1397"
+    }
+  ],
+  "private_native_controls": {
+    "PRINCE PERSIA": {
+      "candidate": {
+        "confirm_to_lives_frames": 159,
+        "lives_to_stage_frames": 141,
+        "stage_Main_costs": [
+          16932,
+          32557,
+          25212,
+          31378
+        ],
+        "native_execution": {
+          "ROM_SHA256": "8af0efdcf440797ed04345a06db0559fb0d260c47973b8891a961791e1168426",
+          "script_SHA256": "6633e67c640805243d995d545764495e9506a986b26a18b02cfef16a972c08d4",
+          "emulator_SHA256": "8b92daa209ee5052845e02a663aeb1afd6194eca55d86e6628c51114c61da0a9",
+          "seconds": 2.653,
+          "returncode": 0
+        },
+        "canonical_menu_lives_HUD_and_bottom199_passed": true
+      }
+    }
+  },
+  "checks": {
+    "parent": "dadb04cf7958196ea2eed50f708340f2ae59c90a8bf8ef3b751957ad5c8b80bb",
+    "image": "8af0efdcf440797ed04345a06db0559fb0d260c47973b8891a961791e1168426",
+    "checks": 168,
+    "minimum_sp": 175,
+    "bytes_each_pass": [
+      6417,
+      5620,
+      1268,
+      2629,
+      254
+    ],
+    "saved": 1162640,
+    "timings": [
+      {
+        "delay": 201,
+        "exit": 141,
+        "misses": 185,
+        "pictures": [
+          "4b066c5b9f1eb9a391f8e110b0436666f001136d267740c607d69841916916b9",
+          "9cf5a9e21c75bf1c45778e46ca1587529d93d1c0d3daf02b68a4e5b7b7859520"
+        ]
+      },
+      {
+        "delay": 159,
+        "exit": 141,
+        "misses": 143,
+        "pictures": [
+          "4b066c5b9f1eb9a391f8e110b0436666f001136d267740c607d69841916916b9",
+          "9cf5a9e21c75bf1c45778e46ca1587529d93d1c0d3daf02b68a4e5b7b7859520"
+        ]
+      }
+    ],
+    "source": "29e2b406d9b4674500506a62839bd80610d34a1ee7c4afa9003e9aa04681d6a8",
+    "test": "b61d826d4805800fefe3c6b94a021b7c006ee388f413b0bf10c395568faa40b4",
+    "lifetime": {
+      "passed": true,
+      "source_only": true,
+      "Mesen": false,
+      "ROM_files": 0,
+      "parent_SHA256": "dadb04cf7958196ea2eed50f708340f2ae59c90a8bf8ef3b751957ad5c8b80bb",
+      "candidate_SHA256": "8af0efdcf440797ed04345a06db0559fb0d260c47973b8891a961791e1168426",
+      "source_SHA256": "3996e24bcc2c9e317d4d6e57e5228514f8cb1333d9825cb902594a2d19451682",
+      "composer_source_SHA256": "29e2b406d9b4674500506a62839bd80610d34a1ee7c4afa9003e9aa04681d6a8",
+      "stages": [
+        0,
+        24,
+        8,
+        32,
+        16
+      ],
+      "decoders": [
+        0,
+        3,
+        1,
+        2
+      ],
+      "remount_bytes": 254,
+      "each_remount_byte_store": 1,
+      "each_remount_byte_immediate_compare": 1,
+      "each_remount_byte_independent_reread_compare": 2,
+      "helper_fetched_heads": 34,
+      "helper_instructions": 81316,
+      "helper_bytes_overwritten_after_retirement": 80,
+      "no_retired_helper_execution": true,
+      "restored_actor_heads": {
+        "49841": 1,
+        "49844": 1,
+        "49846": 1,
+        "49849": 1,
+        "49771": 2,
+        "49773": 2,
+        "49775": 2,
+        "49777": 2,
+        "49779": 2,
+        "49781": 2,
+        "49795": 2,
+        "49797": 2,
+        "49800": 2,
+        "49802": 2,
+        "49805": 2,
+        "49807": 2,
+        "49809": 2,
+        "49811": 2,
+        "49814": 2,
+        "49816": 2,
+        "49819": 2
+      },
+      "restored_actor_instructions_and_operands_exact": true,
+      "restored_actor_trace": [
+        [
+          49841,
+          "2046c2"
+        ],
+        [
+          49844,
+          "a228"
+        ],
+        [
+          49846,
+          "ad15c6"
+        ],
+        [
+          49849,
+          "f002"
+        ],
+        [
+          49771,
+          "c912"
+        ],
+        [
+          49773,
+          "f008"
+        ],
+        [
+          49775,
+          "c903"
+        ],
+        [
+          49777,
+          "f004"
+        ],
+        [
+          49779,
+          "c904"
+        ],
+        [
+          49781,
+          "d00c"
+        ],
+        [
+          49795,
+          "a218"
+        ],
+        [
+          49797,
+          "adfec4"
+        ],
+        [
+          49800,
+          "d009"
+        ],
+        [
+          49802,
+          "ad16c6"
+        ],
+        [
+          49805,
+          "c920"
+        ],
+        [
+          49807,
+          "f002"
+        ],
+        [
+          49809,
+          "a222"
+        ],
+        [
+          49811,
+          "ad15c6"
+        ],
+        [
+          49814,
+          "f003"
+        ],
+        [
+          49816,
+          "ae17c0"
+        ],
+        [
+          49819,
+          "4cbdc2"
+        ],
+        [
+          49771,
+          "c912"
+        ],
+        [
+          49773,
+          "f008"
+        ],
+        [
+          49775,
+          "c903"
+        ],
+        [
+          49777,
+          "f004"
+        ],
+        [
+          49779,
+          "c904"
+        ],
+        [
+          49781,
+          "d00c"
+        ],
+        [
+          49795,
+          "a218"
+        ],
+        [
+          49797,
+          "adfec4"
+        ],
+        [
+          49800,
+          "d009"
+        ],
+        [
+          49802,
+          "ad16c6"
+        ],
+        [
+          49805,
+          "c920"
+        ],
+        [
+          49807,
+          "f002"
+        ],
+        [
+          49809,
+          "a222"
+        ],
+        [
+          49811,
+          "ad15c6"
+        ],
+        [
+          49814,
+          "f003"
+        ],
+        [
+          49816,
+          "ae17c0"
+        ],
+        [
+          49819,
+          "4cbdc2"
+        ]
+      ],
+      "restored_actor_trace_SHA256": "dc1e2f1be1f5a37c7952e8c918174f68d45f379b83433cfe9600154666c9a7b7",
+      "last_state_source_half_open": [
+        49920,
+        51188
+      ],
+      "preserved_metadata_start": 51200,
+      "exact_final_source_bytes": true,
+      "no_unread_input_overwritten": true,
+      "full_cold_cycles": 4978732,
+      "scope": "Genuine current archive/menu/Start full cold constructor. All254 remount bytes are stored, immediately compared, independently reread and compared twice before final state decoder. First3 byte streams honor C2C0 wrap and monitored unread-input alias checks. Final original decoder executes only belowC100 and overwrites all80 helper bytes after last helper use. The addresses are subsequently reused by original actor code and mutable actor variables: reached C2B1 onward is permitted only after all4 outputs complete, every helper byte was overwritten, and every fetched instruction/operand (including original native SMC) matches the complete genuine parent constructor trace. No temporary helper instructions execute after retirement. Existing verified512B bootstrap contains the helper; no new storage lease."
+    },
+    "mount": {
+      "passed": true,
+      "source_only": true,
+      "Mesen": false,
+      "ROM_files": 0,
+      "parent_SHA256": "dadb04cf7958196ea2eed50f708340f2ae59c90a8bf8ef3b751957ad5c8b80bb",
+      "candidate_SHA256": "8af0efdcf440797ed04345a06db0559fb0d260c47973b8891a961791e1168426",
+      "source_SHA256": "994c12a78e6cbfd3a054eb5b982db89246116d06eb057907e15ea2fdd520cd27",
+      "composer_source_SHA256": "29e2b406d9b4674500506a62839bd80610d34a1ee7c4afa9003e9aa04681d6a8",
+      "fifth_stage": {
+        "DataOp": 49530,
+        "StageFailed": 49612,
+        "ConfigIndex": 49685,
+        "row": 32
+      },
+      "rows": [
+        {
+          "kind": "partial-copy",
+          "offset": 0,
+          "passed": true,
+          "events": {
+            "reads": 0,
+            "writes": 1,
+            "StageFailed": 1,
+            "successful_decoders_before_failure": 3,
+            "no_decoder_execution_after_fault": true
+          },
+          "failure": {
+            "A": 83,
+            "X": 71,
+            "Y": 109,
+            "P": 112,
+            "SP": 224,
+            "CPU": 3039661,
+            "PPU_reads": 33468
+          },
+          "auth_rejected": true,
+          "headers_unpublished_on_failure": true,
+          "clean_retry": {
+            "A": 83,
+            "X": 71,
+            "Y": 109,
+            "P": 113,
+            "SP": 224,
+            "CPU": 3633654,
+            "PPU_reads": 36516
+          },
+          "clean_retry_actor_music_PPU_maps_exact": true
+        },
+        {
+          "kind": "partial-copy",
+          "offset": 253,
+          "passed": true,
+          "events": {
+            "reads": 0,
+            "writes": 1,
+            "StageFailed": 1,
+            "successful_decoders_before_failure": 3,
+            "no_decoder_execution_after_fault": true
+          },
+          "failure": {
+            "A": 83,
+            "X": 71,
+            "Y": 109,
+            "P": 112,
+            "SP": 224,
+            "CPU": 3049807,
+            "PPU_reads": 33721
+          },
+          "auth_rejected": true,
+          "headers_unpublished_on_failure": true,
+          "clean_retry": {
+            "A": 83,
+            "X": 71,
+            "Y": 109,
+            "P": 113,
+            "SP": 224,
+            "CPU": 3633654,
+            "PPU_reads": 36516
+          },
+          "clean_retry_actor_music_PPU_maps_exact": true
+        },
+        {
+          "kind": "readback",
+          "offset": 0,
+          "passed": true,
+          "events": {
+            "reads": 2,
+            "writes": 0,
+            "StageFailed": 1,
+            "successful_decoders_before_failure": 3,
+            "no_decoder_execution_after_fault": true
+          },
+          "failure": {
+            "A": 83,
+            "X": 71,
+            "Y": 109,
+            "P": 112,
+            "SP": 224,
+            "CPU": 3050113,
+            "PPU_reads": 33723
+          },
+          "auth_rejected": true,
+          "headers_unpublished_on_failure": true,
+          "clean_retry": {
+            "A": 83,
+            "X": 71,
+            "Y": 109,
+            "P": 113,
+            "SP": 224,
+            "CPU": 3633654,
+            "PPU_reads": 36516
+          },
+          "clean_retry_actor_music_PPU_maps_exact": true
+        },
+        {
+          "kind": "readback",
+          "offset": 170,
+          "passed": true,
+          "events": {
+            "reads": 2,
+            "writes": 0,
+            "StageFailed": 1,
+            "successful_decoders_before_failure": 3,
+            "no_decoder_execution_after_fault": true
+          },
+          "failure": {
+            "A": 83,
+            "X": 71,
+            "Y": 109,
+            "P": 112,
+            "SP": 224,
+            "CPU": 3056769,
+            "PPU_reads": 33893
+          },
+          "auth_rejected": true,
+          "headers_unpublished_on_failure": true,
+          "clean_retry": {
+            "A": 83,
+            "X": 71,
+            "Y": 109,
+            "P": 113,
+            "SP": 224,
+            "CPU": 3633654,
+            "PPU_reads": 36516
+          },
+          "clean_retry_actor_music_PPU_maps_exact": true
+        },
+        {
+          "kind": "readback",
+          "offset": 236,
+          "passed": true,
+          "events": {
+            "reads": 2,
+            "writes": 0,
+            "StageFailed": 1,
+            "successful_decoders_before_failure": 3,
+            "no_decoder_execution_after_fault": true
+          },
+          "failure": {
+            "A": 83,
+            "X": 71,
+            "Y": 109,
+            "P": 112,
+            "SP": 224,
+            "CPU": 3059343,
+            "PPU_reads": 33959
+          },
+          "auth_rejected": true,
+          "headers_unpublished_on_failure": true,
+          "clean_retry": {
+            "A": 83,
+            "X": 71,
+            "Y": 109,
+            "P": 113,
+            "SP": 224,
+            "CPU": 3633654,
+            "PPU_reads": 36516
+          },
+          "clean_retry_actor_music_PPU_maps_exact": true
+        },
+        {
+          "kind": "readback",
+          "offset": 253,
+          "passed": true,
+          "events": {
+            "reads": 2,
+            "writes": 0,
+            "StageFailed": 1,
+            "successful_decoders_before_failure": 3,
+            "no_decoder_execution_after_fault": true
+          },
+          "failure": {
+            "A": 83,
+            "X": 71,
+            "Y": 109,
+            "P": 112,
+            "SP": 224,
+            "CPU": 3060006,
+            "PPU_reads": 33976
+          },
+          "auth_rejected": true,
+          "headers_unpublished_on_failure": true,
+          "clean_retry": {
+            "A": 83,
+            "X": 71,
+            "Y": 109,
+            "P": 113,
+            "SP": 224,
+            "CPU": 3633654,
+            "PPU_reads": 36516
+          },
+          "clean_retry_actor_music_PPU_maps_exact": true
+        }
+      ],
+      "initial_typed_cold": {
+        "A": 83,
+        "X": 71,
+        "Y": 109,
+        "P": 113,
+        "SP": 224,
+        "CPU": 3633570,
+        "PPU_reads": 36516
+      },
+      "scope": "Actual C1AE00 constructor and AE0A retirement on current initialized typed context. Fifth row partial writes and both fresh-PPU compare reads fail through original PLA/PLA/CLC/RTS StageFailed directly to resident caller; no BCC assumption. All254B must verify before the fourth/final state decoder executes. Six clean retries preserve actor/music/PPU/maps. Other fault/IRQ/NMI gates separate."
+    },
+    "faults": {
+      "passed": true,
+      "source_only": true,
+      "Mesen": false,
+      "ROM_files": 0,
+      "parent_SHA256": "dadb04cf7958196ea2eed50f708340f2ae59c90a8bf8ef3b751957ad5c8b80bb",
+      "candidate_SHA256": "8af0efdcf440797ed04345a06db0559fb0d260c47973b8891a961791e1168426",
+      "source_SHA256": "fc0e3987b08a960652ef84f1fa8eb4ebc3838987d228fa4e4668d9c5c7ac4a60",
+      "composer_source_SHA256": "29e2b406d9b4674500506a62839bd80610d34a1ee7c4afa9003e9aa04681d6a8",
+      "cold": [
+        {
+          "A": 83,
+          "X": 71,
+          "Y": 109,
+          "P": 113,
+          "SP": 224,
+          "CPU": 4796210,
+          "PPU_reads": 36516
+        },
+        {
+          "A": 83,
+          "X": 71,
+          "Y": 109,
+          "P": 113,
+          "SP": 224,
+          "CPU": 3633570,
+          "PPU_reads": 36516
+        }
+      ],
+      "warm": [
+        {
+          "A": 83,
+          "X": 71,
+          "Y": 109,
+          "P": 113,
+          "SP": 224,
+          "CPU": 866,
+          "PPU_reads": 0
+        },
+        {
+          "A": 83,
+          "X": 71,
+          "Y": 109,
+          "P": 113,
+          "SP": 224,
+          "CPU": 866,
+          "PPU_reads": 0
+        }
+      ],
+      "faults": [
+        {
+          "fault": "write-protection",
+          "parent_failure": {
+            "A": 83,
+            "X": 71,
+            "Y": 109,
+            "P": 112,
+            "SP": 224,
+            "CPU": 5082,
+            "PPU_reads": 0
+          },
+          "candidate_failure": {
+            "A": 83,
+            "X": 71,
+            "Y": 109,
+            "P": 112,
+            "SP": 224,
+            "CPU": 5082,
+            "PPU_reads": 0
+          },
+          "retry": [
+            {
+              "A": 83,
+              "X": 71,
+              "Y": 109,
+              "P": 113,
+              "SP": 224,
+              "CPU": 4796294,
+              "PPU_reads": 36516
+            },
+            {
+              "A": 83,
+              "X": 71,
+              "Y": 109,
+              "P": 113,
+              "SP": 224,
+              "CPU": 3633654,
+              "PPU_reads": 36516
+            }
+          ],
+          "headers_unpublished_auth_rejected": true,
+          "clean_retry_initialized_state_exact": true
+        },
+        {
+          "fault": [
+            2,
+            0
+          ],
+          "parent_failure": {
+            "A": 83,
+            "X": 71,
+            "Y": 109,
+            "P": 112,
+            "SP": 224,
+            "CPU": 2796,
+            "PPU_reads": 0
+          },
+          "candidate_failure": {
+            "A": 83,
+            "X": 71,
+            "Y": 109,
+            "P": 112,
+            "SP": 224,
+            "CPU": 2796,
+            "PPU_reads": 0
+          },
+          "retry": [
+            {
+              "A": 83,
+              "X": 71,
+              "Y": 109,
+              "P": 113,
+              "SP": 224,
+              "CPU": 4796294,
+              "PPU_reads": 36516
+            },
+            {
+              "A": 83,
+              "X": 71,
+              "Y": 109,
+              "P": 113,
+              "SP": 224,
+              "CPU": 3633654,
+              "PPU_reads": 36516
+            }
+          ],
+          "headers_unpublished_auth_rejected": true,
+          "clean_retry_initialized_state_exact": true
+        },
+        {
+          "fault": [
+            2,
+            256
+          ],
+          "parent_failure": {
+            "A": 83,
+            "X": 71,
+            "Y": 109,
+            "P": 112,
+            "SP": 224,
+            "CPU": 7413,
+            "PPU_reads": 0
+          },
+          "candidate_failure": {
+            "A": 83,
+            "X": 71,
+            "Y": 109,
+            "P": 112,
+            "SP": 224,
+            "CPU": 7413,
+            "PPU_reads": 0
+          },
+          "retry": [
+            {
+              "A": 83,
+              "X": 71,
+              "Y": 109,
+              "P": 113,
+              "SP": 224,
+              "CPU": 4796294,
+              "PPU_reads": 36516
+            },
+            {
+              "A": 83,
+              "X": 71,
+              "Y": 109,
+              "P": 113,
+              "SP": 224,
+              "CPU": 3633654,
+              "PPU_reads": 36516
+            }
+          ],
+          "headers_unpublished_auth_rejected": true,
+          "clean_retry_initialized_state_exact": true
+        },
+        {
+          "fault": [
+            2,
+            512
+          ],
+          "parent_failure": {
+            "A": 83,
+            "X": 71,
+            "Y": 109,
+            "P": 112,
+            "SP": 224,
+            "CPU": 12030,
+            "PPU_reads": 0
+          },
+          "candidate_failure": {
+            "A": 83,
+            "X": 71,
+            "Y": 109,
+            "P": 112,
+            "SP": 224,
+            "CPU": 12030,
+            "PPU_reads": 0
+          },
+          "retry": [
+            {
+              "A": 83,
+              "X": 71,
+              "Y": 109,
+              "P": 113,
+              "SP": 224,
+              "CPU": 4796294,
+              "PPU_reads": 36516
+            },
+            {
+              "A": 83,
+              "X": 71,
+              "Y": 109,
+              "P": 113,
+              "SP": 224,
+              "CPU": 3633654,
+              "PPU_reads": 36516
+            }
+          ],
+          "headers_unpublished_auth_rejected": true,
+          "clean_retry_initialized_state_exact": true
+        },
+        {
+          "fault": [
+            3,
+            0
+          ],
+          "parent_failure": {
+            "A": 83,
+            "X": 71,
+            "Y": 109,
+            "P": 112,
+            "SP": 224,
+            "CPU": 1089224,
+            "PPU_reads": 16948
+          },
+          "candidate_failure": {
+            "A": 83,
+            "X": 71,
+            "Y": 109,
+            "P": 112,
+            "SP": 224,
+            "CPU": 628324,
+            "PPU_reads": 16948
+          },
+          "retry": [
+            {
+              "A": 83,
+              "X": 71,
+              "Y": 109,
+              "P": 113,
+              "SP": 224,
+              "CPU": 4796294,
+              "PPU_reads": 36516
+            },
+            {
+              "A": 83,
+              "X": 71,
+              "Y": 109,
+              "P": 113,
+              "SP": 224,
+              "CPU": 3633654,
+              "PPU_reads": 36516
+            }
+          ],
+          "headers_unpublished_auth_rejected": true,
+          "clean_retry_initialized_state_exact": true
+        },
+        {
+          "fault": [
+            2,
+            2048
+          ],
+          "parent_failure": {
+            "A": 83,
+            "X": 71,
+            "Y": 109,
+            "P": 112,
+            "SP": 224,
+            "CPU": 175868,
+            "PPU_reads": 4870
+          },
+          "candidate_failure": {
+            "A": 83,
+            "X": 71,
+            "Y": 109,
+            "P": 112,
+            "SP": 224,
+            "CPU": 148271,
+            "PPU_reads": 4870
+          },
+          "retry": [
+            {
+              "A": 83,
+              "X": 71,
+              "Y": 109,
+              "P": 113,
+              "SP": 224,
+              "CPU": 4796294,
+              "PPU_reads": 36516
+            },
+            {
+              "A": 83,
+              "X": 71,
+              "Y": 109,
+              "P": 113,
+              "SP": 224,
+              "CPU": 3633654,
+              "PPU_reads": 36516
+            }
+          ],
+          "headers_unpublished_auth_rejected": true,
+          "clean_retry_initialized_state_exact": true
+        }
+      ],
+      "transitions": [
+        {
+          "route": [
+            38,
+            37,
+            38
+          ],
+          "steps": [
+            {
+              "owner": 37,
+              "results": [
+                {
+                  "A": 83,
+                  "X": 71,
+                  "Y": 109,
+                  "P": 113,
+                  "SP": 224,
+                  "CPU": 394701,
+                  "PPU_reads": 16400
+                },
+                {
+                  "A": 83,
+                  "X": 71,
+                  "Y": 109,
+                  "P": 113,
+                  "SP": 224,
+                  "CPU": 394701,
+                  "PPU_reads": 16400
+                }
+              ]
+            },
+            {
+              "owner": 38,
+              "results": [
+                {
+                  "A": 83,
+                  "X": 71,
+                  "Y": 109,
+                  "P": 113,
+                  "SP": 224,
+                  "CPU": 4796252,
+                  "PPU_reads": 36516
+                },
+                {
+                  "A": 83,
+                  "X": 71,
+                  "Y": 109,
+                  "P": 113,
+                  "SP": 224,
+                  "CPU": 3633612,
+                  "PPU_reads": 36516
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "route": [
+            38,
+            39,
+            38
+          ],
+          "steps": [
+            {
+              "owner": 39,
+              "results": [
+                {
+                  "A": 83,
+                  "X": 71,
+                  "Y": 109,
+                  "P": 113,
+                  "SP": 224,
+                  "CPU": 295881,
+                  "PPU_reads": 18450
+                },
+                {
+                  "A": 83,
+                  "X": 71,
+                  "Y": 109,
+                  "P": 113,
+                  "SP": 224,
+                  "CPU": 295881,
+                  "PPU_reads": 18450
+                }
+              ]
+            },
+            {
+              "owner": 38,
+              "results": [
+                {
+                  "A": 83,
+                  "X": 71,
+                  "Y": 109,
+                  "P": 113,
+                  "SP": 224,
+                  "CPU": 4796252,
+                  "PPU_reads": 36516
+                },
+                {
+                  "A": 83,
+                  "X": 71,
+                  "Y": 109,
+                  "P": 113,
+                  "SP": 224,
+                  "CPU": 3633612,
+                  "PPU_reads": 36516
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "legacy_private_stream_read_fault": {
+        "parent": {
+          "last_regs": [
+            1,
+            0,
+            0,
+            52,
+            188,
+            6404
+          ],
+          "first_fault_reads": [
+            [
+              [
+                2,
+                49354
+              ],
+              40960,
+              8
+            ]
+          ],
+          "headers_unpublished": true,
+          "legacy_error": "('Pair opcode', '0xae00', '0x1904', 188, 0, [254, 1, 2, 255])"
+        },
+        "candidate": {
+          "last_regs": [
+            1,
+            0,
+            0,
+            52,
+            188,
+            6404
+          ],
+          "first_fault_reads": [
+            [
+              [
+                2,
+                49354
+              ],
+              40960,
+              8
+            ]
+          ],
+          "headers_unpublished": true,
+          "legacy_error": "('Pair opcode', '0xae00', '0x1904', 188, 0, [254, 1, 2, 255])"
+        },
+        "unchanged": true,
+        "scope": "Existing persistent RAM1A000 fault reaches the same parent terminal unwind; not a newly repaired fail-closed path."
+      },
+      "scope": "Actual initialized C1AE00 constructor, warm reuse, AE0A retirement, six hardware/readback failures, independent source reread failure rejection, AEE2 rejection, clean retries and genuine Excite/Bub overwrite/return. Public AXYP/SP and final initialized native/all8WRAM/PPU/CHR/maps exact modulo own16B digest. Source byte counts and CPU costs change with the encoded format and are recorded separately; no arbitrary corrupted-state promise."
+    }
+  },
+  "validator": {
+    "cases": 2560,
+    "previous": "a726021456ad4091a3961c65baf1b5d8",
+    "current": "a7260284e5c3e9a28da981d5ad4636c5"
+  }
+}

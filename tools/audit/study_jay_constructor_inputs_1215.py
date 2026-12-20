@@ -14,6 +14,9 @@ H=lambda b:sha256(b).hexdigest()
 
 def current():
     raw=S.T.ROM.read_bytes()
+    if H(raw)=='8af0efdcf440797ed04345a06db0559fb0d260c47973b8891a961791e1168426':
+        import study_prince_stage_pages_1215 as Prince
+        raw=Prince.inverse(raw)
     if H(raw)=='dadb04cf7958196ea2eed50f708340f2ae59c90a8bf8ef3b751957ad5c8b80bb':
         import study_jay_countdown_1215 as Countdown
         raw=Countdown.inverse(raw)
