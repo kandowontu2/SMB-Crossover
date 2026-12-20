@@ -59,6 +59,9 @@ def route(lua,attack):
 
 
 if __name__=='__main__':
+    if sys.argv[1:2] == ['--pass-switch']:
+        import study_jay_pass_1215 as trial
+        del sys.argv[1]
     with (patch.object(audit,'extended',route),
           patch.dict(sys.modules,study_lives_mirror_palette_1215=trial),
           patch.object(sys,'argv',[__file__,'--mirror',*sys.argv[1:]])):

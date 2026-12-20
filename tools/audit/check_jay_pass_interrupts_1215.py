@@ -21,7 +21,7 @@ def check(raw, image, name):
                 op = m.ram[1][0x1a61]
                 if pc == 0xba61:
                     assert self.y == 0
-                    counts[(0x91, 0xd1).index(op)] += 1
+                    counts[(0x91, 0xc9).index(op)] += 1
                 if (pc, op) not in cuts:
                     left, a = test.probe(self, False)
                     right, b = test.probe(self, True)

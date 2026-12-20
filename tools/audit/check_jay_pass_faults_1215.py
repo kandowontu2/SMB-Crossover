@@ -7,7 +7,7 @@ class CPU(faults.CPU):
     compare_pc = 0xba63
 
     def phase(self, m):
-        return (0x91, 0xd1).index(m.ram[1][0x1a61])
+        return (0x91, 0xc9).index(m.ram[1][0x1a61])
 
 
 if __name__ == '__main__':

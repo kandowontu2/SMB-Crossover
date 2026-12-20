@@ -58,6 +58,8 @@ Done:
         (0xb980, '71ba', bytes.fromhex('6cba')),
         (0xba61, 'ae36b8d0029103d103f0034cb4b98d'+
          '00a8ee70bad00fee71baad71bac9b8d005a9a88d71bae603d002e6044cc2ba', core),
+        # On verification, replace STA ($03),Y with CMP #$03. The following
+        # real comparison overwrites N/Z/C before any branch observes them.
         (0xbac2, 'c605d007c606d0034c91ba60eaeaea', asm(0xbac2, '''
  ldx #1
  dec $06
@@ -65,7 +67,7 @@ Done:
  rts
 Advance:
  jmp $ba91
- lda #$d1
+ lda #$c9
  jmp $b8ed'''))]
 
 
