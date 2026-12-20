@@ -46,6 +46,10 @@ if __name__ == '__main__':
     assert hook != audit.HOOK
     names = sys.argv[1:]
     build = compose
+    if names[0] == '--card-schedule':
+        import study_card_schedule_1215 as schedule
+        names = names[1:]
+        build = schedule.compose
     if names[0] == '--stage-tokens':
         import study_stage_tokens_1215 as tokens
         names = names[1:]
