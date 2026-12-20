@@ -14,6 +14,9 @@ H=lambda b:sha256(b).hexdigest()
 
 def current():
     raw=S.T.ROM.read_bytes()
+    if H(raw)=='b984670e3d9fa0c9b88e81f2fc7de0b4952d4d6a34f0bff421ae2a591613fdfb':
+        import study_lives_clear_1215 as Clear
+        raw=Clear.inverse(raw)
     if H(raw)!='9e7b32ae8ad8594a15bb86fd3f0ee286144f39e84356c56bb2c9b4a4871cb068':
         import compose_jay_output_tail_1215 as Tail
         raw=Tail.inverse(raw)
