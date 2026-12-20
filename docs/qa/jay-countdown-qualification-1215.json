@@ -1,0 +1,271 @@
+{
+  "qualified": true,
+  "installed": false,
+  "parent_SHA256": "5a5bc5615a8492be7b4dcb1c42ca6eb755abc094fc8118ae9a551594c86e5561",
+  "image_SHA256": "dadb04cf7958196ea2eed50f708340f2ae59c90a8bf8ef3b751957ad5c8b80bb",
+  "sources": [
+    {
+      "path": "tools/audit/bind_jay_countdown_1215.py",
+      "SHA256": "dfff959a729d3c11dc2482d5c239a6e6b88b799930292d8553084848d864dd86"
+    },
+    {
+      "path": "tools/playthroughs/jay_scroll_stdout_1111.lua",
+      "SHA256": "3491acebcc4d9491063857456cd45a73e9c4f129a0abb4725edd59bd4c66d921"
+    },
+    {
+      "path": "tools/audit/install_verified_nightly_v1.py",
+      "SHA256": "8fbac12e1836da7fc9e82d2fd9b1d424917f74fd3aa92e8ec1239e39501f449c"
+    },
+    {
+      "path": "tools/audit/capture_lives_native_1214.py",
+      "SHA256": "1d70add1355c1a918aa28f4de8862b717710f2eed21405f4e215ec3c189fbd61"
+    },
+    {
+      "path": "tools/audit/study_jay_countdown_1215.py",
+      "SHA256": "69286ed783f781a0c9e7212341cccac0bc9d8856862fcad2816bb96a40c6c7d9"
+    },
+    {
+      "path": "tools/audit/study_jay_raw_pages_1215.py",
+      "SHA256": "f6954d4887de43894f5495c90848d20f1d343a971c54011d89c3ceb8febc8a3d"
+    },
+    {
+      "path": "tools/audit/check_jay_countdown_1215.py",
+      "SHA256": "1217d4d17c0be62bfef77956750c90c3620b4457cc9f511b01456bf513737834"
+    },
+    {
+      "path": "tools/audit/qualify_jay_output_tail_1215.py",
+      "SHA256": "04e83fecfec36e91c87be8136af21885d71a14efb8137246e3f70301ce7e528d"
+    },
+    {
+      "path": "tools/audit/check_jay_countdown_faults_1215.py",
+      "SHA256": "ee4dee4fa4942e662db272de2008bf0dc48f3f82809e21b715a290ace46c3680"
+    },
+    {
+      "path": "tools/audit/qualify_jay_output_tail_faults_1215.py",
+      "SHA256": "145179690b3f5309602c9dcd2fcd4f80da1faf896e1d4dab79ae7fba4312c928"
+    },
+    {
+      "path": "tools/audit/check_jay_raw_repeat_1215.py",
+      "SHA256": "df8f88eca3788d8ffd9966d71f8cdc7b1f585e835db54b5b128aebe233465127"
+    }
+  ],
+  "private_native_controls": {
+    "JAY MCCRAY": {
+      "candidate": {
+        "confirm_to_lives_frames": 168,
+        "lives_to_stage_frames": 141,
+        "stage_Main_costs": [
+          13661,
+          14187,
+          30632,
+          19992
+        ],
+        "native_execution": {
+          "ROM_SHA256": "dadb04cf7958196ea2eed50f708340f2ae59c90a8bf8ef3b751957ad5c8b80bb",
+          "script_SHA256": "5be010759b1b6768f67e1b2549eef21ff3e1b6b81269069e769ee19e56f3e631",
+          "emulator_SHA256": "8b92daa209ee5052845e02a663aeb1afd6194eca55d86e6628c51114c61da0a9",
+          "seconds": 3.01,
+          "returncode": 0
+        },
+        "canonical_menu_lives_HUD_and_bottom199_passed": true
+      }
+    },
+    "STEVE HERMANN": {
+      "candidate": {
+        "confirm_to_lives_frames": 167,
+        "lives_to_stage_frames": 150,
+        "stage_Main_costs": [
+          13785,
+          23087,
+          19083,
+          31003,
+          18784
+        ],
+        "native_execution": {
+          "ROM_SHA256": "dadb04cf7958196ea2eed50f708340f2ae59c90a8bf8ef3b751957ad5c8b80bb",
+          "script_SHA256": "b995bbab55722538b51dd6b7301cfdc3a2a8b564d945e27dbb1219db05912850",
+          "emulator_SHA256": "8b92daa209ee5052845e02a663aeb1afd6194eca55d86e6628c51114c61da0a9",
+          "seconds": 3.043,
+          "returncode": 0
+        },
+        "canonical_menu_lives_HUD_and_bottom199_passed": true
+      }
+    }
+  },
+  "checks": {
+    "parent": "5a5bc5615a8492be7b4dcb1c42ca6eb755abc094fc8118ae9a551594c86e5561",
+    "image": "dadb04cf7958196ea2eed50f708340f2ae59c90a8bf8ef3b751957ad5c8b80bb",
+    "results": {
+      "JAY MCCRAY": {
+        "saved": 386648,
+        "cuts": 82,
+        "minimum_sp": 171,
+        "counts": [
+          10855,
+          10855
+        ],
+        "timings": [
+          {
+            "delay": 182,
+            "exit": 141,
+            "misses": 166,
+            "pictures": [
+              "5639ac52214da3ad15e1756af6daa3077caf61e9810466183abf7611f72f51bc",
+              "f17299c1f01dca8fc1c218ef1003d544e713d4b143ad6e7540955fc3c5a44348"
+            ]
+          },
+          {
+            "delay": 168,
+            "exit": 141,
+            "misses": 152,
+            "pictures": [
+              "5639ac52214da3ad15e1756af6daa3077caf61e9810466183abf7611f72f51bc",
+              "f17299c1f01dca8fc1c218ef1003d544e713d4b143ad6e7540955fc3c5a44348"
+            ]
+          }
+        ],
+        "cards": [
+          713,
+          2482,
+          6829
+        ]
+      },
+      "STEVE HERMANN": {
+        "saved": 386648,
+        "cuts": 82,
+        "minimum_sp": 171,
+        "counts": [
+          10855,
+          10855
+        ],
+        "timings": [
+          {
+            "delay": 181,
+            "exit": 150,
+            "misses": 165,
+            "pictures": [
+              "77ee683184da10a746bbd47b48fbd89ec21fa072168731dd62cdec5db4ac1455",
+              "9fa78a04ecd01bde08251ddbd55a7a6921d6a924d59141c35c49802b527c6472"
+            ]
+          },
+          {
+            "delay": 167,
+            "exit": 150,
+            "misses": 151,
+            "pictures": [
+              "77ee683184da10a746bbd47b48fbd89ec21fa072168731dd62cdec5db4ac1455",
+              "9fa78a04ecd01bde08251ddbd55a7a6921d6a924d59141c35c49802b527c6472"
+            ]
+          }
+        ],
+        "cards": [
+          724,
+          2296,
+          3874
+        ]
+      }
+    },
+    "source": "69286ed783f781a0c9e7212341cccac0bc9d8856862fcad2816bb96a40c6c7d9",
+    "test": "1217d4d17c0be62bfef77956750c90c3620b4457cc9f511b01456bf513737834",
+    "faults": [
+      [
+        "JAY MCCRAY",
+        0,
+        2,
+        49408
+      ],
+      [
+        "JAY MCCRAY",
+        0,
+        2,
+        49646
+      ],
+      [
+        "JAY MCCRAY",
+        0,
+        2,
+        50432
+      ],
+      [
+        "JAY MCCRAY",
+        0,
+        3,
+        57119
+      ],
+      [
+        "JAY MCCRAY",
+        1,
+        2,
+        49408
+      ],
+      [
+        "JAY MCCRAY",
+        1,
+        2,
+        49646
+      ],
+      [
+        "JAY MCCRAY",
+        1,
+        2,
+        50432
+      ],
+      [
+        "JAY MCCRAY",
+        1,
+        3,
+        57119
+      ],
+      [
+        "STEVE HERMANN",
+        0,
+        2,
+        49408
+      ],
+      [
+        "STEVE HERMANN",
+        0,
+        2,
+        49646
+      ],
+      [
+        "STEVE HERMANN",
+        0,
+        2,
+        50432
+      ],
+      [
+        "STEVE HERMANN",
+        0,
+        3,
+        57119
+      ],
+      [
+        "STEVE HERMANN",
+        1,
+        2,
+        49408
+      ],
+      [
+        "STEVE HERMANN",
+        1,
+        2,
+        49646
+      ],
+      [
+        "STEVE HERMANN",
+        1,
+        2,
+        50432
+      ],
+      [
+        "STEVE HERMANN",
+        1,
+        3,
+        57119
+      ]
+    ],
+    "retries": 4,
+    "fault_test": "ee4dee4fa4942e662db272de2008bf0dc48f3f82809e21b715a290ace46c3680"
+  }
+}

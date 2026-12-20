@@ -76,6 +76,12 @@ def transform(raw,reverse=False):
         data[i:i+len(a)]=b
     return pages.P.mount(raw,data,OLD if reverse else cookie)
 
+def compose(raw):
+    return transform(raw)
+
+def inverse(image):
+    return transform(image,True)
+
 if __name__=='__main__':
     raw=test.S.T.ROM.read_bytes()
     image=transform(raw)
