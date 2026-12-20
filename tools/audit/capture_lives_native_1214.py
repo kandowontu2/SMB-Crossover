@@ -341,7 +341,8 @@ def main(names):
     script,target=T.B.SHARED/'controller.lua',T.B.SHARED/'candidate.nes';idle=script.read_bytes()
     assert idle.startswith(b'-- Shared Mesen queue idle.')and target.read_bytes()==raw
     path=Path('build/global-lag-1214/dispatch.json');q=json.loads(path.read_bytes())
-    group=q.setdefault('lives_native_foot'if foot else'lives_native_walk'if walk else'lives_native_settled'if settled else'lives_native_transitions'if transition else'lives_native_diagnostics'if diagnostic else'lives_native',{}).setdefault(T.H(image),{})
+    key='lives_native_foot'if foot else'lives_native_walk'if walk else'lives_native_settled'if settled else'lives_native_transitions'if transition else'lives_native_diagnostics'if diagnostic else'lives_native'
+    group=q.setdefault(key,{}).setdefault(T.H(image),{})
     if names==['--remaining']:
         names=[name for name in rows if name not in group or len(group[name]['images'])!=2 or not group[name]['receipt'].get('passed')][:16]
     for name in names:
@@ -379,7 +380,9 @@ def main(names):
                 receipt['menu_foot_pixels']=dict(blue_frame_RGB=blue,floor_matches_blue=same_floor,
                     bounds=[min(x for x,y in points),min(y for x,y in points),max(x for x,y in points),max(y for x,y in points)]if points else None,
                     scope='Actual settled native screenshot RGB compared with unchanged black/blue card backgrounds; invisible same-color sprite pixels remain source-qualified separately.')
-            path.write_text(json.dumps(q))
+            latest=json.loads(path.read_bytes())
+            latest.setdefault(key,{}).setdefault(T.H(image),{})[name]=group[name]
+            path.write_text(json.dumps(latest))
             assert response['passed']and len(response['images'])==2,(name,receipt.get('reason'))
             if foot:
                 witness=receipt['menu_foot_pixels']

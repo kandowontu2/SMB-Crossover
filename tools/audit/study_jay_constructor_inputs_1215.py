@@ -14,6 +14,9 @@ H=lambda b:sha256(b).hexdigest()
 
 def current():
     raw=S.T.ROM.read_bytes()
+    if H(raw)=='9412b7048459c4cfaeb09302df98e5158126049bc5c9d8506bf920fb8547e5c4':
+        import study_cf_overflow_1215 as Cf
+        raw=Cf.inverse(raw)
     if H(raw)=='898c107ea16b55cf2a4d8e54949ac2df09847f4a90ec4f74808765e515840e57':
         import study_jay_pass_1215 as Pass
         raw=Pass.inverse(raw)

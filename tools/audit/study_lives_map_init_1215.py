@@ -288,7 +288,10 @@ def run(names,route='entry',builder=None):
                 assert maps[2]['play']==120 and maps[2]['buttons']==193 and maps[2]['terminal'][:5]==[1,3,12,8,0]
             group[name]=dict(maps=maps,phases=q['controller_frame_phases'],script=result['script_SHA256'])
             print(name,maps,flush=True)
-            path.write_text(json.dumps(data))
+            latest=json.loads(path.read_bytes())
+            key='lives_init_reads' if route=='entry' else 'lives_init_'+route
+            latest.setdefault(key,{}).setdefault(T.H(image),{})[name]=group[name]
+            path.write_text(json.dumps(latest))
     finally:
         script.write_bytes(idle)
         target.write_bytes(raw)
