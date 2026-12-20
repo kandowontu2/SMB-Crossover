@@ -40,7 +40,18 @@ end),emu.eventType.endFrame)
         return Ledger(root)
     from types import SimpleNamespace
     proxy = SimpleNamespace(loads=ledger, dumps=base.json.dumps)
-    with patch.object(component, 'Parent', Identity, create=True), patch.object(base, 'Music', component), \
+    controller = base.Native.controller
+    def extended(*args, **kwargs):
+        # One physical frame may contain two Main returns on catch-up.
+        lua = controller(*args, **kwargs)
+        # The embedded movement profiler can finish before the audio window
+        # on auto-scrolling vehicles. Retain its movement assertion.
+        stop = "finish(true,'Natural roster empty32-Main profile');return"
+        assert lua.count(stop) <= 1 and lua.count('#qm.stage_Main_costs>=4') == 1
+        return lua.replace(stop,'return').replace('#qm.stage_Main_costs>=4',
+            '#qm.stage_Main_costs>=66 and qm.musicProbe and #qm.musicProbe.ticks>=64')
+    with patch.object(base.Native,'controller',extended), \
+         patch.object(component, 'Parent', Identity, create=True), patch.object(base, 'Music', component), \
          patch.object(base, 'HOOK', hook), patch.object(base, 'json', proxy):
         base.run(names)
 

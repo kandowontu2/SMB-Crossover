@@ -46,6 +46,10 @@ if __name__ == '__main__':
     assert hook != audit.HOOK
     names = sys.argv[1:]
     build = compose
+    if names[0] == '--stage-tokens':
+        import study_stage_tokens_1215 as tokens
+        names = names[1:]
+        build = tokens.compose
     if names[0] == '--bowser-respawn':
         import study_bowser_respawn_1215 as bowser
         names = names[1:]

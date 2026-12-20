@@ -14,6 +14,9 @@ H=lambda b:sha256(b).hexdigest()
 
 def current():
     raw=S.T.ROM.read_bytes()
+    if H(raw)=='ca7d1cc1f7e7be7497f6edef6495e6f1264446e145658c151a90f0c7471b41a2':
+        import study_stage_tokens_1215 as Stage
+        raw=Stage.inverse(raw)
     if H(raw)=='f0213d461dd69448b82bf7ca2a981ab3101203772516c2b14916c029cbdabf7a':
         import study_bowser_respawn_1215 as Bowser
         raw=Bowser.inverse(raw)

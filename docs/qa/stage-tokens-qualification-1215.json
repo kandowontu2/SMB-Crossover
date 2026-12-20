@@ -1,0 +1,2067 @@
+{
+  "qualified": true,
+  "installed": false,
+  "parent_SHA256": "f0213d461dd69448b82bf7ca2a981ab3101203772516c2b14916c029cbdabf7a",
+  "image_SHA256": "ca7d1cc1f7e7be7497f6edef6495e6f1264446e145658c151a90f0c7471b41a2",
+  "sources": [
+    {
+      "path": "tools/audit/install_verified_nightly_v1.py",
+      "SHA256": "8fbac12e1836da7fc9e82d2fd9b1d424917f74fd3aa92e8ec1239e39501f449c"
+    },
+    {
+      "path": "tools/audit/capture_lives_native_1214.py",
+      "SHA256": "1d70add1355c1a918aa28f4de8862b717710f2eed21405f4e215ec3c189fbd61"
+    },
+    {
+      "path": "tools/audit/check_stage_tokens_1215.py",
+      "SHA256": "75c770df8f6c6760001290b6eacaa156f4c255e67012ec8776b2e910a896fd65"
+    },
+    {
+      "path": "tools/audit/check_stage_cache_1215.py",
+      "SHA256": "d52ab3070dfde611eb938ea75789d00efdf9187bcab9241667597be8f372c02b"
+    },
+    {
+      "path": "tools/audit/study_stage_tokens_1215.py",
+      "SHA256": "a08581db9186c8e6191fcb4b280be73bc6dc25fdfd8db2b0d0533d231e335df4"
+    },
+    {
+      "path": "tools/audit/study_stage_refill_1215.py",
+      "SHA256": "fc6a27317cf2b87377a2b8e3446d3571fd70dfe0b9fd3769f82257f94a02746a"
+    },
+    {
+      "path": "tools/audit/study_stage_queue_1215.py",
+      "SHA256": "3efcb601531af709a5db9f1b8a9754ec7d53943aca8672769d1b84cc6780196b"
+    },
+    {
+      "path": "tools/audit/study_lives_early_music_1215.py",
+      "SHA256": "2f11ede03fe18a2c2afdfe05c8037edd33ef89ad4830cd0c9a6677078ec4d496"
+    },
+    {
+      "path": "tools/audit/compose_gimmick_refill_only_1215.py",
+      "SHA256": "1825e0d6a8d0e9806834b27c4461a8c8a11b15e89d6dc1999dcd8081c81c4bef"
+    },
+    {
+      "path": "tools/audit/study_gimmick_refill_1215.py",
+      "SHA256": "dfccd7cd648f57ead65d4af58742c531acb63d5c97d6ddac85a2305bc9bb415a"
+    },
+    {
+      "path": "tools/audit/pack_gimmick_lives_1215.py",
+      "SHA256": "e3f95eac854d5bf61d0b8cab72ca6a4faa9ecc13aedbdccb73528b9f4566fa9a"
+    },
+    {
+      "path": "tools/audit/study_gimmick_lives_prewarm_1215.py",
+      "SHA256": "d47c977e869af5dce49c398d229a75a861195c5e929277a03779df7c7bd2e8bb"
+    },
+    {
+      "path": "tools/audit/bind_stage_tokens_1215.py",
+      "SHA256": "32e1a5aae1d0d853d9d1107b30d8a14dcf7a6a114e53062ab26741df611c527c"
+    },
+    {
+      "path": "tools/audit/check_stage_queue_audio_1215.py",
+      "SHA256": "4621a5e28b71ad4877ee757c2c8d7b9465746966bbea306724df458520a8c934"
+    },
+    {
+      "path": "tools/audit/check_lives_music_start_1215.py",
+      "SHA256": "d4986f26cb40c9d89275aa22c4cc7aecd66a43196c25cfd62ed815a7567b43e9"
+    },
+    {
+      "path": "tools/audit/check_gimmick_repeat_1215.py",
+      "SHA256": "59dc4de8912d3c47675b3e463b76cee1071264a8cfda151ad1b9147d59354668"
+    },
+    {
+      "path": "tools/audit/check_stage_pipe_1215.py",
+      "SHA256": "b60798cd5a6522249da97bf583c94c3deea029fad421f420471d05a8c744e336"
+    },
+    {
+      "path": "tools/audit/check_stage_queue_calls_1215.py",
+      "SHA256": "5da97ab8e4295ba495ee1d68c49c9b816e1526165f30c50ae552a9c32cb5ad59"
+    },
+    {
+      "path": "tools/audit/study_lives_phase_cost_1215.py",
+      "SHA256": "cef096b3e3dbdf917c78419be5bcb0ccdb92740b99741b959215d9fc8ecd94ef"
+    },
+    {
+      "path": "tools/audit/audit_lives_respawn_native_1215.py",
+      "SHA256": "92a32dcdae6bb78199a7a282c4fe7dc88fb0cb0ad2c8bf8bbc9eb07a63113f4f"
+    },
+    {
+      "path": "tools/audit/check_gimmick_windows_1215.py",
+      "SHA256": "7d4d38c7b8c69ba5ef0c7c2b5455f98b99b5f19619c19a6a95a554bc5bb7c4ad"
+    }
+  ],
+  "private_native_controls": {
+    "MARIO": {
+      "candidate": {
+        "native_execution": {
+          "ROM_SHA256": "ca7d1cc1f7e7be7497f6edef6495e6f1264446e145658c151a90f0c7471b41a2",
+          "script_SHA256": "85f479399ce787f1c2dfb61cdb9e6459e6067674877072f524700f7c005789ee",
+          "emulator_SHA256": "8b92daa209ee5052845e02a663aeb1afd6194eca55d86e6628c51114c61da0a9",
+          "seconds": 2.379,
+          "returncode": 0
+        },
+        "canonical_menu_lives_HUD_and_bottom199_passed": true,
+        "stage_Main_costs": [
+          11493,
+          9801,
+          15110,
+          15234
+        ],
+        "confirm_to_lives_frames": 17,
+        "lives_to_stage_frames": 144,
+        "images": [
+          "81291757880732628c9fb26dc47aacf002faad1a03cc4b345d33a19d3d6e4bc9",
+          "69442bf8e701cc63468a25e9200797de1103b61a38e2040db160dd196be2af7b"
+        ]
+      }
+    },
+    "MR GIMMICK": {
+      "candidate": {
+        "native_execution": {
+          "ROM_SHA256": "ca7d1cc1f7e7be7497f6edef6495e6f1264446e145658c151a90f0c7471b41a2",
+          "script_SHA256": "895dd8cbf4a1165b4a68af9d79b524ec8f67160f6fd81c17f1fb4cdf18fc746e",
+          "emulator_SHA256": "8b92daa209ee5052845e02a663aeb1afd6194eca55d86e6628c51114c61da0a9",
+          "seconds": 2.297,
+          "returncode": 0
+        },
+        "canonical_menu_lives_HUD_and_bottom199_passed": true,
+        "stage_Main_costs": [
+          14159,
+          13505,
+          32232,
+          17791
+        ],
+        "confirm_to_lives_frames": 41,
+        "lives_to_stage_frames": 138,
+        "images": [
+          "f5ca754646692a5d914f02f80cc259b1f13256e80b2d3bbb69ea4196029cba63",
+          "a1b992b177dfb5dd1655e4d1e82315d61f867bb0a489fa9a68ad6c01aae2a712"
+        ]
+      }
+    },
+    "MEGA MAN": {
+      "candidate": {
+        "native_execution": {
+          "ROM_SHA256": "ca7d1cc1f7e7be7497f6edef6495e6f1264446e145658c151a90f0c7471b41a2",
+          "script_SHA256": "423e266af08fd0c53ae95ab306c5cd12398ba87185fdb7592865ba9f394c2495",
+          "emulator_SHA256": "8b92daa209ee5052845e02a663aeb1afd6194eca55d86e6628c51114c61da0a9",
+          "seconds": 2.388,
+          "returncode": 0
+        },
+        "canonical_menu_lives_HUD_and_bottom199_passed": true,
+        "stage_Main_costs": [
+          13843,
+          15039,
+          17226,
+          17547
+        ],
+        "confirm_to_lives_frames": 19,
+        "lives_to_stage_frames": 153,
+        "images": [
+          "faa8aa4f80ce6a458c34df691276923a383fff23c79b18cef4b1e2051a8bbf0d",
+          "fb4915b6afb8d4b7c96a88f1fe40a3a2ee85e145bfdce204d1be92080f221af8"
+        ]
+      }
+    },
+    "SCROOGE MCDUCK": {
+      "candidate": {
+        "native_execution": {
+          "ROM_SHA256": "ca7d1cc1f7e7be7497f6edef6495e6f1264446e145658c151a90f0c7471b41a2",
+          "script_SHA256": "c133bfc56dfcaee3cc66f3cc13f5bdd6fe272adf5edc62e526b9b2e16509a0ea",
+          "emulator_SHA256": "8b92daa209ee5052845e02a663aeb1afd6194eca55d86e6628c51114c61da0a9",
+          "seconds": 2.334,
+          "returncode": 0
+        },
+        "canonical_menu_lives_HUD_and_bottom199_passed": true,
+        "stage_Main_costs": [
+          20570,
+          8976,
+          21159,
+          21492
+        ],
+        "confirm_to_lives_frames": 19,
+        "lives_to_stage_frames": 153,
+        "images": [
+          "6f595197a5237dc596fd62107e7a6fe44633a7451b6666212a00dc08359a7936",
+          "7ea5330e7c3e2fd1a4a1dc4a4a5d787c1838c704bdba34122a045bb5dbcc261b"
+        ]
+      }
+    },
+    "CELESTE MARIO": {
+      "candidate": {
+        "native_execution": {
+          "ROM_SHA256": "ca7d1cc1f7e7be7497f6edef6495e6f1264446e145658c151a90f0c7471b41a2",
+          "script_SHA256": "3c0bc3902269be66764c8ecc38faa2ab31393e60608bc7babd9c074c8027046b",
+          "emulator_SHA256": "8b92daa209ee5052845e02a663aeb1afd6194eca55d86e6628c51114c61da0a9",
+          "seconds": 2.418,
+          "returncode": 0
+        },
+        "canonical_menu_lives_HUD_and_bottom199_passed": true,
+        "stage_Main_costs": [
+          11761,
+          11084,
+          16258,
+          16469
+        ],
+        "confirm_to_lives_frames": 40,
+        "lives_to_stage_frames": 156,
+        "images": [
+          "80462d432a91cc98b3101936dbe96c5b2f51b3c705fdb71246ed2570f7f77725",
+          "120b7c35838245b7790e56a3a0f937ed3597b1bd8d00867404a91003bba57bbe"
+        ]
+      }
+    },
+    "SMB3 BOWSER": {
+      "candidate": {
+        "native_execution": {
+          "ROM_SHA256": "ca7d1cc1f7e7be7497f6edef6495e6f1264446e145658c151a90f0c7471b41a2",
+          "script_SHA256": "7b400ce6a58a6fc16cdae0fb1dec402f056148457620e1031f9e234c8ec47757",
+          "emulator_SHA256": "8b92daa209ee5052845e02a663aeb1afd6194eca55d86e6628c51114c61da0a9",
+          "seconds": 2.434,
+          "returncode": 0
+        },
+        "canonical_menu_lives_HUD_and_bottom199_passed": true,
+        "stage_Main_costs": [
+          24766,
+          12647,
+          36187,
+          31034
+        ],
+        "confirm_to_lives_frames": 28,
+        "lives_to_stage_frames": 147,
+        "images": [
+          "222de5c06555e7a7acdb4c334d49f3da61ede25cb4e2b78f8905857c12d0ff66",
+          "edf325e920ed011a8628601f55f545f2ca7bdd65b50b6baaa64b51a50d39f3de"
+        ]
+      }
+    }
+  },
+  "phases": [
+    "before_lives",
+    "loading_lives",
+    "visible_lives",
+    "stage"
+  ],
+  "paired_misses": {
+    "MR GIMMICK": [
+      [
+        25,
+        0,
+        1,
+        3
+      ],
+      [
+        25,
+        0,
+        0,
+        0
+      ]
+    ],
+    "MARIO": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "LUIGI": [
+      [
+        2,
+        0,
+        0,
+        0
+      ],
+      [
+        2,
+        0,
+        0,
+        0
+      ]
+    ],
+    "TOAD": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "PEACH": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "SUPERMAAA MARIO": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "KAMIKAZE MARIO": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "CELESTE MARIO": [
+      [
+        23,
+        0,
+        0,
+        0
+      ],
+      [
+        23,
+        0,
+        0,
+        0
+      ]
+    ],
+    "MARIO THE TANK": [
+      [
+        3,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0,
+        0
+      ]
+    ],
+    "MINI MARIO": [
+      [
+        23,
+        0,
+        0,
+        0
+      ],
+      [
+        23,
+        0,
+        0,
+        0
+      ]
+    ],
+    "MEGA GIANT MARIO": [
+      [
+        3,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0,
+        0
+      ]
+    ],
+    "MEGA MAN": [
+      [
+        3,
+        0,
+        0,
+        1
+      ],
+      [
+        3,
+        0,
+        0,
+        0
+      ]
+    ],
+    "PROTO MAN": [
+      [
+        3,
+        0,
+        0,
+        1
+      ],
+      [
+        3,
+        0,
+        0,
+        0
+      ]
+    ],
+    "SAMUS ARAN": [
+      [
+        3,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0,
+        0
+      ]
+    ],
+    "ROGUE DAWN": [
+      [
+        3,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0,
+        0
+      ]
+    ],
+    "BILL RIZER": [
+      [
+        3,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0,
+        0
+      ]
+    ],
+    "LANCE BEAN": [
+      [
+        3,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0,
+        0
+      ]
+    ],
+    "LINK": [
+      [
+        3,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0,
+        0
+      ]
+    ],
+    "ZELDA II LINK": [
+      [
+        3,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0,
+        0
+      ]
+    ],
+    "SIMON BELMONT": [
+      [
+        3,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0,
+        0
+      ]
+    ],
+    "GRANT": [
+      [
+        33,
+        0,
+        0,
+        1
+      ],
+      [
+        33,
+        0,
+        0,
+        0
+      ]
+    ],
+    "SYPHA": [
+      [
+        30,
+        0,
+        0,
+        1
+      ],
+      [
+        30,
+        0,
+        0,
+        1
+      ]
+    ],
+    "ALUCARD": [
+      [
+        32,
+        0,
+        0,
+        1
+      ],
+      [
+        32,
+        0,
+        0,
+        1
+      ]
+    ],
+    "GETSU FUMA": [
+      [
+        26,
+        0,
+        0,
+        1
+      ],
+      [
+        26,
+        0,
+        0,
+        0
+      ]
+    ],
+    "PIT": [
+      [
+        3,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0,
+        0
+      ]
+    ],
+    "GB PIT": [
+      [
+        15,
+        0,
+        0,
+        0
+      ],
+      [
+        15,
+        0,
+        0,
+        0
+      ]
+    ],
+    "RYGAR": [
+      [
+        3,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0,
+        0
+      ]
+    ],
+    "KARNOV": [
+      [
+        25,
+        0,
+        0,
+        2
+      ],
+      [
+        25,
+        0,
+        0,
+        2
+      ]
+    ],
+    "SCROOGE MCDUCK": [
+      [
+        3,
+        0,
+        0,
+        1
+      ],
+      [
+        3,
+        0,
+        0,
+        1
+      ]
+    ],
+    "DARKWING DUCK": [
+      [
+        3,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0,
+        0
+      ]
+    ],
+    "BASS": [
+      [
+        3,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0,
+        0
+      ]
+    ],
+    "ROLL": [
+      [
+        3,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0,
+        0
+      ]
+    ],
+    "QUICK MAN": [
+      [
+        24,
+        0,
+        0,
+        1
+      ],
+      [
+        24,
+        0,
+        0,
+        1
+      ]
+    ],
+    "RYU HAYABUSA": [
+      [
+        3,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0,
+        0
+      ]
+    ],
+    "SHINOBI": [
+      [
+        31,
+        0,
+        0,
+        1
+      ],
+      [
+        31,
+        0,
+        0,
+        0
+      ]
+    ],
+    "THOMAS": [
+      [
+        18,
+        0,
+        0,
+        2
+      ],
+      [
+        18,
+        0,
+        0,
+        2
+      ]
+    ],
+    "SOPHIA III": [
+      [
+        3,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0,
+        0
+      ]
+    ],
+    "METAL STORM": [
+      [
+        22,
+        0,
+        0,
+        1
+      ],
+      [
+        22,
+        0,
+        0,
+        1
+      ]
+    ],
+    "KIRBY": [
+      [
+        3,
+        0,
+        0,
+        2
+      ],
+      [
+        3,
+        0,
+        0,
+        1
+      ]
+    ],
+    "META KNIGHT": [
+      [
+        3,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0,
+        0
+      ]
+    ],
+    "CHIP": [
+      [
+        3,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0,
+        0
+      ]
+    ],
+    "DALE": [
+      [
+        3,
+        0,
+        0,
+        1
+      ],
+      [
+        3,
+        0,
+        0,
+        0
+      ]
+    ],
+    "LITTLE MAC": [
+      [
+        3,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0,
+        0
+      ]
+    ],
+    "DOC LOUIS": [
+      [
+        3,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0,
+        0
+      ]
+    ],
+    "MIKE TYSON": [
+      [
+        3,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0,
+        0
+      ]
+    ],
+    "MIKE JONES": [
+      [
+        3,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0,
+        0
+      ]
+    ],
+    "JAY MCCRAY": [
+      [
+        152,
+        0,
+        0,
+        0
+      ],
+      [
+        152,
+        0,
+        0,
+        0
+      ]
+    ],
+    "STEVE HERMANN": [
+      [
+        151,
+        0,
+        0,
+        1
+      ],
+      [
+        151,
+        0,
+        0,
+        0
+      ]
+    ],
+    "SMB3 MARIO": [
+      [
+        3,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0,
+        0
+      ]
+    ],
+    "SMB3 LUIGI": [
+      [
+        3,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0,
+        0
+      ]
+    ],
+    "SMB3 TOAD": [
+      [
+        3,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0,
+        0
+      ]
+    ],
+    "SMB3 PEACH": [
+      [
+        3,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0,
+        0
+      ]
+    ],
+    "VIC VIPER": [
+      [
+        3,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0,
+        0
+      ]
+    ],
+    "OCTOPUS": [
+      [
+        3,
+        0,
+        0,
+        2
+      ],
+      [
+        3,
+        0,
+        0,
+        1
+      ]
+    ],
+    "TWINBEE": [
+      [
+        3,
+        0,
+        0,
+        2
+      ],
+      [
+        3,
+        0,
+        0,
+        1
+      ]
+    ],
+    "PENTAROU": [
+      [
+        3,
+        0,
+        0,
+        2
+      ],
+      [
+        3,
+        0,
+        0,
+        1
+      ]
+    ],
+    "LEONARDO": [
+      [
+        3,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0,
+        0
+      ]
+    ],
+    "RAPHAEL": [
+      [
+        3,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0,
+        0
+      ]
+    ],
+    "MICHELANGELO": [
+      [
+        3,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0,
+        0
+      ]
+    ],
+    "DONATELLO": [
+      [
+        3,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0,
+        0
+      ]
+    ],
+    "POPO": [
+      [
+        3,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0,
+        0
+      ]
+    ],
+    "NANA": [
+      [
+        3,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0,
+        0
+      ]
+    ],
+    "ALEX": [
+      [
+        3,
+        0,
+        0,
+        1
+      ],
+      [
+        3,
+        0,
+        0,
+        0
+      ]
+    ],
+    "RYAN": [
+      [
+        3,
+        0,
+        0,
+        1
+      ],
+      [
+        3,
+        0,
+        0,
+        0
+      ]
+    ],
+    "FF FIGHTER": [
+      [
+        12,
+        0,
+        0,
+        1
+      ],
+      [
+        12,
+        0,
+        0,
+        1
+      ]
+    ],
+    "FF WHITE MAGE": [
+      [
+        12,
+        0,
+        0,
+        1
+      ],
+      [
+        12,
+        0,
+        0,
+        1
+      ]
+    ],
+    "FF BLACK MAGE": [
+      [
+        12,
+        0,
+        0,
+        1
+      ],
+      [
+        12,
+        0,
+        0,
+        1
+      ]
+    ],
+    "FF THIEF": [
+      [
+        12,
+        0,
+        0,
+        1
+      ],
+      [
+        12,
+        0,
+        0,
+        1
+      ]
+    ],
+    "SUNNY": [
+      [
+        3,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0,
+        0
+      ]
+    ],
+    "RASH": [
+      [
+        12,
+        0,
+        0,
+        0
+      ],
+      [
+        12,
+        0,
+        0,
+        0
+      ]
+    ],
+    "ZITZ": [
+      [
+        12,
+        0,
+        0,
+        0
+      ],
+      [
+        12,
+        0,
+        0,
+        0
+      ]
+    ],
+    "SMB2 MARIO": [
+      [
+        3,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0,
+        0
+      ]
+    ],
+    "SMB2 LUIGI": [
+      [
+        3,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0,
+        0
+      ]
+    ],
+    "SMB2 TOAD": [
+      [
+        3,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0,
+        0
+      ]
+    ],
+    "SMB2 PEACH": [
+      [
+        3,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0,
+        0
+      ]
+    ],
+    "IMAJIN": [
+      [
+        3,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0,
+        0
+      ]
+    ],
+    "LINA": [
+      [
+        3,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0,
+        0
+      ]
+    ],
+    "PAPA": [
+      [
+        3,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0,
+        0
+      ]
+    ],
+    "MAMA": [
+      [
+        3,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0,
+        0
+      ]
+    ],
+    "BUB": [
+      [
+        14,
+        0,
+        0,
+        1
+      ],
+      [
+        14,
+        0,
+        0,
+        1
+      ]
+    ],
+    "BOB": [
+      [
+        14,
+        0,
+        0,
+        1
+      ],
+      [
+        14,
+        0,
+        0,
+        1
+      ]
+    ],
+    "SONIC": [
+      [
+        41,
+        0,
+        0,
+        1
+      ],
+      [
+        40,
+        0,
+        0,
+        1
+      ]
+    ],
+    "SUPER SONIC": [
+      [
+        41,
+        0,
+        0,
+        1
+      ],
+      [
+        41,
+        0,
+        0,
+        1
+      ]
+    ],
+    "SMB3 BOWSER": [
+      [
+        12,
+        0,
+        0,
+        2
+      ],
+      [
+        12,
+        0,
+        0,
+        2
+      ]
+    ],
+    "SMB1 BOWSER": [
+      [
+        11,
+        0,
+        0,
+        0
+      ],
+      [
+        11,
+        0,
+        0,
+        0
+      ]
+    ],
+    "DONKEY KONG": [
+      [
+        4,
+        0,
+        0,
+        0
+      ],
+      [
+        4,
+        0,
+        0,
+        0
+      ]
+    ],
+    "DONKEY KONG JR": [
+      [
+        16,
+        0,
+        0,
+        1
+      ],
+      [
+        16,
+        0,
+        0,
+        1
+      ]
+    ],
+    "HULK HOGAN": [
+      [
+        33,
+        0,
+        0,
+        1
+      ],
+      [
+        33,
+        0,
+        0,
+        1
+      ]
+    ],
+    "TED DIBIASE": [
+      [
+        33,
+        0,
+        0,
+        1
+      ],
+      [
+        33,
+        0,
+        0,
+        1
+      ]
+    ],
+    "BAM BAM BIGELOW": [
+      [
+        33,
+        0,
+        0,
+        1
+      ],
+      [
+        33,
+        0,
+        0,
+        1
+      ]
+    ],
+    "HONKY TONK MAN": [
+      [
+        33,
+        0,
+        0,
+        1
+      ],
+      [
+        33,
+        0,
+        0,
+        1
+      ]
+    ],
+    "RANDY SAVAGE": [
+      [
+        33,
+        0,
+        0,
+        1
+      ],
+      [
+        33,
+        0,
+        0,
+        1
+      ]
+    ],
+    "ANDRE THE GIANT": [
+      [
+        33,
+        0,
+        0,
+        1
+      ],
+      [
+        33,
+        0,
+        0,
+        1
+      ]
+    ],
+    "EXCITEBIKE": [
+      [
+        18,
+        0,
+        0,
+        0
+      ],
+      [
+        18,
+        0,
+        0,
+        0
+      ]
+    ],
+    "PRINCE PERSIA": [
+      [
+        142,
+        0,
+        0,
+        2
+      ],
+      [
+        142,
+        0,
+        0,
+        1
+      ]
+    ],
+    "BURNS": [
+      [
+        147,
+        0,
+        0,
+        2
+      ],
+      [
+        147,
+        0,
+        0,
+        2
+      ]
+    ],
+    "SMITH": [
+      [
+        147,
+        0,
+        0,
+        3
+      ],
+      [
+        147,
+        0,
+        0,
+        2
+      ]
+    ],
+    "IRON": [
+      [
+        147,
+        0,
+        0,
+        3
+      ],
+      [
+        147,
+        0,
+        0,
+        2
+      ]
+    ],
+    "BEANS": [
+      [
+        147,
+        0,
+        0,
+        3
+      ],
+      [
+        147,
+        0,
+        0,
+        2
+      ]
+    ],
+    "ARTHUR": [
+      [
+        24,
+        0,
+        0,
+        1
+      ],
+      [
+        24,
+        0,
+        0,
+        1
+      ]
+    ],
+    "GOKU": [
+      [
+        3,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "physical_audio": {
+    "MR GIMMICK": {
+      "writes": [
+        658,
+        679
+      ],
+      "identical_prefix": 658,
+      "scripts": [
+        "680573b312829d958112f391ba8edcb7ec2423d22c316908348aac5a208a578d",
+        "988044409548ed5a40e2c7faf14b3978ca158e519f6d54ae581f96da32770ad7"
+      ]
+    },
+    "SCROOGE MCDUCK": {
+      "writes": [
+        642,
+        642
+      ],
+      "identical_prefix": 642,
+      "scripts": [
+        "b6b35fddb038ff19b2644adeba3e2f63c59536b07d72ec587c758321a9c652be",
+        "d10e2d6890389227ee9bece59c2a5814dc24efdaab3a0b0f9b2b3c41d4a7e3f9"
+      ]
+    },
+    "SMB3 BOWSER": {
+      "writes": [
+        380,
+        380
+      ],
+      "identical_prefix": 380,
+      "scripts": [
+        "00dfa5ff4b0e0047781cacc3bc3319a87f43d6935048e46f4f68dac89e71d92b",
+        "53deec0674c3b3d282e2e86f85755d95edfaa755e95cb993c452e5afc2522a82"
+      ]
+    },
+    "SUNNY": {
+      "writes": [
+        643,
+        643
+      ],
+      "identical_prefix": 643,
+      "scripts": [
+        "a61a7217e23bc85057f69c767e5154805dfb64361ba0c792d8cf20bb57014cf2",
+        "4d50e0387d3136c4ec190fea92a3e35af84b920fab097fb85cbe9db9ce47c61f"
+      ]
+    },
+    "CELESTE MARIO": {
+      "writes": [
+        1024,
+        1024
+      ],
+      "identical_prefix": 1024,
+      "scripts": [
+        "40f0f03ba403e60d5cbf965262df54b361263776e42eee3eabdef94dc809f402",
+        "bb175cd6df6910b62e3d7a087a6993d33e289c81bade2c5b61b92bedd5738d88"
+      ]
+    },
+    "ZELDA II LINK": {
+      "writes": [
+        531,
+        531
+      ],
+      "identical_prefix": 531,
+      "scripts": [
+        "30ba9377ff52962f2fbc0e2f9051dc69ed3caec4e6f862c8dcabfbb615275ae8",
+        "c4f7311318ba4cfdebc004822332c3db7837160237a8bfa5954a4bcc180556c9"
+      ]
+    },
+    "DALE": {
+      "writes": [
+        463,
+        463
+      ],
+      "identical_prefix": 463,
+      "scripts": [
+        "71390f2730acba5db3316527cd32dbf7171826bd9252ec075899f5617ac81334",
+        "3cf69a0183051b811c25a76e947845743c28e8180a7f8de8d9e417e3833a06c4"
+      ]
+    },
+    "KIRBY": {
+      "writes": [
+        242,
+        242
+      ],
+      "identical_prefix": 242,
+      "scripts": [
+        "bb50d05fb946f171941e8080b47f89ce62cb2fad3160d15b78a28480923c99f7",
+        "4cc966c5c4ebf2a732d73a02544a0f19fa9e5f19e08da47f200f47726dbd8ce4"
+      ]
+    },
+    "STEVE HERMANN": {
+      "writes": [
+        347,
+        347
+      ],
+      "identical_prefix": 347,
+      "scripts": [
+        "3936013dc52f45f478d09d31dd99b1e48b7b4bfc7c400c00768eca203927a9a3",
+        "2f16fe687e50e0da3fe25d1b6245d68594a9af69b65a9eec0dc556674122092a"
+      ]
+    },
+    "OCTOPUS": {
+      "writes": [
+        220,
+        220
+      ],
+      "identical_prefix": 220,
+      "scripts": [
+        "0fe3176076fcc8a492fb6fb620891c553afe6c86e916360ff77f7f917e8b6614",
+        "09db971fd9a91becce004666b6aac1875767f64511fba6a477ccd20b1c1c4841"
+      ]
+    },
+    "SHINOBI": {
+      "writes": [
+        159,
+        159
+      ],
+      "identical_prefix": 159,
+      "scripts": [
+        "9ab83d1ea1cc8cd523aa161dd46d02b8793bfc2a1d666fd8870a6a48a48c748c",
+        "178354aed391158183bfc0c8c5e2ca67dc986fc9c092ba6f24aa29d8b6ccf465"
+      ]
+    },
+    "MEGA MAN": {
+      "writes": [
+        514,
+        514
+      ],
+      "identical_prefix": 514,
+      "scripts": [
+        "aaac738dfd65384a5edc2c9af518587c53bcfb1a48781e059bf0dfe8e0269b0d",
+        "230233c9b75ec25c0ef1527d61ac7da458be09d8481a788b91f726eb153d0bc5"
+      ]
+    },
+    "PROTO MAN": {
+      "writes": [
+        271,
+        271
+      ],
+      "identical_prefix": 271,
+      "scripts": [
+        "00342342455a30e0f1e50af9be7a6dcf95e0a555ab6258ce85c8f1dafb8c892d",
+        "f05adbfcfa2318ac1c40730d5d604be4ed83c90959f970f717ddaa8c4983ada7"
+      ]
+    },
+    "PRINCE PERSIA": {
+      "writes": [
+        157,
+        157
+      ],
+      "identical_prefix": 157,
+      "scripts": [
+        "f970d7c8e51f4469c5ae810e5988df8768a1b4e585ae57fe39fe08f1898c73f9",
+        "fe0d409a086a58992c765ed1d257d4d0e6215fbaca7a0cf96233ad55b30b9ab5"
+      ]
+    },
+    "FF FIGHTER": {
+      "writes": [
+        391,
+        391
+      ],
+      "identical_prefix": 391,
+      "scripts": [
+        "26bc6c4c271a38c845b834fba28811fe0068720b3cd1f6ea184986ccae7934d2",
+        "13e7b10f5a4b880f2ea4dd0a09db4fcae13bf4682dba04c70e984c2ace88a05f"
+      ]
+    },
+    "ALEX": {
+      "writes": [
+        327,
+        327
+      ],
+      "identical_prefix": 327,
+      "scripts": [
+        "ad556b9e05c12400b5dc6a3d0faafa4a3e35ce5fe175cce23bdb4c92e66858fd",
+        "fda2d7c004a66cb1b7967b02bd2058c078d5900bcdd574ee09dcf342363cebdd"
+      ]
+    },
+    "RYAN": {
+      "writes": [
+        265,
+        265
+      ],
+      "identical_prefix": 265,
+      "scripts": [
+        "7b300f98f3d152481d1fbf87fcf428d42459cf51ec55c2be1e5506cff8af3f43",
+        "449e119d078ec666eee7e04140b3535599ebf8c8a2f7ed3c7d1bacd02fdd6614"
+      ]
+    },
+    "BURNS": {
+      "writes": [
+        146,
+        146
+      ],
+      "identical_prefix": 146,
+      "scripts": [
+        "17d3bf2e2053ab0821298b46b63cae40fd4fa28ca493462dd614a0100bdf1e40",
+        "cabbd05e17974fb61cac2c56e27e37dc7483720dc60a9767d9db206b65220fcc"
+      ]
+    }
+  },
+  "water": [
+    {
+      "cues": [
+        [
+          128,
+          1,
+          0,
+          819
+        ],
+        [
+          1,
+          1,
+          2,
+          987
+        ],
+        [
+          128,
+          0,
+          0,
+          1801
+        ],
+        [
+          2,
+          0,
+          2,
+          1824
+        ]
+      ],
+      "down": true,
+      "driver": 2,
+      "farthest": 899,
+      "frames": 180,
+      "jumps": 8,
+      "level": "5-2",
+      "note": "182,177,16,1,1 339,166,36,1,2 457,197,12,1,4 627,181,36,1,6 766,126,36,1,7 889,152,24,1,8 ",
+      "start": 1861,
+      "theme": 2,
+      "ticks": 180,
+      "tones": 53,
+      "variant": 1,
+      "writes": 250
+    },
+    {
+      "cues": [
+        [
+          128,
+          1,
+          0,
+          819
+        ],
+        [
+          1,
+          1,
+          1,
+          986
+        ],
+        [
+          128,
+          0,
+          0,
+          1789
+        ],
+        [
+          2,
+          0,
+          1,
+          1811
+        ]
+      ],
+      "down": true,
+      "driver": 2,
+      "farthest": 898,
+      "frames": 180,
+      "jumps": 8,
+      "level": "5-2",
+      "note": "182,177,16,1,1 339,166,36,1,2 457,197,12,1,4 627,181,36,1,6 764,127,36,1,7 895,152,16,1,8 ",
+      "start": 1849,
+      "theme": 2,
+      "ticks": 180,
+      "tones": 56,
+      "variant": 1,
+      "writes": 256
+    }
+  ],
+  "repeats": {
+    "MEGA MAN": {
+      "cards": [
+        469,
+        1014,
+        1562
+      ],
+      "deaths": [
+        168,
+        168
+      ],
+      "script": "0d584a45b3ea5c5fba30b9aad336637e5b83a151270f435f18b114df30b6c734"
+    },
+    "BURNS": {
+      "cards": [
+        709,
+        1348,
+        1985
+      ],
+      "deaths": [
+        169,
+        169
+      ],
+      "script": "afb8605fc6184741db9cf3ea0e9bbf363cfbf9e41c1cc74034d70262a2379e00"
+    },
+    "SCROOGE MCDUCK": {
+      "cards": [
+        469,
+        980,
+        1487
+      ],
+      "deaths": [
+        150,
+        150
+      ],
+      "script": "45c785959f10d63d9f84c7538b17048eb49ed59d5ecb3e1e1ff1a148be3a9fd7"
+    },
+    "CELESTE MARIO": {
+      "cards": [
+        550,
+        1060,
+        1563
+      ],
+      "deaths": [
+        208,
+        208
+      ],
+      "script": "6ad332968ed472ab8b92699355df60dd9120eca170611172f05f1028ff48a7e2"
+    },
+    "FF FIGHTER": {
+      "cards": [
+        550,
+        1081,
+        1608
+      ],
+      "deaths": [
+        120,
+        120
+      ],
+      "script": "1faecf389ba79d1e5fb93f82cb7f9542948251fe9e6da39f36ed7daadeb57f1f"
+    },
+    "MINI MARIO": {
+      "cards": [
+        573,
+        1198,
+        1817
+      ],
+      "deaths": [
+        168,
+        168
+      ],
+      "script": "c543541cc3f2308a0cf65c7b16b6c731156dc7f63ac491fd4e9a731f22b24878"
+    },
+    "SUNNY": {
+      "cards": [
+        553,
+        1098,
+        1638
+      ],
+      "deaths": [
+        168,
+        168
+      ],
+      "script": "5c612cedb9c58555289dd48b8c449142307627a3bef93b6a92865fd3e0f0913d"
+    },
+    "SMB3 BOWSER": {
+      "cards": [
+        526,
+        2088,
+        3653
+      ],
+      "deaths": [
+        150,
+        150
+      ],
+      "script": "8ff655dbfb7cfd3179f4c77ae8057752b61d89241017d840e7551d0ea9e21c6c"
+    },
+    "SMB1 BOWSER": {
+      "cards": [
+        537,
+        2504,
+        4466
+      ],
+      "deaths": [
+        150,
+        150
+      ],
+      "script": "1adfa8f1c3f1b6194d84a8783c3999caf093188ad1c489275019d85866ba7567"
+    },
+    "MR GIMMICK": {
+      "cards": [
+        527,
+        2104,
+        3739
+      ],
+      "deaths": [
+        3,
+        3
+      ],
+      "script": "b6989734baf7aaa35d37671d97608e30d66cff4349603b28524625a73b90c142"
+    }
+  },
+  "scope": "101 canonical starts through four gameplay updates. 10 current controls, 91 pre-Bowser reset controls. Gimmick still misses three reads over eight gameplay frames. No zero-lag claim."
+}

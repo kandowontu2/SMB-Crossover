@@ -67,7 +67,8 @@ def run(names):
                 assert result['passed'] and not result['images'], result['receipt'].get('reason')
                 q = result['receipt']['qm']
                 probe = q['musicProbe']
-                assert len(probe['ticks']) == 64 and len(q['stage_Main_costs']) >= 66
+                assert len(probe['ticks']) == 64 and len(q['stage_Main_costs']) >= 66, (
+                    name, t.H(image), len(probe['ticks']), len(q['stage_Main_costs']), probe['total'], probe['first'])
                 probe['script'] = result['script_SHA256']
                 group.setdefault(t.H(image), {})[name] = probe
                 observed.append(probe)
