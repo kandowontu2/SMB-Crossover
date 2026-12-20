@@ -108,7 +108,7 @@ def extended(lua,attack):
     lua=lua.replace('local function mappedCell(a)', '''
 for _,pc in ipairs({0xa49b,0xbafe,0xa349,0xa40f,0xb680,0xaf3a,0xbf4a,0xa26d,0xaf51}) do
  emu.addMemoryCallback(guarded(function(a)
-  if not tracking or not qm.maps or r(15)~=11 then return end
+  if not qm.maps or r(15)~=11 then return end
   local m=qm.maps
   m.owner=m.owner or {r(0x6002),r(0x5fe5),r(0x6007)}
   m.trace=m.trace or {}
@@ -119,8 +119,9 @@ for _,pc in ipairs({0xa49b,0xbafe,0xa349,0xa40f,0xb680,0xaf3a,0xbf4a,0xa26d,0xaf
 end
 emu.addMemoryCallback(guarded(function(a)
  local p=emu.convertAddress(a)
- if not tracking or not p or p.memType~=emu.memType.nesPrgRom or p.address~=3*8192+0x13f0 then return end
- if qm.maps.card then
+ if r(0x771)~=1 or not p or p.memType~=emu.memType.nesPrgRom or p.address~=3*8192+0x13f0 then return end
+ -- Native Mario can skip the guest shadow-map clear entirely.
+ if not qm.maps or qm.maps.card then
   dirty={};age=0
   qm.maps={written={0,0,0,0,0},early=0,examples={},indexedStoreReads=0,maxScroll=0,play=0,skippedClear=true}
   table.insert(runs,qm.maps)
@@ -278,6 +279,10 @@ def run(names,route='entry'):
             assert result['passed'] and not result['images'],result.get('receipt',{}).get('reason',list(result))
             q=result['receipt']['qm']
             maps=q.get('maps') if route=='entry' else q['map_runs']
+            if route=='repeat':
+                assert [m.get('lives') for m in maps]==[2,1,0],(name,[(m.get('card'),m.get('lives'),m.get('play')) for m in maps])
+                assert all(m.get('dead',0)>0 and m.get('card') for m in maps[:2])
+                assert maps[2]['play']==120 and maps[2]['buttons']==193 and maps[2]['terminal'][:5]==[1,3,12,8,0]
             group[name]=dict(maps=maps,phases=q['controller_frame_phases'],script=result['script_SHA256'])
             print(name,maps,flush=True)
             path.write_text(json.dumps(data))
