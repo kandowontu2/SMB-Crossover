@@ -1,0 +1,292 @@
+{
+  "qualified": true,
+  "installed": false,
+  "parent_SHA256": "44cf561dedf14e71121292fc2c53a5fdf3331d8f90e8c84d43c1c7579dfcf7b1",
+  "image_SHA256": "40ec2f546505bb7b4d5daa736472c0e053e9b34e4d2701c0d4c4046c7949d7e8",
+  "sources": [
+    {
+      "path": "tools/audit/bind_sunny_death_1215.py",
+      "SHA256": "d9faa4dc2bccacce9e59a47b3b6523c0219fdfebd9324fb77d5b7d78deee378c"
+    },
+    {
+      "path": "tools/audit/compose_sunny_death_1215.py",
+      "SHA256": "2183816992f9ab4e4368d32d5ae67180495893a06bbe0e2390e6d6ee796be5da"
+    },
+    {
+      "path": "tools/audit/study_sunny_respawn_1215.py",
+      "SHA256": "e253a2888edc6a4a6e96823719f5bdee04b81d0d769c5e4161ab2815c2b5a559"
+    },
+    {
+      "path": "tools/audit/study_lives_map_init_1215.py",
+      "SHA256": "308cd8d3c3ebd7496edce6d2ad4dbcf9b50c8dacca5be504506402f6f03f3e62"
+    },
+    {
+      "path": "tools/audit/check_lives_death_1215.py",
+      "SHA256": "bbe546a5f9d10879a24e471f884fd85c80ffcda6eafc606402c099872a26a72b"
+    },
+    {
+      "path": "tools/audit/study_lives_phase_cost_1215.py",
+      "SHA256": "80f860390c8c479a702e37a48d40b0bfd958e6a364ab0a3156ba396b2e0a5385"
+    },
+    {
+      "path": "tools/audit/install_verified_nightly_v1.py",
+      "SHA256": "8fbac12e1836da7fc9e82d2fd9b1d424917f74fd3aa92e8ec1239e39501f449c"
+    },
+    {
+      "path": "tools/audit/capture_lives_native_1214.py",
+      "SHA256": "1d70add1355c1a918aa28f4de8862b717710f2eed21405f4e215ec3c189fbd61"
+    }
+  ],
+  "private_native_controls": {
+    "SUNNY": {
+      "parent": {
+        "confirm_to_lives_frames": 20,
+        "lives_to_stage_frames": 153,
+        "stage_Main_costs": [
+          12423,
+          11423,
+          18060,
+          18271
+        ],
+        "screenshots": [
+          "b72f0f180fe4aeebbb5abf14522c3f8a0599e0e5892c134b747fc62f6196e47c",
+          "0e9b5f8260613d0ba3854d775622cae5ef081f972f15e9d76fa524c93e3be7cc"
+        ],
+        "native_execution": {
+          "ROM_SHA256": "44cf561dedf14e71121292fc2c53a5fdf3331d8f90e8c84d43c1c7579dfcf7b1",
+          "script_SHA256": "383206921f2c00032718c9b37dad8c4151c04e66058f46a771f2007acce323d6",
+          "emulator_SHA256": "8b92daa209ee5052845e02a663aeb1afd6194eca55d86e6628c51114c61da0a9",
+          "seconds": 2.583,
+          "returncode": 0
+        },
+        "canonical_menu_lives_HUD_and_bottom199_passed": true
+      },
+      "candidate": {
+        "confirm_to_lives_frames": 20,
+        "lives_to_stage_frames": 153,
+        "stage_Main_costs": [
+          12423,
+          11423,
+          18060,
+          18271
+        ],
+        "screenshots": [
+          "b72f0f180fe4aeebbb5abf14522c3f8a0599e0e5892c134b747fc62f6196e47c",
+          "0e9b5f8260613d0ba3854d775622cae5ef081f972f15e9d76fa524c93e3be7cc"
+        ],
+        "native_execution": {
+          "ROM_SHA256": "40ec2f546505bb7b4d5daa736472c0e053e9b34e4d2701c0d4c4046c7949d7e8",
+          "script_SHA256": "01652253ab0ab7276cd65804b24a43556760d6198fc19a239c0dc3e0908032f0",
+          "emulator_SHA256": "8b92daa209ee5052845e02a663aeb1afd6194eca55d86e6628c51114c61da0a9",
+          "seconds": 2.542,
+          "returncode": 0
+        },
+        "canonical_menu_lives_HUD_and_bottom199_passed": true
+      }
+    },
+    "MINI MARIO": {
+      "parent": {
+        "confirm_to_lives_frames": 40,
+        "lives_to_stage_frames": 153,
+        "stage_Main_costs": [
+          12508,
+          8406,
+          14554,
+          13238
+        ],
+        "screenshots": [
+          "cdb781bf5cd738ec52371d649fbc6b21ddae275c9089cea9080817a54ac32916",
+          "aaa103a1ceafd9bfcf05fe1900b4eb242e2c5ecdbd19bbab175ded4f80455f30"
+        ],
+        "native_execution": {
+          "ROM_SHA256": "44cf561dedf14e71121292fc2c53a5fdf3331d8f90e8c84d43c1c7579dfcf7b1",
+          "script_SHA256": "aff28adfc19f0e7eaa5b84a6e4b6bc0e432879b7bb84b7b0e8761b1178269369",
+          "emulator_SHA256": "8b92daa209ee5052845e02a663aeb1afd6194eca55d86e6628c51114c61da0a9",
+          "seconds": 2.588,
+          "returncode": 0
+        },
+        "canonical_menu_lives_HUD_and_bottom199_passed": true
+      },
+      "candidate": {
+        "confirm_to_lives_frames": 40,
+        "lives_to_stage_frames": 153,
+        "stage_Main_costs": [
+          12508,
+          8406,
+          14554,
+          13238
+        ],
+        "screenshots": [
+          "cdb781bf5cd738ec52371d649fbc6b21ddae275c9089cea9080817a54ac32916",
+          "aaa103a1ceafd9bfcf05fe1900b4eb242e2c5ecdbd19bbab175ded4f80455f30"
+        ],
+        "native_execution": {
+          "ROM_SHA256": "40ec2f546505bb7b4d5daa736472c0e053e9b34e4d2701c0d4c4046c7949d7e8",
+          "script_SHA256": "f9b60804c276da9d4a0383ff165358b67fd1da23771f0dea549c0d07e9efede3",
+          "emulator_SHA256": "8b92daa209ee5052845e02a663aeb1afd6194eca55d86e6628c51114c61da0a9",
+          "seconds": 2.565,
+          "returncode": 0
+        },
+        "canonical_menu_lives_HUD_and_bottom199_passed": true
+      }
+    },
+    "BURNS": {
+      "parent": {
+        "confirm_to_lives_frames": 181,
+        "lives_to_stage_frames": 141,
+        "stage_Main_costs": [
+          31661,
+          10231,
+          35235,
+          24899
+        ],
+        "screenshots": [
+          "fc104852df83bc13954d3c1d1b845d6ce78c27fda791935a324248b2151d3029",
+          "5fa996d34d17b48b3f74f3ef592cf0c7634e53e7b243143ac9baeed5ac14ec53"
+        ],
+        "native_execution": {
+          "ROM_SHA256": "44cf561dedf14e71121292fc2c53a5fdf3331d8f90e8c84d43c1c7579dfcf7b1",
+          "script_SHA256": "9413e1131e25025b537f5d4bacd5681a3186efc5d9e41823ce9f9d626ed59f24",
+          "emulator_SHA256": "8b92daa209ee5052845e02a663aeb1afd6194eca55d86e6628c51114c61da0a9",
+          "seconds": 3.418,
+          "returncode": 0
+        },
+        "canonical_menu_lives_HUD_and_bottom199_passed": true
+      },
+      "candidate": {
+        "confirm_to_lives_frames": 181,
+        "lives_to_stage_frames": 141,
+        "stage_Main_costs": [
+          31661,
+          10231,
+          35235,
+          24899
+        ],
+        "screenshots": [
+          "fc104852df83bc13954d3c1d1b845d6ce78c27fda791935a324248b2151d3029",
+          "5fa996d34d17b48b3f74f3ef592cf0c7634e53e7b243143ac9baeed5ac14ec53"
+        ],
+        "native_execution": {
+          "ROM_SHA256": "40ec2f546505bb7b4d5daa736472c0e053e9b34e4d2701c0d4c4046c7949d7e8",
+          "script_SHA256": "6802d5bc3b08014b14a4d50e6d581cf9628175f389679f97faf54883197802ef",
+          "emulator_SHA256": "8b92daa209ee5052845e02a663aeb1afd6194eca55d86e6628c51114c61da0a9",
+          "seconds": 2.796,
+          "returncode": 0
+        },
+        "canonical_menu_lives_HUD_and_bottom199_passed": true
+      }
+    },
+    "MEGA MAN": {
+      "parent": {
+        "confirm_to_lives_frames": 19,
+        "lives_to_stage_frames": 153,
+        "stage_Main_costs": [
+          20218,
+          11505,
+          17354,
+          17411
+        ],
+        "screenshots": [
+          "faa8aa4f80ce6a458c34df691276923a383fff23c79b18cef4b1e2051a8bbf0d",
+          "fb4915b6afb8d4b7c96a88f1fe40a3a2ee85e145bfdce204d1be92080f221af8"
+        ],
+        "native_execution": {
+          "ROM_SHA256": "44cf561dedf14e71121292fc2c53a5fdf3331d8f90e8c84d43c1c7579dfcf7b1",
+          "script_SHA256": "8adcd80bf0f42b0a94387379c43fd83b0f2489ef3b485743aee84b01d7f7e35a",
+          "emulator_SHA256": "8b92daa209ee5052845e02a663aeb1afd6194eca55d86e6628c51114c61da0a9",
+          "seconds": 2.337,
+          "returncode": 0
+        },
+        "canonical_menu_lives_HUD_and_bottom199_passed": true
+      },
+      "candidate": {
+        "confirm_to_lives_frames": 19,
+        "lives_to_stage_frames": 153,
+        "stage_Main_costs": [
+          20218,
+          11505,
+          17354,
+          17411
+        ],
+        "screenshots": [
+          "faa8aa4f80ce6a458c34df691276923a383fff23c79b18cef4b1e2051a8bbf0d",
+          "fb4915b6afb8d4b7c96a88f1fe40a3a2ee85e145bfdce204d1be92080f221af8"
+        ],
+        "native_execution": {
+          "ROM_SHA256": "40ec2f546505bb7b4d5daa736472c0e053e9b34e4d2701c0d4c4046c7949d7e8",
+          "script_SHA256": "50721d6e41da629bc5ac08f0b6f456657797acecf79d23c4f540962a1b257ef5",
+          "emulator_SHA256": "8b92daa209ee5052845e02a663aeb1afd6194eca55d86e6628c51114c61da0a9",
+          "seconds": 2.373,
+          "returncode": 0
+        },
+        "canonical_menu_lives_HUD_and_bottom199_passed": true
+      }
+    }
+  },
+  "deaths": {
+    "SUNNY": {
+      "cards": [
+        553,
+        1100,
+        1642
+      ],
+      "death_frames": 168,
+      "script": "cc7bfdad05c5ab480c3d2dde92bf54c7771fd4fd414b4539630f54402df1e124"
+    },
+    "MINI MARIO": {
+      "cards": [
+        573,
+        1200,
+        1821
+      ],
+      "death_frames": 168,
+      "script": "2af05383b6a7a8286773ef15dbe712024e9d0f62a2fbe182922d0ee5728c7479"
+    },
+    "BURNS": {
+      "cards": [
+        726,
+        1367,
+        2006
+      ],
+      "death_frames": 168,
+      "script": "7bb67a9cbb3af96f7defd3308e5839faa156ee68fc22ee198d299e7fcde947b2"
+    },
+    "MEGA MAN": {
+      "cards": [
+        468,
+        1013,
+        1561
+      ],
+      "death_frames": 168,
+      "script": "e8b95916da5811e2a9f0907dd60e7a075346f825280b541ba34fcb278a0a8410"
+    },
+    "MARIO": {
+      "cards": [
+        454,
+        1032,
+        1619
+      ],
+      "death_frames": 208,
+      "script": "915c8d5f0dc76adf10ba016f54d6a35d182ecad41232f43334e8e41e6dee5a31"
+    },
+    "SAMUS ARAN": {
+      "cards": [
+        480,
+        1018,
+        1559
+      ],
+      "death_frames": 180,
+      "script": "eeb4a77884fc8aa0c9ed1fa6cdf9c61c35de59b6ed5750e4af270d760fa82b10"
+    }
+  },
+  "interrupts": {
+    "image": "40ec2f546505bb7b4d5daa736472c0e053e9b34e4d2701c0d4c4046c7949d7e8",
+    "heads": 45,
+    "cuts": {
+      "IRQ": 147,
+      "NMI": 147
+    },
+    "minimum_SP": 202
+  },
+  "scope": "PRG1 A49B..<A4FE Sunny timed death only. No experimental loader changes."
+}
