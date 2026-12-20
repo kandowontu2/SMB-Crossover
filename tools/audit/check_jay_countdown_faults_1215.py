@@ -8,10 +8,14 @@ import qualify_jay_output_tail_faults_1215 as f
 T,N,Q,S=f.T,f.N,f.Q,f.S
 
 class CPU(S.CPU):
+    compare_pc=0xba68
+    def phase(self,m):
+        return m.ram[1][0x1836]
+
     def step(self):
         m=self.memory
-        if self.pc==0xba68 and m.rawtags[1]==1 and getattr(m,'inject',None):
-            if (m.ram[1][0x1836],m.rawtags[2],m[3]+256*m[4])==m.inject:
+        if self.pc==self.compare_pc and m.rawtags[1]==1 and getattr(m,'inject',None):
+            if (self.phase(m),m.rawtags[2],m[3]+256*m[4])==m.inject:
                 self.a^=1
                 m.inject=None
         return super().step()
@@ -22,10 +26,15 @@ def run():
     data=json.loads(gate.out.read_bytes())
     record=data['jay_countdown_1215']
     assert record['image']==gate.test.H(image)
+    cases=exercise(image,record['results'])
+    record.update(faults=cases,retries=4,fault_test=gate.test.H(Path(__file__).read_bytes()))
+    gate.out.write_text(json.dumps(data))
+
+def exercise(image,names,CPU=CPU):
     cookie=gate.build.pages.P.P.carrier(image)[0x39d:0x3ad]
     cases=[]
     with patch.object(S,'Bus',Q.Bus),patch.object(S,'CPU',CPU):
-        for name in record['results']:
+        for name in names:
             seed,_=S.cold(image,name)
             with T.context(),patch.object(N,'NesMPU',CPU),patch.object(T.Q.P.O.UI.F,'NesMPU',CPU),patch.object(T.B.Profile,'normal_nmi',S.Profile.normal_nmi):
                 Q.fields(seed)
@@ -50,8 +59,7 @@ def run():
                             Q.equal(clean,m,cookie,cookie)
                         cases.append((name,phase,bank,addr))
                         print(cases[-1],flush=True)
-    record.update(faults=cases,retries=4,fault_test=gate.test.H(Path(__file__).read_bytes()))
-    gate.out.write_text(json.dumps(data))
+    return cases
 
 if __name__=='__main__':
     run()

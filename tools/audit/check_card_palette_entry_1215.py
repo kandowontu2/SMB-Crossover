@@ -53,7 +53,7 @@ end),emu.callbackType.exec,0xb2c7)
 local task=coroutine.create(function()''')
 
 
-if __name__=='__main__':
+def verify():
     t=browse.T
     raw=t.B.ROM.read_bytes()
     image=trial.compose(raw)
@@ -62,6 +62,7 @@ if __name__=='__main__':
     idle=script.read_bytes()
     assert idle.startswith(b'-- Shared Mesen queue idle.') and target.read_bytes()==raw
     pairs=[]
+    trace=[]
     try:
         for rom in (raw,image):
             script.write_text(controller(rom),encoding='utf8')
@@ -70,13 +71,15 @@ if __name__=='__main__':
             assert result['passed'],result['receipt']['reason']
             rows=result['receipt']['results']
             print(t.H(rom),len(rows),rows[-1]['calls'],rows[-1]['bad'],flush=True)
+            trace.append(dict(ROM=t.H(rom),heroes=len(rows),calls=rows[-1]['calls'],
+                              bad=rows[-1]['bad'],music_script=result['script_SHA256']))
             pairs.append(rows)
         before,after=pairs
-        assert len(before)>=70 and len(set(r['hero'] for r in before))==len(before)
+        assert len(before)==72 and len(set(r['hero'] for r in before))==len(before)
         assert before[-1]['bad']>0 and after[-1]['bad']==0
         for a,b in zip(before,after,strict=True):
             assert a['hero']==b['hero'] and a['colors']==b['colors'] and a['oam']==b['oam'],a['hero']
-        for rom in (raw,image):
+        for item,rom in zip(trace,(raw,image),strict=True):
             script.write_text(rogue(rom),encoding='utf8')
             target.write_bytes(rom)
             result=t.B.Native.run(script,target,t.B.SHARED/'capture',t.H(rom),180)
@@ -85,6 +88,12 @@ if __name__=='__main__':
             print('Rogue',row,flush=True)
             assert row['rogue']>0 and row['heads']>=row['rogue']
             assert row['bad']==(row['heads'] if rom==raw else 0)
+            item.update(rogue=row,rogue_script=result['script_SHA256'])
+        return trace
     finally:
         script.write_bytes(idle)
         target.write_bytes(raw)
+
+
+if __name__=='__main__':
+    verify()
