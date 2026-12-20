@@ -38,6 +38,15 @@ end),emu.callbackType.exec,0xd644)
 emu.addMemoryCallback(guarded(function() polled=true end),emu.callbackType.read,0x4016)
 local controllerRead=false''').replace(frame,frame+'''
  local cm=qm.maps
+ if cm and cm.card and not cm.entry then
+  cm.timer=cm.timer or {}
+  local value=r(0x79d)
+  if cm.lastTimer~=value or cm.lastTask~=r(0x73f) then
+   table.insert(cm.timer,{frame-cm.card,value,r(0x77c),r(0x73f),r(0x773)})
+   cm.lastTimer=value
+   cm.lastTask=r(0x73f)
+  end
+ end
  if cm and cm.card and frame>cm.card+1 then
   if not cm.entry and r(0x771)==1 and r(0x773)==3 then cm.entry=frame end
   local key=not cm.entry and 'cardWindow' or frame==cm.entry and 'boundary' or 'stageWindow'
@@ -90,11 +99,13 @@ if __name__ == '__main__':
         import compose_gimmick_refill_only_1215 as component
     if '--scheduled' in sys.argv:
         from compose_gimmick_refill_only_1215 import Scheduled as component
+    if '--clear' in sys.argv:
+        import study_gimmick_clear_1215 as component
     with (patch.object(audit,'extended',route),
           patch.dict(sys.modules,study_lives_mirror_palette_1215=component),
           patch.object(sys,'argv',[__file__,choice,'MR GIMMICK'])):
         runpy.run_module('study_lives_phase_cost_1215',run_name='__main__')
-    if any(flag in sys.argv for flag in ('--refill','--combined','--standalone','--scheduled')):
+    if any(flag in sys.argv for flag in ('--refill','--combined','--standalone','--scheduled','--clear')):
         import json
         from pathlib import Path
         data = json.loads(Path('build/global-lag-1214/dispatch.json').read_bytes())
