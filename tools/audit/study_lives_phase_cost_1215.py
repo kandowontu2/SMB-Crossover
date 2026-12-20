@@ -44,5 +44,42 @@ if __name__ == '__main__':
   end
   if base then''')
     assert hook != audit.HOOK
-    with patch.object(audit, 'HOOK', hook), patch.object(audit, 'timed', compose):
-        audit.run(sys.argv[1:], 'repeat')
+    names = sys.argv[1:]
+    build = compose
+    if names[0] == '--sunny':
+        import study_sunny_respawn_1215 as sunny
+        names = names[1:]
+        build = sunny.compose
+    if names[0] == '--installed-control':
+        names = names[1:]
+        build = lambda raw: raw
+    if names[0] == '--cf-direct':
+        import study_cf_direct_runs_1215 as direct
+        names = names[1:]
+        build = direct.compose
+    if names[0] == '--mirror':
+        import study_lives_mirror_palette_1215 as trial
+        names = names[1:]
+        def build(raw):
+            image = trial.compose(raw)
+            assert trial.inverse(image) == raw
+            return image
+    extend = audit.extended
+    if '--jump' in names:
+        names.remove('--jump')
+        def route(lua, attack):
+            text = extend(lua, attack)
+            text = text.replace('frame<=2600','frame<=5600').replace('first_stage_frame>=1520','first_stage_frame>=4400')
+            before = 'a=playing and attack and age%68>=25 and age%68<51'
+            assert text.count(before) == 1
+            text = text.replace(before, 'a=playing and age%68>=16 and age%68<62 and (256*r(0x5c)+r(0x75)<1000 or #runs>=3)')
+            text = text.replace('b=playing and attack and age%12<6','b=playing and (#runs<3 or age%12<6)')
+            return text.replace('   qm.maps.play=age', '''   qm.maps.play=age
+   if age%120==0 then
+    qm.maps.route=qm.maps.route or {}
+    table.insert(qm.maps.route,{age,256*r(0x5c)+r(0x75),r(0xbd),r(0xdc),r(0x75f)})
+   end''')
+    else:
+        route = extend
+    with patch.object(audit, 'HOOK', hook), patch.object(audit, 'extended', route):
+        audit.run(names, 'repeat', builder=build)

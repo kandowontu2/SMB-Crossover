@@ -173,9 +173,9 @@ local function mappedCell(a)''')
 DEATH=16+8192+0x49b
 OLD=bytes.fromhex('ad0260c908f05cc90690138d6a01a9fe8d6c01a9ba8d6d01a9ce205a0160c90390138d6a01a9428d6c01a9a38d6d01a996205a0160c902d0138d6a01a98e8d6c01a9ba8d6d01a9df205a0160c901d0138d6a01a93a8d6c01a9af8d6d01a988205a0160')
 
-def timed(raw):
+def timed(raw, sunny=False):
     assert raw[DEATH:DEATH+99]==OLD
-    code,_=F.assemble('''lda $6002
+    source='''lda $6002
  beq Native
  cmp #8
  beq Native
@@ -222,14 +222,17 @@ Call:
  jsr $015a
  rts
 Native:
- nop''',0xa49b)
+ nop'''
+    if sunny:
+        source=source.replace(' cmp #31',' cmp #23\n beq Timed\n cmp #31')
+    code,_=F.assemble(source,0xa49b)
     assert len(code)<=100
     patch=code[:-1].ljust(99,b'\xea')
     assert raw[DEATH+99:DEATH+104]==bytes.fromhex('ad4a07c9f0')
-    check_dispatch(patch)
+    check_dispatch(patch, (23,31,41) if sunny else (31,41))
     return raw[:DEATH]+patch+raw[DEATH+99:]
 
-def check_dispatch(patch):
+def check_dispatch(patch, timed_owners=(31,41)):
     """Compare at FarCall entry or after Native's timer comparison."""
     from py65.devices.mpu6502 import MPU
     cpu=MPU()
@@ -248,13 +251,13 @@ def check_dispatch(patch):
         raise AssertionError(owner)
     for flags in (0,255):
         for owner in range(256):
-            expect=enter(OLD,1 if owner in (31,41) else owner,flags)
-            if owner in (31,41):expect[-1][0]=owner
+            expect=enter(OLD,1 if owner in timed_owners else owner,flags)
+            if owner in timed_owners:expect[-1][0]=owner
             assert enter(patch,owner,flags)==expect,owner
 
-def run(names,route='entry'):
+def run(names,route='entry',builder=None):
     raw=T.B.ROM.read_bytes()
-    image=raw if route=='control' else timed(raw) if route in ('timed','repeat') else compose(raw)
+    image=builder(raw) if builder else raw if route=='control' else timed(raw) if route in ('timed','repeat') else compose(raw)
     if route not in ('control','timed','repeat'):assert inverse(image)==raw
     path=F.Path('build/global-lag-1214/dispatch.json')
     data=json.loads(path.read_bytes())
@@ -280,7 +283,7 @@ def run(names,route='entry'):
             q=result['receipt']['qm']
             maps=q.get('maps') if route=='entry' else q['map_runs']
             if route=='repeat':
-                assert [m.get('lives') for m in maps]==[2,1,0],(name,[(m.get('card'),m.get('lives'),m.get('play')) for m in maps])
+                assert [m.get('lives') for m in maps]==[2,1,0],(name,[(m.get('card'),m.get('lives'),m.get('play'),m.get('terminal'),m.get('dead'),m.get('samples',[])[-1:],m.get('route',[])[-3:]) for m in maps])
                 assert all(m.get('dead',0)>0 and m.get('card') for m in maps[:2])
                 assert maps[2]['play']==120 and maps[2]['buttons']==193 and maps[2]['terminal'][:5]==[1,3,12,8,0]
             group[name]=dict(maps=maps,phases=q['controller_frame_phases'],script=result['script_SHA256'])
