@@ -1,0 +1,756 @@
+{
+  "schema": "jay-c116-shared-pointer-source-1221/v1",
+  "source_only": true,
+  "source_qualified": true,
+  "native_qualified": false,
+  "installable": false,
+  "installed": false,
+  "full_goal_complete": false,
+  "aggregate": {
+    "path": "build/menu-nmi-copy-publish-1215/receipt.json",
+    "SHA256": "0adf0194de0720bb3eca5688d4c0c0d3b5011acd4f2fa02dd8397eccb4346abf",
+    "bytes": 6291369
+  },
+  "preserved_C16_canonical_SHA256": "f612e5c5e77197b7f0d8025e795c536cf25ae09d5215b2b8933dd1f840d6fc4c",
+  "preserved_positive_canonical_SHA256": "24de80d904cbdceadb122948f001db27df73567d0e099f913bacffca22b79db6",
+  "projection": "Only repetitive14018 cut records omitted; exact canonical hash/count and all assertions retained. Earlier finite wrapper retained literally.",
+  "proof": {
+    "stages": {
+      "finite": {
+        "passed": true,
+        "pointer_domains": {
+          "full-active0-control0": 65536,
+          "attribute-active1-control0": 65536,
+          "attribute-active3-control0": 65536,
+          "attribute-active255-control0": 65536,
+          "native-control6": 65536,
+          "cancel-control7": 65536
+        },
+        "pointer_cases": 393216,
+        "rawP_SP_cases": 131072,
+        "all256rawP_by_all256SP_for_full_and_attribute": true,
+        "all256_A_X_Y_factor_cases": 3072,
+        "full_raw_AXYP_SP_PC_and_every_native_write_exact": true,
+        "all_other_native_memory_literal_by_write_domain": true,
+        "write_addresses": [
+          0,
+          1,
+          24053,
+          29677
+        ],
+        "unchanged_callback_boundary": 49152,
+        "ordered_IO_writes_before_boundary": 0,
+        "component_cycle_saving_range": [
+          -7,
+          0
+        ],
+        "reached_heads": [
+          105,
+          101
+        ],
+        "actual_entry_registers": [
+          244,
+          0,
+          0,
+          180,
+          215,
+          52520
+        ],
+        "physical_InvHudActive_owner": [
+          0,
+          7582
+        ],
+        "unmasked_actual_IRQ_owner": {
+          "passed": true,
+          "actual_entry": [
+            194,
+            7,
+            91,
+            49,
+            222,
+            346
+          ],
+          "physical_owner": [
+            0,
+            7582
+          ],
+          "IRQ_heads": [
+            [
+              254,
+              32768
+            ],
+            [
+              254,
+              32769
+            ],
+            [
+              254,
+              32770
+            ],
+            [
+              254,
+              32771
+            ],
+            [
+              254,
+              32774
+            ],
+            [
+              254,
+              32777
+            ],
+            [
+              254,
+              32779
+            ],
+            [
+              254,
+              32780
+            ],
+            [
+              254,
+              32781
+            ],
+            [
+              254,
+              32784
+            ],
+            [
+              254,
+              32786
+            ],
+            [
+              254,
+              32789
+            ],
+            [
+              254,
+              32791
+            ],
+            [
+              254,
+              32794
+            ],
+            [
+              254,
+              32796
+            ],
+            [
+              254,
+              32797
+            ],
+            [
+              254,
+              32798
+            ],
+            [
+              254,
+              32801
+            ],
+            [
+              254,
+              32804
+            ],
+            [
+              254,
+              32806
+            ],
+            [
+              254,
+              32808
+            ],
+            [
+              254,
+              32809
+            ],
+            [
+              254,
+              32810
+            ],
+            [
+              254,
+              32811
+            ],
+            [
+              254,
+              32812
+            ],
+            [
+              254,
+              32813
+            ],
+            [
+              254,
+              32814
+            ],
+            [
+              254,
+              32815
+            ],
+            [
+              254,
+              32818
+            ],
+            [
+              254,
+              32821
+            ],
+            [
+              254,
+              32824
+            ],
+            [
+              254,
+              32827
+            ],
+            [
+              254,
+              32828
+            ],
+            [
+              254,
+              32829
+            ],
+            [
+              254,
+              32830
+            ],
+            [
+              254,
+              32831
+            ],
+            [
+              254,
+              32832
+            ],
+            [
+              254,
+              32833
+            ],
+            [
+              254,
+              32834
+            ],
+            [
+              254,
+              32835
+            ]
+          ],
+          "write_domain": [
+            8197,
+            8198,
+            20776
+          ],
+          "low_bank_before_after": [
+            0,
+            0
+          ],
+          "InvHudActive_before_after": [
+            0,
+            0
+          ],
+          "no_owner_or_5113_write": true
+        },
+        "decimal_model": "NES ADC/SBC ignore D while raw D remains unchanged; local CE timing6, global table literal.",
+        "scope": "Genuine initialized normal-NMI entry/template. Every pointer stops at the same unchanged PnPaletteScreenUpdate entry, with no external call or fabricated return frame. Complete real continuations are separate. RawP/SP/AXY factors are explicit component inputs, not natural interrupt frames."
+      },
+      "actual": {
+        "passed": true,
+        "actual_whole_normal_NMI_rows": [
+          {
+            "source": "MARIO",
+            "saved_cycles": 0,
+            "child": {
+              "callback_AXYP_SP_PC": [
+                244,
+                128,
+                0,
+                54,
+                217,
+                58299
+              ],
+              "terminal": [
+                85,
+                113,
+                151,
+                49,
+                224,
+                23296
+              ],
+              "cycles": 2420,
+              "InvHudActive_reads": [],
+              "masked_IRQ_checks": 0,
+              "IO_SHA256": "1fa81fdc2b872ae26e04cac086f5bbfd7668cb6af17c4259203de38e9bf29716",
+              "IO_writes": 78
+            },
+            "whole_normal_NMI": true
+          },
+          {
+            "source": "HULK HOGAN",
+            "saved_cycles": 0,
+            "child": {
+              "callback_AXYP_SP_PC": [
+                244,
+                128,
+                0,
+                54,
+                217,
+                58299
+              ],
+              "terminal": [
+                85,
+                113,
+                151,
+                49,
+                224,
+                23296
+              ],
+              "cycles": 2149,
+              "InvHudActive_reads": [],
+              "masked_IRQ_checks": 0,
+              "IO_SHA256": "d64c8ea6de13a138402495ce7fafb4acb202f3f17771a17d9f18ad89f91fe000",
+              "IO_writes": 79
+            },
+            "whole_normal_NMI": true
+          },
+          {
+            "source": "RASH",
+            "saved_cycles": 0,
+            "child": {
+              "callback_AXYP_SP_PC": [
+                244,
+                128,
+                0,
+                54,
+                217,
+                58299
+              ],
+              "terminal": [
+                85,
+                113,
+                151,
+                49,
+                224,
+                23296
+              ],
+              "cycles": 2153,
+              "InvHudActive_reads": [],
+              "masked_IRQ_checks": 0,
+              "IO_SHA256": "bd10f5f5ae3635aed0d97bfcd77177a2d33a9003c16c1e2c87decc1f77fec490",
+              "IO_writes": 79
+            },
+            "whole_normal_NMI": true
+          },
+          {
+            "source": "MINI MARIO",
+            "saved_cycles": 0,
+            "child": {
+              "callback_AXYP_SP_PC": [
+                244,
+                128,
+                0,
+                54,
+                217,
+                58299
+              ],
+              "terminal": [
+                85,
+                113,
+                151,
+                49,
+                224,
+                23296
+              ],
+              "cycles": 2420,
+              "InvHudActive_reads": [],
+              "masked_IRQ_checks": 0,
+              "IO_SHA256": "1fa81fdc2b872ae26e04cac086f5bbfd7668cb6af17c4259203de38e9bf29716",
+              "IO_writes": 78
+            },
+            "whole_normal_NMI": true
+          },
+          {
+            "source": "VIC VIPER",
+            "saved_cycles": 0,
+            "child": {
+              "callback_AXYP_SP_PC": [
+                244,
+                128,
+                0,
+                54,
+                217,
+                58299
+              ],
+              "terminal": [
+                85,
+                113,
+                151,
+                49,
+                224,
+                23296
+              ],
+              "cycles": 1771,
+              "InvHudActive_reads": [],
+              "masked_IRQ_checks": 0,
+              "IO_SHA256": "4efbd28aa0d66eeb0bc2a72c92195c0fb361fe0ec669f47061f555b9f0c5e41a",
+              "IO_writes": 67
+            },
+            "whole_normal_NMI": true
+          }
+        ],
+        "structured_complete_callbacks": 282,
+        "palette_capture_cases": 9,
+        "raw_callback_terminal_AXYP_SP_PC_native_live_stack_all8WRAM_maps_PPU_ordered_IO_exact": true,
+        "component_cycle_saving_range": [
+          -7,
+          0
+        ],
+        "all_reached_guard_heads_IRQ_masked": true,
+        "hardware_NMI_bit_classes": [
+          128
+        ],
+        "low_banks": [
+          0
+        ],
+        "minimum_SP": 173,
+        "IRQ_masked_and_source_NMI_head_cuts": 14018,
+        "head_visits": 14564,
+        "ordered_IO_record_SHA256": "8aa23f13344d942deeb4ca20d26b944019529090b22f31be1101aad9d0fcecb5",
+        "scope": "Real initialized inputs/whole normal NMIs; structured complete callbacks retain genuine saved frames. Source NMI cuts execute actual vector/return and preserve raw registers/live stack/all33SMC/low-bank/InvHudActive, with exact parent/child state and ordered I/O. Source cuts do not claim hardware NMI timing or DMC/native qualification.",
+        "cuts_canonical_SHA256": "77c661a347aaf78cf4abfbfcf9d29a65fba72c216e48bf25a44c3985a58ab8ee",
+        "cut_records_in_detailed_aggregate": 14018
+      }
+    },
+    "history": [
+      {
+        "failure": "AssertionError()",
+        "source_SHA256": "2675358a08e19434ff3b3034e11b356a472abed3626bc7c0ff63be3a71bda9b5",
+        "stage": "actual",
+        "scope": "Failed qualifier/observer attempt, never reclassified as a pass.",
+        "retained_traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\kando\\Documents\\ChatGPT\\SMB Crossover\\tools\\audit\\qualify_jay_c116_shared_pointer_1221.py\", line 240, in run\n    elif stage=='actual':q['stages']['actual']=actual(parent,child,before,after)\n                                               ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\kando\\Documents\\ChatGPT\\SMB Crossover\\tools\\audit\\qualify_jay_c116_shared_pointer_1221.py\", line 171, in actual\n    a=P.invoke(memory,regs,parent,before,{},None,True);b=P.invoke(memory,regs,child,after,{},None,True)\n  File \"C:\\Users\\kando\\Documents\\ChatGPT\\SMB Crossover\\tools\\audit\\study_jay_c116_shared_pointer_1221.py\", line 216, in invoke\n    assert m[c.pc],('Callback BRK',T.point(c));c.step()\n                                               ~~~~~~^^\n  File \"C:\\Users\\kando\\Documents\\ChatGPT\\SMB Crossover\\tools\\audit\\qualify_jay_c116_shared_pointer_1221.py\", line 149, in step\n    ctrl=[v for at,v in m.joint_io_writes if at==0x2000];assert ctrl\n                                                                ^^^^\nAssertionError\n"
+      }
+    ],
+    "source_only": true,
+    "source_qualified": true,
+    "native_qualified": false,
+    "installable": false,
+    "installed": false,
+    "ROM_files": 0,
+    "Mesen": false,
+    "DMA_changed": false,
+    "typed_SEC_tail_added": false,
+    "controller_changed": false,
+    "source_SHA256": "8fc125c08166fbb2aee890b4f831f164f3540332af8890ed30cc8c5ddd721c2f",
+    "frozen_component_SHA256": "c197f802482e9571c8dbfa662218d5057788d4e889941c647c0a7ddb67a5cd3e",
+    "parent_SHA256": "152f76a636cdf2418d0e34f04baba6c7df7471f7d803fe9175fe0836b32e8e85",
+    "candidate_SHA256": "dacd09a23a7b93e37139bd317300fefabcd9cfcae2ab630847de8f1ebdfbef4b",
+    "normalized_source_SHA256": "a1464b5bae60663f3bf586fcfa0691d82fd3ecd8f875912a82cfcf556789e8f1",
+    "frozen_dependencies": {
+      "tools\\audit\\study_jay_menu_deadline_1215.py": "72341f0d23a8afbdc9eaa201d3ae3e709b69c1ae9da34a75731c01ee22c54b57",
+      "tools\\audit\\study_jay_mount_marker4_1215.py": "43089e8e17599dbb716024c63b0a60898a17172dc229d16c1d0bf79e368559f5",
+      "tools\\audit\\study_jay_quota_reset_1215.py": "aa05e7e4dc4561684e6f57fc1e3015b9b6678f6f6ae6bf62acd0de3c90c958e5",
+      "tools\\audit\\study_jay_bg11_current_1215.py": "72ffcecf5d390c17dff7340afd076a9713367a259e689a39b885ab101ee2c9c1",
+      "tools\\audit\\study_jay_bg11_fifo_1215.py": "6a18e99f7fa29a225d9bd347faf9241cda169e14fe7ea58361f444f960eb7413",
+      "tools\\audit\\study_jay_kernel_early_1215.py": "dcdc2e3e45083645fdaeea01a0ace25c16151f4b3957201163692e6b210eb269",
+      "tools\\audit\\study_jay_kernel_funding_1215.py": "1c5dd5ce763cb68da29f0b35d0d641902f2bbebf86517964a2edbb3d25c6dc0d",
+      "tools\\audit\\study_jay_kernel_fifo_1215.py": "66d3f6486ba002a72e7a8e916e15d0f6c0c881e37bace8e296566b072557a822",
+      "tools\\audit\\study_jay_kernel_space_1215.py": "60250ff8e295cf64b274e7eb7f24f118d9209491f77af8d87410e531f4170949",
+      "tools\\audit\\study_jay_fifo_current_1215.py": "4d880d6365c31f058e1a50a46eb7a06689180bb7e9aa089643691005fdfd1613",
+      "tools\\audit\\study_jay_compact_current_1215.py": "5ecebecbcbe24f09c1b78a1a4427a42955f5eb1a45592a07ab95871219e7d07a",
+      "tools\\audit\\study_jay_pending_current_1215.py": "e620ae14a0e80d62326a067169c7d5e087b463a35612e8cc8d074a9310f1f355",
+      "tools\\audit\\study_jay_pending_portrait_1215.py": "5214676642878603d467296786e10110b3eb1ae1a245d746fb2045aa0393596c",
+      "tools\\audit\\study_jay_inner_preserve_1215.py": "5edcc26f352f0c78e7b64b195f6a9d6069f0728c5294bdfe06f2541d208912dc",
+      "tools\\audit\\study_jay_screen_identity_1215.py": "893b981a3ac4e2fbffa6169f12969115ac8aabe8c5495e48c22d488c530fcd4f",
+      "tools\\audit\\study_jay_typed_nmi_bridge_v4_1215.py": "a1b463c8be336c7357ddab833b0fc1d9e49b9ccae29022b187ddfc2118674046",
+      "tools\\audit\\study_jay_typed_nmi_bridge_v3_1215.py": "11157bb9b2538b5ec5bc3997ab487a696ccf8bfca5f5fd83bfebc53adeed210d",
+      "tools\\audit\\study_jay_typed_nmi_bridge_v2_1215.py": "2dc3832f44e8bdc7ac3fc9109b6defb9d6c958eb5f966d11e23123e26a804718",
+      "tools\\audit\\compose_menu_nmi_header_1215.py": "45086c97ce77d43a2462505aa45f71c62a4089a7c86e7eeaa951c22f9ad5ccb5",
+      "tools\\audit\\component_chr_compact_local_1212.py": "90dde9a1ecb3d1e1920b50121ae870cc4e410dfb6ea9d3e40fc4e1c7577e3031",
+      "tools\\audit\\study_jay_fifo_y_reader_1221.py": "c007b02bd3791aebb7a130ffd35dd629a89fb32ea1a1a900ff06229bdeb9311a",
+      "tools\\audit\\study_jay_context_smc_span_1221.py": "dfc678e244728153d8e7244cfd3c0f70b4197d5aa2e723583e11429833cbf723",
+      "tools\\audit\\study_jay_context_quota92_1221.py": "7272f8605b97396cf15f8bcd46d93fa9881e56050437a8fe594c760f36a41fcc",
+      "tools\\audit\\study_jay_context_smc16_1221.py": "f593b314981a26555ca4d55b955de089feea69eefd8db31d0832e9db4bb57b38",
+      "tools\\audit\\qualify_jay_smc16_1221.py": "4f4bbd3edcc29186e7dca4aa7c647581e1f1a15515ee80a4bd348f4e0a0df6ab",
+      "tools\\audit\\prove_jay_nextbank_1221.py": "11f75289bf320132681190b6fa798954256c49ac6dd8d450468b64ee06a4f8bf",
+      "tools\\audit\\qualify_jay_context_faults_1221.py": "c9012c31105e66d221f4b4ab25d7a3e089923430377a41f2d2acc2fe4dd3a5ab"
+    },
+    "canonical_C16_SHA256": "f612e5c5e77197b7f0d8025e795c536cf25ae09d5215b2b8933dd1f840d6fc4c",
+    "preserved_positive_SHA256": "24de80d904cbdceadb122948f001db27df73567d0e099f913bacffca22b79db6",
+    "exact_journal": {
+      "file_start": 953656,
+      "before_hex": "ad7107f025082401301fad450148a9ec8d155120adaf900d8d1551adcbbfc901d00320d8bb688d155128aded731064ad9e7dd034ad7407d049adae04c92ad00da50fc908d007ad7507d002f046a500c9afd033a501c904d02dad9f7dd028adae04c92a90214cbecdad7407c906f024c900d013a500c9afd00da501c904d0074cf4cdc906f00daded7329038ded73a9018df55d4c00c0adaf04c920d0e9adb004c922d0e2adb104c91cd0dbadce04c923d0d4adcf04c9c0d0cdadd004c908d0c6a9d98500a9048501b84caecdaded73297c4a4aaaadae04c954b0ab8a18690bcdae049002d0a0bdaf04c923d099bdb004c9c0d092bdb104c908d08badae04c920b00baded7329038ded734cbbcde000f011a9009daf048a4820828068aaa9239daf048a1869ba8500a904690085014caecdeaeaad4601c981d006b100aa4c9bc9b1000a4c5180eaea",
+      "after_hex": "ad7107f025082401301fad450148a9ec8d155120adaf900d8d1551adcbbfc901d00320d8bb688d155128aded73105cad9e7dd039ad7407d041adae04c92ad00da50fc908d007ad7507d002f03ea500c9afd02ba501c904d025ad9e7dd066ad9f7dd01badae04c92a90144cb6cdad7407c906f017c900d006f0d3c906f00daded7329038ded73a9018df55d4c00c0adaf04c920d0e9adb004c922d0e2adb104c91cd0dbadce04c923d0d4adcf04c9c0d0cdadd004c908d0c6a9d98500a9048501b84ca6cdaded73297c4a4aaaadae04c954b0ab8a18690bcdae049002d0a0bdaf04c923d099bdb004c9c0d092bdb104c908d08badae04c920b00baded7329038ded734cb3cde000f011a9009daf048a4820828068aaa9239daf048a1869ba8500a904690085014ca6cdeaeaeaeaeaeaeaeaeaeaad4601c981d006b100aa4c9bc9b1000a4c5180eaea"
+    },
+    "stage_bindings": {
+      "finite": {
+        "source_SHA256": "31bea1c4ae1f66f0b350c8ad0d5de4b25bd564261e623601161b71a212e2b058",
+        "installed_SHA256": "e55aeec94f3626f87a65fa40a9eee53f781e0a7a5e24abd719ccedda1032dfec",
+        "operational_Pin_SHA256": "6ecb6709098788cb6c6ed05293586a309faa000e2f894c298e8228f9c0d7b61c"
+      },
+      "actual": {
+        "source_SHA256": "8fc125c08166fbb2aee890b4f831f164f3540332af8890ed30cc8c5ddd721c2f",
+        "installed_SHA256": "e55aeec94f3626f87a65fa40a9eee53f781e0a7a5e24abd719ccedda1032dfec",
+        "operational_Pin_SHA256": "6ecb6709098788cb6c6ed05293586a309faa000e2f894c298e8228f9c0d7b61c"
+      }
+    },
+    "new_proof_inputs": {
+      "tools\\audit\\verify_native_relocation.py": "1bab7154bc2e5468e827087d14030a7e30c4d3676db5e775ef15de4d0c34ce11",
+      "C:\\Users\\kando\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\py65\\devices\\mpu6502.py": "15d93835b4f279b702270d9a0b417938291347ec57cc12d9e0307cd344d381fe"
+    },
+    "branch_head_reader_closure": {
+      "passed": true,
+      "unchanged_semantic_heads": 118,
+      "shared_aliases": [
+        [
+          26,
+          44
+        ],
+        [
+          27,
+          45
+        ],
+        [
+          28,
+          46
+        ],
+        [
+          29,
+          47
+        ],
+        [
+          30,
+          48
+        ],
+        [
+          31,
+          49
+        ]
+      ],
+      "new_edges": {
+        "BEQ_FullGeneral": -45,
+        "BNE_Attr": 102
+      },
+      "external_C116_body_operand_leads": [],
+      "public_CD28_and_header_CE5B_literal": true,
+      "scope": "Current exact function CFG/read-operand correspondence. Shared paths additionally require stable physical InvHudActive; imported/RDA reader closure inherits frozen V4 proof, not a new global inventory."
+    },
+    "IRQ_owner_write_closure": {
+      "passed": true,
+      "physical_PRG126": [
+        32768,
+        32836
+      ],
+      "SHA256": "8af1e8156ac2ae750a69466fd0437f18d089645a0df552b01f02345b8a3e55b9",
+      "one_straightline_path": [
+        [
+          32768,
+          "PHA"
+        ],
+        [
+          32769,
+          "TXA"
+        ],
+        [
+          32770,
+          "PHA"
+        ],
+        [
+          32771,
+          "BIT $5204"
+        ],
+        [
+          32774,
+          "LDA $0138"
+        ],
+        [
+          32777,
+          "AND #$01"
+        ],
+        [
+          32779,
+          "ASL A"
+        ],
+        [
+          32780,
+          "ASL A"
+        ],
+        [
+          32781,
+          "STA $2006"
+        ],
+        [
+          32784,
+          "LDA #$00"
+        ],
+        [
+          32786,
+          "STA $5128"
+        ],
+        [
+          32789,
+          "LDA #$20"
+        ],
+        [
+          32791,
+          "STA $2005"
+        ],
+        [
+          32794,
+          "AND #$f8"
+        ],
+        [
+          32796,
+          "ASL A"
+        ],
+        [
+          32797,
+          "ASL A"
+        ],
+        [
+          32798,
+          "LDX $0137"
+        ],
+        [
+          32801,
+          "STA $0137"
+        ],
+        [
+          32804,
+          "LDA #$00"
+        ],
+        [
+          32806,
+          "BIT $03"
+        ],
+        [
+          32808,
+          "NOP"
+        ],
+        [
+          32809,
+          "NOP"
+        ],
+        [
+          32810,
+          "NOP"
+        ],
+        [
+          32811,
+          "TXA"
+        ],
+        [
+          32812,
+          "LSR A"
+        ],
+        [
+          32813,
+          "LSR A"
+        ],
+        [
+          32814,
+          "LSR A"
+        ],
+        [
+          32815,
+          "ORA $0137"
+        ],
+        [
+          32818,
+          "STX $2005"
+        ],
+        [
+          32821,
+          "STA $2006"
+        ],
+        [
+          32824,
+          "STX $0137"
+        ],
+        [
+          32827,
+          "NOP"
+        ],
+        [
+          32828,
+          "NOP"
+        ],
+        [
+          32829,
+          "NOP"
+        ],
+        [
+          32830,
+          "NOP"
+        ],
+        [
+          32831,
+          "NOP"
+        ],
+        [
+          32832,
+          "PLA"
+        ],
+        [
+          32833,
+          "TAX"
+        ],
+        [
+          32834,
+          "PLA"
+        ],
+        [
+          32835,
+          "RTI"
+        ]
+      ],
+      "nonstack_write_addresses": [
+        311,
+        8197,
+        8198,
+        20776
+      ],
+      "no_InvHudActive_or_5113_write": true
+    },
+    "observed_wrapper_versions": {
+      "finite": {
+        "SHA256": "31bea1c4ae1f66f0b350c8ad0d5de4b25bd564261e623601161b71a212e2b058",
+        "source": "\"\"\"Bounded source proof of frozen C116 eight-byte space funding only.\"\"\"\nfrom pathlib import Path\nfrom hashlib import sha256\nfrom collections import Counter\nfrom unittest.mock import patch\nimport argparse,itertools,json,traceback\nimport study_jay_c116_shared_pointer_1221 as P\nimport verify_native_relocation as NES\n\nROOT=Path(__file__).resolve().parents[2]\nH=lambda b:sha256(b).hexdigest()\nJ=lambda v:json.dumps(v,sort_keys=True,separators=(',',':')).encode()\nKEY='C116_shared_pointer_source_qualification_1221'\nPOSITIVE_SHA='c197f802482e9571c8dbfa662218d5057788d4e889941c647c0a7ddb67a5cd3e'\nCHILD='dacd09a23a7b93e37139bd317300fefabcd9cfcae2ab630847de8f1ebdfbef4b'\nCANONICAL='f612e5c5e77197b7f0d8025e795c536cf25ae09d5215b2b8933dd1f840d6fc4c'\n\n\ndef seed(parent,name='VIC VIPER'):\n    identity=P.R.Probe.I.Current.Cadence.Previous.roster(parent)[name]\n    m=P.R.full_menu(parent,identity['slot'])\n    for _ in range(identity['cycle']):\n        P.N.put(m,NmiDisable=255);P.T.Q.P.O.UI.key(m,32)\n        m.budget_selected_name=P.T.Q.P.O.UI.menu_name(m)[0];P.R.Probe.I.Hot.normal_nmi(m)\n    assert m.budget_selected_name==name\n    m.capture_irq=True;P.N.put(m,NmiDisable=255);P.T.Q.P.O.UI.key(m,8)\n    assert m.irq_witness\n    return (*P.capture(m),m.irq_witness)\n\n\nclass Flat(list):\n    def __init__(self,values):super().__init__(values);self.writes=[]\n    def __setitem__(self,at,value):\n        assert isinstance(at,int)\n        self.writes.append((at,value));list.__setitem__(self,at,value)\n\n\nclass CPU(NES.NesMPU):\n    cycletime=list(NES.NesMPU.cycletime);cycletime[0xce]=6\n\n\nFULL=bytes((0x20,0x22,28))+bytes(range(28))+bytes((0x23,0xc0,8))+bytes((0xaa,)*8)+b'\\0'\nATTR=bytes((0x23,0xc0,8))+bytes((0xaa,)*8)+bytes((0x23,0x46,20))+bytes((0x24,)*20)+b'\\0'\n\n\ndef domains():\n    common=dict(DisableScreenFlag=0,GameEngineSubroutine=7,InvHudPhysical=0)\n    return [(name,dict(common,X5HudChrUpper=upper,InvHudActive=active,VRAM_Buffer_AddrCtrl=control,\n        VRAM_Buffer1_Offset=len(packet)-1),packet)for name,upper,active,control,packet in(\n        ('full-active0-control0',0x85,0,0,FULL),('attribute-active1-control0',0x83,1,0,ATTR),\n        ('attribute-active3-control0',0x83,3,0,ATTR),('attribute-active255-control0',0x83,255,0,ATTR),\n        ('native-control6',0x85,3,6,FULL),('cancel-control7',0x85,0,7,FULL))]\n\n\ndef finite(parent,child,before,after,checkpoint):\n    with P.T.context(),patch.object(P.T.W,'ControllerBus',P.Bus),patch.object(P.N,'Bus',P.Bus),\\\n         patch.object(P.N,'NesMPU',P.CPU),patch.object(P.T.Q.P.O.UI.F,'NesMPU',P.CPU):\n        saved,regs,owner=seed(parent)\n    assert P.physical(saved)[0]==0\n    template=list(saved);assert template[P.OWNER]==P.physical(saved)[1]\n    states=[];boundaries=[];counts=Counter();write_domain=set();savings=[];heads=[set(),set()]\n    for raw,program in((parent,before),(child,after)):\n        memory=Flat(template);start=P.C.off(116,0xc000)\n        list.__setitem__(memory,slice(0xc000,0xe000),raw[start:start+8192])\n        states.append((memory,CPU(memory=memory,pc=P.C.PRE),program))\n        boundaries.append(program['symbols']['PnPaletteScreenUpdate'])\n    assert boundaries==[0xc000,0xc000]\n    previous=[set(),set()]\n    def one(fields,packet,pointer,flags=regs[3],sp=regs[4],axy=None):\n        results=[]\n        for side,(m,c,program)in enumerate(states):\n            for at in previous[side]:list.__setitem__(m,at,template[at])\n            modified={0,1,0x771};list.__setitem__(m,0x771,0)\n            for name,value in fields.items():\n                at=program['symbols'][name];list.__setitem__(m,at,value);modified.add(at)\n            for i,value in enumerate(packet):list.__setitem__(m,0x4af+i,value);modified.add(0x4af+i)\n            list.__setitem__(m,0,pointer&255);list.__setitem__(m,1,pointer>>8)\n            m.writes=[];c.a,c.x,c.y=axy or tuple(regs[:3]);c.p,c.sp,c.pc=flags,sp,P.C.PRE;c.processorCycles=0\n            for _ in range(160):\n                if c.pc==boundaries[side]:break\n                assert P.C.PRE<=c.pc<program['symbols']['PreEnd'],('Owned guard or unchanged boundary only',hex(c.pc))\n                assert m[c.pc]!=0x20,'No external call in the all-pointer component domain'\n                heads[side].add(c.pc);c.step()\n            else:raise AssertionError('Finite guard bound')\n            written={at for at,value in m.writes};write_domain.update(written)\n            assert written<={0,1,0x73ed,0x5df5},('Declared native writes before unchanged boundary',written)\n            previous[side]=modified|written\n            results.append((tuple(P.T.regs(c)),tuple(m.writes),tuple((at,m[at])for at in sorted(written)),c.processorCycles))\n        assert results[0][:3]==results[1][:3],('Raw AXYP/SP/PC and every native write',fields,pointer,flags,sp,results)\n        savings.append(results[0][3]-results[1][3])\n    rows=domains()\n    for name,fields,packet in rows:\n        for pointer in range(65536):one(fields,packet,pointer)\n        counts[name]=65536;checkpoint(dict(passed=False,completed_pointer_domains=dict(counts),partial=True))\n        print('C116_POINTER_DOMAIN',name,65536,flush=True)\n    factor=0\n    for name,fields,packet in(rows[0],rows[2]):\n        for flags in range(256):\n            for sp in range(256):one(fields,packet,0x4af,flags,sp);factor+=1\n    axy_cases=0\n    for name,fields,packet in rows:\n        for pointer in(0,0x4af):\n            for value in range(256):one(fields,packet,pointer,axy=(value,value^0x55,value^0xaa));axy_cases+=1\n    assert sum(counts.values())==393216 and factor==131072 and axy_cases==3072\n    return dict(passed=True,pointer_domains=dict(counts),pointer_cases=sum(counts.values()),rawP_SP_cases=factor,\n        all256rawP_by_all256SP_for_full_and_attribute=True,all256_A_X_Y_factor_cases=axy_cases,\n        full_raw_AXYP_SP_PC_and_every_native_write_exact=True,all_other_native_memory_literal_by_write_domain=True,\n        write_addresses=sorted(write_domain),unchanged_callback_boundary=0xc000,ordered_IO_writes_before_boundary=0,\n        component_cycle_saving_range=[min(savings),max(savings)],reached_heads=[len(q)for q in heads],\n        actual_entry_registers=regs,physical_InvHudActive_owner=[0,P.OWNER&8191],unmasked_actual_IRQ_owner=owner,\n        decimal_model='NES ADC/SBC ignore D while raw D remains unchanged; local CE timing6, global table literal.',\n        scope='Genuine initialized normal-NMI entry/template. Every pointer stops at the same unchanged PnPaletteScreenUpdate entry, with no external call or fabricated return frame. Complete real continuations are separate. RawP/SP/AXY factors are explicit component inputs, not natural interrupt frames.')\n\n\ndef interrupt(c,parent,child):\n    views=[];minimum=255;io=[]\n    for raw in(parent,child):\n        m=P.R.Fork.clone(c.memory);P.Transport.Q.swap(m,raw);m.trace_enabled=False;m.capture_irq=False\n        for window,tag in enumerate(m.rawtags):\n            if tag&128:\n                base=0x8000+window*8192;at=P.C.off(tag&127,base)\n                list.__setitem__(m,slice(base,base+8192),raw[at:at+8192])\n        cpu=P.CPU(memory=m,pc=c.pc);cpu.a,cpu.x,cpu.y,cpu.p,cpu.sp=c.a,c.x,c.y,c.p,c.sp\n        before=P.T.regs(cpu);live=P.T.peek(m,0x101+cpu.sp,0x200);smc=P.T.peek(m,0x15a,0x17b)\n        owner=P.physical(m);start=len(m.joint_io_writes);cpu.nmi()\n        for _ in range(200000):\n            if(cpu.pc,cpu.sp)==(c.pc,c.sp):break\n            minimum=min(minimum,cpu.sp);assert m[cpu.pc],('NMI BRK',P.T.point(cpu));cpu.step()\n        else:raise AssertionError('Actual source NMI return bound')\n        assert P.T.regs(cpu)==before and P.T.peek(m,0x101+cpu.sp,0x200)==live\n        assert P.T.peek(m,0x15a,0x17b)==smc and P.physical(m)==owner,('NMI physical owner/SMC',P.T.point(c))\n        views.append((P.T.peek(m,0,0x100),P.T.peek(m,0x101+cpu.sp,0x8000),tuple(map(bytes,m.ram)),\n            tuple(m.rawtags),m.low_bank,tuple(m.chr_latches),m.upper,bytes(m.vram),m.ppu_addr,m.toggle,m.buffer))\n        io.append(m.joint_io_writes[start:])\n    assert views[0]==views[1]and io[0]==io[1],('Parent/child exact source NMI effect',P.T.point(c))\n    return minimum\n\n\ndef actual(parent,child,before,after):\n    cuts={};checking=False;stats=Counter();minimum=255;owners=set();hardware=set()\n    class Watch(P.CPU):\n        def step(self):\n            nonlocal minimum,checking\n            m=self.memory\n            if checking and getattr(m,'trace_enabled',False):\n                tag,pc=P.T.point(self);program=m.trace_program\n                if tag==244 and P.C.PRE<=pc<program['symbols']['PreEnd']:\n                    assert self.p&4,('Reached actual guard IRQ masked',hex(pc),self.p)\n                    ctrl=[v for at,v in m.joint_io_writes if at==0x2000];assert ctrl\n                    minimum=min(minimum,self.sp);owners.add(m.low_bank);hardware.add(ctrl[-1]&128)\n                    key=(H(m.bundle['raw']),pc)\n                    if key not in cuts:\n                        prior=(P.T.regs(self),self.processorCycles,P.physical(m),tuple(m.rawtags))\n                        self.irq();assert prior==(P.T.regs(self),self.processorCycles,P.physical(m),tuple(m.rawtags))\n                        checking=False\n                        try:nmi_minimum=interrupt(self,parent,child)\n                        finally:checking=True\n                        minimum=min(minimum,nmi_minimum)\n                        cuts[key]=dict(PC=pc,AXYP_SP=list(P.T.regs(self)),low_bank=m.low_bank,\n                            physical_owner=[m.low_bank,P.OWNER&8191],hardware_CTRL=ctrl[-1],\n                            masked_IRQ_executed=True,source_NMI_raw_ABI_state_IO_owner_exact=True)\n                    stats['head_visits']+=1\n            return super().step()\n    actual_rows=[];structured=[];savings=[]\n    with P.T.context(),patch.object(P.T.W,'ControllerBus',P.Bus),patch.object(P.N,'Bus',P.Bus),\\\n         patch.object(P.N,'NesMPU',Watch),patch.object(P.T.Q.P.O.UI.F,'NesMPU',Watch),patch.object(P,'CPU',Watch):\n        bases={}\n        for name in('MARIO','HULK HOGAN','RASH','MINI MARIO','VIC VIPER'):\n            memory,regs,owner=seed(parent,name);bases[name]=(memory,regs)\n            checking=True\n            a=P.invoke(memory,regs,parent,before,{},None,True);b=P.invoke(memory,regs,child,after,{},None,True)\n            checking=False;saved=P.compare(a,b);savings.append(saved)\n            actual_rows.append(dict(source=name,saved_cycles=saved,child=b[2],whole_normal_NMI=True))\n        memory,regs=bases['VIC VIPER'];inputs=[]\n        for active,control,count,screen,engine in itertools.product((0,1,3,255),(0,6,7),(41,42,43,83,84),(0,1),(7,8)):\n            inputs.append((dict(X5HudChrUpper=0x85,InvHudActive=active,VRAM_Buffer_AddrCtrl=control,\n                VRAM_Buffer1_Offset=count,GameEngineSubroutine=engine,DisableScreenFlag=screen,InvHudPhysical=0),FULL))\n        for prefix,tail,upper in itertools.product((0,6,31),(0,20),(0,1,2,3)):\n            packet=(bytes((0x21,0x80,prefix-3))+bytes(range(prefix-3))if prefix else b'')+bytes((0x23,0xc0,8))+bytes((0xaa,)*8)\n            if tail:packet+=bytes((0x23,0x46,tail))+bytes((0x24,)*tail)\n            inputs.append((dict(X5HudChrUpper=0x80|(prefix<<2)|upper,InvHudActive=3,VRAM_Buffer_AddrCtrl=0,\n                VRAM_Buffer1_Offset=len(packet),GameEngineSubroutine=8,DisableScreenFlag=0,InvHudPhysical=140),packet+b'\\0'))\n        for control,reload,pending in itertools.product((0,6,7),(0,0x81,0x82),(0,1)):\n            inputs.append((dict(X5HudChrUpper=1,InvHudActive=0,VRAM_Buffer_AddrCtrl=control,\n                ReloadCHRBank=reload,SelectedCharacter=18,OperMode=1,VvVariant=1,PnBombCapturePending=pending),b'\\0'))\n        for fields,packet in inputs:\n            checking=True\n            a=P.invoke(memory,regs,parent,before,fields,packet);b=P.invoke(memory,regs,child,after,fields,packet)\n            checking=False;saved=P.compare(a,b);savings.append(saved)\n            structured.append(dict(kind='capture'if fields.get('PnBombCapturePending')else'guard',saved_cycles=saved,\n                parent_IO_SHA256=a[2]['IO_SHA256'],child_IO_SHA256=b[2]['IO_SHA256'],IO_writes=b[2]['IO_writes']))\n    assert owners=={0}and cuts and any(row['kind']=='capture'and row['IO_writes']for row in structured)\n    return dict(passed=True,actual_whole_normal_NMI_rows=actual_rows,structured_complete_callbacks=len(structured),\n        palette_capture_cases=sum(row['kind']=='capture'for row in structured),\n        raw_callback_terminal_AXYP_SP_PC_native_live_stack_all8WRAM_maps_PPU_ordered_IO_exact=True,\n        component_cycle_saving_range=[min(savings),max(savings)],all_reached_guard_heads_IRQ_masked=True,\n        hardware_NMI_bit_classes=sorted(hardware),low_banks=sorted(owners),minimum_SP=minimum,\n        IRQ_masked_and_source_NMI_head_cuts=len(cuts),head_visits=stats['head_visits'],cuts=list(cuts.values()),\n        ordered_IO_record_SHA256=H(J(structured)),\n        scope='Real initialized inputs/whole normal NMIs; structured complete callbacks retain genuine saved frames. Source NMI cuts execute actual vector/return and preserve raw registers/live stack/all33SMC/low-bank/InvHudActive, with exact parent/child state and ordered I/O. Source cuts do not claim hardware NMI timing or DMC/native qualification.')\n\n\ndef run(output,stage):\n    path=output/'receipt.json';outer=json.loads(path.read_bytes());frozen={k:H(J(v))for k,v in outer.items()if k!=KEY}\n    assert H(Path(P.__file__).read_bytes())==POSITIVE_SHA\n    assert H(J(outer['SMC16_source_qualification']))==CANONICAL\n    positive=outer[P.KEY];assert positive['passed']is True and positive['candidate_SHA256']==CHILD\n    dependencies=positive['frozen_dependencies']\n    for name,digest in dependencies.items():assert H((ROOT/name).read_bytes())==digest,name\n    raw,installed=P.Pin.read();parent,child,before,after,journal=P.programs(raw)\n    assert H(child)==CHILD and H(parent)==P.PARENT\n    q=outer.get(KEY,dict(stages={},history=[]))\n    q.update(source_only=True,source_qualified=False,native_qualified=False,installable=False,installed=False,\n        ROM_files=0,Mesen=False,DMA_changed=False,typed_SEC_tail_added=False,controller_changed=False,\n        source_SHA256=H(Path(__file__).read_bytes()),frozen_component_SHA256=POSITIVE_SHA,\n        parent_SHA256=H(parent),candidate_SHA256=H(child),normalized_source_SHA256=H(raw),\n        frozen_dependencies=dependencies,canonical_C16_SHA256=CANONICAL,\n        preserved_positive_SHA256=H(J(positive)),exact_journal=journal)\n    q['stage_bindings']=q.get('stage_bindings',{})\n    def save():\n        current=json.loads(path.read_bytes());assert {k:H(J(v))for k,v in current.items()if k!=KEY}==frozen\n        current[KEY]=q;temporary=path.with_suffix('.tmp')\n        temporary.write_text(json.dumps(current,separators=(',',':'))+'\\n');temporary.replace(path)\n    try:\n        if q.get('failure'):\n            q['history'].append(dict(failure=q.pop('failure'),source_SHA256=q.get('failed_source_SHA256'),\n                stage=q.get('failed_stage'),scope='Failed qualifier/observer attempt, never reclassified as a pass.'))\n        q['stage_bindings'][stage]=dict(source_SHA256=H(Path(__file__).read_bytes()),installed_SHA256=installed,\n            operational_Pin_SHA256=H(Path(P.Pin.__file__).read_bytes()))\n        save()\n        if stage=='finite':\n            def checkpoint(value):q['finite_progress']=value;save()\n            q['stages']['finite']=finite(parent,child,before,after,checkpoint);q.pop('finite_progress',None)\n        elif stage=='actual':q['stages']['actual']=actual(parent,child,before,after)\n        elif stage=='seal':\n            assert set(q['stages'])=={'finite','actual'}and all(row['passed']is True for row in q['stages'].values())\n            assert all(row['source_SHA256']==q['source_SHA256']for name,row in q['stage_bindings'].items()if name in('finite','actual'))\n            q['branch_head_reader_closure']=P.closure(parent,before,after)\n            q['IRQ_owner_write_closure']=P.irq_domain(parent)\n            q['source_qualified']=True\n            q['funding']=dict(reclaimed_bytes=8,body_before=305,body_after=297,fixed_header_bytes=19,\n                padding_before_header_bytes=10,final_two_EA_literal=True,standalone_lag_win=False,\n                allowed_use='Space funding only; no typed tail or other child composed.')\n            q['remaining']='Private source funding only. No native/DMC timing, SEC tail, DMA/controller change, production patch or installation qualification.'\n        save()\n    except BaseException as error:\n        q.update(failure=repr(error)[:6000],traceback=traceback.format_exc()[-6000:],failed_stage=stage,\n            failed_source_SHA256=H(Path(__file__).read_bytes()));save();raise\n    assert P.Pin.read()[0]==raw\n    for name,digest in dependencies.items():assert H((ROOT/name).read_bytes())==digest,name\n    if stage=='seal':\n        retained=dict(schema='jay-c116-shared-pointer-source-1221/v1',source_only=True,source_qualified=True,\n            native_qualified=False,installable=False,installed=False,full_goal_complete=False,\n            aggregate=dict(path=path.relative_to(ROOT).as_posix(),SHA256=H(path.read_bytes()),bytes=path.stat().st_size),\n            preserved_C16_canonical_SHA256=CANONICAL,preserved_positive_canonical_SHA256=H(J(positive)),proof=q)\n        (ROOT/'docs/qa/jay-c116-shared-pointer-source-1221.json').write_text(json.dumps(retained,indent=2)+'\\n')\n    print('C116_SHARED_POINTER_SOURCE_STAGE',stage,q['source_qualified'],flush=True)\n\n\nif __name__=='__main__':\n    p=argparse.ArgumentParser();p.add_argument('--output',required=True,type=Path)\n    p.add_argument('--stage',required=True,choices=('finite','actual','seal'));a=p.parse_args();run(a.output,a.stage)\n",
+        "retained_exact_observed_source": true
+      },
+      "actual": {
+        "SHA256": "8fc125c08166fbb2aee890b4f831f164f3540332af8890ed30cc8c5ddd721c2f",
+        "path": "tools/audit/qualify_jay_c116_shared_pointer_1221.py",
+        "current_file_literal": true
+      },
+      "relationship": {
+        "finite_setup_CPU_domains_and_function_AST_literal": true,
+        "differences": "Later actual-cut observer uses preserved ppuctrl state, more state/head classes, ordered I/O reads and writes; metadata binds added CPU model inputs and rerun history. Finite execution is not relabelled as the later wrapper."
+      }
+    },
+    "sealer_SHA256": "0e53f3db1e8ae82663b6c7123c00b1e66d772b449be6ce017611be56b2c6423a",
+    "funding": {
+      "reclaimed_bytes": 8,
+      "body_before": 305,
+      "body_after": 297,
+      "guard_after": 255,
+      "bridge_literal": 42,
+      "fixed_header_bytes": 19,
+      "padding_before_header_bytes": 10,
+      "final_two_EA_literal": true,
+      "standalone_lag_win": false,
+      "cycle_saving_range": [
+        -7,
+        0
+      ]
+    },
+    "remaining": "Private source funding only. No new tail, DMA/controller change, native/DMC timing, production patch or installation qualification.",
+    "retention_history": [
+      {
+        "sealer_SHA256": "3d1c6b3d1b5d5505f29cb02a33791dbeaeb49a74ad178653627a7efd9866bb4f",
+        "source_assertions_passed": true,
+        "compact_retention_complete": false,
+        "failure": "Relative output path rejected by relative_to(ROOT) after atomic source-proof save; fixed by resolving the same owned output root."
+      }
+    ]
+  }
+}

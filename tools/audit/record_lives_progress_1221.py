@@ -59,7 +59,7 @@ def run(out):
         remaining=[
             'DownloadsE55A delivered: Karnov hint moved offcanonicalname; nativebefore/after andactualDownloads boot+Karnov match. ParentEB delivered17controls+576zero-flicker BGM inputs andboot+7launches. Cumulative vs8474: Burns159 to147, Mini38 to35, Grant48 to37, Sypha45 to35, Alucard47 to36, MrGimmick40 to35. Other inherited checks retain original SHAs and scope. Public tester update remains manual.',
             'Private quota92 Jay/Steve comparison on47af passes377 input-responsive loading frames, exact ready portraits/stable text. Stage10/23 and11/23 misses remain.',
-            'Private cooperative loading still adds262 totalframes for both actors versus47af; keep private. C16 saves193024CPUcycles per actor but not377Pump calls. Quota95/96 controls retain549Main updates without wall-time gain. A new8B C116guard compaction passes initialcomparisons and could fund the6B gap; broadqualification/tail/DMA remain unfinished, and the compaction itself costsup to7cycles.',
+            'Private cooperative loading still adds 262 total frames for both actors versus 47af; keep private. C16 saves 193024 CPU cycles per actor but not 377 Pump calls. Quota 95/96 controls retain 549 Main updates without wall-time gain. The 8-byte C116 guard compaction is source-qualified as space funding only; tail/DMA/native timing remain unfinished, and the compaction itself costs up to 7 cycles.',
             'Initial music and actor-mount pauses remain27/26 missed input frames in private controls; per-bank in-place music staging/prefetch data passes but its controller is not mounted.',
             'Stage idle misses10/23 Jay and11/23 Steve also occur in installedA146; no zero-lag or completed goal claim.',
             'Other roster constructors/exit spikes need continued work after shared paths qualify.'
@@ -115,6 +115,7 @@ def run(out):
         ('karnov-header-hint-nightly-delivery-1221','Actual Downloads boot and exact three-picture Karnov repetition.'),
         ('roster-lives-costs-1221','All 101 native executions on 4e79; 100 original name checks passed. Karnov follow-up is separately bound to E55A. Inclusive Main/NMI costs overlap; no later-build performance or full 1-1 claim.'),
         ('jay-c116-shared-pointer-positive-1221','Private initial8B space-funding comparison only; no DMA or standalone lag win.'),
+        ('jay-c116-shared-pointer-source-1221','Private 8-byte space funding: 527360 finite cases, five whole normal NMIs, 282 callbacks and 14018 state/head source interrupt cuts. Both observed wrappers retained; no native/DMC, DMA/tail or lag-win claim.'),
         ('jay-c16-dma-status-1221','Private source research and proved-space blocker; no new native C16 claim.'),
         ('stage-exclusive-native-1221','Passive four-character attribution on8474; retained at original SHA.')):
         p=docs/(name+'.json')
@@ -136,7 +137,7 @@ def run(out):
     history['current_revision_1215']['remaining']=result['remaining']
     history['current_revision_1215']['active_helpers_current']={
         'mount_fault_fix':'Full101 constructor census completed; exports compact summary with separate Karnov followup. Private C16/DMA held.',
-        'failure_lifecycle':'Karnov delivery tools completed. Broadsourcequalification of private8B C116spacecompaction underway; no tail/DMA yet.',
+        'failure_lifecycle':'Completed private 8-byte C116 space-funding source seal; 527360 finite cases and 14018 state/head source interrupt cuts. No active process, tail/DMA change or native installation.',
         'music_wait':'LiteralbatchEB source-qualified and delivered; all28compiledsources frozen. No further design active.'}
     note.write_text(json.dumps(history,indent=2)+'\n')
     assert H(installed.read_bytes())==CURRENT
