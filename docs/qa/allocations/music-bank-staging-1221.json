@@ -1,0 +1,51 @@
+{
+  "status": "ROOT_GRANTED_SOURCE_EXPERIMENT_ONLY",
+  "installable": false,
+  "Mesen": false,
+  "ROM_files": 0,
+  "parent_SHA256": "a1464b5bae60663f3bf586fcfa0691d82fd3ecd8f875912a82cfcf556789e8f1",
+  "recorder_SHA256": "1286fbe28655a2cae401bb58319cb8fc49041d35043b9f7beb9eaebb91b04e7c",
+  "data_receipt": "docs/qa/music-individual-bank-staging-1215.json",
+  "data_SHA256": "bcda2f3edf074671c7e66c0f7b9fa36566600d7d9fe8519663a0c33e38ecb32b",
+  "admitted_scores": [
+    10,
+    11
+  ],
+  "characters": [
+    "JAY MCCRAY",
+    "STEVE HERMANN"
+  ],
+  "temporal_reuse": [
+    {
+      "physical_WRAM": 5,
+      "offset_half_open": [
+        0,
+        8192
+      ],
+      "existing_owner": "Original score bank 12",
+      "role": "Right-aligned compressed input only while this cold output is invalid; then its complete original decoded output."
+    },
+    {
+      "physical_WRAM": 6,
+      "offset_half_open": [
+        0,
+        8192
+      ],
+      "existing_owner": "Original score bank 11",
+      "role": "Right-aligned compressed input only while this cold output is invalid; then its complete original decoded output."
+    }
+  ],
+  "new_ROM_RAM_allocation": false,
+  "requirements": [
+    "Only the actual initialized Mode0/menu2 Start producer with selectedscore10/11, empty queues and invalid full generic cache. All other callers retain original blocking behavior.",
+    "Existing RAM4 code/core/reader and RAM7 complete Sunny bank14 remain unchanged. No code executes from either staged input/output bank until ordinary complete decode and native publication checks finish.",
+    "Stage each encoded bank separately and retain the exact continuation fragment/link/remainder across the bank boundary. The combined9465/8665-byte streams do not fit one bank.",
+    "Before every destination write, unread compressed input must remain intact. A zero-gap case needs a concrete one-byte prefetch in an existing verified SMC operand, bounded at EOF; prove every one of16384 writes for both characters.",
+    "Qualify compressed staging copy/readback, input-byte faults, partial output, retries, and native cache/header commit failure. Do not execute unverified new helper code or reuse stale staged input.",
+    "Final complete8192-byte outputs and original bank headers match the current immutable score images. Keep the original complete1KiB bootstrap copy/readback, all11 boot outputs and full cache cookie.",
+    "Any worker, prefetch operand and state must fit existing qualified generic EXT466/AUX25/SPLIT22/WAIT67 and existing source512/CHR75567 envelopes. No D800 operand or retiredflag loan is implied.",
+    "Prove normal-NMI and IRQ readers cannot access partially staged physicalRAM5/6, and preserve true caller AXYP/SP, live stack, ZP, mapper/CHR/PPU state and audio behavior.",
+    "Measure wall time as well as physical-frame input cadence and visible pixels. A longer responsive blank wait is not accepted as a speed improvement.",
+    "This is a source experiment only. Concrete layout, malformed-input containment, native timing/visibility and exact-hash final delivery require separate qualification."
+  ]
+}

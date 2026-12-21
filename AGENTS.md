@@ -43,6 +43,22 @@
   `docs/qa/allocations/music-page-wait-1215.json` for the bound preimage,
   retirement evidence and remaining qualification conditions.
 
+- December21 A62 wait-gate source funding: after the exact reviewed 244-byte
+  full eager constructor in physical PRG62 `$A154..<$A248`, its remaining
+  `$A248..<$A275` (45 bytes) is a nested source-only admission-gate lease.
+  Preserve all compact parent bytes, original full 1 KiB copy/readback and
+  all public callers. Unused child bytes stay reserved. This does not enlarge
+  the RAM/CHR page-wait lease or qualify runtime/native delivery. See
+  `docs/qa/allocations/music-wait-gate-1215.json`.
+
+- December21 music staging source experiment: only initialized Mode0/menu2
+  Start scores10/11 may temporarily stage each compressed bank separately in
+  its existing invalid RAM5/RAM6 output, with bounded one-byte prefetch for
+  zero-gap in-place cases. No additional allocation or D800 operand loan;
+  preserve RAM7 and all final score/header/publication behavior. No runtime
+  installation is authorized by this source grant. See
+  `docs/qa/allocations/music-bank-staging-1221.json`.
+
 ## Current gameplay priority
 
 - Use GPT-6.1 Sol (`gpt-6.1-sol`) with `xhigh` reasoning for helper agents,

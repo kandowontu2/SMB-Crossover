@@ -51,7 +51,7 @@ if visibleLives and hardwareMask&24~=0 and jayJob()==128 and r(0x775)==0 and r(0
     return lua
 
 
-def run(out,component,name):
+def run(out,component,name,*,save_images=True,image_observer=None):
     T=lives.T
     raw=T.B.ROM.read_bytes()
     image=component.compose(raw)
@@ -85,8 +85,10 @@ def run(out,component,name):
     for phase in ('loading_lives','visible_lives','stage'):
         checks[phase+'_no_missed_inputs']=qm.get('controller_frame_phases',{}).get(phase,{}).get('input_free_frames')==0
     out.mkdir(parents=True,exist_ok=True)
-    for i,item in enumerate(images):
-        (out/f'image-{i}.png').write_bytes(base64.b64decode(item['base64']))
+    if image_observer is not None:image_observer(images)
+    if save_images:
+        for i,item in enumerate(images):
+            (out/f'image-{i}.png').write_bytes(base64.b64decode(item['base64']))
     proof=dict(passed=all(checks.values()),checks=checks,native_qualified=False,installable=False,installed_unchanged=True,
         parent_SHA256=T.H(raw),candidate_SHA256=T.H(image),name=name,
         component_SHA256=T.H(Path(component.__file__).read_bytes()),

@@ -10,7 +10,12 @@ NAMES=('jay-fifo-visible-1215','jay-fifo-native-1215','jay-fifo32-native-1215',
        'jay-fifo-budget-native-1215','jay-stage-installed-1215','jay-fifo-quanta-1215',
        'jay-bg11-native-1215','steve-bg11-native-1215','jay-quota-native-1215',
        'steve-quota-native-1215','steve-stage-installed-1215',
-       'jay-fifo-menu-1215','jay-fifo-menu-installed-1215','jay-fifo-menu-v3-1215')
+       'jay-fifo-menu-1215','jay-fifo-menu-installed-1215','jay-fifo-menu-v3-1215',
+       'jay-full-menu-1215','jay-menu-fast-alex-1215','jay-alex-menu-installed-1215',
+       'menu-header-pixels-1215','jay-stage-calls-1215',
+       'jay-deadline-alex-1215','jay-deadline-full-menu-1215',
+       'jay-deadline-lives-1215','steve-deadline-lives-1215',
+       'lives-shared-installed-1221')
 
 
 def main():

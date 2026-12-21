@@ -10,7 +10,10 @@ NAMES=('jay-bg11-fifo-1215','jay-kernel-space-1215','jay-mount-marker4-1215',
     'jay-repaired-isr-1215','jay-repaired-faults-1215','jay-quota-native-1215',
     'steve-quota-native-1215','steve-bg11-native-1215','steve-stage-installed-1215',
     'jay-full-menu-1215','jay-menu-fast-alex-1215','jay-alex-menu-installed-1215',
-    'menu-header-pixels-1215','jay-stage-calls-1215')
+    'menu-header-pixels-1215','jay-stage-calls-1215',
+    'jay-deadline-alex-1215','jay-deadline-full-menu-1215',
+    'jay-deadline-lives-1215','steve-deadline-lives-1215',
+    'lives-shared-installed-1221','shared-chr-menu-1221')
 
 
 def run(out):
@@ -43,8 +46,9 @@ def run(out):
             extended_failure_terminal=repaired.get('extended_failure_terminal',{}).get('passed',False),
             full_interrupt_closure=False),
         remaining=[
-            'Finish current menu vblank optimization; full505-input V3 control showed6 changes. V4 reduces lateness but still6 changes against1 installed control.',
-            'The393-frame stable loading tests bind b43bc200, not the later marker4/NMI descendants. Final exact-hash Mesen and Downloads qualification remains.',
+            'Combined d587 menu passes all505 inputs with zero flicker indicators; publisher-only native controls and delivery still pending.',
+            'Final d587 Jay/Steve loading display passes393 input-responsive frames, exact portraits and stable text. Existing10/23 and11/23 stage misses remain.',
+            'Cooperative loading adds283 total frames forJay versus installedA146; keep private until throughput improves. Responsiveness is not reduced wall time.',
             'Initial music and actor-mount pauses remain27/26 missed input frames in private controls; generic music wait implementation is still source-space blocked.',
             'Stage idle misses10/23 Jay and11/23 Steve also occur in installedA146; no zero-lag or completed goal claim.',
             'Other roster constructors/exit spikes need continued work after shared paths qualify.'
@@ -56,7 +60,7 @@ def run(out):
     (docs/'lives-progress-1221.json').write_bytes(data)
     note=docs/'continuation-current.json';history=json.loads(note.read_bytes())
     history['current_revision_1215']['current_lives_work_1221']=dict(path='docs/qa/lives-progress-1221.json',SHA256=H(data),
-        installed_unchanged=PIN,goal_complete=False,next='Finish menu vblank budget and exact-hash native qualification; implement funded genuine-NMI music waits, then remaining constructors and exits.')
+        installed_unchanged=PIN,goal_complete=False,next='Qualify publisher-only partial update; reduce cooperative walltime and initial music/mount pauses, then remaining constructors and exits.')
     note.write_text(json.dumps(history,indent=2)+'\n')
     assert H(installed.read_bytes())==PIN
     print('LIVES_PROGRESS_SAVED',PIN,len(proofs),flush=True)
