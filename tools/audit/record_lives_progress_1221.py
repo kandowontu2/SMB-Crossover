@@ -6,8 +6,8 @@ import argparse,json
 ROOT=Path(__file__).resolve().parents[2]
 H=lambda b:sha256(b).hexdigest()
 PIN='a1464b5bae60663f3bf586fcfa0691d82fd3ecd8f875912a82cfcf556789e8f1'
-CURRENT='3616aa3fd4bd9b929af2bc0230b79fe448f8d3d78be6d77187c992ccd7a92840'
-DELIVERY='lives-next-delivery-1221.json'
+CURRENT='8474de84b684fb47ce6170526451964455ce2adead4cf0db69bb9ff794fd2a5c'
+DELIVERY='cf-elias-nightly-delivery-1221.json'
 NAMES=('jay-bg11-fifo-1215','jay-kernel-space-1215','jay-mount-marker4-1215',
     'jay-repaired-isr-1215','jay-repaired-faults-1215','jay-quota-native-1215',
     'steve-quota-native-1215','steve-bg11-native-1215','steve-stage-installed-1215',
@@ -57,7 +57,7 @@ def run(out):
             extended_failure_terminal=repaired.get('extended_failure_terminal',{}).get('passed',False),
             full_interrupt_closure=False),
         remaining=[
-            'Downloads3616 delivered: Prince card135 to134; all4 CF cards161 to160; shared clear saves453cycles. Final505menu/576BGM inputs,12lives controls and3Prince starts pass. ActualDownloads boot plus9launches match. User will update public tester file later.',
+            'Downloads8474 delivered: all4 CF cards160 to159 after26340 moreCPUcycles saved. ActualDownloads boot+all4CF launches match. Parent3616 includes Prince134frames/sharedclear453cycles/505menu/576BGM/12lives checks; those retain their original SHA and unchanged-domain scope. User will update public tester file later.',
             'Private quota92 Jay/Steve comparison on47af passes377 input-responsive loading frames, exact ready portraits/stable text. Stage10/23 and11/23 misses remain.',
             'Private cooperative loading still adds262 totalframes for both actors versus47af; keep private until throughput improves. C16 savesCPU but does not reduce377Pump count; quota95/96 is next.',
             'Initial music and actor-mount pauses remain27/26 missed input frames in private controls; per-bank in-place music staging/prefetch data passes but its controller is not mounted.',
@@ -68,8 +68,10 @@ def run(out):
     if private_path.exists():
         private_blob=private_path.read_bytes();private=json.loads(private_blob)
         assert private['passed']and len(private['controls'])==12
-        delivered=private['candidate_SHA256']==CURRENT
+        ancestor_delivery=json.loads((docs/'lives-next-delivery-1221.json').read_bytes())
+        delivered=ancestor_delivery['passed']and ancestor_delivery['installed_SHA256']==private['candidate_SHA256']
         bundle=dict(candidate_SHA256=private['candidate_SHA256'],delivered_to_Downloads=delivered,
+            exact_current_bytes=private['candidate_SHA256']==CURRENT,
             native_controls=12,native_receipt_SHA256=H(private_blob),
             remaining='Overall constructor/exit and stage-idle lag remains open.'if delivered else'Root final qualification and actual Downloads verification.')
         for name in('lives-next-bgm-1221','lives-next-menu-1221'):
@@ -100,15 +102,15 @@ def run(out):
         next='Reduce cooperative walltime and initial music/mount pauses, then remaining constructors/exits. Update same tester file when Drive edit access is restored.')
     history['CURRENT_NIGHTLY']=dict(sha256=CURRENT,parent_sha256=delivery['parent_SHA256'],research_parent_sha256=PIN,path=str(installed),
         receipt_path='docs/qa/'+DELIVERY,
-        composer='tools/audit/compose_lives_next_1221.py',
+        composer='tools/audit/component_cf_elias_current_1221.py',
         verification=delivery['verification_scope'],public_tester_matches=public['passed'])
-    history['current_revision_1215']['delivery']='Downloads3616aa3f verified with actualboot+9launches; same public Drive file stillA146 after403 insufficientFilePermissions. User will update tester file later. No backup, release or patch created. See current shared-nightly-current.json.'
+    history['current_revision_1215']['delivery']='Downloads8474de84 verified with actualboot+all4CFlaunches; parent3616 actualboot+9launches remains documented at its ownSHA. Same public Drive file stillA146; user will update tester file later. No backup, release or patch created. See shared-nightly-current.json.'
     history['current_revision_1215']['priority']='Continue lives loading/exit lag work; sprite/name and splash fixes remain delivered. Stop newwork at22% remaining, save/push and fullystop before20% remaining.'
     history['current_revision_1215']['remaining']=result['remaining']
     history['current_revision_1215']['active_helpers_current']={
         'mount_fault_fix':'Private Jay consumer/SMC context throughput and quota scheduling; root owns native queue.',
-        'failure_lifecycle':'Prince improvements delivered; now examines remaining shared lives loading/exit costs. Authentication elision rejected.',
-        'music_wait':'CF472 delivered; separate480B Elias accumulator child saves26340moreCPUcycles and is qualifying remaining owner/failureISR gates. Literal batching rejected. CPU music staging remains private and unmounted.'}
+        'failure_lifecycle':'All Prince changes delivered; now prepares passive native attribution of shared Main/NMI/IRQ/object-render/transport costs. Authentication elision rejected.',
+        'music_wait':'CF472 and480B Elias delivered; now profiles shared generic cold-music loader inside existing HOOK/EXT/AUX envelopes. Literal batching rejected; music staging remains private/unmounted.'}
     note.write_text(json.dumps(history,indent=2)+'\n')
     assert H(installed.read_bytes())==CURRENT
     print('LIVES_PROGRESS_SAVED',CURRENT,len(proofs),flush=True)
