@@ -4,7 +4,8 @@ The Downloads nightly is **4E79253B**. Cold boot and seven launches pass from th
 
 | Work | Status |
 | --- | --- |
-| Correct lives portraits, palettes and consistent names | Completed for all 101 current roster entries. Completed checks remain valid where the relevant code and assets have not changed. |
+| Correct lives portraits, palettes and names | Completed for all 101 current roster entries. Completed checks remain valid where the relevant code and assets have not changed. |
+| Keep gameplay names consistent | Census found Karnov's control hint overwriting part of his name. A separate data fix is prepared; native verification and delivery remain pending. |
 | Show a startup splash | Delivered. The splash appears on frame 5; the title appears on frame 427 in the measured NTSC cold start. |
 | Remove loading and exit lag | In progress. Some constructors and the transition into gameplay still miss input frames. |
 

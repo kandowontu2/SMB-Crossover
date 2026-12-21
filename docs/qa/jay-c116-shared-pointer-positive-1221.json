@@ -1,0 +1,674 @@
+{
+  "schema": "jay-c116-shared-pointer-positive-1221/v1",
+  "aggregate": {
+    "path": "build/menu-nmi-copy-publish-1215/receipt.json",
+    "SHA256": "4e9c5d411d5ace4514fd7c33742d34d0c418ef4fc882dbc632419ff4044e646b",
+    "bytes": 3751506
+  },
+  "proof_canonical_SHA256": "24de80d904cbdceadb122948f001db27df73567d0e099f913bacffca22b79db6",
+  "proof": {
+    "source_only": true,
+    "positive_only": true,
+    "source_qualified": false,
+    "native_qualified": false,
+    "installable": false,
+    "installed": false,
+    "ROM_files": 0,
+    "Mesen": false,
+    "DMA_changed": false,
+    "typed_SEC_tail_added": false,
+    "controller_changed": false,
+    "source_SHA256": "c197f802482e9571c8dbfa662218d5057788d4e889941c647c0a7ddb67a5cd3e",
+    "installed_input_SHA256": "4e79253b3d3657802ebf28557367d51d177be6270c4dae2c5e7a1e5ee125d3d7",
+    "normalized_SHA256": "a1464b5bae60663f3bf586fcfa0691d82fd3ecd8f875912a82cfcf556789e8f1",
+    "history": [
+      {
+        "source_SHA256": "3a0fb0b7f094096e4636fab22c7a34b16ed675d3bd83b38ca540e3fb0fb1db7d",
+        "candidate_SHA256": "dacd09a23a7b93e37139bd317300fefabcd9cfcae2ab630847de8f1ebdfbef4b",
+        "failure": "AssertionError()",
+        "scope": "Superseded positive-study fixture/observer attempt, not a source equivalence pass"
+      },
+      {
+        "source_SHA256": "6588faf0f93cde7c27e66403fa861aad8d4a156a3ea50acc6380557d7453c62e",
+        "candidate_SHA256": "dacd09a23a7b93e37139bd317300fefabcd9cfcae2ab630847de8f1ebdfbef4b",
+        "failure": "AssertionError(('Initialized menu identity', 'MARIO', '', {'slot': 0, 'cycle': 0, 'name': 'MARIO', 'confirm_starts': True, 'raw': 0, 'variants': {}, 'checks': []}))",
+        "scope": "Superseded positive-study fixture/observer attempt, not a source equivalence pass"
+      },
+      {
+        "source_SHA256": "7ad105dc40123e2c29491f2e49e28e50727b3c844074aae4ed838e14556e9d46",
+        "candidate_SHA256": "dacd09a23a7b93e37139bd317300fefabcd9cfcae2ab630847de8f1ebdfbef4b",
+        "failure": "AssertionError()",
+        "scope": "Superseded positive-study fixture/observer attempt, not a source equivalence pass"
+      },
+      {
+        "source_SHA256": "ba92f251ea6ac56c2d39bb29fc2c510bfc977c8369727186868d341e53f5c5de",
+        "candidate_SHA256": "dacd09a23a7b93e37139bd317300fefabcd9cfcae2ab630847de8f1ebdfbef4b",
+        "failure": "AssertionError(('Callback observer terminal', {'X5HudChrUpper': 133, 'InvHudActive': 0, 'VRAM_Buffer_AddrCtrl': 0, 'VRAM_Buffer1_Offset': 41, 'GameEngineSubroutine': 7, 'DisableScreenFlag': 0, 'InvHudPhysical': 0}, 1, True, [[52567, 0, 7582, 0]], (255, 58302), (58299, 217)))",
+        "scope": "Superseded positive-study fixture/observer attempt, not a source equivalence pass"
+      },
+      {
+        "source_SHA256": "da2823cc49df93505812d116bb195ec35316bdde16db63ba85bacd98ea079a6f",
+        "candidate_SHA256": "dacd09a23a7b93e37139bd317300fefabcd9cfcae2ab630847de8f1ebdfbef4b",
+        "failure": "AssertionError(('Observed InvHudActive load opcode', (244, 52609), 'ad9f7d', 'dacd09a23a7b93e37139bd317300fefabcd9cfcae2ab630847de8f1ebdfbef4b'))",
+        "scope": "Superseded positive-study fixture/observer attempt, not a source equivalence pass"
+      }
+    ],
+    "frozen_dependencies": {
+      "tools\\audit\\study_jay_menu_deadline_1215.py": "72341f0d23a8afbdc9eaa201d3ae3e709b69c1ae9da34a75731c01ee22c54b57",
+      "tools\\audit\\study_jay_mount_marker4_1215.py": "43089e8e17599dbb716024c63b0a60898a17172dc229d16c1d0bf79e368559f5",
+      "tools\\audit\\study_jay_quota_reset_1215.py": "aa05e7e4dc4561684e6f57fc1e3015b9b6678f6f6ae6bf62acd0de3c90c958e5",
+      "tools\\audit\\study_jay_bg11_current_1215.py": "72ffcecf5d390c17dff7340afd076a9713367a259e689a39b885ab101ee2c9c1",
+      "tools\\audit\\study_jay_bg11_fifo_1215.py": "6a18e99f7fa29a225d9bd347faf9241cda169e14fe7ea58361f444f960eb7413",
+      "tools\\audit\\study_jay_kernel_early_1215.py": "dcdc2e3e45083645fdaeea01a0ace25c16151f4b3957201163692e6b210eb269",
+      "tools\\audit\\study_jay_kernel_funding_1215.py": "1c5dd5ce763cb68da29f0b35d0d641902f2bbebf86517964a2edbb3d25c6dc0d",
+      "tools\\audit\\study_jay_kernel_fifo_1215.py": "66d3f6486ba002a72e7a8e916e15d0f6c0c881e37bace8e296566b072557a822",
+      "tools\\audit\\study_jay_kernel_space_1215.py": "60250ff8e295cf64b274e7eb7f24f118d9209491f77af8d87410e531f4170949",
+      "tools\\audit\\study_jay_fifo_current_1215.py": "4d880d6365c31f058e1a50a46eb7a06689180bb7e9aa089643691005fdfd1613",
+      "tools\\audit\\study_jay_compact_current_1215.py": "5ecebecbcbe24f09c1b78a1a4427a42955f5eb1a45592a07ab95871219e7d07a",
+      "tools\\audit\\study_jay_pending_current_1215.py": "e620ae14a0e80d62326a067169c7d5e087b463a35612e8cc8d074a9310f1f355",
+      "tools\\audit\\study_jay_pending_portrait_1215.py": "5214676642878603d467296786e10110b3eb1ae1a245d746fb2045aa0393596c",
+      "tools\\audit\\study_jay_inner_preserve_1215.py": "5edcc26f352f0c78e7b64b195f6a9d6069f0728c5294bdfe06f2541d208912dc",
+      "tools\\audit\\study_jay_screen_identity_1215.py": "893b981a3ac4e2fbffa6169f12969115ac8aabe8c5495e48c22d488c530fcd4f",
+      "tools\\audit\\study_jay_typed_nmi_bridge_v4_1215.py": "a1b463c8be336c7357ddab833b0fc1d9e49b9ccae29022b187ddfc2118674046",
+      "tools\\audit\\study_jay_typed_nmi_bridge_v3_1215.py": "11157bb9b2538b5ec5bc3997ab487a696ccf8bfca5f5fd83bfebc53adeed210d",
+      "tools\\audit\\study_jay_typed_nmi_bridge_v2_1215.py": "2dc3832f44e8bdc7ac3fc9109b6defb9d6c958eb5f966d11e23123e26a804718",
+      "tools\\audit\\compose_menu_nmi_header_1215.py": "45086c97ce77d43a2462505aa45f71c62a4089a7c86e7eeaa951c22f9ad5ccb5",
+      "tools\\audit\\component_chr_compact_local_1212.py": "90dde9a1ecb3d1e1920b50121ae870cc4e410dfb6ea9d3e40fc4e1c7577e3031",
+      "tools\\audit\\study_jay_fifo_y_reader_1221.py": "c007b02bd3791aebb7a130ffd35dd629a89fb32ea1a1a900ff06229bdeb9311a",
+      "tools\\audit\\study_jay_context_smc_span_1221.py": "dfc678e244728153d8e7244cfd3c0f70b4197d5aa2e723583e11429833cbf723",
+      "tools\\audit\\study_jay_context_quota92_1221.py": "7272f8605b97396cf15f8bcd46d93fa9881e56050437a8fe594c760f36a41fcc",
+      "tools\\audit\\study_jay_context_smc16_1221.py": "f593b314981a26555ca4d55b955de089feea69eefd8db31d0832e9db4bb57b38",
+      "tools\\audit\\qualify_jay_smc16_1221.py": "4f4bbd3edcc29186e7dca4aa7c647581e1f1a15515ee80a4bd348f4e0a0df6ab",
+      "tools\\audit\\prove_jay_nextbank_1221.py": "11f75289bf320132681190b6fa798954256c49ac6dd8d450468b64ee06a4f8bf",
+      "tools\\audit\\qualify_jay_context_faults_1221.py": "c9012c31105e66d221f4b4ab25d7a3e089923430377a41f2d2acc2fe4dd3a5ab"
+    },
+    "parent_SHA256": "152f76a636cdf2418d0e34f04baba6c7df7471f7d803fe9175fe0836b32e8e85",
+    "candidate_SHA256": "dacd09a23a7b93e37139bd317300fefabcd9cfcae2ab630847de8f1ebdfbef4b",
+    "layout": {
+      "before_bytes": 305,
+      "after_bytes": 297,
+      "guard_before": 263,
+      "guard_after": 255,
+      "bridge_literal_bytes": 42,
+      "reclaimed_bytes": 8,
+      "padding_before_fixed_header": [
+        52817,
+        52827
+      ],
+      "fixed_header": [
+        52827,
+        52846
+      ],
+      "final_two_EA_literal": true,
+      "all_outside_C116_328_literal": true,
+      "source": "DisableScreenFlag=$0775\nGameEngineSubroutine=$000f\nInvHudActive=$7d9e\nInvHudPhysical=$7d9f\nNmiR0=$0000\nNmiR1=$0001\nPnPaletteScreenUpdate=$c000\nUpdateScreen=$8082\nVRAM_Buffer1=$04af\nVRAM_Buffer1_Offset=$04ae\nVRAM_Buffer_AddrCtrl=$0774\nVvHudDirty=$5df5\nX5HudChrUpper=$73ed\n.segment \"PRE\"\nBridge:\nlda $0771\nbeq Pre\nphp\nbit $01\nbmi BridgeDone\nlda $0145\npha\nlda #$ec\nsta $5115\njsr $afad\nbcc RestoreA\nsta $5115\nlda $bfcb\ncmp #1\nbne RestoreA\njsr $bbd8\nRestoreA:\npla\nsta $5115\nBridgeDone:\nplp\nPre:\nSource0:\nlda X5HudChrUpper\nSource1:\nbpl Native\nPending:\nSource5:\nlda InvHudActive\nSource6:\nLong6:\nbne AttrControl\nSource10:\nlda VRAM_Buffer_AddrCtrl\nSource11:\nbne FullControl\nSource12:\nlda VRAM_Buffer1_Offset\nSource13:\ncmp #42\nSource14:\nbne FullGeneral\nSource15:\nlda GameEngineSubroutine\nSource16:\ncmp #8\nSource17:\nbne FullGeneral\nSource18:\nlda DisableScreenFlag\nSource19:\nbne FullGeneral\nSource20:\nbeq Native\nFullGeneral:\nSource26:\nSource44:\nlda NmiR0\nSource27:\nSource45:\ncmp #<VRAM_Buffer1\nSource28:\nSource46:\nLong28:\nbne Cancel\nSource29:\nSource47:\nlda NmiR1\nSource30:\nSource48:\ncmp #>VRAM_Buffer1\nSource31:\nSource49:\nLong31:\nbne Cancel\nReloadActive:\nlda InvHudActive\nbne Attr\nSource32:\nlda InvHudPhysical\nSource33:\nLong33:\nbne Cancel\nSource34:\nlda VRAM_Buffer1_Offset\nSource35:\ncmp #42\nSource36:\nLong36:\nbcc Cancel\nSource37:\njmp DeferFull\nAttrControl:\nSource39:\nlda VRAM_Buffer_AddrCtrl\nSource40:\ncmp #6\nSource41:\nbeq Native\nSource42:\ncmp #0\nSource43:\nLong43:\nbne Cancel\nSource50:\nbeq FullGeneral\nFullControl:\nSource22:\ncmp #6\nSource23:\nLong23:\nbeq Native\nSource24:\nCancel:\nSource136:\nlda X5HudChrUpper\nSource137:\nand #3\nSource138:\nsta X5HudChrUpper\nSource139:\nlda #1\nSource140:\nsta VvHudDirty\nSource141:\nNative:\nSource3:\njmp PnPaletteScreenUpdate\nDeferFull:\nSource54:\nlda VRAM_Buffer1\nSource55:\ncmp #$20\nSource56:\nLong56:\nbne Cancel\nSource57:\nlda VRAM_Buffer1+1\nSource58:\ncmp #$22\nSource59:\nLong59:\nbne Cancel\nSource60:\nlda VRAM_Buffer1+2\nSource61:\ncmp #28\nSource62:\nLong62:\nbne Cancel\nSource63:\nlda VRAM_Buffer1+31\nSource64:\ncmp #$23\nSource65:\nLong65:\nbne Cancel\nSource66:\nlda VRAM_Buffer1+32\nSource67:\ncmp #$c0\nSource68:\nLong68:\nbne Cancel\nSource69:\nlda VRAM_Buffer1+33\nSource70:\ncmp #8\nSource71:\nLong71:\nbne Cancel\nSource72:\nlda #<(VRAM_Buffer1+42)\nSource73:\nsta NmiR0\nSource74:\nlda #>(VRAM_Buffer1+42)\nSource75:\nsta NmiR1\nSource76:\nclv\nSource77:\njmp Cancel\nAttr:\nSource79:\nlda X5HudChrUpper\nSource80:\nand #$7c\nSource81:\nlsr\nSource82:\nlsr\nSource83:\ntax\nSource84:\nlda VRAM_Buffer1_Offset\nSource85:\ncmp #84\nSource86:\nLong86:\nbcs Cancel\nSource87:\ntxa\nSource88:\nclc\nSource89:\nadc #11\nSource90:\ncmp VRAM_Buffer1_Offset\nSource91:\nbcc ExtentChecked\nSource92:\nbne Cancel\nSource93:\nExtentChecked:\nSource95:\nlda VRAM_Buffer1,x\nSource96:\ncmp #$23\nSource97:\nLong97:\nbne Cancel\nSource98:\nlda VRAM_Buffer1+1,x\nSource99:\ncmp #$c0\nSource100:\nLong100:\nbne Cancel\nSource101:\nlda VRAM_Buffer1+2,x\nSource102:\ncmp #8\nSource103:\nLong103:\nbne Cancel\nSource104:\nlda VRAM_Buffer1_Offset\nSource105:\ncmp #32\nSource106:\nbcs DeferAttr\nSource108:\nlda X5HudChrUpper\nSource109:\nand #3\nSource110:\nsta X5HudChrUpper\nSource111:\njmp Native\nDeferAttr:\nSource113:\ncpx #0\nSource114:\nbeq AfterPrefix\nSource117:\nlda #0\nSource118:\nsta VRAM_Buffer1,x\nSource119:\ntxa\npha\njsr UpdateScreen\nSource120:\npla\ntax\nSource125:\nlda #$23\nSource126:\nsta VRAM_Buffer1,x\nAfterPrefix:\nSource128:\ntxa\nSource129:\nclc\nSource130:\nadc #<(VRAM_Buffer1+11)\nSource131:\nsta NmiR0\nSource132:\nlda #>(VRAM_Buffer1+11)\nSource133:\nadc #0\nSource134:\nsta NmiR1\nFinalCancel:\njmp Cancel\n\nPreEnd:\n",
+      "journal": {
+        "file_start": 953656,
+        "before_hex": "ad7107f025082401301fad450148a9ec8d155120adaf900d8d1551adcbbfc901d00320d8bb688d155128aded731064ad9e7dd034ad7407d049adae04c92ad00da50fc908d007ad7507d002f046a500c9afd033a501c904d02dad9f7dd028adae04c92a90214cbecdad7407c906f024c900d013a500c9afd00da501c904d0074cf4cdc906f00daded7329038ded73a9018df55d4c00c0adaf04c920d0e9adb004c922d0e2adb104c91cd0dbadce04c923d0d4adcf04c9c0d0cdadd004c908d0c6a9d98500a9048501b84caecdaded73297c4a4aaaadae04c954b0ab8a18690bcdae049002d0a0bdaf04c923d099bdb004c9c0d092bdb104c908d08badae04c920b00baded7329038ded734cbbcde000f011a9009daf048a4820828068aaa9239daf048a1869ba8500a904690085014caecdeaeaad4601c981d006b100aa4c9bc9b1000a4c5180eaea",
+        "after_hex": "ad7107f025082401301fad450148a9ec8d155120adaf900d8d1551adcbbfc901d00320d8bb688d155128aded73105cad9e7dd039ad7407d041adae04c92ad00da50fc908d007ad7507d002f03ea500c9afd02ba501c904d025ad9e7dd066ad9f7dd01badae04c92a90144cb6cdad7407c906f017c900d006f0d3c906f00daded7329038ded73a9018df55d4c00c0adaf04c920d0e9adb004c922d0e2adb104c91cd0dbadce04c923d0d4adcf04c9c0d0cdadd004c908d0c6a9d98500a9048501b84ca6cdaded73297c4a4aaaadae04c954b0ab8a18690bcdae049002d0a0bdaf04c923d099bdb004c9c0d092bdb104c908d08badae04c920b00baded7329038ded734cb3cde000f011a9009daf048a4820828068aaa9239daf048a1869ba8500a904690085014ca6cdeaeaeaeaeaeaeaeaeaeaad4601c981d006b100aa4c9bc9b1000a4c5180eaea"
+      }
+    },
+    "closure": {
+      "passed": true,
+      "unchanged_semantic_heads": 118,
+      "shared_aliases": [
+        [
+          26,
+          44
+        ],
+        [
+          27,
+          45
+        ],
+        [
+          28,
+          46
+        ],
+        [
+          29,
+          47
+        ],
+        [
+          30,
+          48
+        ],
+        [
+          31,
+          49
+        ]
+      ],
+      "new_edges": {
+        "BEQ_FullGeneral": -45,
+        "BNE_Attr": 102
+      },
+      "external_C116_body_operand_leads": [],
+      "public_CD28_and_header_CE5B_literal": true,
+      "scope": "Current exact function CFG/read-operand correspondence. Shared paths additionally require stable physical InvHudActive; imported/RDA reader closure inherits frozen V4 proof, not a new global inventory."
+    },
+    "IRQ_static_owner_closure": {
+      "passed": true,
+      "physical_PRG126": [
+        32768,
+        32836
+      ],
+      "SHA256": "8af1e8156ac2ae750a69466fd0437f18d089645a0df552b01f02345b8a3e55b9",
+      "one_straightline_path": [
+        [
+          32768,
+          "PHA"
+        ],
+        [
+          32769,
+          "TXA"
+        ],
+        [
+          32770,
+          "PHA"
+        ],
+        [
+          32771,
+          "BIT $5204"
+        ],
+        [
+          32774,
+          "LDA $0138"
+        ],
+        [
+          32777,
+          "AND #$01"
+        ],
+        [
+          32779,
+          "ASL A"
+        ],
+        [
+          32780,
+          "ASL A"
+        ],
+        [
+          32781,
+          "STA $2006"
+        ],
+        [
+          32784,
+          "LDA #$00"
+        ],
+        [
+          32786,
+          "STA $5128"
+        ],
+        [
+          32789,
+          "LDA #$20"
+        ],
+        [
+          32791,
+          "STA $2005"
+        ],
+        [
+          32794,
+          "AND #$f8"
+        ],
+        [
+          32796,
+          "ASL A"
+        ],
+        [
+          32797,
+          "ASL A"
+        ],
+        [
+          32798,
+          "LDX $0137"
+        ],
+        [
+          32801,
+          "STA $0137"
+        ],
+        [
+          32804,
+          "LDA #$00"
+        ],
+        [
+          32806,
+          "BIT $03"
+        ],
+        [
+          32808,
+          "NOP"
+        ],
+        [
+          32809,
+          "NOP"
+        ],
+        [
+          32810,
+          "NOP"
+        ],
+        [
+          32811,
+          "TXA"
+        ],
+        [
+          32812,
+          "LSR A"
+        ],
+        [
+          32813,
+          "LSR A"
+        ],
+        [
+          32814,
+          "LSR A"
+        ],
+        [
+          32815,
+          "ORA $0137"
+        ],
+        [
+          32818,
+          "STX $2005"
+        ],
+        [
+          32821,
+          "STA $2006"
+        ],
+        [
+          32824,
+          "STX $0137"
+        ],
+        [
+          32827,
+          "NOP"
+        ],
+        [
+          32828,
+          "NOP"
+        ],
+        [
+          32829,
+          "NOP"
+        ],
+        [
+          32830,
+          "NOP"
+        ],
+        [
+          32831,
+          "NOP"
+        ],
+        [
+          32832,
+          "PLA"
+        ],
+        [
+          32833,
+          "TAX"
+        ],
+        [
+          32834,
+          "PLA"
+        ],
+        [
+          32835,
+          "RTI"
+        ]
+      ],
+      "nonstack_write_addresses": [
+        311,
+        8197,
+        8198,
+        20776
+      ],
+      "no_InvHudActive_or_5113_write": true
+    },
+    "positive": {
+      "passed": true,
+      "actual_normal_NMI_rows": [
+        {
+          "source": "MARIO",
+          "target": "SMB2 MARIO",
+          "saved_cycles": 0,
+          "child": {
+            "callback_AXYP_SP_PC": [
+              244,
+              128,
+              0,
+              54,
+              217,
+              58299
+            ],
+            "terminal": [
+              85,
+              113,
+              151,
+              49,
+              224,
+              23296
+            ],
+            "cycles": 2420,
+            "InvHudActive_reads": [],
+            "masked_IRQ_checks": 0,
+            "IO_SHA256": "1fa81fdc2b872ae26e04cac086f5bbfd7668cb6af17c4259203de38e9bf29716",
+            "IO_writes": 78
+          }
+        },
+        {
+          "source": "HULK HOGAN",
+          "target": "ALEX",
+          "saved_cycles": 0,
+          "child": {
+            "callback_AXYP_SP_PC": [
+              244,
+              128,
+              0,
+              54,
+              217,
+              58299
+            ],
+            "terminal": [
+              85,
+              113,
+              151,
+              49,
+              224,
+              23296
+            ],
+            "cycles": 2149,
+            "InvHudActive_reads": [],
+            "masked_IRQ_checks": 0,
+            "IO_SHA256": "d64c8ea6de13a138402495ce7fafb4acb202f3f17771a17d9f18ad89f91fe000",
+            "IO_writes": 79
+          }
+        },
+        {
+          "source": "RASH",
+          "target": "MIKE JONES",
+          "saved_cycles": 0,
+          "child": {
+            "callback_AXYP_SP_PC": [
+              244,
+              128,
+              0,
+              54,
+              217,
+              58299
+            ],
+            "terminal": [
+              85,
+              113,
+              151,
+              49,
+              224,
+              23296
+            ],
+            "cycles": 2153,
+            "InvHudActive_reads": [],
+            "masked_IRQ_checks": 0,
+            "IO_SHA256": "bd10f5f5ae3635aed0d97bfcd77177a2d33a9003c16c1e2c87decc1f77fec490",
+            "IO_writes": 79
+          }
+        },
+        {
+          "source": "MINI MARIO",
+          "target": "SMB2 MARIO",
+          "saved_cycles": 0,
+          "child": {
+            "callback_AXYP_SP_PC": [
+              244,
+              128,
+              0,
+              54,
+              217,
+              58299
+            ],
+            "terminal": [
+              85,
+              113,
+              151,
+              49,
+              224,
+              23296
+            ],
+            "cycles": 2420,
+            "InvHudActive_reads": [],
+            "masked_IRQ_checks": 0,
+            "IO_SHA256": "1fa81fdc2b872ae26e04cac086f5bbfd7668cb6af17c4259203de38e9bf29716",
+            "IO_writes": 78
+          }
+        },
+        {
+          "source": "VIC VIPER",
+          "target": "BASS",
+          "saved_cycles": 0,
+          "child": {
+            "callback_AXYP_SP_PC": [
+              244,
+              128,
+              0,
+              54,
+              217,
+              58299
+            ],
+            "terminal": [
+              85,
+              113,
+              151,
+              49,
+              224,
+              23296
+            ],
+            "cycles": 1771,
+            "InvHudActive_reads": [],
+            "masked_IRQ_checks": 0,
+            "IO_SHA256": "4efbd28aa0d66eeb0bc2a72c92195c0fb361fe0ec669f47061f555b9f0c5e41a",
+            "IO_writes": 67
+          }
+        }
+      ],
+      "structured_callback_cases": 147,
+      "component_cycle_saving_range": [
+        -7,
+        0
+      ],
+      "actual_extra_InvHudActive_reloads": 63,
+      "actual_masked_IRQ_checks": 207,
+      "unmasked_IRQ_owner_witness": {
+        "passed": true,
+        "actual_entry": [
+          194,
+          7,
+          91,
+          49,
+          222,
+          346
+        ],
+        "physical_owner": [
+          0,
+          7582
+        ],
+        "IRQ_heads": [
+          [
+            254,
+            32768
+          ],
+          [
+            254,
+            32769
+          ],
+          [
+            254,
+            32770
+          ],
+          [
+            254,
+            32771
+          ],
+          [
+            254,
+            32774
+          ],
+          [
+            254,
+            32777
+          ],
+          [
+            254,
+            32779
+          ],
+          [
+            254,
+            32780
+          ],
+          [
+            254,
+            32781
+          ],
+          [
+            254,
+            32784
+          ],
+          [
+            254,
+            32786
+          ],
+          [
+            254,
+            32789
+          ],
+          [
+            254,
+            32791
+          ],
+          [
+            254,
+            32794
+          ],
+          [
+            254,
+            32796
+          ],
+          [
+            254,
+            32797
+          ],
+          [
+            254,
+            32798
+          ],
+          [
+            254,
+            32801
+          ],
+          [
+            254,
+            32804
+          ],
+          [
+            254,
+            32806
+          ],
+          [
+            254,
+            32808
+          ],
+          [
+            254,
+            32809
+          ],
+          [
+            254,
+            32810
+          ],
+          [
+            254,
+            32811
+          ],
+          [
+            254,
+            32812
+          ],
+          [
+            254,
+            32813
+          ],
+          [
+            254,
+            32814
+          ],
+          [
+            254,
+            32815
+          ],
+          [
+            254,
+            32818
+          ],
+          [
+            254,
+            32821
+          ],
+          [
+            254,
+            32824
+          ],
+          [
+            254,
+            32827
+          ],
+          [
+            254,
+            32828
+          ],
+          [
+            254,
+            32829
+          ],
+          [
+            254,
+            32830
+          ],
+          [
+            254,
+            32831
+          ],
+          [
+            254,
+            32832
+          ],
+          [
+            254,
+            32833
+          ],
+          [
+            254,
+            32834
+          ],
+          [
+            254,
+            32835
+          ]
+        ],
+        "write_domain": [
+          8197,
+          8198,
+          20776
+        ],
+        "low_bank_before_after": [
+          0,
+          0
+        ],
+        "InvHudActive_before_after": [
+          0,
+          0
+        ],
+        "no_owner_or_5113_write": true
+      },
+      "palette_address_writes": 498,
+      "raw_AXYP_SP_maps_PPU_ordered_IO_native_live_stack_all8WRAM_exact": true,
+      "scope": "Five genuine initialized input/whole-normal-NMI continuations plus structured full/attribute/control/palette-capture inputs at the genuine C116 entry CPU/stack frame. Component inputs are not claimed as natural controller histories. Inactive retired page1 return bytes alone may differ."
+    },
+    "passed": true,
+    "remaining": "Positive source study only. No typed SEC tail, DMA/controller alteration, broad final ISR/native/DMC qualification, timing delivery or installation claim."
+  }
+}

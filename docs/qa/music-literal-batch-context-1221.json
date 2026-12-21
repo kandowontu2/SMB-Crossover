@@ -1,0 +1,254 @@
+{
+  "stages": {
+    "admission": {
+      "passed": true,
+      "rows": [
+        {
+          "target": 1,
+          "bad_header_address": 57329,
+          "physical_RAM_bank": 4,
+          "refusal_noPPUreads": true,
+          "complete_retry_exact": true
+        },
+        {
+          "target": 1,
+          "bad_header_address": 57330,
+          "physical_RAM_bank": 4,
+          "refusal_noPPUreads": true,
+          "complete_retry_exact": true
+        },
+        {
+          "target": 2,
+          "bad_header_address": 57329,
+          "physical_RAM_bank": 4,
+          "refusal_noPPUreads": true,
+          "complete_retry_exact": true
+        },
+        {
+          "target": 2,
+          "bad_header_address": 57330,
+          "physical_RAM_bank": 4,
+          "refusal_noPPUreads": true,
+          "complete_retry_exact": true
+        },
+        {
+          "target": 6,
+          "bad_header_address": 57329,
+          "physical_RAM_bank": 4,
+          "refusal_noPPUreads": true,
+          "complete_retry_exact": true
+        },
+        {
+          "target": 6,
+          "bad_header_address": 57330,
+          "physical_RAM_bank": 4,
+          "refusal_noPPUreads": true,
+          "complete_retry_exact": true
+        },
+        {
+          "target": 10,
+          "bad_header_address": 57329,
+          "physical_RAM_bank": 4,
+          "refusal_noPPUreads": true,
+          "complete_retry_exact": true
+        },
+        {
+          "target": 10,
+          "bad_header_address": 57330,
+          "physical_RAM_bank": 4,
+          "refusal_noPPUreads": true,
+          "complete_retry_exact": true
+        },
+        {
+          "target": 11,
+          "bad_header_address": 57329,
+          "physical_RAM_bank": 4,
+          "refusal_noPPUreads": true,
+          "complete_retry_exact": true
+        },
+        {
+          "target": 11,
+          "bad_header_address": 57330,
+          "physical_RAM_bank": 4,
+          "refusal_noPPUreads": true,
+          "complete_retry_exact": true
+        },
+        {
+          "target": 15,
+          "bad_header_address": 57329,
+          "physical_RAM_bank": 4,
+          "refusal_noPPUreads": true,
+          "complete_retry_exact": true
+        },
+        {
+          "target": 15,
+          "bad_header_address": 57330,
+          "physical_RAM_bank": 4,
+          "refusal_noPPUreads": true,
+          "complete_retry_exact": true
+        }
+      ],
+      "instantiated_runner_SHA256": "a5d669efd9decf03980bbe8da4ee11ee5d770145d86c63377f22c2bf669b5458",
+      "both_images_use_shared_Fetch_mode": true,
+      "full_public_state_equal": true,
+      "seconds": 31.33,
+      "observed_qualifier_SHA256": "c3fac81f5a0e57cb328947c79fb1a4492755f07244f7619d91f59f7cd89156e9"
+    },
+    "start-BURNS": {
+      "passed": true,
+      "name": "BURNS",
+      "reached_private_heads": 177,
+      "counts": {
+        "masked_IRQ": 177,
+        "hardware_NMI_masked": 177
+      },
+      "enabled_normal_NMIs": 1,
+      "minimum_SP": 189,
+      "scope": "Genuine menu/Select/Start: every reached reader/decoder/private callback head asserts hardwareNMIoff+SEI and realIRQattempt masked. No forcedNMI into partialscore. At actual Restore after hardwareNMIreenable, normalNMI preserves rawregs/liveSMC+stack/maps/PPU and retiredEXT/AUX/reader fields; zeroarena reads/writes. New deeper frames gone before reenable.",
+      "seconds": 18.212,
+      "instantiated_observer_SHA256": "fbbcbbd0a951335fc5d14b8032aaa22c2750cdca87e236ecc48cb35c1aeb64f0",
+      "current_labels": {
+        "Restore": 42104,
+        "ReadSite1": 56202,
+        "LiteralFast": 56216,
+        "LiteralSlow": 56227,
+        "Advance": 56281,
+        "RefillCall": 55941
+      },
+      "RefillCall_opcode": "JMP",
+      "full_raw_public_flags": true,
+      "observed_qualifier_SHA256": "b4fabd911d5fbe6b430385a9853ad3907710af79873eb816154c2439d848894e"
+    },
+    "start-MINI": {
+      "passed": true,
+      "name": "MINI MARIO",
+      "reached_private_heads": 95,
+      "counts": {
+        "masked_IRQ": 95,
+        "hardware_NMI_masked": 95
+      },
+      "enabled_normal_NMIs": 1,
+      "minimum_SP": 192,
+      "scope": "Genuine menu/Select/Start: every reached reader/decoder/private callback head asserts hardwareNMIoff+SEI and realIRQattempt masked. No forcedNMI into partialscore. At actual Restore after hardwareNMIreenable, normalNMI preserves rawregs/liveSMC+stack/maps/PPU and retiredEXT/AUX/reader fields; zeroarena reads/writes. New deeper frames gone before reenable.",
+      "seconds": 14.307,
+      "instantiated_observer_SHA256": "fbbcbbd0a951335fc5d14b8032aaa22c2750cdca87e236ecc48cb35c1aeb64f0",
+      "current_labels": {
+        "Restore": 42104,
+        "ReadSite1": 56202,
+        "LiteralFast": 56216,
+        "LiteralSlow": 56227,
+        "Advance": 56281,
+        "RefillCall": 55941
+      },
+      "RefillCall_opcode": "JMP",
+      "full_raw_public_flags": true,
+      "observed_qualifier_SHA256": "b4fabd911d5fbe6b430385a9853ad3907710af79873eb816154c2439d848894e"
+    },
+    "start-JAY": {
+      "passed": true,
+      "name": "JAY MCCRAY",
+      "reached_private_heads": 271,
+      "counts": {
+        "masked_IRQ": 271,
+        "hardware_NMI_masked": 271
+      },
+      "enabled_normal_NMIs": 1,
+      "minimum_SP": 192,
+      "scope": "Genuine menu/Select/Start: every reached reader/decoder/private callback head asserts hardwareNMIoff+SEI and realIRQattempt masked. No forcedNMI into partialscore. At actual Restore after hardwareNMIreenable, normalNMI preserves rawregs/liveSMC+stack/maps/PPU and retiredEXT/AUX/reader fields; zeroarena reads/writes. New deeper frames gone before reenable.",
+      "seconds": 17.823,
+      "instantiated_observer_SHA256": "fbbcbbd0a951335fc5d14b8032aaa22c2750cdca87e236ecc48cb35c1aeb64f0",
+      "current_labels": {
+        "Restore": 42104,
+        "ReadSite1": 56202,
+        "LiteralFast": 56216,
+        "LiteralSlow": 56227,
+        "Advance": 56281,
+        "RefillCall": 55941
+      },
+      "RefillCall_opcode": "JMP",
+      "full_raw_public_flags": true,
+      "observed_qualifier_SHA256": "b4fabd911d5fbe6b430385a9853ad3907710af79873eb816154c2439d848894e"
+    },
+    "start-STEVE": {
+      "passed": true,
+      "name": "STEVE HERMANN",
+      "reached_private_heads": 271,
+      "counts": {
+        "masked_IRQ": 271,
+        "hardware_NMI_masked": 271
+      },
+      "enabled_normal_NMIs": 1,
+      "minimum_SP": 192,
+      "scope": "Genuine menu/Select/Start: every reached reader/decoder/private callback head asserts hardwareNMIoff+SEI and realIRQattempt masked. No forcedNMI into partialscore. At actual Restore after hardwareNMIreenable, normalNMI preserves rawregs/liveSMC+stack/maps/PPU and retiredEXT/AUX/reader fields; zeroarena reads/writes. New deeper frames gone before reenable.",
+      "seconds": 16.905,
+      "instantiated_observer_SHA256": "fbbcbbd0a951335fc5d14b8032aaa22c2750cdca87e236ecc48cb35c1aeb64f0",
+      "current_labels": {
+        "Restore": 42104,
+        "ReadSite1": 56202,
+        "LiteralFast": 56216,
+        "LiteralSlow": 56227,
+        "Advance": 56281,
+        "RefillCall": 55941
+      },
+      "RefillCall_opcode": "JMP",
+      "full_raw_public_flags": true,
+      "observed_qualifier_SHA256": "b4fabd911d5fbe6b430385a9853ad3907710af79873eb816154c2439d848894e"
+    }
+  },
+  "parent_SHA256": "4e79253b3d3657802ebf28557367d51d177be6270c4dae2c5e7a1e5ee125d3d7",
+  "candidate_SHA256": "eb201b4054cd091ac5a72ebd9c299730454b1b9c4dc263d6b89bb27a9f3287b5",
+  "parent_source_seal_SHA256": "15bf32f1defebccf8ce814e99bc2abf2b1700682ff410c6a7f98ead406e7ea1c",
+  "sources": {
+    "tools/audit/compose_music_shared_fetch_1221.py": "d1af8f14c453e233e8622e3c092d6fc8af1bed79d3e2b31593165fa68858fc68",
+    "tools/audit/study_music_shared_fetch_1221.py": "5df874bfb5bdfd9f5ca6cc3f4fd04d3b883bcbc60efb98d145b560f7544329c0",
+    "tools/audit/profile_music_token_loader_1221.py": "ed96725223a198f7edff3904e1a28b55db517a8ab6d2fbf85d3c73064e5eccd2",
+    "tools/audit/compose_music_token_copy_1221.py": "045c204dd548d88c7f88620249c48046d27520693d561a262b93ce77e8fbfa5b",
+    "tools/audit/study_music_fetch_fallthrough_1221.py": "9a09198d670eb21845c15ff5780e479a2d34e5b2465044e2f7688b235d3e5545",
+    "tools/audit/study_music_page_wait_layout_1215.py": "034284d37b0739cf841e7c1b8c157116705b22648fd888b8bf93832d072bf44d",
+    "tools/audit/compose_zelda2_loader_workspace_1214.py": "f6cc697b1720f568f27da7fa5a1290302bdfc11fdf164a815ba0c6c91718e778",
+    "tools/audit/incremental_music_1214.py": "df17021f441b4f7cc7e191912970160cda58be0822db7b7d6bb48aef363cd550",
+    "tools/audit/component_split_music_1214.py": "ccc5a9363f16650c69672a5941c866f0b76b23c97562396d61f0ba9e8c1ad1fe",
+    "tools/audit/compose_mini_music_1214.py": "f41168473396dde77e8ff8c2fa0206fab0cbe9f1e383ce98a375a7434c923186",
+    "tools/audit/qualify_music_shared_fetch_1221.py": "12ccfa2cc1b47f1d8c9639618547c87ff92466da44c1595da9b15cb906b8fd79",
+    "tools/audit/qualify_music_shared_fetch_context_1221.py": "33da3e3ae3861bc5a579da5c17c4ac0971bc70a934def61e0294810329145bee",
+    "tools/audit/qualify_music_shared_fetch_admission_1221.py": "54d443a08448f07cffa3e66fd2d93b1f70d5eff57d68f029fe5feae772cc4575",
+    "tools/audit/seal_music_shared_fetch_1221.py": "0cad217bc0e6b4ddcaddc02835571479b1c5bc3b9fb8e64459f65046f70e45dc",
+    "tools/audit/study_music_literal_inline_1221.py": "af7160c57686274f3abdf02d30b05e5c1ca4342c9e026d5e07e3cdc15abcf715",
+    "tools/audit/component_music_literal_inline_1221.py": "66c9c6ed63b8ca0d2f384d4ac2dbc59d4c4209597501cb4a0deaefab781188f9",
+    "tools/audit/compose_music_literal_inline_1221.py": "7a33e8e5c3b23da22f37cbea357db6ebc50d6bdf7f399bcd987bc156f0de9efe",
+    "tools/audit/qualify_music_literal_inline_context_1221.py": "dfac4f5ef9ccee581eb936ba247ab30915a0eba52c6d84960daa926b286c9fec",
+    "tools/audit/qualify_music_literal_inline_admission_1221.py": "0743b6022d8a7e0bec49ec2d04f5ecd5929fd93c9041d9caf1d9a747ac300f48",
+    "tools/audit/qualify_music_literal_inline_1221.py": "97112359c51619afb836ec1c6650a1ee6ac700e4bcbd35b21de3e87f44fce8d2",
+    "tools/audit/seal_music_literal_inline_1221.py": "df5a1563454f922e39db3547fd66ac5c97dfc6fdf57bd8ee15ece2e0f476555a",
+    "tools/audit/study_music_literal_batch_1221.py": "641fb1adaeb22e04758911c41190826bef89cfed6c62988dd6a8a1dd14cef3bb",
+    "tools/audit/compose_music_literal_batch_1221.py": "bbef432a4b80fcbeaf8f78f45cf25538a2a8842a1f16a52a9ecc3beeed56a1d6",
+    "tools/audit/qualify_music_literal_batch_context_1221.py": "b4fabd911d5fbe6b430385a9853ad3907710af79873eb816154c2439d848894e",
+    "tools/audit/qualify_music_literal_batch_admission_1221.py": "c3fac81f5a0e57cb328947c79fb1a4492755f07244f7619d91f59f7cd89156e9"
+  },
+  "source_record": {
+    "offset": 1553936,
+    "before_hex": "68c906b0034c0fdb4c37da488e26da8e27daaabde5db297f8d8fdaa98c8d83daa9da8d84daa905207bdb6848aabde5db1005a906207bdb68aabd86a48df0dfa9008d135160ad26daf007ce26daad072060ad27dad00420e1d960ce27da4c76da8a48a200bd67d729038d3051bdf7da8d27518d2b512c0220bd67d74a4a4a4a4a48091c8d0620bd67d7291c0a0a0a8d062049ff1869018d26da68490369008d27daad0720e010901bad07208d26daad07208d27daad07209df7daad07209d67d74cf2daee8fda68aa4c71da5b82848688c0c1c2c3cbd1d7a5a6a7a8ab43472aa0ba47a98e26da8e27da8e2bdaaa48c902d00da96f8d2adaa905207bdb4c63daa9018d2bdaa934e001f002a9dc8d2adaa905207bdb6848c901f02daabdf2db8d2adaa9008d26da8d27dabcf8dbbdf5dbaac000f00620e1d988d0fae000f00920e1d9c8d0facad0f7a906207bdb4c63da8d1351a9008500a9608501a0002071da3014aaad26daf052ce26daad07209100c8ca10ef3033aa09f085032071da1865008502a503650185038a4a4a4a4a38e905c90ad0032071daaab1029100c8caf008b1029100c8cad0f098186500850090aae601a501c980d0a2602071da4c99db800c9011929394959617e1e6e9020002a9233a004976757a552c0c0001010135161212161a1a0a111111111c000000000000000000000000000000000000000000",
+    "after_hex": "68c906b0034c0bdb4c37da488e26da8e27daaabde4db297f8d8bdaa9888d86daa9da8d87daa9052077db6848aabde4db1005a9062077db68aabd86a48df0dfa9008d135160ad26dad008ad27daf00ace27dace26daad0720604ce1d98a48a200bd67d729038d3051bdf3da8d27518d2b512c0220bd67d74a4a4a4a4a48091c8d0620bd67d7291c0a0a0a8d062049ff1869018d26da68490369008d27daad0720e010901bad07208d26daad07208d27daad07209df3daad07209d67d74ceedaee8bda68aa4c71da5b82848688c0c1c2c3cbd1d7a5a6a7a8ab43472aa0ba47a98e26da8e27da8e2bdaaa48c902d00da96f8d2adaa9052077db4c63daa9018d2bdaa934e001f002a9dc8d2adaa9052077db6848c901f02daabdf1db8d2adaa9008d26da8d27dabcf7dbbdf4dbaac000f00620e1d988d0fae000f00920e1d9c8d0facad0f7a9062077db4c63da8d1351a9008500a9608501a0002071da3025aa8acd26dab01349ff6d26da8d26daad07209100c8ca10f730362071da9100c8ca10f7302baa09f085032071da1865008502a503650185038a4a4a4a4a38e905c90ad0032071daaab1029100c8cad0f898186500850090a1e601a501c980d09960800c9011929394959617e1e6e9020002a9233a00004976757a552c0c0001010135161212161a1a0a111111111c000000000000000000000000000000000000000000"
+  },
+  "packet_before_SHA256": "3f89781452eef72f574f564dd7f97014f03a57af3a9ba5b6dde8a14e4eb45c1b",
+  "packet_after_SHA256": "4bfa9f6e0ac2768071cd5f9d9ffc9ce051bf9317b00c93f0639a40c9fbcbb7c3",
+  "after_labels_SHA256": "8c4393f1ddbf48694b6d67737adaa374dd8719499a5bd4a10795e547ff52dd49",
+  "schema": "music-literal-batch-context-1221/v1",
+  "gate_schema_version": 1,
+  "required_stages": [
+    "admission",
+    "start-BURNS",
+    "start-MINI",
+    "start-JAY",
+    "start-STEVE"
+  ],
+  "source_only": true,
+  "Mesen": false,
+  "ROM_files": 0,
+  "native_qualified": false,
+  "installed": false,
+  "passed": true,
+  "complete": true,
+  "fault_scope": "PhysicalRAM4 version/header refusal and complete retry only; no payload-readback API or corrupted-zero-fragment guarantee.",
+  "interrupt_scope": "Fresh batch/new labels; private hardwareNMIoff+I1, real maskedIRQ; normalNMI at Restore after privateframes retire. Raw publicAXYP/SP unmasked. General BGM/publicentry mask closure belongs to primary qualifier."
+}
