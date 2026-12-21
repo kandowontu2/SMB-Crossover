@@ -1,36 +1,39 @@
 # Lives-screen goal
 
-The Downloads nightly is **4E79253B**. Cold boot and seven launches pass from the actual Downloads path. Seventeen fresh candidate starts match the preceding nightly's portraits, names and lives-screen duration. All 576 stopped/playing BGM navigation inputs pass with zero flicker indicators. The public tester file still contains **A1464B5B**; the user will update that same file later. No release, patch or backup was created.
+The Downloads nightly is **E55AEEC9**. Actual Downloads cold boot and Karnov's menu/lives/stage pictures match the tested child. It includes **EB201B40**, which passed seventeen launch comparisons, 576 stopped/playing BGM inputs with zero flicker indicators, and actual Downloads boot plus seven launches. The public tester file still contains **A1464B5B**; the user will update that same file later. No release, patch or backup was created.
 
 | Work | Status |
 | --- | --- |
 | Correct lives portraits, palettes and names | Completed for all 101 current roster entries. Completed checks remain valid where the relevant code and assets have not changed. |
-| Keep gameplay names consistent | Census found Karnov's control hint overwriting part of his name. A separate data fix is prepared; native verification and delivery remain pending. |
+| Keep gameplay names consistent | All 101 census entries reached gameplay; 100 passed their name checks. Karnov's one failure is separately fixed and verified on E55A, with the original failed case retained. |
 | Show a startup splash | Delivered. The splash appears on frame 5; the title appears on frame 427 in the measured NTSC cold start. |
 | Remove loading and exit lag | In progress. Some constructors and the transition into gameplay still miss input frames. |
 
-The two latest shared cold-music improvements change only the existing 512-byte source packet. These are measured confirmation-to-card times on **8474DE84** and current **4E79253B**:
+Three shared cold-music improvements change only the existing 512-byte source packet. These are measured confirmation-to-card times on **8474DE84** and **EB201B40**, retained by E55A's separate Karnov data fix:
 
 | Character | Before | Current |
 | --- | ---: | ---: |
-| Burns | 159 frames | 149 frames |
+| Burns | 159 frames | 147 frames |
 | Mini Mario | 38 frames | 35 frames |
-| Grant | 48 frames | 38 frames |
-| Sypha | 45 frames | 37 frames |
-| Alucard | 47 frames | 37 frames |
-| Celeste Mario | 40 frames | 37 frames |
+| Grant | 48 frames | 37 frames |
+| Sypha | 45 frames | 35 frames |
+| Alucard | 47 frames | 36 frames |
+| Celeste Mario | 40 frames | 35 frames |
 | Arthur | 38 frames | 37 frames |
-| Getsu Fuma | 41 frames | 39 frames |
+| Getsu Fuma | 41 frames | 38 frames |
 | Shinobi | 46 frames | 44 frames |
-| Jay McCray | 160 frames | 157 frames |
-| Steve Hermann | 159 frames | 157 frames |
-| Mr. Gimmick | 40 frames | 36 frames |
-| Sonic / Super Sonic | 56 frames | 54 frames |
-| GB Pit | 30 frames | 28 frames |
+| Jay McCray | 160 frames | 156 frames |
+| Steve Hermann | 159 frames | 156 frames |
+| Mr. Gimmick | 40 frames | 35 frames |
+| Sonic | 56 frames | 53 frames |
+| Super Sonic | 56 frames | 54 frames |
+| GB Pit | 30 frames | 27 frames |
 
-Mario and Sunny remain at 18 frames. All seventeen retain exact portraits, names and card intervals. See [the latest delivery receipt](music-literal-inline-nightly-delivery-1221.json).
+Mario and Sunny remain at 18 frames. All seventeen retain exact portraits, names and card intervals. See [the decoder delivery](music-literal-batch-nightly-delivery-1221.json) and [the latest Karnov delivery](karnov-header-hint-nightly-delivery-1221.json).
 
-Earlier deliveries reduce Prince's time to **134 frames**, down from 142 before this session's deliveries, and save 453 CPU cycles in the shared clear. The preceding CF decoder improvements remain included; all four forms passed 159-frame starts on8474. Parent3616 checks include twelve lives controls and 505 character-selection inputs with no flicker indicators. These inherited checks retain their original build IDs.
+Karnov's SELECT hint now occupies the equipment row, leaving his canonical name intact. The before/after check compares every pixel outside the two hint rectangles directly: all match. Menu/lives pictures and timing stay identical, and both physical cache headers match the new data. No executable instruction changed in this follow-up.
+
+Earlier deliveries reduce Prince's time to **134 frames**, down from 142 before this session's deliveries, and save 453 CPU cycles in the shared clear. The preceding CF decoder improvements remain included; all four forms passed 159-frame starts on 8474. Parent 3616 checks include twelve lives controls and 505 character-selection inputs with no flicker indicators. These inherited checks retain their original build IDs.
 
 The shared CHR publisher improvement from the preceding nightly is retained. It saves 20–80 cycles per call and passed 505 actual character-selection inputs, 576 BGM inputs and seven lives controls.
 
@@ -38,9 +41,13 @@ Jay and Steve's cooperative loading experiment remains private. The newer versio
 
 The delivered shared clear also passes all 173 real indexed-store dummy reads in three native controls. Prince's final source seal covers 24 fault/retry cases and 17,083 interrupt cuts. The delivered CF Elias improvement passes 14,210 exact caller comparisons and 10,993 interrupt cuts, saving another 26,340 CPU cycles without changing artwork, decoded data or readbacks.
 
-The shared-fetch source seal covers 589,824 reader cases and 18,432 token joins. The latest literal-inline seal adds 102,848 finite cases, 32 cold/warm comparisons, 12 existing header-refusal/retry cases and four new actual Start contexts. Warm behavior, score data and every full bootstrap/readback remain unchanged. Private C16 scheduling and DMA ideas are excluded. C16 saves 193,024 CPU cycles per actor in source tests, but the quota95/96 controls show no wall-time gain. The DMA return route does not fit its proved code reservation. See [the private research handoff](jay-c16-dma-status-1221.json).
+The latest batching seal adds 112,064 literal cases and 589,824 raw-reader/tail-callback cases, 32 exact cold/warm comparisons, 12 refusal/retry cases and four real Start contexts. Private C/V/counter changes have first-use proofs; full public flags remain exact. Warm behavior, score data and every full bootstrap/readback stay unchanged. Earlier source seals retain their actual build scope.
 
-The [four-character attribution](stage-exclusive-native-1221.json) separates Main, NMI and IRQ costs on8474. The previously suspected renderer iterator already takes its empty exit. The shared task2 clear costs 2,559 cycles but its proposed rewrite needs 3–4 ungranted bytes. Octopus also has large music-NMI spikes; this remains open. These profiles are retained at their actual build ID.
+Private C16/DMA scheduling is excluded. C16 saves 193,024 CPU cycles per actor but the quota 95/96 controls show no wall-time gain. An 8-byte guard compaction now passes initial comparisons and could fund the return route; it costs up to 7 cycles and is not itself a lag improvement. Broad source qualification is separate, and no DMA/tail change is installed. See [the private research handoff](jay-c16-dma-status-1221.json) and [space-funding comparison](jay-c116-shared-pointer-positive-1221.json).
+
+The [four-character attribution](stage-exclusive-native-1221.json) separates Main, NMI and IRQ costs on 8474. The previously suspected renderer iterator already takes its empty exit. The shared task 2 clear costs 2,559 cycles but its proposed rewrite needs 3–4 ungranted bytes. Octopus also has large music-NMI spikes; this remains open. These profiles are retained at their actual build ID.
+
+The [full-roster cost report](roster-lives-costs-1221.md) lists all 101 constructor and gameplay-entry observations. Its timings remain labeled with the measured 4e79 build. The separate E55A Karnov fix does not replace the original failed observation or relabel old performance results.
 
 The remaining work is concrete:
 

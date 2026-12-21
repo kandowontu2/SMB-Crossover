@@ -6,8 +6,8 @@ import argparse,json
 ROOT=Path(__file__).resolve().parents[2]
 H=lambda b:sha256(b).hexdigest()
 PIN='a1464b5bae60663f3bf586fcfa0691d82fd3ecd8f875912a82cfcf556789e8f1'
-CURRENT='4e79253b3d3657802ebf28557367d51d177be6270c4dae2c5e7a1e5ee125d3d7'
-DELIVERY='music-literal-inline-nightly-delivery-1221.json'
+CURRENT='e55aeec94f3626f87a65fa40a9eee53f781e0a7a5e24abd719ccedda1032dfec'
+DELIVERY='karnov-header-hint-nightly-delivery-1221.json'
 NAMES=('jay-bg11-fifo-1215','jay-kernel-space-1215','jay-mount-marker4-1215',
     'jay-repaired-isr-1215','jay-repaired-faults-1215','jay-quota-native-1215',
     'steve-quota-native-1215','steve-bg11-native-1215','steve-stage-installed-1215',
@@ -57,9 +57,9 @@ def run(out):
             extended_failure_terminal=repaired.get('extended_failure_terminal',{}).get('passed',False),
             full_interrupt_closure=False),
         remaining=[
-            'Downloads4e79 delivered: latest15affected controls save1..4 moreframes; cumulative vs8474 Burns159 to149, Mini38 to35, Grant48 to38, Sypha45 to37, Alucard47 to37, MrGimmick40 to36. Fresh17starts match portraits/names/cardintervals;576BGM navigation inputs have zero flicker indicators. ActualDownloads boot+7launches pass. Inherited checks retain original SHAs and scope. User will update public tester file later.',
+            'DownloadsE55A delivered: Karnov hint moved offcanonicalname; nativebefore/after andactualDownloads boot+Karnov match. ParentEB delivered17controls+576zero-flicker BGM inputs andboot+7launches. Cumulative vs8474: Burns159 to147, Mini38 to35, Grant48 to37, Sypha45 to35, Alucard47 to36, MrGimmick40 to35. Other inherited checks retain original SHAs and scope. Public tester update remains manual.',
             'Private quota92 Jay/Steve comparison on47af passes377 input-responsive loading frames, exact ready portraits/stable text. Stage10/23 and11/23 misses remain.',
-            'Private cooperative loading still adds262 totalframes for both actors versus47af; keep private. C16 saves193024CPUcycles per actor but not377Pump calls. Quota95/96 controls both retain549Main updates and show no wall-time gain. DMA-skip funding remains blocked: the typed carry tail needs6 additional ungranted bytes.',
+            'Private cooperative loading still adds262 totalframes for both actors versus47af; keep private. C16 saves193024CPUcycles per actor but not377Pump calls. Quota95/96 controls retain549Main updates without wall-time gain. A new8B C116guard compaction passes initialcomparisons and could fund the6B gap; broadqualification/tail/DMA remain unfinished, and the compaction itself costsup to7cycles.',
             'Initial music and actor-mount pauses remain27/26 missed input frames in private controls; per-bank in-place music staging/prefetch data passes but its controller is not mounted.',
             'Stage idle misses10/23 Jay and11/23 Steve also occur in installedA146; no zero-lag or completed goal claim.',
             'Other roster constructors/exit spikes need continued work after shared paths qualify.'
@@ -104,6 +104,17 @@ def run(out):
         ('music-literal-inline-nightly-delivery-1221','Actual Downloads boot and seven exact tested-child launch comparisons.'),
         ('music-literal-inline-native-1221','Seventeen fresh4e79 controls against retained0fbd baseline.'),
         ('music-literal-inline-bgm-1221','576 stopped/playing4e79 inputs; six zero flicker counters.'),
+        ('music-literal-batch-qualification-1221','Eight sealed source gates including112064 literal and589824 raw-fetch cases.'),
+        ('music-literal-batch-nightly-qualification-1221','Final EB source/native qualification and exact512B inverse.'),
+        ('music-literal-batch-nightly-delivery-1221','Actual Downloads EB boot and seven controls.'),
+        ('music-literal-batch-native-1221','Seventeen fresh EB controls against retained4e79 baseline.'),
+        ('music-literal-batch-bgm-1221','576 stopped/playing EB inputs; six zero flicker counters.'),
+        ('karnov-header-hint-source-1221','Data-only address move and two existing cache-cookie updates.'),
+        ('karnov-header-hint-native-1221','Before/after exact pixels outsidetwo hint rectangles; canonicalname andphysicalRAM2/3 checks.'),
+        ('karnov-header-hint-nightly-qualification-1221','Final three-data-span qualification and exactinverse.'),
+        ('karnov-header-hint-nightly-delivery-1221','Actual Downloads boot and exact three-picture Karnov repetition.'),
+        ('roster-lives-costs-1221','All 101 native executions on 4e79; 100 original name checks passed. Karnov follow-up is separately bound to E55A. Inclusive Main/NMI costs overlap; no later-build performance or full 1-1 claim.'),
+        ('jay-c116-shared-pointer-positive-1221','Private initial8B space-funding comparison only; no DMA or standalone lag win.'),
         ('jay-c16-dma-status-1221','Private source research and proved-space blocker; no new native C16 claim.'),
         ('stage-exclusive-native-1221','Passive four-character attribution on8474; retained at original SHA.')):
         p=docs/(name+'.json')
@@ -118,15 +129,15 @@ def run(out):
         next='Reduce cooperative walltime and initial music/mount pauses, then remaining constructors/exits. Update same tester file when Drive edit access is restored.')
     history['CURRENT_NIGHTLY']=dict(sha256=CURRENT,parent_sha256=delivery['parent_SHA256'],research_parent_sha256=PIN,path=str(installed),
         receipt_path='docs/qa/'+DELIVERY,
-        composer='tools/audit/component_music_literal_inline_1221.py',
+        composer='tools/audit/prepare_karnov_header_hint_1221.py',
         verification=delivery['verification_scope'],public_tester_matches=public['passed'])
-    history['current_revision_1215']['delivery']='Downloads4e79253b verified with actualboot+7launches after17 privatecontrols and576BGM inputs. Latestliteral-inline saves24154..108846 moreCPUcycles per affectedcoldscore; allwarm paths unchanged. Parent checks retain original SHAs. Same public Drive file stillA146; user will update tester file later. No backup, release or patch created. See shared-nightly-current.json.'
+    history['current_revision_1215']['delivery']='DownloadsE55A verified with actualboot+Karnov menu/lives/stage repetition afterEB boot+7/17controls/576BGM. Name-overwritinghint fixed with25data bytes, executablecode/otherpixelsunchanged. ParentEB literalbatch saves10322..52474 moreCPUcycles per affectedcoldscore. All101 reachgameplay in4e79census; its oneKarnovnamefailure is separatelyfixed. PublicDrive stillA146; manualupdate. No backup/release/patch.'
     history['current_revision_1215']['priority']='Continue lives loading/exit lag work; sprite/name and splash fixes remain delivered. Stop newwork at22% remaining, save/push and fullystop before20% remaining.'
     history['current_revision_1215']['remaining']=result['remaining']
     history['current_revision_1215']['active_helpers_current']={
-        'mount_fault_fix':'Literal admission/Start gates completed; prepares bounded resumable full-roster constructor census for root queue. Private C16/DMA remains held.',
-        'failure_lifecycle':'Literal final qualification/delivery tools completed. Shared task2 clear still lacks3..4 proved bytes; no patch.',
-        'music_wait':'Literal-inline4e79 delivered and frozen. Now profiles remaining cold-loader cost without new code/overlay allocation.'}
+        'mount_fault_fix':'Full101 constructor census completed; exports compact summary with separate Karnov followup. Private C16/DMA held.',
+        'failure_lifecycle':'Karnov delivery tools completed. Broadsourcequalification of private8B C116spacecompaction underway; no tail/DMA yet.',
+        'music_wait':'LiteralbatchEB source-qualified and delivered; all28compiledsources frozen. No further design active.'}
     note.write_text(json.dumps(history,indent=2)+'\n')
     assert H(installed.read_bytes())==CURRENT
     print('LIVES_PROGRESS_SAVED',CURRENT,len(proofs),flush=True)

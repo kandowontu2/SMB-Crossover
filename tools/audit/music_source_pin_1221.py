@@ -6,7 +6,8 @@ import json
 PIN='a1464b5bae60663f3bf586fcfa0691d82fd3ecd8f875912a82cfcf556789e8f1'
 H=lambda b:sha256(b).hexdigest()
 ROOT=Path(__file__).resolve().parents[2]
-JOURNALS=('music-literal-batch-nightly-qualification-1221.json',
+JOURNALS=('karnov-header-hint-nightly-qualification-1221.json',
+          'music-literal-batch-nightly-qualification-1221.json',
           'music-literal-inline-nightly-qualification-1221.json',
           'music-shared-fetch-nightly-qualification-1221.json',
           'cf-elias-nightly-qualification-1221.json',
@@ -33,7 +34,7 @@ def reverse(raw,journal):
 
 
 def normalize(raw):
-    for _ in range(8):
+    for _ in range(10):
         if H(raw)==PIN:return raw
         digest=H(raw)
         for name in JOURNALS:

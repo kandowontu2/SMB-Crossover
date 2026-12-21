@@ -49,17 +49,18 @@ def inverse(image,raw):
 
 def main(out):
     current=(Path.home()/'Downloads/SMB-Crossover-Latest-WIP-MMC5.nes').read_bytes()
-    assert H(current)==Batch.PARENT
-    parent=Batch.compose(current);image,spans=plan(parent)
+    assert H(current) in (Batch.PARENT,PARENT)
+    parent=Batch.compose(current) if H(current)==Batch.PARENT else current
+    image,spans=plan(parent)
     assert inverse(image,parent)==parent
     regions=[(0x2023,12),(0x2030,7),(0x2037,2),(0x2057,2)]
     assert all(a+n<=b or b+m<=a for j,(a,n)in enumerate(regions)for b,m in regions[j+1:])
     assert all(a+n<=0x2040 or a>=0x2052 for a,n in regions)
     q=dict(parent_SHA256=PARENT,candidate_SHA256=H(image),actual_installed_SHA256=H(current),
-        pending_parent_is_private=True,source_SHA256=H(Path(__file__).read_bytes()),
+        pending_parent_is_private=H(current)!=PARENT,source_SHA256=H(Path(__file__).read_bytes()),
         restore_spans=[dict(file_start=at,before_hex=a.hex(),after_hex=b.hex())for at,a,b in spans],
         hint_PPU_before=0x204a,hint_PPU_after=0x2030,packet_regions_after=regions,
-        canonical_name_PPU_half_open=[0x2040,0x2052],CHR_page=1020,WRAM3_address=0xcd65,
+        canonical_name_PPU_half_open=[0x2040,0x2052],CHR_page=1020,WRAM2_address=0xcd65,
         preserved='All executable instructions, packet size/text/icons, body/font/music assets and all other bytes.',
         ownership='Existing Karnov combat packet data and two existing cache cookies; no new allocation or old composer replay.',
         changed_bytes=sum(a!=b for a,b in zip(parent,image)),native_qualified=False,installed=False,ROM_outputs=0)

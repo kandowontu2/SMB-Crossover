@@ -6,7 +6,10 @@ import json
 ROOT=Path(__file__).resolve().parents[2]
 BUILD=(ROOT/'build').resolve()
 H=lambda b:sha256(b).hexdigest()
-NAMES=('music-literal-inline-native-1221','music-literal-inline-bgm-1221',
+NAMES=('karnov-header-hint-native-1221',
+       'music-literal-batch-native-1221','music-literal-batch-bgm-1221',
+       'karnov-header-hint-source-1221','lives-next-baseline-1221',
+       'music-literal-inline-native-1221','music-literal-inline-bgm-1221',
        'music-shared-fetch-baseline-1221','music-shared-fetch-native-1221','music-shared-fetch-bgm-1221',
        'jay-compact-native-1215','jay-cooperative-faults-1215','jay-screen-identity-1215',
        'jay-fifo-visible-1215','jay-fifo-native-1215','jay-fifo32-native-1215',
@@ -31,7 +34,11 @@ NAMES=('music-literal-inline-native-1221','music-literal-inline-bgm-1221',
        'cf-fallthrough-native-1221','lives-next-native-1221',
        'prince-next-repeat-1221','prince-immediate-native-1221',
        'lives-next-bgm-1221','lives-next-menu-1221','cf-elias-native-1221')
-MIRRORS={'music-literal-inline-nightly-qualification-1221':'music-literal-inline-nightly-qualification-1221',
+MIRRORS={'karnov-header-hint-nightly-qualification-1221':'karnov-header-hint-nightly-qualification-1221',
+         'karnov-header-hint-nightly-delivery-1221':'karnov-header-hint-nightly-delivery-1221',
+         'music-literal-batch-nightly-qualification-1221':'music-literal-batch-nightly-qualification-1221',
+         'music-literal-batch-nightly-delivery-1221':'music-literal-batch-nightly-delivery-1221',
+         'music-literal-inline-nightly-qualification-1221':'music-literal-inline-nightly-qualification-1221',
          'music-literal-inline-nightly-delivery-1221':'music-literal-inline-nightly-delivery-1221',
          'music-shared-fetch-nightly-qualification-1221':'music-shared-fetch-nightly-qualification-1221',
          'music-shared-fetch-nightly-delivery-1221':'music-shared-fetch-nightly-delivery-1221',
