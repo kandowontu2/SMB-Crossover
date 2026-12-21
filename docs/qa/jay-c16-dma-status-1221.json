@@ -1,0 +1,398 @@
+{
+  "schema": "jay-c16-dma-status-1221/v1",
+  "status": "PRIVATE HOLD; source qualification retained, no native C16 or installation claim",
+  "source_only": true,
+  "native_C16_qualified": false,
+  "installable": false,
+  "installed": false,
+  "full_goal_complete": false,
+  "ROM_outputs": 0,
+  "Mesen_runs": 0,
+  "aggregate": {
+    "path": "build/menu-nmi-copy-publish-1215/receipt.json",
+    "SHA256": "a315e6d43f902d7b1bc6bd0612b2b24a0fa29aab5d75ed82bc65954d8cb553a7",
+    "bytes": 3725028,
+    "disposable_build_path": true,
+    "retention": "This compact receipt is retained QA. The build aggregate is a disposable detailed execution record; no claim that it survives later cleanup. Reproduction uses the bound source files and normalized source, not a saved private ROM."
+  },
+  "preserved_source_qualification": {
+    "key": "SMC16_source_qualification",
+    "canonical_serialization": "JSON sort_keys=True, separators=(comma,colon), UTF-8; literal parsed value preserved below",
+    "canonical_SHA256": "f612e5c5e77197b7f0d8025e795c536cf25ae09d5215b2b8933dd1f840d6fc4c",
+    "value": {
+      "schema": "jay-smc16-source-qualification-1221/v1",
+      "source_only": true,
+      "native_qualified": false,
+      "installable": false,
+      "goal_complete": false,
+      "ROM_files": 0,
+      "Mesen_runs": 0,
+      "candidate_SHA256": "152f76a636cdf2418d0e34f04baba6c7df7471f7d803fe9175fe0836b32e8e85",
+      "parent_candidate_SHA256": "d7ecb4cd442805907e9ff83d9b55f8058a89cb32f2e716c8315a90f0151ca96a",
+      "component_file": "tools/audit/study_jay_context_smc16_1221.py",
+      "component_SHA256": "f593b314981a26555ca4d55b955de089feea69eefd8db31d0832e9db4bb57b38",
+      "installed_input_SHA256": "3616aa3fd4bd9b929af2bc0230b79fe448f8d3d78be6d77187c992ccd7a92840",
+      "normalized_source_SHA256": "a1464b5bae60663f3bf586fcfa0691d82fd3ecd8f875912a82cfcf556789e8f1",
+      "exact_inverse": true,
+      "labels_literal": true,
+      "encoded_8763_and_decoded_10855_literal": true,
+      "header_used": 1272,
+      "mount_bytes": 1280,
+      "spare": 8,
+      "packet_used": 10043,
+      "packet_capacity": 10048,
+      "source_delta_journal": [
+        {
+          "file_half_open": [
+            1428496,
+            1429520
+          ],
+          "parent_SHA256": "f99be065e914d9b4fd2af5e7f78778cc7f3819eb2a069e5a659353752eaadf05",
+          "child_SHA256": "f425c43b0ee58b10b884bbac00c1c819ded3fd2c2990e54bfaf3947cbef56fb6",
+          "different_bytes": 12
+        },
+        {
+          "file_half_open": [
+            1432592,
+            1432848
+          ],
+          "parent_SHA256": "823f8091c32db38df99a6f22ca18fbbef14db215bdc725c0463d9ef55197059f",
+          "child_SHA256": "be9414562894844e478bbad10007bb6b530415f4bcd296afec12f9c9bc1d0185",
+          "different_bytes": 4
+        },
+        {
+          "file_half_open": [
+            534328,
+            534344
+          ],
+          "parent_SHA256": "49d9fef356280ef98583219b078ea32c26657d0a38f74cf99e92aa18831f6b7b",
+          "child_SHA256": "a63fada1733806a63fa8e6b391814bd939ba3088b5fb5fd30f9caeddadb50030",
+          "different_bytes": 12
+        },
+        {
+          "file_half_open": [
+            774911,
+            774927
+          ],
+          "parent_SHA256": "49d9fef356280ef98583219b078ea32c26657d0a38f74cf99e92aa18831f6b7b",
+          "child_SHA256": "a63fada1733806a63fa8e6b391814bd939ba3088b5fb5fd30f9caeddadb50030",
+          "different_bytes": 12
+        }
+      ],
+      "all_other_bytes_literal_against_quota92": true,
+      "source_parent_hashes_rechecked": {
+        "tools\\audit\\study_jay_menu_deadline_1215.py": "72341f0d23a8afbdc9eaa201d3ae3e709b69c1ae9da34a75731c01ee22c54b57",
+        "tools\\audit\\study_jay_mount_marker4_1215.py": "43089e8e17599dbb716024c63b0a60898a17172dc229d16c1d0bf79e368559f5",
+        "tools\\audit\\study_jay_quota_reset_1215.py": "aa05e7e4dc4561684e6f57fc1e3015b9b6678f6f6ae6bf62acd0de3c90c958e5",
+        "tools\\audit\\study_jay_bg11_current_1215.py": "72ffcecf5d390c17dff7340afd076a9713367a259e689a39b885ab101ee2c9c1",
+        "tools\\audit\\study_jay_bg11_fifo_1215.py": "6a18e99f7fa29a225d9bd347faf9241cda169e14fe7ea58361f444f960eb7413",
+        "tools\\audit\\study_jay_kernel_early_1215.py": "dcdc2e3e45083645fdaeea01a0ace25c16151f4b3957201163692e6b210eb269",
+        "tools\\audit\\study_jay_kernel_funding_1215.py": "1c5dd5ce763cb68da29f0b35d0d641902f2bbebf86517964a2edbb3d25c6dc0d",
+        "tools\\audit\\study_jay_kernel_fifo_1215.py": "66d3f6486ba002a72e7a8e916e15d0f6c0c881e37bace8e296566b072557a822",
+        "tools\\audit\\study_jay_kernel_space_1215.py": "60250ff8e295cf64b274e7eb7f24f118d9209491f77af8d87410e531f4170949",
+        "tools\\audit\\study_jay_fifo_current_1215.py": "4d880d6365c31f058e1a50a46eb7a06689180bb7e9aa089643691005fdfd1613",
+        "tools\\audit\\study_jay_compact_current_1215.py": "5ecebecbcbe24f09c1b78a1a4427a42955f5eb1a45592a07ab95871219e7d07a",
+        "tools\\audit\\study_jay_pending_current_1215.py": "e620ae14a0e80d62326a067169c7d5e087b463a35612e8cc8d074a9310f1f355",
+        "tools\\audit\\study_jay_pending_portrait_1215.py": "5214676642878603d467296786e10110b3eb1ae1a245d746fb2045aa0393596c",
+        "tools\\audit\\study_jay_inner_preserve_1215.py": "5edcc26f352f0c78e7b64b195f6a9d6069f0728c5294bdfe06f2541d208912dc",
+        "tools\\audit\\study_jay_screen_identity_1215.py": "893b981a3ac4e2fbffa6169f12969115ac8aabe8c5495e48c22d488c530fcd4f",
+        "tools\\audit\\study_jay_typed_nmi_bridge_v4_1215.py": "a1b463c8be336c7357ddab833b0fc1d9e49b9ccae29022b187ddfc2118674046",
+        "tools\\audit\\study_jay_typed_nmi_bridge_v3_1215.py": "11157bb9b2538b5ec5bc3997ab487a696ccf8bfca5f5fd83bfebc53adeed210d",
+        "tools\\audit\\study_jay_typed_nmi_bridge_v2_1215.py": "2dc3832f44e8bdc7ac3fc9109b6defb9d6c958eb5f966d11e23123e26a804718",
+        "tools\\audit\\compose_menu_nmi_header_1215.py": "45086c97ce77d43a2462505aa45f71c62a4089a7c86e7eeaa951c22f9ad5ccb5",
+        "tools\\audit\\component_chr_compact_local_1212.py": "90dde9a1ecb3d1e1920b50121ae870cc4e410dfb6ea9d3e40fc4e1c7577e3031"
+      },
+      "new_source_code_hashes": {
+        "tools\\audit\\study_jay_fifo_y_reader_1221.py": "c007b02bd3791aebb7a130ffd35dd629a89fb32ea1a1a900ff06229bdeb9311a",
+        "tools\\audit\\study_jay_context_smc_span_1221.py": "dfc678e244728153d8e7244cfd3c0f70b4197d5aa2e723583e11429833cbf723",
+        "tools\\audit\\study_jay_context_quota92_1221.py": "7272f8605b97396cf15f8bcd46d93fa9881e56050437a8fe594c760f36a41fcc",
+        "tools\\audit\\study_jay_context_smc16_1221.py": "f593b314981a26555ca4d55b955de089feea69eefd8db31d0832e9db4bb57b38"
+      },
+      "proof_harness_hashes": {
+        "tools\\audit\\qualify_jay_smc16_1221.py": "4f4bbd3edcc29186e7dca4aa7c647581e1f1a15515ee80a4bd348f4e0a0df6ab",
+        "tools\\audit\\prove_jay_nextbank_1221.py": "11f75289bf320132681190b6fa798954256c49ac6dd8d450468b64ee06a4f8bf",
+        "tools\\audit\\qualify_jay_context_faults_1221.py": "c9012c31105e66d221f4b4ab25d7a3e089923430377a41f2d2acc2fe4dd3a5ab"
+      },
+      "normalization": "Qualified stdlib-only exact inverse journals normalize current3616/47af/4f to A146. The pin helper is input normalization, not a compiled NES dependency.",
+      "qualified_scope": {
+        "constructors": 4,
+        "strict_8WRAM_native_PPU_CHR_maps_public_returns_equal_to_parent": true,
+        "retired_context_reads": 0,
+        "NextBank1_checked_at_all_reached_context_entries": true,
+        "decoder_faults": 16,
+        "mount_faults": 6,
+        "warm_foreign_lifecycles": 2,
+        "actual_SP_P_aware_ISR_heads": 5630,
+        "actual_busy_NMIs": 4896,
+        "actual_unmasked_IRQs": 1322,
+        "minimum_ISR_SP": 143,
+        "provenance": "Two exact current C16 late failure/retries are referenced from its reached ISR execution; no prior candidate evidence relabelled."
+      },
+      "performance": {
+        "additional_CPU_saved_per_pending_actor": 193024,
+        "Pumps_parent": 377,
+        "Pumps_child": 377,
+        "worst_joint_loading": 28799,
+        "worst_joint_visible": 28596,
+        "cycle_model": "Private CE6; actual source Main+normalNMI +514 DMA +120 actualIRQ; DMC/physical PPU phase not modelled.",
+        "faster_walltime_claimed": false
+      },
+      "invariant_proof": "SMC_NextBank_static_proof",
+      "copy_half_open": [
+        362,
+        378
+      ],
+      "preserved_mutable_fields": [
+        "016A",
+        "016C",
+        "016D",
+        "0179"
+      ],
+      "both_decode_verification_passes_preserved": true,
+      "DMA_and_first_hidden_publication_unchanged": true,
+      "current_native_parent_control": {
+        "path": "docs/qa/jay-quota92-current-native-1221.json",
+        "candidate_SHA256": "f78216c30b15ce8ea6b3eda39046ec6b7dd591623dd79ee44732febd37e555df",
+        "scope": "Current quota92 transplant on47af; source C16 is not that tested image.",
+        "loading_frames": 377,
+        "stage_arrival_vs_installed": "262 frames later; existing10/23 Jay and11/23 Steve stage misses."
+      },
+      "remaining": [
+        "Root-only native C16 comparison; arbitrary normal/nested-NMI closure is not claimed.",
+        "377 source Pumps unchanged; no faster walltime claim. Output95/96 are separate, unqualified experiments.",
+        "No E000/DMA change or new grant."
+      ]
+    }
+  },
+  "proof_key_hashes": {
+    "SMC16_layout": "4a2f7302bd0811ee88e1b1849908ee310fcfbed66a0983aff2671d25088e58d4",
+    "SMC16_constructors": "19576f8e822f2c31e9e0a44c297f26bb963087270f735605a8744f91971153cc",
+    "SMC16_ISR_with_reader": "bc93d6b2c6fccb41b9d1b2b5fd6a339915ad9ceb033e2ac4741a16bea7778abc",
+    "SMC16_fresh_failures": "08004d56298b55433d2d592000580efd5834a0aa013161df273f92f8eb4cc955",
+    "SMC16_fixture_bindings": "a27ac742944b1fa816fe5f93c9f005ed83ccb57bd3c4bdaa3915b6fc0da7f46e",
+    "SMC_NextBank_static_proof": "1071243a27f50b749e2f2277e3fc4f1e9a5104f94abef7c4bea0de5970d76163",
+    "SMC16_output95_constructors": "43bcdadd27b76afa36d379bd408bce3b5323c22b82ee8081debe3f05bc2ac1cb",
+    "SMC16_output96_constructors": "0c64fe77e572176830251479e7b7312a1647f27adf358583cf0b9f36a0067128",
+    "DMA_funding_EarlyEnable_cut_contract_1221": "202142c5c09bb0bb55da7cd20aebc1e90512d0fe94750b60b76648c585474b11",
+    "DMA_funding_controller_cycle_analysis_1221": "c852d2c96155c8565e9e6bf44723e14476f9f32c8662dd3a05d65ab788bb822d",
+    "DMA_funding_complete_NMI_carry_route_1221": "0bcfe41a1f88049c5877db7e13e582123e4b02c83303ccb8e6d8c9a13bae5d69"
+  },
+  "constructor_ISR_fault_summary": {
+    "constructors": 4,
+    "strict_8WRAM_native_PPU_CHR_maps_public_returns_equal_to_parent": true,
+    "retired_context_reads": 0,
+    "NextBank1_checked_at_all_reached_context_entries": true,
+    "decoder_faults": 16,
+    "mount_faults": 6,
+    "warm_foreign_lifecycles": 2,
+    "actual_SP_P_aware_ISR_heads": 5630,
+    "actual_busy_NMIs": 4896,
+    "actual_unmasked_IRQs": 1322,
+    "minimum_ISR_SP": 143,
+    "provenance": "Two exact current C16 late failure/retries are referenced from its reached ISR execution; no prior candidate evidence relabelled."
+  },
+  "performance": {
+    "CPU_saved_per_pending_actor": 193024,
+    "source_Pumps_before": 377,
+    "source_Pumps_after": 377,
+    "source_total_Main": 549,
+    "faster_walltime_claimed": false,
+    "quota92_95_96": [
+      {
+        "budget": 92,
+        "candidate_SHA256": "152f76a636cdf2418d0e34f04baba6c7df7471f7d803fe9175fe0836b32e8e85",
+        "Pumps": [
+          377,
+          377
+        ],
+        "all_Main": [
+          549,
+          549
+        ],
+        "worst_joint": 28799,
+        "worst_visible": 28596,
+        "visible_margin": 1184,
+        "quanta_delta_vs92": [
+          0,
+          0
+        ]
+      },
+      {
+        "budget": 95,
+        "candidate_SHA256": "08e67491d6ac674dff7d1168b30f1891dede4c2239d609b88a52e88b00566773",
+        "Pumps": [
+          375,
+          375
+        ],
+        "all_Main": [
+          549,
+          549
+        ],
+        "worst_joint": 28799,
+        "worst_visible": 28630,
+        "visible_margin": 1150,
+        "quanta_delta_vs92": [
+          0,
+          0
+        ]
+      },
+      {
+        "budget": 96,
+        "candidate_SHA256": "2861c43699952124474a3245d964f0ae68eb181263250a771be19b755dbc35a8",
+        "Pumps": [
+          375,
+          375
+        ],
+        "all_Main": [
+          549,
+          549
+        ],
+        "worst_joint": 28799,
+        "worst_visible": 28724,
+        "visible_margin": 1056,
+        "quanta_delta_vs92": [
+          0,
+          0
+        ]
+      }
+    ],
+    "quota95_96_status": "Both variants have four constructor diagnostics only. They reduce Pumps377 to375 but retain549 Main updates and unchanged quanta; no walltime gain, full fault/ISR qualification or native result claimed.96 has less visible margin than95."
+  },
+  "DMA_read_only": {
+    "grant": false,
+    "patch": false,
+    "replacement_execution": false,
+    "E000_and_8092_unchanged": true,
+    "first_publication": "EarlyEnable executes twice per pending constructor. First actual entry is Screen1/mask0/OAMADDR0 with all-Y-hidden OAM and DMC4015=0; second is Screen0/mask1E. Unconditional added DMA is therefore rejected.",
+    "first_only_fold": "LSR775/BCC/DMA10B could replace existing STX7753B at net+7 within8 spare. This was not assembled or executed. Eight frozen before/after heads have NmiDisableFF;8 busyNMIs plus6 nested unmaskedIRQs perform no2001/2003/2004/4014 writes. New instruction cuts and physical DMC behavior remain unqualified.",
+    "controller": "Analytical18B loop frees2B and costs144 cycles after mask enable; identical port order and even22/26-cycle intervals. No replacement or native DMC qualification.",
+    "carry_blocker": {
+      "source_key": "DMA_funding_carry_route_blocker_1221",
+      "canonical_SHA256": "9baf03984c43163bb5a23c019f49254a2ebcf24e9b9217965459e24f980beaf6",
+      "true_NMI_calls": 549,
+      "native_groups": 30,
+      "visible_partial_calls": 300,
+      "cause": "The complete palette/font return reaches C116:C04C ASL07EA and E127:E058 BCC. This overwrites an early SEC; setting SEC before the BCC wrongly admits a palette flush.",
+      "ledger": {
+        "PLA": 1,
+        "STA5115": 3,
+        "PLP": 1,
+        "JSR_complete_wrapper": 3,
+        "SEC": 1,
+        "RTS": 1,
+        "total_extra": 10,
+        "existing_proved_spare": 4,
+        "additional_unfunded": 6
+      },
+      "common_tail_counterexample": "Changing commonNative JMPwholewrapper intoJSRwholewrapper/SEC/RTS needs+2B but setsC1 forforeign/menu returns too, falsely skippingtheirrequiredOAMDMA undertheproposedcarryconsumer.",
+      "decision": "Stop this branch: no currently proved fit. No6B compaction, helper, state or new E000/8092 lease inferred."
+    }
+  },
+  "exclusions": "No cooperative C16/quota95/quota96 ROM was installed or natively qualified. Existing quota92 transplant/native evidence names a different image and retains its original scope; it was262 frames slower to stage than its installed control. Both10855-byte verification passes, original input64 and all DMA remain unchanged in frozen C16.",
+  "staging": {
+    "owned_new_cooperative_and_DMA_sources": [
+      {
+        "path": "tools/audit/study_jay_fifo_y_reader_1221.py",
+        "SHA256": "c007b02bd3791aebb7a130ffd35dd629a89fb32ea1a1a900ff06229bdeb9311a"
+      },
+      {
+        "path": "tools/audit/study_jay_context_smc_span_1221.py",
+        "SHA256": "dfc678e244728153d8e7244cfd3c0f70b4197d5aa2e723583e11429833cbf723"
+      },
+      {
+        "path": "tools/audit/study_jay_context_quota92_1221.py",
+        "SHA256": "7272f8605b97396cf15f8bcd46d93fa9881e56050437a8fe594c760f36a41fcc"
+      },
+      {
+        "path": "tools/audit/study_jay_context_smc16_1221.py",
+        "SHA256": "f593b314981a26555ca4d55b955de089feea69eefd8db31d0832e9db4bb57b38"
+      },
+      {
+        "path": "tools/audit/study_jay_smc16_output_budget_1221.py",
+        "SHA256": "d865d9729b8f34d84f50dae17cb4a30e196c9b3998ae587734b15a16b376cbe2"
+      },
+      {
+        "path": "tools/audit/qualify_jay_context_budget_1221.py",
+        "SHA256": "43cfb019ed61be780e4df76f2fd0198e2c84a3087cf2ffcbfccb31c85a34662b"
+      },
+      {
+        "path": "tools/audit/qualify_jay_context_clock_1221.py",
+        "SHA256": "b5410f9aaf677f901fb933bb4a1cd909db1bfcebc288ff5a4d52ea62a09e8303"
+      },
+      {
+        "path": "tools/audit/qualify_jay_context_faults_1221.py",
+        "SHA256": "c9012c31105e66d221f4b4ab25d7a3e089923430377a41f2d2acc2fe4dd3a5ab"
+      },
+      {
+        "path": "tools/audit/qualify_jay_smc16_1221.py",
+        "SHA256": "4f4bbd3edcc29186e7dca4aa7c647581e1f1a15515ee80a4bd348f4e0a0df6ab"
+      },
+      {
+        "path": "tools/audit/profile_jay_context_values_1221.py",
+        "SHA256": "ae161a518c410613331abad8470d02ad6562493012207ba0e10cfcf309ee22e7"
+      },
+      {
+        "path": "tools/audit/prove_jay_nextbank_1221.py",
+        "SHA256": "11f75289bf320132681190b6fa798954256c49ac6dd8d450468b64ee06a4f8bf"
+      },
+      {
+        "path": "tools/audit/profile_jay_dma_lifetime_1221.py",
+        "SHA256": "fea482bde211d55a535513f76710d8f462cb36411924d6df6792848a5eced533"
+      },
+      {
+        "path": "tools/audit/inspect_jay_dma_entry_1221.py",
+        "SHA256": "4e9a870d8726433b4f95d0a0f613e81d677b5d24c300ae519459c089a2e3477b"
+      },
+      {
+        "path": "tools/audit/profile_jay_output_budgets_1221.py",
+        "SHA256": "0844134cdce5c8c56ef66a2d22e719c95981ffbf52800a4f1d84c562d5fb01fe"
+      },
+      {
+        "path": "tools/audit/inspect_jay_dma_funding_1221.py",
+        "SHA256": "506908b426727938c154b7a17b8377079c0316dc9da0d31fbde4e88f0d71b227"
+      },
+      {
+        "path": "tools/audit/inspect_jay_controller_cycles_1221.py",
+        "SHA256": "9faf4343c90d6ce75e7e47c709ff486704738c8f2c62bd71529392d57130fe99"
+      },
+      {
+        "path": "tools/audit/inspect_jay_early_contract_1221.py",
+        "SHA256": "6c285d4ba2afcb895398d96176640cff94f82e1ee4488b9b54ed9adc3759c8c6"
+      },
+      {
+        "path": "tools/audit/inspect_jay_nmi_carry_route_1221.py",
+        "SHA256": "f7df1fd725e6d0a7099c8419f9edd68708ddc4a525c5496d35e4bbd42acedd45"
+      }
+    ],
+    "owned_new_related_delivery_sources": [
+      {
+        "path": "tools/audit/qualify_music_shared_fetch_nightly_1221.py",
+        "SHA256": "52955abadc3ee219b83efbcb8f0b986e7c293748e820da23b835d8473fd4e329"
+      },
+      {
+        "path": "tools/audit/install_music_shared_fetch_nightly_1221.py",
+        "SHA256": "9440bbda26b7e6ff114a9755c220b0b0dad67f50aa7e0b13211307ba50275bfc"
+      }
+    ],
+    "related_delivery_scope": "Separate shared-music nightly preparation; listed for source staging only and not evidence for C16. Final qualifier now binds admission observed_qualifier_SHA256 to its separate physical-RAM adapter; token/Start rows remain bound to context. AST syntax only checked; no qualifier/install execution.",
+    "retained_QA": [
+      {
+        "path": "docs/qa/jay-mount-marker4-1215.json",
+        "SHA256": "46b0d4b0d7add95e29df36477988408a6e2b19f50312c1a1baf16f5bcb64a729",
+        "ownership": "Existing retained evidence; no new C16 native result inferred."
+      },
+      {
+        "path": "docs/qa/jay-quota92-current-native-1221.json",
+        "SHA256": "246b3041f8924e9744d02004c83a87e95874764804e1284f74769572988826e6",
+        "ownership": "Existing retained evidence; no new C16 native result inferred."
+      },
+      {
+        "path": "docs/qa/jay-pending-dma-1221.json",
+        "SHA256": "d794f007d2f76f51e6c8ca6105026430970772c2ccfa5922bebd761c3883be7f",
+        "ownership": "Existing retained evidence; no new C16 native result inferred."
+      }
+    ],
+    "new_handoff": "docs/qa/jay-c16-dma-status-1221.json",
+    "already_tracked_frozen_predecessors": "The20 parent hashes and4 new code hashes are retained literally inside the source qualification. Mount marker/menu-deadline predecessors are already tracked; no frozen file or Pin was changed by this handoff producer."
+  }
+}

@@ -1,0 +1,2583 @@
+{
+  "passed": true,
+  "source_only_summary": true,
+  "new_native_runs": 0,
+  "summary_source_SHA256": "1af310963047b78d1a4162bd8d9ad3cad2c75839fb82f82aedfa149ea37f618b",
+  "ROM_SHA256": "8474de84b684fb47ce6170526451964455ce2adead4cf0db69bb9ff794fd2a5c",
+  "native_aggregate": {
+    "path": "build\\stage-exclusive-native-1221\\receipt.json",
+    "SHA256": "729a327e98f8467a6dd147d331b74d681b62f697e75fc6117743afa2c28a9e24",
+    "bytes": 11714743
+  },
+  "observer_source_SHA256": "daa8c73feaf329af0be36a6f69dacc912900d3a0e9e0e6b43abfd66913d89cf2",
+  "observer_dependencies": {
+    "tools/audit/probe_jay_stage_control_1215.py": "43c60f2e13b4422c1eba5944350530cfc58b25be377fb902437a238089fb8f29",
+    "tools/audit/capture_lives_native_1214.py": "9c810f317894fea84a22bd067077d5bb76a8688a321cb5edd0f6982047743c33",
+    "tools/audit/trace_gb_audio_1214.py": "c1bda5df3f6d6290fa2cdb5df68ea82ffdd1efa55e74bc420a7272e534271f78",
+    "tools/audit/run_music_current_native_1204.py": "ad18a97448d6f7bf4b80015f86a13ea8922008346dc254e440e41f980d3948a5",
+    "tools/audit/run_stdout_mesen_1110.py": "0afa03fb2952a1b6392d0007564d744651605e43fef2abd4d7b8e75ad140390c",
+    "tools/audit/run_quick_host_1213.py": "a8c9201d3e8ff6750f9e7f4e996d397b08dd16359e27f151ec9fc8e1254b1fc0",
+    "tools/audit/run_parodius_rooms_1212.py": "4e1983703deb691ba18816404e583d7a96600ff292523bc75197e090a114a433",
+    "tools/audit/run_roster_empty_cadence_1122.py": "fdb9a23cc67dac7e911db4bd1be3afbc0ffab832f1f8c38b6b670c789f95f5fc"
+  },
+  "rows": {
+    "MARIO": {
+      "passed": true,
+      "native_execution": {
+        "ROM_SHA256": "8474de84b684fb47ce6170526451964455ce2adead4cf0db69bb9ff794fd2a5c",
+        "emulator_SHA256": "8b92daa209ee5052845e02a663aeb1afd6194eca55d86e6628c51114c61da0a9",
+        "seconds": 20.066,
+        "returncode": 0
+      },
+      "binding": {
+        "wrapper_source_SHA256": "daa8c73feaf329af0be36a6f69dacc912900d3a0e9e0e6b43abfd66913d89cf2",
+        "planned_script_SHA256": "341f8f15e838ce48324dc9f9ae7baad6f06c809fc67877331388522dd4fb95c8",
+        "actual_script_SHA256": "9a5f5cac4a5138dc64c7abf20f4fd359caa013b3f56e8deb844047fef83db713"
+      },
+      "profile_SHA256": "b8eba9e17effb7245dcff8608ee0b23959612bba68b09f4fdc28c5a95ea0eb80",
+      "phase_statistics": {
+        "Main": {
+          "2": {
+            "exclusive": {
+              "count": 1,
+              "mean": 4777,
+              "min": 4777,
+              "max": 4777,
+              "sum": 4777
+            },
+            "inclusive_elapsed": {
+              "count": 1,
+              "mean": 4777,
+              "min": 4777,
+              "max": 4777,
+              "sum": 4777
+            },
+            "nested_interrupt_elapsed": {
+              "count": 1,
+              "mean": 0,
+              "min": 0,
+              "max": 0,
+              "sum": 0
+            },
+            "top_captured_regions": [
+              {
+                "key": "47:126:8760",
+                "cycles": 2585,
+                "mean_per_context": 2585.0
+              },
+              {
+                "key": "48:0:0160",
+                "cycles": 396,
+                "mean_per_context": 396.0
+              },
+              {
+                "key": "47:126:8320",
+                "cycles": 185,
+                "mean_per_context": 185.0
+              },
+              {
+                "key": "47:126:8300",
+                "cycles": 131,
+                "mean_per_context": 131.0
+              },
+              {
+                "key": "47:126:8340",
+                "cycles": 106,
+                "mean_per_context": 106.0
+              },
+              {
+                "key": "47:126:8A00",
+                "cycles": 86,
+                "mean_per_context": 86.0
+              },
+              {
+                "key": "47:3:B860",
+                "cycles": 78,
+                "mean_per_context": 78.0
+              },
+              {
+                "key": "47:127:FE20",
+                "cycles": 71,
+                "mean_per_context": 71.0
+              }
+            ],
+            "top_captured_heads": [
+              {
+                "key": "47:126:876E",
+                "cycles": 1280,
+                "mean_per_context": 1280.0
+              },
+              {
+                "key": "47:126:8772",
+                "cycles": 767,
+                "mean_per_context": 767.0
+              },
+              {
+                "key": "47:126:8771",
+                "cycles": 512,
+                "mean_per_context": 512.0
+              },
+              {
+                "key": "48:0:016B",
+                "cycles": 78,
+                "mean_per_context": 78.0
+              },
+              {
+                "key": "47:126:8337",
+                "cycles": 76,
+                "mean_per_context": 76.0
+              }
+            ],
+            "top_returned_JSR": [
+              {
+                "key": "47:69:BF94",
+                "calls": 1,
+                "exclusive": 2706,
+                "foreground_inclusive": 2748,
+                "mean_exclusive_per_context": 2706.0
+              },
+              {
+                "key": "48:0:015A",
+                "calls": 3,
+                "exclusive": 219,
+                "foreground_inclusive": 4018,
+                "mean_exclusive_per_context": 219.0
+              },
+              {
+                "key": "47:3:B83F",
+                "calls": 1,
+                "exclusive": 159,
+                "foreground_inclusive": 232,
+                "mean_exclusive_per_context": 159.0
+              },
+              {
+                "key": "47:59:A244",
+                "calls": 1,
+                "exclusive": 138,
+                "foreground_inclusive": 351,
+                "mean_exclusive_per_context": 138.0
+              },
+              {
+                "key": "47:126:8359",
+                "calls": 1,
+                "exclusive": 89,
+                "foreground_inclusive": 183,
+                "mean_exclusive_per_context": 89.0
+              },
+              {
+                "key": "47:3:B88C",
+                "calls": 1,
+                "exclusive": 73,
+                "foreground_inclusive": 73,
+                "mean_exclusive_per_context": 73.0
+              },
+              {
+                "key": "47:69:B36C",
+                "calls": 1,
+                "exclusive": 53,
+                "foreground_inclusive": 82,
+                "mean_exclusive_per_context": 53.0
+              },
+              {
+                "key": "47:59:A67B",
+                "calls": 1,
+                "exclusive": 52,
+                "foreground_inclusive": 403,
+                "mean_exclusive_per_context": 52.0
+              }
+            ]
+          },
+          "3": {
+            "exclusive": {
+              "count": 24,
+              "mean": 14571.333,
+              "min": 9681,
+              "max": 15287,
+              "sum": 349712
+            },
+            "inclusive_elapsed": {
+              "count": 24,
+              "mean": 14691.333,
+              "min": 9801,
+              "max": 15407,
+              "sum": 352592
+            },
+            "nested_interrupt_elapsed": {
+              "count": 24,
+              "mean": 120,
+              "min": 120,
+              "max": 120,
+              "sum": 2880
+            },
+            "top_captured_regions": [
+              {
+                "key": "48:0:0160",
+                "cycles": 59076,
+                "mean_per_context": 2461.5
+              },
+              {
+                "key": "48:0:0140",
+                "cycles": 8380,
+                "mean_per_context": 349.167
+              },
+              {
+                "key": "47:126:95A0",
+                "cycles": 7546,
+                "mean_per_context": 314.417
+              },
+              {
+                "key": "47:127:FE20",
+                "cycles": 7479,
+                "mean_per_context": 311.625
+              },
+              {
+                "key": "47:126:95C0",
+                "cycles": 5676,
+                "mean_per_context": 236.5
+              },
+              {
+                "key": "47:126:9580",
+                "cycles": 5060,
+                "mean_per_context": 210.833
+              },
+              {
+                "key": "47:126:8320",
+                "cycles": 4729,
+                "mean_per_context": 197.042
+              },
+              {
+                "key": "47:59:AEC0",
+                "cycles": 3660,
+                "mean_per_context": 152.5
+              }
+            ],
+            "top_captured_heads": [
+              {
+                "key": "48:0:016B",
+                "cycles": 10260,
+                "mean_per_context": 427.5
+              },
+              {
+                "key": "48:0:0163",
+                "cycles": 6840,
+                "mean_per_context": 285.0
+              },
+              {
+                "key": "48:0:0166",
+                "cycles": 6840,
+                "mean_per_context": 285.0
+              },
+              {
+                "key": "48:0:017A",
+                "cycles": 6288,
+                "mean_per_context": 262.0
+              },
+              {
+                "key": "48:0:0175",
+                "cycles": 4192,
+                "mean_per_context": 174.667
+              }
+            ],
+            "top_returned_JSR": [
+              {
+                "key": "48:0:015A",
+                "calls": 557,
+                "exclusive": 33061,
+                "foreground_inclusive": 588649,
+                "mean_exclusive_per_context": 1377.542
+              },
+              {
+                "key": "47:33:BEA2",
+                "calls": 88,
+                "exclusive": 16896,
+                "foreground_inclusive": 24112,
+                "mean_exclusive_per_context": 704.0
+              },
+              {
+                "key": "47:4:A000",
+                "calls": 24,
+                "exclusive": 8347,
+                "foreground_inclusive": 55411,
+                "mean_exclusive_per_context": 347.792
+              },
+              {
+                "key": "47:69:BF94",
+                "calls": 24,
+                "exclusive": 8057,
+                "foreground_inclusive": 300103,
+                "mean_exclusive_per_context": 335.708
+              },
+              {
+                "key": "47:127:E497",
+                "calls": 88,
+                "exclusive": 7480,
+                "foreground_inclusive": 31592,
+                "mean_exclusive_per_context": 311.667
+              },
+              {
+                "key": "47:20:BDF4",
+                "calls": 22,
+                "exclusive": 7106,
+                "foreground_inclusive": 60940,
+                "mean_exclusive_per_context": 296.083
+              },
+              {
+                "key": "47:127:E46A",
+                "calls": 44,
+                "exclusive": 7084,
+                "foreground_inclusive": 7084,
+                "mean_exclusive_per_context": 295.167
+              },
+              {
+                "key": "47:4:A279",
+                "calls": 24,
+                "exclusive": 7056,
+                "foreground_inclusive": 7632,
+                "mean_exclusive_per_context": 294.0
+              }
+            ]
+          }
+        },
+        "NMI": {
+          "3": {
+            "exclusive": {
+              "count": 24,
+              "mean": 2023.5,
+              "min": 1940,
+              "max": 2468,
+              "sum": 48564
+            },
+            "inclusive_elapsed": {
+              "count": 24,
+              "mean": 2023.5,
+              "min": 1940,
+              "max": 2468,
+              "sum": 48564
+            },
+            "nested_interrupt_elapsed": {
+              "count": 24,
+              "mean": 0,
+              "min": 0,
+              "max": 0,
+              "sum": 0
+            },
+            "top_captured_regions": [
+              {
+                "key": "47:127:E000",
+                "cycles": 16380,
+                "mean_per_context": 682.5
+              },
+              {
+                "key": "47:127:E020",
+                "cycles": 2424,
+                "mean_per_context": 101.0
+              },
+              {
+                "key": "47:5:B0A0",
+                "cycles": 1296,
+                "mean_per_context": 54.0
+              },
+              {
+                "key": "47:5:AAA0",
+                "cycles": 1152,
+                "mean_per_context": 48.0
+              },
+              {
+                "key": "47:5:AF40",
+                "cycles": 1107,
+                "mean_per_context": 46.125
+              },
+              {
+                "key": "47:127:E3C0",
+                "cycles": 1056,
+                "mean_per_context": 44.0
+              },
+              {
+                "key": "47:127:E3E0",
+                "cycles": 1032,
+                "mean_per_context": 43.0
+              },
+              {
+                "key": "47:126:8080",
+                "cycles": 983,
+                "mean_per_context": 40.958
+              }
+            ],
+            "top_captured_heads": [
+              {
+                "key": "47:127:E005",
+                "cycles": 12420,
+                "mean_per_context": 517.5
+              },
+              {
+                "key": "47:127:E01D",
+                "cycles": 1152,
+                "mean_per_context": 48.0
+              },
+              {
+                "key": "47:127:E026",
+                "cycles": 960,
+                "mean_per_context": 40.0
+              },
+              {
+                "key": "47:127:E016",
+                "cycles": 768,
+                "mean_per_context": 32.0
+              },
+              {
+                "key": "47:127:E01F",
+                "cycles": 768,
+                "mean_per_context": 32.0
+              }
+            ],
+            "top_returned_JSR": [
+              {
+                "key": "47:127:E000",
+                "calls": 24,
+                "exclusive": 19044,
+                "foreground_inclusive": 19044,
+                "mean_exclusive_per_context": 793.5
+              },
+              {
+                "key": "47:5:BB92",
+                "calls": 24,
+                "exclusive": 4649,
+                "foreground_inclusive": 6615,
+                "mean_exclusive_per_context": 193.708
+              },
+              {
+                "key": "47:126:9FF6",
+                "calls": 24,
+                "exclusive": 4608,
+                "foreground_inclusive": 6633,
+                "mean_exclusive_per_context": 192.0
+              },
+              {
+                "key": "47:127:F05D",
+                "calls": 24,
+                "exclusive": 4248,
+                "foreground_inclusive": 17055,
+                "mean_exclusive_per_context": 177.0
+              },
+              {
+                "key": "47:5:AA23",
+                "calls": 24,
+                "exclusive": 2424,
+                "foreground_inclusive": 11151,
+                "mean_exclusive_per_context": 101.0
+              },
+              {
+                "key": "47:126:8082",
+                "calls": 24,
+                "exclusive": 2025,
+                "foreground_inclusive": 2025,
+                "mean_exclusive_per_context": 84.375
+              },
+              {
+                "key": "47:5:B0A0",
+                "calls": 48,
+                "exclusive": 1584,
+                "foreground_inclusive": 1584,
+                "mean_exclusive_per_context": 66.0
+              },
+              {
+                "key": "47:5:ACED",
+                "calls": 24,
+                "exclusive": 840,
+                "foreground_inclusive": 840,
+                "mean_exclusive_per_context": 35.0
+              }
+            ]
+          }
+        },
+        "IRQ": {
+          "3": {
+            "exclusive": {
+              "count": 24,
+              "mean": 120,
+              "min": 120,
+              "max": 120,
+              "sum": 2880
+            },
+            "inclusive_elapsed": {
+              "count": 24,
+              "mean": 120,
+              "min": 120,
+              "max": 120,
+              "sum": 2880
+            },
+            "nested_interrupt_elapsed": {
+              "count": 24,
+              "mean": 0,
+              "min": 0,
+              "max": 0,
+              "sum": 0
+            },
+            "top_captured_regions": [
+              {
+                "key": "47:126:8020",
+                "cycles": 1176,
+                "mean_per_context": 49.0
+              },
+              {
+                "key": "47:126:8000",
+                "cycles": 1152,
+                "mean_per_context": 48.0
+              },
+              {
+                "key": "47:126:8040",
+                "cycles": 384,
+                "mean_per_context": 16.0
+              },
+              {
+                "key": "Hardware-entry",
+                "cycles": 168,
+                "mean_per_context": 7.0
+              }
+            ],
+            "top_captured_heads": [
+              {
+                "key": "47:126:8043",
+                "cycles": 144,
+                "mean_per_context": 6.0
+              },
+              {
+                "key": "47:126:8035",
+                "cycles": 96,
+                "mean_per_context": 4.0
+              },
+              {
+                "key": "47:126:8006",
+                "cycles": 96,
+                "mean_per_context": 4.0
+              },
+              {
+                "key": "47:126:802F",
+                "cycles": 96,
+                "mean_per_context": 4.0
+              },
+              {
+                "key": "47:126:8003",
+                "cycles": 96,
+                "mean_per_context": 4.0
+              }
+            ],
+            "top_returned_JSR": []
+          }
+        }
+      },
+      "task3_RAM_transport": {
+        "count": 24,
+        "mean": 2810.667,
+        "min": 1721,
+        "max": 2889,
+        "sum": 67456,
+        "both_regions_present_in_all_samples": true,
+        "scope": "Exact totals for these two32-byte regions when both are present; excludes ROM caller prefixes."
+      },
+      "iterator": {
+        "reached": 24,
+        "empty_guard_exits": 24,
+        "not_entered": 0
+      },
+      "observed_RTI": {
+        "inner_count": 0,
+        "vector_entries": 48,
+        "fallback_entries": 0,
+        "alias_returns": 0,
+        "ambiguous_returns": 0,
+        "first_inner": null
+      },
+      "maximum_NMI": {
+        "frame": 608,
+        "exclusive": 2468,
+        "inclusive": 2468,
+        "top_regions": [
+          {
+            "cycles": 683,
+            "key": "47:127:E000"
+          },
+          {
+            "cycles": 146,
+            "key": "47:116:C9E0"
+          },
+          {
+            "cycles": 123,
+            "key": "47:126:8040"
+          },
+          {
+            "cycles": 101,
+            "key": "47:127:E020"
+          },
+          {
+            "cycles": 99,
+            "key": "47:126:8060"
+          }
+        ]
+      },
+      "partial": []
+    },
+    "PRINCE PERSIA": {
+      "passed": true,
+      "native_execution": {
+        "ROM_SHA256": "8474de84b684fb47ce6170526451964455ce2adead4cf0db69bb9ff794fd2a5c",
+        "emulator_SHA256": "8b92daa209ee5052845e02a663aeb1afd6194eca55d86e6628c51114c61da0a9",
+        "seconds": 21.856,
+        "returncode": 0
+      },
+      "binding": {
+        "wrapper_source_SHA256": "daa8c73feaf329af0be36a6f69dacc912900d3a0e9e0e6b43abfd66913d89cf2",
+        "planned_script_SHA256": "4bc712de283e5e4e74c7a2e0eaf5bf39ef983dd49e69b28f6a62c06964f09a7b",
+        "actual_script_SHA256": "dc12e4ea7b8c2f82daebf49a7446c7e63d430ff3eab8caf11f72ed4b7f87a7aa"
+      },
+      "profile_SHA256": "d301b2d87ba682b24b8ebf77413db2c7a7fac14a390888efe2ab55425d1f330d",
+      "phase_statistics": {
+        "Main": {
+          "2": {
+            "exclusive": {
+              "count": 1,
+              "mean": 4510,
+              "min": 4510,
+              "max": 4510,
+              "sum": 4510
+            },
+            "inclusive_elapsed": {
+              "count": 1,
+              "mean": 4510,
+              "min": 4510,
+              "max": 4510,
+              "sum": 4510
+            },
+            "nested_interrupt_elapsed": {
+              "count": 1,
+              "mean": 0,
+              "min": 0,
+              "max": 0,
+              "sum": 0
+            },
+            "top_captured_regions": [
+              {
+                "key": "47:126:8760",
+                "cycles": 2585,
+                "mean_per_context": 2585.0
+              },
+              {
+                "key": "48:0:0160",
+                "cycles": 324,
+                "mean_per_context": 324.0
+              },
+              {
+                "key": "47:126:8320",
+                "cycles": 185,
+                "mean_per_context": 185.0
+              },
+              {
+                "key": "47:126:8300",
+                "cycles": 131,
+                "mean_per_context": 131.0
+              },
+              {
+                "key": "47:126:8340",
+                "cycles": 106,
+                "mean_per_context": 106.0
+              },
+              {
+                "key": "47:126:8A00",
+                "cycles": 86,
+                "mean_per_context": 86.0
+              },
+              {
+                "key": "47:3:B860",
+                "cycles": 78,
+                "mean_per_context": 78.0
+              },
+              {
+                "key": "47:3:B880",
+                "cycles": 67,
+                "mean_per_context": 67.0
+              }
+            ],
+            "top_captured_heads": [
+              {
+                "key": "47:126:876E",
+                "cycles": 1280,
+                "mean_per_context": 1280.0
+              },
+              {
+                "key": "47:126:8772",
+                "cycles": 767,
+                "mean_per_context": 767.0
+              },
+              {
+                "key": "47:126:8771",
+                "cycles": 512,
+                "mean_per_context": 512.0
+              },
+              {
+                "key": "47:126:8337",
+                "cycles": 76,
+                "mean_per_context": 76.0
+              },
+              {
+                "key": "47:126:833A",
+                "cycles": 57,
+                "mean_per_context": 57.0
+              }
+            ],
+            "top_returned_JSR": [
+              {
+                "key": "47:69:BF94",
+                "calls": 1,
+                "exclusive": 2706,
+                "foreground_inclusive": 2748,
+                "mean_exclusive_per_context": 2706.0
+              },
+              {
+                "key": "48:0:015A",
+                "calls": 3,
+                "exclusive": 189,
+                "foreground_inclusive": 3751,
+                "mean_exclusive_per_context": 189.0
+              },
+              {
+                "key": "47:79:B7D0",
+                "calls": 1,
+                "exclusive": 173,
+                "foreground_inclusive": 204,
+                "mean_exclusive_per_context": 173.0
+              },
+              {
+                "key": "47:3:B83F",
+                "calls": 1,
+                "exclusive": 159,
+                "foreground_inclusive": 232,
+                "mean_exclusive_per_context": 159.0
+              },
+              {
+                "key": "47:126:8359",
+                "calls": 1,
+                "exclusive": 89,
+                "foreground_inclusive": 183,
+                "mean_exclusive_per_context": 89.0
+              },
+              {
+                "key": "47:3:B88C",
+                "calls": 1,
+                "exclusive": 73,
+                "foreground_inclusive": 73,
+                "mean_exclusive_per_context": 73.0
+              },
+              {
+                "key": "47:63:B400",
+                "calls": 1,
+                "exclusive": 46,
+                "foreground_inclusive": 75,
+                "mean_exclusive_per_context": 46.0
+              },
+              {
+                "key": "47:26:B0F0",
+                "calls": 1,
+                "exclusive": 33,
+                "foreground_inclusive": 33,
+                "mean_exclusive_per_context": 33.0
+              }
+            ]
+          },
+          "3": {
+            "exclusive": {
+              "count": 17,
+              "mean": 27369.706,
+              "min": 16932,
+              "max": 34672,
+              "sum": 465285
+            },
+            "inclusive_elapsed": {
+              "count": 17,
+              "mean": 30231.294,
+              "min": 16932,
+              "max": 38006,
+              "sum": 513932
+            },
+            "nested_interrupt_elapsed": {
+              "count": 17,
+              "mean": 2861.588,
+              "min": 0,
+              "max": 5691,
+              "sum": 48647
+            },
+            "top_captured_regions": [
+              {
+                "key": "48:0:0160",
+                "cycles": 63783,
+                "mean_per_context": 3751.941
+              },
+              {
+                "key": "48:0:0140",
+                "cycles": 9176,
+                "mean_per_context": 539.765
+              },
+              {
+                "key": "47:65:AB40",
+                "cycles": 7808,
+                "mean_per_context": 459.294
+              },
+              {
+                "key": "47:65:AB20",
+                "cycles": 7040,
+                "mean_per_context": 414.118
+              },
+              {
+                "key": "47:85:B0C0",
+                "cycles": 6549,
+                "mean_per_context": 385.235
+              },
+              {
+                "key": "47:65:AB00",
+                "cycles": 6528,
+                "mean_per_context": 384.0
+              },
+              {
+                "key": "47:85:B080",
+                "cycles": 6135,
+                "mean_per_context": 360.882
+              },
+              {
+                "key": "47:126:95A0",
+                "cycles": 5488,
+                "mean_per_context": 322.824
+              }
+            ],
+            "top_captured_heads": [
+              {
+                "key": "48:0:016B",
+                "cycles": 10308,
+                "mean_per_context": 606.353
+              },
+              {
+                "key": "48:0:017A",
+                "cycles": 7302,
+                "mean_per_context": 429.529
+              },
+              {
+                "key": "48:0:0163",
+                "cycles": 6872,
+                "mean_per_context": 404.235
+              },
+              {
+                "key": "48:0:0166",
+                "cycles": 6872,
+                "mean_per_context": 404.235
+              },
+              {
+                "key": "48:0:0171",
+                "cycles": 4868,
+                "mean_per_context": 286.353
+              }
+            ],
+            "top_returned_JSR": [
+              {
+                "key": "48:0:015A",
+                "calls": 619,
+                "exclusive": 34862,
+                "foreground_inclusive": 1007111,
+                "mean_exclusive_per_context": 2050.706
+              },
+              {
+                "key": "49:2:DF1E",
+                "calls": 128,
+                "exclusive": 19907,
+                "foreground_inclusive": 121221,
+                "mean_exclusive_per_context": 1171.0
+              },
+              {
+                "key": "47:85:B08E",
+                "calls": 177,
+                "exclusive": 18709,
+                "foreground_inclusive": 18709,
+                "mean_exclusive_per_context": 1100.529
+              },
+              {
+                "key": "47:85:B0B0",
+                "calls": 177,
+                "exclusive": 15781,
+                "foreground_inclusive": 34490,
+                "mean_exclusive_per_context": 928.294
+              },
+              {
+                "key": "47:33:BEA2",
+                "calls": 60,
+                "exclusive": 11880,
+                "foreground_inclusive": 27180,
+                "mean_exclusive_per_context": 698.824
+              },
+              {
+                "key": "49:3:B310",
+                "calls": 84,
+                "exclusive": 8568,
+                "foreground_inclusive": 10080,
+                "mean_exclusive_per_context": 504.0
+              },
+              {
+                "key": "49:3:A666",
+                "calls": 14,
+                "exclusive": 6916,
+                "foreground_inclusive": 24990,
+                "mean_exclusive_per_context": 406.824
+              },
+              {
+                "key": "47:65:B0A7",
+                "calls": 17,
+                "exclusive": 6511,
+                "foreground_inclusive": 12923,
+                "mean_exclusive_per_context": 383.0
+              }
+            ]
+          }
+        },
+        "NMI": {
+          "3": {
+            "exclusive": {
+              "count": 24,
+              "mean": 3770.542,
+              "min": 2398,
+              "max": 6624,
+              "sum": 90493
+            },
+            "inclusive_elapsed": {
+              "count": 24,
+              "mean": 3775.542,
+              "min": 2398,
+              "max": 6744,
+              "sum": 90613
+            },
+            "nested_interrupt_elapsed": {
+              "count": 24,
+              "mean": 5,
+              "min": 0,
+              "max": 120,
+              "sum": 120
+            },
+            "top_captured_regions": [
+              {
+                "key": "47:11:A420",
+                "cycles": 6300,
+                "mean_per_context": 262.5
+              },
+              {
+                "key": "47:127:E000",
+                "cycles": 6143,
+                "mean_per_context": 255.958
+              },
+              {
+                "key": "47:11:A0E0",
+                "cycles": 3623,
+                "mean_per_context": 150.958
+              },
+              {
+                "key": "47:29:AAC0",
+                "cycles": 3072,
+                "mean_per_context": 128.0
+              },
+              {
+                "key": "47:11:A440",
+                "cycles": 2590,
+                "mean_per_context": 107.917
+              },
+              {
+                "key": "47:11:A2A0",
+                "cycles": 2416,
+                "mean_per_context": 100.667
+              },
+              {
+                "key": "47:11:A260",
+                "cycles": 2000,
+                "mean_per_context": 83.333
+              },
+              {
+                "key": "47:11:A2E0",
+                "cycles": 1963,
+                "mean_per_context": 81.792
+              }
+            ],
+            "top_captured_heads": [
+              {
+                "key": "47:127:E005",
+                "cycles": 4658,
+                "mean_per_context": 194.083
+              },
+              {
+                "key": "47:11:A442",
+                "cycles": 1026,
+                "mean_per_context": 42.75
+              },
+              {
+                "key": "47:29:AADB",
+                "cycles": 960,
+                "mean_per_context": 40.0
+              },
+              {
+                "key": "47:50:C13C",
+                "cycles": 960,
+                "mean_per_context": 40.0
+              },
+              {
+                "key": "47:11:A440",
+                "cycles": 855,
+                "mean_per_context": 35.625
+              }
+            ],
+            "top_returned_JSR": [
+              {
+                "key": "47:11:A0E5",
+                "calls": 96,
+                "exclusive": 15520,
+                "foreground_inclusive": 28095,
+                "mean_exclusive_per_context": 646.667
+              },
+              {
+                "key": "47:29:A4EC",
+                "calls": 24,
+                "exclusive": 11569,
+                "foreground_inclusive": 19153,
+                "mean_exclusive_per_context": 482.042
+              },
+              {
+                "key": "47:11:A41D",
+                "calls": 165,
+                "exclusive": 9900,
+                "foreground_inclusive": 9900,
+                "mean_exclusive_per_context": 412.5
+              },
+              {
+                "key": "47:127:E000",
+                "calls": 9,
+                "exclusive": 7142,
+                "foreground_inclusive": 7142,
+                "mean_exclusive_per_context": 297.583
+              },
+              {
+                "key": "47:127:F05D",
+                "calls": 24,
+                "exclusive": 5424,
+                "foreground_inclusive": 72496,
+                "mean_exclusive_per_context": 226.0
+              },
+              {
+                "key": "47:29:AAB5",
+                "calls": 24,
+                "exclusive": 5040,
+                "foreground_inclusive": 5040,
+                "mean_exclusive_per_context": 210.0
+              },
+              {
+                "key": "47:38:DFE8",
+                "calls": 24,
+                "exclusive": 4920,
+                "foreground_inclusive": 38967,
+                "mean_exclusive_per_context": 205.0
+              },
+              {
+                "key": "47:62:A03D",
+                "calls": 6,
+                "exclusive": 3516,
+                "foreground_inclusive": 3516,
+                "mean_exclusive_per_context": 146.5
+              }
+            ]
+          }
+        },
+        "IRQ": {
+          "3": {
+            "exclusive": {
+              "count": 24,
+              "mean": 120,
+              "min": 120,
+              "max": 120,
+              "sum": 2880
+            },
+            "inclusive_elapsed": {
+              "count": 24,
+              "mean": 120,
+              "min": 120,
+              "max": 120,
+              "sum": 2880
+            },
+            "nested_interrupt_elapsed": {
+              "count": 24,
+              "mean": 0,
+              "min": 0,
+              "max": 0,
+              "sum": 0
+            },
+            "top_captured_regions": [
+              {
+                "key": "47:126:8020",
+                "cycles": 1176,
+                "mean_per_context": 49.0
+              },
+              {
+                "key": "47:126:8000",
+                "cycles": 1152,
+                "mean_per_context": 48.0
+              },
+              {
+                "key": "47:126:8040",
+                "cycles": 384,
+                "mean_per_context": 16.0
+              },
+              {
+                "key": "Hardware-entry",
+                "cycles": 168,
+                "mean_per_context": 7.0
+              }
+            ],
+            "top_captured_heads": [
+              {
+                "key": "47:126:8043",
+                "cycles": 144,
+                "mean_per_context": 6.0
+              },
+              {
+                "key": "47:126:8038",
+                "cycles": 96,
+                "mean_per_context": 4.0
+              },
+              {
+                "key": "47:126:801E",
+                "cycles": 96,
+                "mean_per_context": 4.0
+              },
+              {
+                "key": "47:126:8006",
+                "cycles": 96,
+                "mean_per_context": 4.0
+              },
+              {
+                "key": "47:126:800D",
+                "cycles": 96,
+                "mean_per_context": 4.0
+              }
+            ],
+            "top_returned_JSR": []
+          }
+        }
+      },
+      "task3_RAM_transport": {
+        "count": 17,
+        "mean": 4291.706,
+        "min": 3008,
+        "max": 5045,
+        "sum": 72959,
+        "both_regions_present_in_all_samples": true,
+        "scope": "Exact totals for these two32-byte regions when both are present; excludes ROM caller prefixes."
+      },
+      "iterator": {
+        "reached": 9,
+        "empty_guard_exits": 9,
+        "not_entered": 8
+      },
+      "observed_RTI": {
+        "inner_count": 0,
+        "vector_entries": 48,
+        "fallback_entries": 0,
+        "alias_returns": 0,
+        "ambiguous_returns": 0,
+        "first_inner": null
+      },
+      "maximum_NMI": {
+        "frame": 828,
+        "exclusive": 6624,
+        "inclusive": 6744,
+        "top_regions": [
+          {
+            "cycles": 1052,
+            "key": "47:11:A420"
+          },
+          {
+            "cycles": 683,
+            "key": "47:127:E000"
+          },
+          {
+            "cycles": 382,
+            "key": "47:11:A440"
+          },
+          {
+            "cycles": 189,
+            "key": "47:11:A400"
+          },
+          {
+            "cycles": 169,
+            "key": "47:11:A0E0"
+          }
+        ]
+      },
+      "partial": []
+    },
+    "BURNS": {
+      "passed": true,
+      "native_execution": {
+        "ROM_SHA256": "8474de84b684fb47ce6170526451964455ce2adead4cf0db69bb9ff794fd2a5c",
+        "emulator_SHA256": "8b92daa209ee5052845e02a663aeb1afd6194eca55d86e6628c51114c61da0a9",
+        "seconds": 20.845,
+        "returncode": 0
+      },
+      "binding": {
+        "wrapper_source_SHA256": "daa8c73feaf329af0be36a6f69dacc912900d3a0e9e0e6b43abfd66913d89cf2",
+        "planned_script_SHA256": "b743ed53b91fc1985284dcfd4af6215f4526d356c5f67cba0ae8f8a0d23e0a87",
+        "actual_script_SHA256": "e703ffcaa6e84615de30d06b98d69854c5e979ebdd2c6b625b95fdc89a09dd8c"
+      },
+      "profile_SHA256": "847ce3a8c74edbaaa9083dbdbfdd0a9f323384fda8b19387e3d88714ed8be084",
+      "phase_statistics": {
+        "Main": {
+          "2": {
+            "exclusive": {
+              "count": 1,
+              "mean": 6240,
+              "min": 6240,
+              "max": 6240,
+              "sum": 6240
+            },
+            "inclusive_elapsed": {
+              "count": 1,
+              "mean": 6240,
+              "min": 6240,
+              "max": 6240,
+              "sum": 6240
+            },
+            "nested_interrupt_elapsed": {
+              "count": 1,
+              "mean": 0,
+              "min": 0,
+              "max": 0,
+              "sum": 0
+            },
+            "top_captured_regions": [
+              {
+                "key": "47:126:8760",
+                "cycles": 2585,
+                "mean_per_context": 2585.0
+              },
+              {
+                "key": "48:0:0160",
+                "cycles": 493,
+                "mean_per_context": 493.0
+              },
+              {
+                "key": "49:2:BEA0",
+                "cycles": 356,
+                "mean_per_context": 356.0
+              },
+              {
+                "key": "47:126:8320",
+                "cycles": 185,
+                "mean_per_context": 185.0
+              },
+              {
+                "key": "47:69:BF60",
+                "cycles": 142,
+                "mean_per_context": 142.0
+              },
+              {
+                "key": "47:126:8300",
+                "cycles": 131,
+                "mean_per_context": 131.0
+              },
+              {
+                "key": "47:126:8340",
+                "cycles": 106,
+                "mean_per_context": 106.0
+              },
+              {
+                "key": "47:69:BF80",
+                "cycles": 98,
+                "mean_per_context": 98.0
+              }
+            ],
+            "top_captured_heads": [
+              {
+                "key": "47:126:876E",
+                "cycles": 1280,
+                "mean_per_context": 1280.0
+              },
+              {
+                "key": "47:126:8772",
+                "cycles": 767,
+                "mean_per_context": 767.0
+              },
+              {
+                "key": "47:126:8771",
+                "cycles": 512,
+                "mean_per_context": 512.0
+              },
+              {
+                "key": "49:2:BEBE",
+                "cycles": 87,
+                "mean_per_context": 87.0
+              },
+              {
+                "key": "48:0:016B",
+                "cycles": 84,
+                "mean_per_context": 84.0
+              }
+            ],
+            "top_returned_JSR": [
+              {
+                "key": "47:126:8798",
+                "calls": 1,
+                "exclusive": 2694,
+                "foreground_inclusive": 2736,
+                "mean_exclusive_per_context": 2694.0
+              },
+              {
+                "key": "49:2:BE57",
+                "calls": 1,
+                "exclusive": 583,
+                "foreground_inclusive": 848,
+                "mean_exclusive_per_context": 583.0
+              },
+              {
+                "key": "47:69:BF47",
+                "calls": 2,
+                "exclusive": 338,
+                "foreground_inclusive": 338,
+                "mean_exclusive_per_context": 338.0
+              },
+              {
+                "key": "48:0:015A",
+                "calls": 5,
+                "exclusive": 310,
+                "foreground_inclusive": 6110,
+                "mean_exclusive_per_context": 310.0
+              },
+              {
+                "key": "47:79:B7D0",
+                "calls": 1,
+                "exclusive": 197,
+                "foreground_inclusive": 1577,
+                "mean_exclusive_per_context": 197.0
+              },
+              {
+                "key": "47:3:B83F",
+                "calls": 1,
+                "exclusive": 159,
+                "foreground_inclusive": 232,
+                "mean_exclusive_per_context": 159.0
+              },
+              {
+                "key": "49:2:CA0B",
+                "calls": 1,
+                "exclusive": 103,
+                "foreground_inclusive": 166,
+                "mean_exclusive_per_context": 103.0
+              },
+              {
+                "key": "47:126:80C2",
+                "calls": 5,
+                "exclusive": 100,
+                "foreground_inclusive": 100,
+                "mean_exclusive_per_context": 100.0
+              }
+            ]
+          },
+          "3": {
+            "exclusive": {
+              "count": 16,
+              "mean": 25034.25,
+              "min": 10207,
+              "max": 31816,
+              "sum": 400548
+            },
+            "inclusive_elapsed": {
+              "count": 16,
+              "mean": 28270.688,
+              "min": 10207,
+              "max": 36875,
+              "sum": 452331
+            },
+            "nested_interrupt_elapsed": {
+              "count": 16,
+              "mean": 3236.438,
+              "min": 0,
+              "max": 5833,
+              "sum": 51783
+            },
+            "top_captured_regions": [
+              {
+                "key": "48:0:0160",
+                "cycles": 50570,
+                "mean_per_context": 3160.625
+              },
+              {
+                "key": "47:110:FE20",
+                "cycles": 7079,
+                "mean_per_context": 442.438
+              },
+              {
+                "key": "49:2:BEA0",
+                "cycles": 6992,
+                "mean_per_context": 437.0
+              },
+              {
+                "key": "47:79:B8C0",
+                "cycles": 6475,
+                "mean_per_context": 404.688
+              },
+              {
+                "key": "48:0:0140",
+                "cycles": 6080,
+                "mean_per_context": 380.0
+              },
+              {
+                "key": "47:87:B080",
+                "cycles": 5845,
+                "mean_per_context": 365.312
+              },
+              {
+                "key": "49:2:DFA0",
+                "cycles": 5342,
+                "mean_per_context": 333.875
+              },
+              {
+                "key": "47:87:B0A0",
+                "cycles": 5339,
+                "mean_per_context": 333.688
+              }
+            ],
+            "top_captured_heads": [
+              {
+                "key": "48:0:016B",
+                "cycles": 9146,
+                "mean_per_context": 571.625
+              },
+              {
+                "key": "48:0:0166",
+                "cycles": 6100,
+                "mean_per_context": 381.25
+              },
+              {
+                "key": "48:0:0163",
+                "cycles": 6092,
+                "mean_per_context": 380.75
+              },
+              {
+                "key": "48:0:017A",
+                "cycles": 5154,
+                "mean_per_context": 322.125
+              },
+              {
+                "key": "48:0:016E",
+                "cycles": 3440,
+                "mean_per_context": 215.0
+              }
+            ],
+            "top_returned_JSR": [
+              {
+                "key": "48:0:015A",
+                "calls": 311,
+                "exclusive": 19006,
+                "foreground_inclusive": 702903,
+                "mean_exclusive_per_context": 1187.875
+              },
+              {
+                "key": "47:87:B04A",
+                "calls": 56,
+                "exclusive": 16308,
+                "foreground_inclusive": 18496,
+                "mean_exclusive_per_context": 1019.25
+              },
+              {
+                "key": "49:2:CA43",
+                "calls": 70,
+                "exclusive": 15066,
+                "foreground_inclusive": 57853,
+                "mean_exclusive_per_context": 941.625
+              },
+              {
+                "key": "49:3:B3F6",
+                "calls": 8,
+                "exclusive": 11111,
+                "foreground_inclusive": 11377,
+                "mean_exclusive_per_context": 694.438
+              },
+              {
+                "key": "47:79:B6E0",
+                "calls": 56,
+                "exclusive": 10192,
+                "foreground_inclusive": 28688,
+                "mean_exclusive_per_context": 637.0
+              },
+              {
+                "key": "49:2:BE57",
+                "calls": 16,
+                "exclusive": 9328,
+                "foreground_inclusive": 13576,
+                "mean_exclusive_per_context": 583.0
+              },
+              {
+                "key": "47:69:BF47",
+                "calls": 48,
+                "exclusive": 8112,
+                "foreground_inclusive": 8112,
+                "mean_exclusive_per_context": 507.0
+              },
+              {
+                "key": "47:87:B086",
+                "calls": 16,
+                "exclusive": 7555,
+                "foreground_inclusive": 8179,
+                "mean_exclusive_per_context": 472.188
+              }
+            ]
+          }
+        },
+        "NMI": {
+          "3": {
+            "exclusive": {
+              "count": 24,
+              "mean": 4260.75,
+              "min": 3148,
+              "max": 9887,
+              "sum": 102258
+            },
+            "inclusive_elapsed": {
+              "count": 24,
+              "mean": 4270.75,
+              "min": 3148,
+              "max": 10007,
+              "sum": 102498
+            },
+            "nested_interrupt_elapsed": {
+              "count": 24,
+              "mean": 10,
+              "min": 0,
+              "max": 120,
+              "sum": 240
+            },
+            "top_captured_regions": [
+              {
+                "key": "47:110:E000",
+                "cycles": 6144,
+                "mean_per_context": 256.0
+              },
+              {
+                "key": "49:6:CBA0",
+                "cycles": 4252,
+                "mean_per_context": 177.167
+              },
+              {
+                "key": "47:29:AAC0",
+                "cycles": 3072,
+                "mean_per_context": 128.0
+              },
+              {
+                "key": "47:50:C120",
+                "cycles": 2400,
+                "mean_per_context": 100.0
+              },
+              {
+                "key": "47:62:A100",
+                "cycles": 2247,
+                "mean_per_context": 93.625
+              },
+              {
+                "key": "49:6:CBE0",
+                "cycles": 1636,
+                "mean_per_context": 68.167
+              },
+              {
+                "key": "49:6:D5E0",
+                "cycles": 1632,
+                "mean_per_context": 68.0
+              },
+              {
+                "key": "47:126:80C0",
+                "cycles": 1602,
+                "mean_per_context": 66.75
+              }
+            ],
+            "top_captured_heads": [
+              {
+                "key": "47:110:E005",
+                "cycles": 4659,
+                "mean_per_context": 194.125
+              },
+              {
+                "key": "47:50:C13C",
+                "cycles": 1344,
+                "mean_per_context": 56.0
+              },
+              {
+                "key": "47:126:80C8",
+                "cycles": 936,
+                "mean_per_context": 39.0
+              },
+              {
+                "key": "47:29:AADB",
+                "cycles": 920,
+                "mean_per_context": 38.333
+              },
+              {
+                "key": "47:50:C142",
+                "cycles": 897,
+                "mean_per_context": 37.375
+              }
+            ],
+            "top_returned_JSR": [
+              {
+                "key": "47:110:F05D",
+                "calls": 24,
+                "exclusive": 12969,
+                "foreground_inclusive": 82909,
+                "mean_exclusive_per_context": 540.375
+              },
+              {
+                "key": "47:110:FDB8",
+                "calls": 24,
+                "exclusive": 11633,
+                "foreground_inclusive": 25150,
+                "mean_exclusive_per_context": 484.708
+              },
+              {
+                "key": "47:110:E000",
+                "calls": 9,
+                "exclusive": 7143,
+                "foreground_inclusive": 7143,
+                "mean_exclusive_per_context": 297.625
+              },
+              {
+                "key": "49:6:CBEE",
+                "calls": 96,
+                "exclusive": 6331,
+                "foreground_inclusive": 15802,
+                "mean_exclusive_per_context": 263.792
+              },
+              {
+                "key": "47:29:AAB5",
+                "calls": 24,
+                "exclusive": 5040,
+                "foreground_inclusive": 5040,
+                "mean_exclusive_per_context": 210.0
+              },
+              {
+                "key": "49:6:CB89",
+                "calls": 24,
+                "exclusive": 4300,
+                "foreground_inclusive": 20102,
+                "mean_exclusive_per_context": 179.167
+              },
+              {
+                "key": "47:110:ED0A",
+                "calls": 24,
+                "exclusive": 4225,
+                "foreground_inclusive": 6605,
+                "mean_exclusive_per_context": 176.042
+              },
+              {
+                "key": "47:38:DFE8",
+                "calls": 24,
+                "exclusive": 4160,
+                "foreground_inclusive": 30694,
+                "mean_exclusive_per_context": 173.333
+              }
+            ]
+          }
+        },
+        "IRQ": {
+          "3": {
+            "exclusive": {
+              "count": 24,
+              "mean": 120,
+              "min": 120,
+              "max": 120,
+              "sum": 2880
+            },
+            "inclusive_elapsed": {
+              "count": 24,
+              "mean": 120,
+              "min": 120,
+              "max": 120,
+              "sum": 2880
+            },
+            "nested_interrupt_elapsed": {
+              "count": 24,
+              "mean": 0,
+              "min": 0,
+              "max": 0,
+              "sum": 0
+            },
+            "top_captured_regions": [
+              {
+                "key": "47:126:8020",
+                "cycles": 1176,
+                "mean_per_context": 49.0
+              },
+              {
+                "key": "47:126:8000",
+                "cycles": 1152,
+                "mean_per_context": 48.0
+              },
+              {
+                "key": "47:126:8040",
+                "cycles": 384,
+                "mean_per_context": 16.0
+              },
+              {
+                "key": "Hardware-entry",
+                "cycles": 168,
+                "mean_per_context": 7.0
+              }
+            ],
+            "top_captured_heads": [
+              {
+                "key": "47:126:8043",
+                "cycles": 144,
+                "mean_per_context": 6.0
+              },
+              {
+                "key": "47:126:8012",
+                "cycles": 96,
+                "mean_per_context": 4.0
+              },
+              {
+                "key": "47:126:8040",
+                "cycles": 96,
+                "mean_per_context": 4.0
+              },
+              {
+                "key": "47:126:8006",
+                "cycles": 96,
+                "mean_per_context": 4.0
+              },
+              {
+                "key": "47:126:8003",
+                "cycles": 96,
+                "mean_per_context": 4.0
+              }
+            ],
+            "top_returned_JSR": []
+          }
+        }
+      },
+      "task3_RAM_transport": {
+        "count": 16,
+        "mean": 3540.625,
+        "min": 1684,
+        "max": 4333,
+        "sum": 56650,
+        "both_regions_present_in_all_samples": true,
+        "scope": "Exact totals for these two32-byte regions when both are present; excludes ROM caller prefixes."
+      },
+      "iterator": {
+        "reached": 8,
+        "empty_guard_exits": 8,
+        "not_entered": 8
+      },
+      "observed_RTI": {
+        "inner_count": 24,
+        "vector_entries": 48,
+        "fallback_entries": 0,
+        "alias_returns": 0,
+        "ambiguous_returns": 0,
+        "first_inner": {
+          "RTI_sp": 240,
+          "actual_post_PC": 46592,
+          "actual_post_SP": 243,
+          "clock": 25401973,
+          "frame_P": 176,
+          "frame_PC": 46592,
+          "hardware_entry_SP": 250,
+          "hardware_resume_PC": 33461,
+          "kind": "NMI",
+          "outer": false,
+          "source": "47:126:8043"
+        }
+      },
+      "maximum_NMI": {
+        "frame": 853,
+        "exclusive": 9887,
+        "inclusive": 10007,
+        "top_regions": [
+          {
+            "cycles": 1056,
+            "key": "49:6:D5E0"
+          },
+          {
+            "cycles": 682,
+            "key": "47:110:E000"
+          },
+          {
+            "cycles": 594,
+            "key": "49:6:D580"
+          },
+          {
+            "cycles": 397,
+            "key": "49:6:D860"
+          },
+          {
+            "cycles": 330,
+            "key": "49:6:D5A0"
+          }
+        ]
+      },
+      "partial": [
+        {
+          "kind": "Main",
+          "task": 3,
+          "frame": 876,
+          "exclusive": 24543,
+          "inclusive": 24663
+        }
+      ]
+    },
+    "OCTOPUS": {
+      "passed": true,
+      "native_execution": {
+        "ROM_SHA256": "8474de84b684fb47ce6170526451964455ce2adead4cf0db69bb9ff794fd2a5c",
+        "emulator_SHA256": "8b92daa209ee5052845e02a663aeb1afd6194eca55d86e6628c51114c61da0a9",
+        "seconds": 19.659,
+        "returncode": 0
+      },
+      "binding": {
+        "wrapper_source_SHA256": "daa8c73feaf329af0be36a6f69dacc912900d3a0e9e0e6b43abfd66913d89cf2",
+        "planned_script_SHA256": "fa15fb4427eaed748e6d102ddd217a73d9597a39084e7ee98f1cb32d4d0c9325",
+        "actual_script_SHA256": "1679bb59eab2cd3055d7ac701a904569ec5cafd41787305823c703ef1a484a55"
+      },
+      "profile_SHA256": "da4386c6973b9d94e125895f1cec6067281d0c716e2c535ec38266cad71c3a72",
+      "phase_statistics": {
+        "Main": {
+          "2": {
+            "exclusive": {
+              "count": 1,
+              "mean": 4406,
+              "min": 4406,
+              "max": 4406,
+              "sum": 4406
+            },
+            "inclusive_elapsed": {
+              "count": 1,
+              "mean": 4406,
+              "min": 4406,
+              "max": 4406,
+              "sum": 4406
+            },
+            "nested_interrupt_elapsed": {
+              "count": 1,
+              "mean": 0,
+              "min": 0,
+              "max": 0,
+              "sum": 0
+            },
+            "top_captured_regions": [
+              {
+                "key": "47:126:8760",
+                "cycles": 2585,
+                "mean_per_context": 2585.0
+              },
+              {
+                "key": "48:0:0160",
+                "cycles": 315,
+                "mean_per_context": 315.0
+              },
+              {
+                "key": "47:126:8320",
+                "cycles": 185,
+                "mean_per_context": 185.0
+              },
+              {
+                "key": "47:126:8300",
+                "cycles": 131,
+                "mean_per_context": 131.0
+              },
+              {
+                "key": "47:126:8340",
+                "cycles": 106,
+                "mean_per_context": 106.0
+              },
+              {
+                "key": "47:126:8A00",
+                "cycles": 86,
+                "mean_per_context": 86.0
+              },
+              {
+                "key": "47:3:B860",
+                "cycles": 78,
+                "mean_per_context": 78.0
+              },
+              {
+                "key": "47:3:B880",
+                "cycles": 67,
+                "mean_per_context": 67.0
+              }
+            ],
+            "top_captured_heads": [
+              {
+                "key": "47:126:876E",
+                "cycles": 1280,
+                "mean_per_context": 1280.0
+              },
+              {
+                "key": "47:126:8772",
+                "cycles": 767,
+                "mean_per_context": 767.0
+              },
+              {
+                "key": "47:126:8771",
+                "cycles": 512,
+                "mean_per_context": 512.0
+              },
+              {
+                "key": "47:126:8337",
+                "cycles": 76,
+                "mean_per_context": 76.0
+              },
+              {
+                "key": "48:0:016B",
+                "cycles": 60,
+                "mean_per_context": 60.0
+              }
+            ],
+            "top_returned_JSR": [
+              {
+                "key": "47:69:BF94",
+                "calls": 1,
+                "exclusive": 2706,
+                "foreground_inclusive": 2748,
+                "mean_exclusive_per_context": 2706.0
+              },
+              {
+                "key": "48:0:015A",
+                "calls": 3,
+                "exclusive": 219,
+                "foreground_inclusive": 3647,
+                "mean_exclusive_per_context": 219.0
+              },
+              {
+                "key": "47:3:B83F",
+                "calls": 1,
+                "exclusive": 159,
+                "foreground_inclusive": 232,
+                "mean_exclusive_per_context": 159.0
+              },
+              {
+                "key": "47:126:8359",
+                "calls": 1,
+                "exclusive": 89,
+                "foreground_inclusive": 183,
+                "mean_exclusive_per_context": 89.0
+              },
+              {
+                "key": "47:3:B88C",
+                "calls": 1,
+                "exclusive": 73,
+                "foreground_inclusive": 73,
+                "mean_exclusive_per_context": 73.0
+              },
+              {
+                "key": "47:63:B400",
+                "calls": 1,
+                "exclusive": 46,
+                "foreground_inclusive": 75,
+                "mean_exclusive_per_context": 46.0
+              },
+              {
+                "key": "47:26:B0F0",
+                "calls": 1,
+                "exclusive": 33,
+                "foreground_inclusive": 33,
+                "mean_exclusive_per_context": 33.0
+              },
+              {
+                "key": "47:63:B433",
+                "calls": 1,
+                "exclusive": 29,
+                "foreground_inclusive": 29,
+                "mean_exclusive_per_context": 29.0
+              }
+            ]
+          },
+          "3": {
+            "exclusive": {
+              "count": 24,
+              "mean": 18603,
+              "min": 9756,
+              "max": 30419,
+              "sum": 446472
+            },
+            "inclusive_elapsed": {
+              "count": 24,
+              "mean": 19541.542,
+              "min": 9756,
+              "max": 34344,
+              "sum": 468997
+            },
+            "nested_interrupt_elapsed": {
+              "count": 24,
+              "mean": 938.542,
+              "min": 0,
+              "max": 7866,
+              "sum": 22525
+            },
+            "top_captured_regions": [
+              {
+                "key": "48:0:0160",
+                "cycles": 64548,
+                "mean_per_context": 2689.5
+              },
+              {
+                "key": "47:77:BAC0",
+                "cycles": 15240,
+                "mean_per_context": 635.0
+              },
+              {
+                "key": "47:77:B400",
+                "cycles": 11822,
+                "mean_per_context": 492.583
+              },
+              {
+                "key": "48:0:0140",
+                "cycles": 8816,
+                "mean_per_context": 367.333
+              },
+              {
+                "key": "47:77:B5A0",
+                "cycles": 8694,
+                "mean_per_context": 362.25
+              },
+              {
+                "key": "47:43:FE20",
+                "cycles": 8274,
+                "mean_per_context": 344.75
+              },
+              {
+                "key": "47:77:BA80",
+                "cycles": 7220,
+                "mean_per_context": 300.833
+              },
+              {
+                "key": "47:77:B1A0",
+                "cycles": 5266,
+                "mean_per_context": 219.417
+              }
+            ],
+            "top_captured_heads": [
+              {
+                "key": "48:0:016B",
+                "cycles": 11292,
+                "mean_per_context": 470.5
+              },
+              {
+                "key": "48:0:0163",
+                "cycles": 7528,
+                "mean_per_context": 313.667
+              },
+              {
+                "key": "48:0:0166",
+                "cycles": 7528,
+                "mean_per_context": 313.667
+              },
+              {
+                "key": "48:0:017A",
+                "cycles": 6816,
+                "mean_per_context": 284.0
+              },
+              {
+                "key": "48:0:016E",
+                "cycles": 4544,
+                "mean_per_context": 189.333
+              }
+            ],
+            "top_returned_JSR": [
+              {
+                "key": "48:0:015A",
+                "calls": 539,
+                "exclusive": 32077,
+                "foreground_inclusive": 892058,
+                "mean_exclusive_per_context": 1336.542
+              },
+              {
+                "key": "47:77:AA0D",
+                "calls": 21,
+                "exclusive": 28508,
+                "foreground_inclusive": 36929,
+                "mean_exclusive_per_context": 1187.833
+              },
+              {
+                "key": "47:77:B3F7",
+                "calls": 23,
+                "exclusive": 25346,
+                "foreground_inclusive": 25346,
+                "mean_exclusive_per_context": 1056.083
+              },
+              {
+                "key": "47:4:A279",
+                "calls": 21,
+                "exclusive": 15183,
+                "foreground_inclusive": 15582,
+                "mean_exclusive_per_context": 632.625
+              },
+              {
+                "key": "47:77:B194",
+                "calls": 22,
+                "exclusive": 8913,
+                "foreground_inclusive": 8913,
+                "mean_exclusive_per_context": 371.375
+              },
+              {
+                "key": "47:69:BF94",
+                "calls": 24,
+                "exclusive": 8018,
+                "foreground_inclusive": 402854,
+                "mean_exclusive_per_context": 334.083
+              },
+              {
+                "key": "47:4:A000",
+                "calls": 21,
+                "exclusive": 7261,
+                "foreground_inclusive": 109603,
+                "mean_exclusive_per_context": 302.542
+              },
+              {
+                "key": "47:126:8B1A",
+                "calls": 68,
+                "exclusive": 6732,
+                "foreground_inclusive": 6732,
+                "mean_exclusive_per_context": 280.5
+              }
+            ]
+          }
+        },
+        "NMI": {
+          "3": {
+            "exclusive": {
+              "count": 24,
+              "mean": 7291.375,
+              "min": 3805,
+              "max": 23764,
+              "sum": 174993
+            },
+            "inclusive_elapsed": {
+              "count": 24,
+              "mean": 7361.375,
+              "min": 3805,
+              "max": 23884,
+              "sum": 176673
+            },
+            "nested_interrupt_elapsed": {
+              "count": 24,
+              "mean": 70,
+              "min": 0,
+              "max": 120,
+              "sum": 1680
+            },
+            "top_captured_regions": [
+              {
+                "key": "47:43:E000",
+                "cycles": 14337,
+                "mean_per_context": 597.375
+              },
+              {
+                "key": "47:42:D500",
+                "cycles": 7904,
+                "mean_per_context": 329.333
+              },
+              {
+                "key": "47:62:A100",
+                "cycles": 5550,
+                "mean_per_context": 231.25
+              },
+              {
+                "key": "47:42:D520",
+                "cycles": 5174,
+                "mean_per_context": 215.583
+              },
+              {
+                "key": "47:62:A0E0",
+                "cycles": 4438,
+                "mean_per_context": 184.917
+              },
+              {
+                "key": "47:42:C840",
+                "cycles": 4080,
+                "mean_per_context": 170.0
+              },
+              {
+                "key": "47:42:C860",
+                "cycles": 3093,
+                "mean_per_context": 128.875
+              },
+              {
+                "key": "47:29:AAC0",
+                "cycles": 2944,
+                "mean_per_context": 122.667
+              }
+            ],
+            "top_captured_heads": [
+              {
+                "key": "47:43:E005",
+                "cycles": 10872,
+                "mean_per_context": 453.0
+              },
+              {
+                "key": "47:42:D021",
+                "cycles": 1315,
+                "mean_per_context": 54.792
+              },
+              {
+                "key": "47:62:A10B",
+                "cycles": 1200,
+                "mean_per_context": 50.0
+              },
+              {
+                "key": "47:42:D01E",
+                "cycles": 1052,
+                "mean_per_context": 43.833
+              },
+              {
+                "key": "47:43:E01D",
+                "cycles": 960,
+                "mean_per_context": 40.0
+              }
+            ],
+            "top_returned_JSR": [
+              {
+                "key": "47:42:C87B",
+                "calls": 120,
+                "exclusive": 21351,
+                "foreground_inclusive": 55690,
+                "mean_exclusive_per_context": 889.625
+              },
+              {
+                "key": "47:43:E000",
+                "calls": 21,
+                "exclusive": 16668,
+                "foreground_inclusive": 16668,
+                "mean_exclusive_per_context": 694.5
+              },
+              {
+                "key": "47:42:D4FD",
+                "calls": 152,
+                "exclusive": 14896,
+                "foreground_inclusive": 14896,
+                "mean_exclusive_per_context": 620.667
+              },
+              {
+                "key": "47:62:A03D",
+                "calls": 20,
+                "exclusive": 11478,
+                "foreground_inclusive": 11478,
+                "mean_exclusive_per_context": 478.25
+              },
+              {
+                "key": "47:29:A4EC",
+                "calls": 24,
+                "exclusive": 11280,
+                "foreground_inclusive": 106090,
+                "mean_exclusive_per_context": 470.0
+              },
+              {
+                "key": "47:42:DA0C",
+                "calls": 24,
+                "exclusive": 8832,
+                "foreground_inclusive": 77866,
+                "mean_exclusive_per_context": 368.0
+              },
+              {
+                "key": "47:42:D801",
+                "calls": 24,
+                "exclusive": 6480,
+                "foreground_inclusive": 6480,
+                "mean_exclusive_per_context": 270.0
+              },
+              {
+                "key": "47:42:C81F",
+                "calls": 24,
+                "exclusive": 6408,
+                "foreground_inclusive": 62554,
+                "mean_exclusive_per_context": 267.0
+              }
+            ]
+          }
+        },
+        "IRQ": {
+          "3": {
+            "exclusive": {
+              "count": 24,
+              "mean": 120,
+              "min": 120,
+              "max": 120,
+              "sum": 2880
+            },
+            "inclusive_elapsed": {
+              "count": 24,
+              "mean": 120,
+              "min": 120,
+              "max": 120,
+              "sum": 2880
+            },
+            "nested_interrupt_elapsed": {
+              "count": 24,
+              "mean": 0,
+              "min": 0,
+              "max": 0,
+              "sum": 0
+            },
+            "top_captured_regions": [
+              {
+                "key": "47:126:8020",
+                "cycles": 1176,
+                "mean_per_context": 49.0
+              },
+              {
+                "key": "47:126:8000",
+                "cycles": 1152,
+                "mean_per_context": 48.0
+              },
+              {
+                "key": "47:126:8040",
+                "cycles": 384,
+                "mean_per_context": 16.0
+              },
+              {
+                "key": "Hardware-entry",
+                "cycles": 168,
+                "mean_per_context": 7.0
+              }
+            ],
+            "top_captured_heads": [
+              {
+                "key": "47:126:8043",
+                "cycles": 144,
+                "mean_per_context": 6.0
+              },
+              {
+                "key": "47:126:8032",
+                "cycles": 96,
+                "mean_per_context": 4.0
+              },
+              {
+                "key": "47:126:8003",
+                "cycles": 96,
+                "mean_per_context": 4.0
+              },
+              {
+                "key": "47:126:800D",
+                "cycles": 96,
+                "mean_per_context": 4.0
+              },
+              {
+                "key": "47:126:8012",
+                "cycles": 96,
+                "mean_per_context": 4.0
+              }
+            ],
+            "top_returned_JSR": []
+          }
+        }
+      },
+      "task3_RAM_transport": {
+        "count": 24,
+        "mean": 3056.833,
+        "min": 1664,
+        "max": 3214,
+        "sum": 73364,
+        "both_regions_present_in_all_samples": true,
+        "scope": "Exact totals for these two32-byte regions when both are present; excludes ROM caller prefixes."
+      },
+      "iterator": {
+        "reached": 21,
+        "empty_guard_exits": 21,
+        "not_entered": 3
+      },
+      "observed_RTI": {
+        "inner_count": 0,
+        "vector_entries": 48,
+        "fallback_entries": 0,
+        "alias_returns": 0,
+        "ambiguous_returns": 0,
+        "first_inner": null
+      },
+      "maximum_NMI": {
+        "frame": 649,
+        "exclusive": 23764,
+        "inclusive": 23884,
+        "top_regions": [
+          {
+            "cycles": 4004,
+            "key": "47:42:D500"
+          },
+          {
+            "cycles": 2464,
+            "key": "47:42:D520"
+          },
+          {
+            "cycles": 2196,
+            "key": "47:42:D020"
+          },
+          {
+            "cycles": 1724,
+            "key": "47:42:D000"
+          },
+          {
+            "cycles": 683,
+            "key": "47:43:E000"
+          }
+        ]
+      },
+      "partial": []
+    }
+  },
+  "limits": [
+    "Four natural controller openings, one task2 transition and24 physical task3 frames each; no walking/crowded/campaign or universal cadence qualification.",
+    "Main/NMI/IRQ inclusive intervals overlap; never add their averages. Exclusive time includes native stalls and DMA. Hardware entry7 and final RTI are included in interrupt context.",
+    "Instruction heads and32-byte regions retain only top32/top24 per context. Their combined rankings are partial lower bounds. Returned JSR dictionaries are not truncated, but inclusive child scopes overlap and include the initiating JSR.",
+    "Burns final in-progress Main is a separate partial, excluded from completed-Main statistics.",
+    "Iterator snapshot covers23 slots06E2..06F8; actual B6F9 empty exit proves the complete current guard. Snapshot active_enemy_flags reads000F..0014 and is not the actual six Enemy_Flag cells0010..0015; no enemy-population claim uses it."
+  ],
+  "shared_findings": {
+    "iterator": "Every reached A155 iterator takes existing B6D2 empty shortcut; historical full24-slot-loop target is closed.",
+    "farcall": "Largest shared instruction-address cost is RAM0140/0160 FarCall transport. Generic rewrite is held without an exact contract-preserving replacement.",
+    "task2_clear": {
+      "owner": "PhysicalPRG126 SecondaryGameSetup8768..<8798, primary alias8758",
+      "hot_span": "876E..<8774",
+      "writes": "256 ascending zero writes04AE..05AD, Y0 at return",
+      "measured_body_cycles": 2559,
+      "all_four_identical": true,
+      "candidate": "Paired adjacent stores retain ascending order; needs4 extra bytes versus the6-byte loop. Existing-span funding and all aliases/ISR/public-state proof remain pending; no patch proposed."
+    },
+    "music": "Octopus PRG42 native music C87B/D4FD/D016 is the largest observed NMI spike. It is a separate native music-owner optimization, not generic iterator work."
+  },
+  "history": {
+    "revisions": [
+      {
+        "wrapper_source_SHA256": "ccf961ead762574b020eb1bae5d1ee6ba219fff0f4247952b3d3118ad72a95fb",
+        "observer_dependencies": {
+          "tools/audit/probe_jay_stage_control_1215.py": "43c60f2e13b4422c1eba5944350530cfc58b25be377fb902437a238089fb8f29",
+          "tools/audit/capture_lives_native_1214.py": "9c810f317894fea84a22bd067077d5bb76a8688a321cb5edd0f6982047743c33",
+          "tools/audit/trace_gb_audio_1214.py": "c1bda5df3f6d6290fa2cdb5df68ea82ffdd1efa55e74bc420a7272e534271f78",
+          "tools/audit/run_music_current_native_1204.py": "ad18a97448d6f7bf4b80015f86a13ea8922008346dc254e440e41f980d3948a5",
+          "tools/audit/run_stdout_mesen_1110.py": "0afa03fb2952a1b6392d0007564d744651605e43fef2abd4d7b8e75ad140390c",
+          "tools/audit/run_quick_host_1213.py": "a8c9201d3e8ff6750f9e7f4e996d397b08dd16359e27f151ec9fc8e1254b1fc0",
+          "tools/audit/run_parodius_rooms_1212.py": "4e1983703deb691ba18816404e583d7a96600ff292523bc75197e090a114a433",
+          "tools/audit/run_roster_empty_cadence_1122.py": "fdb9a23cc67dac7e911db4bd1be3afbc0ffab832f1f8c38b6b670c789f95f5fc"
+        },
+        "planned_script_SHA256": {
+          "MARIO": "4e4ff7183ace011f350eca47b89cacd213bf4880289bc644c53b6827e2c6e51a",
+          "PRINCE PERSIA": "e64281b1f3a5735f07e8cbea29d3fe32a2ff73decbd3934aef502cfd7ecc6206",
+          "BURNS": "5b7f8188cabf0f214812d9996911e2ba768f85e618c24b25eac132051a3a1379",
+          "OCTOPUS": "c8883ca38c286e27e7037015bb5d29446eb50fb9e57b60cca064d49cea12be12"
+        },
+        "completed_rows": [
+          "MARIO",
+          "PRINCE PERSIA"
+        ],
+        "pre_revision_receipt_SHA256": "a0fb6cb054132053c33c6c5c75c75b957acc2281571720897c5278ce63086ad6",
+        "change": "Python failure persistence and explicit row provenance only; generated Lua unchanged",
+        "earlier_unpersisted_failure": {
+          "name": "BURNS",
+          "root_reported": true,
+          "observed_passed": false,
+          "reason_retained": false,
+          "scope": "Old Python assertion discarded the returned failure receipt; no game-regression inference"
+        }
+      },
+      {
+        "wrapper_source_SHA256": "edbf3e68cc9b04c3768a1f17389e5d3d36affe2ad2e22d2f5ac7b1f9f71b64ba",
+        "observer_dependencies": {
+          "tools/audit/probe_jay_stage_control_1215.py": "43c60f2e13b4422c1eba5944350530cfc58b25be377fb902437a238089fb8f29",
+          "tools/audit/capture_lives_native_1214.py": "9c810f317894fea84a22bd067077d5bb76a8688a321cb5edd0f6982047743c33",
+          "tools/audit/trace_gb_audio_1214.py": "c1bda5df3f6d6290fa2cdb5df68ea82ffdd1efa55e74bc420a7272e534271f78",
+          "tools/audit/run_music_current_native_1204.py": "ad18a97448d6f7bf4b80015f86a13ea8922008346dc254e440e41f980d3948a5",
+          "tools/audit/run_stdout_mesen_1110.py": "0afa03fb2952a1b6392d0007564d744651605e43fef2abd4d7b8e75ad140390c",
+          "tools/audit/run_quick_host_1213.py": "a8c9201d3e8ff6750f9e7f4e996d397b08dd16359e27f151ec9fc8e1254b1fc0",
+          "tools/audit/run_parodius_rooms_1212.py": "4e1983703deb691ba18816404e583d7a96600ff292523bc75197e090a114a433",
+          "tools/audit/run_roster_empty_cadence_1122.py": "fdb9a23cc67dac7e911db4bd1be3afbc0ffab832f1f8c38b6b670c789f95f5fc"
+        },
+        "planned_script_SHA256": {
+          "MARIO": "4e4ff7183ace011f350eca47b89cacd213bf4880289bc644c53b6827e2c6e51a",
+          "PRINCE PERSIA": "e64281b1f3a5735f07e8cbea29d3fe32a2ff73decbd3934aef502cfd7ecc6206",
+          "BURNS": "5b7f8188cabf0f214812d9996911e2ba768f85e618c24b25eac132051a3a1379",
+          "OCTOPUS": "c8883ca38c286e27e7037015bb5d29446eb50fb9e57b60cca064d49cea12be12"
+        },
+        "completed_rows": [
+          "MARIO",
+          "PRINCE PERSIA"
+        ],
+        "pre_revision_receipt_SHA256": "2e0e096d994b42d65f9966243eed41f6bf8da939bb0ca1a4994618e002354810",
+        "change": "RTI v2 validates each actual pre-RTI frame; only original hardware depth closes interrupt. Fresh four-name attribution required."
+      }
+    ],
+    "historical_batches": [
+      {
+        "wrapper_source_SHA256": "edbf3e68cc9b04c3768a1f17389e5d3d36affe2ad2e22d2f5ac7b1f9f71b64ba",
+        "row_bindings": {
+          "MARIO": {
+            "wrapper_source_SHA256": "ccf961ead762574b020eb1bae5d1ee6ba219fff0f4247952b3d3118ad72a95fb",
+            "planned_script_SHA256": "4e4ff7183ace011f350eca47b89cacd213bf4880289bc644c53b6827e2c6e51a",
+            "actual_script_SHA256": "704ca09e793d434ff8d59bbe648eff105f377e5b1a84c7570965e1fb8c3860ac",
+            "row_SHA256": "65e87314f32c04c57476fbd247dbe91ad1b5b3487ddb9eee4801c5d2037d45fd",
+            "reused_reason": "Exactly unchanged generated Lua, dependencies and installed ROM; old wrapper identity retained"
+          },
+          "PRINCE PERSIA": {
+            "wrapper_source_SHA256": "ccf961ead762574b020eb1bae5d1ee6ba219fff0f4247952b3d3118ad72a95fb",
+            "planned_script_SHA256": "e64281b1f3a5735f07e8cbea29d3fe32a2ff73decbd3934aef502cfd7ecc6206",
+            "actual_script_SHA256": "c9070866ba4e62a23b9bceb1c67da2da95806d9a074080294b52ac8358bcd07b",
+            "row_SHA256": "999bed69e233c2a383f78538e1921da2fe8ee631422365284cada348a910e330",
+            "reused_reason": "Exactly unchanged generated Lua, dependencies and installed ROM; old wrapper identity retained"
+          }
+        },
+        "names": [
+          "MARIO",
+          "PRINCE PERSIA"
+        ],
+        "scope": "Original two completed v1 rows retained verbatim; superseded for current v2 observer."
+      }
+    ],
+    "attempts": [
+      {
+        "name": "BURNS",
+        "source_SHA256": "edbf3e68cc9b04c3768a1f17389e5d3d36affe2ad2e22d2f5ac7b1f9f71b64ba",
+        "script_SHA256": "5a859db82405cd8f8c25757637e741d5e915e54c5fd1df51502c5a4793d35aa4",
+        "stage": "native_result_before_assertions",
+        "receipt_SHA256": "d1aa63eb49af2fe07bcace934de8b16e62eeb08d32efb18137d29ac1e950f551",
+        "passed": false,
+        "reason": "...SMB Crossover\\build\\smb2-flag-native-1113\\controller.lua:353: Actual RTI frame restore"
+      },
+      {
+        "name": "MARIO",
+        "source_SHA256": "daa8c73feaf329af0be36a6f69dacc912900d3a0e9e0e6b43abfd66913d89cf2",
+        "script_SHA256": "9a5f5cac4a5138dc64c7abf20f4fd359caa013b3f56e8deb844047fef83db713",
+        "stage": "qualified_row_saved",
+        "receipt_SHA256": "5bf2b0e2c0408628d59aa5a18304496081e380633da9b130cacd29420a90bac7",
+        "passed": true,
+        "reason": "Control through24 physical stage frames and16 Main completions; intentional timer hold separate"
+      },
+      {
+        "name": "PRINCE PERSIA",
+        "source_SHA256": "daa8c73feaf329af0be36a6f69dacc912900d3a0e9e0e6b43abfd66913d89cf2",
+        "script_SHA256": "dc12e4ea7b8c2f82daebf49a7446c7e63d430ff3eab8caf11f72ed4b7f87a7aa",
+        "stage": "qualified_row_saved",
+        "receipt_SHA256": "a8c39d7af43399db16da57b0948cf53171c3a4367e4f64de29d0cfb78732383e",
+        "passed": true,
+        "reason": "Control through24 physical stage frames and16 Main completions; intentional timer hold separate"
+      },
+      {
+        "name": "BURNS",
+        "source_SHA256": "daa8c73feaf329af0be36a6f69dacc912900d3a0e9e0e6b43abfd66913d89cf2",
+        "script_SHA256": "e703ffcaa6e84615de30d06b98d69854c5e979ebdd2c6b625b95fdc89a09dd8c",
+        "stage": "qualified_row_saved",
+        "receipt_SHA256": "c7d0f2ed0e5ee4dd3dcc2166baf9af8ec322589d0435bc84c43b37206225f714",
+        "passed": true,
+        "reason": "Control through24 physical stage frames and16 Main completions; intentional timer hold separate"
+      },
+      {
+        "name": "OCTOPUS",
+        "source_SHA256": "daa8c73feaf329af0be36a6f69dacc912900d3a0e9e0e6b43abfd66913d89cf2",
+        "script_SHA256": "1679bb59eab2cd3055d7ac701a904569ec5cafd41787305823c703ef1a484a55",
+        "stage": "qualified_row_saved",
+        "receipt_SHA256": "67e95de761795c19de5a613a0bc0af3ae6d6e3c2444a3de9e2b5c4f0eba04703",
+        "passed": true,
+        "reason": "Control through24 physical stage frames and16 Main completions; intentional timer hold separate"
+      }
+    ]
+  }
+}

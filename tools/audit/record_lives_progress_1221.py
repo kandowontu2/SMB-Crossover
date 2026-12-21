@@ -6,8 +6,8 @@ import argparse,json
 ROOT=Path(__file__).resolve().parents[2]
 H=lambda b:sha256(b).hexdigest()
 PIN='a1464b5bae60663f3bf586fcfa0691d82fd3ecd8f875912a82cfcf556789e8f1'
-CURRENT='8474de84b684fb47ce6170526451964455ce2adead4cf0db69bb9ff794fd2a5c'
-DELIVERY='cf-elias-nightly-delivery-1221.json'
+CURRENT='0fbd938694a792fd728b280aeba91ffe893fe992731a014f2de26b3e2bc6d36d'
+DELIVERY='music-shared-fetch-nightly-delivery-1221.json'
 NAMES=('jay-bg11-fifo-1215','jay-kernel-space-1215','jay-mount-marker4-1215',
     'jay-repaired-isr-1215','jay-repaired-faults-1215','jay-quota-native-1215',
     'steve-quota-native-1215','steve-bg11-native-1215','steve-stage-installed-1215',
@@ -57,9 +57,9 @@ def run(out):
             extended_failure_terminal=repaired.get('extended_failure_terminal',{}).get('passed',False),
             full_interrupt_closure=False),
         remaining=[
-            'Downloads8474 delivered: all4 CF cards160 to159 after26340 moreCPUcycles saved. ActualDownloads boot+all4CF launches match. Parent3616 includes Prince134frames/sharedclear453cycles/505menu/576BGM/12lives checks; those retain their original SHA and unchanged-domain scope. User will update public tester file later.',
+            'Downloads0fbd delivered: Burns159 to152, Mini38 to36, Grant48 to41, Sypha45 to39, Alucard47 to40. Fresh17starts match portraits/names/cardintervals;576BGM navigation inputs have zero flicker indicators. ActualDownloads boot+7launches pass. Parent505-menu and other inherited checks retain their original SHA and unchanged-domain scope. User will update public tester file later.',
             'Private quota92 Jay/Steve comparison on47af passes377 input-responsive loading frames, exact ready portraits/stable text. Stage10/23 and11/23 misses remain.',
-            'Private cooperative loading still adds262 totalframes for both actors versus47af; keep private until throughput improves. C16 savesCPU but does not reduce377Pump count; quota95/96 is next.',
+            'Private cooperative loading still adds262 totalframes for both actors versus47af; keep private. C16 saves193024CPUcycles per actor but not377Pump calls. Quota95/96 controls both retain549Main updates and show no wall-time gain. DMA-skip funding remains blocked: the typed carry tail needs6 additional ungranted bytes.',
             'Initial music and actor-mount pauses remain27/26 missed input frames in private controls; per-bank in-place music staging/prefetch data passes but its controller is not mounted.',
             'Stage idle misses10/23 Jay and11/23 Steve also occur in installedA146; no zero-lag or completed goal claim.',
             'Other roster constructors/exit spikes need continued work after shared paths qualify.'
@@ -92,6 +92,16 @@ def run(out):
             scope='Two fresh current47af starts; stage misses10/23 and11/23 unchanged. Generic early-photo observer superseded by real ready-state capture.')
     for name in('music-wait-retirement-1215','music-eager-boot-funding-1215','music-wait-gate-1215','music-wait-audio-1215','jay-typed-nmi-bridge-v4-1215'):
         p=docs/(name+'.json');result['proofs'][name]=dict(path=p.relative_to(ROOT).as_posix(),SHA256=H(p.read_bytes()),scope='Component source proof; no final composition/native claim.')
+    for name,scope in(
+        ('music-shared-fetch-qualification-1221','Sealed source-only gates; actual delivery is separately recorded.'),
+        ('music-shared-fetch-nightly-qualification-1221','Final exact512B source/native qualification and inverse journal.'),
+        ('music-shared-fetch-nightly-delivery-1221','Actual Downloads boot and seven launch comparisons.'),
+        ('music-shared-fetch-native-1221','Seventeen fresh child controls compared with8474 baseline.'),
+        ('music-shared-fetch-bgm-1221','576 stopped/playing navigation inputs; six zero flicker counters.'),
+        ('jay-c16-dma-status-1221','Private source research and proved-space blocker; no new native C16 claim.'),
+        ('stage-exclusive-native-1221','Passive four-character attribution on8474; retained at original SHA.')):
+        p=docs/(name+'.json')
+        if p.exists():result['proofs'][name]=dict(path=p.relative_to(ROOT).as_posix(),SHA256=H(p.read_bytes()),scope=scope)
     out.mkdir(parents=True,exist_ok=True);data=(json.dumps(result,indent=2)+'\n').encode()
     (out/'current.json').write_bytes(data)
     (docs/'lives-progress-1221.json').write_bytes(data)
@@ -102,15 +112,15 @@ def run(out):
         next='Reduce cooperative walltime and initial music/mount pauses, then remaining constructors/exits. Update same tester file when Drive edit access is restored.')
     history['CURRENT_NIGHTLY']=dict(sha256=CURRENT,parent_sha256=delivery['parent_SHA256'],research_parent_sha256=PIN,path=str(installed),
         receipt_path='docs/qa/'+DELIVERY,
-        composer='tools/audit/component_cf_elias_current_1221.py',
+        composer='tools/audit/component_music_shared_fetch_1221.py',
         verification=delivery['verification_scope'],public_tester_matches=public['passed'])
-    history['current_revision_1215']['delivery']='Downloads8474de84 verified with actualboot+all4CFlaunches; parent3616 actualboot+9launches remains documented at its ownSHA. Same public Drive file stillA146; user will update tester file later. No backup, release or patch created. See shared-nightly-current.json.'
+    history['current_revision_1215']['delivery']='Downloads0fbd9386 verified with actualboot+7launches after17 privatecontrols and576BGM inputs. Sharedcoldmusic saves61258..215579cycles on legacy paths. Parent checks remain documented at their original SHAs. Same public Drive file stillA146; user will update tester file later. No backup, release or patch created. See shared-nightly-current.json.'
     history['current_revision_1215']['priority']='Continue lives loading/exit lag work; sprite/name and splash fixes remain delivered. Stop newwork at22% remaining, save/push and fullystop before20% remaining.'
     history['current_revision_1215']['remaining']=result['remaining']
     history['current_revision_1215']['active_helpers_current']={
-        'mount_fault_fix':'Private Jay consumer/SMC context throughput and quota scheduling; root owns native queue.',
-        'failure_lifecycle':'All Prince changes delivered; now prepares passive native attribution of shared Main/NMI/IRQ/object-render/transport costs. Authentication elision rejected.',
-        'music_wait':'CF472 and480B Elias delivered; now profiles shared generic cold-music loader inside existing HOOK/EXT/AUX envelopes. Literal batching rejected; music staging remains private/unmounted.'}
+        'mount_fault_fix':'Completed private C16/DMA handoff and shared-fetch delivery tools. Typed DMA carry tail lacks6 granted bytes; no patch.',
+        'failure_lifecycle':'Completed four-character exclusive attribution. Shared task2 clear needs3..4 extra bytes without funding; no patch.',
+        'music_wait':'Shared-fetch0fbd delivered and frozen. Separate literal-inline feasibility/positive study in remaining14EXT bytes; no new installation claim.'}
     note.write_text(json.dumps(history,indent=2)+'\n')
     assert H(installed.read_bytes())==CURRENT
     print('LIVES_PROGRESS_SAVED',CURRENT,len(proofs),flush=True)

@@ -6,7 +6,9 @@ import json
 ROOT=Path(__file__).resolve().parents[2]
 BUILD=(ROOT/'build').resolve()
 H=lambda b:sha256(b).hexdigest()
-NAMES=('jay-fifo-visible-1215','jay-fifo-native-1215','jay-fifo32-native-1215',
+NAMES=('music-shared-fetch-baseline-1221','music-shared-fetch-native-1221','music-shared-fetch-bgm-1221',
+       'jay-compact-native-1215','jay-cooperative-faults-1215','jay-screen-identity-1215',
+       'jay-fifo-visible-1215','jay-fifo-native-1215','jay-fifo32-native-1215',
        'jay-fifo-budget-native-1215','jay-stage-installed-1215','jay-fifo-quanta-1215',
        'jay-bg11-native-1215','steve-bg11-native-1215','jay-quota-native-1215',
        'steve-quota-native-1215','steve-stage-installed-1215',
@@ -27,14 +29,16 @@ NAMES=('jay-fifo-visible-1215','jay-fifo-native-1215','jay-fifo32-native-1215',
        'shared-clear-dummy-native-1221','shared-lives-clear-pair-1221',
        'cf-fallthrough-native-1221','lives-next-native-1221',
        'prince-next-repeat-1221','prince-immediate-native-1221',
-       'lives-next-bgm-1221','lives-next-menu-1221')
+       'lives-next-bgm-1221','lives-next-menu-1221','cf-elias-native-1221')
 MIRRORS={'shared-chr-qualification-1221':'shared-chr-deadline-qualification-1221',
          'shared-chr-delivery-1221':'shared-chr-nightly-delivery-1221',
          'lives-incremental-match-qualification-1221':'lives-incremental-match-qualification-1221',
          'lives-incremental-match-delivery-1221':'lives-incremental-match-delivery-1221',
          'jay-quota92-dma-1221':'jay-pending-dma-1221',
          'lives-next-qualification-1221':'lives-next-qualification-1221',
-         'lives-next-delivery-1221':'lives-next-delivery-1221'}
+         'lives-next-delivery-1221':'lives-next-delivery-1221',
+         'cf-elias-nightly-qualification-1221':'cf-elias-nightly-qualification-1221',
+         'cf-elias-nightly-delivery-1221':'cf-elias-nightly-delivery-1221'}
 
 
 def main():
