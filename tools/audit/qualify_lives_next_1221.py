@@ -20,11 +20,15 @@ def run(out):
         if generated:
             blob=(ROOT/generated).read_bytes();path.write_bytes(blob)
         else:blob=path.read_bytes()
-        q=json.loads(blob);proofs[str(path.relative_to(ROOT))]=H(blob);loaded[name]=q
+        q=json.loads(blob);proofs[path.relative_to(ROOT).as_posix()]=H(blob);loaded[name]=q
         return q
     prince=read('prince-immediate-source-1221.json')
     assert prince.get('passed')or prince.get('source_qualified'),'Prince source seal is required'
+    assert prince['source_qualified']and not prince['observer_history']['current_error']
+    for name,digest in prince['source_seal']['sources'].items():assert H((ROOT/'tools/audit'/name).read_bytes())==digest,name
+    assert H((ROOT/'tools/audit/seal_prince_immediate_1221.py').read_bytes())==prince['source_seal']['source_SHA256']
     aggregate=read('prince-immediate-aggregate-1221.json','build/prince-flag-immediate-1221/receipt.json')
+    assert proofs['docs/qa/prince-immediate-aggregate-1221.json']==prince['aggregate']['SHA256']
     assert aggregate['passed']and aggregate['parent_SHA256']==H(raw)
     assert aggregate['candidate_SHA256']==H(C.Prince.compose(raw))
     assert aggregate['source_SHA256']==H(Path(C.Prince.__file__).read_bytes())
@@ -33,6 +37,7 @@ def run(out):
     assert all(aggregate['qualification'][key]['passed']for key in stages)
     assert all(len(aggregate['qualification'][key]['rows'])==9 for key in('fault-matched','fault-ordinary'))
     assert len(aggregate['qualification']['mount']['rows'])==6
+    assert aggregate['qualification']['warm']['passed']
     assert aggregate['whole']['cycles_saved']==24624
     clear=read('shared-lives-clear-pair-1221.json')
     sq=clear['source_qualification'];assert sq['passed']and sq['CPU_saved_per_call']==453
