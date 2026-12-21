@@ -74,6 +74,16 @@ def main():
             path.unlink()
             removed.append(dict(path=path.relative_to(ROOT).as_posix(),bytes=len(data),SHA256=H(data),
                 retained=keeper.relative_to(ROOT).as_posix()))
+    # The census receipt stays live. Only its byte-identical exported summary
+    # is disposable once the retained QA copy has been written.
+    path=(BUILD/'roster-lives-costs-1221/summary.json').resolve()
+    keeper=ROOT/'docs/qa/roster-lives-costs-1221.json'
+    assert path.is_relative_to(BUILD)and not path.is_symlink()
+    if path.exists():
+        data=path.read_bytes();assert keeper.read_bytes()==data
+        path.unlink()
+        removed.append(dict(path=path.relative_to(ROOT).as_posix(),bytes=len(data),SHA256=H(data),
+            retained=keeper.relative_to(ROOT).as_posix()))
     record=ROOT/'docs/qa/jay-private-duplicate-cleanup-1215.json'
     prior=json.loads(record.read_bytes())if record.exists()else None
     q=dict(passed=True,scope='Only exact duplicate files in the named private roots; all unique images and retained QA receipts preserved.',

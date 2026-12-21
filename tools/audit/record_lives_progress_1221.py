@@ -109,6 +109,9 @@ def run(out):
         ('music-literal-batch-nightly-delivery-1221','Actual Downloads EB boot and seven controls.'),
         ('music-literal-batch-native-1221','Seventeen fresh EB controls against retained4e79 baseline.'),
         ('music-literal-batch-bgm-1221','576 stopped/playing EB inputs; six zero flicker counters.'),
+        ('music-pair-copy-funded-positive-1221','Private EB child 3da9e942: 32 positive cold/warm comparisons and ten selector/dead-X traces. Saves 1546..5145 cycles on affected cold loads; no source seal, native frame reduction or delivery claim.'),
+        ('music-pair-copy-context-1221','Private EB child: 12 physical-RAM refusal/retries and four genuine Starts. Extra selector byte retired before NMI reenable; no native/delivery claim.'),
+        ('music-pair-copy-runtime-1221','Private EB child: runtime32, 3281 masked private-head contexts and exact512 recipe with1024 foreign-preimage rejections. Exact E55 rebase inverse is in memory only; no native/delivery claim.'),
         ('karnov-header-hint-source-1221','Data-only address move and two existing cache-cookie updates.'),
         ('karnov-header-hint-native-1221','Before/after exact pixels outsidetwo hint rectangles; canonicalname andphysicalRAM2/3 checks.'),
         ('karnov-header-hint-nightly-qualification-1221','Final three-data-span qualification and exactinverse.'),
@@ -137,8 +140,8 @@ def run(out):
     history['current_revision_1215']['remaining']=result['remaining']
     history['current_revision_1215']['active_helpers_current']={
         'mount_fault_fix':'Full101 constructor census completed; exports compact summary with separate Karnov followup. Private C16/DMA held.',
-        'failure_lifecycle':'Completed private 8-byte C116 space-funding source seal; 527360 finite cases and 14018 state/head source interrupt cuts. No active process, tail/DMA change or native installation.',
-        'music_wait':'LiteralbatchEB source-qualified and delivered; all28compiledsources frozen. No further design active.'}
+        'failure_lifecycle':'C116 space-funding seal complete. Now qualifying only private paired-copy finite/stack component cases; no native or installation.',
+        'music_wait':'Paired-copy context/runtime/recipe components complete; preparing source sealer pending finite gate and root approval. No native or installation.'}
     note.write_text(json.dumps(history,indent=2)+'\n')
     assert H(installed.read_bytes())==CURRENT
     print('LIVES_PROGRESS_SAVED',CURRENT,len(proofs),flush=True)

@@ -49,6 +49,8 @@ The [four-character attribution](stage-exclusive-native-1221.json) separates Mai
 
 The [full-roster cost report](roster-lives-costs-1221.md) lists all 101 constructor and gameplay-entry observations. Its timings remain labeled with the measured 4e79 build. The separate E55A Karnov fix does not replace the original failed observation or relabel old performance results.
 
+A [new private decoder comparison](music-pair-copy-funded-positive-1221.json) passes 32 cold/warm cases and ten selector/stack traces, saving 1,546–5,145 CPU cycles per affected cold load. It fits the existing allocation. Separate checks pass [12 refusal/retry cases and four real Starts](music-pair-copy-context-1221.json), plus [32 runtime cases and the exact packet recipe](music-pair-copy-runtime-1221.json). Copy boundaries, the combined source seal and native checks remain open. No frame reduction or nightly delivery is claimed.
+
 The remaining work is concrete:
 
 - Reduce the private Jay/Steve loader's refill and context-switch overhead without crossing the graphics deadline.

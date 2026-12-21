@@ -11,7 +11,7 @@
   "public_tester_matches_installed": false,
   "public_upload_blocker": "Google Drive connector403 insufficientFilePermissions; browser access unavailable. User will update tester file later.",
   "latest_delivery": "docs/qa/karnov-header-hint-nightly-delivery-1221.json",
-  "source_SHA256": "cb56eeeffd955da249702d7ef0368f9f8571594dc080d2d3eb4722d52e6a8828",
+  "source_SHA256": "1aebe3a66939312f75804d59caeb4edb0e2b70e6cdabf919cdcb4f337ca3606b",
   "proofs": {
     "jay-bg11-fifo-1215": {
       "path": "docs/qa/jay-bg11-fifo-1215.json",
@@ -277,6 +277,21 @@
       "path": "docs/qa/music-literal-batch-bgm-1221.json",
       "SHA256": "f2ca90d0b7ecb75b4be25cd7cef2f0e6c1af12816249db10ea08f0da339898a4",
       "scope": "576 stopped/playing EB inputs; six zero flicker counters."
+    },
+    "music-pair-copy-funded-positive-1221": {
+      "path": "docs/qa/music-pair-copy-funded-positive-1221.json",
+      "SHA256": "e29aeaff4c787f886c7e8815053c2d5ca5d3437fb9c0bc35ca45735eabcab041",
+      "scope": "Private EB child 3da9e942: 32 positive cold/warm comparisons and ten selector/dead-X traces. Saves 1546..5145 cycles on affected cold loads; no source seal, native frame reduction or delivery claim."
+    },
+    "music-pair-copy-context-1221": {
+      "path": "docs/qa/music-pair-copy-context-1221.json",
+      "SHA256": "cc37c92b306909bbb5d842e3d3ecf3c70c1a4dcdff902e905a55881efc730654",
+      "scope": "Private EB child: 12 physical-RAM refusal/retries and four genuine Starts. Extra selector byte retired before NMI reenable; no native/delivery claim."
+    },
+    "music-pair-copy-runtime-1221": {
+      "path": "docs/qa/music-pair-copy-runtime-1221.json",
+      "SHA256": "14dc6b0e7b658a5f8b2d84a182b3a957d7e01fe6556dfefea4d529caa5f92283",
+      "scope": "Private EB child: runtime32, 3281 masked private-head contexts and exact512 recipe with1024 foreign-preimage rejections. Exact E55 rebase inverse is in memory only; no native/delivery claim."
     },
     "karnov-header-hint-source-1221": {
       "path": "docs/qa/karnov-header-hint-source-1221.json",
