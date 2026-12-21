@@ -6,8 +6,8 @@ import argparse,json
 ROOT=Path(__file__).resolve().parents[2]
 H=lambda b:sha256(b).hexdigest()
 PIN='a1464b5bae60663f3bf586fcfa0691d82fd3ecd8f875912a82cfcf556789e8f1'
-CURRENT='0fbd938694a792fd728b280aeba91ffe893fe992731a014f2de26b3e2bc6d36d'
-DELIVERY='music-shared-fetch-nightly-delivery-1221.json'
+CURRENT='4e79253b3d3657802ebf28557367d51d177be6270c4dae2c5e7a1e5ee125d3d7'
+DELIVERY='music-literal-inline-nightly-delivery-1221.json'
 NAMES=('jay-bg11-fifo-1215','jay-kernel-space-1215','jay-mount-marker4-1215',
     'jay-repaired-isr-1215','jay-repaired-faults-1215','jay-quota-native-1215',
     'steve-quota-native-1215','steve-bg11-native-1215','steve-stage-installed-1215',
@@ -57,7 +57,7 @@ def run(out):
             extended_failure_terminal=repaired.get('extended_failure_terminal',{}).get('passed',False),
             full_interrupt_closure=False),
         remaining=[
-            'Downloads0fbd delivered: Burns159 to152, Mini38 to36, Grant48 to41, Sypha45 to39, Alucard47 to40. Fresh17starts match portraits/names/cardintervals;576BGM navigation inputs have zero flicker indicators. ActualDownloads boot+7launches pass. Parent505-menu and other inherited checks retain their original SHA and unchanged-domain scope. User will update public tester file later.',
+            'Downloads4e79 delivered: latest15affected controls save1..4 moreframes; cumulative vs8474 Burns159 to149, Mini38 to35, Grant48 to38, Sypha45 to37, Alucard47 to37, MrGimmick40 to36. Fresh17starts match portraits/names/cardintervals;576BGM navigation inputs have zero flicker indicators. ActualDownloads boot+7launches pass. Inherited checks retain original SHAs and scope. User will update public tester file later.',
             'Private quota92 Jay/Steve comparison on47af passes377 input-responsive loading frames, exact ready portraits/stable text. Stage10/23 and11/23 misses remain.',
             'Private cooperative loading still adds262 totalframes for both actors versus47af; keep private. C16 saves193024CPUcycles per actor but not377Pump calls. Quota95/96 controls both retain549Main updates and show no wall-time gain. DMA-skip funding remains blocked: the typed carry tail needs6 additional ungranted bytes.',
             'Initial music and actor-mount pauses remain27/26 missed input frames in private controls; per-bank in-place music staging/prefetch data passes but its controller is not mounted.',
@@ -98,6 +98,12 @@ def run(out):
         ('music-shared-fetch-nightly-delivery-1221','Actual Downloads boot and seven launch comparisons.'),
         ('music-shared-fetch-native-1221','Seventeen fresh child controls compared with8474 baseline.'),
         ('music-shared-fetch-bgm-1221','576 stopped/playing navigation inputs; six zero flicker counters.'),
+        ('music-literal-inline-qualification-1221','Eight sealed source gates; all21 compiled source dependencies frozen.'),
+        ('music-literal-inline-context-1221','Twelve physical-RAM refusals/retries and four new actual Start contexts.'),
+        ('music-literal-inline-nightly-qualification-1221','Final exact512B source/native qualification and inverse journal.'),
+        ('music-literal-inline-nightly-delivery-1221','Actual Downloads boot and seven exact tested-child launch comparisons.'),
+        ('music-literal-inline-native-1221','Seventeen fresh4e79 controls against retained0fbd baseline.'),
+        ('music-literal-inline-bgm-1221','576 stopped/playing4e79 inputs; six zero flicker counters.'),
         ('jay-c16-dma-status-1221','Private source research and proved-space blocker; no new native C16 claim.'),
         ('stage-exclusive-native-1221','Passive four-character attribution on8474; retained at original SHA.')):
         p=docs/(name+'.json')
@@ -112,15 +118,15 @@ def run(out):
         next='Reduce cooperative walltime and initial music/mount pauses, then remaining constructors/exits. Update same tester file when Drive edit access is restored.')
     history['CURRENT_NIGHTLY']=dict(sha256=CURRENT,parent_sha256=delivery['parent_SHA256'],research_parent_sha256=PIN,path=str(installed),
         receipt_path='docs/qa/'+DELIVERY,
-        composer='tools/audit/component_music_shared_fetch_1221.py',
+        composer='tools/audit/component_music_literal_inline_1221.py',
         verification=delivery['verification_scope'],public_tester_matches=public['passed'])
-    history['current_revision_1215']['delivery']='Downloads0fbd9386 verified with actualboot+7launches after17 privatecontrols and576BGM inputs. Sharedcoldmusic saves61258..215579cycles on legacy paths. Parent checks remain documented at their original SHAs. Same public Drive file stillA146; user will update tester file later. No backup, release or patch created. See shared-nightly-current.json.'
+    history['current_revision_1215']['delivery']='Downloads4e79253b verified with actualboot+7launches after17 privatecontrols and576BGM inputs. Latestliteral-inline saves24154..108846 moreCPUcycles per affectedcoldscore; allwarm paths unchanged. Parent checks retain original SHAs. Same public Drive file stillA146; user will update tester file later. No backup, release or patch created. See shared-nightly-current.json.'
     history['current_revision_1215']['priority']='Continue lives loading/exit lag work; sprite/name and splash fixes remain delivered. Stop newwork at22% remaining, save/push and fullystop before20% remaining.'
     history['current_revision_1215']['remaining']=result['remaining']
     history['current_revision_1215']['active_helpers_current']={
-        'mount_fault_fix':'Completed private C16/DMA handoff and shared-fetch delivery tools. Typed DMA carry tail lacks6 granted bytes; no patch.',
-        'failure_lifecycle':'Completed four-character exclusive attribution. Shared task2 clear needs3..4 extra bytes without funding; no patch.',
-        'music_wait':'Shared-fetch0fbd delivered and frozen. Separate literal-inline feasibility/positive study in remaining14EXT bytes; no new installation claim.'}
+        'mount_fault_fix':'Literal admission/Start gates completed; prepares bounded resumable full-roster constructor census for root queue. Private C16/DMA remains held.',
+        'failure_lifecycle':'Literal final qualification/delivery tools completed. Shared task2 clear still lacks3..4 proved bytes; no patch.',
+        'music_wait':'Literal-inline4e79 delivered and frozen. Now profiles remaining cold-loader cost without new code/overlay allocation.'}
     note.write_text(json.dumps(history,indent=2)+'\n')
     assert H(installed.read_bytes())==CURRENT
     print('LIVES_PROGRESS_SAVED',CURRENT,len(proofs),flush=True)

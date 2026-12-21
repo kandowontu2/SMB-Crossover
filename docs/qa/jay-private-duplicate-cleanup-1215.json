@@ -3,27 +3,33 @@
   "scope": "Only exact duplicate files in the named private roots; all unique images and retained QA receipts preserved.",
   "removed": [
     {
-      "path": "build/music-shared-fetch-baseline-1221/receipt.json",
-      "bytes": 493782,
-      "SHA256": "ce80b9a2fbdc2ba0c2375a6e9ee148940f156b44094366ed8f4d59f6d18b9760",
-      "retained": "docs/qa/music-shared-fetch-baseline-1221.json"
+      "path": "build/music-literal-inline-native-1221/receipt.json",
+      "bytes": 494385,
+      "SHA256": "e7a0cff6fe6275f782303a98819b362d8ea601072cc60685922f5ebe89f53448",
+      "retained": "docs/qa/music-literal-inline-native-1221.json"
     },
     {
-      "path": "build/music-shared-fetch-native-1221/receipt.json",
-      "bytes": 494482,
-      "SHA256": "16f32119db45fa04509054c7b2489647ec70464983f4c63a059967faffd8c490",
-      "retained": "docs/qa/music-shared-fetch-native-1221.json"
-    },
-    {
-      "path": "build/music-shared-fetch-bgm-1221/receipt.json",
+      "path": "build/music-literal-inline-bgm-1221/receipt.json",
       "bytes": 2948408,
-      "SHA256": "1ad6134deda9fdc797631283f16b3d1df05d3b2291791e7dabc522960d22495b",
-      "retained": "docs/qa/music-shared-fetch-bgm-1221.json"
+      "SHA256": "1419a4523e17a4a275c28ed9ed7dab930e9aca7b832e40c9e81e9cb1a1de9204",
+      "retained": "docs/qa/music-literal-inline-bgm-1221.json"
+    },
+    {
+      "path": "build/music-literal-inline-nightly-qualification-1221/receipt.json",
+      "bytes": 13888,
+      "SHA256": "f196faf8bdc022019b62ee9d1263aa853a1d6710d0a9fafb794204d492bf1c0d",
+      "retained": "docs/qa/music-literal-inline-nightly-qualification-1221.json"
+    },
+    {
+      "path": "build/music-literal-inline-nightly-delivery-1221/receipt.json",
+      "bytes": 283703,
+      "SHA256": "9ef90c0423147e8c881a2453f8c14815cfbaf8ec523ba7f0af83aa9c97118b7d",
+      "retained": "docs/qa/music-literal-inline-nightly-delivery-1221.json"
     }
   ],
-  "freed_files": 3,
-  "freed_bytes": 3936672,
-  "source_SHA256": "2c24119c4b03eccc16eade2ec3c6e268da7c2b761260a480ba3b0faaf0e08a81",
+  "freed_files": 4,
+  "freed_bytes": 3740384,
+  "source_SHA256": "583282001400bfa4b54876821ba693e4a1d9c9961bbc40e26d11e43838544296",
   "prior_runs": [
     {
       "passed": true,
@@ -666,6 +672,54 @@
       "freed_files": 3,
       "freed_bytes": 81340,
       "source_SHA256": "a5ba390b91be1348eaf4512bf65b99ca944b6e6d6dc48daf14e0a33902e52790"
+    },
+    {
+      "passed": true,
+      "scope": "Only exact duplicate files in the named private roots; all unique images and retained QA receipts preserved.",
+      "removed": [
+        {
+          "path": "build/music-shared-fetch-baseline-1221/receipt.json",
+          "bytes": 493782,
+          "SHA256": "ce80b9a2fbdc2ba0c2375a6e9ee148940f156b44094366ed8f4d59f6d18b9760",
+          "retained": "docs/qa/music-shared-fetch-baseline-1221.json"
+        },
+        {
+          "path": "build/music-shared-fetch-native-1221/receipt.json",
+          "bytes": 494482,
+          "SHA256": "16f32119db45fa04509054c7b2489647ec70464983f4c63a059967faffd8c490",
+          "retained": "docs/qa/music-shared-fetch-native-1221.json"
+        },
+        {
+          "path": "build/music-shared-fetch-bgm-1221/receipt.json",
+          "bytes": 2948408,
+          "SHA256": "1ad6134deda9fdc797631283f16b3d1df05d3b2291791e7dabc522960d22495b",
+          "retained": "docs/qa/music-shared-fetch-bgm-1221.json"
+        }
+      ],
+      "freed_files": 3,
+      "freed_bytes": 3936672,
+      "source_SHA256": "2c24119c4b03eccc16eade2ec3c6e268da7c2b761260a480ba3b0faaf0e08a81"
+    },
+    {
+      "passed": true,
+      "scope": "Only exact duplicate files in the named private roots; all unique images and retained QA receipts preserved.",
+      "removed": [
+        {
+          "path": "build/music-shared-fetch-nightly-qualification-1221/receipt.json",
+          "bytes": 12043,
+          "SHA256": "eae6344129e2ba277b88ae4c5c4c1b25b25a57010734276a30e2a735eef61395",
+          "retained": "docs/qa/music-shared-fetch-nightly-qualification-1221.json"
+        },
+        {
+          "path": "build/music-shared-fetch-nightly-delivery-1221/receipt.json",
+          "bytes": 279218,
+          "SHA256": "bd56890f4b05b7a6a35faa057b7aca230c6b153c24f4bb6950b0c96ed5b7da8d",
+          "retained": "docs/qa/music-shared-fetch-nightly-delivery-1221.json"
+        }
+      ],
+      "freed_files": 2,
+      "freed_bytes": 291261,
+      "source_SHA256": "a0fb93739978b9bd96f0eaa2f62cde4c3dddea240d1d3d2f65fe2e43bccc6354"
     }
   ]
 }
