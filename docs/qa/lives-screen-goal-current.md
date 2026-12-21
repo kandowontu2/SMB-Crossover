@@ -1,6 +1,6 @@
 # Lives-screen goal
 
-The installed Downloads and shared tester build remains `A1464B5B`. Private research has not replaced it.
+The installed Downloads build is `4FE12D5A`, with the qualified shared CHR publisher improvement. The shared tester file still contains `A1464B5B`: its upload returned an edit-permission error, and browser access is unavailable. The user will update that file later. Private loading research has not replaced either file.
 
 | Work | Status |
 | --- | --- |
@@ -16,7 +16,7 @@ The newer CHR restore fixes that distortion in the private 64-byte refill test: 
 
 Resetting the output budget at every real yield reduces the private loading control further to 393 frames for both characters, retaining stable text and correct portraits. The later marker4 repair prevents a failed partial mount from starting unverified code: four genuine constructors, six mount failures with clean retries, sixteen output-fault retries, and reached interrupt/public failure controls pass. These source results have their own exact hashes; they do not relabel earlier emulator runs as tests of the repaired ROM.
 
-The menu timing repair now passes all 505 actual inputs on the combined private build, with zero header changes, blank frames, visible CHR writes or late rendering transitions. The earlier six-change trial remains rejected. The shared CHR publisher preserves all mapper writes and saves 20–80 CPU cycles per call. Its separate build is being checked so this improvement can ship without the cooperative loader.
+The menu timing repair passes all 505 actual inputs on both the combined private build and the separate publisher-only update, with zero header changes, blank frames, visible CHR writes or late rendering transitions. The earlier six-change trial remains rejected. The publisher-only update is delivered locally: 576 held BGM inputs and seven lives controls also pass. Actual Downloads boot, Mini Mario, Prince and Burns launches match the tested candidate. The shared publisher preserves all mapper writes and saves 20–80 CPU cycles per call.
 
 Fresh tests of the repaired combined build confirm the exact Jay and Steve portraits, stable text, hidden unfinished portraits, and zero missed input frames throughout cooperative loading and card display. The throughput tradeoff is still unacceptable for delivery: Jay reaches gameplay about 283 frames (4.7 seconds) later than the installed control. Responsiveness during that longer wait does not establish faster loading. The cooperative version stays private while scheduling and decoder costs are improved.
 
@@ -26,6 +26,6 @@ A longer stage check exposed ongoing idle lag: both installed A146 and the priva
 
 The pre-card timing profile identifies two pauses: music setup costs 704,879 CPU cycles including interrupts, and the initial actor-loader mount costs 136,522. These are being handled separately from buffer scheduling. The combined source-machine constructor now also runs through the actual NMI refill path without a synthetic producer callback, preserving both complete decoded output passes.
 
-Next: shorten the stable loading path, address the music/mount pauses and remaining constructors, then repeat the affected roster and exit checks. The goal remains open. Downloads and the shared tester file are unchanged.
+Next: shorten the stable loading path, address the music/mount pauses and remaining constructors, then repeat the affected roster and exit checks. Per-bank compressed music staging with bounded prefetch reproduces all 22 original banks in a data simulation; its actual controller and visible NMI behavior remain unqualified. The goal remains open. Update the same tester file once Drive edit access is restored.
 
 Latest detailed handoff: [lives-progress-1221.json](lives-progress-1221.json). User requested stopping at 20% account usage remaining; the account meter is being monitored.

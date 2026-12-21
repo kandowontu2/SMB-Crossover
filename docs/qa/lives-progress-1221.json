@@ -3,8 +3,13 @@
   "installable": false,
   "private_research": true,
   "ROM_files": 0,
-  "installed_and_Drive_unchanged_SHA256": "a1464b5bae60663f3bf586fcfa0691d82fd3ecd8f875912a82cfcf556789e8f1",
-  "source_SHA256": "4278dccf8de6ba81c5b3cc0054a26bc6541b293ee38c694531a84b118526c98a",
+  "research_parent_SHA256": "a1464b5bae60663f3bf586fcfa0691d82fd3ecd8f875912a82cfcf556789e8f1",
+  "installed_current_SHA256": "4fe12d5a196c5bec477d359ac3d7cf016c4928a2e7480ce677577dbb08dbe04a",
+  "public_tester_SHA256": "a1464b5bae60663f3bf586fcfa0691d82fd3ecd8f875912a82cfcf556789e8f1",
+  "public_tester_matches_installed": false,
+  "public_upload_blocker": "Google Drive connector403 insufficientFilePermissions; browser access unavailable. User will update tester file later.",
+  "publisher_delivery": "docs/qa/shared-chr-nightly-delivery-1221.json",
+  "source_SHA256": "f1ebc994906d66a3bb2b0e857a3897a6d10cbaef0dba51ff02461243685a0b5b",
   "proofs": {
     "jay-bg11-fifo-1215": {
       "path": "docs/qa/jay-bg11-fifo-1215.json",
@@ -118,6 +123,54 @@
       "observed_parent_SHA256": "a1464b5bae60663f3bf586fcfa0691d82fd3ecd8f875912a82cfcf556789e8f1",
       "scope": "Exact retained receipt; false or missing passed is not promoted to success."
     },
+    "jay-deadline-alex-1215": {
+      "path": "docs/qa/jay-deadline-alex-1215.json",
+      "SHA256": "4f8f14ad520155385ad13f68451227872be97a9027c77679e516a2ba22748054",
+      "observed_passed": true,
+      "observed_candidate_SHA256": "d5875034cb00b3ce732a8cd4ab0590393e22458191f8a48ca06f88ed3356f3be",
+      "observed_parent_SHA256": "a1464b5bae60663f3bf586fcfa0691d82fd3ecd8f875912a82cfcf556789e8f1",
+      "scope": "Exact retained receipt; false or missing passed is not promoted to success."
+    },
+    "jay-deadline-full-menu-1215": {
+      "path": "docs/qa/jay-deadline-full-menu-1215.json",
+      "SHA256": "dd094b8cde0ae9da862a431f62e5e5c3f4e75b836581bf7bd7b83a478f9a92c5",
+      "observed_passed": true,
+      "observed_candidate_SHA256": "d5875034cb00b3ce732a8cd4ab0590393e22458191f8a48ca06f88ed3356f3be",
+      "observed_parent_SHA256": "a1464b5bae60663f3bf586fcfa0691d82fd3ecd8f875912a82cfcf556789e8f1",
+      "scope": "Exact retained receipt; false or missing passed is not promoted to success."
+    },
+    "jay-deadline-lives-1215": {
+      "path": "docs/qa/jay-deadline-lives-1215.json",
+      "SHA256": "0e3a1faa98714fb84d2420f7a1fba574c034bff065d792ac52c5f094a576dc18",
+      "observed_passed": false,
+      "observed_candidate_SHA256": "d5875034cb00b3ce732a8cd4ab0590393e22458191f8a48ca06f88ed3356f3be",
+      "observed_parent_SHA256": "a1464b5bae60663f3bf586fcfa0691d82fd3ecd8f875912a82cfcf556789e8f1",
+      "scope": "Exact retained receipt; false or missing passed is not promoted to success."
+    },
+    "steve-deadline-lives-1215": {
+      "path": "docs/qa/steve-deadline-lives-1215.json",
+      "SHA256": "6bbee64bedaed6787a13bb7a167ae4984c6cb6d27e279ec6ae8cb8daea167060",
+      "observed_passed": false,
+      "observed_candidate_SHA256": "d5875034cb00b3ce732a8cd4ab0590393e22458191f8a48ca06f88ed3356f3be",
+      "observed_parent_SHA256": "a1464b5bae60663f3bf586fcfa0691d82fd3ecd8f875912a82cfcf556789e8f1",
+      "scope": "Exact retained receipt; false or missing passed is not promoted to success."
+    },
+    "lives-shared-installed-1221": {
+      "path": "docs/qa/lives-shared-installed-1221.json",
+      "SHA256": "05510b3e42627cd14bcc7659b0a0b368354d638f8e3ad727e1ab6a6c1dc7e29d",
+      "observed_passed": true,
+      "observed_candidate_SHA256": "a1464b5bae60663f3bf586fcfa0691d82fd3ecd8f875912a82cfcf556789e8f1",
+      "observed_parent_SHA256": "a1464b5bae60663f3bf586fcfa0691d82fd3ecd8f875912a82cfcf556789e8f1",
+      "scope": "Exact retained receipt; false or missing passed is not promoted to success."
+    },
+    "shared-chr-menu-1221": {
+      "path": "docs/qa/shared-chr-menu-1221.json",
+      "SHA256": "d79056b3e9721adc8d36694663f2a37b72d8adf25046952954bb8e39f7c8b8c1",
+      "observed_passed": true,
+      "observed_candidate_SHA256": "4fe12d5a196c5bec477d359ac3d7cf016c4928a2e7480ce677577dbb08dbe04a",
+      "observed_parent_SHA256": "a1464b5bae60663f3bf586fcfa0691d82fd3ecd8f875912a82cfcf556789e8f1",
+      "scope": "Exact retained receipt; false or missing passed is not promoted to success."
+    },
     "music-wait-retirement-1215": {
       "path": "docs/qa/music-wait-retirement-1215.json",
       "SHA256": "1269d24c4f7563ab44ec7facc2f25da658dd33d85b321c2b70086c524a97107f",
@@ -155,9 +208,10 @@
     "full_interrupt_closure": false
   },
   "remaining": [
-    "Finish current menu vblank optimization; full505-input V3 control showed6 changes. V4 reduces lateness but still6 changes against1 installed control.",
-    "The393-frame stable loading tests bind b43bc200, not the later marker4/NMI descendants. Final exact-hash Mesen and Downloads qualification remains.",
-    "Initial music and actor-mount pauses remain27/26 missed input frames in private controls; generic music wait implementation is still source-space blocked.",
+    "Publisher-only4f delivered to Downloads after505 menu,576 held BGM and7 lives controls; actual Downloads boot/Mini/Prince/Burns pass. Public upload is permission-blocked.",
+    "Final d587 Jay/Steve loading display passes393 input-responsive frames, exact portraits and stable text. Existing10/23 and11/23 stage misses remain.",
+    "Cooperative loading adds283 total frames forJay versus installedA146; keep private until throughput improves. Responsiveness is not reduced wall time.",
+    "Initial music and actor-mount pauses remain27/26 missed input frames in private controls; per-bank in-place music staging/prefetch data passes but its controller is not mounted.",
     "Stage idle misses10/23 Jay and11/23 Steve also occur in installedA146; no zero-lag or completed goal claim.",
     "Other roster constructors/exit spikes need continued work after shared paths qualify."
   ]

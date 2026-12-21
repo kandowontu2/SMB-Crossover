@@ -15,12 +15,16 @@ NAMES=('jay-fifo-visible-1215','jay-fifo-native-1215','jay-fifo32-native-1215',
        'menu-header-pixels-1215','jay-stage-calls-1215',
        'jay-deadline-alex-1215','jay-deadline-full-menu-1215',
        'jay-deadline-lives-1215','steve-deadline-lives-1215',
-       'lives-shared-installed-1221')
+       'lives-shared-installed-1221','shared-chr-menu-1221',
+       'shared-chr-lives-1221','shared-chr-bgm-1221',
+       'jay-repaired-isr-1215','jay-repaired-faults-1215')
+MIRRORS={'shared-chr-qualification-1221':'shared-chr-deadline-qualification-1221',
+         'shared-chr-delivery-1221':'shared-chr-nightly-delivery-1221'}
 
 
 def main():
     removed=[];seen={}
-    for name in NAMES:
+    for name in NAMES+tuple(MIRRORS):
         directory=(BUILD/name).resolve();assert directory.is_relative_to(BUILD)
         for path in sorted(directory.glob('image-*.png')):
             assert path.resolve().parent==directory and not path.is_symlink()
@@ -31,7 +35,7 @@ def main():
                 removed.append(dict(path=path.relative_to(ROOT).as_posix(),bytes=len(data),SHA256=digest,
                     retained=keeper.relative_to(ROOT).as_posix()))
             else:seen[digest]=path
-        path=directory/'receipt.json';keeper=ROOT/'docs/qa'/(name+'.json')
+        path=directory/'receipt.json';keeper=ROOT/'docs/qa'/(MIRRORS.get(name,name)+'.json')
         if path.exists()and not keeper.exists():
             keeper.write_bytes(path.read_bytes())
         if path.exists()and keeper.exists():
