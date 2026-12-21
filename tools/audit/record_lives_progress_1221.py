@@ -6,8 +6,8 @@ import argparse,json
 ROOT=Path(__file__).resolve().parents[2]
 H=lambda b:sha256(b).hexdigest()
 PIN='a1464b5bae60663f3bf586fcfa0691d82fd3ecd8f875912a82cfcf556789e8f1'
-CURRENT='47afa4e6af067d9d1f8e15d1901039fd3c2ae21a5fe0639523f21d4f9d56928c'
-DELIVERY='lives-incremental-match-delivery-1221.json'
+CURRENT='3616aa3fd4bd9b929af2bc0230b79fe448f8d3d78be6d77187c992ccd7a92840'
+DELIVERY='lives-next-delivery-1221.json'
 NAMES=('jay-bg11-fifo-1215','jay-kernel-space-1215','jay-mount-marker4-1215',
     'jay-repaired-isr-1215','jay-repaired-faults-1215','jay-quota-native-1215',
     'steve-quota-native-1215','steve-bg11-native-1215','steve-stage-installed-1215',
@@ -44,7 +44,7 @@ def run(out):
     public_data=(ROOT/'build/shared-nightly-download-1212/receipt.json').read_bytes()
     public=json.loads(public_data);assert public['installed_SHA256']==CURRENT
     (docs/'shared-nightly-current.json').write_bytes(public_data)
-    result=dict(goal_complete=False,installable=False,private_research=True,ROM_files=0,usage_stop_remaining_percent=20,
+    result=dict(goal_complete=False,installable=False,private_research=True,ROM_files=0,usage_stop_remaining_percent=20,usage_stop_new_work_remaining_percent=22,
         research_parent_SHA256=PIN,installed_current_SHA256=CURRENT,
         public_tester_SHA256=public['response_SHA256'],public_tester_matches_installed=public['passed'],
         public_upload_blocker='Google Drive connector403 insufficientFilePermissions; browser access unavailable. User will update tester file later.'if not public['passed']else None,
@@ -57,9 +57,9 @@ def run(out):
             extended_failure_terminal=repaired.get('extended_failure_terminal',{}).get('passed',False),
             full_interrupt_closure=False),
         remaining=[
-            'Downloads47af delivered: Prince reaches card135 versus142 frames, unchanged pictures/names/139-frame exit; shared music reader/token improvements qualified. Final576 held BGM inputs and9 lives controls pass; actual Downloads boot/Mini/Prince/Burns match. User will update public tester file later.',
-            'Final d587 Jay/Steve loading display passes393 input-responsive frames, exact portraits and stable text. Existing10/23 and11/23 stage misses remain.',
-            'Cooperative loading adds283 total frames forJay versus installedA146; keep private until throughput improves. Responsiveness is not reduced wall time.',
+            'Downloads3616 delivered: Prince card135 to134; all4 CF cards161 to160; shared clear saves453cycles. Final505menu/576BGM inputs,12lives controls and3Prince starts pass. ActualDownloads boot plus9launches match. User will update public tester file later.',
+            'Private quota92 Jay/Steve comparison on47af passes377 input-responsive loading frames, exact ready portraits/stable text. Stage10/23 and11/23 misses remain.',
+            'Private cooperative loading still adds262 totalframes for both actors versus47af; keep private until throughput improves. C16 savesCPU but does not reduce377Pump count; quota95/96 is next.',
             'Initial music and actor-mount pauses remain27/26 missed input frames in private controls; per-bank in-place music staging/prefetch data passes but its controller is not mounted.',
             'Stage idle misses10/23 Jay and11/23 Steve also occur in installedA146; no zero-lag or completed goal claim.',
             'Other roster constructors/exit spikes need continued work after shared paths qualify.'
@@ -68,9 +68,10 @@ def run(out):
     if private_path.exists():
         private_blob=private_path.read_bytes();private=json.loads(private_blob)
         assert private['passed']and len(private['controls'])==12
-        bundle=dict(candidate_SHA256=private['candidate_SHA256'],delivered=False,installable=False,
+        delivered=private['candidate_SHA256']==CURRENT
+        bundle=dict(candidate_SHA256=private['candidate_SHA256'],delivered_to_Downloads=delivered,
             native_controls=12,native_receipt_SHA256=H(private_blob),
-            remaining='Prince final source remount/failure-ISR seal, root final qualification and actual Downloads verification.')
+            remaining='Overall constructor/exit and stage-idle lag remains open.'if delivered else'Root final qualification and actual Downloads verification.')
         for name in('lives-next-bgm-1221','lives-next-menu-1221'):
             generated=ROOT/'build'/name/'receipt.json';retained=docs/(name+'.json')
             if generated.exists():retained.write_bytes(generated.read_bytes())
@@ -78,7 +79,7 @@ def run(out):
                 data=retained.read_bytes();q=json.loads(data)
                 assert q['passed']and q['candidate_SHA256']==private['candidate_SHA256']
                 bundle[name]=dict(passed=True,SHA256=H(data),samples=q.get('samples',q.get('expected_samples')))
-        result['latest_private_bundle']=bundle
+        result['latest_bundle_validation']=bundle
     quota_path=docs/'jay-quota92-current-native-1221.json'
     if quota_path.exists():
         data=quota_path.read_bytes();quota=json.loads(data)
@@ -97,17 +98,17 @@ def run(out):
         installed_current=CURRENT,research_parent=PIN,public_tester_SHA256=public['response_SHA256'],
         public_matches_installed=public['passed'],goal_complete=False,
         next='Reduce cooperative walltime and initial music/mount pauses, then remaining constructors/exits. Update same tester file when Drive edit access is restored.')
-    history['CURRENT_NIGHTLY']=dict(sha256=CURRENT,parent_sha256=PIN,path=str(installed),
+    history['CURRENT_NIGHTLY']=dict(sha256=CURRENT,parent_sha256=delivery['parent_SHA256'],research_parent_sha256=PIN,path=str(installed),
         receipt_path='docs/qa/'+DELIVERY,
-        composer='tools/audit/compose_lives_incremental_match_1221.py',
+        composer='tools/audit/compose_lives_next_1221.py',
         verification=delivery['verification_scope'],public_tester_matches=public['passed'])
-    history['current_revision_1215']['delivery']='Downloads47afa4e6 verified; same public Drive file stillA146 after403 insufficientFilePermissions. User will update tester file later. No backup, release or patch created. See current shared-nightly-current.json.'
-    history['current_revision_1215']['priority']='Continue lives loading/exit lag work; current sprite/name and splash fixes remain delivered. Stop at20% account usage remaining.'
+    history['current_revision_1215']['delivery']='Downloads3616aa3f verified with actualboot+9launches; same public Drive file stillA146 after403 insufficientFilePermissions. User will update tester file later. No backup, release or patch created. See current shared-nightly-current.json.'
+    history['current_revision_1215']['priority']='Continue lives loading/exit lag work; sprite/name and splash fixes remain delivered. Stop newwork at22% remaining, save/push and fullystop before20% remaining.'
     history['current_revision_1215']['remaining']=result['remaining']
     history['current_revision_1215']['active_helpers_current']={
         'mount_fault_fix':'Private Jay consumer/SMC context throughput and quota scheduling; root owns native queue.',
         'failure_lifecycle':'Prince improvements delivered; now examines remaining shared lives loading/exit costs. Authentication elision rejected.',
-        'music_wait':'Music reader/token improvements delivered; now profiles current480B Contra Force cold decoder for literal batching. CPU music staging remains private and unmounted.'}
+        'music_wait':'CF472 delivered; separate480B Elias accumulator child saves26340moreCPUcycles and is qualifying remaining owner/failureISR gates. Literal batching rejected. CPU music staging remains private and unmounted.'}
     note.write_text(json.dumps(history,indent=2)+'\n')
     assert H(installed.read_bytes())==CURRENT
     print('LIVES_PROGRESS_SAVED',CURRENT,len(proofs),flush=True)
