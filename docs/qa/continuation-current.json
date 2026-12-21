@@ -73,9 +73,13 @@
     "latest_exit_test": "On 5217814e, the first Mr. Gimmick prewarm prototype failed the idle timing comparison. The revised 90-byte helper restores the original Frame call after six cache fills. The source test passed with 674 matching audio writes, identical retained state and eight identical idle update timings. It shifted 54,497 cycles into six lives updates, at most 10,647 each. The compressed banks need 11,019 bytes against 10,936 available. No install yet. Check skipped lives, nonempty cache, other areas, respawns and native timing before delivery. The earlier 67-byte estimate refers to the rejected prototype. All four roster exit traces finished on 5217814e with missed input frames for Thomas (2), Iron (3), Kirby (2) and Metal Storm (1).",
     "active_cooperative_work": "The active goal remains unfinished. Render's actual source arena mount passes full cold initialization; a genuine stack-based coroutine yielded and resumed 85 times with equivalent initialized state. The new 64-byte quota/frontend revision is still experimental. Constructor input census passed: 32 native bytes read before assignment and only R0..7 plus C shadow written. Root's standalone CPU diagnostics prove a 255-byte CHR transfer during scanlines 160..196 without changing the synthetic display. This is transport evidence, not actual visible game qualification. Exact grants: allocations/jay-lives-coroutine-1215.json and allocations/jay-lives-c108-tail-1215.json. Do not call the old blocking AE00 loader while displaying the lives card.",
     "bootstrap_correction_current": "Do not infercontiguous2KiB header. CurrentA721descriptor02 01 01 73 01 4B01 stages CHR371header1KiB intoRAM3 andseparateCHR331metadata1KiB intoRAM2. Extra256kernelpage fromCHR375 mustexplicitlyfetch/writecompare/freshreadback BEFOREexecution; unstagedA400invalid. Grantcorrectedaccordingly. Rootnormalcontroller-onlyrunnerwasnotweakened: Lua-write diagnostic rejectedprelaunch, replacedbyoriginalCPUhomebrewMMIO tests withread-onlyLua.",
-    "active_helpers_current": "Dispatch's final output-tail optimization is now qualified and installed as 5217814e; all source, warm/reentry, 14 fault/retry and interrupt gates pass. Dispatch is ranking other actors for early lives presentation. Render is implementing the actual Jay/Steve visible frontend. Audio found six Mr. Gimmick music cache misses at stage entry and is proving a cache-only lives prewarm; its first compressed prototype exceeds existing capacity by 67 bytes and has no new storage grant. CF gamma and short-length studies are parked. Root owns the single Mesen queue.",
-    "priority": "Finish the active lives-screen and UI work before unrelated gameplay lag work. Latest user request removes the white character-preview floor and places every preview at the bottom of its frame.",
-    "delivery": "Downloads4fe12d5a verified; same public Drive file stillA146 after403 insufficientFilePermissions. User will update tester file later. No backup, release or patch created. See current shared-nightly-current.json.",
+    "active_helpers_current": {
+      "mount_fault_fix": "Private Jay consumer/SMC context throughput and quota scheduling; root owns native queue.",
+      "failure_lifecycle": "Prince improvements delivered; now examines remaining shared lives loading/exit costs. Authentication elision rejected.",
+      "music_wait": "Music reader/token improvements delivered; now profiles current480B Contra Force cold decoder for literal batching. CPU music staging remains private and unmounted."
+    },
+    "priority": "Continue lives loading/exit lag work; current sprite/name and splash fixes remain delivered. Stop at20% account usage remaining.",
+    "delivery": "Downloads47afa4e6 verified; same public Drive file stillA146 after403 insufficientFilePermissions. User will update tester file later. No backup, release or patch created. See current shared-nightly-current.json.",
     "shared_reset": "E127 InitializeMemory checks pages outside the inner loop. Ordered clears and final state checked for all Y, ten paired native starts matched menu and lives pixels and hold durations. Mario 2 to 0 before-card input-free frames, Mega Man/Samus/Bill/Link 4 to 3, Prince 186 to 185 and Jay 183 to 182. Burns/Mini/Gimmick unchanged. Natural Mario 3 lives and Game Over passed. Remaining hot shared work includes 3:B29E nametable fill (1920 stores) and 59:A20B clear. No all-roster or zero-lag claim.",
     "shared_clear": "Two PRG10 clears at A240 and B4AF now advance by page. Savings 26193 and 9332 cycles per call. Two native schedules comparing 5217814e to b984670e saved two frames before lives for Mega Man, Link, Bill and one for Samus. Mario unchanged. Matched menu/lives screenshots, hold and first four gameplay costs. Prior experiments referencing 5217814e should invert study_lives_clear_1215 first for historical comparisons. Still need larger cold loads and exit work.",
     "latest_loading_change": "521 changes 211 bytes within the existing Jay packet/cookies, with no allocation. It saves 216,676 source cycles for each flavor. Matched native loading: Jay 208 to 200 frames, Steve 207 to 200. Their intentional holds and first stage cost arrays are unchanged. Twenty-nine source bindings and four private controls precede the final four Downloads controls. This remains a blocking loader; cooperative presentation is separate active work.",
@@ -86,7 +90,14 @@
     "character_select": "Rejected deferred-name transform must never be composed. Installed Header NMI fix passes909 source schedules,505 actual native input cases and16 short-pulse Mini phase cases with zero flicker indicators. White floor removed, all previews at bottom199, blue card lightened to31 so Black Mage boots remain visible. Optional highlighted walking remains held because alignment owns that code space.",
     "integration": "Undo compose_jay_output_tail_1215 first: 521 -> 9e7. Then compose_cf_cold_source_fast_1215.inverse -> 67fc; compose_loading_followup_bundle_1215.inverse -> b27; compose_cold_speed_bundle_1215.inverse -> 0a43; compose_final_ui_checkpoint_1215.inverse -> a9. Old evidence keeps exact observed hashes and reuse scopes. Tail and experimental coroutine share the old kernel: explicitly integrate them rather than claiming disjoint composition. The separately leased C108 206-byte tail must be preserved across future full joint-host composers. Generic installer validates exact source bindings and controls before writing and rolls back only in memory. The shared native queue is restored to installed 521 when idle. Retain the tracked 408-byte build/bubble-bobble-source-1101-v1/common-split.s. Old browser inverse journal is unchanged.",
     "storage": "Build remains about2.97GB and19,993files. All producers use bounded existing output roots, no ROM backups/videos/capture forests. Native receipts in build/global-lag-1214/dispatch.json. Source installers independently reviewed for prewrite queue/lease checks, >=4 completion handling and partial-write in-memory rollback.",
-    "remaining": "Restore browser runtime and update stable Drive file via Manage versions, then boundedanonymouschecker. Continue real cold-loader CPU reductions: Jay remaining BA00-page2,382,861/6,574,379cycles in exact Jay_byte_loading_PC_profile_1215; rawnestedprocessor deltas overcount, use arena-attributedcounter. CF480 fills480B codebudget; no prefixexpansion/newpage grant was made. Six inventoried CHR candidatepages remain ungranted, not automaticallyfree. Visible cooperative loading still needs vblankpump/privatepalette split/lives-awarebusyNMI. SoundTest75rows/72groups omitWWF; optionalhighlightwalking and broad1-1 gameplay remain separate. Active goal notcomplete; no pause requested.",
+    "remaining": [
+      "Downloads47af delivered: Prince reaches card135 versus142 frames, unchanged pictures/names/139-frame exit; shared music reader/token improvements qualified. Final576 held BGM inputs and9 lives controls pass; actual Downloads boot/Mini/Prince/Burns match. User will update public tester file later.",
+      "Final d587 Jay/Steve loading display passes393 input-responsive frames, exact portraits and stable text. Existing10/23 and11/23 stage misses remain.",
+      "Cooperative loading adds283 total frames forJay versus installedA146; keep private until throughput improves. Responsiveness is not reduced wall time.",
+      "Initial music and actor-mount pauses remain27/26 missed input frames in private controls; per-bank in-place music staging/prefetch data passes but its controller is not mounted.",
+      "Stage idle misses10/23 Jay and11/23 Steve also occur in installedA146; no zero-lag or completed goal claim.",
+      "Other roster constructors/exit spikes need continued work after shared paths qualify."
+    ],
     "release_rule": "GitHub releases stay empty. After final verified Downloads replacement, update the same stable Drive file through Manage versions and verify anonymous bytes. No backup copies.",
     "bg11_live_control_1215": {
       "candidate_SHA256": "bfd432a48b60c70624b138a0d28cab0108cad6f7fd70dbd17c21d95050604560",
@@ -149,8 +160,8 @@
     },
     "current_lives_work_1221": {
       "path": "docs/qa/lives-progress-1221.json",
-      "SHA256": "4709b3760679c6ab40254cc7a773dd2c9427983c080d3e0167467f90b61a522b",
-      "installed_current": "4fe12d5a196c5bec477d359ac3d7cf016c4928a2e7480ce677577dbb08dbe04a",
+      "SHA256": "323642e31ad046d2303225633b8b9b92f199388f703e2de1b67259b83258f4ef",
+      "installed_current": "47afa4e6af067d9d1f8e15d1901039fd3c2ae21a5fe0639523f21d4f9d56928c",
       "research_parent": "a1464b5bae60663f3bf586fcfa0691d82fd3ecd8f875912a82cfcf556789e8f1",
       "public_tester_SHA256": "a1464b5bae60663f3bf586fcfa0691d82fd3ecd8f875912a82cfcf556789e8f1",
       "public_matches_installed": false,
@@ -594,12 +605,12 @@
     "storage": "Completed receipts were moved into Docs; generated build copies were removed. Final delivery check:build2,931,531,805bytes/19,997files, below5GB/20,000caps. Shared native queue contains only candidate.nes (exact installed ddfd bytes) and its generated controller. No videos, captures, backups or releases. A new small FF lifetime source study may add one owned receipt."
   },
   "CURRENT_NIGHTLY": {
-    "sha256": "4fe12d5a196c5bec477d359ac3d7cf016c4928a2e7480ce677577dbb08dbe04a",
+    "sha256": "47afa4e6af067d9d1f8e15d1901039fd3c2ae21a5fe0639523f21d4f9d56928c",
     "parent_sha256": "a1464b5bae60663f3bf586fcfa0691d82fd3ecd8f875912a82cfcf556789e8f1",
     "path": "C:\\Users\\kando\\Downloads\\SMB-Crossover-Latest-WIP-MMC5.nes",
-    "receipt_path": "docs/qa/shared-chr-nightly-delivery-1221.json",
-    "composer": "tools/audit/component_shared_chr_deadline_1221.py",
-    "verification": "Actual Downloads cold boot and three lives-to-stage controls; private505 character and576 BGM inputs. Loading research excluded; full goal remains open.",
+    "receipt_path": "docs/qa/lives-incremental-match-delivery-1221.json",
+    "composer": "tools/audit/compose_lives_incremental_match_1221.py",
+    "verification": "Actual Downloads cold boot and three lives-to-stage controls; final576 BGM inputs and three faster Prince starts. Cooperative loading excluded; full goal remains open.",
     "public_tester_matches": false
   },
   "ACTIVE_NATIVE_QUEUE": "Root owns one Mesen queue. The combined private test and Downloads delivery finished successfully. The shared candidate matches the installed ROM and the controller is idle. No backups, captures, patches or releases.",
