@@ -17,7 +17,11 @@ NAMES=('jay-fifo-visible-1215','jay-fifo-native-1215','jay-fifo32-native-1215',
        'jay-deadline-lives-1215','steve-deadline-lives-1215',
        'lives-shared-installed-1221','shared-chr-menu-1221',
        'shared-chr-lives-1221','shared-chr-bgm-1221',
-       'jay-repaired-isr-1215','jay-repaired-faults-1215')
+       'jay-repaired-isr-1215','jay-repaired-faults-1215','prince-byte-native-1221',
+       'prince-y-native-1221','prince-y-shared-1221',
+       'lives-incremental-y-bgm-1221','lives-incremental-y-controls-1221',
+       'lives-incremental-match-bgm-1221','prince-match-native-1221',
+       'lives-incremental-match-controls-1221','music-entry-match-1221')
 MIRRORS={'shared-chr-qualification-1221':'shared-chr-deadline-qualification-1221',
          'shared-chr-delivery-1221':'shared-chr-nightly-delivery-1221'}
 
