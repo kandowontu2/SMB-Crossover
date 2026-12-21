@@ -1,6 +1,6 @@
 # Lives-screen goal
 
-The Downloads nightly is **E55AEEC9**. Actual Downloads cold boot and Karnov's menu/lives/stage pictures match the tested child. It includes **EB201B40**, which passed seventeen launch comparisons, 576 stopped/playing BGM inputs with zero flicker indicators, and actual Downloads boot plus seven launches. The public tester file still contains **A1464B5B**; the user will update that same file later. No release, patch or backup was created.
+The Downloads nightly is **AEC2B866**. It passed seventeen fresh launch comparisons, 576 stopped/playing BGM inputs with zero flicker indicators, and actual Downloads boot plus seven exact launch repetitions. The E55A Karnov name fix is retained. The public tester file still contains **A1464B5B**; the user will update that same file later. No release, patch or backup was created.
 
 | Work | Status |
 | --- | --- |
@@ -9,27 +9,27 @@ The Downloads nightly is **E55AEEC9**. Actual Downloads cold boot and Karnov's m
 | Show a startup splash | Delivered. The splash appears on frame 5; the title appears on frame 427 in the measured NTSC cold start. |
 | Remove loading and exit lag | In progress. Some constructors and the transition into gameplay still miss input frames. |
 
-Three shared cold-music improvements change only the existing 512-byte source packet. These are measured confirmation-to-card times on **8474DE84** and **EB201B40**, retained by E55A's separate Karnov data fix:
+Four shared cold-music improvements change only the existing 512-byte source packet. These are measured confirmation-to-card times on **8474DE84** and **AEC2B866**:
 
 | Character | Before | Current |
 | --- | ---: | ---: |
 | Burns | 159 frames | 147 frames |
 | Mini Mario | 38 frames | 35 frames |
-| Grant | 48 frames | 37 frames |
-| Sypha | 45 frames | 35 frames |
+| Grant | 48 frames | 36 frames |
+| Sypha | 45 frames | 34 frames |
 | Alucard | 47 frames | 36 frames |
 | Celeste Mario | 40 frames | 35 frames |
 | Arthur | 38 frames | 37 frames |
-| Getsu Fuma | 41 frames | 38 frames |
+| Getsu Fuma | 41 frames | 37 frames |
 | Shinobi | 46 frames | 44 frames |
 | Jay McCray | 160 frames | 156 frames |
 | Steve Hermann | 159 frames | 156 frames |
 | Mr. Gimmick | 40 frames | 35 frames |
 | Sonic | 56 frames | 53 frames |
-| Super Sonic | 56 frames | 54 frames |
+| Super Sonic | 56 frames | 53 frames |
 | GB Pit | 30 frames | 27 frames |
 
-Mario and Sunny remain at 18 frames. All seventeen retain exact portraits, names and card intervals. See [the decoder delivery](music-literal-batch-nightly-delivery-1221.json) and [the latest Karnov delivery](karnov-header-hint-nightly-delivery-1221.json).
+Mario and Sunny remain at 18 frames. All seventeen retain exact portraits, names and card intervals. The latest step saves Grant, Sypha, Getsu Fuma and Super Sonic one more frame each; the other thirteen timings stay unchanged. See [the latest delivery](music-pair-copy-nightly-delivery-1221.json) and [the retained Karnov fix](karnov-header-hint-nightly-delivery-1221.json).
 
 Karnov's SELECT hint now occupies the equipment row, leaving his canonical name intact. The before/after check compares every pixel outside the two hint rectangles directly: all match. Menu/lives pictures and timing stay identical, and both physical cache headers match the new data. No executable instruction changed in this follow-up.
 
@@ -37,7 +37,7 @@ Earlier deliveries reduce Prince's time to **134 frames**, down from 142 before 
 
 The shared CHR publisher improvement from the preceding nightly is retained. It saves 20–80 cycles per call and passed 505 actual character-selection inputs, 576 BGM inputs and seven lives controls.
 
-Jay and Steve's cooperative loading experiment remains private. The newer version passes two actual current-nightly comparisons: 377 loading frames, stable text, correct ready portraits and no missed input during loading/card display. It still makes both characters reach gameplay 262 frames later than the installed control. That added wait is unacceptable for delivery. The generic early-photo observer initially captured the intentionally hidden unfinished portrait; the ready-state observer confirms the correct final pictures.
+Jay and Steve's cooperative loading experiment remains private. Two native comparisons against the 47AF control passed: 377 loading frames, stable text, correct ready portraits and no missed input during loading/card display. Both characters reached gameplay 262 frames later than that control. That added wait is unacceptable for delivery. These are historical private results, not fresh AEC2 tests. The generic early-photo observer initially captured the intentionally hidden unfinished portrait; the ready-state observer confirms the correct final pictures.
 
 The delivered shared clear also passes all 173 real indexed-store dummy reads in three native controls. Prince's final source seal covers 24 fault/retry cases and 17,083 interrupt cuts. The delivered CF Elias improvement passes 14,210 exact caller comparisons and 10,993 interrupt cuts, saving another 26,340 CPU cycles without changing artwork, decoded data or readbacks.
 
@@ -49,7 +49,7 @@ The [four-character attribution](stage-exclusive-native-1221.json) separates Mai
 
 The [full-roster cost report](roster-lives-costs-1221.md) lists all 101 constructor and gameplay-entry observations. Its timings remain labeled with the measured 4e79 build. The separate E55A Karnov fix does not replace the original failed observation or relabel old performance results.
 
-A [new private decoder comparison](music-pair-copy-funded-positive-1221.json) passes 32 cold/warm cases and ten selector/stack traces, saving 1,546–5,145 CPU cycles per affected cold load. It fits the existing allocation. Separate checks pass [12 refusal/retry cases and four real Starts](music-pair-copy-context-1221.json), plus [32 runtime cases and the exact packet recipe](music-pair-copy-runtime-1221.json). Copy boundaries, the combined source seal and native checks remain open. No frame reduction or nightly delivery is claimed.
+The [paired-copy decoder](music-pair-copy-qualification-1221.json) is now delivered. Its source seal binds 122,880 factored copy-boundary cases, 32 cold/warm cases, ten selector/stack traces, 12 refusal/retry cases and four real Starts. It saves 1,546–5,145 CPU cycles per affected cold load inside the existing allocation. The source model retains its actual EB/3DA9 identities; native and delivery checks separately bind E55/AEC2.
 
 The remaining work is concrete:
 

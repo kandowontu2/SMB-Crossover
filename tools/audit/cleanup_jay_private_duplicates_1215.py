@@ -6,7 +6,8 @@ import json
 ROOT=Path(__file__).resolve().parents[2]
 BUILD=(ROOT/'build').resolve()
 H=lambda b:sha256(b).hexdigest()
-NAMES=('karnov-header-hint-native-1221',
+NAMES=('music-pair-copy-native-1221','music-pair-copy-bgm-1221',
+       'karnov-header-hint-native-1221',
        'music-literal-batch-native-1221','music-literal-batch-bgm-1221',
        'karnov-header-hint-source-1221','lives-next-baseline-1221',
        'music-literal-inline-native-1221','music-literal-inline-bgm-1221',
