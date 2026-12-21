@@ -1,0 +1,121 @@
+{
+  "passed": true,
+  "diagnostic": true,
+  "installable": false,
+  "parent_SHA256": "a1464b5bae60663f3bf586fcfa0691d82fd3ecd8f875912a82cfcf556789e8f1",
+  "candidate_SHA256": "32ded2eff391612f16f21a92415ade0f523ef4afcbc7feb79c137bec16182840",
+  "source_SHA256": "c248e3f6eaef4dc9edab095371eedaa1d4ac7309ddd34477ab66e72ec5844ab7",
+  "component_SHA256": "0eb6737abc6afece77bd341c9b3fc16b107eaffe63e61b504c16f1002cc6a6a9",
+  "script_SHA256": "6f53841fce650929e013abe5dcdf632c8404c6f602d129567de98b3360a0b9d1",
+  "images": [
+    "3f73a9cf8343b7b83db0ffadbdf58043a6f91b861ba4d333476c8d0268f5164d",
+    "b2ade54e940de98673a8065da85477b95e5303f68f1116a1b0a4b53ea29fa18f",
+    "4aaeaaafe088f22f032343437f4c110c95f91c934f1d0c303f9f39b423d33ef9"
+  ],
+  "screenshot_delay_after_buffer_change": 1,
+  "scope": "Mesen screenshot is one completed framebuffer behind getScreenBuffer at endFrame; changed frame captured on following callback. No gameplay assertion weakened.",
+  "header_pixel_differences": [
+    {
+      "frame": 1,
+      "different_pixels": 1916,
+      "bounds": [
+        16,
+        0,
+        255,
+        31
+      ]
+    },
+    {
+      "frame": 2,
+      "different_pixels": 0,
+      "bounds": null
+    }
+  ],
+  "receipt": {
+    "ROM_SHA256": "32ded2eff391612f16f21a92415ade0f523ef4afcbc7feb79c137bec16182840",
+    "captures": 0,
+    "characters": 3,
+    "files_written": 0,
+    "passed": true,
+    "reason": "Three actual frames: stable header, first changed header, recovery. Read-only capture.",
+    "results": [
+      {
+        "after": {
+          "mode": 2,
+          "slot": 27,
+          "variant": 0
+        },
+        "before": {
+          "alternate_ordinal": 1,
+          "mode": 2,
+          "slot": 28,
+          "variant": 0
+        },
+        "blank_frames": 0,
+        "busy_CHR_changes": 0,
+        "busy_producers": [],
+        "frames": 17,
+        "header_changed_frames": 0,
+        "header_hash": 2680635252,
+        "input": "left",
+        "mask_off_writes": 17,
+        "ppu_producers": [],
+        "producers": [],
+        "visible_CHR_writes": 0,
+        "visible_PPU_writes": 0,
+        "visible_mask_off": 0,
+        "visible_mask_on": 0
+      },
+      {
+        "after": {
+          "mode": 2,
+          "slot": 29,
+          "variant": 0
+        },
+        "before": {
+          "alternate_ordinal": 1,
+          "mode": 2,
+          "slot": 28,
+          "variant": 0
+        },
+        "blank_frames": 0,
+        "busy_CHR_changes": 0,
+        "busy_producers": [],
+        "frames": 17,
+        "header_changed_frames": 0,
+        "header_hash": 2680635252,
+        "input": "right",
+        "mask_off_writes": 17,
+        "ppu_producers": [],
+        "producers": [],
+        "visible_CHR_writes": 0,
+        "visible_PPU_writes": 0,
+        "visible_mask_off": 0,
+        "visible_mask_on": 0
+      },
+      {
+        "before": {
+          "alternate_ordinal": 1,
+          "mode": 2,
+          "slot": 28,
+          "variant": 0
+        },
+        "blank_frames": 0,
+        "busy_CHR_changes": 0,
+        "busy_producers": [],
+        "frames": 6,
+        "header_changed_frames": 1,
+        "header_hash": 2680635252,
+        "input": "up",
+        "mask_off_writes": 5,
+        "ppu_producers": [],
+        "producers": [],
+        "visible_CHR_writes": 0,
+        "visible_PPU_writes": 0,
+        "visible_mask_off": 0,
+        "visible_mask_on": 0
+      }
+    ],
+    "scope": "Controller-only37 overworld Sound Test selections, one audio tick per NMI,30 static pixel checks each. No all-track waveform or gameplay claim."
+  }
+}

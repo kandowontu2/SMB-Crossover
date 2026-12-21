@@ -1,0 +1,1186 @@
+{
+  "BG11_layout": {
+    "passed": true,
+    "layout_only": true,
+    "source_only": true,
+    "native_qualified": false,
+    "installable": false,
+    "allocation_granted": false,
+    "Mesen": false,
+    "ROM_files": 0,
+    "parent_SHA256": "a1464b5bae60663f3bf586fcfa0691d82fd3ecd8f875912a82cfcf556789e8f1",
+    "candidate_SHA256": "6d6f6caea676ab0c3b90d1a6c18798547c9c134976fd3c4cf2527478423e7a88",
+    "quantum": 32,
+    "fit": {
+      "code": 1086,
+      "header_used": 1280,
+      "header_spare": 0,
+      "original_header_used": 1280,
+      "source_tables_literal": false,
+      "direct_rows": 6,
+      "scatter_rows": 22,
+      "compact_direct_bytes": 18,
+      "compact_scatter_bytes": 88,
+      "context_bytes": 162,
+      "boot_first54_literal": true,
+      "external_B850_literal": true,
+      "private_prefix_bytes": 26,
+      "old_key_SHA256": "25fd0fa26267d16c1ea03b75665bb818cd12247c72ce7e8b0f7e43520dce9334",
+      "old_prefix_SHA256": "71f6fe23034528458b86060d90f0491ab9968ff5607fce7f949f003aa9104590",
+      "old_quota_initializer_retired_by_inline_operand_patch": true,
+      "shared_copy_decoder_state_bytes": 21,
+      "consumer_bytes": 25,
+      "pump_bytes": 118,
+      "shared_absolute_map_bytes": 51,
+      "pump_never_uses_Y": true,
+      "consumer_PHP_PLP_preserves_sync_fallback_C": true,
+      "shared_destination_decode_bytes": 13,
+      "decode_additional_stack_bytes": 2,
+      "failure_job_cleanup": "Initial2->3 then Complete(3,C0)->1; failure(1,C0)->0; success(1,C1)->128; C restored",
+      "source_phase": "Page0 invalid; only1..9 valid; direct rows10..15 invalid; Page1 published last",
+      "native_reload": "STX0146 with positive Limit1..64 before Count-last; exact Mode1/no81 producer only",
+      "source_entries_1_to_15_literal": false,
+      "index0_scope": "Never admitted by typed direct rows or Pump; native bootstrap CHR371 staging is independent.",
+      "native_SetC": {
+        "physical_PRG": 126,
+        "raw_tag": 254,
+        "CPU": 32962,
+        "bytes": "8da17d8d165160"
+      },
+      "existing_ZP_reuse": {
+        "MatchLeft": 7,
+        "Flags": 10,
+        "scope": "Cold R0..7 context; caller writes both before any read at C1:AED5"
+      },
+      "dictionary_store_X_half_open": [
+        240,
+        256
+      ],
+      "funding_only": false,
+      "EarlyShow": true,
+      "source_low_entries_1_to_15_literal": true,
+      "source_mapping_values_0_to_15_exact": true,
+      "retired_SourceHigh_bytes": 15,
+      "derived_high_rule": "low E3 ->2; all other typed lows ->NOT bit7(low); all16 prior values independently checked",
+      "early_bytes": 29,
+      "early_payload_bytes": 24,
+      "early_job_gate_bytes": 5,
+      "early_phase": "After Page1 publication and before dictionary X setup; direct/copy/font complete",
+      "reblank_bytes": 5,
+      "early_only_job1_under_DecodeInit_0_or_1_contract": true,
+      "BG11_source_mapping": true,
+      "restores_BG11_physical_page": 3,
+      "writes_ReloadCHRBank": false,
+      "carry_funding": "CMP BFC5,#3 equal fallthrough sets C1; LDA#251 preserves it; retire SEC only there",
+      "producer_restore_before_Count_last": true,
+      "generic_publisher_unchanged": true
+    },
+    "labels": {
+      "DecodeDestination": 47158,
+      "DestinationSetC": 47171,
+      "BootstrapState": 47174,
+      "DirectFailure": 47177,
+      "ReturnCold": 47180,
+      "ReturnInstruction": 47182,
+      "Entry": 47184,
+      "DirectNext": 47193,
+      "DirectZero": 47225,
+      "DirectHigh": 47235,
+      "DirectByte": 47240,
+      "DirectCompare": 47250,
+      "DirectGood": 47254,
+      "DirectCount": 47260,
+      "DirectQuota": 47260,
+      "AdvanceDirect": 47278,
+      "BootOrContinue": 47290,
+      "Suspend": 47305,
+      "ContinueCold": 47311,
+      "Synchronous": 47314,
+      "DirectComplete": 47322,
+      "ClearScratch": 47330,
+      "FontReturn": 47364,
+      "FontGood": 47369,
+      "DecodePass": 47374,
+      "InitInput": 47386,
+      "PublishInput": 47416,
+      "EarlyCheck": 47419,
+      "EarlyGate": 47424,
+      "EarlyHide": 47436,
+      "EarlyEnable": 47445,
+      "EarlyDone": 47448,
+      "Dictionary": 47450,
+      "Token": 47462,
+      "Relaxed_0_174": 47476,
+      "Control": 47482,
+      "HaveControl": 47497,
+      "Literal": 47511,
+      "Odd": 47517,
+      "Cached": 47546,
+      "Lookup": 47552,
+      "Short": 47558,
+      "Extended": 47586,
+      "RawRun": 47596,
+      "Long": 47609,
+      "Setup": 47628,
+      "Copy": 47654,
+      "Back": 47654,
+      "Failed": 47672,
+      "Commit": 47689,
+      "CommitByte": 47698,
+      "Complete": 47713,
+      "ReadByte": 47729,
+      "Wait": 47729,
+      "WaitCall": 47735,
+      "Ready": 47742,
+      "Read": 47742,
+      "MapInput": 47754,
+      "PublishUpper": 47773,
+      "PutByte": 47805,
+      "CompareByte": 47812,
+      "OutputGood": 47819,
+      "RingStore": 47819,
+      "OutputCount": 47833,
+      "NextBlock": 47845,
+      "BlockDone": 47880,
+      "AdvanceHistory": 47881,
+      "Advanced": 47901,
+      "Quota": 47902,
+      "ReloadQuota": 47913,
+      "Count": 47921,
+      "Decrease": 47921,
+      "CountDone": 47927,
+      "NextPage": 47928,
+      "PageNoYield": 47938,
+      "Data": 47940,
+      "Resume": 48077,
+      "Yield": 48093,
+      "Pump": 48096,
+      "PumpActive": 48110,
+      "FullQuantum": 48132,
+      "Chosen": 48134,
+      "PumpCopy": 48146,
+      "SamePage": 48195,
+      "RestoreBg11": 48203,
+      "PublishReload": 48208,
+      "PublishCount": 48208,
+      "PumpDone": 48211,
+      "Blocked": 48213,
+      "ColdSuspend": 48214,
+      "RestoreOuter": 48237,
+      "Save": 48242,
+      "SaveZp": 48244,
+      "SaveSmc": 48255,
+      "SaveNoXor": 48287,
+      "SaveStack": 48288,
+      "Load": 48299,
+      "LoadZp": 48301,
+      "LoadSmc": 48312,
+      "LoadNoXor": 48342,
+      "LoadStack": 48343,
+      "SetSp": 48353,
+      "MountCopy": 48360,
+      "MountStore": 48363,
+      "MountCompare": 48365,
+      "MountFailure": 48381,
+      "ColdStack": 47174,
+      "DirectIndex": 47175,
+      "ComparePass": 47176,
+      "InputHigh": 49093,
+      "BlockIndex": 48360,
+      "Flags": 10,
+      "BitsLeft": 48361,
+      "Value": 48362,
+      "OffsetLow": 48363,
+      "OffsetHigh": 48364,
+      "MatchLeft": 7,
+      "Dict": 48365,
+      "DirectRows": 47940,
+      "SourceLow": 47957,
+      "SourceHigh": null,
+      "Blocks": 47973,
+      "Expected": 48061,
+      "SetC": 32962
+    },
+    "publisher_129_bytes_literal": true,
+    "source_SHA256": "6a18e99f7fa29a225d9bd347faf9241cda169e14fe7ea58361f444f960eb7413",
+    "remaining": [
+      "Native area/BG11 producer closure and source constructors/protocol",
+      "Actual first-pump all-other-CHR invariants, sync fallback/failure/reentry",
+      "Native PPU raster/scroll/CHR restoration and timing; root owns Mesen"
+    ]
+  },
+  "BG11_producer_contract": {
+    "passed": true,
+    "source_only": true,
+    "Mesen": false,
+    "ROM_files": 0,
+    "installable": false,
+    "native_qualified": false,
+    "parent_SHA256": "a1464b5bae60663f3bf586fcfa0691d82fd3ecd8f875912a82cfcf556789e8f1",
+    "source_SHA256": "19f3b59930ceff2dd78f6164484d8c727ad1383cab03e1dd1697095b4ac2276f",
+    "component_SHA256": "6a18e99f7fa29a225d9bd347faf9241cda169e14fe7ea58361f444f960eb7413",
+    "constructors": [
+      {
+        "name": "JAY MCCRAY",
+        "variant": null,
+        "proof": {
+          "pumps": 835,
+          "nonempty_pumps": 548,
+          "pending_heads": 835,
+          "shadow_writes": [],
+          "first_pending": {
+            "Current": [
+              216,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              4,
+              5,
+              6,
+              7
+            ],
+            "modes": [
+              128,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "hardware": [
+              216,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              21,
+              0,
+              1,
+              2,
+              3
+            ],
+            "upper": 0,
+            "lastset": 1,
+            "reload": 0
+          },
+          "first_valid_pump": {
+            "hardware": [
+              216,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              21,
+              0,
+              1,
+              2,
+              218
+            ],
+            "expected": [
+              216,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              21,
+              0,
+              1,
+              2,
+              3
+            ],
+            "reload": 0,
+            "upper": 0,
+            "lastset": 1,
+            "blank": 0
+          }
+        },
+        "result": {
+          "name": "JAY MCCRAY",
+          "CPU": 15943840,
+          "quanta": 979,
+          "returns": [
+            0,
+            1,
+            1
+          ],
+          "output_SHA256": "966b8a3cb9bded031dd3e87e0efe9fd439a3e666fa381f3d06ae98a27ef0c318",
+          "mount_first_row_visits": 512,
+          "public_return": [
+            {
+              "AXYP_SP": [
+                2,
+                1,
+                255,
+                53,
+                182,
+                47182
+              ],
+              "carry": 1
+            }
+          ],
+          "source": {
+            "name": "JAY MCCRAY",
+            "total_CPU": 15943840,
+            "instructions": 4618559,
+            "passes": [
+              {
+                "compare": 0,
+                "AXYP_SP": [
+                  0,
+                  0,
+                  0,
+                  55,
+                  182,
+                  47374
+                ]
+              },
+              {
+                "compare": 1,
+                "AXYP_SP": [
+                  0,
+                  0,
+                  0,
+                  53,
+                  182,
+                  47374
+                ]
+              }
+            ],
+            "returns": [
+              {
+                "AXYP_SP": [
+                  2,
+                  1,
+                  255,
+                  53,
+                  182,
+                  47182
+                ],
+                "carry": 1
+              }
+            ],
+            "PPU_reads": 42815,
+            "post_cold_private_access": []
+          },
+          "extra_page_independently_readback_verified_before_execution": true,
+          "producer_fixture": {
+            "calls": 0,
+            "CPU": 0,
+            "PPU_reads": 0,
+            "minimum_SP": 255,
+            "first_native_access": {
+              "10": [
+                "write",
+                [
+                  193,
+                  44757
+                ]
+              ],
+              "7": [
+                "write",
+                [
+                  193,
+                  44757
+                ]
+              ]
+            }
+          },
+          "funding_scope_proof": {
+            "native_SetC_calls": 6974,
+            "minimum_context_SP": 159,
+            "indirect_clear_entries": 65,
+            "indirect_mount_entries": 1,
+            "minimum_dictionary_X": 240,
+            "maximum_dictionary_X": 255,
+            "observed_new_native_tail_calls": 59,
+            "early_checks": [
+              {
+                "phase": 0,
+                "job": 1,
+                "head": 0,
+                "reload": 0,
+                "disable": 1,
+                "Y": 0,
+                "frame": 84,
+                "admitted": true,
+                "disable_after": 0
+              },
+              {
+                "phase": 1,
+                "job": 1,
+                "head": 0,
+                "reload": 0,
+                "disable": 0,
+                "Y": 0,
+                "frame": 204,
+                "admitted": true,
+                "disable_after": 0
+              }
+            ]
+          }
+        },
+        "genuine_normal_NMI_or_actual_sync_fallback_only": true,
+        "logical_producer_callback": false,
+        "output_complete_exact": true,
+        "all_three_headers_committed": true,
+        "execution_source_SHA256": "e537aa8cc7875e4dcadfbbc9a05aba86346facc94f32fb8d76112d6c6beccaf3"
+      },
+      {
+        "name": "STEVE HERMANN",
+        "variant": null,
+        "proof": {
+          "pumps": 835,
+          "nonempty_pumps": 548,
+          "pending_heads": 835,
+          "shadow_writes": [],
+          "first_pending": {
+            "Current": [
+              220,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              4,
+              5,
+              6,
+              7
+            ],
+            "modes": [
+              128,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "hardware": [
+              220,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              21,
+              0,
+              1,
+              2,
+              3
+            ],
+            "upper": 0,
+            "lastset": 1,
+            "reload": 0
+          },
+          "first_valid_pump": {
+            "hardware": [
+              220,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              21,
+              0,
+              1,
+              2,
+              218
+            ],
+            "expected": [
+              220,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              21,
+              0,
+              1,
+              2,
+              3
+            ],
+            "reload": 0,
+            "upper": 0,
+            "lastset": 1,
+            "blank": 0
+          }
+        },
+        "result": {
+          "name": "STEVE HERMANN",
+          "CPU": 15991248,
+          "quanta": 979,
+          "returns": [
+            0,
+            1,
+            1
+          ],
+          "output_SHA256": "966b8a3cb9bded031dd3e87e0efe9fd439a3e666fa381f3d06ae98a27ef0c318",
+          "mount_first_row_visits": 512,
+          "public_return": [
+            {
+              "AXYP_SP": [
+                2,
+                1,
+                255,
+                53,
+                182,
+                47182
+              ],
+              "carry": 1
+            }
+          ],
+          "source": {
+            "name": "STEVE HERMANN",
+            "total_CPU": 15991248,
+            "instructions": 4632211,
+            "passes": [
+              {
+                "compare": 0,
+                "AXYP_SP": [
+                  0,
+                  0,
+                  0,
+                  55,
+                  182,
+                  47374
+                ]
+              },
+              {
+                "compare": 1,
+                "AXYP_SP": [
+                  0,
+                  0,
+                  0,
+                  53,
+                  182,
+                  47374
+                ]
+              }
+            ],
+            "returns": [
+              {
+                "AXYP_SP": [
+                  2,
+                  1,
+                  255,
+                  53,
+                  182,
+                  47182
+                ],
+                "carry": 1
+              }
+            ],
+            "PPU_reads": 42020,
+            "post_cold_private_access": []
+          },
+          "extra_page_independently_readback_verified_before_execution": true,
+          "producer_fixture": {
+            "calls": 0,
+            "CPU": 0,
+            "PPU_reads": 0,
+            "minimum_SP": 255,
+            "first_native_access": {
+              "10": [
+                "write",
+                [
+                  193,
+                  44757
+                ]
+              ],
+              "7": [
+                "write",
+                [
+                  193,
+                  44757
+                ]
+              ]
+            }
+          },
+          "funding_scope_proof": {
+            "native_SetC_calls": 7021,
+            "minimum_context_SP": 159,
+            "indirect_clear_entries": 65,
+            "indirect_mount_entries": 1,
+            "minimum_dictionary_X": 240,
+            "maximum_dictionary_X": 255,
+            "observed_new_native_tail_calls": 59,
+            "early_checks": [
+              {
+                "phase": 0,
+                "job": 1,
+                "head": 0,
+                "reload": 0,
+                "disable": 1,
+                "Y": 0,
+                "frame": 84,
+                "admitted": true,
+                "disable_after": 0
+              },
+              {
+                "phase": 1,
+                "job": 1,
+                "head": 0,
+                "reload": 0,
+                "disable": 0,
+                "Y": 0,
+                "frame": 204,
+                "admitted": true,
+                "disable_after": 0
+              }
+            ]
+          }
+        },
+        "genuine_normal_NMI_or_actual_sync_fallback_only": true,
+        "logical_producer_callback": false,
+        "output_complete_exact": true,
+        "all_three_headers_committed": true,
+        "execution_source_SHA256": "e537aa8cc7875e4dcadfbbc9a05aba86346facc94f32fb8d76112d6c6beccaf3"
+      },
+      {
+        "name": "JAY MCCRAY",
+        "variant": {
+          "1902": 1
+        },
+        "proof": {
+          "pumps": 548,
+          "nonempty_pumps": 548,
+          "pending_heads": 0,
+          "shadow_writes": [],
+          "first_pending": null,
+          "first_valid_pump": {
+            "hardware": [
+              216,
+              16,
+              17,
+              331,
+              19,
+              20,
+              21,
+              21,
+              0,
+              1,
+              2,
+              218
+            ],
+            "expected": [
+              216,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              21,
+              0,
+              1,
+              2,
+              3
+            ],
+            "reload": 0,
+            "upper": 0,
+            "lastset": 1,
+            "blank": 1
+          },
+          "sync_native_sprite3_temporary_retained_while_blank": true,
+          "final_all12_hardware_match_shadows_after_ordinary_refresh": true
+        },
+        "result": {
+          "name": "JAY MCCRAY",
+          "CPU": 6185060,
+          "quanta": 0,
+          "returns": [
+            1,
+            1
+          ],
+          "output_SHA256": "966b8a3cb9bded031dd3e87e0efe9fd439a3e666fa381f3d06ae98a27ef0c318",
+          "mount_first_row_visits": 512,
+          "public_return": [
+            {
+              "AXYP_SP": [
+                2,
+                1,
+                255,
+                53,
+                184,
+                47182
+              ],
+              "carry": 1
+            }
+          ],
+          "source": {
+            "name": "JAY MCCRAY",
+            "total_CPU": 6185060,
+            "instructions": 1615726,
+            "passes": [
+              {
+                "compare": 0,
+                "AXYP_SP": [
+                  0,
+                  0,
+                  0,
+                  55,
+                  184,
+                  47374
+                ]
+              },
+              {
+                "compare": 1,
+                "AXYP_SP": [
+                  0,
+                  0,
+                  0,
+                  53,
+                  184,
+                  47374
+                ]
+              }
+            ],
+            "returns": [
+              {
+                "AXYP_SP": [
+                  2,
+                  1,
+                  255,
+                  53,
+                  184,
+                  47182
+                ],
+                "carry": 1
+              }
+            ],
+            "PPU_reads": 42815,
+            "post_cold_private_access": []
+          },
+          "extra_page_independently_readback_verified_before_execution": true,
+          "producer_fixture": {
+            "calls": 0,
+            "CPU": 0,
+            "PPU_reads": 0,
+            "minimum_SP": 255,
+            "first_native_access": {
+              "10": [
+                "write",
+                [
+                  193,
+                  44757
+                ]
+              ],
+              "7": [
+                "write",
+                [
+                  193,
+                  44757
+                ]
+              ]
+            }
+          },
+          "funding_scope_proof": {
+            "native_SetC_calls": 258,
+            "minimum_context_SP": 255,
+            "indirect_clear_entries": 65,
+            "indirect_mount_entries": 1,
+            "minimum_dictionary_X": 240,
+            "maximum_dictionary_X": 255,
+            "observed_new_native_tail_calls": 58,
+            "early_checks": [
+              {
+                "phase": 0,
+                "job": 0,
+                "head": 0,
+                "reload": 0,
+                "disable": 1,
+                "Y": 0,
+                "frame": 1,
+                "admitted": false,
+                "disable_after": 1
+              },
+              {
+                "phase": 1,
+                "job": 0,
+                "head": 0,
+                "reload": 0,
+                "disable": 1,
+                "Y": 0,
+                "frame": 1,
+                "admitted": false,
+                "disable_after": 1
+              }
+            ]
+          }
+        },
+        "genuine_normal_NMI_or_actual_sync_fallback_only": true,
+        "logical_producer_callback": false,
+        "output_complete_exact": true,
+        "all_three_headers_committed": true,
+        "execution_source_SHA256": "579392fcb272a6c9b08d10260e31c703a4c8dba897281bdf6a95c01e5851b234"
+      },
+      {
+        "name": "STEVE HERMANN",
+        "variant": {
+          "1879": 1
+        },
+        "proof": {
+          "pumps": 548,
+          "nonempty_pumps": 548,
+          "pending_heads": 0,
+          "shadow_writes": [],
+          "first_pending": null,
+          "first_valid_pump": {
+            "hardware": [
+              220,
+              16,
+              17,
+              331,
+              19,
+              20,
+              21,
+              21,
+              0,
+              1,
+              2,
+              218
+            ],
+            "expected": [
+              220,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              21,
+              0,
+              1,
+              2,
+              3
+            ],
+            "reload": 0,
+            "upper": 0,
+            "lastset": 1,
+            "blank": 1
+          },
+          "sync_native_sprite3_temporary_retained_while_blank": true,
+          "final_all12_hardware_match_shadows_after_ordinary_refresh": true
+        },
+        "result": {
+          "name": "STEVE HERMANN",
+          "CPU": 6210421,
+          "quanta": 0,
+          "returns": [
+            1,
+            1
+          ],
+          "output_SHA256": "966b8a3cb9bded031dd3e87e0efe9fd439a3e666fa381f3d06ae98a27ef0c318",
+          "mount_first_row_visits": 512,
+          "public_return": [
+            {
+              "AXYP_SP": [
+                2,
+                1,
+                255,
+                53,
+                184,
+                47182
+              ],
+              "carry": 1
+            }
+          ],
+          "source": {
+            "name": "STEVE HERMANN",
+            "total_CPU": 6210421,
+            "instructions": 1624778,
+            "passes": [
+              {
+                "compare": 0,
+                "AXYP_SP": [
+                  0,
+                  0,
+                  0,
+                  55,
+                  184,
+                  47374
+                ]
+              },
+              {
+                "compare": 1,
+                "AXYP_SP": [
+                  0,
+                  0,
+                  0,
+                  53,
+                  184,
+                  47374
+                ]
+              }
+            ],
+            "returns": [
+              {
+                "AXYP_SP": [
+                  2,
+                  1,
+                  255,
+                  53,
+                  184,
+                  47182
+                ],
+                "carry": 1
+              }
+            ],
+            "PPU_reads": 42020,
+            "post_cold_private_access": []
+          },
+          "extra_page_independently_readback_verified_before_execution": true,
+          "producer_fixture": {
+            "calls": 0,
+            "CPU": 0,
+            "PPU_reads": 0,
+            "minimum_SP": 255,
+            "first_native_access": {
+              "10": [
+                "write",
+                [
+                  193,
+                  44757
+                ]
+              ],
+              "7": [
+                "write",
+                [
+                  193,
+                  44757
+                ]
+              ]
+            }
+          },
+          "funding_scope_proof": {
+            "native_SetC_calls": 300,
+            "minimum_context_SP": 255,
+            "indirect_clear_entries": 65,
+            "indirect_mount_entries": 1,
+            "minimum_dictionary_X": 240,
+            "maximum_dictionary_X": 255,
+            "observed_new_native_tail_calls": 58,
+            "early_checks": [
+              {
+                "phase": 0,
+                "job": 0,
+                "head": 0,
+                "reload": 0,
+                "disable": 1,
+                "Y": 0,
+                "frame": 1,
+                "admitted": false,
+                "disable_after": 1
+              },
+              {
+                "phase": 1,
+                "job": 0,
+                "head": 0,
+                "reload": 0,
+                "disable": 1,
+                "Y": 0,
+                "frame": 1,
+                "admitted": false,
+                "disable_after": 1
+              }
+            ]
+          }
+        },
+        "genuine_normal_NMI_or_actual_sync_fallback_only": true,
+        "logical_producer_callback": false,
+        "output_complete_exact": true,
+        "all_three_headers_committed": true,
+        "execution_source_SHA256": "579392fcb272a6c9b08d10260e31c703a4c8dba897281bdf6a95c01e5851b234"
+      }
+    ],
+    "candidate_SHA256": "6d6f6caea676ab0c3b90d1a6c18798547c9c134976fd3c4cf2527478423e7a88",
+    "native_area": {
+      "passed": true,
+      "actual_CPU_cases": 65536,
+      "coherent_unchanged_cases": [
+        [
+          0,
+          3,
+          0,
+          3
+        ],
+        [
+          4,
+          7,
+          0,
+          3
+        ],
+        [
+          8,
+          11,
+          0,
+          3
+        ],
+        [
+          12,
+          15,
+          0,
+          3
+        ]
+      ],
+      "all_256_area_pointer_encodings": true,
+      "all_256_prior_BG11_modes_reinitialized_on_menu_start": true,
+      "menu_prior_BG8_60_differs_from_all_area_bases": true,
+      "area_logical_BG11": [
+        3,
+        7,
+        11,
+        15
+      ],
+      "physical_BG11": 3,
+      "mode11": 0,
+      "clear_loop_indices": "11 down to1; mode0 retained",
+      "forms_world_numbers_not_read_by_area_routine": true,
+      "same_area_requires_coherent_prior_pair": true,
+      "excluded_oldstate_or_corrupt_tuples": [
+        [
+          0,
+          395
+        ],
+        [
+          1,
+          395
+        ],
+        [
+          2,
+          395
+        ],
+        [
+          3,
+          395
+        ]
+      ],
+      "bindings": [
+        {
+          "bank": 126,
+          "PC": 35393,
+          "hex": "29600a2a2a2a8d5307a8"
+        },
+        {
+          "bank": 126,
+          "PC": 35403,
+          "hex": "b9878acd4f01f030aa8e4f01e88e5001e88e5101e88e5201a20ba9009de073cad0faa206bdc7e09d4801ca10f7a21aeaeaeaeaeaeaee4601ad530760"
+        },
+        {
+          "bank": 126,
+          "PC": 35463,
+          "hex": "0004080c"
+        },
+        {
+          "bank": 127,
+          "PC": 60982,
+          "hex": "00010203000102030001020300010203"
+        },
+        {
+          "bank": 66,
+          "PC": 42563,
+          "hex": "a93c8d4f01a93d8d5001a93e8d5101a93f8d5201"
+        }
+      ]
+    },
+    "writer_contract": {
+      "passed": true,
+      "literal_absolute_slot11_store_census": [
+        [
+          66,
+          42580
+        ],
+        [
+          69,
+          44089
+        ],
+        [
+          69,
+          44462
+        ],
+        [
+          126,
+          43616
+        ]
+      ],
+      "external_pair_and_generic_setter_bindings": [
+        {
+          "bank": 69,
+          "PC": 44086,
+          "hex": "ad855d8d5201ad865d8deb73"
+        },
+        {
+          "bank": 69,
+          "PC": 44238,
+          "hex": "ad52018d855dadeb738d865d"
+        },
+        {
+          "bank": 69,
+          "PC": 44460,
+          "hex": "a98b8d5201a9818deb73"
+        },
+        {
+          "bank": 62,
+          "PC": 41589,
+          "hex": "9947018a2903098099e073a9018dee738d460160"
+        }
+      ],
+      "public_setter_Y_domain": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "public_setter_still_can_write_BG11": true,
+      "ZeldaII_panel_saves_and_restores_complete_low_mode_pair": true,
+      "generic_publisher_129_bytes_SHA256": "4a5ad4b1130672e247951848e7f291a3da176a38acd2efd2e1f495eb6fd98bd3",
+      "generic_publisher_untouched": true,
+      "generic_publisher_actual_CPU_with_JSR_RTS": 602,
+      "BG11_restore_CPU": 6,
+      "prior_Reload_store_CPU": 4,
+      "pending_lifetime": "Actual ScreenIdentity admits only mode1/task7/raw16/variant20or40; ScreenGate job1 tail-calls Resume instead of ordinary screen/body work. Native area pair precedes this admission. Main and NMI shadow-write census is bound in both genuine runs.",
+      "foreign_lifetime": "Menu rebuild sets BG8=60 then native area reset; coherent same-area preserves pair. ZeldaII low139/mode81 and generic Y11 setters remain live outside this typed pending lane.",
+      "excluded": "Arbitrary detached low/mode tuple, corrupt state, old savestate, foreign raw owner or callback."
+    }
+  }
+}

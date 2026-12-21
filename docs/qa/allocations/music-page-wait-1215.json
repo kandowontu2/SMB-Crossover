@@ -1,0 +1,83 @@
+{
+  "status": "ROOT_GRANTED_SOURCE_EXPERIMENT_ONLY",
+  "installable": false,
+  "Mesen": false,
+  "ROM_files": 0,
+  "authority": "Root reviewed current reader closure and four tail mutations under both actual bootstrap readers. Existing joint-music ownership; no additional ROM/RAM bank.",
+  "parent_SHA256": "a1464b5bae60663f3bf586fcfa0691d82fd3ecd8f875912a82cfcf556789e8f1",
+  "retirement_receipt": "docs/qa/music-wait-retirement-1215.json",
+  "retirement_SHA256": "1269d24c4f7563ab44ec7facc2f25da658dd33d85b321c2b70086c524a97107f",
+  "retirement_source_SHA256": "d9343f3d94f88ebfcb72c813205f40b87e459ebbb72ce432089c3604d29769ca",
+  "recorder_SHA256": "da69eab0871544a9a460f62674b9f241f8e36d163e4a4f226e3e6bdf7728f954",
+  "source_child": {
+    "physical_CHR": 755,
+    "offset_half_open": [
+      955,
+      1022
+    ],
+    "file_half_open": [
+      1822667,
+      1822734
+    ],
+    "maximum_bytes": 67,
+    "preimage": "ffcf87040800000000007be4e40000000000841b1b00000000000000000000000000000000000000000055b8ba0000000000affffd0000000000000000000000000000",
+    "reserved_unchanged": [
+      1022,
+      1024
+    ]
+  },
+  "runtime_children": [
+    {
+      "physical_WRAM": 4,
+      "CPU_half_open": [
+        55552,
+        55619
+      ],
+      "maximum_bytes": 67,
+      "role": "Temporary genuine-normal-NMI wait"
+    },
+    {
+      "physical_WRAM": 4,
+      "CPU_half_open": [
+        55619,
+        55641
+      ],
+      "maximum_bytes": 22,
+      "role": "Fresh generic gateway/table split"
+    }
+  ],
+  "existing_sources": {
+    "physical_PRG": 14,
+    "CPU_half_open": [
+      41708,
+      42368
+    ],
+    "physical_CHR": 493,
+    "offset_half_open": [
+      512,
+      1024
+    ]
+  },
+  "strict_runtime_bounds": {
+    "EXT": [
+      55852,
+      56318
+    ],
+    "AUX": [
+      55143,
+      55168
+    ]
+  },
+  "conditions": [
+    "Complete original version11 bootstrap first; retain all11 outputs and full53/59/0B/03 cookie.",
+    "Remount and verify complete worker/split before every use. Cookie alone does not authenticate temporary code.",
+    "Before every later DB00/D900 bootstrap entry, existing A62 must copy and independently verify all original1024 prefix bytes. No partial bootstrap.",
+    "Preserve live D9E1..<DA26 reader, DA26..<DA2C state, Sunny publicD780/core and ZeldaDC00..<DF68.",
+    "EXT<=466 and AUX<=25. Contiguous488-byte EXT is rejected; no neighboring ranges are granted.",
+    "Wait only under proved actual Start/Mode0/menu2/cache-invalid/empty-queue producer with coherent A14/C4/low5-or6 mappings. Prove deferred-name/CHR work cannot be generated, not only head0.",
+    "Preserve AXYP/SP/live stack, low5113, live ZP, FarCall SMC, PPU cursor/buffer/mapping, DisableScreenFlag and exact Mirror_PPUMASK. Bind actual post-wait A62 refusal.",
+    "Other page paths retain original blocking behavior: BGM test, in-game requests and nonempty or pending queues. No artificial controller reads/lag-counter writes.",
+    "Require exact preimage/inverse, output/notes/cookie, cold/warm/fault/retry and interrupt source checks before root native/timing qualification.",
+    "No installation/public candidate/Drive replacement. Further producer expansion needs separate checks; detached states and old savestates are excluded."
+  ]
+}

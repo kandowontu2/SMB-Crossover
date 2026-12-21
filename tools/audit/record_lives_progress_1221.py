@@ -1,0 +1,66 @@
+"""Preserve current bounded lives work without publishing a private ROM."""
+from pathlib import Path
+from hashlib import sha256
+import argparse,json
+
+ROOT=Path(__file__).resolve().parents[2]
+H=lambda b:sha256(b).hexdigest()
+PIN='a1464b5bae60663f3bf586fcfa0691d82fd3ecd8f875912a82cfcf556789e8f1'
+NAMES=('jay-bg11-fifo-1215','jay-kernel-space-1215','jay-mount-marker4-1215',
+    'jay-repaired-isr-1215','jay-repaired-faults-1215','jay-quota-native-1215',
+    'steve-quota-native-1215','steve-bg11-native-1215','steve-stage-installed-1215',
+    'jay-full-menu-1215','jay-menu-fast-alex-1215','jay-alex-menu-installed-1215',
+    'menu-header-pixels-1215','jay-stage-calls-1215')
+
+
+def run(out):
+    installed=Path.home()/'Downloads/SMB-Crossover-Latest-WIP-MMC5.nes'
+    assert H(installed.read_bytes())==PIN
+    docs=ROOT/'docs/qa';proofs={}
+    for name in NAMES:
+        generated=ROOT/'build'/name/'receipt.json';retained=docs/(name+'.json')
+        if not generated.exists()and not retained.exists():continue
+        data=(generated if generated.exists()else retained).read_bytes();q=json.loads(data)
+        if q.get('parent_SHA256')and name!='jay-kernel-space-1215':assert q['parent_SHA256']==PIN
+        retained.write_bytes(data)
+        proofs[name]=dict(path=retained.relative_to(ROOT).as_posix(),SHA256=H(data),
+            observed_passed=q.get('passed'),observed_candidate_SHA256=q.get('candidate_SHA256'),
+            observed_parent_SHA256=q.get('parent_SHA256'),
+            scope='Exact retained receipt; false or missing passed is not promoted to success.')
+    mount=json.loads((docs/'jay-mount-marker4-1215.json').read_bytes())['mount_marker4_qualification']
+    assert mount['complete']and mount['all_four_constructors']and mount['all_six_mount_fault_retries']
+    assert mount['source_SHA256']==H((ROOT/'tools/audit/qualify_jay_mount_marker4_1215.py').read_bytes())
+    repaired=json.loads((docs/'jay-repaired-faults-1215.json').read_bytes())
+    isr=json.loads((docs/'jay-repaired-isr-1215.json').read_bytes())
+    assert repaired['passed']and len(repaired['rows'])==16 and isr['passed']
+    assert repaired['candidate_SHA256']==isr['candidate_SHA256']==mount['candidate_SHA256']
+    result=dict(goal_complete=False,installable=False,private_research=True,ROM_files=0,
+        installed_and_Drive_unchanged_SHA256=PIN,source_SHA256=H(Path(__file__).read_bytes()),proofs=proofs,
+        marker4_source=dict(candidate_SHA256=mount['candidate_SHA256'],complete_constructors=4,
+            safe_mount_fault_retries=6,decoded_output_fault_retries=16,
+            ISR_reached_cuts=sum(r['reached_heads']for r in isr['rows']),
+            public_failure_ABI_passed=isr['public_failure_ABI']['passed'],
+            extended_failure_terminal=repaired.get('extended_failure_terminal',{}).get('passed',False),
+            full_interrupt_closure=False),
+        remaining=[
+            'Finish current menu vblank optimization; full505-input V3 control showed6 changes. V4 reduces lateness but still6 changes against1 installed control.',
+            'The393-frame stable loading tests bind b43bc200, not the later marker4/NMI descendants. Final exact-hash Mesen and Downloads qualification remains.',
+            'Initial music and actor-mount pauses remain27/26 missed input frames in private controls; generic music wait implementation is still source-space blocked.',
+            'Stage idle misses10/23 Jay and11/23 Steve also occur in installedA146; no zero-lag or completed goal claim.',
+            'Other roster constructors/exit spikes need continued work after shared paths qualify.'
+        ])
+    for name in('music-wait-retirement-1215','music-eager-boot-funding-1215','music-wait-gate-1215','music-wait-audio-1215','jay-typed-nmi-bridge-v4-1215'):
+        p=docs/(name+'.json');result['proofs'][name]=dict(path=p.relative_to(ROOT).as_posix(),SHA256=H(p.read_bytes()),scope='Component source proof; no final composition/native claim.')
+    out.mkdir(parents=True,exist_ok=True);data=(json.dumps(result,indent=2)+'\n').encode()
+    (out/'current.json').write_bytes(data)
+    (docs/'lives-progress-1221.json').write_bytes(data)
+    note=docs/'continuation-current.json';history=json.loads(note.read_bytes())
+    history['current_revision_1215']['current_lives_work_1221']=dict(path='docs/qa/lives-progress-1221.json',SHA256=H(data),
+        installed_unchanged=PIN,goal_complete=False,next='Finish menu vblank budget and exact-hash native qualification; implement funded genuine-NMI music waits, then remaining constructors and exits.')
+    note.write_text(json.dumps(history,indent=2)+'\n')
+    assert H(installed.read_bytes())==PIN
+    print('LIVES_PROGRESS_SAVED',PIN,len(proofs),flush=True)
+
+
+if __name__=='__main__':
+    p=argparse.ArgumentParser();p.add_argument('--output',required=True,type=Path);run(p.parse_args().output)

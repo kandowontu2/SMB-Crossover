@@ -14,8 +14,16 @@ That stable version still spends 835 frames loading, with 27 missed input frames
 
 The newer CHR restore fixes that distortion in the private 64-byte refill test: 589 loading frames, 503 unchanged text samples, no missed input frames during loading/display, and the exact final portrait. This saves 246 frames against the stable smaller-refill control. The revised Mode1-only NMI hook also passes all 16 Mini Mario menu timing cases with no flicker indicators. Neither change is installed yet; source-domain and lifecycle checks continue.
 
+Resetting the output budget at every real yield reduces the private loading control further to 393 frames for both characters, retaining stable text and correct portraits. The later marker4 repair prevents a failed partial mount from starting unverified code: four genuine constructors, six mount failures with clean retries, sixteen output-fault retries, and reached interrupt/public failure controls pass. These source results have their own exact hashes; they do not relabel earlier emulator runs as tests of the repaired ROM.
+
+Delivery is still blocked by a menu timing edge. Across 505 actual inputs the private hook shows six brief header changes when moving from the wrestlers to Alex. A smaller installed control also exposes one occurrence. The captured bad frame wraps the bottom instructions to the top; it is a pre-render vertical-scroll deadline problem. A faster NMI path is being qualified before final native testing.
+
+The proposed music wait safely runs the real normal NMI at bounded decoder boundaries and follows the existing silent menu audio path. Its admission and 128 source cut checks pass, but the verified mount still needs space reclaimed inside its existing code allocation. There is no installed music-wait implementation yet.
+
 A longer stage check exposed ongoing idle lag: both installed A146 and the private loader miss 10 input frames in the same 23 classified stage frames. Earlier four-update checks did not reveal this. The installed roster totals above retain their original measurement scope; they do not establish lag-free gameplay.
 
 The pre-card timing profile identifies two pauses: music setup costs 704,879 CPU cycles including interrupts, and the initial actor-loader mount costs 136,522. These are being handled separately from buffer scheduling. The combined source-machine constructor now also runs through the actual NMI refill path without a synthetic producer callback, preserving both complete decoded output passes.
 
 Next: shorten the stable loading path, address the music/mount pauses and remaining constructors, then repeat the affected roster and exit checks. The goal remains open. Downloads and the shared tester file are unchanged.
+
+Latest detailed handoff: [lives-progress-1221.json](lives-progress-1221.json). User requested stopping at 20% account usage remaining; the account meter is being monitored.

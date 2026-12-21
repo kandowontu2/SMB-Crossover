@@ -32,6 +32,17 @@
   `docs/qa/bgm-ui-grants-1214.json:menu_nmi_header_1215` for the complete
   scoped grant and remaining native requirements.
 
+- December20 joint-music page-wait source lease: physical CHR755
+  `$03BB..<$03FE` (67 bytes) may supply a freshly verified temporary worker
+  in RAM4 `$D900..<$D943`; RAM4 `$D943..<$D959` (22 bytes) may hold its
+  generic gateway/table split. Keep `$03FE..<$0400` reserved/literal,
+  EXT `$DA2C..<$DBFE`, AUX `$D767..<$D780`, and live Zelda score `$DC00`
+  upward unchanged. All later boot entries require the original complete
+  1 KiB prefix copy/readback first. This is source-only, with exact typed
+  Start admission and no installation grant. See
+  `docs/qa/allocations/music-page-wait-1215.json` for the bound preimage,
+  retirement evidence and remaining qualification conditions.
+
 ## Current gameplay priority
 
 - Use GPT-6.1 Sol (`gpt-6.1-sol`) with `xhigh` reasoning for helper agents,
