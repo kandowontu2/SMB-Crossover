@@ -26,12 +26,15 @@ NAMES=('jay-fifo-visible-1215','jay-fifo-native-1215','jay-fifo32-native-1215',
        'prince-control-immediate-1221','clear-current-installed-1221',
        'shared-clear-dummy-native-1221','shared-lives-clear-pair-1221',
        'cf-fallthrough-native-1221','lives-next-native-1221',
-       'prince-next-repeat-1221','prince-immediate-native-1221')
+       'prince-next-repeat-1221','prince-immediate-native-1221',
+       'lives-next-bgm-1221','lives-next-menu-1221')
 MIRRORS={'shared-chr-qualification-1221':'shared-chr-deadline-qualification-1221',
          'shared-chr-delivery-1221':'shared-chr-nightly-delivery-1221',
          'lives-incremental-match-qualification-1221':'lives-incremental-match-qualification-1221',
          'lives-incremental-match-delivery-1221':'lives-incremental-match-delivery-1221',
-         'jay-quota92-dma-1221':'jay-pending-dma-1221'}
+         'jay-quota92-dma-1221':'jay-pending-dma-1221',
+         'lives-next-qualification-1221':'lives-next-qualification-1221',
+         'lives-next-delivery-1221':'lives-next-delivery-1221'}
 
 
 def main():
