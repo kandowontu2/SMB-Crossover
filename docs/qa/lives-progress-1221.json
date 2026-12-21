@@ -10,7 +10,7 @@
   "public_tester_matches_installed": false,
   "public_upload_blocker": "Google Drive connector403 insufficientFilePermissions; browser access unavailable. User will update tester file later.",
   "latest_delivery": "docs/qa/lives-incremental-match-delivery-1221.json",
-  "source_SHA256": "48dbc7770c16f6a3a6f7114ce9cc53e31dd880c566488a03d087bdd7e6bbdd94",
+  "source_SHA256": "12a2312f6291870f8a318f3f4f25bc953a9c23da8584ab8a76ff993f1754233f",
   "proofs": {
     "jay-bg11-fifo-1215": {
       "path": "docs/qa/jay-bg11-fifo-1215.json",
@@ -215,5 +215,33 @@
     "Initial music and actor-mount pauses remain27/26 missed input frames in private controls; per-bank in-place music staging/prefetch data passes but its controller is not mounted.",
     "Stage idle misses10/23 Jay and11/23 Steve also occur in installedA146; no zero-lag or completed goal claim.",
     "Other roster constructors/exit spikes need continued work after shared paths qualify."
-  ]
+  ],
+  "latest_private_bundle": {
+    "candidate_SHA256": "3616aa3fd4bd9b929af2bc0230b79fe448f8d3d78be6d77187c992ccd7a92840",
+    "delivered": false,
+    "installable": false,
+    "native_controls": 12,
+    "native_receipt_SHA256": "906540670fa88bc8efc9ef49c702d68b8143b4516f3c0d944299ea38adbfb0cf",
+    "remaining": "Prince final source remount/failure-ISR seal, root final qualification and actual Downloads verification.",
+    "lives-next-bgm-1221": {
+      "passed": true,
+      "SHA256": "475587ed6a58e769878d1523c6ee1d71edf7c4cf4af445d8a203e219318cd1a1",
+      "samples": 576
+    },
+    "lives-next-menu-1221": {
+      "passed": true,
+      "SHA256": "9a939cc83597a0a29a9640455bb93d18944d50b3d9aabe42c1fe7369bfd1a3a2",
+      "samples": 505
+    }
+  },
+  "private_quota92_native": {
+    "path": "docs\\qa\\jay-quota92-current-native-1221.json",
+    "SHA256": "246b3041f8924e9744d02004c83a87e95874764804e1284f74769572988826e6",
+    "loading_frames": 377,
+    "extra_wait_frames": 262,
+    "loading_and_card_input_misses": 0,
+    "correct_ready_portraits_and_stable_text": true,
+    "delivered": false,
+    "scope": "Two fresh current47af starts; stage misses10/23 and11/23 unchanged. Generic early-photo observer superseded by real ready-state capture."
+  }
 }

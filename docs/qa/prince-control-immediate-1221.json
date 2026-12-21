@@ -1,0 +1,345 @@
+{
+  "passed": true,
+  "source_only": true,
+  "installable": false,
+  "ROM_files": 0,
+  "Mesen": false,
+  "parent_SHA256": "47afa4e6af067d9d1f8e15d1901039fd3c2ae21a5fe0639523f21d4f9d56928c",
+  "source_SHA256": "85a368e5849a842cef7433bdd682d68b2bc78d048f4972fd5ad4b6f7e03fab82",
+  "candidate_SHA256": "71f1823a13f04f07aa586264bbf9b69f3d137bd6cbc116fa0f6d255a3bf374a6",
+  "layout": {
+    "main_used": 168,
+    "main_owner": 169,
+    "helper_used": 80,
+    "helper_owner": 80,
+    "labels": {
+      "ShortMatch": 49770,
+      "LongMatch": 49770,
+      "Setup": 49798,
+      "Copy": 49818,
+      "Back": 49818,
+      "Next": 49832,
+      "GetByte": 49321,
+      "PutByte": 49352,
+      "Remaining": 49388,
+      "BitsLeft": 49382,
+      "Flags": 49383,
+      "Value": 49384,
+      "OffsetLow": 49385,
+      "OffsetHigh": 49386,
+      "MatchLeft": 49387,
+      "Dict": 49390,
+      "Token": 49184,
+      "Entry": 49152,
+      "Dictionary": 49169,
+      "EndLow": 49184,
+      "EndHigh": 49190,
+      "Control": 49194,
+      "HaveControl": 49209,
+      "BackToToken": 49228,
+      "Odd": 49230,
+      "Cached": 49260,
+      "Lookup": 49266,
+      "Done": 49274,
+      "Match": 49282,
+      "Extended": 49285,
+      "RawRun": 49297,
+      "Long": 49310,
+      "Return": 49363,
+      "FailedAdapter": 49364,
+      "SharedOffsets": 49770,
+      "StoreHigh": 49795,
+      "InlinePut": 49821,
+      "InlineCompare": 49823,
+      "MatchFailed": 49843,
+      "SaveMatchX": 49814,
+      "RestoreMatchX": 49838,
+      "NormalFailed": 49364,
+      "TokenCount": 49194
+    },
+    "final_original254_literal": true,
+    "compressed_streams_literal": true,
+    "no_new_allocation": true
+  },
+  "whole": {
+    "parent": {
+      "passed": true,
+      "ROM": "47afa4e6af067d9d1f8e15d1901039fd3c2ae21a5fe0639523f21d4f9d56928c",
+      "completed": [
+        {
+          "stream": 0,
+          "bank": 3,
+          "packed": 6417,
+          "decoded": 8159,
+          "wrapped_input": true
+        },
+        {
+          "stream": 3,
+          "bank": 1,
+          "packed": 2629,
+          "decoded": 4054,
+          "wrapped_input": false
+        },
+        {
+          "stream": 1,
+          "bank": 3,
+          "packed": 5620,
+          "decoded": 6112,
+          "wrapped_input": true
+        },
+        {
+          "stream": 2,
+          "bank": 3,
+          "packed": 1268,
+          "decoded": 1607,
+          "wrapped_input": false
+        }
+      ],
+      "imports": 8,
+      "saves": 6,
+      "steps": 1237363,
+      "no_unread_input_overwritten": true,
+      "total_source_CPU_cycles": 4539226,
+      "decoder_returns": [
+        {
+          "stream": 0,
+          "AXYP_SP": [
+            0,
+            0,
+            0,
+            55,
+            203
+          ],
+          "private_E6_E7_E8": [
+            0,
+            0,
+            0
+          ],
+          "private_tail_SHA256": "9502e2dbcd539971bb1e572762269d37348ff0693a15b331d2d780df29a7a37c"
+        },
+        {
+          "stream": 3,
+          "AXYP_SP": [
+            0,
+            0,
+            0,
+            55,
+            200
+          ],
+          "private_E6_E7_E8": [
+            0,
+            0,
+            14
+          ],
+          "private_tail_SHA256": "94dd41a6c5b9ff7e733b129648fcb62a8e548f5232d446ad94cfacadcb723c07"
+        },
+        {
+          "stream": 1,
+          "AXYP_SP": [
+            0,
+            0,
+            0,
+            55,
+            203
+          ],
+          "private_E6_E7_E8": [
+            0,
+            0,
+            16
+          ],
+          "private_tail_SHA256": "4f2b20ae98e06136e6106dac71ce1ca832b47093355d68c1073a00ae343261a1"
+        },
+        {
+          "stream": 2,
+          "AXYP_SP": [
+            0,
+            0,
+            0,
+            55,
+            203
+          ],
+          "private_E6_E7_E8": [
+            0,
+            1,
+            1
+          ],
+          "private_tail_SHA256": "4b68b6314145c67d9f451557765598120ec0ad6ba0ccc825618d4904157be8a8"
+        }
+      ],
+      "post_decoder_private_first_writes": {
+        "230": {
+          "value": 179,
+          "point": [
+            3,
+            49066
+          ],
+          "step": 858673
+        },
+        "231": {
+          "value": 32,
+          "point": [
+            3,
+            49066
+          ],
+          "step": 858677
+        },
+        "232": {
+          "value": 18,
+          "point": [
+            3,
+            49066
+          ],
+          "step": 858681
+        }
+      },
+      "private_reads_before_first_write": [],
+      "final_private_E6_E7_E8": [
+        179,
+        32,
+        18
+      ],
+      "eight_physical_WRAM_banks": 8
+    },
+    "child": {
+      "passed": true,
+      "ROM": "71f1823a13f04f07aa586264bbf9b69f3d137bd6cbc116fa0f6d255a3bf374a6",
+      "completed": [
+        {
+          "stream": 0,
+          "bank": 3,
+          "packed": 6417,
+          "decoded": 8159,
+          "wrapped_input": true
+        },
+        {
+          "stream": 3,
+          "bank": 1,
+          "packed": 2629,
+          "decoded": 4054,
+          "wrapped_input": false
+        },
+        {
+          "stream": 1,
+          "bank": 3,
+          "packed": 5620,
+          "decoded": 6112,
+          "wrapped_input": true
+        },
+        {
+          "stream": 2,
+          "bank": 3,
+          "packed": 1268,
+          "decoded": 1607,
+          "wrapped_input": false
+        }
+      ],
+      "imports": 8,
+      "saves": 6,
+      "steps": 1237363,
+      "no_unread_input_overwritten": true,
+      "total_source_CPU_cycles": 4526914,
+      "decoder_returns": [
+        {
+          "stream": 0,
+          "AXYP_SP": [
+            0,
+            0,
+            0,
+            55,
+            203
+          ],
+          "private_E6_E7_E8": [
+            0,
+            0,
+            0
+          ],
+          "private_tail_SHA256": "9502e2dbcd539971bb1e572762269d37348ff0693a15b331d2d780df29a7a37c"
+        },
+        {
+          "stream": 3,
+          "AXYP_SP": [
+            0,
+            0,
+            0,
+            55,
+            200
+          ],
+          "private_E6_E7_E8": [
+            0,
+            0,
+            14
+          ],
+          "private_tail_SHA256": "94dd41a6c5b9ff7e733b129648fcb62a8e548f5232d446ad94cfacadcb723c07"
+        },
+        {
+          "stream": 1,
+          "AXYP_SP": [
+            0,
+            0,
+            0,
+            55,
+            203
+          ],
+          "private_E6_E7_E8": [
+            0,
+            0,
+            16
+          ],
+          "private_tail_SHA256": "4f2b20ae98e06136e6106dac71ce1ca832b47093355d68c1073a00ae343261a1"
+        },
+        {
+          "stream": 2,
+          "AXYP_SP": [
+            0,
+            0,
+            0,
+            55,
+            203
+          ],
+          "private_E6_E7_E8": [
+            0,
+            1,
+            1
+          ],
+          "private_tail_SHA256": "4b68b6314145c67d9f451557765598120ec0ad6ba0ccc825618d4904157be8a8"
+        }
+      ],
+      "post_decoder_private_first_writes": {
+        "230": {
+          "value": 179,
+          "point": [
+            3,
+            49066
+          ],
+          "step": 858673
+        },
+        "231": {
+          "value": 32,
+          "point": [
+            3,
+            49066
+          ],
+          "step": 858677
+        },
+        "232": {
+          "value": 18,
+          "point": [
+            3,
+            49066
+          ],
+          "step": 858681
+        }
+      },
+      "private_reads_before_first_write": [],
+      "final_private_E6_E7_E8": [
+        179,
+        32,
+        18
+      ],
+      "eight_physical_WRAM_banks": 8
+    },
+    "cycles_saved": 12312,
+    "full_public_final_state_and_ordered_IO_equal": true
+  },
+  "remaining": "Temporary instruction-operand lifetime, fault/retry and reached interrupt proof; root native timing. No installation qualification."
+}

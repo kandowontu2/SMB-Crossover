@@ -12,7 +12,9 @@ The latest delivered decoder improvements reduce Prince's confirmation-to-card t
 
 The shared CHR publisher improvement from the preceding nightly is retained. It saves 20–80 cycles per call and passed 505 actual character-selection inputs, 576 BGM inputs and seven lives controls.
 
-Jay and Steve's cooperative loading experiment remains private. It produces stable text, hides unfinished portraits, shows the correct final portraits and reads input during loading. However, the qualified 393-step version makes Jay reach gameplay about 283 frames later than the installed control. It must become faster before delivery. A 377-step source revision passes constructor, failure/retry and interrupt checks; its exact current-nightly emulator comparison is next.
+Jay and Steve's cooperative loading experiment remains private. The newer version passes two actual current-nightly comparisons: 377 loading frames, stable text, correct ready portraits and no missed input during loading/card display. It still makes both characters reach gameplay 262 frames later than the installed control. That added wait is unacceptable for delivery. The generic early-photo observer initially captured the intentionally hidden unfinished portrait; the ready-state observer confirms the correct final pictures.
+
+A further private bundle passes twelve fresh character-entry controls, three Prince starts at 134 frames, 505 character-selection inputs and 576 BGM navigation inputs with no flicker indicators. All four Contra Force characters reach their cards in 160 rather than 161 frames. The shared clear saves 453 CPU cycles and passes all 173 real indexed-store dummy reads in three native controls. Prince's remaining source gates and the final Downloads verification must finish before this bundle replaces the nightly.
 
 The remaining work is concrete:
 

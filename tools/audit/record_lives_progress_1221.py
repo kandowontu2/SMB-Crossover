@@ -64,6 +64,29 @@ def run(out):
             'Stage idle misses10/23 Jay and11/23 Steve also occur in installedA146; no zero-lag or completed goal claim.',
             'Other roster constructors/exit spikes need continued work after shared paths qualify.'
         ])
+    private_path=docs/'lives-next-native-1221.json'
+    if private_path.exists():
+        private_blob=private_path.read_bytes();private=json.loads(private_blob)
+        assert private['passed']and len(private['controls'])==12
+        bundle=dict(candidate_SHA256=private['candidate_SHA256'],delivered=False,installable=False,
+            native_controls=12,native_receipt_SHA256=H(private_blob),
+            remaining='Prince final source remount/failure-ISR seal, root final qualification and actual Downloads verification.')
+        for name in('lives-next-bgm-1221','lives-next-menu-1221'):
+            generated=ROOT/'build'/name/'receipt.json';retained=docs/(name+'.json')
+            if generated.exists():retained.write_bytes(generated.read_bytes())
+            if retained.exists():
+                data=retained.read_bytes();q=json.loads(data)
+                assert q['passed']and q['candidate_SHA256']==private['candidate_SHA256']
+                bundle[name]=dict(passed=True,SHA256=H(data),samples=q.get('samples',q.get('expected_samples')))
+        result['latest_private_bundle']=bundle
+    quota_path=docs/'jay-quota92-current-native-1221.json'
+    if quota_path.exists():
+        data=quota_path.read_bytes();quota=json.loads(data)
+        assert quota['passed']
+        result['private_quota92_native']=dict(path=str(quota_path.relative_to(ROOT)),SHA256=H(data),
+            loading_frames=377,extra_wait_frames=262,loading_and_card_input_misses=0,
+            correct_ready_portraits_and_stable_text=True,delivered=False,
+            scope='Two fresh current47af starts; stage misses10/23 and11/23 unchanged. Generic early-photo observer superseded by real ready-state capture.')
     for name in('music-wait-retirement-1215','music-eager-boot-funding-1215','music-wait-gate-1215','music-wait-audio-1215','jay-typed-nmi-bridge-v4-1215'):
         p=docs/(name+'.json');result['proofs'][name]=dict(path=p.relative_to(ROOT).as_posix(),SHA256=H(p.read_bytes()),scope='Component source proof; no final composition/native claim.')
     out.mkdir(parents=True,exist_ok=True);data=(json.dumps(result,indent=2)+'\n').encode()
