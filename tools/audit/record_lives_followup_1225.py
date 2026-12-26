@@ -7,6 +7,24 @@ ROOT=Path(__file__).resolve().parents[2]
 H=lambda b:sha256(b).hexdigest()
 PIN='aec2b8664a5d7de259098605aeb0a421e35042ed9cc1b4e3bfea6fdb952de1b8'
 ROWS=(
+    ('build/split-isr-1215/receipt.json','AEC2_lives_audio_phase_gates_1225',
+     'lives-audio-phase-gates-1225.json','tools/audit/audit_lives_audio_phase_gates_1225.py',
+     'Current source causal trace: old Task11 BEQ sees actual Zclear and falls into Task12, collapsing the intended intervening Main. No schedule executed or playback timing qualified; a correctly continued producer remains a source opportunity.'),
+    ('build/menu-nmi-copy-publish-1215/receipt.json','Music_C108_periodic_public_final_1225_start10',
+     'music-c108-public-start10-1225.json','tools/audit/observe_music_c108_cadence_1225.py',
+     'Corrected serial Jay Load return:19 modeled NMIs,9515 exact reads and strict public/native/output/map/input/clock equality. Following Main and native/hardware gates remain open.'),
+    ('build/menu-nmi-copy-publish-1215/receipt.json','Music_C108_periodic_public_final_1225_start11',
+     'music-c108-public-start11-1225.json','tools/audit/observe_music_c108_cadence_1225.py',
+     'Corrected serial Steve Load return:18 modeled NMIs,8720 exact reads and strict public/native/output/map/input/clock equality. Following Main and native/hardware gates remain open.'),
+    ('build/music-page-wait-1215/receipt.json','Music_C108_foreign_callers_1225',
+     'music-c108-foreign-callers-1225.json','tools/audit/qualify_music_c108_foreign_contexts_1225.py',
+     'Four genuine serial BGM Main continuations pass for scores10/11 cold/warm against both controls. No Mode1 Game call appeared; two explicit gameplay availability gaps remain, with no manufactured state.'),
+    ('build/music-page-wait-1215/receipt.json','Music_C108_paired_speed_layout_1225',
+     'music-c108-paired-layout-1225.json','tools/audit/study_music_c108_pair_speed_layout_1225.py',
+     'Separate unexecuted layout: paired copy, LOAD250/EXT464/helper119. Exact26-bank immutable output-low proof and scoped A14-reader/entry contracts; fresh runtime/reader/native gates remain open.'),
+    ('build/split-isr-1215/receipt.json','AEC2_lives_exit_source_calls_1225',
+     'lives-exit-source-costs-1225.json','tools/audit/profile_lives_exit_calls_1225.py',
+     'Exact AEC2 six-actor source instruction-cycle profiles. Shared late audio setup/first tick and separate sustained FF/Hogan drawing costs; no native-phase measurement, ROM change or claimed saving.'),
     ('build/music-page-wait-1215/receipt.json','Music_continuous_pulse_layout_1225',
      'music-continuous-pulse-layout-1225.json','tools/audit/study_music_continuous_pulse_layout_1225.py',
      'Dormant pulse, finite gate logic and token rearm bounds only. Direct FarCall/loan layouts are too large; C108 is a separate funded alternative. No executed admitted interrupts.'),
@@ -63,9 +81,21 @@ def run(out):
         proofs['Music_C108_first_start10_diagnostic_1225']=dict(path=diagnostic.relative_to(ROOT).as_posix(),
             SHA256=H(diagnostic.read_bytes()),observer_source_SHA256=d['source_SHA256'],
             scope='Frozen first diagnostic:19 modeled periodic NMIs,9515 exact reads. Final mapped-reader snapshot has a known metadata defect; native timing and full public-final qualification are not claimed. Observer source retained in Git history.')
+    native=ROOT/'build/music-c108-native-1225/receipt.json'
+    if native.exists():
+        n=json.loads(native.read_bytes())
+        if n.get('diagnostic_completed'):
+            assert n['candidate_SHA256']=='bc1c87a07acca526c37ffd1527a5681fa936700c3a7c4584ceb5d07d192546f9'
+            assert n['source_SHA256']==H((ROOT/'tools/audit/probe_music_c108_native_1225.py').read_bytes())
+            assert len(n['rows'])==4
+            data=(json.dumps(n,indent=2)+'\n').encode();target=ROOT/'docs/qa/music-c108-native-diagnostic-1225.json'
+            if target.exists():assert target.read_bytes()==data
+            else:target.write_bytes(data)
+            proofs['Music_C108_native_diagnostic_1225']=dict(path=target.relative_to(ROOT).as_posix(),SHA256=H(data),
+                scope='Four real Mesen runs: exact menu/lives images; music-window input-free full frames17to0Jay/17to1Steve. Cold duration18to20frames. Private diagnostic only, residual/broader gates pending; no installed change.')
     result=dict(goal_complete=False,installed_unchanged=True,installed_SHA256=PIN,
         source_SHA256=H(Path(__file__).read_bytes()),proofs=proofs,
-        current_direction='C108 alternative fits existing206-byte child. Reader exclusion and32 nonadmitted comparisons pass. First serial score10 diagnostic completed19 modeled NMIs with9515 exact source reads; correct final snapshot metadata and qualify both actors/public continuation before native timing.',
+        current_direction='Both corrected source Load-return comparisons pass. First private Mesen diagnostic reduces17 input-free music frames to0Jay/1Steve with exact images, but adds2 elapsedframes. Faster3172 child is in source qualification; following Main, residual/fault/hardware/broad native gates remain open. Old Task11 lead branch defect identified; corrected schedule not executed.',
         pending=['Admitted periodic-NMI real Start, caller/stack/map/SMC/PPU source-read preservation, actual clocks/input and native pixel/audio/time qualification.',
                  'Public-loader code funding and full current Rogue-page indirect/alternate/DMC closure before any proposed lease.',
                  'Jay/Steve loader wall time, remaining character constructors and lives-screen exits.'],
@@ -80,7 +110,7 @@ def run(out):
     assert history['CURRENT_NIGHTLY']['sha256']==PIN
     history['current_revision_1225']=dict(path='docs/qa/lives-followup-1225.json',SHA256=H(data),
         installed_unchanged=PIN,goal_complete=False,
-        current='C108 alternative fits existing206-byte Jay/Steve lease with124 helper bytes. Reader closure and32 nonadmitted comparisons pass. First serialJay diagnostic completed19 modeled NMIs and9515 exact source reads, no live-state/partial-score corruption. Final mapped-reader snapshot metadata needs correction; full final/both-actor/native/production qualification remains pending. No new nightly delivery.')
+        current='Scalarbc privateMesen fourruns: exactimages, music input-freeframes17to0Jay/17to1Steve; elapsed18to20frames, notproduction. Corrected source Load-return/state/read comparisons bothpass; followingMain checks underway. Faster3172 paired layout/public32/reader passes peragent, periodic qualification underway. OldTask11 BEQ falls intoTask12 on actualZclear, losing desired extraNMI slot; correctedschedule notexecuted. InstalledAEC2 unchanged.')
     note.write_text(json.dumps(history,indent=2)+'\n')
     assert installed.read_bytes()==before
     print('LIVES_FOLLOWUP_SAVED',len(proofs),PIN,flush=True)

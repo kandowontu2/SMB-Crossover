@@ -15,16 +15,33 @@ allocation, using 124 bytes. Its current reader audit and all 32 blocking-loader
 comparisons pass. These checks establish that the other loader paths retain
 their public behavior; they do not establish that interrupts are safe yet.
 
-Jay's first serial Start diagnostic completed 19 modeled normal interrupts.
-All 9,515 compressed-source reads matched the blocking control, with no live
-decoder corruption or reads from partly loaded score banks. The actual input
-ports were read, and the screen mask stayed off during source reads.
+Corrected serial Start comparisons now pass for both actors. Jay completed 19
+modeled normal interrupts with 9,515 exact source reads; Steve completed 18 with
+8,720. Public Load-return state, outputs, mappings and input/clocks match the
+blocking controls. The actual input ports were read, partly loaded score banks
+were untouched by NMI, and source reads occurred with rendering off. The earlier
+diagnostic and its snapshot limitation remain separately recorded.
 
-This remains a preliminary result. The observer's final reader-metadata snapshot
-used the restored ROM mapping and needs correction before a public-final claim.
-Steve, complete caller continuations and emulator timing, display and audio
+Complete following-Main continuations and emulator timing, display and audio
 checks must follow before this can replace the nightly. Instruction-boundary
-timing and fixed DMA cost do not establish hardware timing.
+timing and fixed DMA cost do not establish hardware timing. A separate faster
+paired-copy layout fits the same allocations and awaits execution checks.
+
+Four private Mesen runs confirm that music loading's input-free full frames fall
+from 17 to zero for Jay and from 17 to one for Steve. Both menu and lives images
+match AEC2 exactly, and no source reads occur while rendering is enabled. This
+prototype adds two elapsed frames to loading, so it remains private while the
+faster version and remaining frame gap are investigated.
+
+Fresh source profiles also identify shared audio initialization and first-tick
+costs at the lives-to-stage boundary. FF Fighter and Hulk Hogan have separate
+sustained drawing costs. These are measured source instruction costs, not new
+native lag measurements or optimization savings.
+
+The earlier Task11 music-lead experiment has a faulty return-flag assumption.
+Its branch falls through into Task12 on the actual returns, removing the Main
+that was supposed to provide another NMI slot. A corrected schedule is being
+designed; no changed audio timing is qualified yet.
 
 Other experiments remain separate:
 

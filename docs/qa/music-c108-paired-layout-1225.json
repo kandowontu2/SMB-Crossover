@@ -1,0 +1,533 @@
+{
+  "source_only": true,
+  "layout_only": true,
+  "source_qualified": false,
+  "native_qualified": false,
+  "installed": false,
+  "Mesen": false,
+  "ROM_files": 0,
+  "parent_SHA256": "aec2b8664a5d7de259098605aeb0a421e35042ed9cc1b4e3bfea6fdb952de1b8",
+  "separate_scalar_candidate_SHA256": "bc1c87a07acca526c37ffd1527a5681fa936700c3a7c4584ceb5d07d192546f9",
+  "candidate_SHA256": "3172d1925fa36f9b1dc5e19d8251914f01daafbc7a4ddd1c015a7c42dc6836b7",
+  "source_SHA256": "cdbbad30c0dd133c507d14a669d5c0f07228e6651b558c21b9756575f95a972f",
+  "frozen_scalar_source_SHA256": "d3b530b1116537021070c004dd3fca3add2942f2bf5bfcd7e0f4ccc8cfa2bd42",
+  "sizes": {
+    "BROWSER": 95,
+    "GAME": 153,
+    "LOAD": 250,
+    "ARTHUR": 23,
+    "SUNNY": 80,
+    "ORIGINAL": 22,
+    "GB": 33,
+    "EXT": 464,
+    "AUX": 24,
+    "SPLIT": 19,
+    "HELPER": 119
+  },
+  "EXT_unused": 2,
+  "helper_unused": 87,
+  "source_used": 510,
+  "exact_preimage_and_local_inverse": true,
+  "C108_core_and_raw_page_literal": true,
+  "A62_and_D800_literal": true,
+  "static_contracts": {
+    "passed": true,
+    "Route_JSR_PC": 42024,
+    "Awindow_refs": [
+      {
+        "pc": 55879,
+        "op": "JSR",
+        "mode": "abs",
+        "operand": 44850,
+        "segment": "EXT"
+      },
+      {
+        "pc": 55907,
+        "op": "JSR",
+        "mode": "abs",
+        "operand": 44895,
+        "segment": "EXT"
+      },
+      {
+        "pc": 55920,
+        "op": "LDA",
+        "mode": "abx",
+        "operand": 42110,
+        "segment": "EXT"
+      }
+    ],
+    "native_reader_SHA256": "01c1a06f840613e610456d03bdfa7bd6b4603c99cda67457b0a5d83d098ee877",
+    "native_reader_instructions": [
+      {
+        "pc": 55777,
+        "op": "LDA",
+        "mode": "abs",
+        "operand": 55846
+      },
+      {
+        "pc": 55780,
+        "op": "ORA",
+        "mode": "abs",
+        "operand": 55847
+      },
+      {
+        "pc": 55783,
+        "op": "BNE",
+        "mode": "rel",
+        "operand": 44
+      },
+      {
+        "pc": 55785,
+        "op": "LDA",
+        "mode": "abs",
+        "operand": 55851
+      },
+      {
+        "pc": 55788,
+        "op": "STA",
+        "mode": "abs",
+        "operand": 20784
+      },
+      {
+        "pc": 55791,
+        "op": "LDA",
+        "mode": "abs",
+        "operand": 55850
+      },
+      {
+        "pc": 55794,
+        "op": "STA",
+        "mode": "abs",
+        "operand": 20775
+      },
+      {
+        "pc": 55797,
+        "op": "STA",
+        "mode": "abs",
+        "operand": 20779
+      },
+      {
+        "pc": 55800,
+        "op": "INC",
+        "mode": "abs",
+        "operand": 55850
+      },
+      {
+        "pc": 55803,
+        "op": "BNE",
+        "mode": "rel",
+        "operand": 3
+      },
+      {
+        "pc": 55805,
+        "op": "INC",
+        "mode": "abs",
+        "operand": 55851
+      },
+      {
+        "pc": 55808,
+        "op": "BIT",
+        "mode": "abs",
+        "operand": 8194
+      },
+      {
+        "pc": 55811,
+        "op": "LDA",
+        "mode": "imm",
+        "operand": 28
+      },
+      {
+        "pc": 55813,
+        "op": "STA",
+        "mode": "abs",
+        "operand": 8198
+      },
+      {
+        "pc": 55816,
+        "op": "LDA",
+        "mode": "imm",
+        "operand": 0
+      },
+      {
+        "pc": 55818,
+        "op": "STA",
+        "mode": "abs",
+        "operand": 8198
+      },
+      {
+        "pc": 55821,
+        "op": "LDA",
+        "mode": "abs",
+        "operand": 8199
+      },
+      {
+        "pc": 55824,
+        "op": "LDA",
+        "mode": "imm",
+        "operand": 4
+      },
+      {
+        "pc": 55826,
+        "op": "STA",
+        "mode": "abs",
+        "operand": 55847
+      },
+      {
+        "pc": 55829,
+        "op": "LDA",
+        "mode": "abs",
+        "operand": 8199
+      },
+      {
+        "pc": 55832,
+        "op": "PHA",
+        "mode": "imp",
+        "operand": null
+      },
+      {
+        "pc": 55833,
+        "op": "LDA",
+        "mode": "abs",
+        "operand": 55846
+      },
+      {
+        "pc": 55836,
+        "op": "BNE",
+        "mode": "rel",
+        "operand": 3
+      },
+      {
+        "pc": 55838,
+        "op": "DEC",
+        "mode": "abs",
+        "operand": 55847
+      },
+      {
+        "pc": 55841,
+        "op": "DEC",
+        "mode": "abs",
+        "operand": 55846
+      },
+      {
+        "pc": 55844,
+        "op": "PLA",
+        "mode": "imp",
+        "operand": null
+      },
+      {
+        "pc": 55845,
+        "op": "RTS",
+        "mode": "imp",
+        "operand": null
+      }
+    ],
+    "X_FF": "Sole compiled RouteJSR is after LDX7/SaveZ DEX/BPL exitsFF; TYA and every instruction through More source setup leaveX unchanged until INX. INX FF->0 matches oldLDX0 flags and value. Full external/indirect caller closure remains the scoped parent contract.",
+    "later_decodes": "No A14 read between banks: only C4 instructions/state/SPLIT tables and D9E1 reader; the reader neither accessesA000..BFFF nor writesZP04. Each valid prior output exits04=0; nextOldDecode only replaces05=A0.",
+    "Loaded": "Every code/data A14 reference inEXT is the final Tags read after Loaded LDA8E/STA0145/STA5115. Helpercalls explicitly mapA108. AfterMusicExit noX use until targetTAX and noA use beforeLDA8E.",
+    "helper_exit": "CurrentBankEC/physicalA108 remain coherent through helperRTS. Loaded restores fromC4; all transient interrupt behavior still requires new tests."
+  },
+  "zero_output_low_proof": {
+    "passed": true,
+    "banks": 26,
+    "rows": [
+      {
+        "tag": 1,
+        "bank": 5,
+        "tokens": 871,
+        "output_bytes": 8192,
+        "final_low": 0,
+        "final_high": 192,
+        "zero_count256_tokens": 0,
+        "output_SHA256": "f690b98acaf1cf0431cc3cf5a1fb302c6967245281a571eaf16f6687a908344b"
+      },
+      {
+        "tag": 1,
+        "bank": 6,
+        "tokens": 821,
+        "output_bytes": 8192,
+        "final_low": 0,
+        "final_high": 192,
+        "zero_count256_tokens": 0,
+        "output_SHA256": "2c46e02b53931b0254bd0af205136039ec74d9e6bd67f84c79a60e97f2c7878d"
+      },
+      {
+        "tag": 2,
+        "bank": 5,
+        "tokens": 562,
+        "output_bytes": 8192,
+        "final_low": 0,
+        "final_high": 192,
+        "zero_count256_tokens": 0,
+        "output_SHA256": "0f485145c830447030daa80658935d7240cca315378fa2e4d6c082bad9eeefed"
+      },
+      {
+        "tag": 3,
+        "bank": 5,
+        "tokens": 812,
+        "output_bytes": 8192,
+        "final_low": 0,
+        "final_high": 192,
+        "zero_count256_tokens": 0,
+        "output_SHA256": "25fbabe2eca2b421017930727d1daf3b9b83279cf9989a2ceca0bff82a077a69"
+      },
+      {
+        "tag": 3,
+        "bank": 6,
+        "tokens": 806,
+        "output_bytes": 8192,
+        "final_low": 0,
+        "final_high": 192,
+        "zero_count256_tokens": 0,
+        "output_SHA256": "21f26dcb90ddb90cf79625e973656145675ffe0032394e9b9c18db06d91d00b6"
+      },
+      {
+        "tag": 4,
+        "bank": 5,
+        "tokens": 812,
+        "output_bytes": 8192,
+        "final_low": 0,
+        "final_high": 192,
+        "zero_count256_tokens": 0,
+        "output_SHA256": "25fbabe2eca2b421017930727d1daf3b9b83279cf9989a2ceca0bff82a077a69"
+      },
+      {
+        "tag": 4,
+        "bank": 6,
+        "tokens": 644,
+        "output_bytes": 8192,
+        "final_low": 0,
+        "final_high": 192,
+        "zero_count256_tokens": 0,
+        "output_SHA256": "3d166e0a5d16b193110578587d09bdf6c3d3ec56f5f45689c7e832341390e796"
+      },
+      {
+        "tag": 5,
+        "bank": 5,
+        "tokens": 812,
+        "output_bytes": 8192,
+        "final_low": 0,
+        "final_high": 192,
+        "zero_count256_tokens": 0,
+        "output_SHA256": "25fbabe2eca2b421017930727d1daf3b9b83279cf9989a2ceca0bff82a077a69"
+      },
+      {
+        "tag": 5,
+        "bank": 6,
+        "tokens": 759,
+        "output_bytes": 8192,
+        "final_low": 0,
+        "final_high": 192,
+        "zero_count256_tokens": 0,
+        "output_SHA256": "5267a3692f7ab68d5910de98a72d618dd2ac047082a309ea3af61e03d03401fe"
+      },
+      {
+        "tag": 6,
+        "bank": 5,
+        "tokens": 754,
+        "output_bytes": 8192,
+        "final_low": 0,
+        "final_high": 192,
+        "zero_count256_tokens": 0,
+        "output_SHA256": "d7abef1ff71445a04226ced740c34c00fcf9578052a9bbf9665da3239be378ff"
+      },
+      {
+        "tag": 6,
+        "bank": 6,
+        "tokens": 795,
+        "output_bytes": 8192,
+        "final_low": 0,
+        "final_high": 192,
+        "zero_count256_tokens": 0,
+        "output_SHA256": "7accf3382cb000cc520a215cb384c82e8251f7878f606094da178438f9322687"
+      },
+      {
+        "tag": 7,
+        "bank": 5,
+        "tokens": 521,
+        "output_bytes": 8192,
+        "final_low": 0,
+        "final_high": 192,
+        "zero_count256_tokens": 0,
+        "output_SHA256": "4f735ba22ad31b867865400dfea65af1068b75b31c01b08b85502eee7d3cffe1"
+      },
+      {
+        "tag": 8,
+        "bank": 5,
+        "tokens": 916,
+        "output_bytes": 8192,
+        "final_low": 0,
+        "final_high": 192,
+        "zero_count256_tokens": 0,
+        "output_SHA256": "a99c5a33a193e8b7c7dc5be3c76f62104f44a26513894a6e073efb35289221df"
+      },
+      {
+        "tag": 8,
+        "bank": 6,
+        "tokens": 614,
+        "output_bytes": 8192,
+        "final_low": 0,
+        "final_high": 192,
+        "zero_count256_tokens": 0,
+        "output_SHA256": "529c93c2ae809518d6cdfac88d0ccbb522bae0bdc27d566f3327208fdb9a1085"
+      },
+      {
+        "tag": 9,
+        "bank": 5,
+        "tokens": 752,
+        "output_bytes": 8192,
+        "final_low": 0,
+        "final_high": 192,
+        "zero_count256_tokens": 0,
+        "output_SHA256": "b77c0d7502075c13d356fca9eaf5b309a8815b4b71984ea629f7900583971ac1"
+      },
+      {
+        "tag": 10,
+        "bank": 5,
+        "tokens": 986,
+        "output_bytes": 8192,
+        "final_low": 0,
+        "final_high": 192,
+        "zero_count256_tokens": 0,
+        "output_SHA256": "8e03bbbc1679dc2fa3007f6c8ced7e28ce751b9e15bf1d68c40b0728751787c1"
+      },
+      {
+        "tag": 10,
+        "bank": 6,
+        "tokens": 819,
+        "output_bytes": 8192,
+        "final_low": 0,
+        "final_high": 192,
+        "zero_count256_tokens": 0,
+        "output_SHA256": "1b60163d2b4876a45272fa50fbae6f53ffc241a98f36378723246ee3a99ac583"
+      },
+      {
+        "tag": 11,
+        "bank": 5,
+        "tokens": 483,
+        "output_bytes": 8192,
+        "final_low": 0,
+        "final_high": 192,
+        "zero_count256_tokens": 0,
+        "output_SHA256": "09a09233d44ae85717b2a791b31ec6c3777eba32846521ea632cf3802694c2c8"
+      },
+      {
+        "tag": 11,
+        "bank": 6,
+        "tokens": 1348,
+        "output_bytes": 8192,
+        "final_low": 0,
+        "final_high": 192,
+        "zero_count256_tokens": 0,
+        "output_SHA256": "6629db106a2944cc8424ad67d76f38e32bb4fe65dccffe4fb2a6014db9e4e730"
+      },
+      {
+        "tag": 12,
+        "bank": 5,
+        "tokens": 394,
+        "output_bytes": 8192,
+        "final_low": 0,
+        "final_high": 192,
+        "zero_count256_tokens": 0,
+        "output_SHA256": "f6b07a324a2abccffbccad76e6ef7de04aac197e6fbdd6e1bde4b3037075db63"
+      },
+      {
+        "tag": 12,
+        "bank": 6,
+        "tokens": 650,
+        "output_bytes": 8192,
+        "final_low": 0,
+        "final_high": 192,
+        "zero_count256_tokens": 0,
+        "output_SHA256": "145a66d9c25df592801f122f939c4aba26f409a37307ebb1cc5f2ef6d6e615c4"
+      },
+      {
+        "tag": 13,
+        "bank": 5,
+        "tokens": 905,
+        "output_bytes": 8192,
+        "final_low": 0,
+        "final_high": 192,
+        "zero_count256_tokens": 0,
+        "output_SHA256": "92e5eec207b5262b9ae419ee8e8d04712c813a16a0cb197a6282d9236a810c3b"
+      },
+      {
+        "tag": 13,
+        "bank": 6,
+        "tokens": 686,
+        "output_bytes": 8192,
+        "final_low": 0,
+        "final_high": 192,
+        "zero_count256_tokens": 0,
+        "output_SHA256": "c54ec3e3a3907dbd892f0abe33bb542c52285b5e7666d88ef3afb96309f3b407"
+      },
+      {
+        "tag": 14,
+        "bank": 5,
+        "tokens": 945,
+        "output_bytes": 8192,
+        "final_low": 0,
+        "final_high": 192,
+        "zero_count256_tokens": 0,
+        "output_SHA256": "3b45fd57302bdc40f1bc585cb758b7d5a41fb1299489968754383a4bb3013de0"
+      },
+      {
+        "tag": 14,
+        "bank": 6,
+        "tokens": 686,
+        "output_bytes": 8192,
+        "final_low": 0,
+        "final_high": 192,
+        "zero_count256_tokens": 0,
+        "output_SHA256": "c54ec3e3a3907dbd892f0abe33bb542c52285b5e7666d88ef3afb96309f3b407"
+      },
+      {
+        "tag": 15,
+        "bank": 5,
+        "tokens": 860,
+        "output_bytes": 8192,
+        "final_low": 0,
+        "final_high": 192,
+        "zero_count256_tokens": 0,
+        "output_SHA256": "292c95562be0357215c26332dda7133e49f70b709a1379de5a4099ea09679fd0"
+      }
+    ],
+    "scope": "Pure immutable archive parse and destination arithmetic, noCPU. Every token has length1..255, never overshoots, and advances actual low/high by its length; each exact8192B output therefore exits04=0/05=C0. Malformed archives and interrupt clobbers excluded."
+  },
+  "helper_hex": "8a207caf8d8fdbc934d003ee7507a9008d26da8d27dabd3dd948297f8d96daa9938d91daa9da8d92da68a28e60ad8fdbc934d015ad7907297b8d0020a9ff8d3901ce7507a91e8d7a07604ac905d025ad077349020d71070daf040d74070d46010d7507d00fad7a07c91ed0082cfb023003a93460a97c60",
+  "images_SHA256": {
+    "BROWSER": "5286c26a3f3fbd928095d9ee80200bea998ca6d221b88b6a8a8a6aaafc3a408a",
+    "GAME": "8254b99e22b5fe6d58f955510893c0733a67b3659582561c82536c170b9726d7",
+    "LOAD": "1711cb68094e60e2c59ca1272c4551eec82ccbd5108cf86fbacee64a5e096193",
+    "ARTHUR": "d11fb5c707d60d2a9405992f9a441cdb2b69918b7f00344154d73f9be8f9d34b",
+    "SUNNY": "d59dc2642c5fc23a4e9a634eda222e73a5df2b84347459ea2374bac85bf352a9",
+    "ORIGINAL": "b6b96985f74f076804529206c67036d7ceb56a496d3da5bc38a5afb9af703cf5",
+    "GB": "f40c7c7ce0f5016228633b5882f3818f5d244bb939e1c2bf946929725174282b",
+    "EXT": "035743219f9fbbdc5dfc916cc824670b0ea81892f39631c4e23be47ad3fb35a0",
+    "AUX": "23373c7989784278e9198fec7073120c83f021ea9709d33b9d1d2d16b03f2cee",
+    "SPLIT": "98bb2f062d0550ddf3b92616a7dfba8fdf99610ac19ce88fe1163e8a48f347a7",
+    "HELPER": "7a8ff9948f36562de955926ea0054ee9cad07ec5d08c95f7b5ff8b279ea658f5"
+  },
+  "symbols": {
+    "More": 42128,
+    "Route": 42126,
+    "SaveZ": 42017,
+    "PageOne": 42164,
+    "OldDecode": 56194,
+    "Copy": 56283,
+    "Advance": 56299,
+    "Loaded": 55910,
+    "Pulse": 55860,
+    "Fetch": 55932,
+    "MusicPrepare": 44850,
+    "MusicExit": 44895,
+    "BlockingExit": 44923,
+    "MusicGate": 44924
+  },
+  "source": "FirstRow=61\nPastRow=65\n\n.segment \"BROWSER\"\nBrowser:\n pha\n lda $7308\n and #$90\n cmp #$80\n bne ButtonDone\n lda $73c9\n cmp #66\n bcc EarlierRow\n sbc #60\n bne Prep\nEarlierRow:\n lda $73ca\n bne ButtonDone\n lda $73c9\n cmp #41\n bne OlderMusic\n lda #15\n bne Prep\nOlderMusic:\n cmp #10\n bcc ButtonDone\n cmp #13\n bcs Other\n sbc #6\n bne Prep\nOther:\n cmp #42\n beq NeedSunny\n cmp #FirstRow\n bcc ButtonDone\n cmp #65\n beq NeedMini\n bcs ButtonDone\n lda #1\n bne Prep\nNeedMini:\n lda #2\n bne Prep\nNeedSunny:\n lda #0\nPrep:\n jsr LoadIfNeeded\nButtonDone:\n pla\n sta $016a\n lda #$3e\n sta $016c\n lda #$a1\n sta $016d\n lda #$e3\n jmp $015a\n.segment \"GAME\"\nGame:\n pha\n txa\n pha\n lda $6002\n cmp #5\n bne NotCV\n lda $5fe7\n beq Confirm\n cmp #4\n beq Getsu\n bcs Confirm\n adc #2\n bne GameLoad\nGetsu:\n lda #8\n bne GameLoad\n\nNotCV:\n cmp #16\n bne Skip16\n lda $730b\n and #96\n cmp #32\n bne Miss16_32\n lda #10\n bne GameLoad\nMiss16_32:\n cmp #64\n bne Confirm\n lda #11\n bne GameLoad\n\nSkip16:\n cmp #43\n bne Skip43\n lda $5ffe\n sbc #3\n cmp #2\n bcs Confirm\n adc #13\n bne GameLoad\nSkip43:\n cmp #6\n bne Skip6\n lda $5fe0\n cmp #1\n bne Confirm\n lda #15\n bne GameLoad\n\nSkip6:\n tax\n bne Plain\n lda $730a\n cmp #4\n bne Confirm\n lda #6\n bne GameLoad\nPlain:\n ldx #6\nSearch:\n cmp Owner,x\n beq Hit\n dex\n bpl Search\n bmi Confirm\nOwner: .byte 23,31,41,32,42,36,26\nIndexByOwner: .byte 0,1,2,7,8,9,12\nHit:\n lda IndexByOwner,x\nGameLoad:\n jsr LoadIfNeeded\nConfirm:\n pla\n tax\n pla\n sta $016a\n lda #$58\n sta $016c\n lda #$be\n sta $016d\n lda #$94\n jmp $015a\n.segment \"LOAD\"\nLoadIfNeeded:\n php\n sei\n pha\n txa\n pha\n tya\n pha\n lda $7da1\n pha\n lda #4\n jsr $80c2\n lda $dff1\n cmp #$59\n bne Restore\n lda $dff2\n cmp #11\n bne Restore\n tsx\n ldy $0104,x\n lda $dff0\n cmp Tags,y\n beq Restore\nCold:\n lda $0779\n and #$7b\n sta $2000\n lda #0\n sta $2001\n sta $4015\n ldx #7\nSaveZ:\n lda $00,x\n pha\n dex\n bpl SaveZ\n tya\n jsr Route\n tax\nPopZ:\n pla\n sta $00,x\n inx\n cpx #8\n bne PopZ\n lda $0146\n pha\n lda #0\n sta $0146\n sta $016a\n lda #$3d\n sta $016c\n lda #$a0\n sta $016d\n lda #$be\n jsr $015a\n pla\n sta $0146\n bit $2002\nVblank:\n bit $2002\n bpl Vblank\n lda $0742\n sta $2005\n lda $0743\n sta $2005\n lda $077a\n sta $2001\n lda $0779\n sta $2000\nRestore:\n pla\n jsr $80c2\n pla\n tay\n pla\n tax\n pla\n plp\n rts\nTags: .byte 83,67,77,49,50,51,90,71,97,98,99,100,101,102,103,104\n\nRoute:\n beq RestoreSunny\nMore:\n pha\n lda #0\n sta $dff0\n sta $04\n lda #1\n sta $5130\n lda #237\n sta $5127\n sta $512b\n bit $2002\n lda #$1e\n sta $2006\n inx\n stx $2006\n lda $2007\nPageOne:\n lda $2007\n sta $da2c,x\n inx\n bne PageOne\n ldx #46\nPageTwo:\n lda $2007\n sta $dafe,x\n inx\n bne PageTwo\n ldx #44\nPageMeta:\n lda $2007\n cpx #20\n bcc SplitStore\n sta $d753,x\n bcs MetaDone\nSplitStore:\n sta $d942,x\nMetaDone:\n dex\n bne PageMeta\n jmp Dispatch\n.segment \"ARTHUR\"\nArthurEntry:\n lda $6002\n cmp #32\n beq Arthur\n jmp $a610\nArthur:\n lda #$ee\n sta $5117\n lda #5\n sta $5116\n jmp $c000\n\n.segment \"SUNNY\"\nRestoreSunny:\n sta $dff0\n sta $da26\n sta $da27\n lda #$ea\n sta $da2a\n lda #2\n sta $da2b\n ldx #2\n ldy #0\nSkipPage:\n jsr $d9e1\n iny\n bne SkipPage\n dex\n bne SkipPage\n ldy #99\nSkipTail:\n jsr $d9e1\n dey\n bne SkipTail\n lda #$4c\n sta $d8ab\n lda #$e1\n sta $d8ac\n lda #$d9\n sta $d8ad\n lda #5\n jsr Original\n lda #6\n jsr Original\n lda #$ad\n sta $d8ab\n lda #$53\n sta $dff0\n tya\n sta $5113\n rts\n.segment \"ORIGINAL\"\nOriginal:\n sta $5113\n lda #$60\n sta $d8cc\n lda #$20\n sta $d8e8\n sty $d8cb\n sty $d8e7\n jmp $d800\n\n.segment \"EXT\"\nDispatch:\n pla\n cmp #6\n bcs NewTag\n jmp LegacyRoute\nPulse:\n sty $0139\n lda $0779\n sta $2000\n jmp Fetch\nNewTag:\nExtended:\n pha\n tax\n lda #$ec\n sta $5115\n jsr MusicPrepare\n stx $5115\nSelectorSave:\n pha\n lda #5\n jsr Decode\nSelectorPop:\n pla\n bpl Single\n lda #6\n jsr Decode\nSingle:\n lda #$ec\n sta $0145\n sta $5115\n jsr MusicExit\nLoaded:\n lda #$8e\n sta $0145\n sta $5115\n pla\n tax\n lda Tags,x\n sta $dff0\n lda #0\n sta $5113\n rts\nFetch:\n lda $da26\n bne ReadByte\nCheckHigh:\n lda $da27\n beq RefillCall\nBorrowHigh:\n dec $da27\nReadByte:\n dec $da26\n lda $2007\n rts\nRefillCall:\n jmp $d9e1\nRefill:\n txa\n pha\nIndex:\n ldx #0\n lda Meta,x\n and #3\n sta $5130\n lda Lower,x\n sta $5127\n sta $512b\n bit $2002\n lda Meta,x\n lsr a\n lsr a\n lsr a\n lsr a\n lsr a\n pha\n ora #$1c\n sta $2006\n lda Meta,x\n and #$1c\n asl a\n asl a\n asl a\n sta $2006\n eor #$ff\n clc\n adc #1\n sta $da26\n pla\n eor #3\n adc #0\n sta $da27\n lda $2007\n cpx #16\n bcc PriorSuffix\n lda $2007\n sta $da26\n lda $2007\n sta $da27\n lda $2007\n sta Lower,x\n lda $2007\n sta Meta,x\n jmp ReadyByte\nPriorSuffix:\n inc Index+1\nReadyByte:\n pla\n tax\nRead:\n jmp Fetch\nLower: .byte 91,130,132,134,136,192,193,194,195,203,209,215,165,166,167,168,171,67,71,42,160,186,71,169\nLegacyRoute:\n stx $da26\n stx $da27\n stx $da2b\n tax\n pha\n cmp #2\n bne Two\n lda #111\n sta $da2a\n lda #5\n jsr OldDecode\n jmp Loaded\nTwo:\n lda #1\n sta $da2b\n lda #52\n cpx #1\n beq Core\n lda #220\nCore:\n sta $da2a\n lda #5\n jsr OldDecode\n pla\n pha\n cmp #1\n beq Score\n tax\n lda Pages-3,x\n sta $da2a\n lda #0\n sta $da26\n sta $da27\n ldy Low-3,x\n lda High-3,x\n tax\n cpy #0\n beq Check\nTail:\n jsr $d9e1\n dey\n bne Tail\nCheck:\n cpx #0\n beq Score\nPage:\n jsr $d9e1\n iny\n bne Page\n dex\n bne Page\nScore:\n lda #6\n jsr OldDecode\n jmp Loaded\nDecode:\nOldDecode:\n sta $0145\n sta $5115\n lda #$a0\n sta $05\nNext:\n ldy #0\nReadSite0:\n jsr Fetch\n bmi Match\n tax\nLit:\nReadSite1:\n txa\n cmp $da26\n bcs LiteralSlow\n eor #$ff\n adc $da26\n sta $da26\nLiteralFast:\n lda $2007\n sta ($04),y\n iny\n dex\n bpl LiteralFast\n bmi Advance\nLiteralSlow:\n jsr Fetch\n sta ($04),y\n iny\n dex\n bpl LiteralSlow\n bmi Advance\nMatch:\n tax\n ora #$f0\n sta $07\nReadSite2:\n jsr Fetch\n clc\n adc $04\n sta $06\n lda $07\n adc $05\n sta $07\n txa\n lsr a\n lsr a\n lsr a\n lsr a\n sec\n sbc #5\n cmp #10\n bne Short\nReadSite3:\n jsr Fetch\nShort:\n tax\nCopy:\n lda ($06),y\n sta ($04),y\n iny\n dex\n beq Advance\n lda ($06),y\n sta ($04),y\n iny\n dex\n bne Copy\nAdvance:\n tya\n clc\n adc $04\n sta $04\n bcc Next\n inc $05\n lda $05\n cmp #$c0\n bne Next\n rts\n\n.segment \"GB\"\n\nGbEntry:\n jsr $dd93\n beq GbOld\n stx $5116\n cmp $dff0\n bne GbOld\n cmp #$65\n beq $a580\n lda #$ee\n sta $5117\n sty $5116\n jmp $c000\nGbOld:\n lda #$a6\n jmp $9a06\n\n.segment \"AUX\"\nMeta: .byte 28,17,17,17,17,10,26,26,22,18,18,22,53,1,1,1,0,12,44,85,122,117,118,73\n\n.segment \"SPLIT\"\nStreamStart: .byte 128,12,144,17,146,147,148,149,150,23\nPages: .byte 225,230,233\nHigh: .byte 2,0,2\nLow: .byte 169,35,58\n\n.segment \"HELPER\"\nMusicPrepare:\n txa\n jsr MusicGate\n sta ReadSite0+1\n cmp #<Pulse\n bne CommonPrepare\n inc $0775\nCommonPrepare:\n lda #0\n sta $da26\n sta $da27\n lda StreamStart-6,x\n pha\n and #$7f\n sta Index+1\n lda #<Refill\n sta RefillCall+1\n lda #>Refill\n sta RefillCall+2\n pla\n ldx #$8e\n rts\nMusicExit:\n lda ReadSite0+1\n cmp #<Pulse\n bne BlockingExit\n lda $0779\n and #$7b\n sta $2000\n lda #$ff\n sta $0139\n dec $0775\n lda #$1e\n sta $077a\nBlockingExit:\n rts\n\nMusicGate:\n lsr a\n cmp #5\n bne MusicRefuse\n lda $7307\n eor #2\n ora $0771\n ora $04af\n ora $0774\n ora $0146\n ora $0775\n bne MusicRefuse\n lda $077a\n cmp #$1e\n bne MusicRefuse\n bit $02fb\n bmi MusicRefuse\n lda #<Pulse\n rts\nMusicRefuse:\n lda #<Fetch\n rts\n",
+  "pending": [
+    "Root layout review before anyCPU execution; bc1c and its prior32/foreign/cadence receipts remain frozen.",
+    "New complete public cold/warm and actual foreign caller equivalence; exact output-low entry/exit and all phased map/state paths.",
+    "Admitted actualStart10/11, nativeNMI/IRQ preservation of04..07 between banks, token rearm bound and physicalmask/cadence.",
+    "Refreshed child reader closure, failures/retries, native visibility/playback/delivery. No production grant."
+  ]
+}

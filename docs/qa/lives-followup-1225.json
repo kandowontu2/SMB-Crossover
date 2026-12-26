@@ -2,8 +2,50 @@
   "goal_complete": false,
   "installed_unchanged": true,
   "installed_SHA256": "aec2b8664a5d7de259098605aeb0a421e35042ed9cc1b4e3bfea6fdb952de1b8",
-  "source_SHA256": "50a735a12f5e73906e82fd0d7daaf4a7fa1cbe069fbc8dce24e10620c1cf253f",
+  "source_SHA256": "c0ff015860ca6396ea573c21fa9206de8d23e4ac3d6b286b60173f0bd801e155",
   "proofs": {
+    "AEC2_lives_audio_phase_gates_1225": {
+      "path": "docs/qa/lives-audio-phase-gates-1225.json",
+      "SHA256": "74efc26aeec581e6ad972638c1c722117212a42801d7692aef548561181ffce1",
+      "source": "tools/audit/audit_lives_audio_phase_gates_1225.py",
+      "source_SHA256": "0ec1d7c9add45728148b8b320bdb482e630304cb9e508373347c1f9d5b149889",
+      "scope": "Current source causal trace: old Task11 BEQ sees actual Zclear and falls into Task12, collapsing the intended intervening Main. No schedule executed or playback timing qualified; a correctly continued producer remains a source opportunity."
+    },
+    "Music_C108_periodic_public_final_1225_start10": {
+      "path": "docs/qa/music-c108-public-start10-1225.json",
+      "SHA256": "88d985163d7e15bd3b4a072003dbe6b24aa6963e9973c763f2b552db4ae30663",
+      "source": "tools/audit/observe_music_c108_cadence_1225.py",
+      "source_SHA256": "1c14003507fcf0163f3b3e09d2cedd63c08810f098eebb40632520f7d8ff7c16",
+      "scope": "Corrected serial Jay Load return:19 modeled NMIs,9515 exact reads and strict public/native/output/map/input/clock equality. Following Main and native/hardware gates remain open."
+    },
+    "Music_C108_periodic_public_final_1225_start11": {
+      "path": "docs/qa/music-c108-public-start11-1225.json",
+      "SHA256": "08991ac590bfced6fce8b3f8d18995bc4ebb7dcf9d12d6df34b82520b5ef666a",
+      "source": "tools/audit/observe_music_c108_cadence_1225.py",
+      "source_SHA256": "1c14003507fcf0163f3b3e09d2cedd63c08810f098eebb40632520f7d8ff7c16",
+      "scope": "Corrected serial Steve Load return:18 modeled NMIs,8720 exact reads and strict public/native/output/map/input/clock equality. Following Main and native/hardware gates remain open."
+    },
+    "Music_C108_foreign_callers_1225": {
+      "path": "docs/qa/music-c108-foreign-callers-1225.json",
+      "SHA256": "741c132293524f1cc1df958caa73d021b21d01ea2db73d46d98a59f6607a22b2",
+      "source": "tools/audit/qualify_music_c108_foreign_contexts_1225.py",
+      "source_SHA256": "c2639b84cb9599838190db2e101711409a475fe9f98a20c867802401b76d0be5",
+      "scope": "Four genuine serial BGM Main continuations pass for scores10/11 cold/warm against both controls. No Mode1 Game call appeared; two explicit gameplay availability gaps remain, with no manufactured state."
+    },
+    "Music_C108_paired_speed_layout_1225": {
+      "path": "docs/qa/music-c108-paired-layout-1225.json",
+      "SHA256": "02a25397488719d26e2529a6607915079480b80c122361d6903bffef8187c6dc",
+      "source": "tools/audit/study_music_c108_pair_speed_layout_1225.py",
+      "source_SHA256": "cdbbad30c0dd133c507d14a669d5c0f07228e6651b558c21b9756575f95a972f",
+      "scope": "Separate unexecuted layout: paired copy, LOAD250/EXT464/helper119. Exact26-bank immutable output-low proof and scoped A14-reader/entry contracts; fresh runtime/reader/native gates remain open."
+    },
+    "AEC2_lives_exit_source_calls_1225": {
+      "path": "docs/qa/lives-exit-source-costs-1225.json",
+      "SHA256": "948f9471a894e2b7eaa84c891a89b5b1b935c8619526bef0c76df46826fc77d7",
+      "source": "tools/audit/profile_lives_exit_calls_1225.py",
+      "source_SHA256": "66d4bfb5ec847caeae974f9aae77eab7840e59e653d540469310b93deb2e0820",
+      "scope": "Exact AEC2 six-actor source instruction-cycle profiles. Shared late audio setup/first tick and separate sustained FF/Hogan drawing costs; no native-phase measurement, ROM change or claimed saving."
+    },
     "Music_continuous_pulse_layout_1225": {
       "path": "docs/qa/music-continuous-pulse-layout-1225.json",
       "SHA256": "14adbe6c338e0f2ca74ba7afb03f694799f93e81d610a8d17e192f2fb93754b5",
@@ -77,9 +119,14 @@
       "SHA256": "06ab1bc95286853929dd42b4d52175106c1ff65d29f1f777167a94e813af71bb",
       "observer_source_SHA256": "bebcfddc79a43f15a4d481ab28fb13815fbf2690494892d459f552111744c6e2",
       "scope": "Frozen first diagnostic:19 modeled periodic NMIs,9515 exact reads. Final mapped-reader snapshot has a known metadata defect; native timing and full public-final qualification are not claimed. Observer source retained in Git history."
+    },
+    "Music_C108_native_diagnostic_1225": {
+      "path": "docs/qa/music-c108-native-diagnostic-1225.json",
+      "SHA256": "df656189341831246a1a2b0509c84fcb92ae0e48bf748d9be55d109382765480",
+      "scope": "Four real Mesen runs: exact menu/lives images; music-window input-free full frames17to0Jay/17to1Steve. Cold duration18to20frames. Private diagnostic only, residual/broader gates pending; no installed change."
     }
   },
-  "current_direction": "C108 alternative fits existing206-byte child. Reader exclusion and32 nonadmitted comparisons pass. First serial score10 diagnostic completed19 modeled NMIs with9515 exact source reads; correct final snapshot metadata and qualify both actors/public continuation before native timing.",
+  "current_direction": "Both corrected source Load-return comparisons pass. First private Mesen diagnostic reduces17 input-free music frames to0Jay/1Steve with exact images, but adds2 elapsedframes. Faster3172 child is in source qualification; following Main, residual/fault/hardware/broad native gates remain open. Old Task11 lead branch defect identified; corrected schedule not executed.",
   "pending": [
     "Admitted periodic-NMI real Start, caller/stack/map/SMC/PPU source-read preservation, actual clocks/input and native pixel/audio/time qualification.",
     "Public-loader code funding and full current Rogue-page indirect/alternate/DMC closure before any proposed lease.",
