@@ -1,6 +1,8 @@
 # Lives-screen goal
 
-The Downloads nightly is **AEC2B866**. It passed seventeen fresh launch comparisons, 576 stopped/playing BGM inputs with zero flicker indicators, and actual Downloads boot plus seven exact launch repetitions. The E55A Karnov name fix is retained. The public tester file still contains **A1464B5B**; the user will update that same file later. No release, patch or backup was created.
+The Downloads nightly is **EB8C67E8**. It passed the actual Downloads cold boot and seven lives-to-stage launch checks. Jay and Steve's music-loading missed-input frames fall from 17 to zero; their character constructors still each miss 121 pre-card input frames. The public tester file still contains **A1464B5B**; the user will update that same file later. No release, patch or backup was created. See the [current menu/audio follow-up](menu-audio-followup-1225.md) for newly reproduced issues and private fixes.
+
+The 576-input BGM check on AEC2 covered the header/footer and settled navigation. It did **not** cover the portrait center or cold-song loading interval. New transition checks reproduce the user's avatar corruption and blackouts; the old result must not be described as an all-screen guarantee.
 
 | Work | Status |
 | --- | --- |
@@ -9,7 +11,7 @@ The Downloads nightly is **AEC2B866**. It passed seventeen fresh launch comparis
 | Show a startup splash | Delivered. The splash appears on frame 5; the title appears on frame 427 in the measured NTSC cold start. |
 | Remove loading and exit lag | In progress. Some constructors and the transition into gameplay still miss input frames. |
 
-Four shared cold-music improvements change only the existing 512-byte source packet. These are measured confirmation-to-card times on **8474DE84** and **AEC2B866**:
+Four shared cold-music improvements change only the existing 512-byte source packet. The following retained benchmarks compare **8474DE84** with **AEC2B866**; they are not fresh EB8C measurements:
 
 | Character | Before | Current |
 | --- | ---: | ---: |
