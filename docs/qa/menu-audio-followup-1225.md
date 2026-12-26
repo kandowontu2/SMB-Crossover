@@ -1,6 +1,6 @@
 # Menu and Celeste audio follow-up
 
-**December 26 update** — [2F3CBC9D is installed and verified](bgm-visible-1226.md). All 16 tested BGM groups started with a stable picture. The next priority is reducing the longer waits. The notes below describe earlier builds.
+**December 26 update** — [380ABE94 is installed and verified](bgm-visible-1226.md). All 16 tested BGM groups started with a stable picture. The next priority is reducing the longer waits. The notes below describe earlier builds.
 
 
 Installed nightly: **0B1A9F9F**, at `Downloads/SMB-Crossover-Latest-WIP-MMC5.nes`. It includes DK, Options movement/toggles, the mixed-input BGM guard, Celeste audio, cold-load OAM, Celeste palette and legacy-avatar history repairs. Song-start blanking remains open.

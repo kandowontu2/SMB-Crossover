@@ -69,9 +69,9 @@ class Bus(list):
             super().__setitem__(a,v)
 
 
-def test():
-    raw=(Path.home()/'Downloads/SMB-Crossover-Latest-WIP-MMC5.nes').read_bytes()
-    obj=plan(raw)
+def test(build=plan,output='bgm-layout-cpu-1226.json',raw=None):
+    if raw is None:raw=(Path.home()/'Downloads/SMB-Crossover-Latest-WIP-MMC5.nes').read_bytes()
+    obj=build(raw)
     ledger=json.loads(Path('docs/qa/bgm-bank-fit-1226.json').read_bytes())
     assert ledger['nightly']==H(raw)==PIN
     z=obj['symbols']
@@ -95,7 +95,7 @@ def test():
         assert max(b.windows)+128<2273
         rows.append(dict(tag=tag,bursts=len(b.windows),cycles_excluding_wait=c.processorCycles,max_window=max(b.windows)))
         print(rows[-1],flush=True)
-    Path('docs/qa/bgm-layout-cpu-1226.json').write_text(json.dumps(dict(
+    (Path('docs/qa')/output).write_text(json.dumps(dict(
         parent=PIN,rows=rows,layout={k:len(v) for k,v in obj['images'].items()},
         scope='Synthetic unallocated 128-byte cache, Route to RTS, simulated vblank. No ROM file or hardware grant.'),indent=2)+'\n')
 

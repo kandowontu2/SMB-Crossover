@@ -1,5 +1,25 @@
 # BGM test visibility, December 26
 
+**380ABE94 is the current Downloads nightly.** It retains the stable picture during all 16 tested cold starts and reduces loading time from the first no-blink revision. The [installed checks](bgm-quick-delivery-1226.json) matched the private candidate for cold boot and sustained playback. Both sides of installation passed the patch guard. No Drive upload or GitHub release was made.
+
+The second revision changes only 510 bytes in CHR493. The reader copies an entire literal run when it fits both the remaining fragment and the current cache. Otherwise it falls back to the single-byte reader. The [11,152 boundary cases](bgm-quick-boundaries-1226.json) cover carry, byte limits and both directory modes. [All 28 decoded images](bgm-quick-cpu-1226.json) matched the installed baseline hashes. The full remount resets the modified opcode and operands before every cold entry.
+
+The [nine native comparisons](bgm-quick-lives-1226.json) preserved both screenshots and exit timing. Times are physical frames from confirmation to the observed lives screen, including normal screen setup.
+
+| Character | Before visibility fix | First stable version | Current |
+| --- | ---: | ---: | ---: |
+| Alucard | 36 | 48 | 45 |
+| Arthur | 37 | 44 | 41 |
+| Jay McCray | 158 | 172 | 167 |
+| Steve Hermann | 157 | 171 | 166 |
+| Celeste Mario | 35 | 55 | 48 |
+| GB Pit | 27 | 38 | 35 |
+| Burns | 147 | 162 | 157 |
+| Mini Mario | 35 | 40 | 39 |
+| Sonic | 53 | 66 | 63 |
+
+## First stable version, 2F3CBC9D
+
 The old loader deliberately disabled rendering for a cold music change. Mesen measured 18 black frames for Alucard, 8 for Arthur and 106 for Sunny. All 16 cold routes were affected. See [the installed baseline](bgm-cold-native-1226.json).
 
 ## What changed

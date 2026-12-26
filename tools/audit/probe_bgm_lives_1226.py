@@ -4,9 +4,9 @@ from pathlib import Path
 from probe_bgm_private_1226 import trial,H,observe
 C=observe.Capture
 
-def run(names):
+def run(names,build=trial,output='bgm-private-lives-1226.json'):
     raw=(Path.home()/'Downloads/SMB-Crossover-Latest-WIP-MMC5.nes').read_bytes()
-    image,_=trial(raw)
+    image,_=build(raw)
     root=C.T.B.SHARED
     script=root/'controller.lua'
     rom=root/'candidate.nes'
@@ -72,7 +72,7 @@ end),emu.callbackType.exec,0xda2c)
     finally:
         script.write_bytes(idle)
         rom.write_bytes(raw)
-    Path('docs/qa/bgm-private-lives-1226.json').write_text(json.dumps(dict(parent=H(raw),
+    (Path('docs/qa')/output).write_text(json.dumps(dict(parent=H(raw),
         private=H(image),rows=rows,scope='Frame deltas include intentional screen timer. No installation.'),indent=2)+'\n')
 
 if __name__=='__main__':

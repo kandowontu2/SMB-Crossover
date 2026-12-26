@@ -1,6 +1,6 @@
 # Next requirement: never blank the BGM screen
 
-**December 26 update** — [2F3CBC9D is installed and verified](bgm-visible-1226.md). All 16 tested BGM groups started with a stable picture. The next priority is reducing the longer waits. The notes below describe earlier builds.
+**December 26 update** — [380ABE94 is installed and verified](bgm-visible-1226.md). All 16 tested BGM groups started with a stable picture. The next priority is reducing the longer waits. The notes below describe earlier builds.
 
 
 The user explicitly requires the screen to remain visible when starting **every** song, including Alucard and Arthur. This remains unfinished. Do not describe the BGM screen as fully fixed because its portraits are now correct.
