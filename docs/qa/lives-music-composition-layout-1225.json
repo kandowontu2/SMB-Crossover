@@ -1,0 +1,107 @@
+{
+  "source_only": true,
+  "layout_only": true,
+  "executed": false,
+  "installed": false,
+  "Mesen": false,
+  "ROM_files": 0,
+  "source_SHA256": "e4758a92490f128d7872cce4eed3e225f7a5cc71d1fad88c9616c9093cde847d",
+  "parent_SHA256": "aec2b8664a5d7de259098605aeb0a421e35042ed9cc1b4e3bfea6fdb952de1b8",
+  "candidate_SHA256": "eb8c67e81a75412708f2d881d117e370692ee0efd7f50ed32e1e84769e233aa0",
+  "setup_history": [
+    "Initial inverse assumed split preimage segments; original compiler supplies one660-byte HOOK. Corrected before any emulator or installed-byte change."
+  ],
+  "dependencies": {
+    "tools\\audit\\study_music_c108_pair_speed_layout_1225.py": "cdbbad30c0dd133c507d14a669d5c0f07228e6651b558c21b9756575f95a972f",
+    "tools\\audit\\study_card_music_bpl_1225.py": "59372751ffa4f1d546c97ba2789ffb0af0d183ecf80460c335c6c59d95d3b2b0"
+  },
+  "local_inverses": true,
+  "exact_full_inverse": true,
+  "byte_disjoint_commutation": true,
+  "negative_children_rejected": 10,
+  "C108_existing_grant": {
+    "schema": "jay-lives-c108-tail-source-grant-1215/v1",
+    "status": "Source experiments only; no unqualified nightly installation",
+    "baseline_ROM_SHA256": "9e7b32ae8ad8594a15bb86fd3f0ee286144f39e84356c56bb2c9b4a4871cb068",
+    "owner": "Jay/Steve cooperative lives-loading dispatcher and source transport",
+    "physical_PRG_bank": 108,
+    "CPU_C_half_open": [
+      53042,
+      53248
+    ],
+    "CPU_A_alias_half_open": [
+      44850,
+      45056
+    ],
+    "file_half_open": [
+      888642,
+      888848
+    ],
+    "maximum_bytes": 206,
+    "required_preimage_SHA256": "a4a58a60e8d6d2a4e9db4bc23beb36e6415d6bff0ae7cf303e8cd73369c87f15",
+    "reader_exclusion": {
+      "receipt": "build/ff-main-hot-lag-1214/receipt.json",
+      "namespace": "JointC108_tail_reader_exclusion_1215",
+      "canonical_receipt_SHA256": "218524680b01645e9f67f403012a8d44811acbd3f5f639405143b9516c880310",
+      "receipt_serialization": "UTF-8 json.dumps(receipt, separators=(',', ':')); retain original producer key insertion order",
+      "sorted_receipt_SHA256": "4854f0baf86ffb7cc461ac0e55b2d86622017d3fb1cac551f8edfb7e2036e4b0",
+      "source": "tools/audit/audit_joint_c108_tail_readers_1215.py",
+      "source_SHA256": "6e5ea46f65fcb0dae71baf762f18f2e29015ba270037ec94f5b7ff1b3e32adc5",
+      "scope": "Current initialized Kirby/MetaKnight/SMB3 joint producer: compiled3890 bytes end atCF32; all1602 heads and literal tables excluded; current24 SMB3 streams/54 legacy records/public144/RDA224 excluded; source Kirby mapper table2/4/6 with fresh init restricts rawA reads to104..107, and twelve full source recurrences agree. Current typed joint E109/110 FD84 publishers remain bound. No arbitrary corrupted-selector or old-savestate claim."
+    },
+    "preserve": [
+      "Physical108 C000..<CF32: complete KCORE/B3CORE/JWRITERS code and final JCallHi table",
+      "Physical108 D000..<E000: complete original Kirby raw page8, including its read domains",
+      "Physical104..107 raw Kirby score/code pages, physical109/110 E bridges and111 dictionary streams",
+      "All imported NMI/audio driver behavior outside the exact typed cooperative-loading lifetime"
+    ],
+    "required_before_installation": [
+      "Strict exact-preimage local transform and inverse; keep this206B child across future full joint-host composers",
+      "No fallthrough from existingCcore, changed old dispatch target or source-score/data reader",
+      "Real caller/context, map and native scratch preservation, genuine Main/controller/timer progression",
+      "Source read/write/readback ordering and full CHR-last-set/PPUv/t/latch/scroll restoration",
+      "Exact typed job-only NMI/raster gating and failure/retirement cleanup",
+      "Whole-source plus actual native cooperative loading, Kirby/MetaKnight/SMB3/audio controls and final Downloads validation"
+    ],
+    "relationship": "Separately grants only this prior206B candidate. It does not enlarge the RAM1 arena grant, add CHR pages, or change the frozen source models/producer contracts of older deliveries."
+  },
+  "unmodified_header": true,
+  "records": [
+    {
+      "offset": 29260,
+      "bytes": 1,
+      "before_SHA256": "41b805ea7ac014e23556e98bb374702a08344268f92489a02f0880849394a1e4",
+      "after_SHA256": "dabd3aff769f07eb2965401eb029974ebba3407afd02b26ddb564ea5f8efae72",
+      "owner": "Existing32B Task11/12 envelope and one-byte pointer"
+    },
+    {
+      "offset": 30268,
+      "bytes": 32,
+      "before_SHA256": "4c4e0fbe81815904d02cada392701d6e2adc82c6fa42c49f183c5f0e123c5ca6",
+      "after_SHA256": "d8544d84009fba9376cdbd9481f46caf4a2e264b15171e3dbd58ae33317f04cf",
+      "owner": "Existing32B Task11/12 envelope and one-byte pointer"
+    },
+    {
+      "offset": 115452,
+      "bytes": 660,
+      "before_SHA256": "1b9ccc1891ff853ebc46a1d1b656ed6c23bc76c2e5cea185ebeadff3d079c2d5",
+      "after_SHA256": "65ee7e5bc1714433a71220e3789407b5674c37ec18aaa8973a8515cad2ac17af",
+      "owner": "Existing3172 three-span source plan"
+    },
+    {
+      "offset": 888642,
+      "bytes": 206,
+      "before_SHA256": "a4a58a60e8d6d2a4e9db4bc23beb36e6415d6bff0ae7cf303e8cd73369c87f15",
+      "after_SHA256": "d5e3146a6bd29b72ca47e26368a22bcc2c0facc5b9fcc60e9f4b34b3a37215a4",
+      "owner": "Existing3172 three-span source plan"
+    },
+    {
+      "offset": 1553936,
+      "bytes": 512,
+      "before_SHA256": "933d98c34b645de1b70f5e8e768a40f87fd161d8178ca8afb782bbc627e3b758",
+      "after_SHA256": "e78b1ac0b79dc89c6b6e2068fd20b8e40014f69a67cc05777f65e8a69a93fac5",
+      "owner": "Existing3172 three-span source plan"
+    }
+  ],
+  "pending": "Separate components do not qualify joined timing. Exact current source/native temporal and public-caller checks required before production delivery."
+}

@@ -7,6 +7,27 @@ ROOT=Path(__file__).resolve().parents[2]
 H=lambda b:sha256(b).hexdigest()
 PIN='aec2b8664a5d7de259098605aeb0a421e35042ed9cc1b4e3bfea6fdb952de1b8'
 ROWS=(
+    ('build/lives-music-composition-1225/receipt.json',None,
+     'lives-music-composition-layout-1225.json','tools/audit/compose_lives_music_candidate_1225.py',
+     'Private3172+BPL five-span compositionEB8C: exact two component inverses, byte-disjoint commutation, complete660B authored hook inverse and ten rejected alteredchildren. No temporal/native qualification or install.'),
+    ('build/split-isr-1215/receipt.json','AEC2_card_music_title_route_1225',
+     'card-music-bpl-title-1225.json','tools/audit/audit_card_music_title_route_1225.py',
+     'Actual eight-bank current reset and22source NMIs reach title beforefork. Tasks11..14 retain publicstate under scopedtransport/dispatch roles; full physical pending-edge/DMA/raster remains separate.'),
+    ('build/music-page-wait-1215/receipt.json','Music_C108_actual_option_histories_1225',
+     'music-c108-option-histories-1225.json','tools/audit/qualify_music_c108_option_histories_1225.py',
+     'Serial outlines/fullpower options controls bound atactualoriginalfinalpublisher; no interrupted child execution or broadened gate predicate.'),
+    ('build/music-page-wait-1215/receipt.json','Music_C108_actual_pending_HUD_history_1225',
+     'music-c108-pending-hud-history-1225.json','tools/audit/qualify_music_c108_pending_hud_history_1225.py',
+     'Authentic completed-Main Pentarou pendingHUD8D/queue42 history retires through native title/select beforeJay/Steve gates; no pendingstate manufactured or clearedbytest.'),
+    ('build/split-isr-1215/receipt.json','AEC2_card_music_busy_catchup_transport_1225',
+     'card-music-bpl-busy-catchup-1225.json','tools/audit/audit_card_music_busy_transport_1225.py',
+     'Sixteen source busy-NMI/catchup continuations for four actors retain typed Y/dispatch retirement. Conservative I-clear IRQ handler cut is separate from physical pending/raster reachability.'),
+    ('build/music-page-wait-1215/receipt.json','Music_C108_actual_producer_histories_1225',
+     'music-c108-producer-histories-1225.json','tools/audit/qualify_music_c108_producer_histories_1225.py',
+     'Finite original-AEC2 initialized prior-owner/alternate/options histories stop at actual publisher. No interrupted candidate execution. PublicTerminateGame title fixture is not controller-earned GameOver.'),
+    ('build/music-page-wait-1215/receipt.json','Music_C108_typed_admission_practical_histories_1225',
+     'music-c108-practical-admission-1225.json','tools/audit/summarize_music_c108_admission_histories_1225.py',
+     'Twenty-two finite normal-producer controls reach exact clean eligibility profile, including authentic pending HUD and oldRg25 retirement. Supports both candidate entries; not all histories or6aa midpublisher IRQ safety.'),
     ('build/menu-nmi-copy-publish-1215/receipt.json','Music_C108_prepub_nonadmitted_public32_1225',
      'music-c108-prepub-public32-1225.json','tools/audit/qualify_music_c108_prepub_public32_1225.py',
      'Separate6aa child:32 nonadmitted cold/warm source comparisons preserve complete public outputs, maps, registers and foreign carry routing. No admitted/runtime promotion.'),
@@ -126,6 +147,9 @@ ROWS=(
      'Typed carry producer only. Both pending/skipped constructors and foreign callbacks pass; forced nested-NMI A/C map changes keep qualification held. No DMA/controller or cadence change.'))
 
 STATIC_ROWS=(
+    ('build/split-isr-1215/receipt.json','AEC2_card_music_5FFF_ownership_1225',
+     'card-music-bpl-mailbox-ownership-1225.json','tools/audit/audit_card_music_family_commit_1225.py',
+     'All eight native raw-control rows attributed to currentPRG63 audioACK/MainINC/Main-end. Hardware INC old-value dummy write retained; py65 omission explicit. No unknown write ignored.'),
     ('build/menu-nmi-copy-publish-1215/receipt.json','Music_C108_original_publisher_entry_flags_1225',
      'music-c108-publisher-entry-flags-1225.json','tools/audit/audit_music_c108_publisher_entry_flags_1225.py',
      'Actual non84/85 typed mapper CFG: effective mapping and returnA do not depend on incoming carry/overflow. Static source only; no interrupt independence claim.'),
@@ -145,13 +169,13 @@ def run(out):
     before=installed.read_bytes();assert H(before)==PIN
     proofs={}
     for aggregate,key,name,source,scope in ROWS:
-        outer=json.loads((ROOT/aggregate).read_bytes());q=outer[key]
+        outer=json.loads((ROOT/aggregate).read_bytes());q=outer[key]if key else outer
         assert q['source_only']and not q['Mesen']and q['ROM_files']==0
         assert q['source_SHA256']==H((ROOT/source).read_bytes()),source
         data=(json.dumps(q,indent=2)+'\n').encode();target=ROOT/'docs/qa'/name
         if target.exists():assert target.read_bytes()==data,'Retained experiment changed'
         else:target.write_bytes(data)
-        proofs[key]=dict(path=target.relative_to(ROOT).as_posix(),SHA256=H(data),source=source,
+        proofs[key or 'Lives_music_joined_layout_1225']=dict(path=target.relative_to(ROOT).as_posix(),SHA256=H(data),source=source,
             source_SHA256=q['source_SHA256'],scope=scope)
     for aggregate,key,name,source,scope in STATIC_ROWS:
         q=json.loads((ROOT/aggregate).read_bytes())[key]
@@ -239,9 +263,41 @@ def run(out):
             else:target.write_bytes(data)
             proofs['Card_music_BPL_native_diagnostic_1225']=dict(path=target.relative_to(ROOT).as_posix(),SHA256=H(data),
                 scope='EightMesen runs: exact images/stageentry, exact first-two actual-NMI audio packets. Scrooge/Kirby/Octopus earlystage input-free1to0,Mario0to0. All rawMain/controltraffic retained withPC/physical/in_NMI. Initial observer blocker preserved; title/catchup/ISR/broader gates open.')
+    prepub=ROOT/'build/music-c108-prepub-native-1225/receipt.json'
+    if prepub.exists():
+        n=json.loads(prepub.read_bytes())
+        if n.get('diagnostic_completed')and len(n['rows'])==20 and len(n['timing_trials'])==5:
+            assert n['source_SHA256']==H((ROOT/'tools/audit/probe_music_c108_prepub_native_1225.py').read_bytes())
+            assert n['candidate_SHA256']=='6aa38b43e3d6f4b0ab0a14ee8f5a3636d306a1ed37664dda0ddd5f0907514a67'
+            data=(json.dumps(n,separators=(',',':'))+'\n').encode();target=ROOT/'docs/qa/music-c108-prepub-native-1225.json'
+            if target.exists():assert target.read_bytes()==data
+            else:target.write_bytes(data)
+            proofs['Music_C108_prepub_native_diagnostic_1225']=dict(path=target.relative_to(ROOT).as_posix(),SHA256=H(data),
+                scope='TwentyMesen runs at0/1/2/7/15idleframes: exact paired images, zero music input-free fullframes. Same20Jay/19Steve elapsedframes as simpler3172. No measured wall-time benefit; hold6aa private. Initial pre-Mesen adapter setup failure retained.')
+    roster=ROOT/'build/card-music-bpl-roster-1225/receipt.json'
+    if roster.exists():
+        n=json.loads(roster.read_bytes())
+        if n.get('failure'):
+            assert n['source_SHA256']==H((ROOT/'tools/audit/probe_card_music_bpl_roster_1225.py').read_bytes())
+            data=(json.dumps(n,separators=(',',':'))+'\n').encode();target=ROOT/'docs/qa/card-music-bpl-roster-initial-1225.json'
+            if target.exists():assert target.read_bytes()==data
+            else:target.write_bytes(data)
+            proofs['Card_music_BPL_broader_native_blocker_1225']=dict(path=target.relative_to(ROOT).as_posix(),SHA256=H(data),
+                scope='Four addedactors plusPrince pass paired images/audio/stage timing. Hogan images/stage timing exact but request-relative packet stops at three additionalPRG29APUwrites. No production acceptance; precise independentdriver owner under investigation.')
+    wwf_target=ROOT/'docs/qa/card-music-bpl-wwf-initial-1225.json'
+    if not wwf_target.exists():
+        source=ROOT/'build/card-music-bpl-wwf-native-1225/receipt.json'
+        if source.exists():
+            n=json.loads(source.read_bytes())
+            if n.get('diagnostic_completed'):
+                assert len(n['rows'])==2 and n['source_SHA256']==H((ROOT/'tools/audit/probe_card_music_bpl_wwf_native_1225.py').read_bytes())
+                wwf_target.write_text(json.dumps(n,separators=(',',':'))+'\n')
+    if wwf_target.exists():
+        proofs['Card_music_BPL_WWF_same_NMI_initial_1225']=dict(path=wwf_target.relative_to(ROOT).as_posix(),SHA256=H(wwf_target.read_bytes()),
+            scope='TwoMesen runs alignsameTask11frame719: exact four genuineNMI packets includingpreviouslyuncapturedframe720. Images/stageframe exact. Driverstate/no-restart runtimebinding stillpending; no blanket waiver ofinitialblocker.')
     result=dict(goal_complete=False,installed_unchanged=True,installed_SHA256=PIN,
         source_SHA256=H(Path(__file__).read_bytes()),proofs=proofs,
-        current_direction='Private6aa prepublisher child passes public32, freshreaders,195 forcedheadNMIs peractor andboth actualStart periodic Loadreturns. PendingMain/release checks being completed before native. Fast3172 has20pairednative runs withzero music input-freefullframes but extraelapsedtime. BPLfourordinarysourceactors and8native runs pass narrow contracts; broader title/catchup/ISR and normal-producer music safety gates remain open.',
+        current_direction='Hold6aa: sourcecaller checks and20native timing runs pass but noelapsed benefit over simpler3172. Prioritize3172 production gates with22finite clean-history controls. BPLordinaryfouractors,16busycatchup sourcecases andbroadernativecontrols pass untilHogan distinctmusic packet; exactcurrentPRG29owner investigation required. No installation.',
         pending=['Admitted periodic-NMI real Start, caller/stack/map/SMC/PPU source-read preservation, actual clocks/input and native pixel/audio/time qualification.',
                  'Public-loader code funding and full current Rogue-page indirect/alternate/DMC closure before any proposed lease.',
                  'Jay/Steve loader wall time, remaining character constructors and lives-screen exits.'],
@@ -256,7 +312,7 @@ def run(out):
     assert history['CURRENT_NIGHTLY']['sha256']==PIN
     history['current_revision_1225']=dict(path='docs/qa/lives-followup-1225.json',SHA256=H(data),
         installed_unchanged=PIN,goal_complete=False,
-        current='6aa public32/readers/195forcedheads each/both periodic Start Loadreturns pass; samependingMain/release checks qualify separately. Native6aa diagnostic pending.3172 has20native runs exactimages/zero music input-freefullframes but+1..2elapsedframes. BPLfourordinarysourceactors and8native runs exactimages/stageentry/actualNMIaudio, three earlystage1to0; title/catchup/ISR gates remain open. Actorconstructors still block. InstalledAEC2 unchanged.')
+        current='6aa sourcecaller and20native timing runs pass but noelapsed benefit; holdprivate andprefer simpler3172.22finite cleanhistory controls pass. BPLfourordinary/16busycatchup sourcecases pass; nativeMini/Samus/Bill/Bass/Prince controls pass, Hogan packet comparison stops on3PRG29APUwrites despiteexactimages/stageframe. Owner underreview. Actorconstructors still block. InstalledAEC2 unchanged.')
     note.write_text(json.dumps(history,indent=2)+'\n')
     assert installed.read_bytes()==before
     print('LIVES_FOLLOWUP_SAVED',len(proofs),PIN,flush=True)

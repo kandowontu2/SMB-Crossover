@@ -1,0 +1,1227 @@
+{
+  "passed": true,
+  "input_SHA256": "aec2b8664a5d7de259098605aeb0a421e35042ed9cc1b4e3bfea6fdb952de1b8",
+  "source_SHA256": "ddc8a8815841228dcfcd27410ad79914b51a44c3e90e2d84048246feb6fbcbd8",
+  "source_only_audit": true,
+  "emulator_launched": false,
+  "ROM_files": 0,
+  "new_allocation": false,
+  "compiled_and_source": {
+    "spans": [
+      {
+        "physical_PRG": 63,
+        "PC": "B400",
+        "bytes": 72,
+        "hex": "0848f017eeff5f68288d6a01a9f08d6c01a9b08d6d01a99a4cf3b52033b49005eeff5fb005a9008dff5f68288dee078d390160ad7107f00ead0260c902d007adee5f4ad001601860",
+        "SHA256": "cd77ca7bc4667fc921872e8a49b2633f00c26feda88adf2d8fa9057b5eb2158e",
+        "role": "CurrentMain gate plus exactIsActive predicate"
+      },
+      {
+        "physical_PRG": 63,
+        "PC": "B448",
+        "bytes": 16,
+        "hex": "08ad0773c908f0052033b4b0034c31b5",
+        "SHA256": "d89e3dadd0ab4e6b5f818940241ad325bd144a9a53574106cf282a9f50ce7c93",
+        "role": "NMI owner dispatch rejectsraw12 into foreign fallback"
+      },
+      {
+        "physical_PRG": 63,
+        "PC": "B531",
+        "bytes": 11,
+        "hex": "adff5f29018dff5fadda72",
+        "SHA256": "947fd9497327355496ccc658d680ecce3beb79d804c48df1d5df2fbd97a0ae19",
+        "role": "Currentforeign AudioUpdate protocolmask writer"
+      },
+      {
+        "physical_PRG": 63,
+        "PC": "B4F1",
+        "bytes": 13,
+        "hex": "adff5f2901d0068dff5f8d5470",
+        "SHA256": "a3a487ecb88d4727027df974594c795878e04b2bdd6c90f71001ae7093703eb5",
+        "role": "ActiveRogue stableACK; not theScrooge foreign path"
+      },
+      {
+        "physical_PRG": 63,
+        "PC": "B5DF",
+        "bytes": 20,
+        "hex": "a9008dff5fa9a68d6c01a9a18d6d01a98a4c5a01",
+        "SHA256": "8c3eae1be102f0620360fa848c32630cf1dadaf5aa08931cc2d0269bcb883e5e",
+        "role": "Boot-only initial protocolclear"
+      },
+      {
+        "physical_PRG": 126,
+        "PC": "82D9",
+        "bytes": 8,
+        "hex": "a9ff8d3901205983",
+        "SHA256": "c627bbdaf0284d926efbcd043a978b99f52a122f1f0cf203e3ac3a0b9fe9b055",
+        "role": "Mainbegin authenticAFF argument"
+      },
+      {
+        "physical_PRG": 126,
+        "PC": "8353",
+        "bytes": 24,
+        "hex": "a9004c5983608d6a01a9008d6c01a9b48d6d01a9bf4c5a01",
+        "SHA256": "96b9569ec232f332a5264c349a61b70f880ddf6a2ddbd41a65b38ee6e6b29e20",
+        "role": "Mainend A0 and actualFarCall toA63:B400"
+      }
+    ],
+    "source_SHA256s": {
+      "src/rogue_dawn_audio_scheduler_hooks_v5.s": "c43ef9c72fb1f553807106e7d42cf6f156719dc61b8bcf2416c5eda599b2bdf5",
+      "tools/reference/sonic_shared_audio_1110.s": "7f90dacb40743a5d5db9183fca7da71469d821fe2f12dd3cc674a73f4d1e3333",
+      "tools/audit/compose_mario_native_music_1211.py": "15946408c5d9fe06f3e9b06f80d152046fe8079990e5bcf1d7c633fa925636c2",
+      "tools/audit/compose_mario_music_current_1211.py": "b5767ba36c812a9283aec076fd6786d96875448ab5dd4480678cd4e9442c553a",
+      "tools/reference/native_game_loop_tail_1110.s": "0b57547c241bc21aa897e69a42ea4fb99acc47774a569b0da130c47fd3d9e4cd",
+      "tools/audit/check_native_game_loop_tail_1110.py": "b30c03c5488e1a6c0a6db7f436a1f997769774a8b964da48a4e5f8a34f388b3b",
+      "tools/audit/audit_current_family_commit_1130.py": "4b451cc8ebe92b7b5045e3eec81403cfaf122abe8a52a153a6afe8d685655f97"
+    },
+    "stale_sources": "Old standaloneRdsCommit5FB6 and historicalB544/B428 placements are predecessor evidence. Currentcompiled5FFF/B536/B427 bytes above own this receipt; no oldPIN qualification is relabelled.",
+    "role": "FamilyMainCommit bit0 marks liveMain context; activeRogue may use completed-count bits. Raw12 is rejected by IsActive and clears to0 at every completedMain, independent of task1/2/3. NMI AND1 preserves actualbusy1. Clear0 precedes07EE0/01390 ready publication.",
+    "safe_comparison": "Music-relative NMI buckets include following foregroundMain; moving cue origin shifts whichMain is inside bucket2. Protocol events remain owned by their actualMain/AudioUpdate contexts and must remain in rawledger. No generic5FFF-ignore rule or new byte lease follows.",
+    "open": "Busy/lag/catchupNMI and arbitraryIRQ Y/R6 ABI, title/sharedWriteTopScore and complete release/delivery qualification remain open. This receipt does not close those pathways."
+  },
+  "isolated_protocol_leaves": {
+    "passed": true,
+    "foreign_Main_end_cases": 96,
+    "SelectedCharacter": 12,
+    "OperMode": 1,
+    "tasks": [
+      1,
+      2,
+      3
+    ],
+    "valid_input_P_values": [
+      50,
+      51,
+      54,
+      55,
+      58,
+      59,
+      62,
+      63,
+      114,
+      115,
+      118,
+      119,
+      122,
+      123,
+      126,
+      127
+    ],
+    "Main_end_order": [
+      [
+        "5FFF",
+        0
+      ],
+      [
+        "07EE",
+        0
+      ],
+      [
+        "0139",
+        0
+      ]
+    ],
+    "audio_mask_cases": 256,
+    "mask_examples": [
+      {
+        "before": 0,
+        "after": 0
+      },
+      {
+        "before": 1,
+        "after": 1
+      },
+      {
+        "before": 2,
+        "after": 0
+      },
+      {
+        "before": 3,
+        "after": 1
+      },
+      {
+        "before": 6,
+        "after": 0
+      },
+      {
+        "before": 7,
+        "after": 1
+      },
+      {
+        "before": 255,
+        "after": 1
+      }
+    ],
+    "busy_mask_preserves_one": true,
+    "source_INC_model_writes": [
+      1
+    ],
+    "native_INC_bus_writes": [
+      0,
+      1
+    ],
+    "scope": "Isolated current A63 protocol leaves only. py65 omits NMOS6502 RMW dummy old-value write; native bus metadata below explicitly binds both old/final writes. No Main/NMI schedule, song tick or IRQ qualification."
+  },
+  "root_native_binding": {
+    "passed": true,
+    "path": "build\\card-music-bpl-native-1225\\receipt.json",
+    "SHA256": "9afcec2bea9f5de3a1979fb4845ce0c58c28c3e5a8b7df3a3d7f649a8959aef7",
+    "native_observer_source_SHA256": "9db85d2b5c0fe9d694c054ea9307e03f101c30b02d9176e91976b85eb480a9e5",
+    "rows": [
+      {
+        "name": "MARIO",
+        "kind": "AEC2",
+        "stage_frame": 607,
+        "stage_phase": {
+          "frames": 3,
+          "input_free_frames": 0
+        },
+        "events": [
+          {
+            "NMI": 1,
+            "PC": 46393,
+            "address": 24575,
+            "cycle": 18045924,
+            "frame": 606,
+            "in_NMI": true,
+            "physical_address": 521529,
+            "physical_type": 47,
+            "value": 0,
+            "physical_PRG": 63,
+            "instruction_head": "B536",
+            "role": "AudioUpdate foreign-owner AND1 protocol acknowledgement"
+          },
+          {
+            "NMI": 1,
+            "PC": 46087,
+            "address": 24575,
+            "cycle": 18047367,
+            "frame": 606,
+            "in_NMI": false,
+            "physical_address": 521223,
+            "physical_type": 47,
+            "value": 0,
+            "physical_PRG": 63,
+            "instruction_head": "B404",
+            "role": "Foreground Main-begin INC dummy/final bus writes"
+          },
+          {
+            "NMI": 1,
+            "PC": 46087,
+            "address": 24575,
+            "cycle": 18047368,
+            "frame": 606,
+            "in_NMI": false,
+            "physical_address": 521223,
+            "physical_type": 47,
+            "value": 1,
+            "physical_PRG": 63,
+            "instruction_head": "B404",
+            "role": "Foreground Main-begin INC dummy/final bus writes"
+          },
+          {
+            "NMI": 1,
+            "PC": 46122,
+            "address": 24575,
+            "cycle": 18052023,
+            "frame": 606,
+            "in_NMI": false,
+            "physical_address": 521258,
+            "physical_type": 47,
+            "value": 0,
+            "physical_PRG": 63,
+            "instruction_head": "B427",
+            "role": "Foreground foreign Main-end clear before ready publication"
+          },
+          {
+            "NMI": 2,
+            "PC": 46393,
+            "address": 24575,
+            "cycle": 18075725,
+            "frame": 607,
+            "in_NMI": true,
+            "physical_address": 521529,
+            "physical_type": 47,
+            "value": 0,
+            "physical_PRG": 63,
+            "instruction_head": "B536",
+            "role": "AudioUpdate foreign-owner AND1 protocol acknowledgement"
+          },
+          {
+            "NMI": 2,
+            "PC": 46087,
+            "address": 24575,
+            "cycle": 18076434,
+            "frame": 607,
+            "in_NMI": false,
+            "physical_address": 521223,
+            "physical_type": 47,
+            "value": 0,
+            "physical_PRG": 63,
+            "instruction_head": "B404",
+            "role": "Foreground Main-begin INC dummy/final bus writes"
+          },
+          {
+            "NMI": 2,
+            "PC": 46087,
+            "address": 24575,
+            "cycle": 18076435,
+            "frame": 607,
+            "in_NMI": false,
+            "physical_address": 521223,
+            "physical_type": 47,
+            "value": 1,
+            "physical_PRG": 63,
+            "instruction_head": "B404",
+            "role": "Foreground Main-begin INC dummy/final bus writes"
+          },
+          {
+            "NMI": 2,
+            "PC": 46122,
+            "address": 24575,
+            "cycle": 18087509,
+            "frame": 607,
+            "in_NMI": false,
+            "physical_address": 521258,
+            "physical_type": 47,
+            "value": 0,
+            "physical_PRG": 63,
+            "instruction_head": "B427",
+            "role": "Foreground foreign Main-end clear before ready publication"
+          }
+        ],
+        "image_SHA256s": [
+          "81291757880732628c9fb26dc47aacf002faad1a03cc4b345d33a19d3d6e4bc9",
+          "69442bf8e701cc63468a25e9200797de1103b61a38e2040db160dd196be2af7b"
+        ],
+        "source_native_script_SHA256": "e4ab711bad55de250ef1b110f83fdd93df69d0d3eb78b9bd3a95813156e995a9"
+      },
+      {
+        "name": "MARIO",
+        "kind": "private",
+        "stage_frame": 607,
+        "stage_phase": {
+          "frames": 3,
+          "input_free_frames": 0
+        },
+        "events": [
+          {
+            "NMI": 1,
+            "PC": 46393,
+            "address": 24575,
+            "cycle": 18016144,
+            "frame": 605,
+            "in_NMI": true,
+            "physical_address": 521529,
+            "physical_type": 47,
+            "value": 0,
+            "physical_PRG": 63,
+            "instruction_head": "B536",
+            "role": "AudioUpdate foreign-owner AND1 protocol acknowledgement"
+          },
+          {
+            "NMI": 1,
+            "PC": 46087,
+            "address": 24575,
+            "cycle": 18017587,
+            "frame": 605,
+            "in_NMI": false,
+            "physical_address": 521223,
+            "physical_type": 47,
+            "value": 0,
+            "physical_PRG": 63,
+            "instruction_head": "B404",
+            "role": "Foreground Main-begin INC dummy/final bus writes"
+          },
+          {
+            "NMI": 1,
+            "PC": 46087,
+            "address": 24575,
+            "cycle": 18017588,
+            "frame": 605,
+            "in_NMI": false,
+            "physical_address": 521223,
+            "physical_type": 47,
+            "value": 1,
+            "physical_PRG": 63,
+            "instruction_head": "B404",
+            "role": "Foreground Main-begin INC dummy/final bus writes"
+          },
+          {
+            "NMI": 1,
+            "PC": 46122,
+            "address": 24575,
+            "cycle": 18019768,
+            "frame": 605,
+            "in_NMI": false,
+            "physical_address": 521258,
+            "physical_type": 47,
+            "value": 0,
+            "physical_PRG": 63,
+            "instruction_head": "B427",
+            "role": "Foreground foreign Main-end clear before ready publication"
+          },
+          {
+            "NMI": 2,
+            "PC": 46393,
+            "address": 24575,
+            "cycle": 18045926,
+            "frame": 606,
+            "in_NMI": true,
+            "physical_address": 521529,
+            "physical_type": 47,
+            "value": 0,
+            "physical_PRG": 63,
+            "instruction_head": "B536",
+            "role": "AudioUpdate foreign-owner AND1 protocol acknowledgement"
+          },
+          {
+            "NMI": 2,
+            "PC": 46087,
+            "address": 24575,
+            "cycle": 18046638,
+            "frame": 606,
+            "in_NMI": false,
+            "physical_address": 521223,
+            "physical_type": 47,
+            "value": 0,
+            "physical_PRG": 63,
+            "instruction_head": "B404",
+            "role": "Foreground Main-begin INC dummy/final bus writes"
+          },
+          {
+            "NMI": 2,
+            "PC": 46087,
+            "address": 24575,
+            "cycle": 18046639,
+            "frame": 606,
+            "in_NMI": false,
+            "physical_address": 521223,
+            "physical_type": 47,
+            "value": 1,
+            "physical_PRG": 63,
+            "instruction_head": "B404",
+            "role": "Foreground Main-begin INC dummy/final bus writes"
+          },
+          {
+            "NMI": 2,
+            "PC": 46122,
+            "address": 24575,
+            "cycle": 18051294,
+            "frame": 606,
+            "in_NMI": false,
+            "physical_address": 521258,
+            "physical_type": 47,
+            "value": 0,
+            "physical_PRG": 63,
+            "instruction_head": "B427",
+            "role": "Foreground foreign Main-end clear before ready publication"
+          }
+        ],
+        "image_SHA256s": [
+          "81291757880732628c9fb26dc47aacf002faad1a03cc4b345d33a19d3d6e4bc9",
+          "69442bf8e701cc63468a25e9200797de1103b61a38e2040db160dd196be2af7b"
+        ],
+        "source_native_script_SHA256": "29fc383406961885cc59d9d6360736ae3db2bdab6d7173d4e955268d1b6e3112"
+      },
+      {
+        "name": "SCROOGE MCDUCK",
+        "kind": "AEC2",
+        "stage_frame": 607,
+        "stage_phase": {
+          "frames": 3,
+          "input_free_frames": 1
+        },
+        "events": [
+          {
+            "NMI": 1,
+            "PC": 46393,
+            "address": 24575,
+            "cycle": 18045924,
+            "frame": 606,
+            "in_NMI": true,
+            "physical_address": 521529,
+            "physical_type": 47,
+            "value": 0,
+            "physical_PRG": 63,
+            "instruction_head": "B536",
+            "role": "AudioUpdate foreign-owner AND1 protocol acknowledgement"
+          },
+          {
+            "NMI": 1,
+            "PC": 46087,
+            "address": 24575,
+            "cycle": 18054581,
+            "frame": 606,
+            "in_NMI": false,
+            "physical_address": 521223,
+            "physical_type": 47,
+            "value": 0,
+            "physical_PRG": 63,
+            "instruction_head": "B404",
+            "role": "Foreground Main-begin INC dummy/final bus writes"
+          },
+          {
+            "NMI": 1,
+            "PC": 46087,
+            "address": 24575,
+            "cycle": 18054582,
+            "frame": 606,
+            "in_NMI": false,
+            "physical_address": 521223,
+            "physical_type": 47,
+            "value": 1,
+            "physical_PRG": 63,
+            "instruction_head": "B404",
+            "role": "Foreground Main-begin INC dummy/final bus writes"
+          },
+          {
+            "NMI": 1,
+            "PC": 46122,
+            "address": 24575,
+            "cycle": 18059247,
+            "frame": 606,
+            "in_NMI": false,
+            "physical_address": 521258,
+            "physical_type": 47,
+            "value": 0,
+            "physical_PRG": 63,
+            "instruction_head": "B427",
+            "role": "Foreground foreign Main-end clear before ready publication"
+          },
+          {
+            "NMI": 2,
+            "PC": 46393,
+            "address": 24575,
+            "cycle": 18075824,
+            "frame": 607,
+            "in_NMI": true,
+            "physical_address": 521529,
+            "physical_type": 47,
+            "value": 0,
+            "physical_PRG": 63,
+            "instruction_head": "B536",
+            "role": "AudioUpdate foreign-owner AND1 protocol acknowledgement"
+          },
+          {
+            "NMI": 2,
+            "PC": 46087,
+            "address": 24575,
+            "cycle": 18090553,
+            "frame": 607,
+            "in_NMI": false,
+            "physical_address": 521223,
+            "physical_type": 47,
+            "value": 0,
+            "physical_PRG": 63,
+            "instruction_head": "B404",
+            "role": "Foreground Main-begin INC dummy/final bus writes"
+          },
+          {
+            "NMI": 2,
+            "PC": 46087,
+            "address": 24575,
+            "cycle": 18090554,
+            "frame": 607,
+            "in_NMI": false,
+            "physical_address": 521223,
+            "physical_type": 47,
+            "value": 1,
+            "physical_PRG": 63,
+            "instruction_head": "B404",
+            "role": "Foreground Main-begin INC dummy/final bus writes"
+          }
+        ],
+        "image_SHA256s": [
+          "6f595197a5237dc596fd62107e7a6fe44633a7451b6666212a00dc08359a7936",
+          "7ea5330e7c3e2fd1a4a1dc4a4a5d787c1838c704bdba34122a045bb5dbcc261b"
+        ],
+        "source_native_script_SHA256": "f99e7e42aa03c76e873d4a5ef71278fc608e2da42648597a27db76013dd1cace"
+      },
+      {
+        "name": "SCROOGE MCDUCK",
+        "kind": "private",
+        "stage_frame": 607,
+        "stage_phase": {
+          "frames": 3,
+          "input_free_frames": 0
+        },
+        "events": [
+          {
+            "NMI": 1,
+            "PC": 46393,
+            "address": 24575,
+            "cycle": 18016144,
+            "frame": 605,
+            "in_NMI": true,
+            "physical_address": 521529,
+            "physical_type": 47,
+            "value": 0,
+            "physical_PRG": 63,
+            "instruction_head": "B536",
+            "role": "AudioUpdate foreign-owner AND1 protocol acknowledgement"
+          },
+          {
+            "NMI": 1,
+            "PC": 46087,
+            "address": 24575,
+            "cycle": 18024804,
+            "frame": 605,
+            "in_NMI": false,
+            "physical_address": 521223,
+            "physical_type": 47,
+            "value": 0,
+            "physical_PRG": 63,
+            "instruction_head": "B404",
+            "role": "Foreground Main-begin INC dummy/final bus writes"
+          },
+          {
+            "NMI": 1,
+            "PC": 46087,
+            "address": 24575,
+            "cycle": 18024805,
+            "frame": 605,
+            "in_NMI": false,
+            "physical_address": 521223,
+            "physical_type": 47,
+            "value": 1,
+            "physical_PRG": 63,
+            "instruction_head": "B404",
+            "role": "Foreground Main-begin INC dummy/final bus writes"
+          },
+          {
+            "NMI": 1,
+            "PC": 46122,
+            "address": 24575,
+            "cycle": 18026995,
+            "frame": 605,
+            "in_NMI": false,
+            "physical_address": 521258,
+            "physical_type": 47,
+            "value": 0,
+            "physical_PRG": 63,
+            "instruction_head": "B427",
+            "role": "Foreground foreign Main-end clear before ready publication"
+          },
+          {
+            "NMI": 2,
+            "PC": 46393,
+            "address": 24575,
+            "cycle": 18046025,
+            "frame": 606,
+            "in_NMI": true,
+            "physical_address": 521529,
+            "physical_type": 47,
+            "value": 0,
+            "physical_PRG": 63,
+            "instruction_head": "B536",
+            "role": "AudioUpdate foreign-owner AND1 protocol acknowledgement"
+          },
+          {
+            "NMI": 2,
+            "PC": 46087,
+            "address": 24575,
+            "cycle": 18060628,
+            "frame": 606,
+            "in_NMI": false,
+            "physical_address": 521223,
+            "physical_type": 47,
+            "value": 0,
+            "physical_PRG": 63,
+            "instruction_head": "B404",
+            "role": "Foreground Main-begin INC dummy/final bus writes"
+          },
+          {
+            "NMI": 2,
+            "PC": 46087,
+            "address": 24575,
+            "cycle": 18060629,
+            "frame": 606,
+            "in_NMI": false,
+            "physical_address": 521223,
+            "physical_type": 47,
+            "value": 1,
+            "physical_PRG": 63,
+            "instruction_head": "B404",
+            "role": "Foreground Main-begin INC dummy/final bus writes"
+          },
+          {
+            "NMI": 2,
+            "PC": 46122,
+            "address": 24575,
+            "cycle": 18065294,
+            "frame": 606,
+            "in_NMI": false,
+            "physical_address": 521258,
+            "physical_type": 47,
+            "value": 0,
+            "physical_PRG": 63,
+            "instruction_head": "B427",
+            "role": "Foreground foreign Main-end clear before ready publication"
+          }
+        ],
+        "image_SHA256s": [
+          "6f595197a5237dc596fd62107e7a6fe44633a7451b6666212a00dc08359a7936",
+          "7ea5330e7c3e2fd1a4a1dc4a4a5d787c1838c704bdba34122a045bb5dbcc261b"
+        ],
+        "source_native_script_SHA256": "89c939649ffcc38a769046e4eae8de5f9c6c8661416ba210dbbd2465e111f78b"
+      },
+      {
+        "name": "KIRBY",
+        "kind": "AEC2",
+        "stage_frame": 670,
+        "stage_phase": {
+          "frames": 3,
+          "input_free_frames": 1
+        },
+        "events": [
+          {
+            "NMI": 1,
+            "PC": 46393,
+            "address": 24575,
+            "cycle": 19922176,
+            "frame": 669,
+            "in_NMI": true,
+            "physical_address": 521529,
+            "physical_type": 47,
+            "value": 0,
+            "physical_PRG": 63,
+            "instruction_head": "B536",
+            "role": "AudioUpdate foreign-owner AND1 protocol acknowledgement"
+          },
+          {
+            "NMI": 1,
+            "PC": 46087,
+            "address": 24575,
+            "cycle": 19932771,
+            "frame": 669,
+            "in_NMI": false,
+            "physical_address": 521223,
+            "physical_type": 47,
+            "value": 0,
+            "physical_PRG": 63,
+            "instruction_head": "B404",
+            "role": "Foreground Main-begin INC dummy/final bus writes"
+          },
+          {
+            "NMI": 1,
+            "PC": 46087,
+            "address": 24575,
+            "cycle": 19932772,
+            "frame": 669,
+            "in_NMI": false,
+            "physical_address": 521223,
+            "physical_type": 47,
+            "value": 1,
+            "physical_PRG": 63,
+            "instruction_head": "B404",
+            "role": "Foreground Main-begin INC dummy/final bus writes"
+          },
+          {
+            "NMI": 1,
+            "PC": 46122,
+            "address": 24575,
+            "cycle": 19936908,
+            "frame": 669,
+            "in_NMI": false,
+            "physical_address": 521258,
+            "physical_type": 47,
+            "value": 0,
+            "physical_PRG": 63,
+            "instruction_head": "B427",
+            "role": "Foreground foreign Main-end clear before ready publication"
+          },
+          {
+            "NMI": 2,
+            "PC": 46393,
+            "address": 24575,
+            "cycle": 19951975,
+            "frame": 670,
+            "in_NMI": true,
+            "physical_address": 521529,
+            "physical_type": 47,
+            "value": 0,
+            "physical_PRG": 63,
+            "instruction_head": "B536",
+            "role": "AudioUpdate foreign-owner AND1 protocol acknowledgement"
+          },
+          {
+            "NMI": 2,
+            "PC": 46087,
+            "address": 24575,
+            "cycle": 19974868,
+            "frame": 670,
+            "in_NMI": false,
+            "physical_address": 521223,
+            "physical_type": 47,
+            "value": 0,
+            "physical_PRG": 63,
+            "instruction_head": "B404",
+            "role": "Foreground Main-begin INC dummy/final bus writes"
+          },
+          {
+            "NMI": 2,
+            "PC": 46087,
+            "address": 24575,
+            "cycle": 19974869,
+            "frame": 670,
+            "in_NMI": false,
+            "physical_address": 521223,
+            "physical_type": 47,
+            "value": 1,
+            "physical_PRG": 63,
+            "instruction_head": "B404",
+            "role": "Foreground Main-begin INC dummy/final bus writes"
+          }
+        ],
+        "image_SHA256s": [
+          "33f5bf75cbe2e32128103cc240bc74ad817c031c666bd1774a1f4911b806c70e",
+          "a2d151589e39cd8cb13a3500ea65134b772ed375d196eb1164b50ec2e8744c35"
+        ],
+        "source_native_script_SHA256": "7ae9539d0019f45e11600d8baa975f7a190ef289eaa956b337bfcc98f7d0406a"
+      },
+      {
+        "name": "KIRBY",
+        "kind": "private",
+        "stage_frame": 670,
+        "stage_phase": {
+          "frames": 4,
+          "input_free_frames": 0
+        },
+        "events": [
+          {
+            "NMI": 1,
+            "PC": 46393,
+            "address": 24575,
+            "cycle": 19892394,
+            "frame": 668,
+            "in_NMI": true,
+            "physical_address": 521529,
+            "physical_type": 47,
+            "value": 0,
+            "physical_PRG": 63,
+            "instruction_head": "B536",
+            "role": "AudioUpdate foreign-owner AND1 protocol acknowledgement"
+          },
+          {
+            "NMI": 1,
+            "PC": 46087,
+            "address": 24575,
+            "cycle": 19902989,
+            "frame": 668,
+            "in_NMI": false,
+            "physical_address": 521223,
+            "physical_type": 47,
+            "value": 0,
+            "physical_PRG": 63,
+            "instruction_head": "B404",
+            "role": "Foreground Main-begin INC dummy/final bus writes"
+          },
+          {
+            "NMI": 1,
+            "PC": 46087,
+            "address": 24575,
+            "cycle": 19902990,
+            "frame": 668,
+            "in_NMI": false,
+            "physical_address": 521223,
+            "physical_type": 47,
+            "value": 1,
+            "physical_PRG": 63,
+            "instruction_head": "B404",
+            "role": "Foreground Main-begin INC dummy/final bus writes"
+          },
+          {
+            "NMI": 1,
+            "PC": 46122,
+            "address": 24575,
+            "cycle": 19904651,
+            "frame": 668,
+            "in_NMI": false,
+            "physical_address": 521258,
+            "physical_type": 47,
+            "value": 0,
+            "physical_PRG": 63,
+            "instruction_head": "B427",
+            "role": "Foreground foreign Main-end clear before ready publication"
+          },
+          {
+            "NMI": 2,
+            "PC": 46393,
+            "address": 24575,
+            "cycle": 19922178,
+            "frame": 669,
+            "in_NMI": true,
+            "physical_address": 521529,
+            "physical_type": 47,
+            "value": 0,
+            "physical_PRG": 63,
+            "instruction_head": "B536",
+            "role": "AudioUpdate foreign-owner AND1 protocol acknowledgement"
+          },
+          {
+            "NMI": 2,
+            "PC": 46087,
+            "address": 24575,
+            "cycle": 19944947,
+            "frame": 669,
+            "in_NMI": false,
+            "physical_address": 521223,
+            "physical_type": 47,
+            "value": 0,
+            "physical_PRG": 63,
+            "instruction_head": "B404",
+            "role": "Foreground Main-begin INC dummy/final bus writes"
+          },
+          {
+            "NMI": 2,
+            "PC": 46087,
+            "address": 24575,
+            "cycle": 19944948,
+            "frame": 669,
+            "in_NMI": false,
+            "physical_address": 521223,
+            "physical_type": 47,
+            "value": 1,
+            "physical_PRG": 63,
+            "instruction_head": "B404",
+            "role": "Foreground Main-begin INC dummy/final bus writes"
+          },
+          {
+            "NMI": 2,
+            "PC": 46122,
+            "address": 24575,
+            "cycle": 19949122,
+            "frame": 669,
+            "in_NMI": false,
+            "physical_address": 521258,
+            "physical_type": 47,
+            "value": 0,
+            "physical_PRG": 63,
+            "instruction_head": "B427",
+            "role": "Foreground foreign Main-end clear before ready publication"
+          }
+        ],
+        "image_SHA256s": [
+          "33f5bf75cbe2e32128103cc240bc74ad817c031c666bd1774a1f4911b806c70e",
+          "a2d151589e39cd8cb13a3500ea65134b772ed375d196eb1164b50ec2e8744c35"
+        ],
+        "source_native_script_SHA256": "f13aec42f19328090b26b8ae4d82c301f4228ca8bd7cbe0ce0e2140ae743b875"
+      },
+      {
+        "name": "OCTOPUS",
+        "kind": "AEC2",
+        "stage_frame": 649,
+        "stage_phase": {
+          "frames": 3,
+          "input_free_frames": 1
+        },
+        "events": [
+          {
+            "NMI": 1,
+            "PC": 46393,
+            "address": 24575,
+            "cycle": 19296868,
+            "frame": 648,
+            "in_NMI": true,
+            "physical_address": 521529,
+            "physical_type": 47,
+            "value": 0,
+            "physical_PRG": 63,
+            "instruction_head": "B536",
+            "role": "AudioUpdate foreign-owner AND1 protocol acknowledgement"
+          },
+          {
+            "NMI": 1,
+            "PC": 46087,
+            "address": 24575,
+            "cycle": 19307775,
+            "frame": 648,
+            "in_NMI": false,
+            "physical_address": 521223,
+            "physical_type": 47,
+            "value": 0,
+            "physical_PRG": 63,
+            "instruction_head": "B404",
+            "role": "Foreground Main-begin INC dummy/final bus writes"
+          },
+          {
+            "NMI": 1,
+            "PC": 46087,
+            "address": 24575,
+            "cycle": 19307776,
+            "frame": 648,
+            "in_NMI": false,
+            "physical_address": 521223,
+            "physical_type": 47,
+            "value": 1,
+            "physical_PRG": 63,
+            "instruction_head": "B404",
+            "role": "Foreground Main-begin INC dummy/final bus writes"
+          },
+          {
+            "NMI": 1,
+            "PC": 46122,
+            "address": 24575,
+            "cycle": 19312060,
+            "frame": 648,
+            "in_NMI": false,
+            "physical_address": 521258,
+            "physical_type": 47,
+            "value": 0,
+            "physical_PRG": 63,
+            "instruction_head": "B427",
+            "role": "Foreground foreign Main-end clear before ready publication"
+          },
+          {
+            "NMI": 2,
+            "PC": 46393,
+            "address": 24575,
+            "cycle": 19326667,
+            "frame": 649,
+            "in_NMI": true,
+            "physical_address": 521529,
+            "physical_type": 47,
+            "value": 0,
+            "physical_PRG": 63,
+            "instruction_head": "B536",
+            "role": "AudioUpdate foreign-owner AND1 protocol acknowledgement"
+          },
+          {
+            "NMI": 2,
+            "PC": 46087,
+            "address": 24575,
+            "cycle": 19349150,
+            "frame": 649,
+            "in_NMI": false,
+            "physical_address": 521223,
+            "physical_type": 47,
+            "value": 0,
+            "physical_PRG": 63,
+            "instruction_head": "B404",
+            "role": "Foreground Main-begin INC dummy/final bus writes"
+          },
+          {
+            "NMI": 2,
+            "PC": 46087,
+            "address": 24575,
+            "cycle": 19349151,
+            "frame": 649,
+            "in_NMI": false,
+            "physical_address": 521223,
+            "physical_type": 47,
+            "value": 1,
+            "physical_PRG": 63,
+            "instruction_head": "B404",
+            "role": "Foreground Main-begin INC dummy/final bus writes"
+          }
+        ],
+        "image_SHA256s": [
+          "970ae730ee2f914394d0d08e982d349b98930cd49bb50e0f23631da3a43980e7",
+          "9931195e978a0347eb5e5360a2915512c408180a1d7fb30ca3bc74aa095f9f52"
+        ],
+        "source_native_script_SHA256": "61599266ff72277f6020c9d1ac23c6ca7702bf1952151a1e49c0d5e34c0b5078"
+      },
+      {
+        "name": "OCTOPUS",
+        "kind": "private",
+        "stage_frame": 649,
+        "stage_phase": {
+          "frames": 3,
+          "input_free_frames": 0
+        },
+        "events": [
+          {
+            "NMI": 1,
+            "PC": 46393,
+            "address": 24575,
+            "cycle": 19267086,
+            "frame": 647,
+            "in_NMI": true,
+            "physical_address": 521529,
+            "physical_type": 47,
+            "value": 0,
+            "physical_PRG": 63,
+            "instruction_head": "B536",
+            "role": "AudioUpdate foreign-owner AND1 protocol acknowledgement"
+          },
+          {
+            "NMI": 1,
+            "PC": 46087,
+            "address": 24575,
+            "cycle": 19277990,
+            "frame": 647,
+            "in_NMI": false,
+            "physical_address": 521223,
+            "physical_type": 47,
+            "value": 0,
+            "physical_PRG": 63,
+            "instruction_head": "B404",
+            "role": "Foreground Main-begin INC dummy/final bus writes"
+          },
+          {
+            "NMI": 1,
+            "PC": 46087,
+            "address": 24575,
+            "cycle": 19277991,
+            "frame": 647,
+            "in_NMI": false,
+            "physical_address": 521223,
+            "physical_type": 47,
+            "value": 1,
+            "physical_PRG": 63,
+            "instruction_head": "B404",
+            "role": "Foreground Main-begin INC dummy/final bus writes"
+          },
+          {
+            "NMI": 1,
+            "PC": 46122,
+            "address": 24575,
+            "cycle": 19279800,
+            "frame": 647,
+            "in_NMI": false,
+            "physical_address": 521258,
+            "physical_type": 47,
+            "value": 0,
+            "physical_PRG": 63,
+            "instruction_head": "B427",
+            "role": "Foreground foreign Main-end clear before ready publication"
+          },
+          {
+            "NMI": 2,
+            "PC": 46393,
+            "address": 24575,
+            "cycle": 19296866,
+            "frame": 648,
+            "in_NMI": true,
+            "physical_address": 521529,
+            "physical_type": 47,
+            "value": 0,
+            "physical_PRG": 63,
+            "instruction_head": "B536",
+            "role": "AudioUpdate foreign-owner AND1 protocol acknowledgement"
+          },
+          {
+            "NMI": 2,
+            "PC": 46087,
+            "address": 24575,
+            "cycle": 19319223,
+            "frame": 648,
+            "in_NMI": false,
+            "physical_address": 521223,
+            "physical_type": 47,
+            "value": 0,
+            "physical_PRG": 63,
+            "instruction_head": "B404",
+            "role": "Foreground Main-begin INC dummy/final bus writes"
+          },
+          {
+            "NMI": 2,
+            "PC": 46087,
+            "address": 24575,
+            "cycle": 19319224,
+            "frame": 648,
+            "in_NMI": false,
+            "physical_address": 521223,
+            "physical_type": 47,
+            "value": 1,
+            "physical_PRG": 63,
+            "instruction_head": "B404",
+            "role": "Foreground Main-begin INC dummy/final bus writes"
+          },
+          {
+            "NMI": 2,
+            "PC": 46122,
+            "address": 24575,
+            "cycle": 19323508,
+            "frame": 648,
+            "in_NMI": false,
+            "physical_address": 521258,
+            "physical_type": 47,
+            "value": 0,
+            "physical_PRG": 63,
+            "instruction_head": "B427",
+            "role": "Foreground foreign Main-end clear before ready publication"
+          }
+        ],
+        "image_SHA256s": [
+          "970ae730ee2f914394d0d08e982d349b98930cd49bb50e0f23631da3a43980e7",
+          "9931195e978a0347eb5e5360a2915512c408180a1d7fb30ca3bc74aa095f9f52"
+        ],
+        "source_native_script_SHA256": "95860e704907bfff80263b15c1c7ecf6e3be1f178e3071b1b4c82f513409fa66"
+      }
+    ],
+    "pairs": [
+      {
+        "name": "MARIO",
+        "inside_NMI_packets_exact": true,
+        "images_exact": true,
+        "stage_frame": 607,
+        "stage_input_free_frames": [
+          0,
+          0
+        ],
+        "relative_NMI2_protocol_counts": [
+          4,
+          4
+        ],
+        "extra_candidate_write_is_Main_end": false
+      },
+      {
+        "name": "SCROOGE MCDUCK",
+        "inside_NMI_packets_exact": true,
+        "images_exact": true,
+        "stage_frame": 607,
+        "stage_input_free_frames": [
+          1,
+          0
+        ],
+        "relative_NMI2_protocol_counts": [
+          3,
+          4
+        ],
+        "extra_candidate_write_is_Main_end": true
+      },
+      {
+        "name": "KIRBY",
+        "inside_NMI_packets_exact": true,
+        "images_exact": true,
+        "stage_frame": 670,
+        "stage_input_free_frames": [
+          1,
+          0
+        ],
+        "relative_NMI2_protocol_counts": [
+          3,
+          4
+        ],
+        "extra_candidate_write_is_Main_end": true
+      },
+      {
+        "name": "OCTOPUS",
+        "inside_NMI_packets_exact": true,
+        "images_exact": true,
+        "stage_frame": 649,
+        "stage_input_free_frames": [
+          1,
+          0
+        ],
+        "relative_NMI2_protocol_counts": [
+          3,
+          4
+        ],
+        "extra_candidate_write_is_Main_end": true
+      }
+    ],
+    "previous_failed_attempts": [
+      {
+        "source_SHA256": "87f2cdecfcacc5d6e3d3c93211bfac52e31a5b9a987f5a7e0841e6857a14d141",
+        "failure": "AssertionError(('Audio packet differs', 'SCROOGE MCDUCK'))",
+        "exact_evidence": "docs/qa/card-music-bpl-native-initial-1225.json",
+        "exact_evidence_SHA256": "42a7284c97151bb45f389ead72d293e02ffccba4cdb241316cf4bec5df276f45"
+      }
+    ],
+    "meaning": "All relevant native5FFF accesses are physicallyPRG63. Write-time PCs B539/B407/B42A are advanced callback PCs, mapped to headsB536/B404/B427 using exact three-byte instructions and physicalcodeoffsets. INC emits old0 andfinal1 on consecutivecycles. ExtraScrooge/Kirby/Octopus relativeNMI2 zero is foreground Main-end, not an extra AudioUpdate write.",
+    "scope": "Retained root-run private native diagnostics only. This audit launches no emulator, does not relabel them as installed delivery, and retains the initial broad-window failure."
+  }
+}
