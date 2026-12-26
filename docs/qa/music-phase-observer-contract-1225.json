@@ -1,0 +1,371 @@
+{
+  "passed": true,
+  "source_only": true,
+  "ROM_files": 0,
+  "Mesen": false,
+  "source_SHA256": "a1766660f7d7c21e8ebfce63429b93505039f7e77e6e3d9976dc80dac8f61987",
+  "observer_SHA256": "bebcfddc79a43f15a4d481ab28fb13815fbf2690494892d459f552111744c6e2",
+  "cases": 21,
+  "rows": [
+    {
+      "case": "edge_not_early_at_89340_dots",
+      "observed": [
+        89340,
+        0
+      ]
+    },
+    {
+      "case": "next_instruction_crosses_89342_dot_edge",
+      "observed": [
+        89343,
+        1,
+        89342
+      ]
+    },
+    {
+      "case": "status_observes_vblank",
+      "observed": 163
+    },
+    {
+      "case": "status_read_clears_flag",
+      "observed": 35
+    },
+    {
+      "case": "status_read_retains_already_latched_edge",
+      "observed": 1
+    },
+    {
+      "case": "disable_retains_already_latched_edge",
+      "observed": 1
+    },
+    {
+      "case": "enable_after_status_clear_has_no_rising_edge",
+      "observed": 1
+    },
+    {
+      "case": "next_periodic_edge_uses_dot_not_rounded_frame_cycles",
+      "observed": [
+        178686,
+        2,
+        178684
+      ]
+    },
+    {
+      "case": "enable_during_initial_set_flag_latches_edge",
+      "observed": [
+        1,
+        0
+      ]
+    },
+    {
+      "case": "repeated_enabled_control_does_not_retrigger",
+      "observed": 1
+    },
+    {
+      "case": "new_off_on_transition_during_vblank",
+      "observed": 2
+    },
+    {
+      "case": "blank_interval_has_not_ended_at_6819_dots",
+      "observed": true
+    },
+    {
+      "case": "blank_interval_has_ended_at_6822_dots",
+      "observed": false
+    },
+    {
+      "case": "DMC_cannot_silently_omit_DMA",
+      "observed": "refused"
+    },
+    {
+      "case": "setup_scheduler_cannot_rearm_inside_Load",
+      "observed": "refused"
+    },
+    {
+      "case": "address_pair_sets_t_v_and_resets_w",
+      "observed": [
+        8110,
+        8110,
+        0,
+        0
+      ]
+    },
+    {
+      "case": "scroll_writes_change_t_without_repairing_v",
+      "observed": [
+        11333,
+        8110,
+        0,
+        0
+      ]
+    },
+    {
+      "case": "unit_read_increment",
+      "observed": 8111
+    },
+    {
+      "case": "control_selects_32_byte_increment",
+      "observed": 8143
+    },
+    {
+      "case": "first_address_write_sets_w",
+      "observed": 1
+    },
+    {
+      "case": "status_resets_w_without_repairing_v",
+      "observed": [
+        0,
+        8143
+      ]
+    }
+  ],
+  "scope": "Isolated diagnostic Phase/PPUShadow contracts only. No Start, CPU execution, subcycle MMIO/DMA, native cadence, ROM or delivery qualification.",
+  "previous_results": [
+    {
+      "passed": true,
+      "source_only": true,
+      "ROM_files": 0,
+      "Mesen": false,
+      "source_SHA256": "a1766660f7d7c21e8ebfce63429b93505039f7e77e6e3d9976dc80dac8f61987",
+      "observer_SHA256": "6be74e0b5be45b6f250be5834fc26fdabdd6cbff63e679891b673b29e61c1d76",
+      "cases": 21,
+      "rows": [
+        {
+          "case": "edge_not_early_at_89340_dots",
+          "observed": [
+            89340,
+            0
+          ]
+        },
+        {
+          "case": "next_instruction_crosses_89342_dot_edge",
+          "observed": [
+            89343,
+            1,
+            89342
+          ]
+        },
+        {
+          "case": "status_observes_vblank",
+          "observed": 163
+        },
+        {
+          "case": "status_read_clears_flag",
+          "observed": 35
+        },
+        {
+          "case": "status_read_retains_already_latched_edge",
+          "observed": 1
+        },
+        {
+          "case": "disable_retains_already_latched_edge",
+          "observed": 1
+        },
+        {
+          "case": "enable_after_status_clear_has_no_rising_edge",
+          "observed": 1
+        },
+        {
+          "case": "next_periodic_edge_uses_dot_not_rounded_frame_cycles",
+          "observed": [
+            178686,
+            2,
+            178684
+          ]
+        },
+        {
+          "case": "enable_during_initial_set_flag_latches_edge",
+          "observed": [
+            1,
+            0
+          ]
+        },
+        {
+          "case": "repeated_enabled_control_does_not_retrigger",
+          "observed": 1
+        },
+        {
+          "case": "new_off_on_transition_during_vblank",
+          "observed": 2
+        },
+        {
+          "case": "blank_interval_has_not_ended_at_6819_dots",
+          "observed": true
+        },
+        {
+          "case": "blank_interval_has_ended_at_6822_dots",
+          "observed": false
+        },
+        {
+          "case": "DMC_cannot_silently_omit_DMA",
+          "observed": "refused"
+        },
+        {
+          "case": "setup_scheduler_cannot_rearm_inside_Load",
+          "observed": "refused"
+        },
+        {
+          "case": "address_pair_sets_t_v_and_resets_w",
+          "observed": [
+            8110,
+            8110,
+            0,
+            0
+          ]
+        },
+        {
+          "case": "scroll_writes_change_t_without_repairing_v",
+          "observed": [
+            11333,
+            8110,
+            0,
+            0
+          ]
+        },
+        {
+          "case": "unit_read_increment",
+          "observed": 8111
+        },
+        {
+          "case": "control_selects_32_byte_increment",
+          "observed": 8143
+        },
+        {
+          "case": "first_address_write_sets_w",
+          "observed": 1
+        },
+        {
+          "case": "status_resets_w_without_repairing_v",
+          "observed": [
+            0,
+            8143
+          ]
+        }
+      ],
+      "scope": "Isolated diagnostic Phase/PPUShadow contracts only. No Start, CPU execution, subcycle MMIO/DMA, native cadence, ROM or delivery qualification."
+    },
+    {
+      "passed": true,
+      "source_only": true,
+      "ROM_files": 0,
+      "Mesen": false,
+      "source_SHA256": "a1766660f7d7c21e8ebfce63429b93505039f7e77e6e3d9976dc80dac8f61987",
+      "observer_SHA256": "8a3c8d67982d2f473535b41d26b37bccefbda6599506efe3caa6d9983bea5a3a",
+      "cases": 21,
+      "rows": [
+        {
+          "case": "edge_not_early_at_89340_dots",
+          "observed": [
+            89340,
+            0
+          ]
+        },
+        {
+          "case": "next_instruction_crosses_89342_dot_edge",
+          "observed": [
+            89343,
+            1,
+            89342
+          ]
+        },
+        {
+          "case": "status_observes_vblank",
+          "observed": 163
+        },
+        {
+          "case": "status_read_clears_flag",
+          "observed": 35
+        },
+        {
+          "case": "status_read_retains_already_latched_edge",
+          "observed": 1
+        },
+        {
+          "case": "disable_retains_already_latched_edge",
+          "observed": 1
+        },
+        {
+          "case": "enable_after_status_clear_has_no_rising_edge",
+          "observed": 1
+        },
+        {
+          "case": "next_periodic_edge_uses_dot_not_rounded_frame_cycles",
+          "observed": [
+            178686,
+            2,
+            178684
+          ]
+        },
+        {
+          "case": "enable_during_initial_set_flag_latches_edge",
+          "observed": [
+            1,
+            0
+          ]
+        },
+        {
+          "case": "repeated_enabled_control_does_not_retrigger",
+          "observed": 1
+        },
+        {
+          "case": "new_off_on_transition_during_vblank",
+          "observed": 2
+        },
+        {
+          "case": "blank_interval_has_not_ended_at_6819_dots",
+          "observed": true
+        },
+        {
+          "case": "blank_interval_has_ended_at_6822_dots",
+          "observed": false
+        },
+        {
+          "case": "DMC_cannot_silently_omit_DMA",
+          "observed": "refused"
+        },
+        {
+          "case": "setup_scheduler_cannot_rearm_inside_Load",
+          "observed": "refused"
+        },
+        {
+          "case": "address_pair_sets_t_v_and_resets_w",
+          "observed": [
+            8110,
+            8110,
+            0,
+            0
+          ]
+        },
+        {
+          "case": "scroll_writes_change_t_without_repairing_v",
+          "observed": [
+            11333,
+            8110,
+            0,
+            0
+          ]
+        },
+        {
+          "case": "unit_read_increment",
+          "observed": 8111
+        },
+        {
+          "case": "control_selects_32_byte_increment",
+          "observed": 8143
+        },
+        {
+          "case": "first_address_write_sets_w",
+          "observed": 1
+        },
+        {
+          "case": "status_resets_w_without_repairing_v",
+          "observed": [
+            0,
+            8143
+          ]
+        }
+      ],
+      "scope": "Isolated diagnostic Phase/PPUShadow contracts only. No Start, CPU execution, subcycle MMIO/DMA, native cadence, ROM or delivery qualification."
+    }
+  ]
+}

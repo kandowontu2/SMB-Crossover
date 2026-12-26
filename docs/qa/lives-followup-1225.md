@@ -15,10 +15,16 @@ allocation, using 124 bytes. Its current reader audit and all 32 blocking-loader
 comparisons pass. These checks establish that the other loader paths retain
 their public behavior; they do not establish that interrupts are safe yet.
 
-The next check runs Jay's genuine Start sequence with periodic native interrupts.
-It must preserve the compressed-input reads, live decoder state, mappings and
-screen mask without repairing state in the observer. Emulator timing, display
-and audio checks must follow before this can replace the nightly.
+Jay's first serial Start diagnostic completed 19 modeled normal interrupts.
+All 9,515 compressed-source reads matched the blocking control, with no live
+decoder corruption or reads from partly loaded score banks. The actual input
+ports were read, and the screen mask stayed off during source reads.
+
+This remains a preliminary result. The observer's final reader-metadata snapshot
+used the restored ROM mapping and needs correction before a public-final claim.
+Steve, complete caller continuations and emulator timing, display and audio
+checks must follow before this can replace the nightly. Instruction-boundary
+timing and fixed DMA cost do not establish hardware timing.
 
 Other experiments remain separate:
 

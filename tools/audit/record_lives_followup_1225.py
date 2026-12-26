@@ -54,9 +54,18 @@ def run(out):
     assert q['source_SHA256']==H((ROOT/'tools/audit/study_music_awindow_outputs_1225.py').read_bytes())
     proofs['Music_Awindow_output_layout_1225']=dict(path=layout.relative_to(ROOT).as_posix(),SHA256=H(layout.read_bytes()),
         scope='Output-window/ZP/scatter layout. Runtime32 comparison is separately retained; hardware NMI remains disabled. Admission/interrupt/native work is unqualified.')
+    diagnostic=ROOT/'docs/qa/music-c108-start10-diagnostic-1225.json'
+    if diagnostic.exists():
+        d=json.loads(diagnostic.read_bytes())
+        assert d['source_SHA256']=='bebcfddc79a43f15a4d481ab28fb13815fbf2690494892d459f552111744c6e2'
+        assert len(d['normal_NMIs'])==19 and d['compressed_source_read_count']==9515
+        assert not d['source_qualified']and not d['native_qualified']
+        proofs['Music_C108_first_start10_diagnostic_1225']=dict(path=diagnostic.relative_to(ROOT).as_posix(),
+            SHA256=H(diagnostic.read_bytes()),observer_source_SHA256=d['source_SHA256'],
+            scope='Frozen first diagnostic:19 modeled periodic NMIs,9515 exact reads. Final mapped-reader snapshot has a known metadata defect; native timing and full public-final qualification are not claimed. Observer source retained in Git history.')
     result=dict(goal_complete=False,installed_unchanged=True,installed_SHA256=PIN,
         source_SHA256=H(Path(__file__).read_bytes()),proofs=proofs,
-        current_direction='C108 source-only alternative fits the existing206-byte child; current reader exclusion and32 nonadmitted public comparisons pass. Next execute genuine score10 Start with periodic normal NMI and stop on the first live decoder/source-read mismatch.',
+        current_direction='C108 alternative fits existing206-byte child. Reader exclusion and32 nonadmitted comparisons pass. First serial score10 diagnostic completed19 modeled NMIs with9515 exact source reads; correct final snapshot metadata and qualify both actors/public continuation before native timing.',
         pending=['Admitted periodic-NMI real Start, caller/stack/map/SMC/PPU source-read preservation, actual clocks/input and native pixel/audio/time qualification.',
                  'Public-loader code funding and full current Rogue-page indirect/alternate/DMC closure before any proposed lease.',
                  'Jay/Steve loader wall time, remaining character constructors and lives-screen exits.'],
@@ -71,7 +80,7 @@ def run(out):
     assert history['CURRENT_NIGHTLY']['sha256']==PIN
     history['current_revision_1225']=dict(path='docs/qa/lives-followup-1225.json',SHA256=H(data),
         installed_unchanged=PIN,goal_complete=False,
-        current='C108 alternative fits existing206-byte Jay/Steve lease with124 helper bytes. Fresh AEC2 reader closure and32 nonadmitted public comparisons pass; cold scalar/helper overhead1643..5242cycles, warm0. Root authorized the first admitted periodic-NMI source observer after separate gates; results/native/production qualification pending. Rejected staged controller and unfunded raw wait retained; no PRG87 grant or new nightly delivery.')
+        current='C108 alternative fits existing206-byte Jay/Steve lease with124 helper bytes. Reader closure and32 nonadmitted comparisons pass. First serialJay diagnostic completed19 modeled NMIs and9515 exact source reads, no live-state/partial-score corruption. Final mapped-reader snapshot metadata needs correction; full final/both-actor/native/production qualification remains pending. No new nightly delivery.')
     note.write_text(json.dumps(history,indent=2)+'\n')
     assert installed.read_bytes()==before
     print('LIVES_FOLLOWUP_SAVED',len(proofs),PIN,flush=True)
