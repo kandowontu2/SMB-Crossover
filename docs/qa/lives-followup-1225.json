@@ -2,8 +2,64 @@
   "goal_complete": false,
   "installed_unchanged": true,
   "installed_SHA256": "aec2b8664a5d7de259098605aeb0a421e35042ed9cc1b4e3bfea6fdb952de1b8",
-  "source_SHA256": "48235800ab984df80067917e41a3d65eec27d2116688423c4e3969276ee93712",
+  "source_SHA256": "ad95f4289d1f32fe594a06c83129daa2345897e6d40121a3db27700db1f2b2f6",
   "proofs": {
+    "Music_C108_prepub_nonadmitted_public32_1225": {
+      "path": "docs/qa/music-c108-prepub-public32-1225.json",
+      "SHA256": "ef981e90539a7c6747ae292ccdd242b9962b2c2966afb5311fee1d2fb8637836",
+      "source": "tools/audit/qualify_music_c108_prepub_public32_1225.py",
+      "source_SHA256": "03b7e635a4761128297f1e129b379dd172dd60079dc9fd7281de40c3d09d645b",
+      "scope": "Separate6aa child:32 nonadmitted cold/warm source comparisons preserve complete public outputs, maps, registers and foreign carry routing. No admitted/runtime promotion."
+    },
+    "Music_C108_prepub_forced_NMI_heads_1225_start10": {
+      "path": "docs/qa/music-c108-prepub-forced-start10-1225.json",
+      "SHA256": "df9d9936cbd7ad9100787d49f37762fd03d0bf9ae01fdc91d520f556c85f180c",
+      "source": "tools/audit/diagnose_music_c108_prepub_nmi_heads_1225.py",
+      "source_SHA256": "a9c160c4b87a7e4ea8050e0a7aa249fdade3877e49f6546bd689791c00146e1c",
+      "scope": "Jay:195 reached publisher instruction-head forced normalNMIs preserve live publisher state. Physical prefix edges deliberately ignored; forced-state test only, not reachability or native proof."
+    },
+    "Music_C108_prepub_forced_NMI_heads_1225_start11": {
+      "path": "docs/qa/music-c108-prepub-forced-start11-1225.json",
+      "SHA256": "4167b7a6b910316999651f1857855ec87581531dbe6944396419cf545c93b096",
+      "source": "tools/audit/diagnose_music_c108_prepub_nmi_heads_1225.py",
+      "source_SHA256": "a9c160c4b87a7e4ea8050e0a7aa249fdade3877e49f6546bd689791c00146e1c",
+      "scope": "Steve:195 reached publisher instruction-head forced normalNMIs preserve live publisher state. Physical prefix edges deliberately ignored; forced-state test only, not reachability or native proof."
+    },
+    "Music_C108_prepub_periodic_1225_start10": {
+      "path": "docs/qa/music-c108-prepub-periodic-start10-1225.json",
+      "SHA256": "e8101f479aacc1252f40fef8ef37364b8c9632d76b4172a0c3514bb9bee3a7db",
+      "source": "tools/audit/observe_music_c108_prepub_periodic_1225.py",
+      "source_SHA256": "eaa8433f018edf6909a05ba4cd98957116c981fd49961bc3c0630747a6544be3",
+      "scope": "Jay:20 modeled normalNMIs,9515 exact source reads, strict complete Load-return state. One final-window NMI at waiting loop; instruction-boundary/fixedDMA model, not hardware phase proof."
+    },
+    "Music_C108_prepub_periodic_1225_start11": {
+      "path": "docs/qa/music-c108-prepub-periodic-start11-1225.json",
+      "SHA256": "06b9499477f9c2fe7e8787fb3151e15284d6078b0db394a3ab5d07e18f726454",
+      "source": "tools/audit/observe_music_c108_prepub_periodic_1225.py",
+      "source_SHA256": "eaa8433f018edf6909a05ba4cd98957116c981fd49961bc3c0630747a6544be3",
+      "scope": "Steve:19 modeled normalNMIs,8720 exact source reads, strict complete Load-return state. One final-window NMI at waiting loop; instruction-boundary/fixedDMA model, not hardware phase proof."
+    },
+    "Music_C108_prepub_wait_reader_exclusion_1225": {
+      "path": "docs/qa/music-c108-prepub-readers-1225.json",
+      "SHA256": "b68d7a174bd83d0ffe544ba1638f10be22402d1ace50f08dbbfe0f0c6ae67d47",
+      "source": "tools/audit/audit_c108_prepub_wait_readers_1225.py",
+      "source_SHA256": "cde2dd982c4ae70eebf939b5b6fefd00d09913617ccc521fd90699799f2ae7e4",
+      "scope": "Fresh exact6aa helper/read-domain exclusion and all five current C108 publishers bound. No neighboring allocation or native qualification."
+    },
+    "AEC2_card_music_dispatch_transport_1225": {
+      "path": "docs/qa/card-music-dispatch-transport-1225.json",
+      "SHA256": "c8f7a2cb2c74e0086bfca1c8ea03cba29c07eb7eaa561274e742afc6efd5156b",
+      "source": "tools/audit/audit_card_music_dispatch_transport_1225.py",
+      "source_SHA256": "10a5f0c8bff213447a650e810c72ec1f8fcb7a628f39a3c359d6fcc224bd1883",
+      "scope": "Mario actualCPU Task11/12 transport: Y killed8301,0009 consumed onlyownTask12JMP thenoverwritten8A14; oneNMIearlier audioonset exact. Narrowordinarypath, no globalmask/ISR/nativeclaim."
+    },
+    "AEC2_card_music_BPL_expanded_routes_1225": {
+      "path": "docs/qa/card-music-bpl-expanded-routes-1225.json",
+      "SHA256": "1ac6609e613a1400879195d0ee2f2908d7d1057e88e73077c51f6150a8deed7e",
+      "source": "tools/audit/check_card_music_bpl_expanded_routes_1225.py",
+      "source_SHA256": "e0bdce51b1784015445e1ca0aa8d26f6feeb50472ba4396d7fbc52f4fc077ba1",
+      "scope": "Scrooge/Kirby/Octopus ordinarysource routes validateownY/pointerliveness, stage-task state andoneNMIearlier exactinit/firsttick packets. No4..7mapping/access; native/title/catchup/phase stillseparate."
+    },
     "Music_C108_final_wait_causal_1225": {
       "path": "docs/qa/music-c108-final-wait-causal-1225.json",
       "SHA256": "469fff61a9c61cc7b63220173353878b72ac3837ab539cf48f33e25b48809b00",
@@ -221,6 +277,41 @@
       "source_SHA256": "e4d871995e38361344ce37e58225ade625b8d7bac8e1d645c958201e3c5f25b0",
       "scope": "Typed carry producer only. Both pending/skipped constructors and foreign callbacks pass; forced nested-NMI A/C map changes keep qualification held. No DMA/controller or cadence change."
     },
+    "Music_C108_original_publisher_entry_flags_1225": {
+      "path": "docs/qa/music-c108-publisher-entry-flags-1225.json",
+      "SHA256": "29031a87e4dbf07327988b43e9c982b5914576817b623d218d12a4d8fa93ff28",
+      "source": "tools/audit/audit_music_c108_publisher_entry_flags_1225.py",
+      "source_SHA256": "867fd32fd6e459040d7891800f0198a19c9d240fb78b2fa2cb91f857099ce00d",
+      "scope": "Actual non84/85 typed mapper CFG: effective mapping and returnA do not depend on incoming carry/overflow. Static source only; no interrupt independence claim."
+    },
+    "Music_C108_prepub_original_flag_binding_1225": {
+      "path": "docs/qa/music-c108-prepub-flag-binding-1225.json",
+      "SHA256": "0f20f83e3fa2f7b3dbc462419a40753c5b27d56ef5b490db3b8d586416e568f0",
+      "source": "tools/audit/guard_music_c108_prepub_forced_heads_1225.py",
+      "source_SHA256": "8c59ed318f83944961475753d011f9a7257494de9c79dea583aaa2c6d0160db8",
+      "scope": "Binds unchanged initial forced-head evidence to separately reviewed actual original-publisher input/flag contract. Original record retained literally."
+    },
+    "Music_C108_publisher_producer_invariants_1225": {
+      "path": "docs/qa/music-c108-publisher-producers-1225.json",
+      "SHA256": "66533f08c5353fa79d6f513db81f41f2eb7a2b5275ef1406c2aaa743b95c7249",
+      "source": "tools/audit/audit_music_c108_publisher_producer_invariants_1225.py",
+      "source_SHA256": "ec3121df278e575f964495db9070e68689f1efe83df496865702159627e20a8d",
+      "scope": "Current normal-producer facts and84/85 carry contract bound. Full domination of lateHUD cleanup and arbitrary old-owner histories remains open."
+    },
+    "Music_C108_normal_NMI_conditional_ownership_1225": {
+      "path": "docs/qa/music-c108-nmi-ownership-1225.json",
+      "SHA256": "6d77f62e92eb983fe67c3ef7b9fc3becbbd911bc12d1169959ac81ca5eb23ad4",
+      "source": "tools/audit/audit_music_c108_normal_nmi_ownership_1225.py",
+      "source_SHA256": "12090ed53d4b0ce3c525a0af5236272c9190456d0821f0102e5cbdcb499d3b05",
+      "scope": "Current normal-NMI conditional routes and transport bound. Pending73ED cancellation occurs before Mode guards; no blanket unchanged5130/CHR claim. Stale historical gate attribution corrected."
+    },
+    "Music_C108_prepub_caller_continuation_1225_start10": {
+      "path": "docs/qa/music-c108-prepub-caller-start10-1225.json",
+      "SHA256": "b162772405eef1d54189e8a0eecc73de934c4278f764335503a8f662aa90e06c",
+      "source": "tools/audit/qualify_music_c108_prepub_continuation_1225.py",
+      "source_SHA256": "b9a1e24089bcd9c6fccc3989ea175aa7283586c2aff8c6bf103e3682de1f0632",
+      "scope": "Same original pendingMain CPU/stack and pad0release compare strictly against both controls. Phase metadata retires at Load return under frozen0d3 handoff; not a whole-route hardware scheduler claim."
+    },
     "Music_Awindow_output_layout_1225": {
       "path": "docs/qa/music-awindow-layout-1225.json",
       "SHA256": "caa7c924f571bde208a1a805b8940b3247e5cb0e13bc7c5ac5cc499769711ae1",
@@ -246,9 +337,19 @@
       "path": "docs/qa/music-c108-paired-timing-1225.json",
       "SHA256": "f7ea86a6a8e58171a698e740b64f6631d0ae19a6d9da484fddb43a7e622ee203",
       "scope": "SixteenMesen runs at1/2/7/15extra idleframes beforeStart: exactpairedimages, zero music input-freefullframes bothactors. No universalphase/otherconstructor/nightlyclaim."
+    },
+    "Card_music_BPL_initial_native_blocker_1225": {
+      "path": "docs/qa/card-music-bpl-native-initial-1225.json",
+      "SHA256": "42a7284c97151bb45f389ead72d293e02ffccba4cdb241316cf4bec5df276f45",
+      "scope": "FirstfourMesen runs: Mario/Scrooge images andstageentry unchanged, Scrooge earlystageinput-free1to0. RelativeNMI audio-window check stopsatoneextra5FFF0 controlwrite; observerincludesfollowingMain, owner/contextunderreview. No audiopromotion."
+    },
+    "Card_music_BPL_native_diagnostic_1225": {
+      "path": "docs/qa/card-music-bpl-native-1225.json",
+      "SHA256": "fd4290525f39dc2249892782fe4fe73fa8618f5fe0a0cf74c389a1c5429d244e",
+      "scope": "EightMesen runs: exact images/stageentry, exact first-two actual-NMI audio packets. Scrooge/Kirby/Octopus earlystage input-free1to0,Mario0to0. All rawMain/controltraffic retained withPC/physical/in_NMI. Initial observer blocker preserved; title/catchup/ISR/broader gates open."
     }
   },
-  "current_direction": "Fast3172 source public32/reader/periodic/foreign4/followingMain pass.20pairednative runs acrossdelays0/1/2/7/15 givezero music input-freefullframes with exactimages. Finalhardwareoffwait dominatesextraelapsedtime; new6aa prepublisher206B design enterssourcequalification. BPLTask11 Ycounterexample retained; originalMario firstuseproof is narrow andcandidatecontinuation remainsunderreview.",
+  "current_direction": "Private6aa prepublisher child passes public32, freshreaders,195 forcedheadNMIs peractor andboth actualStart periodic Loadreturns. PendingMain/release checks being completed before native. Fast3172 has20pairednative runs withzero music input-freefullframes but extraelapsedtime. BPLfourordinarysourceactors and8native runs pass narrow contracts; broader title/catchup/ISR and normal-producer music safety gates remain open.",
   "pending": [
     "Admitted periodic-NMI real Start, caller/stack/map/SMC/PPU source-read preservation, actual clocks/input and native pixel/audio/time qualification.",
     "Public-loader code funding and full current Rogue-page indirect/alternate/DMC closure before any proposed lease.",

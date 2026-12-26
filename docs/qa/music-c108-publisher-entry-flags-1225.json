@@ -1,0 +1,1284 @@
+{
+  "passed": true,
+  "static_only": true,
+  "CPU_executions": 0,
+  "entry": 41021,
+  "physical_PRG": 62,
+  "reachable_instructions": 115,
+  "actual_publisher_inputs": {
+    "CHR12": "d81415161718191a3c3d3e3f",
+    "X5_modes_upper": "800000000000000000000000000001",
+    "native": {
+      "OperMode": 0,
+      "CrossoverMenuState": 2,
+      "ReloadCHRBank": 0,
+      "VRAM_Buffer_AddrCtrl": 0,
+      "SelectedCharacter": 16,
+      "InvHudActive": 0,
+      "InvHudPhysical": 0,
+      "SsChrActive": 0,
+      "SsChrPhysical": 0
+    }
+  },
+  "actual_Mode12_hex": "800000000000000000000000",
+  "typed_excluded_edges": [
+    {
+      "pc": 41183,
+      "condition": "CMP84/BEQ",
+      "target": 41257
+    },
+    {
+      "pc": 41187,
+      "condition": "CMP85/BEQ",
+      "target": 41257
+    }
+  ],
+  "external_specialmode_exclusion": "Other owners modes84/85 can callA9C0 andBCS; no claim is made for that inputdomain. Every diagnostic must assert the actual publisher mode array contains neither84 nor85 before applying this proof.",
+  "flags_taint_entry_mask": 207,
+  "PHP_saved_entry_taint_mask": 77,
+  "return_entry_taint_masks": {
+    "41256": 77,
+    "41252": 77,
+    "41170": 77
+  },
+  "semantic_entry_flag_consumers": [],
+  "branch_checks": [
+    {
+      "pc": 41024,
+      "op": "BEQ",
+      "entry_flag_tainted": false
+    },
+    {
+      "pc": 41179,
+      "op": "BPL",
+      "entry_flag_tainted": false
+    },
+    {
+      "pc": 41183,
+      "op": "BEQ",
+      "entry_flag_tainted": false
+    },
+    {
+      "pc": 41187,
+      "op": "BEQ",
+      "entry_flag_tainted": false
+    },
+    {
+      "pc": 41189,
+      "op": "BNE",
+      "entry_flag_tainted": false
+    },
+    {
+      "pc": 41193,
+      "op": "BEQ",
+      "entry_flag_tainted": false
+    },
+    {
+      "pc": 41231,
+      "op": "BPL",
+      "entry_flag_tainted": false
+    },
+    {
+      "pc": 41197,
+      "op": "BEQ",
+      "entry_flag_tainted": false
+    },
+    {
+      "pc": 41265,
+      "op": "BEQ",
+      "entry_flag_tainted": false
+    },
+    {
+      "pc": 41202,
+      "op": "BPL",
+      "entry_flag_tainted": false
+    },
+    {
+      "pc": 41284,
+      "op": "BEQ",
+      "entry_flag_tainted": false
+    },
+    {
+      "pc": 41244,
+      "op": "BMI",
+      "entry_flag_tainted": false
+    },
+    {
+      "pc": 41084,
+      "op": "BEQ",
+      "entry_flag_tainted": false
+    },
+    {
+      "pc": 41132,
+      "op": "BEQ",
+      "entry_flag_tainted": false
+    }
+  ],
+  "incoming_C_P_contract": "Every typed control branch reads N/Z defined by the publisher itself. No ADC/SBC/ROL/ROR or C/V branch exists in the complete mode-conditioned reachableCFG. PHP/PLP echoes entryC/V/D/I only; final native publisherLDA definesN/Z and returnA independently. EntryI remains1 on both actual callers; no asynchronous IRQ/hardware claim.",
+  "actual_input_relation": "Old Cold PopZ CPX8 givesC1. New SEC/SBC99/LSR givesC0 forJay(tag99), C1 forSteve(tag100); SaveZ leavesC unchanged. Different entryC is only echoed in returnP, not used for CHR/address/data/returnA. Wrapper PopZ CPX8 redefinesC1 for typedA14skip; original outerLoad PLP restores publicP.",
+  "X_contract": "EntryX is echoed via TXA/PHA ... PLA/TAX; LDX74 defines effective loopindex before any X-indexed mappingread/write. Echo-onlyFF versus8 is private/dead until wrapper/outerRestore definesX. Publisher has no zero-page addressing on ANY reachable path.",
+  "code_SHA256": "db9eaa8dd7c7376b09b65062fb77c19b9e711b26b173989496e787a2f8127bd8",
+  "CFG": [
+    {
+      "pc": 41021,
+      "op": "LDA",
+      "mode": "abs",
+      "operand": 29678,
+      "bytes": "adee73",
+      "successors": [
+        41024
+      ]
+    },
+    {
+      "pc": 41024,
+      "op": "BEQ",
+      "mode": "rel",
+      "operand": 3,
+      "bytes": "f003",
+      "successors": [
+        41026,
+        41029
+      ]
+    },
+    {
+      "pc": 41026,
+      "op": "JMP",
+      "mode": "abs",
+      "operand": 41171,
+      "bytes": "4cd3a0",
+      "successors": [
+        41171
+      ]
+    },
+    {
+      "pc": 41029,
+      "op": "LDA",
+      "mode": "imm",
+      "operand": 0,
+      "bytes": "a900",
+      "successors": [
+        41031
+      ]
+    },
+    {
+      "pc": 41031,
+      "op": "STA",
+      "mode": "abs",
+      "operand": 20784,
+      "bytes": "8d3051",
+      "successors": [
+        41034
+      ]
+    },
+    {
+      "pc": 41034,
+      "op": "LDA",
+      "mode": "abs",
+      "operand": 327,
+      "bytes": "ad4701",
+      "successors": [
+        41037
+      ]
+    },
+    {
+      "pc": 41037,
+      "op": "TAY",
+      "mode": "imp",
+      "operand": null,
+      "bytes": "a8",
+      "successors": [
+        41038
+      ]
+    },
+    {
+      "pc": 41038,
+      "op": "LDA",
+      "mode": "aby",
+      "operand": 60982,
+      "bytes": "b936ee",
+      "successors": [
+        41041
+      ]
+    },
+    {
+      "pc": 41041,
+      "op": "STA",
+      "mode": "abs",
+      "operand": 20768,
+      "bytes": "8d2051",
+      "successors": [
+        41044
+      ]
+    },
+    {
+      "pc": 41044,
+      "op": "LDA",
+      "mode": "abs",
+      "operand": 328,
+      "bytes": "ad4801",
+      "successors": [
+        41047
+      ]
+    },
+    {
+      "pc": 41047,
+      "op": "TAY",
+      "mode": "imp",
+      "operand": null,
+      "bytes": "a8",
+      "successors": [
+        41048
+      ]
+    },
+    {
+      "pc": 41048,
+      "op": "LDA",
+      "mode": "aby",
+      "operand": 60982,
+      "bytes": "b936ee",
+      "successors": [
+        41051
+      ]
+    },
+    {
+      "pc": 41051,
+      "op": "STA",
+      "mode": "abs",
+      "operand": 20769,
+      "bytes": "8d2151",
+      "successors": [
+        41054
+      ]
+    },
+    {
+      "pc": 41054,
+      "op": "LDA",
+      "mode": "abs",
+      "operand": 329,
+      "bytes": "ad4901",
+      "successors": [
+        41057
+      ]
+    },
+    {
+      "pc": 41057,
+      "op": "TAY",
+      "mode": "imp",
+      "operand": null,
+      "bytes": "a8",
+      "successors": [
+        41058
+      ]
+    },
+    {
+      "pc": 41058,
+      "op": "LDA",
+      "mode": "aby",
+      "operand": 60982,
+      "bytes": "b936ee",
+      "successors": [
+        41061
+      ]
+    },
+    {
+      "pc": 41061,
+      "op": "STA",
+      "mode": "abs",
+      "operand": 20770,
+      "bytes": "8d2251",
+      "successors": [
+        41064
+      ]
+    },
+    {
+      "pc": 41064,
+      "op": "LDA",
+      "mode": "abs",
+      "operand": 330,
+      "bytes": "ad4a01",
+      "successors": [
+        41067
+      ]
+    },
+    {
+      "pc": 41067,
+      "op": "TAY",
+      "mode": "imp",
+      "operand": null,
+      "bytes": "a8",
+      "successors": [
+        41068
+      ]
+    },
+    {
+      "pc": 41068,
+      "op": "LDA",
+      "mode": "aby",
+      "operand": 60982,
+      "bytes": "b936ee",
+      "successors": [
+        41071
+      ]
+    },
+    {
+      "pc": 41071,
+      "op": "STA",
+      "mode": "abs",
+      "operand": 20771,
+      "bytes": "8d2351",
+      "successors": [
+        41074
+      ]
+    },
+    {
+      "pc": 41074,
+      "op": "LDA",
+      "mode": "abs",
+      "operand": 331,
+      "bytes": "ad4b01",
+      "successors": [
+        41077
+      ]
+    },
+    {
+      "pc": 41077,
+      "op": "TAY",
+      "mode": "imp",
+      "operand": null,
+      "bytes": "a8",
+      "successors": [
+        41078
+      ]
+    },
+    {
+      "pc": 41078,
+      "op": "LDA",
+      "mode": "aby",
+      "operand": 60982,
+      "bytes": "b936ee",
+      "successors": [
+        41081
+      ]
+    },
+    {
+      "pc": 41081,
+      "op": "LDY",
+      "mode": "abs",
+      "operand": 32261,
+      "bytes": "ac057e",
+      "successors": [
+        41084
+      ]
+    },
+    {
+      "pc": 41084,
+      "op": "BEQ",
+      "mode": "rel",
+      "operand": 3,
+      "bytes": "f003",
+      "successors": [
+        41086,
+        41089
+      ]
+    },
+    {
+      "pc": 41086,
+      "op": "LDA",
+      "mode": "abs",
+      "operand": 32262,
+      "bytes": "ad067e",
+      "successors": [
+        41089
+      ]
+    },
+    {
+      "pc": 41089,
+      "op": "STA",
+      "mode": "abs",
+      "operand": 20772,
+      "bytes": "8d2451",
+      "successors": [
+        41092
+      ]
+    },
+    {
+      "pc": 41092,
+      "op": "LDA",
+      "mode": "abs",
+      "operand": 332,
+      "bytes": "ad4c01",
+      "successors": [
+        41095
+      ]
+    },
+    {
+      "pc": 41095,
+      "op": "TAY",
+      "mode": "imp",
+      "operand": null,
+      "bytes": "a8",
+      "successors": [
+        41096
+      ]
+    },
+    {
+      "pc": 41096,
+      "op": "LDA",
+      "mode": "aby",
+      "operand": 60982,
+      "bytes": "b936ee",
+      "successors": [
+        41099
+      ]
+    },
+    {
+      "pc": 41099,
+      "op": "STA",
+      "mode": "abs",
+      "operand": 20773,
+      "bytes": "8d2551",
+      "successors": [
+        41102
+      ]
+    },
+    {
+      "pc": 41102,
+      "op": "LDA",
+      "mode": "abs",
+      "operand": 333,
+      "bytes": "ad4d01",
+      "successors": [
+        41105
+      ]
+    },
+    {
+      "pc": 41105,
+      "op": "TAY",
+      "mode": "imp",
+      "operand": null,
+      "bytes": "a8",
+      "successors": [
+        41106
+      ]
+    },
+    {
+      "pc": 41106,
+      "op": "LDA",
+      "mode": "aby",
+      "operand": 60982,
+      "bytes": "b936ee",
+      "successors": [
+        41109
+      ]
+    },
+    {
+      "pc": 41109,
+      "op": "STA",
+      "mode": "abs",
+      "operand": 20774,
+      "bytes": "8d2651",
+      "successors": [
+        41112
+      ]
+    },
+    {
+      "pc": 41112,
+      "op": "LDA",
+      "mode": "abs",
+      "operand": 334,
+      "bytes": "ad4e01",
+      "successors": [
+        41115
+      ]
+    },
+    {
+      "pc": 41115,
+      "op": "TAY",
+      "mode": "imp",
+      "operand": null,
+      "bytes": "a8",
+      "successors": [
+        41116
+      ]
+    },
+    {
+      "pc": 41116,
+      "op": "LDA",
+      "mode": "aby",
+      "operand": 60982,
+      "bytes": "b936ee",
+      "successors": [
+        41119
+      ]
+    },
+    {
+      "pc": 41119,
+      "op": "STA",
+      "mode": "abs",
+      "operand": 20775,
+      "bytes": "8d2751",
+      "successors": [
+        41122
+      ]
+    },
+    {
+      "pc": 41122,
+      "op": "LDA",
+      "mode": "abs",
+      "operand": 335,
+      "bytes": "ad4f01",
+      "successors": [
+        41125
+      ]
+    },
+    {
+      "pc": 41125,
+      "op": "TAY",
+      "mode": "imp",
+      "operand": null,
+      "bytes": "a8",
+      "successors": [
+        41126
+      ]
+    },
+    {
+      "pc": 41126,
+      "op": "LDA",
+      "mode": "aby",
+      "operand": 60982,
+      "bytes": "b936ee",
+      "successors": [
+        41129
+      ]
+    },
+    {
+      "pc": 41129,
+      "op": "LDY",
+      "mode": "abs",
+      "operand": 32158,
+      "bytes": "ac9e7d",
+      "successors": [
+        41132
+      ]
+    },
+    {
+      "pc": 41132,
+      "op": "BEQ",
+      "mode": "rel",
+      "operand": 3,
+      "bytes": "f003",
+      "successors": [
+        41134,
+        41137
+      ]
+    },
+    {
+      "pc": 41134,
+      "op": "LDA",
+      "mode": "abs",
+      "operand": 32159,
+      "bytes": "ad9f7d",
+      "successors": [
+        41137
+      ]
+    },
+    {
+      "pc": 41137,
+      "op": "STA",
+      "mode": "abs",
+      "operand": 20776,
+      "bytes": "8d2851",
+      "successors": [
+        41140
+      ]
+    },
+    {
+      "pc": 41140,
+      "op": "LDA",
+      "mode": "abs",
+      "operand": 336,
+      "bytes": "ad5001",
+      "successors": [
+        41143
+      ]
+    },
+    {
+      "pc": 41143,
+      "op": "TAY",
+      "mode": "imp",
+      "operand": null,
+      "bytes": "a8",
+      "successors": [
+        41144
+      ]
+    },
+    {
+      "pc": 41144,
+      "op": "LDA",
+      "mode": "aby",
+      "operand": 60982,
+      "bytes": "b936ee",
+      "successors": [
+        41147
+      ]
+    },
+    {
+      "pc": 41147,
+      "op": "STA",
+      "mode": "abs",
+      "operand": 20777,
+      "bytes": "8d2951",
+      "successors": [
+        41150
+      ]
+    },
+    {
+      "pc": 41150,
+      "op": "LDA",
+      "mode": "abs",
+      "operand": 337,
+      "bytes": "ad5101",
+      "successors": [
+        41153
+      ]
+    },
+    {
+      "pc": 41153,
+      "op": "TAY",
+      "mode": "imp",
+      "operand": null,
+      "bytes": "a8",
+      "successors": [
+        41154
+      ]
+    },
+    {
+      "pc": 41154,
+      "op": "LDA",
+      "mode": "aby",
+      "operand": 60982,
+      "bytes": "b936ee",
+      "successors": [
+        41157
+      ]
+    },
+    {
+      "pc": 41157,
+      "op": "STA",
+      "mode": "abs",
+      "operand": 20778,
+      "bytes": "8d2a51",
+      "successors": [
+        41160
+      ]
+    },
+    {
+      "pc": 41160,
+      "op": "LDA",
+      "mode": "abs",
+      "operand": 338,
+      "bytes": "ad5201",
+      "successors": [
+        41163
+      ]
+    },
+    {
+      "pc": 41163,
+      "op": "TAY",
+      "mode": "imp",
+      "operand": null,
+      "bytes": "a8",
+      "successors": [
+        41164
+      ]
+    },
+    {
+      "pc": 41164,
+      "op": "LDA",
+      "mode": "aby",
+      "operand": 60982,
+      "bytes": "b936ee",
+      "successors": [
+        41167
+      ]
+    },
+    {
+      "pc": 41167,
+      "op": "STA",
+      "mode": "abs",
+      "operand": 20779,
+      "bytes": "8d2b51",
+      "successors": [
+        41170
+      ]
+    },
+    {
+      "pc": 41170,
+      "op": "RTS",
+      "mode": "imp",
+      "operand": null,
+      "bytes": "60",
+      "successors": []
+    },
+    {
+      "pc": 41171,
+      "op": "PHP",
+      "mode": "imp",
+      "operand": null,
+      "bytes": "08",
+      "successors": [
+        41172
+      ]
+    },
+    {
+      "pc": 41172,
+      "op": "TXA",
+      "mode": "imp",
+      "operand": null,
+      "bytes": "8a",
+      "successors": [
+        41173
+      ]
+    },
+    {
+      "pc": 41173,
+      "op": "PHA",
+      "mode": "imp",
+      "operand": null,
+      "bytes": "48",
+      "successors": [
+        41174
+      ]
+    },
+    {
+      "pc": 41174,
+      "op": "LDX",
+      "mode": "imm",
+      "operand": 116,
+      "bytes": "a274",
+      "successors": [
+        41176
+      ]
+    },
+    {
+      "pc": 41176,
+      "op": "LDA",
+      "mode": "abs",
+      "operand": 29664,
+      "bytes": "ade073",
+      "successors": [
+        41179
+      ]
+    },
+    {
+      "pc": 41179,
+      "op": "BPL",
+      "mode": "rel",
+      "operand": 34,
+      "bytes": "1022",
+      "successors": [
+        41181,
+        41215
+      ]
+    },
+    {
+      "pc": 41181,
+      "op": "CMP",
+      "mode": "imm",
+      "operand": 132,
+      "bytes": "c984",
+      "successors": [
+        41183
+      ]
+    },
+    {
+      "pc": 41183,
+      "op": "BEQ",
+      "mode": "rel",
+      "operand": 72,
+      "bytes": "f048",
+      "successors": [
+        41185
+      ]
+    },
+    {
+      "pc": 41185,
+      "op": "CMP",
+      "mode": "imm",
+      "operand": 133,
+      "bytes": "c985",
+      "successors": [
+        41187
+      ]
+    },
+    {
+      "pc": 41187,
+      "op": "BEQ",
+      "mode": "rel",
+      "operand": 68,
+      "bytes": "f044",
+      "successors": [
+        41189
+      ]
+    },
+    {
+      "pc": 41189,
+      "op": "BNE",
+      "mode": "rel",
+      "operand": 13,
+      "bytes": "d00d",
+      "successors": [
+        41191,
+        41204
+      ]
+    },
+    {
+      "pc": 41191,
+      "op": "CPX",
+      "mode": "imm",
+      "operand": 120,
+      "bytes": "e078",
+      "successors": [
+        41193
+      ]
+    },
+    {
+      "pc": 41193,
+      "op": "BEQ",
+      "mode": "rel",
+      "operand": 67,
+      "bytes": "f043",
+      "successors": [
+        41195,
+        41262
+      ]
+    },
+    {
+      "pc": 41195,
+      "op": "CPX",
+      "mode": "imm",
+      "operand": 124,
+      "bytes": "e07c",
+      "successors": [
+        41197
+      ]
+    },
+    {
+      "pc": 41197,
+      "op": "BEQ",
+      "mode": "rel",
+      "operand": 82,
+      "bytes": "f052",
+      "successors": [
+        41199,
+        41281
+      ]
+    },
+    {
+      "pc": 41199,
+      "op": "LDA",
+      "mode": "abx",
+      "operand": 29548,
+      "bytes": "bd6c73",
+      "successors": [
+        41202
+      ]
+    },
+    {
+      "pc": 41202,
+      "op": "BPL",
+      "mode": "rel",
+      "operand": 11,
+      "bytes": "100b",
+      "successors": [
+        41204,
+        41215
+      ]
+    },
+    {
+      "pc": 41204,
+      "op": "AND",
+      "mode": "imm",
+      "operand": 3,
+      "bytes": "2903",
+      "successors": [
+        41206
+      ]
+    },
+    {
+      "pc": 41206,
+      "op": "STA",
+      "mode": "abs",
+      "operand": 20784,
+      "bytes": "8d3051",
+      "successors": [
+        41209
+      ]
+    },
+    {
+      "pc": 41209,
+      "op": "LDA",
+      "mode": "abx",
+      "operand": 211,
+      "bytes": "bdd300",
+      "successors": [
+        41212
+      ]
+    },
+    {
+      "pc": 41212,
+      "op": "JMP",
+      "mode": "abs",
+      "operand": 41227,
+      "bytes": "4c0ba1",
+      "successors": [
+        41227
+      ]
+    },
+    {
+      "pc": 41215,
+      "op": "LDA",
+      "mode": "imm",
+      "operand": 0,
+      "bytes": "a900",
+      "successors": [
+        41217
+      ]
+    },
+    {
+      "pc": 41217,
+      "op": "STA",
+      "mode": "abs",
+      "operand": 20784,
+      "bytes": "8d3051",
+      "successors": [
+        41220
+      ]
+    },
+    {
+      "pc": 41220,
+      "op": "LDA",
+      "mode": "abx",
+      "operand": 211,
+      "bytes": "bdd300",
+      "successors": [
+        41223
+      ]
+    },
+    {
+      "pc": 41223,
+      "op": "TAY",
+      "mode": "imp",
+      "operand": null,
+      "bytes": "a8",
+      "successors": [
+        41224
+      ]
+    },
+    {
+      "pc": 41224,
+      "op": "LDA",
+      "mode": "aby",
+      "operand": 60982,
+      "bytes": "b936ee",
+      "successors": [
+        41227
+      ]
+    },
+    {
+      "pc": 41227,
+      "op": "STA",
+      "mode": "abx",
+      "operand": 20652,
+      "bytes": "9dac50",
+      "successors": [
+        41230
+      ]
+    },
+    {
+      "pc": 41230,
+      "op": "INX",
+      "mode": "imp",
+      "operand": null,
+      "bytes": "e8",
+      "successors": [
+        41231
+      ]
+    },
+    {
+      "pc": 41231,
+      "op": "BPL",
+      "mode": "rel",
+      "operand": 214,
+      "bytes": "10d6",
+      "successors": [
+        41233,
+        41191
+      ]
+    },
+    {
+      "pc": 41233,
+      "op": "LDA",
+      "mode": "imm",
+      "operand": 0,
+      "bytes": "a900",
+      "successors": [
+        41235
+      ]
+    },
+    {
+      "pc": 41235,
+      "op": "STA",
+      "mode": "abs",
+      "operand": 20784,
+      "bytes": "8d3051",
+      "successors": [
+        41238
+      ]
+    },
+    {
+      "pc": 41238,
+      "op": "PLA",
+      "mode": "imp",
+      "operand": null,
+      "bytes": "68",
+      "successors": [
+        41239
+      ]
+    },
+    {
+      "pc": 41239,
+      "op": "TAX",
+      "mode": "imp",
+      "operand": null,
+      "bytes": "aa",
+      "successors": [
+        41240
+      ]
+    },
+    {
+      "pc": 41240,
+      "op": "PLP",
+      "mode": "imp",
+      "operand": null,
+      "bytes": "28",
+      "successors": [
+        41241
+      ]
+    },
+    {
+      "pc": 41241,
+      "op": "LDA",
+      "mode": "abs",
+      "operand": 29675,
+      "bytes": "adeb73",
+      "successors": [
+        41244
+      ]
+    },
+    {
+      "pc": 41244,
+      "op": "BMI",
+      "mode": "rel",
+      "operand": 7,
+      "bytes": "3007",
+      "successors": [
+        41246,
+        41253
+      ]
+    },
+    {
+      "pc": 41246,
+      "op": "LDY",
+      "mode": "abs",
+      "operand": 338,
+      "bytes": "ac5201",
+      "successors": [
+        41249
+      ]
+    },
+    {
+      "pc": 41249,
+      "op": "LDA",
+      "mode": "aby",
+      "operand": 60982,
+      "bytes": "b936ee",
+      "successors": [
+        41252
+      ]
+    },
+    {
+      "pc": 41252,
+      "op": "RTS",
+      "mode": "imp",
+      "operand": null,
+      "bytes": "60",
+      "successors": []
+    },
+    {
+      "pc": 41253,
+      "op": "LDA",
+      "mode": "abs",
+      "operand": 338,
+      "bytes": "ad5201",
+      "successors": [
+        41256
+      ]
+    },
+    {
+      "pc": 41256,
+      "op": "RTS",
+      "mode": "imp",
+      "operand": null,
+      "bytes": "60",
+      "successors": []
+    },
+    {
+      "pc": 41262,
+      "op": "LDY",
+      "mode": "abs",
+      "operand": 32261,
+      "bytes": "ac057e",
+      "successors": [
+        41265
+      ]
+    },
+    {
+      "pc": 41265,
+      "op": "BEQ",
+      "mode": "rel",
+      "operand": 188,
+      "bytes": "f0bc",
+      "successors": [
+        41267,
+        41199
+      ]
+    },
+    {
+      "pc": 41267,
+      "op": "LDA",
+      "mode": "abs",
+      "operand": 29676,
+      "bytes": "adec73",
+      "successors": [
+        41270
+      ]
+    },
+    {
+      "pc": 41270,
+      "op": "AND",
+      "mode": "imm",
+      "operand": 3,
+      "bytes": "2903",
+      "successors": [
+        41272
+      ]
+    },
+    {
+      "pc": 41272,
+      "op": "STA",
+      "mode": "abs",
+      "operand": 20784,
+      "bytes": "8d3051",
+      "successors": [
+        41275
+      ]
+    },
+    {
+      "pc": 41275,
+      "op": "LDA",
+      "mode": "abs",
+      "operand": 32262,
+      "bytes": "ad067e",
+      "successors": [
+        41278
+      ]
+    },
+    {
+      "pc": 41278,
+      "op": "JMP",
+      "mode": "abs",
+      "operand": 41227,
+      "bytes": "4c0ba1",
+      "successors": [
+        41227
+      ]
+    },
+    {
+      "pc": 41281,
+      "op": "LDY",
+      "mode": "abs",
+      "operand": 32158,
+      "bytes": "ac9e7d",
+      "successors": [
+        41284
+      ]
+    },
+    {
+      "pc": 41284,
+      "op": "BEQ",
+      "mode": "rel",
+      "operand": 169,
+      "bytes": "f0a9",
+      "successors": [
+        41286,
+        41199
+      ]
+    },
+    {
+      "pc": 41286,
+      "op": "LDA",
+      "mode": "abs",
+      "operand": 29677,
+      "bytes": "aded73",
+      "successors": [
+        41289
+      ]
+    },
+    {
+      "pc": 41289,
+      "op": "AND",
+      "mode": "imm",
+      "operand": 3,
+      "bytes": "2903",
+      "successors": [
+        41291
+      ]
+    },
+    {
+      "pc": 41291,
+      "op": "STA",
+      "mode": "abs",
+      "operand": 20784,
+      "bytes": "8d3051",
+      "successors": [
+        41294
+      ]
+    },
+    {
+      "pc": 41294,
+      "op": "LDA",
+      "mode": "abs",
+      "operand": 32159,
+      "bytes": "ad9f7d",
+      "successors": [
+        41297
+      ]
+    },
+    {
+      "pc": 41297,
+      "op": "JMP",
+      "mode": "abs",
+      "operand": 41227,
+      "bytes": "4c0ba1",
+      "successors": [
+        41227
+      ]
+    }
+  ],
+  "remaining": "Actual NMI preservation oflive5130/CHR/SMC/frames/input and public continuation remains separate. Static flag closure is an independent original-publisher baseline, not interrupted-vs-uncut selfcomparison.",
+  "source_SHA256": "867fd32fd6e459040d7891800f0198a19c9d240fb78b2fa2cb91f857099ce00d",
+  "ROM_SHA256": "aec2b8664a5d7de259098605aeb0a421e35042ed9cc1b4e3bfea6fdb952de1b8",
+  "actual_inputs_source_key": "Music_C108_prepub_forced_NMI_heads_1225_start10",
+  "setup_history": "First genericCFG attempt stopped at specialmodeA129 JSR before claiming flagclosure; revised proof explicitly limits itself to observed non84/85 modes."
+}

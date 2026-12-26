@@ -1,0 +1,323 @@
+{
+  "schema": "music-c108-normal-NMI-conditional-ownership-1225/v1",
+  "passed": true,
+  "static_only": true,
+  "CPU_executions": 0,
+  "current_ROM_SHA256": "aec2b8664a5d7de259098605aeb0a421e35042ed9cc1b4e3bfea6fdb952de1b8",
+  "candidate_SHA256": "6aa38b43e3d6f4b0ab0a14ee8f5a3636d306a1ed37664dda0ddd5f0907514a67",
+  "source_SHA256": "12090ed53d4b0ce3c525a0af5236272c9190456d0821f0102e5cbdcb499d3b05",
+  "Mesen": false,
+  "ROM_files": 0,
+  "installed": false,
+  "exact_source_bindings": {
+    "src/reset.s": "e108562a322dfe93c95caec209dd44329bee5ecedc6bd08083f80497f05172f5",
+    "src/parodius_hud_queue.s": "c34e52c8ae107c1900c08e4864143bfd35cebbad67bd494851b6312be5e64d84",
+    "src/samus_freeze_render.s": "7ec4fd56277428593ad5e9a86637f70b02b12a66c2d76c573746c48f276ab972",
+    "src/music_drivers/audio.s": "ff7478f835b65d5f38182f501e9d15e4dedb49b1a31a978cdae9ee9c4fb652e5",
+    "src/remaining_audio.s": "6f5db043fcb9f9e066dbef962c42271e92e68eb4dc393fed55a8d620a8d113ff",
+    "src/mmc5.s": "83a46b7e0900f0bca284fbbb3a4436f583b004bb762f79f3a2358d72131cd8cb",
+    "src/smb2_roster_common_audio_v9.s": "33525b7541e992fe68dddaece7cb484d259f903e38a4cdd5a7b893ac1dbfa05c",
+    "src/rogue_dawn_audio_scheduler_hooks_v5.s": "c43ef9c72fb1f553807106e7d42cf6f156719dc61b8bcf2416c5eda599b2bdf5"
+  },
+  "candidate_static_reader_SHA256": "50db21a4d07e88bd41ab4a167c3b9e2ebc5c24b3a32df36ab473e1baa0227e80",
+  "admitted_tuple": {
+    "OperMode": 0,
+    "menu": 2,
+    "raw": 16,
+    "variant_mask_domain": [
+      32,
+      64
+    ],
+    "AddrCtrl": 0,
+    "queue_first_byte": 0,
+    "ReloadCHRBank": 0,
+    "DisableScreenFlag": 1,
+    "I": 1,
+    "NmiDisable_at_regular_entry": 0
+  },
+  "normal_NMI_registered_E_images": [
+    {
+      "normal": {
+        "physical_PRG": 109,
+        "CPU_half_open": [
+          58235,
+          58385
+        ],
+        "SHA256": "11b5e7b967ca7de7c3ebdb3be50ef69f171577e079c8caa3f9a3720e5f633eec"
+      },
+      "vectors": "3ce38fe20080",
+      "complete_prefix": {
+        "physical_PRG": 109,
+        "CPU_half_open": [
+          58172,
+          58235
+        ],
+        "SHA256": "fde694b4e00045fcecd8aa1520e9498a0cf7f1410b79e42a6aadafaffe151b11"
+      }
+    },
+    {
+      "normal": {
+        "physical_PRG": 110,
+        "CPU_half_open": [
+          58235,
+          58385
+        ],
+        "SHA256": "11b5e7b967ca7de7c3ebdb3be50ef69f171577e079c8caa3f9a3720e5f633eec"
+      },
+      "vectors": "3ce38fe20080",
+      "complete_prefix": {
+        "physical_PRG": 110,
+        "CPU_half_open": [
+          58172,
+          58235
+        ],
+        "SHA256": "fde694b4e00045fcecd8aa1520e9498a0cf7f1410b79e42a6aadafaffe151b11"
+      }
+    },
+    {
+      "normal": {
+        "physical_PRG": 127,
+        "CPU_half_open": [
+          58235,
+          58385
+        ],
+        "SHA256": "11b5e7b967ca7de7c3ebdb3be50ef69f171577e079c8caa3f9a3720e5f633eec"
+      },
+      "vectors": "3ce38fe20080",
+      "complete_prefix": {
+        "physical_PRG": 127,
+        "CPU_half_open": [
+          58172,
+          58235
+        ],
+        "SHA256": "38fb67faa49647a3ca40d8272aa458138739b1057fc69b678f4913bf318ed244"
+      }
+    }
+  ],
+  "imported_lag_only_differences": {
+    "109": [
+      58227,
+      58228
+    ],
+    "110": [
+      58227,
+      58228
+    ]
+  },
+  "current_NMI_C_transport": {
+    "gateway": {
+      "physical_PRG": 126,
+      "PC": 40950,
+      "bytes": 9,
+      "hex": "a9dd8d16514c0edfea",
+      "SHA256": "62b5b9ea10e9bce049bc139380b23e81ca61c99ef735831bc83fa44f17ccb478"
+    },
+    "registered_palette_bridge": {
+      "physical_PRG": 93,
+      "CPU_half_open": [
+        57102,
+        57206
+      ],
+      "SHA256": "1f9140d646be5189dccb420b0c61acddcf1d7c0d505d9fdaa7a1bc34396e36dc"
+    },
+    "bridge_tail_to_C116_Pre": {
+      "physical_PRG": 93,
+      "PC": 57194,
+      "bytes": 12,
+      "hex": "28a9cd48a92748a9f44cc580",
+      "SHA256": "b6e17d8529a737d4d9b7813f2e480b06904008d5b4c63a30d717ab9f80e0e827"
+    },
+    "C116_pre_range": {
+      "physical_PRG": 116,
+      "CPU_half_open": [
+        52520,
+        52846
+      ],
+      "SHA256": "f4de26e0be6975d94c474a7c03fb2ea5cc11d05b0333401fc8b5be8cccee9753"
+    },
+    "C116_UpdateScreen_and_post": {
+      "physical_PRG": 116,
+      "CPU_half_open": [
+        49152,
+        49234
+      ],
+      "SHA256": "0d805fbbc9fa1ff1a46c9d1f4b61cdb029c507de1e6d1741254eb7c42d957146"
+    },
+    "cold_palette_bridge": {
+      "physical_PRG": 117,
+      "CPU_half_open": [
+        51650,
+        51663
+      ],
+      "SHA256": "9f5c520f067a8df37b3410416ca689fe71977ae2163ac2631a04e9954ddaad00"
+    },
+    "foreign_raw16_return_bridge": {
+      "physical_PRG": 70,
+      "CPU_half_open": [
+        51222,
+        51291
+      ],
+      "SHA256": "164dbe6cc7151fc1b182bd2f0e5aa8a3c713d2cf528fb7c4572dfcaf1cead7a9"
+    },
+    "current_fixed_C_map_leaf": {
+      "physical_PRG": 126,
+      "PC": 32962,
+      "bytes": 7,
+      "hex": "8da17d8d165160",
+      "SHA256": "3c1376b86bd347e080c7612290130784a8cc5fe2ac5b17298b2339429bf2d509"
+    },
+    "contract": "NormalNMI saves originalCurrentC on genuine stack; gateways use manual5116/80C5 and genuine stacked return heads, not015AforegroundSMC. FinalE403 restoresCurrentC and physical5116. Low5113 remains existingRAM0 in actual admitted fixture; no new mapping is introduced."
+  },
+  "exact_conditional_live_input_writer": {
+    "pre_pending_dispatch": {
+      "physical_PRG": 116,
+      "PC": 52520,
+      "bytes": 39,
+      "hex": "aded7330034c00c0ad9e7dd048ad7407d015adae04c92ad015a50fc908d00fad7507d00a4c2dcd",
+      "SHA256": "6ff908bb65f115f18f441b7c7a44b5751651af82454fc31f8d48b87e52ce37ac"
+    },
+    "full_general_guard": {
+      "physical_PRG": 116,
+      "PC": 52566,
+      "bytes": 39,
+      "hex": "a500c9aff0034c4bcea501c904f0034c4bcead9f7df0034c4bceadae04c92ab0034c4bce4ca0cd",
+      "SHA256": "d3ecb74a32a6982acddf20de21d7396c84bfbfe7b8622767abb299fad5ac2fcd"
+    },
+    "cancel_writer": {
+      "physical_PRG": 116,
+      "PC": 52811,
+      "bytes": 16,
+      "hex": "aded7329038ded73a9018df55d4c2dcd",
+      "SHA256": "b7c001278b2a3b67d93223090182b29d10fcb99c7d9454cc11d21679f9231f85"
+    },
+    "input_address": 29677,
+    "input_name": "X5HudChrUpper",
+    "missing_predicate": "73ED bit7 clear, or separately prove pending path retains this input.",
+    "static_path": "CD28 LDA73ED/BMI CD30; when HUDinactive andctrl0, the empty offset0/1 context fails42-byte guard atCD73/75 andJMP CE4B; CE4B LDA73ED/AND3/STA73ED. This branch tests noOperMode/rawidentity beforethewrite.",
+    "additional_state_condition": "This explicit path uses nativeemptyOffset<42 andinitialNmiR0/R1=AF/04; HUDphysical0 is sufficient. Those are branch conditions, not manufactured runtime test inputs.",
+    "broad_history_claim": false,
+    "observed_diagnostic_profile": "Cadence exact15B publisher profile has73ED=0, so it excludes this conditional path. No all-history invariant is inferred."
+  },
+  "second_pending_cleanup": {
+    "commit_dispatch": {
+      "physical_PRG": 116,
+      "PC": 52220,
+      "bytes": 34,
+      "hex": "aded733006ad71074c0ec0ad9e7df0034c22cd088a489848ad0260c912f0034c0bcd",
+      "SHA256": "8b62458989543ebf42ba8ff00afc18d959e51816abc01d8d30532c958f8ef4fe"
+    },
+    "foreign_raw16_cleanup": {
+      "physical_PRG": 116,
+      "PC": 52491,
+      "bytes": 29,
+      "hex": "aded7329038ded73a9008d9e7da9018df55d68a868aa28ad71074c0ec0",
+      "SHA256": "9cf3aab3123e154a79aee9afa8221161dd545d4f155a4951dc9ec9b67941417d"
+    },
+    "contract": "If pending73ED reaches postflushCommit withHUDinactive, raw16 failsCMP18 and branchesCD0B, which writes73ED&3 andHUDactive0. This is a distinct conditional native writer; usual preCancel may already clearpending."
+  },
+  "CHR_publication": {
+    "guard": {
+      "physical_PRG": 126,
+      "PC": 32914,
+      "bytes": 8,
+      "hex": "ad4601d0034c2781",
+      "SHA256": "ee9592042748f08dd6f38fcc9b63477e7202c7a281ae71dded9dabb02fb7b3a7"
+    },
+    "conditional_publisher": {
+      "physical_PRG": 126,
+      "PC": 32922,
+      "bytes": 21,
+      "hex": "ad450148a9be8d1551203da0aa688d15518a4c2281",
+      "SHA256": "7bf3641cab907ef5da8b7933f9ec61a59305b74edf5dc861a59097d18b74c373"
+    },
+    "scoped_result": "ProvidedReload0 enters8097 JMP8127 RTS and skipsA62X5PublishChr completely, independentmode84/85/HUDactive. If an earlier NMI branch raisesReload, orscopechanges, this must be rebound.",
+    "special84_85": "Modes84/85 alone cannot bypassReload0 guard. Their A9C0 publisherleaf is unentered onthisbranch; the separately retained Carry proof doesnot widenNMI ownership."
+  },
+  "actual_AudioUpdate_Mode0_chain": {
+    "resident_front": {
+      "physical_PRG": 127,
+      "PC": 61533,
+      "bytes": 12,
+      "hex": "ad450148a9e08d15514cb9bc",
+      "SHA256": "4b331a5623af2da1b94ccb753e3a779974044a3a94a805777feb43e67f26edc2"
+    },
+    "A96_entry": {
+      "physical_PRG": 96,
+      "PC": 48313,
+      "bytes": 3,
+      "hex": "4cdfbe",
+      "SHA256": "0eb40a0bbe00ea456da4066009063a92f25e39e69db9119cd1e022552dfec74b"
+    },
+    "A96_owner_dispatch": {
+      "physical_PRG": 96,
+      "PC": 48863,
+      "bytes": 27,
+      "hex": "08ad0260c9199004c921900cad7d72c919f005a9bf4c34fe4c3bfe",
+      "SHA256": "990b11eef7ad83777bd503aa6cc9e82b6170c39bdac1cb14f2f91343cc20e3db"
+    },
+    "fixed_mapper": {
+      "physical_PRG": 127,
+      "PC": 65076,
+      "bytes": 12,
+      "hex": "288d15514c48b4788a4cbcbc",
+      "SHA256": "e3296c7629408e70d0bb16559ac345cad1f859e8064cc666e3f58b5019c07e25"
+    },
+    "A63_Rogue_gate": {
+      "physical_PRG": 63,
+      "PC": 46152,
+      "bytes": 16,
+      "hex": "08ad0773c908f0052033b4b0034c31b5",
+      "SHA256": "d89e3dadd0ab4e6b5f818940241ad325bd144a9a53574106cf282a9f50ce7c93"
+    },
+    "Mode0_CLC_refusal": {
+      "physical_PRG": 63,
+      "PC": 46131,
+      "bytes": 21,
+      "hex": "ad7107f00ead0260c902d007adee5f4ad001601860",
+      "SHA256": "3a33b8fd307f5b7e9a248d93cc7e3584c4b926dd22b7cb57fd42274afbb84529"
+    },
+    "foreign_Mode0_route": {
+      "physical_PRG": 63,
+      "PC": 46416,
+      "bytes": 30,
+      "hex": "2868ad7107f00ead0260c91bd012ade55f2908f017ad026020ccae4cd8f0",
+      "SHA256": "db82e65de5ba69950a8ce6ace59b7af58b30156bb5240baa2852b87ff249bf34"
+    },
+    "raw16_filter": {
+      "physical_PRG": 63,
+      "PC": 44748,
+      "bytes": 13,
+      "hex": "d00a208daef005ad0b73c92060",
+      "SHA256": "3e0275a622d18623d89acc9d8631c87aab3ba16fff9eb8e4dfba61362876d87b"
+    },
+    "fixed_vanilla_tail": {
+      "physical_PRG": 127,
+      "PC": 61656,
+      "bytes": 22,
+      "hex": "f005a9008d1550ad450148a9858d15512023aa4ccef0",
+      "SHA256": "904008668ead93399e64b73c5ed557aaaf6a8bbe224c16a6c081d4c3c5695ac5"
+    },
+    "simple_chain_predicate": "CurrentSelected16 andoldRgAudioCharacter727D !=25 takes96:BEF2\u2192127:FE34\u219263:B448. Mode0 makes63:B433 returnCLC androutesB531foreigncleanup\u2192B552Mode0\u2192B565\u2192F0D8 nativeA5:AA23.",
+    "old_owner25_branch": "96:BEF7\u2192FE3B\u219296:BCBC is actualdistinct manualtransport/cold gate. This audit doesnot close all oldowner25 continuations or assert they writeSMC/CHR; do not substitute standaloneS2v9source.",
+    "source_proposal_counterexample": "Standalone src/smb2_roster_common_audio_v9.s beginsa differentB600gate; actualF05D mapsE0andJMPBCB9, andactual63:B600 is anotherheaderhook. ItsoldownerretireSMCsourcewastherefore discarded asunbound, not counted ascurrentwriter.",
+    "source_only_vanilla_hud_restore": "RemainingAudioBegin HUD5130/5128 restoration isbypassed bynormalMode0vanillaroute; it also hasDisableScreenFlag guard. No broadallold-owner/audioleaf no-write proof claimed."
+  },
+  "foreground_SMC33": {
+    "ROM_load_half_open": [
+      8208,
+      8241
+    ],
+    "run_half_open": [
+      346,
+      379
+    ],
+    "initial_SHA256": "c22c9c8d9efbb1836af4549d0601292c8150da3b3609c83d8192e2b0bb51fd4c",
+    "manual_C_path_uses_SMC": false,
+    "all_current_audio_branches_SMC_closed": false,
+    "scope": "Do not confuse a manualstack/80C5 mapperwithforeground015A. Full currentold-owner andnativeA5 audioCFG/inputdomains remain separate; observedfunctionalSMCpreservation iscadenceevidence."
+  },
+  "all_requested_live_inputs_immutable_proved": false,
+  "all_upper_latch_writes_closed": false,
+  "conclusion": "Supplied admittedtuple isinsufficientfor no mutation ofANYlivepublisherinput: currentpendingHUDcancel writes73ED. Keep exactobservedpublisherinput predicates. No generic5130/512x/SMC writer orcounterexample is inferredfromunboundsource; remainingaudio/leafclosure isexplicitlyopen.",
+  "no_state_repair_or_fabricated_testcase": true
+}

@@ -1,0 +1,212 @@
+{
+  "schema": "music-c108-publisher-producer-invariants-1225/v1",
+  "passed": true,
+  "static_only": true,
+  "CPU_executions": 0,
+  "Mesen": false,
+  "ROM_files": 0,
+  "installed": false,
+  "current_ROM_SHA256": "aec2b8664a5d7de259098605aeb0a421e35042ed9cc1b4e3bfea6fdb952de1b8",
+  "candidate_SHA256": "6aa38b43e3d6f4b0ab0a14ee8f5a3636d306a1ed37664dda0ddd5f0907514a67",
+  "source_SHA256": "ec3121df278e575f964495db9070e68689f1efe83df496865702159627e20a8d",
+  "candidate_reader_key": "Music_C108_prepub_wait_reader_exclusion_1225",
+  "candidate_reader_SHA256": "50db21a4d07e88bd41ab4a167c3b9e2ebc5c24b3a32df36ab473e1baa0227e80",
+  "bound_sources": {
+    "tools/reference/sonic_sms_native_skin_1110.s": "c03e01385638ef1bb32b605b8d7e2363c956b4a6b065fc8ddc2516a778c94551",
+    "tools/reference/mike_alternate_native_1110.s": "c3cbefe52946674cac736a967c50841bf4ea7b86a603ec0f643a27c343b88b81",
+    "tools/reference/jay_silius_mike_resident_1110.s": "6b689716d190ece2e3c914b33ed9c3e1897b8f7ca74371de10f30f3b71c46fd1",
+    "src/mmc5_expanded.s": "50e543516718372613a0b45a567bc8d7bd718709f57fcca7e67c76e6eec9fbfc",
+    "src/protoman_cold.s": "b6dabf6e38bb647236abb7b1ddab4188454252d78868168a0372a32d3b682fa6",
+    "src/zelda2_link_menu.s": "d97bc21cfae50fc6b9a60e5b9dcb0ab4e592479a9330621377d41deb3a9a60fe",
+    "src/character_select.s": "405bc5250be8dee5133460d961af489babbb505bff6deb3032d7af1ac42e8a42",
+    "src/new_roster_dispatch.s": "6c2c413607f44bc563eb9e15d7f1816f13df35d373a3cf145e2e0e4c65a16156",
+    "src/cheats.s": "929bf3d652fa36dcfcb3459ea7ae3c74f0ce6d2df5cbcdf718a332ac85f5283f",
+    "src/cheats_four.s": "d3e8dcfc353a3e6f996f92b849bb1872e154b45372288db30f2f9755acf6c9d2",
+    "src/player_outlines.s": "f3b7d0f34dbf5e42ab60112c43c5ce4aecd4480aa62f53975715eafe0c225326",
+    "src/inventory.s": "3cb6dfb7db5d0de42f8c32c94627c68ef2bd9e8dd997db41631d10c3b980e1b0",
+    "src/kamikaze_mario.s": "9fd0651cb2e7cccf53001594449e818880fabce3a9b98072f27da056da336237",
+    "tools/reference/sonic_static_portrait_1110.s": "e683395d247cf761880f4a117c10cdcdd2060eb29b9437d622fcf2ea9e137c74"
+  },
+  "fields": {
+    "X5ChrMode": [
+      29664,
+      29676
+    ],
+    "X5SpecialChrUpper": 29676,
+    "X5HudChrUpper": 29677,
+    "X5WideChrActive": 29678,
+    "SsChrActive": 32261,
+    "InvHudActive": 32158,
+    "SelectedCharacter": 24578,
+    "variant": 29451
+  },
+  "closed_specialleaf_Carry": {
+    "passed": true,
+    "current_publisher_dispatch": {
+      "physical_PRG": 62,
+      "PC": 41176,
+      "bytes": 15,
+      "hex": "ade0731022c984f048c985f044d00d",
+      "SHA256": "34b60353702f66f9bd238f36249b9436407387815492ffd403e77ecc4ce36dc9"
+    },
+    "current_call_and_BCS": {
+      "physical_PRG": 62,
+      "PC": 41257,
+      "bytes": 5,
+      "hex": "20c0a9b0dd",
+      "SHA256": "61e98e0f6f534418f857eb7147694c8d82aae097d7f7366ff5cee5e4a8083d7b"
+    },
+    "current_leaf": {
+      "physical_PRG": 62,
+      "PC": 43456,
+      "bytes": 51,
+      "hex": "08c984f010c985f01a29038d3051ad470128090060a9028d3051ad47011869a84cefa9a9008d3051ad47010a1869c028090060",
+      "SHA256": "25268cde6a4d6f2acfb13de8174105778b97ebe822695a2227df974c27c2bf8a"
+    },
+    "cases": [
+      {
+        "mode": 132,
+        "publisher_entry_condition": "Latest CMP#84 equality branch toA129",
+        "defined_incoming_C": 1,
+        "leaf_instruction_PC_path": [
+          43456,
+          43457,
+          43459,
+          43477,
+          43479,
+          43482,
+          43485,
+          43486,
+          43488,
+          43503,
+          43504,
+          43506
+        ],
+        "internal_ADC_has_explicit_CLC": true,
+        "internal_ADC_immediate": 168,
+        "PHP_at": 43456,
+        "matching_PLP_at": 43503,
+        "return_tail": "PLP;ORA#00;RTS",
+        "defined_outgoing_C": 1,
+        "caller_A12C_BCS_always_taken": true,
+        "incoming_publisher_C_irrelevant_to_leaf_C": true
+      },
+      {
+        "mode": 133,
+        "publisher_entry_condition": "Latest CMP#85 equality branch toA129",
+        "defined_incoming_C": 1,
+        "leaf_instruction_PC_path": [
+          43456,
+          43457,
+          43459,
+          43461,
+          43463,
+          43491,
+          43493,
+          43496,
+          43499,
+          43500,
+          43501,
+          43503,
+          43504,
+          43506
+        ],
+        "internal_ADC_has_explicit_CLC": true,
+        "internal_ADC_immediate": 192,
+        "PHP_at": 43456,
+        "matching_PLP_at": 43503,
+        "return_tail": "PLP;ORA#00;RTS",
+        "defined_outgoing_C": 1,
+        "caller_A12C_BCS_always_taken": true,
+        "incoming_publisher_C_irrelevant_to_leaf_C": true
+      }
+    ],
+    "result": "Both actual publisher84/85 paths defineC1 at equalityCMP beforeJSR. LeafPHP savesC1; all reachable special pathsPLP that savedvalue beforeORA#0/RTS. BCS is defined taken, not incoming-publisher-C taint or unknownleafoutput.",
+    "other_flags": "Leaf restores savedV/D/I/C, andORA#0 definesN/Z from returnA. Internal ADC V/C do not escape PLP. This does not prove arithmetic returnA under a decimal-enabled software model; actual2A03 decimal semantics and real admittedD0 remain separate bindings.",
+    "leaf_data": "Only absolute0147 source read,5130 write and one genuinePHP stack byte. No00..07 addressing. No claim that NMI preserves live5130/stack/partialCHR at these newly included heads.",
+    "exact_registered_call_domain": "Only current publisherA129 JSR reached by its preceding84/85 equalitybranches; no arbitrary standalone/private leaf entry closure."
+  },
+  "checked_current_producer_building_blocks": {
+    "set_physical": {
+      "physical_PRG": 62,
+      "PC": 41589,
+      "bytes": 20,
+      "hex": "9947018a2903098099e073a9018dee738d460160",
+      "SHA256": "fc5df00cac863776fcbbd928c4fd6bc9b304c30ac4c9e66d32342c017eabe626"
+    },
+    "clear_modes": {
+      "physical_PRG": 62,
+      "PC": 41630,
+      "bytes": 25,
+      "hex": "a900a20b9de073ca10fa8dec738ded738dee73a9018d460160",
+      "SHA256": "9be0525479791750a111ed4a8b02853c9d892ccf9bab5f59b6756d375d6cd16c"
+    },
+    "ProtoMenuPrepare": {
+      "physical_PRG": 66,
+      "PC": 41046,
+      "bytes": 36,
+      "hex": "ad0260c901d005addd73d017adee73f0128d6a01a99e8d6c01a9a28d6d01a9be205a0160",
+      "SHA256": "59f271ccc0d59759005ab5ce6fca2ffff733641c83d0e1e238ace17f62a2f410"
+    },
+    "Z2MenuPrepare": {
+      "physical_PRG": 69,
+      "PC": 48931,
+      "bytes": 36,
+      "hex": "8d6a01a9568d6c01a9a08d6d01a9c2205a01a9008d057e8df9738d845d8d955d8d965d60",
+      "SHA256": "4420173a9c975ffae12806b75e5a8b2fc0c1be00a20922ad9586db398a695951"
+    },
+    "shared_body_selector": {
+      "physical_PRG": 97,
+      "PC": 50060,
+      "bytes": 41,
+      "hex": "ad0b732960f01dc960f019e0039006a61ef002a2044a4a4a69d4ac7107f009a0004c40c0a9c4a00260",
+      "SHA256": "e0ade94bb84d0a67b4ea3f8980c7138d8f4fc89fe42a69a5956189c04164b129"
+    },
+    "shared_pose": {
+      "physical_PRG": 96,
+      "PC": 41590,
+      "bytes": 70,
+      "hex": "a9e120c2808e0b5c208cc38d086b8d470148ad3e05c902d0058a6906aa38bd32c08d066ba9c1ea8d076ba9e98de10698aa68a0008d6a01a9758d6c01a9a28d6d01a9be4c5a01",
+      "SHA256": "a3fff436e818abd09efce8da539d3ff906ec2e77dc75646139dc1952773deb88"
+    }
+  },
+  "conditional_Jay_Steve_body_mode": {
+    "predicate": "Raw16,730B&60 equal20/40, ordinary CompactMikePose ->C97:C38C with OperMode0.",
+    "result": "C38C returnsY0 from LDY0771/BEQRTS. PoseTYA/TAX passes upper0, thenLDY0. X5SetPhysicalChr writes onlymode[0]=80 andWideActive1, Reload1. The body low is D8/DC respectively; other11mode bytes are not written by this setter.",
+    "universal_dominator_proved": false
+  },
+  "conditional_mode_clear": {
+    "predicate": "ProtoMenuPrepare on raw16 andWideActive nonzero executes exactX5ClearChrModes.",
+    "result": "All12modes and both upper bytes andWideActive become0; it does not clearHUD/Ss active. Z2MenuPrepare unconditionally clearsSs after itsProtoMenuPrepare call.",
+    "universal_latest_QueueSelection_route_proved": false
+  },
+  "normal_alts": {
+    "shared_mask": [
+      32,
+      64
+    ],
+    "mode84_owner": "Kamikaze/raw0+MarioVariant3 authored skin or matching SonicSkinSelect path",
+    "mode85_owner": "Sonic raw43 staticportrait, or raw0+MarioVariant10 authored skin. Neither is raw16 body setter.",
+    "stale_owner_retirement_needs_dominator_proof": true
+  },
+  "outlines": {
+    "source_has_no_CHR_mode_or_active_field_writes": true,
+    "source_scope": "PlayerRemoveOutlines transforms pose records/cache only; sharedCompactMikePose mode publication is outside that source. This does not newly close every linked outline/palette callback."
+  },
+  "powercheat_order": {
+    "CheatsActive_source_predicate": "OperMode1/task3/GameEngineSubroutine8/unpaused; Mode0 fails.",
+    "Mike_fullpower_source_writes": "Health/maxhearts/tier/ammo/dirty only, no four inspected CHR mode/active fields.",
+    "Start_order": "Current A14 Game wraps the selected-menu original fresh-init call: musicLoad/publisher finishes BEFORE Confirm tail94:BE58. SourceCheckConfirm applies starting-level first; fresh-game init and later gameplay full-power initialization cannot be assumed to clear pre-publisher fields.",
+    "source_starting_level_has_no_CHR_clear": true,
+    "compiled_all_cheat_ingress_order_closed": false
+  },
+  "all_legitimate_Start_mode_tuple_closed": false,
+  "observed_tuple_is_not_promoted": "Cadence observedJay modes80,00x11/Wide1/HUD0/SS0. This audit proves the ordinary body writer can produce it, not that every legitimate prior menu/gameplay/cheat/outline history must produce it.",
+  "observer_history": "Initial static check reached saving but a loop variable shadowed the receiptPath; no receipt or target state was written. Renamed in this observer before first successful receipt; candidate/source parents unchanged.",
+  "remaining_open": [
+    "Current QueueSelection is patched at66:AA51 and uses later readiness/name/palette/preview bridges. The complete latest linked producer CFG and all returning-title histories were not reconstructed here; sourceZ2/Proto helpers alone are not a dominance proof.",
+    "HUDactive may retain earlier inventory publication until an actual hide/cleanup writer runs. No universalHUD0 claim is made from source reset order or one observation.",
+    "Even if the ordinary clear+body sequence dominates, all further callbacks beforeStart/publisher and nativeNMI flag/mode writes must retain that tuple. Keep runtime input predicates on every forced-head test.",
+    "Broader84/85 leaf NMI/5130/stack/address/data testing remains separate even though the Carry relation is closed. No widened interrupt scope is implied."
+  ]
+}

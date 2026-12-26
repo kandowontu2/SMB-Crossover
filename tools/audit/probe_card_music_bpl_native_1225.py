@@ -9,9 +9,11 @@ H=lambda b:sha256(b).hexdigest()
 WATCH=r'''
 local bpl={tasks={},requests={},raw_packets={}}
 local bplNmi,bplOrigin=0,nil
+local bplInNmi=false
 emu.addMemoryCallback(guarded(function()
- bplNmi=bplNmi+1
+ bplNmi=bplNmi+1;bplInNmi=true
 end),emu.callbackType.exec,0xe33c)
+emu.addMemoryCallback(guarded(function()bplInNmi=false end),emu.callbackType.exec,0xe40f)
 for _,pc in ipairs({0xb62c,$TASK12})do
  emu.addMemoryCallback(guarded(function(a)
   local p=emu.convertAddress(a)
@@ -32,7 +34,9 @@ local function bplWrite(a,v)
  local n=bplNmi-bplOrigin
  if n>=1 and n<=2 then
   assert(#bpl.raw_packets<256,'bounded first-two-NMI packet')
-  bpl.raw_packets[#bpl.raw_packets+1]={NMI=n,address=a,value=v,frame=frame}
+  local s=emu.getState();local p=emu.convertAddress(s['cpu.pc'])
+  bpl.raw_packets[#bpl.raw_packets+1]={NMI=n,address=a,value=v,frame=frame,in_NMI=bplInNmi,
+   PC=s['cpu.pc'],physical_type=p and p.memType,physical_address=p and p.address,cycle=s['cpu.cycleCount']}
  end
 end
 for _,range in ipairs({{0x4000,0x4017},{0x5000,0x5015},{0x5fff,0x5fff}})do
@@ -57,8 +61,13 @@ def main(a):
  target=C.T.B.SHARED/'candidate.nes';controller=C.T.B.SHARED/'controller.lua';idle=controller.read_bytes()
  assert idle.startswith(b'-- Shared Mesen queue idle.')and target.read_bytes()==raw
  roster=C.T.Q.R.PREV.roster(raw);path=a.output/'receipt.json'
+ prior=json.loads(path.read_bytes())if path.exists()else{}
+ history=list(prior.get('previous_attempts',[]))
+ if prior.get('failure'):history.append(dict(source_SHA256=prior.get('source_SHA256'),failure=prior['failure'],
+  exact_evidence='docs/qa/card-music-bpl-native-initial-1225.json'))
  report=dict(source_SHA256=H(Path(__file__).read_bytes()),plan_source_SHA256=H(Path(Plan.__file__).read_bytes()),
   parent_SHA256=H(raw),candidate_SHA256=H(image),rows=[],
+  previous_attempts=history,
   scope='Private native diagnostic only. Source ordinary-path contracts gate these four actors; title/catchup/ISR/full qualification remains open. No installation or stored images.')
  def save():
   t=path.with_suffix('.tmp');t.write_text(json.dumps(report,separators=(',',':'))+'\n');t.replace(path)
@@ -71,7 +80,8 @@ def main(a):
     result=C.T.B.Native.run(controller,target,a.output/'capture',H(payload),180)
     assert result['passed']and len(result['images'])==2
     q=result['receipt']['qm'];assert q['bpl_probe']['requests']
-    derived=[(r['NMI'],r['address'],r['value'])for r in q['bpl_probe']['raw_packets']if r['address']not in(0x4014,0x4016)]
+    derived=[(r['NMI'],r['address'],r['value'])for r in q['bpl_probe']['raw_packets']
+      if r['in_NMI']and r['address']not in(0x4014,0x4016)]
     row=dict(name=name,kind=kind,qm=q,audio_first_two_NMIs=derived,
      image_SHA256=[H(base64.b64decode(x['base64']))for x in result['images']],
      script_SHA256=result['script_SHA256'],emulator_SHA256=result['emulator_SHA256'],seconds=result['seconds'],
