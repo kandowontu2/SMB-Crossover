@@ -1,4 +1,10 @@
 {
+  "CURRENT_SESSION": {
+    "handoff": "docs/qa/celeste-hardware-audio-1226.md",
+    "usage_floor": "Cancelled explicitly by user",
+    "nightly": "E27B1ED2",
+    "next": "Physical NES/N8 Pro listening retest. Source pulse resets repaired and castle changed to the Map 3 chase cue. Hardware trill remains unconfirmed until that retest. Earlier budget checkpoints below are historical."
+  },
   "SESSION_CHECKPOINT_1226": {
     "nightly": "380ABE94",
     "usage_floor_percent_remaining": 10,
@@ -637,13 +643,13 @@
     "storage": "Completed receipts were moved into Docs; generated build copies were removed. Final delivery check:build2,931,531,805bytes/19,997files, below5GB/20,000caps. Shared native queue contains only candidate.nes (exact installed ddfd bytes) and its generated controller. No videos, captures, backups or releases. A new small FF lifetime source study may add one owned receipt."
   },
   "CURRENT_NIGHTLY": {
-    "sha256": "380abe942c24c32efe55ebb150eb86d6f719fc08856921c766a04216636cd2d1",
-    "parent_sha256": "2f3cbc9d756718ea6e313bd1be995d966661e20164fafaaac1bf639456654dd6",
+    "sha256": "e27b1ed23e2a059a0908c4555956f0c675deb3a89d1094d5154c8065c9718f65",
+    "parent_sha256": "380abe942c24c32efe55ebb150eb86d6f719fc08856921c766a04216636cd2d1",
     "research_parent_sha256": "a1464b5bae60663f3bf586fcfa0691d82fd3ecd8f875912a82cfcf556789e8f1",
     "path": "C:\\Users\\kando\\Downloads\\SMB-Crossover-Latest-WIP-MMC5.nes",
-    "receipt_path": "docs/qa/bgm-quick-delivery-1226.json",
-    "composer": "tools/audit/install_bgm_quick_1226.py",
-    "verification": "Exact Downloads boot and 16 BGM cold starts. Additional lives entry delays accepted pending optimization.",
+    "receipt_path": "docs/qa/celeste-audio-delivery-1226.json",
+    "composer": "tools/audit/install_celeste_audio_1226.py",
+    "verification": "Fourteen private Celeste BGM cues, exact decoded banks, two installed cues, lives and stage. Hardware audio retest pending.",
     "public_tester_matches": false
   },
   "ACTIVE_NATIVE_QUEUE": "Root owns one Mesen queue. The combined private test and Downloads delivery finished successfully. The shared candidate matches the installed ROM and the controller is idle. No backups, captures, patches or releases.",
@@ -1554,5 +1560,10 @@
     "handoff": "docs/qa/bgm-visible-1226.md",
     "remaining_percent_floor": 10,
     "goal_complete": false
+  },
+  "CELESTE_AUDIO_1226": {
+    "handoff": "docs/qa/celeste-hardware-audio-1226.md",
+    "usage_floor_cancelled_by_user": true,
+    "physical_report": "NES/N8 Pro trill persists in every tested Celeste song on 380ABE94. New status-independent pulse transport requires hardware retest."
   }
 }
