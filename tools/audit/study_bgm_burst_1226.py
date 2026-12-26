@@ -156,7 +156,7 @@ def execute(obj,bus,source,dest,n,last):
     return cpu.processorCycles
 
 
-def main():
+def exercise(obj, bus_type, segments, transfer):
     raw=(Path.home()/'Downloads/SMB-Crossover-Latest-WIP-MMC5.nes').read_bytes()
     addresses=[]
     original=fit.V1.Stream.read
@@ -166,8 +166,8 @@ def main():
         return v
     with patch.object(fit.V1.Stream,'read',trace):
         rows=fit.check(raw)
-    obj=assemble(SOURCE,{'TEST':(0x9000,128)})
-    bus=Bus(raw[fit.V1.CHR:])
+
+    bus=bus_type(raw[fit.V1.CHR:])
     cycles=[]
     totals=Counter()
     sunny=743*1024+613+413+225+2077+100+255
@@ -180,18 +180,24 @@ def main():
         else:
             src=addresses[:size]
             del addresses[:size]
-        schedule=list(chunks(src))
+        schedule=list(segments(src))
         totals[tag]+=len(schedule)
         for last in (0x5127,0x512b):
             d=0x8000-size
             list.__setitem__(bus,slice(0x6000,0x8000),[0xa5]*8192)
             for start,n in schedule:
-                cycles.append(execute(obj,bus,start,d,n,last))
+                cycles.append(transfer(obj,bus,start,d,n,last))
                 d+=n
             assert d==0x8000
             assert fit.H(bytes(bus[0x8000-size:0x8000]))==row['encoded_SHA256']
             assert all(x==0xa5 for x in bus[0x6000:0x8000-size])
     assert not addresses
+    return cycles, totals
+
+
+def main():
+    obj=assemble(SOURCE,{'TEST':(0x9000,128)})
+    cycles,totals=exercise(obj,Bus,chunks,execute)
     result=dict(nightly=fit.PIN,worker_bytes=len(obj['images']['TEST']),calls=len(cycles),
                 maximum_cycles=max(cycles),transfer_windows=dict(sorted(totals.items())),
                 scope='Simulated transfer only. Host schedules payloads, excludes link/header/bootstrap reads and independent verification. No mounted caller, NMI or native screen test.')
@@ -201,4 +207,3 @@ def main():
 
 if __name__=='__main__':
     main()
-
