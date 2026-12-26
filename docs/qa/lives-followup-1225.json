@@ -2,7 +2,7 @@
   "goal_complete": false,
   "installed_unchanged": true,
   "installed_SHA256": "aec2b8664a5d7de259098605aeb0a421e35042ed9cc1b4e3bfea6fdb952de1b8",
-  "source_SHA256": "b39a155985a43a6e9333da6ead559719cff125d3e529e67e6f9dd0269589797c",
+  "source_SHA256": "e8096e6e3aad49edd49eec90a3bc1d07e196eed2aaf30921ff94fcbfdee7af85",
   "proofs": {
     "Lives_music_joined_layout_1225": {
       "path": "docs/qa/lives-music-composition-layout-1225.json",
@@ -326,6 +326,20 @@
       "source_SHA256": "e4d871995e38361344ce37e58225ade625b8d7bac8e1d645c958201e3c5f25b0",
       "scope": "Typed carry producer only. Both pending/skipped constructors and foreign callbacks pass; forced nested-NMI A/C map changes keep qualification held. No DMA/controller or cadence change."
     },
+    "AEC2_card_music_carry_contract_1225": {
+      "path": "docs/qa/card-music-bpl-carry-contract-1225.json",
+      "SHA256": "a937d73bb20eaa0eee29758876cc80c446aaa4874f670382d0f28e0a218083a2",
+      "source": "tools/audit/audit_card_music_carry_contract_1225.py",
+      "source_SHA256": "92d0a8462efe59a560bc699fbc9ae228d5d10b6e147912c7cbb023a45c8063aa",
+      "scope": "NonzeroMode music leaf overwrites incomingC; Mode0 preservesC. Normal/catchup foreground andISR workingcarry first-use kills bound. Broader publicP equality is not claimed and no status mask is introduced."
+    },
+    "Music_Hogan_continuous_clock_ownership_1225": {
+      "path": "docs/qa/card-music-bpl-wwf-clock-initial-1225.json",
+      "SHA256": "0fcb88c79aaa7951b6e0cfd2ed6446264f34018b79dc68693e96568e3ee3f573",
+      "source": "tools/audit/audit_hogan_music_clock_1225.py",
+      "source_SHA256": "46a2a385433bcd477400f4208a3d1f344ffb93c4c635a432f0cb714003c2a0a4",
+      "scope": "Current continuous-driver code/operands/source ownership. Original actor0/theme6 assumption is wrong forHogan(actor5); retain frozen audit and use separately corrected identity proof before native state acceptance."
+    },
     "AEC2_card_music_5FFF_ownership_1225": {
       "path": "docs/qa/card-music-bpl-mailbox-ownership-1225.json",
       "SHA256": "61f4a395132ad6ac41658138340432b6b83689374c093e48a9cd9ff8d99d843a",
@@ -425,6 +439,11 @@
       "path": "docs/qa/card-music-bpl-wwf-initial-1225.json",
       "SHA256": "f8ff84c22ca766b641c493f7949142fae1040b460a2719195b15510adfc85af0",
       "scope": "TwoMesen runs alignsameTask11frame719: exact four genuineNMI packets includingpreviouslyuncapturedframe720. Images/stageframe exact. Driverstate/no-restart runtimebinding stillpending; no blanket waiver ofinitialblocker."
+    },
+    "Card_music_BPL_WWF_state_initial_blocker_1225": {
+      "path": "docs/qa/card-music-bpl-wwf-state-initial-1225.json",
+      "SHA256": "b9a3d034a14b09b281216d685b2abe99d2287892171c648ff89ecf0b4ac5f193",
+      "scope": "First runtime state check wrongly expected actor0/theme6. Baseline observed actor5/rawtheme1/active channels144 andstopped before rowappend; failuretext retains cue snapshot. No data repair or acceptance; corrected identity binding required."
     }
   },
   "current_direction": "Hold6aa: sourcecaller checks and20native timing runs pass but noelapsed benefit over simpler3172. Prioritize3172 production gates with22finite clean-history controls. BPLordinaryfouractors,16busycatchup sourcecases andbroadernativecontrols pass untilHogan distinctmusic packet; exactcurrentPRG29owner investigation required. No installation.",

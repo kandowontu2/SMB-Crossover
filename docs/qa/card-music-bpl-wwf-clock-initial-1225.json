@@ -1,0 +1,557 @@
+{
+  "schema": "hogan-continuous-music-clock-ownership-1225/v1",
+  "passed": true,
+  "static_only": true,
+  "CPU_executions": 0,
+  "Mesen": false,
+  "ROM_files": 0,
+  "installed": false,
+  "source_SHA256": "46a2a385433bcd477400f4208a3d1f344ffb93c4c635a432f0cb714003c2a0a4",
+  "parent_SHA256": "aec2b8664a5d7de259098605aeb0a421e35042ed9cc1b4e3bfea6fdb952de1b8",
+  "candidate_SHA256": "451bc7a99942bae11edcb903d0cf7406025c7ede8665f0dee861efbafdcf7705",
+  "unchanged_audio_PRG29_SHA256": "d5968c32fbcb3942e8c3ee34b1c11478737a6d7aa69748d308be0a650b45c87c",
+  "current_WRAM1_packet_SHA256": "4078b28e95e06a513f31ee5975ac38cfbd3c000546391ef7cc032e4e3d4c5af0",
+  "source_bindings": {
+    "tools/audit/compose_wwf_continuous_1212.py": "c8cccc2a43e605c96c6004e0dceb4dfd9fdfd234d5316d81b9621d686c2b0fad",
+    "tools/audit/compose_wwf_music_1212.py": "6978f03947f484d692b6af44d782121411e57a62e0910b2a8b65511e7af6e562",
+    "tools/audit/compose_wwf_packet_1212.py": "0b511821a818df073ff666178d78d8a1398ca810cf27e7404ed929934f3fafc9",
+    "tools/audit/study_card_music_bpl_1225.py": "59372751ffa4f1d546c97ba2789ffb0af0d183ecf80460c335c6c59d95d3b2b0"
+  },
+  "retained_source_member_SHA256": "8ece3755e1d6e869fa95b72e6505ba97a2c0f98b849fc49a68fe631068a9f0de",
+  "exact_source_CODE_entry71_pick32_and_table6": true,
+  "fields": {
+    "AreaMusicQueue": 257,
+    "EventMusicQueue": 258,
+    "GamePauseStatus": 1911,
+    "WfState": 49152,
+    "WfAudioSavedP": 49149,
+    "GuestNativeEnable": 29413,
+    "WfHostReady": 56617
+  },
+  "wrapper_symbols": {
+    "WfAudioScratch": 49063,
+    "WfState": 49152,
+    "CurrentBankC": 32161,
+    "GamePauseStatus": 1911,
+    "GuestNativeEnable": 29413,
+    "WfAudioSavedP": 49149,
+    "WfAudio_E249": 40987,
+    "WfAudio_E22E": 40960,
+    "WfAudio_E4DE": 41697,
+    "AreaMusicQueue": 257,
+    "WfAudioFinishC": 56952,
+    "OriginalThemes": 42924,
+    "WfPick": 41079,
+    "WfRequested": 41086,
+    "WfRotate": 41089,
+    "WfFound": 41101,
+    "WfCompare": 41104,
+    "WfAudioNativeEntry": 49073,
+    "WfReady": 49097,
+    "WfStart": 49124,
+    "WfTick": 49130,
+    "WfReturn": 49133
+  },
+  "driver_entries": {
+    "WfAudio_E22E": 40960,
+    "WfAudio_E249": 40987,
+    "WfAudio_E4DE": 41697
+  },
+  "actual_AreaMusicQueue_read": {
+    "pc": 49097,
+    "op": "LDA",
+    "mode": "abs",
+    "operand": 257,
+    "segment": "ENTRY"
+  },
+  "actual_init_and_tick_call_sites": {
+    "WfAudio_E22E": [
+      49089
+    ],
+    "WfAudio_E249": [
+      49127
+    ],
+    "WfAudio_E4DE": [
+      49130
+    ]
+  },
+  "wrapper_compiled_instructions": [
+    {
+      "pc": 41079,
+      "op": "BNE",
+      "mode": "rel",
+      "operand": 41086,
+      "segment": "PICK"
+    },
+    {
+      "pc": 41081,
+      "op": "LDA",
+      "mode": "abs",
+      "operand": 49063,
+      "segment": "PICK"
+    },
+    {
+      "pc": 41084,
+      "op": "BNE",
+      "mode": "rel",
+      "operand": 41104,
+      "segment": "PICK"
+    },
+    {
+      "pc": 41086,
+      "op": "LDX",
+      "mode": "abs",
+      "operand": 49195,
+      "segment": "PICK"
+    },
+    {
+      "pc": 41089,
+      "op": "LSR",
+      "mode": "acc",
+      "operand": null,
+      "segment": "PICK"
+    },
+    {
+      "pc": 41090,
+      "op": "BEQ",
+      "mode": "rel",
+      "operand": 41101,
+      "segment": "PICK"
+    },
+    {
+      "pc": 41092,
+      "op": "INX",
+      "mode": "imp",
+      "operand": null,
+      "segment": "PICK"
+    },
+    {
+      "pc": 41093,
+      "op": "CPX",
+      "mode": "imm",
+      "operand": 6,
+      "segment": "PICK"
+    },
+    {
+      "pc": 41095,
+      "op": "BCC",
+      "mode": "rel",
+      "operand": 41089,
+      "segment": "PICK"
+    },
+    {
+      "pc": 41097,
+      "op": "LDX",
+      "mode": "imm",
+      "operand": 0,
+      "segment": "PICK"
+    },
+    {
+      "pc": 41099,
+      "op": "BEQ",
+      "mode": "rel",
+      "operand": 41089,
+      "segment": "PICK"
+    },
+    {
+      "pc": 41101,
+      "op": "LDA",
+      "mode": "abx",
+      "operand": 42924,
+      "segment": "PICK"
+    },
+    {
+      "pc": 41104,
+      "op": "CMP",
+      "mode": "abs",
+      "operand": 49063,
+      "segment": "PICK"
+    },
+    {
+      "pc": 41107,
+      "op": "STA",
+      "mode": "abs",
+      "operand": 49063,
+      "segment": "PICK"
+    },
+    {
+      "pc": 41110,
+      "op": "RTS",
+      "mode": "imp",
+      "operand": null,
+      "segment": "PICK"
+    },
+    {
+      "pc": 49073,
+      "op": "LDA",
+      "mode": "abs",
+      "operand": 49149,
+      "segment": "ENTRY"
+    },
+    {
+      "pc": 49076,
+      "op": "PHA",
+      "mode": "imp",
+      "operand": null,
+      "segment": "ENTRY"
+    },
+    {
+      "pc": 49077,
+      "op": "PLP",
+      "mode": "imp",
+      "operand": null,
+      "segment": "ENTRY"
+    },
+    {
+      "pc": 49078,
+      "op": "LDA",
+      "mode": "abs",
+      "operand": 1911,
+      "segment": "ENTRY"
+    },
+    {
+      "pc": 49081,
+      "op": "LSR",
+      "mode": "acc",
+      "operand": null,
+      "segment": "ENTRY"
+    },
+    {
+      "pc": 49082,
+      "op": "BCS",
+      "mode": "rel",
+      "operand": 49133,
+      "segment": "ENTRY"
+    },
+    {
+      "pc": 49084,
+      "op": "LDA",
+      "mode": "abs",
+      "operand": 49066,
+      "segment": "ENTRY"
+    },
+    {
+      "pc": 49087,
+      "op": "BNE",
+      "mode": "rel",
+      "operand": 49097,
+      "segment": "ENTRY"
+    },
+    {
+      "pc": 49089,
+      "op": "JSR",
+      "mode": "abs",
+      "operand": 40960,
+      "segment": "ENTRY"
+    },
+    {
+      "pc": 49092,
+      "op": "LDA",
+      "mode": "imm",
+      "operand": 15,
+      "segment": "ENTRY"
+    },
+    {
+      "pc": 49094,
+      "op": "STA",
+      "mode": "abs",
+      "operand": 29413,
+      "segment": "ENTRY"
+    },
+    {
+      "pc": 49097,
+      "op": "LDA",
+      "mode": "abs",
+      "operand": 257,
+      "segment": "ENTRY"
+    },
+    {
+      "pc": 49100,
+      "op": "AND",
+      "mode": "imm",
+      "operand": 31,
+      "segment": "ENTRY"
+    },
+    {
+      "pc": 49102,
+      "op": "JSR",
+      "mode": "abs",
+      "operand": 41079,
+      "segment": "ENTRY"
+    },
+    {
+      "pc": 49105,
+      "op": "BNE",
+      "mode": "rel",
+      "operand": 49124,
+      "segment": "ENTRY"
+    },
+    {
+      "pc": 49107,
+      "op": "LDA",
+      "mode": "abs",
+      "operand": 50432,
+      "segment": "ENTRY"
+    },
+    {
+      "pc": 49110,
+      "op": "ORA",
+      "mode": "abs",
+      "operand": 50436,
+      "segment": "ENTRY"
+    },
+    {
+      "pc": 49113,
+      "op": "ORA",
+      "mode": "abs",
+      "operand": 50440,
+      "segment": "ENTRY"
+    },
+    {
+      "pc": 49116,
+      "op": "ORA",
+      "mode": "abs",
+      "operand": 50444,
+      "segment": "ENTRY"
+    },
+    {
+      "pc": 49119,
+      "op": "BNE",
+      "mode": "rel",
+      "operand": 49130,
+      "segment": "ENTRY"
+    },
+    {
+      "pc": 49121,
+      "op": "LDA",
+      "mode": "abs",
+      "operand": 49063,
+      "segment": "ENTRY"
+    },
+    {
+      "pc": 49124,
+      "op": "STA",
+      "mode": "abs",
+      "operand": 49064,
+      "segment": "ENTRY"
+    },
+    {
+      "pc": 49127,
+      "op": "JSR",
+      "mode": "abs",
+      "operand": 40987,
+      "segment": "ENTRY"
+    },
+    {
+      "pc": 49130,
+      "op": "JSR",
+      "mode": "abs",
+      "operand": 41697,
+      "segment": "ENTRY"
+    },
+    {
+      "pc": 49133,
+      "op": "LDA",
+      "mode": "imm",
+      "operand": 3,
+      "segment": "ENTRY"
+    },
+    {
+      "pc": 49135,
+      "op": "STA",
+      "mode": "abs",
+      "operand": 32161,
+      "segment": "ENTRY"
+    },
+    {
+      "pc": 49138,
+      "op": "STA",
+      "mode": "abs",
+      "operand": 20758,
+      "segment": "ENTRY"
+    },
+    {
+      "pc": 49141,
+      "op": "JMP",
+      "mode": "abs",
+      "operand": 56952,
+      "segment": "ENTRY"
+    }
+  ],
+  "private_driver_state": {
+    "raw_WRAM": 1,
+    "scratch_half_open": [
+      49063,
+      49073
+    ],
+    "theme_latch": 49063,
+    "source_request": 49064,
+    "initialized_flag": 49066,
+    "raw_C_WRAM": 2,
+    "channel_state_half_open": [
+      50432,
+      50624
+    ],
+    "active_music_channel_bytes": [
+      50432,
+      50436,
+      50440,
+      50444
+    ],
+    "actor_index": 49195
+  },
+  "ownership": "WWF starts/advances from its accepted Mode1/fullcookie/ReadyA7 NMI path, not fromthefirst SMB AreaMusicQueue write. A freshscratch0 withqueue0 stillselects theactor groundtheme andinitializes/ticks once.",
+  "queue_semantics": "ContinuousWfPick resolvesrequest1 toactor groundtheme, CMPsthetheme latch andstoresit whilepreservingZ. Same-theme requestsdoNOTcallInitTrack whileanyof4musicchannelsisactive. A changedtheme orall4channelsinactive DOESinitialize, andmustretain shifted-init comparison semantics.",
+  "Hogan_ground_theme": 6,
+  "same_request_is_not_a_clock_anchor": true,
+  "native_write_time_PC_bindings": [
+    {
+      "physical_PRG": 29,
+      "native_write_callback_PC": 43371,
+      "STA_head": 43368,
+      "address": 16386,
+      "bytes": "8d0240"
+    },
+    {
+      "physical_PRG": 29,
+      "native_write_callback_PC": 43459,
+      "STA_head": 43456,
+      "address": 16390,
+      "bytes": "8d0640"
+    },
+    {
+      "physical_PRG": 29,
+      "native_write_callback_PC": 43522,
+      "STA_head": 43519,
+      "address": 16394,
+      "bytes": "8d0a40"
+    },
+    {
+      "physical_PRG": 29,
+      "native_write_callback_PC": 43732,
+      "STA_head": 43729,
+      "address": 20501,
+      "bytes": "8d1550"
+    }
+  ],
+  "native_input_receipt_SHA256": "25d0b6a21979bdd76e96510c4359e6b77b1afb992919a93dc7a1a226b678f5d1",
+  "retained_native_rows": [
+    {
+      "kind": "AEC2",
+      "request": [
+        {
+          "A": 1,
+          "NMI": 321,
+          "frame": 720
+        }
+      ],
+      "Task_heads": [
+        {
+          "PC": 46636,
+          "frame": 421,
+          "mode": 0
+        },
+        {
+          "PC": 46651,
+          "frame": 422,
+          "mode": 0
+        },
+        {
+          "PC": 46636,
+          "frame": 719,
+          "mode": 1
+        },
+        {
+          "PC": 46651,
+          "frame": 720,
+          "mode": 1
+        }
+      ],
+      "absolute_frame_audio": {
+        "721": [
+          [
+            20501,
+            0
+          ]
+        ],
+        "722": [
+          [
+            20501,
+            0
+          ]
+        ]
+      },
+      "raw_packet_SHA256": "007cfacef72f0e81c23163308e0e7bccbb3cb6845019333e5a79a419e7327fd6",
+      "full_row_SHA256": "c89263027d46aa4f5c8c1e022ce35fe1dadaf08f681ed85e63f1543b385bfdc0"
+    },
+    {
+      "kind": "private",
+      "request": [
+        {
+          "A": 1,
+          "NMI": 320,
+          "frame": 719
+        }
+      ],
+      "Task_heads": [
+        {
+          "PC": 46636,
+          "frame": 421,
+          "mode": 0
+        },
+        {
+          "PC": 46652,
+          "frame": 422,
+          "mode": 0
+        },
+        {
+          "PC": 46636,
+          "frame": 719,
+          "mode": 1
+        },
+        {
+          "PC": 46652,
+          "frame": 720,
+          "mode": 1
+        }
+      ],
+      "absolute_frame_audio": {
+        "720": [
+          [
+            20501,
+            0
+          ],
+          [
+            16386,
+            253
+          ],
+          [
+            16390,
+            248
+          ],
+          [
+            16394,
+            169
+          ]
+        ],
+        "721": [
+          [
+            20501,
+            0
+          ]
+        ]
+      },
+      "raw_packet_SHA256": "4836fd8b2dacd7d442a8f8f4d88fc35a30e41cbd8ee5415ad341f036c13f2c1b",
+      "full_row_SHA256": "5f4fb9594ab1889610612318b5fce43ca7b974b87e95ea4d9ea231af8a856df5"
+    }
+  ],
+  "existing_native_evidence": "Parentrequestframe720 watchesNMIs721/722; candidaterequest719 watches720/721. TheonlycurrentlycommonabsoluteNMIframe721isexact. Parent720andcandidate722arenotcapturedhere, sothisreceiptdoesnotwaivetheFD/F8/A9writes ordeclaretheaudio comparisonpassed.",
+  "required_narrow_native_observation": {
+    "start": "Actual Mode1Task11 head3:B62C beforebothrequests; currentrows placebothTask11 atframe719.",
+    "capture": "Keepall rawaudio writes withabsoluteframe/NMIordinal andphysicalwritePC. RecordWRAM1BFB1 entry, queue-read, E22E/E249/E4DE entries, thetheme latch/queuevalue/4activechannels, pause andowner atthoseactualboundaries.",
+    "equality": "Requireequal initializeddriver state/tickordinal atcommonTask11 ingress, identical source theme+noInitTrack restart onbothsame-themequeue reads, and exact ordered audio packets overthe SAME absoluteNMIs throughstage entry. Alternativelycompareequal actualdriver-tickordinals onlyafterbindingfirstinitandproving noextra/missingtick; donotmerelyrenumberrequestNMIs.",
+    "no_ignored_audio_registers": true,
+    "all_prior_raw_packets_retained": true
+  },
+  "remaining": "NativeHoganclock/queue read/init observations arepending root. Firsttick ownershipandpropercomparisonpredicateareidentified; neitherrequestindependenceforallstates norconstantwaveform/timingisclaimed."
+}

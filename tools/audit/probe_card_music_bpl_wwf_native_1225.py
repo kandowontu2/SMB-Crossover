@@ -10,6 +10,46 @@ import probe_card_music_bpl_native_1225 as B
 
 H=lambda b:sha256(b).hexdigest()
 
+STATE=r'''
+local wf={started=false,queue_reads={},initializations={},ticks=0}
+local function wfRam(a,bank)
+ local p=emu.convertAddress(a)
+ return p and p.memType==emu.memType.nesWorkRam and p.address//8192==bank
+end
+local function wfState()
+ local q={latches={},channels={},active={},actor=emu.read(2*8192+0x2b,emu.memType.nesWorkRam)}
+ for i=0,9 do q.latches[#q.latches+1]=emu.read(8192+0x1fa7+i,emu.memType.nesWorkRam)end
+ for i=0,191 do q.channels[#q.channels+1]=emu.read(2*8192+0x500+i,emu.memType.nesWorkRam)end
+ for _,i in ipairs({0,4,8,12})do q.active[#q.active+1]=q.channels[i+1]end
+ return q
+end
+emu.addMemoryCallback(guarded(function(a)
+ local p=emu.convertAddress(a)
+ if p and p.memType==emu.memType.nesPrgRom and p.address//8192==3
+ and qm.confirm_frame and emu.read(0x771,emu.memType.nesDebug)==1 then
+  assert(not wf.started,'one actual Task11 entry')
+  wf.started=true;wf.entry=wfState();wf.entry_frame=frame;wf.entry_ticks=wf.ticks
+  qm.WWF_driver=wf
+ end
+end),emu.callbackType.exec,0xb62c)
+emu.addMemoryCallback(guarded(function(a)
+ if wf.started and wfRam(a,1)then
+  assert(#wf.queue_reads<16,'bounded WWF queue reads')
+  local q=wfState();q.frame=frame;q.request=emu.read(0x101,emu.memType.nesDebug)
+  wf.queue_reads[#wf.queue_reads+1]=q
+ end
+end),emu.callbackType.exec,0xbfc9)
+emu.addMemoryCallback(guarded(function(a)
+ if wfRam(a,1)then
+  assert(#wf.initializations<8,'bounded WWF initialization calls')
+  wf.initializations[#wf.initializations+1]={frame=frame,after_Task11=wf.started,state=wfState()}
+ end
+end),emu.callbackType.exec,0xbfe7)
+emu.addMemoryCallback(guarded(function(a)
+ if wfRam(a,1)then wf.ticks=wf.ticks+1 end
+end),emu.callbackType.exec,0xbfea)
+'''
+
 
 def script(raw,row,new):
     watch=B.WATCH
@@ -20,7 +60,7 @@ def script(raw,row,new):
     watch=watch.replace('if n>=1 and n<=2 then','if n>=1 and n<=4 then')
     text=B.C.controller(raw,row,transition=True,settled=True)
     marker='local lifeArmed,lifeSeen,lifeNmi';assert text.count(marker)==1
-    return text.replace(marker,watch.replace('$TASK12',str(0xb63c if new else 0xb63b))+'\n'+marker,1)
+    return text.replace(marker,watch.replace('$TASK12',str(0xb63c if new else 0xb63b))+'\n'+STATE+'\n'+marker,1)
 
 
 def main(a):
@@ -29,12 +69,16 @@ def main(a):
     records=B.Plan.local_records(raw);image=B.Plan.apply(raw,records);assert B.Plan.apply(image,records,True)==raw
     blocked=B.Plan.ROOT/'docs/qa/card-music-bpl-roster-initial-1225.json'
     failure=json.loads(blocked.read_bytes());assert failure['failure']=="AssertionError(('HULK HOGAN', 'audio_first_two_NMIs'))"
+    prior=B.Plan.ROOT/'docs/qa/card-music-bpl-wwf-initial-1225.json';assert json.loads(prior.read_bytes())['diagnostic_completed']
+    owner=json.loads((B.Plan.ROOT/'build/music-page-wait-1215/receipt.json').read_bytes())['Music_Hogan_continuous_clock_ownership_1225']
+    assert owner['source_SHA256']==H((B.Plan.ROOT/'tools/audit/audit_hogan_music_clock_1225.py').read_bytes())
     target=B.C.T.B.SHARED/'candidate.nes';controller=B.C.T.B.SHARED/'controller.lua';idle=controller.read_bytes()
     assert idle.startswith(b'-- Shared Mesen queue idle.')and target.read_bytes()==raw
     roster=B.C.T.Q.R.PREV.roster(raw);path=a.output/'receipt.json'
     q=dict(source_SHA256=H(Path(__file__).read_bytes()),watch_source_SHA256=H(Path(B.__file__).read_bytes()),
         initial_counterexample_SHA256=H(blocked.read_bytes()),parent_SHA256=H(raw),candidate_SHA256=H(image),rows=[],
-        scope='Private same-Task11-NMI WWF comparison; exact driver-owner/no-restart source binding remains separate. No ROM installation, image files or raw traffic omission.')
+        prior_same_NMI_receipt_SHA256=H(prior.read_bytes()),driver_source_binding=H(json.dumps(owner,separators=(',',':')).encode()),
+        scope='Private same-Task11-NMI WWF comparison with exact runtime channel/latch state and no-restart call observation. No ROM installation, image files or raw traffic omission.')
     def save():
         t=path.with_suffix('.tmp');t.write_text(json.dumps(q,separators=(',',':'))+'\n');t.replace(path)
     save()
@@ -44,6 +88,10 @@ def main(a):
             r=B.C.T.B.Native.run(controller,target,a.output/'capture',H(payload),180)
             assert r['passed']and len(r['images'])==2
             state=r['receipt']['qm'];probe=state['bpl_probe'];assert probe['Task11_origin_frame']
+            wf=state['WWF_driver'];assert wf['started']and wf['entry_frame']==probe['Task11_origin_frame']
+            assert wf['initializations']and not any(x['after_Task11']for x in wf['initializations'])
+            cues=[x for x in wf['queue_reads']if x['request']]
+            assert cues and all(x['request']==1 and x['latches'][0]==6 and any(x['active'])for x in cues),cues
             packets=[(x['NMI'],x['address'],x['value'])for x in probe['raw_packets']
                 if x['in_NMI']and x['address']not in(0x4014,0x4016)]
             row=dict(kind=kind,qm=state,audio_first_four_Task11_NMIs=packets,
@@ -55,6 +103,9 @@ def main(a):
         assert a0['qm']['first_stage_frame']==a1['qm']['first_stage_frame']
         assert a0['image_SHA256']==a1['image_SHA256']
         assert a0['audio_first_four_Task11_NMIs']==a1['audio_first_four_Task11_NMIs']
+        assert a0['qm']['WWF_driver']['entry']==a1['qm']['WWF_driver']['entry']
+        assert a0['qm']['WWF_driver']['entry_ticks']==a1['qm']['WWF_driver']['entry_ticks']
+        assert a0['qm']['WWF_driver']['initializations']==a1['qm']['WWF_driver']['initializations']
         q['diagnostic_completed']=True;save()
     except BaseException as error:
         q['failure']=repr(error);save();raise

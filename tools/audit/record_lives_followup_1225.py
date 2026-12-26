@@ -147,6 +147,12 @@ ROWS=(
      'Typed carry producer only. Both pending/skipped constructors and foreign callbacks pass; forced nested-NMI A/C map changes keep qualification held. No DMA/controller or cadence change.'))
 
 STATIC_ROWS=(
+    ('build/split-isr-1215/receipt.json','AEC2_card_music_carry_contract_1225',
+     'card-music-bpl-carry-contract-1225.json','tools/audit/audit_card_music_carry_contract_1225.py',
+     'NonzeroMode music leaf overwrites incomingC; Mode0 preservesC. Normal/catchup foreground andISR workingcarry first-use kills bound. Broader publicP equality is not claimed and no status mask is introduced.'),
+    ('build/music-page-wait-1215/receipt.json','Music_Hogan_continuous_clock_ownership_1225',
+     'card-music-bpl-wwf-clock-initial-1225.json','tools/audit/audit_hogan_music_clock_1225.py',
+     'Current continuous-driver code/operands/source ownership. Original actor0/theme6 assumption is wrong forHogan(actor5); retain frozen audit and use separately corrected identity proof before native state acceptance.'),
     ('build/split-isr-1215/receipt.json','AEC2_card_music_5FFF_ownership_1225',
      'card-music-bpl-mailbox-ownership-1225.json','tools/audit/audit_card_music_family_commit_1225.py',
      'All eight native raw-control rows attributed to currentPRG63 audioACK/MainINC/Main-end. Hardware INC old-value dummy write retained; py65 omission explicit. No unknown write ignored.'),
@@ -295,6 +301,17 @@ def run(out):
     if wwf_target.exists():
         proofs['Card_music_BPL_WWF_same_NMI_initial_1225']=dict(path=wwf_target.relative_to(ROOT).as_posix(),SHA256=H(wwf_target.read_bytes()),
             scope='TwoMesen runs alignsameTask11frame719: exact four genuineNMI packets includingpreviouslyuncapturedframe720. Images/stageframe exact. Driverstate/no-restart runtimebinding stillpending; no blanket waiver ofinitialblocker.')
+    wwf_failed=ROOT/'docs/qa/card-music-bpl-wwf-state-initial-1225.json'
+    if not wwf_failed.exists():
+        source=ROOT/'build/card-music-bpl-wwf-native-1225/receipt.json'
+        if source.exists():
+            n=json.loads(source.read_bytes())
+            if n.get('failure'):
+                assert n['source_SHA256']==H((ROOT/'tools/audit/probe_card_music_bpl_wwf_native_1225.py').read_bytes())
+                wwf_failed.write_text(json.dumps(n,separators=(',',':'))+'\n')
+    if wwf_failed.exists():
+        proofs['Card_music_BPL_WWF_state_initial_blocker_1225']=dict(path=wwf_failed.relative_to(ROOT).as_posix(),SHA256=H(wwf_failed.read_bytes()),
+            scope='First runtime state check wrongly expected actor0/theme6. Baseline observed actor5/rawtheme1/active channels144 andstopped before rowappend; failuretext retains cue snapshot. No data repair or acceptance; corrected identity binding required.')
     result=dict(goal_complete=False,installed_unchanged=True,installed_SHA256=PIN,
         source_SHA256=H(Path(__file__).read_bytes()),proofs=proofs,
         current_direction='Hold6aa: sourcecaller checks and20native timing runs pass but noelapsed benefit over simpler3172. Prioritize3172 production gates with22finite clean-history controls. BPLordinaryfouractors,16busycatchup sourcecases andbroadernativecontrols pass untilHogan distinctmusic packet; exactcurrentPRG29owner investigation required. No installation.',

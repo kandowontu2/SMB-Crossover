@@ -1,0 +1,1410 @@
+{
+  "passed": true,
+  "input_SHA256": "aec2b8664a5d7de259098605aeb0a421e35042ed9cc1b4e3bfea6fdb952de1b8",
+  "candidate_SHA256": "451bc7a99942bae11edcb903d0cf7406025c7ede8665f0dee861efbafdcf7705",
+  "source_SHA256": "92d0a8462efe59a560bc699fbc9ae228d5d10b6e147912c7cbb023a45c8063aa",
+  "static_only": true,
+  "CPU_schedules_executed": 0,
+  "gameplay_fields_written": 0,
+  "ROM_files": 0,
+  "Mesen": false,
+  "new_allocation": false,
+  "proof_bindings": {
+    "AEC2_card_music_BPL_plan_1225": {
+      "SHA256": "32ea595a4b558770c56cbd135d4b9964d2f388eb26d3e65bd68c4e96ff09326d",
+      "passed": true
+    },
+    "AEC2_card_music_title_route_1225": {
+      "SHA256": "898c30e146f278f205d5e9b1b713984baeaf26c12c472af5402ecfa639cb822a",
+      "passed": true
+    },
+    "AEC2_card_music_busy_catchup_transport_1225": {
+      "SHA256": "3e9f4b92ce876d58f758e00e72de1d04824596b2141da366e64598c175679345",
+      "passed": true
+    },
+    "AEC2_card_music_dispatch_transport_1225": {
+      "SHA256": "7e981a7ecbb5c8e884deb92e07f3f08ef0a70feb19ee377edece6c93399387c1",
+      "passed": true
+    },
+    "AEC2_card_music_5FFF_ownership_1225": {
+      "SHA256": "89f8ed78c5e125838dcbe22492c0763587527f60f29ab808a3c0f8fca7c46a04",
+      "passed": true
+    }
+  },
+  "compiled_bindings": {
+    "spans": [
+      {
+        "physical_PRG": 8,
+        "PC": "BF6F",
+        "bytes": 54,
+        "hex": "207bbf209594a9008df67f60ad7107f024ad5707c902f00da005ad1307c906f00ec907f00aac5307ad4607f002a004b9858d8d010160",
+        "SHA256": "10f0ed2726b9fd18d9168dea7507cfcb1099237bc6a9ad9160a4222751a85de7",
+        "role": "Complete untouched area-music wrapper/core"
+      },
+      {
+        "physical_PRG": 126,
+        "PC": "8D8B",
+        "bytes": 17,
+        "hex": "8d6a01a96f8d6c01a9bf8d6d01a9884caa",
+        "SHA256": "9914ebe33a165bcff5c6c7e86e5d89a58b9548020d53ef4a70c028d475502d3b",
+        "role": "Fixed GetAreaMusic thunk"
+      },
+      {
+        "physical_PRG": 126,
+        "PC": "9495",
+        "bytes": 25,
+        "hex": "8df57f08688df47fadf57f60adf47f48adf57f2860205a014c",
+        "SHA256": "d94d6a9b25a0cec3c5e354ebdea2459e0ead1d98379d287966354cfb95dc67de",
+        "role": "Exact A/P capture and restoration"
+      },
+      {
+        "physical_PRG": 126,
+        "PC": "8A09",
+        "bytes": 21,
+        "hex": "0aa8688507688508c8b1078509c8b107850a6c0900",
+        "SHA256": "12bbfa5755d34832fccb86867228ccd7e7ca35b71b8c75b25d2b66a189deb3c6",
+        "role": "JumpEngine establishes C0 for task0..14"
+      },
+      {
+        "physical_PRG": 126,
+        "PC": "82B2",
+        "bytes": 39,
+        "hex": "ad3901f0fbad3a014820d98268cd3a01f0ee20c4edb0e9ad3a014820d98268a9008d3b014cb282",
+        "SHA256": "ef77ae3cf899bf49438323adc8200b052d062de279fa15982e49b19328fafbc2",
+        "role": "Both actual native Main caller continuations"
+      },
+      {
+        "physical_PRG": 126,
+        "PC": "82D9",
+        "bytes": 8,
+        "hex": "a9ff8d3901205983",
+        "SHA256": "c627bbdaf0284d926efbcd043a978b99f52a122f1f0cf203e3ac3a0b9fe9b055",
+        "role": "Native Main establishes AFF/Z0 before gate"
+      },
+      {
+        "physical_PRG": 126,
+        "PC": "8359",
+        "bytes": 18,
+        "hex": "8d6a01a9008d6c01a9b48d6d01a9bf4c5a01",
+        "SHA256": "d3748fb1538141faf32e2dc33fbf90546aa8195500050d63393a78e48b4d0e3e",
+        "role": "Current Main gate transport"
+      },
+      {
+        "physical_PRG": 63,
+        "PC": "B400",
+        "bytes": 27,
+        "hex": "0848f017eeff5f68288d6a01a9f08d6c01a9b08d6d01a99a4cf3b5",
+        "SHA256": "a3ca66b5eafc52747c3c8f607ca510c724c00319bfda09ea098bbf0d6af35360",
+        "role": "Current begin branch/opaquePHP-PLP pair"
+      },
+      {
+        "physical_PRG": 63,
+        "PC": "B5F3",
+        "bytes": 8,
+        "hex": "8d620168684c6101",
+        "SHA256": "33d52302ad5b304ae96a26cc0a6cc02688e083862d9b989df3fd9c9e4c07dec3",
+        "role": "Actual tail wrapper removes its own return pair"
+      },
+      {
+        "physical_PRG": 26,
+        "PC": "B0F0",
+        "bytes": 7,
+        "hex": "ad7107c902f00b",
+        "SHA256": "b97d9cfe6b4f62aa51db5cbed49045f61207490c814ffec225244ae3a3de016d",
+        "role": "Current native pause begins unconditional CMP2"
+      },
+      {
+        "physical_PRG": 127,
+        "PC": "E33C",
+        "bytes": 63,
+        "hex": "488a489848ada17d48ad39011031ee3a01ad7507d01ba91f8d0352a9808d0452ad790729fe8d0020a9008d05208d05205820a585b00320f0e4205df04c03e4",
+        "SHA256": "38fb67faa49647a3ca40d8272aa458138739b1057fc69b678f4913bf318ed244",
+        "role": "NMI register save and actual busy prefix"
+      },
+      {
+        "physical_PRG": 127,
+        "PC": "E37B",
+        "bytes": 44,
+        "hex": "ce3901ad790729fe8d0020ad7a0729e6ac7507d005ad7a07091e8d7a0729e78d0120a9008d0320ae7407e013",
+        "SHA256": "2e1071fff04d5c4511b715d53eb0068cc54613fea54fe8a3079274e0ff1c4018",
+        "role": "Normal NMI first independent carry overwrite"
+      },
+      {
+        "physical_PRG": 126,
+        "PC": "85A5",
+        "bytes": 13,
+        "hex": "ad0260d006ad0a73c902603860",
+        "SHA256": "1a7d230dd7bb59c3b06e127b0cced50630125355dfb774058f45fd5181adff47",
+        "role": "Current busy-CHR predicate has CMP2 or SEC"
+      },
+      {
+        "physical_PRG": 126,
+        "PC": "8000",
+        "bytes": 68,
+        "hex": "488a482c0452ad380129010a0a8d0620a9008d2851a9208d052029f80a0aae37018d3701a9002403eaeaea8a4a4a4a0d37018e05208d06208e3701eaeaeaeaea68aa6840",
+        "SHA256": "8af1e8156ac2ae750a69466fd0437f18d089645a0df552b01f02345b8a3e55b9",
+        "role": "Complete native IRQ"
+      },
+      {
+        "physical_PRG": 127,
+        "PC": "E403",
+        "bytes": 13,
+        "hex": "688da17d8d165168a868aa6840",
+        "SHA256": "a69194cbd1ad87d389b04a1003c57c406d7f9123a1ff4fa1565a5015e6f90781",
+        "role": "Actual NMI restores registers and hardware status"
+      },
+      {
+        "physical_PRG": 3,
+        "PC": "B62C",
+        "bytes": 34,
+        "hex": "ad3607c901d005a90b8d74074c61b6ad7107d00aa9134c35b6a9fa2026b84c918760",
+        "SHA256": "656ce7413ec4c36b7e5e8590c3de25da6ef419a37ff425c83fe1de078e5a7651",
+        "role": "Original Task11/12/sharedTopScore tail"
+      },
+      {
+        "physical_PRG": 3,
+        "PC": "BF3F",
+        "bytes": 24,
+        "hex": "8503204abfa5034a4a4a4a186901290fc906b044480aa820",
+        "SHA256": "75586b5e7652c51c40965ddfad82de4a19dc747e3f09580fa1928e950ed8cd85",
+        "role": "Title digit parser overwrites Y"
+      }
+    ],
+    "SMC_33": {
+      "source_offset": 8208,
+      "hex": "8d6201ad450148a9428d45018d1551a94220defa8d7901688d45018d1551a94260",
+      "SHA256": "c22c9c8d9efbb1836af4549d0601292c8150da3b3609c83d8192e2b0bb51fd4c"
+    }
+  },
+  "proof": {
+    "nonzero_Mode_leaf": {
+      "passed": true,
+      "ordered_current_instructions": [
+        {
+          "physical_PRG": 8,
+          "PC": "BF7B",
+          "hex": "ad7107",
+          "instruction": "LDA $0771",
+          "mnemonic": "LDA",
+          "mode": "abs",
+          "C_semantic_read": false,
+          "C_overwrite": false
+        },
+        {
+          "physical_PRG": 8,
+          "PC": "BF7E",
+          "hex": "f024",
+          "instruction": "BEQ $bfa4",
+          "mnemonic": "BEQ",
+          "mode": "rel",
+          "C_semantic_read": false,
+          "C_overwrite": false
+        },
+        {
+          "physical_PRG": 8,
+          "PC": "BF80",
+          "hex": "ad5707",
+          "instruction": "LDA $0757",
+          "mnemonic": "LDA",
+          "mode": "abs",
+          "C_semantic_read": false,
+          "C_overwrite": false
+        },
+        {
+          "physical_PRG": 8,
+          "PC": "BF83",
+          "hex": "c902",
+          "instruction": "CMP #$02",
+          "mnemonic": "CMP",
+          "mode": "imm",
+          "C_semantic_read": false,
+          "C_overwrite": true
+        }
+      ],
+      "first_C_overwrite": {
+        "physical_PRG": 8,
+        "PC": "BF83",
+        "hex": "c902",
+        "instruction": "CMP #$02",
+        "mnemonic": "CMP",
+        "mode": "imm",
+        "C_semantic_read": false,
+        "C_overwrite": true
+      },
+      "semantic_C_reads_before_overwrite": 0
+    },
+    "Mode0_leaf": {
+      "instructions": [
+        {
+          "physical_PRG": 8,
+          "PC": "BF7B",
+          "hex": "ad7107",
+          "instruction": "LDA $0771",
+          "mnemonic": "LDA",
+          "mode": "abs",
+          "C_semantic_read": false,
+          "C_overwrite": false
+        },
+        {
+          "physical_PRG": 8,
+          "PC": "BF7E",
+          "hex": "f024",
+          "instruction": "BEQ $bfa4",
+          "mnemonic": "BEQ",
+          "mode": "rel",
+          "C_semantic_read": false,
+          "C_overwrite": false
+        },
+        {
+          "physical_PRG": 8,
+          "PC": "BFA4",
+          "hex": "60",
+          "instruction": "RTS",
+          "mnemonic": "RTS",
+          "mode": "imp",
+          "C_semantic_read": false,
+          "C_overwrite": false
+        }
+      ],
+      "preserved": "A0/N0/Z1; incoming C, X and Y retained; no AreaMusicQueue store on this branch."
+    },
+    "leaf_output_C": "For native entrance0..7 and nonzeroMode: C1 iff AltEntranceControl==2 or PlayerEntranceCtrl in{6,7}. OtherwiseC0. AreaType/cloud selectA/Y without changingC. Arbitrary entrance8..255 would retainCMP7 resultC1, but is not relabelled legitimate.",
+    "Task11_producers": "Native JumpEngine ASL(task11=11) givesC0 before targetentry. OriginalCMP AreaStyle,#1 givesC1 iff AreaStyle>=1 (native headerdomain0..2); candidate LDX/DEX preserves dispatchC0 until GetAreaMusic. CandidateMode0 retainsC0; nonzeroMode uses the formula above. A publicC difference outside observedcold1-1 is possible and is not masked.",
+    "Task12_producers": "OriginalnonzeroMode GetAreaMusic returns the header-derivedC; candidate nonzeroMode retains dispatchC0. Mode0 original and candidate bothretainC0, including candidate extra zeroModeGetAreaMusic call. No extraqueue write occurs inMode0.",
+    "shared_Task14": "Bothimages execute the same UpdateNumber/AFA writer. OriginalMode0 GetAreaMusic preserves its C exactly; candidate JMP8794 preserves the same C directly. This holds independently of digit values; the actual naturalcoldtitle publicP match remains bound separately.",
+    "normal_Main_return": {
+      "passed": true,
+      "ordered_current_instructions": [
+        {
+          "physical_PRG": 126,
+          "PC": "82BE",
+          "hex": "68",
+          "instruction": "PLA",
+          "mnemonic": "PLA",
+          "mode": "imp",
+          "C_semantic_read": false,
+          "C_overwrite": false
+        },
+        {
+          "physical_PRG": 126,
+          "PC": "82BF",
+          "hex": "cd3a01",
+          "instruction": "CMP $013a",
+          "mnemonic": "CMP",
+          "mode": "abs",
+          "C_semantic_read": false,
+          "C_overwrite": true
+        }
+      ],
+      "first_C_overwrite": {
+        "physical_PRG": 126,
+        "PC": "82BF",
+        "hex": "cd3a01",
+        "instruction": "CMP $013a",
+        "mnemonic": "CMP",
+        "mode": "abs",
+        "C_semantic_read": false,
+        "C_overwrite": true
+      },
+      "semantic_C_reads_before_overwrite": 0
+    },
+    "catchup_Main_return": {
+      "passed": true,
+      "ordered_foreground_instructions": [
+        {
+          "physical_PRG": 126,
+          "PC": "82D0",
+          "hex": "68",
+          "instruction": "PLA",
+          "mnemonic": "PLA",
+          "mode": "imp",
+          "C_semantic_read": false,
+          "C_overwrite": false
+        },
+        {
+          "physical_PRG": 126,
+          "PC": "82D1",
+          "hex": "a900",
+          "instruction": "LDA #$00",
+          "mnemonic": "LDA",
+          "mode": "imm",
+          "C_semantic_read": false,
+          "C_overwrite": false
+        },
+        {
+          "physical_PRG": 126,
+          "PC": "82D3",
+          "hex": "8d3b01",
+          "instruction": "STA $013b",
+          "mnemonic": "STA",
+          "mode": "abs",
+          "C_semantic_read": false,
+          "C_overwrite": false
+        },
+        {
+          "physical_PRG": 126,
+          "PC": "82D6",
+          "hex": "4cb282",
+          "instruction": "JMP $82b2",
+          "mnemonic": "JMP",
+          "mode": "abs",
+          "C_semantic_read": false,
+          "C_overwrite": false
+        },
+        {
+          "physical_PRG": 126,
+          "PC": "82B2",
+          "hex": "ad3901",
+          "instruction": "LDA $0139",
+          "mnemonic": "LDA",
+          "mode": "abs",
+          "C_semantic_read": false,
+          "C_overwrite": false
+        },
+        {
+          "physical_PRG": 126,
+          "PC": "82B5",
+          "hex": "f0fb",
+          "instruction": "BEQ $82b2",
+          "mnemonic": "BEQ",
+          "mode": "rel",
+          "C_semantic_read": false,
+          "C_overwrite": false
+        },
+        {
+          "physical_PRG": 126,
+          "PC": "82B7",
+          "hex": "ad3a01",
+          "instruction": "LDA $013a",
+          "mnemonic": "LDA",
+          "mode": "abs",
+          "C_semantic_read": false,
+          "C_overwrite": false
+        },
+        {
+          "physical_PRG": 126,
+          "PC": "82BA",
+          "hex": "48",
+          "instruction": "PHA",
+          "mnemonic": "PHA",
+          "mode": "imp",
+          "C_semantic_read": false,
+          "C_overwrite": false
+        },
+        {
+          "physical_PRG": 126,
+          "PC": "82BB",
+          "hex": "20d982",
+          "instruction": "JSR $82d9",
+          "mnemonic": "JSR",
+          "mode": "abs",
+          "C_semantic_read": false,
+          "C_overwrite": false
+        },
+        {
+          "physical_PRG": 126,
+          "PC": "82D9",
+          "hex": "a9ff",
+          "instruction": "LDA #$ff",
+          "mnemonic": "LDA",
+          "mode": "imm",
+          "C_semantic_read": false,
+          "C_overwrite": false
+        },
+        {
+          "physical_PRG": 126,
+          "PC": "82DB",
+          "hex": "8d3901",
+          "instruction": "STA $0139",
+          "mnemonic": "STA",
+          "mode": "abs",
+          "C_semantic_read": false,
+          "C_overwrite": false
+        },
+        {
+          "physical_PRG": 126,
+          "PC": "82DE",
+          "hex": "205983",
+          "instruction": "JSR $8359",
+          "mnemonic": "JSR",
+          "mode": "abs",
+          "C_semantic_read": false,
+          "C_overwrite": false
+        },
+        {
+          "physical_PRG": 126,
+          "PC": "8359",
+          "hex": "8d6a01",
+          "instruction": "STA $016a",
+          "mnemonic": "STA",
+          "mode": "abs",
+          "C_semantic_read": false,
+          "C_overwrite": false
+        },
+        {
+          "physical_PRG": 126,
+          "PC": "835C",
+          "hex": "a900",
+          "instruction": "LDA #$00",
+          "mnemonic": "LDA",
+          "mode": "imm",
+          "C_semantic_read": false,
+          "C_overwrite": false
+        },
+        {
+          "physical_PRG": 126,
+          "PC": "835E",
+          "hex": "8d6c01",
+          "instruction": "STA $016c",
+          "mnemonic": "STA",
+          "mode": "abs",
+          "C_semantic_read": false,
+          "C_overwrite": false
+        },
+        {
+          "physical_PRG": 126,
+          "PC": "8361",
+          "hex": "a9b4",
+          "instruction": "LDA #$b4",
+          "mnemonic": "LDA",
+          "mode": "imm",
+          "C_semantic_read": false,
+          "C_overwrite": false
+        },
+        {
+          "physical_PRG": 126,
+          "PC": "8363",
+          "hex": "8d6d01",
+          "instruction": "STA $016d",
+          "mnemonic": "STA",
+          "mode": "abs",
+          "C_semantic_read": false,
+          "C_overwrite": false
+        },
+        {
+          "physical_PRG": 126,
+          "PC": "8366",
+          "hex": "a9bf",
+          "instruction": "LDA #$bf",
+          "mnemonic": "LDA",
+          "mode": "imm",
+          "C_semantic_read": false,
+          "C_overwrite": false
+        },
+        {
+          "physical_PRG": 126,
+          "PC": "8368",
+          "hex": "4c5a01",
+          "instruction": "JMP $015a",
+          "mnemonic": "JMP",
+          "mode": "abs",
+          "C_semantic_read": false,
+          "C_overwrite": false
+        }
+      ],
+      "current_gate_instructions": [
+        {
+          "physical_PRG": 63,
+          "PC": "B400",
+          "hex": "08",
+          "instruction": "PHP",
+          "mnemonic": "PHP",
+          "mode": "imp",
+          "C_semantic_read": false,
+          "C_overwrite": false
+        },
+        {
+          "physical_PRG": 63,
+          "PC": "B401",
+          "hex": "48",
+          "instruction": "PHA",
+          "mnemonic": "PHA",
+          "mode": "imp",
+          "C_semantic_read": false,
+          "C_overwrite": false
+        },
+        {
+          "physical_PRG": 63,
+          "PC": "B402",
+          "hex": "f017",
+          "instruction": "BEQ $b41b",
+          "mnemonic": "BEQ",
+          "mode": "rel",
+          "C_semantic_read": false,
+          "C_overwrite": false
+        },
+        {
+          "physical_PRG": 63,
+          "PC": "B404",
+          "hex": "eeff5f",
+          "instruction": "INC $5fff",
+          "mnemonic": "INC",
+          "mode": "abs",
+          "C_semantic_read": false,
+          "C_overwrite": false
+        },
+        {
+          "physical_PRG": 63,
+          "PC": "B407",
+          "hex": "68",
+          "instruction": "PLA",
+          "mnemonic": "PLA",
+          "mode": "imp",
+          "C_semantic_read": false,
+          "C_overwrite": false
+        },
+        {
+          "physical_PRG": 63,
+          "PC": "B408",
+          "hex": "28",
+          "instruction": "PLP",
+          "mnemonic": "PLP",
+          "mode": "imp",
+          "C_semantic_read": false,
+          "C_overwrite": false
+        },
+        {
+          "physical_PRG": 63,
+          "PC": "B409",
+          "hex": "8d6a01",
+          "instruction": "STA $016a",
+          "mnemonic": "STA",
+          "mode": "abs",
+          "C_semantic_read": false,
+          "C_overwrite": false
+        },
+        {
+          "physical_PRG": 63,
+          "PC": "B40C",
+          "hex": "a9f0",
+          "instruction": "LDA #$f0",
+          "mnemonic": "LDA",
+          "mode": "imm",
+          "C_semantic_read": false,
+          "C_overwrite": false
+        },
+        {
+          "physical_PRG": 63,
+          "PC": "B40E",
+          "hex": "8d6c01",
+          "instruction": "STA $016c",
+          "mnemonic": "STA",
+          "mode": "abs",
+          "C_semantic_read": false,
+          "C_overwrite": false
+        },
+        {
+          "physical_PRG": 63,
+          "PC": "B411",
+          "hex": "a9b0",
+          "instruction": "LDA #$b0",
+          "mnemonic": "LDA",
+          "mode": "imm",
+          "C_semantic_read": false,
+          "C_overwrite": false
+        },
+        {
+          "physical_PRG": 63,
+          "PC": "B413",
+          "hex": "8d6d01",
+          "instruction": "STA $016d",
+          "mnemonic": "STA",
+          "mode": "abs",
+          "C_semantic_read": false,
+          "C_overwrite": false
+        },
+        {
+          "physical_PRG": 63,
+          "PC": "B416",
+          "hex": "a99a",
+          "instruction": "LDA #$9a",
+          "mnemonic": "LDA",
+          "mode": "imm",
+          "C_semantic_read": false,
+          "C_overwrite": false
+        },
+        {
+          "physical_PRG": 63,
+          "PC": "B418",
+          "hex": "4cf3b5",
+          "instruction": "JMP $b5f3",
+          "mnemonic": "JMP",
+          "mode": "abs",
+          "C_semantic_read": false,
+          "C_overwrite": false
+        },
+        {
+          "physical_PRG": 63,
+          "PC": "B5F3",
+          "hex": "8d6201",
+          "instruction": "STA $0162",
+          "mnemonic": "STA",
+          "mode": "abs",
+          "C_semantic_read": false,
+          "C_overwrite": false
+        },
+        {
+          "physical_PRG": 63,
+          "PC": "B5F6",
+          "hex": "68",
+          "instruction": "PLA",
+          "mnemonic": "PLA",
+          "mode": "imp",
+          "C_semantic_read": false,
+          "C_overwrite": false
+        },
+        {
+          "physical_PRG": 63,
+          "PC": "B5F7",
+          "hex": "68",
+          "instruction": "PLA",
+          "mnemonic": "PLA",
+          "mode": "imp",
+          "C_semantic_read": false,
+          "C_overwrite": false
+        },
+        {
+          "physical_PRG": 63,
+          "PC": "B5F8",
+          "hex": "4c6101",
+          "instruction": "JMP $0161",
+          "mnemonic": "JMP",
+          "mode": "abs",
+          "C_semantic_read": false,
+          "C_overwrite": false
+        }
+      ],
+      "first_C_overwrite": {
+        "physical_PRG": 26,
+        "PC": "B0F3",
+        "hex": "c902",
+        "instruction": "CMP #$02",
+        "mnemonic": "CMP",
+        "mode": "imm",
+        "C_semantic_read": false,
+        "C_overwrite": true
+      },
+      "semantic_C_reads_before_overwrite": 0,
+      "opaque_flag_transport": "B400PHP then PHA; B407PLA restoresAFF; B408PLP restores that same status. No status-byte extraction or retained flag copy in this foreground prefix.",
+      "exact_dynamic_SMC_chain": [
+        "8359 savesAFF in016A and targetB400; tagBF maps physical63",
+        "Native33B015A..017A SFC executes B400 withAFF/N1/Z0, so B402BEQ is nottaken",
+        "B409 savesAFF; B40C..B416 settargetB0F0/tag9A",
+        "B5F3 writes0162/tag9A and removes the current targetJSR returnpair; JMP0161 reuses existing SFC bank frame",
+        "SFC0161..016B entersphysical26:B0F0; unconditionalCMP2 atB0F3 kills oldC"
+      ],
+      "branch_contract": "82B5 may loop while native0139=0. Once nativeNMI publishes nonzero, control uses the existing82BB normalMain caller; no C condition occurs in the wait loop. All Mode0..3/raw roster values reachB0F3 before any body-specific branch."
+    },
+    "interrupt_prefixes": {
+      "normal": {
+        "passed": true,
+        "ordered_current_instructions": [
+          {
+            "physical_PRG": 127,
+            "PC": "E33C",
+            "hex": "48",
+            "instruction": "PHA",
+            "mnemonic": "PHA",
+            "mode": "imp",
+            "C_semantic_read": false,
+            "C_overwrite": false
+          },
+          {
+            "physical_PRG": 127,
+            "PC": "E33D",
+            "hex": "8a",
+            "instruction": "TXA",
+            "mnemonic": "TXA",
+            "mode": "imp",
+            "C_semantic_read": false,
+            "C_overwrite": false
+          },
+          {
+            "physical_PRG": 127,
+            "PC": "E33E",
+            "hex": "48",
+            "instruction": "PHA",
+            "mnemonic": "PHA",
+            "mode": "imp",
+            "C_semantic_read": false,
+            "C_overwrite": false
+          },
+          {
+            "physical_PRG": 127,
+            "PC": "E33F",
+            "hex": "98",
+            "instruction": "TYA",
+            "mnemonic": "TYA",
+            "mode": "imp",
+            "C_semantic_read": false,
+            "C_overwrite": false
+          },
+          {
+            "physical_PRG": 127,
+            "PC": "E340",
+            "hex": "48",
+            "instruction": "PHA",
+            "mnemonic": "PHA",
+            "mode": "imp",
+            "C_semantic_read": false,
+            "C_overwrite": false
+          },
+          {
+            "physical_PRG": 127,
+            "PC": "E341",
+            "hex": "ada17d",
+            "instruction": "LDA $7da1",
+            "mnemonic": "LDA",
+            "mode": "abs",
+            "C_semantic_read": false,
+            "C_overwrite": false
+          },
+          {
+            "physical_PRG": 127,
+            "PC": "E344",
+            "hex": "48",
+            "instruction": "PHA",
+            "mnemonic": "PHA",
+            "mode": "imp",
+            "C_semantic_read": false,
+            "C_overwrite": false
+          },
+          {
+            "physical_PRG": 127,
+            "PC": "E345",
+            "hex": "ad3901",
+            "instruction": "LDA $0139",
+            "mnemonic": "LDA",
+            "mode": "abs",
+            "C_semantic_read": false,
+            "C_overwrite": false
+          },
+          {
+            "physical_PRG": 127,
+            "PC": "E348",
+            "hex": "1031",
+            "instruction": "BPL $e37b",
+            "mnemonic": "BPL",
+            "mode": "rel",
+            "C_semantic_read": false,
+            "C_overwrite": false
+          },
+          {
+            "physical_PRG": 127,
+            "PC": "E37B",
+            "hex": "ce3901",
+            "instruction": "DEC $0139",
+            "mnemonic": "DEC",
+            "mode": "abs",
+            "C_semantic_read": false,
+            "C_overwrite": false
+          },
+          {
+            "physical_PRG": 127,
+            "PC": "E37E",
+            "hex": "ad7907",
+            "instruction": "LDA $0779",
+            "mnemonic": "LDA",
+            "mode": "abs",
+            "C_semantic_read": false,
+            "C_overwrite": false
+          },
+          {
+            "physical_PRG": 127,
+            "PC": "E381",
+            "hex": "29fe",
+            "instruction": "AND #$fe",
+            "mnemonic": "AND",
+            "mode": "imm",
+            "C_semantic_read": false,
+            "C_overwrite": false
+          },
+          {
+            "physical_PRG": 127,
+            "PC": "E383",
+            "hex": "8d0020",
+            "instruction": "STA $2000",
+            "mnemonic": "STA",
+            "mode": "abs",
+            "C_semantic_read": false,
+            "C_overwrite": false
+          },
+          {
+            "physical_PRG": 127,
+            "PC": "E386",
+            "hex": "ad7a07",
+            "instruction": "LDA $077a",
+            "mnemonic": "LDA",
+            "mode": "abs",
+            "C_semantic_read": false,
+            "C_overwrite": false
+          },
+          {
+            "physical_PRG": 127,
+            "PC": "E389",
+            "hex": "29e6",
+            "instruction": "AND #$e6",
+            "mnemonic": "AND",
+            "mode": "imm",
+            "C_semantic_read": false,
+            "C_overwrite": false
+          },
+          {
+            "physical_PRG": 127,
+            "PC": "E38B",
+            "hex": "ac7507",
+            "instruction": "LDY $0775",
+            "mnemonic": "LDY",
+            "mode": "abs",
+            "C_semantic_read": false,
+            "C_overwrite": false
+          },
+          {
+            "physical_PRG": 127,
+            "PC": "E38E",
+            "hex": "d005",
+            "instruction": "BNE $e395",
+            "mnemonic": "BNE",
+            "mode": "rel",
+            "C_semantic_read": false,
+            "C_overwrite": false
+          },
+          {
+            "physical_PRG": 127,
+            "PC": "E390",
+            "hex": "ad7a07",
+            "instruction": "LDA $077a",
+            "mnemonic": "LDA",
+            "mode": "abs",
+            "C_semantic_read": false,
+            "C_overwrite": false
+          },
+          {
+            "physical_PRG": 127,
+            "PC": "E393",
+            "hex": "091e",
+            "instruction": "ORA #$1e",
+            "mnemonic": "ORA",
+            "mode": "imm",
+            "C_semantic_read": false,
+            "C_overwrite": false
+          },
+          {
+            "physical_PRG": 127,
+            "PC": "E395",
+            "hex": "8d7a07",
+            "instruction": "STA $077a",
+            "mnemonic": "STA",
+            "mode": "abs",
+            "C_semantic_read": false,
+            "C_overwrite": false
+          },
+          {
+            "physical_PRG": 127,
+            "PC": "E398",
+            "hex": "29e7",
+            "instruction": "AND #$e7",
+            "mnemonic": "AND",
+            "mode": "imm",
+            "C_semantic_read": false,
+            "C_overwrite": false
+          },
+          {
+            "physical_PRG": 127,
+            "PC": "E39A",
+            "hex": "8d0120",
+            "instruction": "STA $2001",
+            "mnemonic": "STA",
+            "mode": "abs",
+            "C_semantic_read": false,
+            "C_overwrite": false
+          },
+          {
+            "physical_PRG": 127,
+            "PC": "E39D",
+            "hex": "a900",
+            "instruction": "LDA #$00",
+            "mnemonic": "LDA",
+            "mode": "imm",
+            "C_semantic_read": false,
+            "C_overwrite": false
+          },
+          {
+            "physical_PRG": 127,
+            "PC": "E39F",
+            "hex": "8d0320",
+            "instruction": "STA $2003",
+            "mnemonic": "STA",
+            "mode": "abs",
+            "C_semantic_read": false,
+            "C_overwrite": false
+          },
+          {
+            "physical_PRG": 127,
+            "PC": "E3A2",
+            "hex": "ae7407",
+            "instruction": "LDX $0774",
+            "mnemonic": "LDX",
+            "mode": "abs",
+            "C_semantic_read": false,
+            "C_overwrite": false
+          },
+          {
+            "physical_PRG": 127,
+            "PC": "E3A5",
+            "hex": "e013",
+            "instruction": "CPX #$13",
+            "mnemonic": "CPX",
+            "mode": "imm",
+            "C_semantic_read": false,
+            "C_overwrite": true
+          }
+        ],
+        "first_C_overwrite": {
+          "physical_PRG": 127,
+          "PC": "E3A5",
+          "hex": "e013",
+          "instruction": "CPX #$13",
+          "mnemonic": "CPX",
+          "mode": "imm",
+          "C_semantic_read": false,
+          "C_overwrite": true
+        },
+        "semantic_C_reads_before_overwrite": 0
+      },
+      "busy_common": [
+        {
+          "physical_PRG": 127,
+          "PC": "E33C",
+          "hex": "48",
+          "instruction": "PHA",
+          "mnemonic": "PHA",
+          "mode": "imp",
+          "C_semantic_read": false,
+          "C_overwrite": false
+        },
+        {
+          "physical_PRG": 127,
+          "PC": "E33D",
+          "hex": "8a",
+          "instruction": "TXA",
+          "mnemonic": "TXA",
+          "mode": "imp",
+          "C_semantic_read": false,
+          "C_overwrite": false
+        },
+        {
+          "physical_PRG": 127,
+          "PC": "E33E",
+          "hex": "48",
+          "instruction": "PHA",
+          "mnemonic": "PHA",
+          "mode": "imp",
+          "C_semantic_read": false,
+          "C_overwrite": false
+        },
+        {
+          "physical_PRG": 127,
+          "PC": "E33F",
+          "hex": "98",
+          "instruction": "TYA",
+          "mnemonic": "TYA",
+          "mode": "imp",
+          "C_semantic_read": false,
+          "C_overwrite": false
+        },
+        {
+          "physical_PRG": 127,
+          "PC": "E340",
+          "hex": "48",
+          "instruction": "PHA",
+          "mnemonic": "PHA",
+          "mode": "imp",
+          "C_semantic_read": false,
+          "C_overwrite": false
+        },
+        {
+          "physical_PRG": 127,
+          "PC": "E341",
+          "hex": "ada17d",
+          "instruction": "LDA $7da1",
+          "mnemonic": "LDA",
+          "mode": "abs",
+          "C_semantic_read": false,
+          "C_overwrite": false
+        },
+        {
+          "physical_PRG": 127,
+          "PC": "E344",
+          "hex": "48",
+          "instruction": "PHA",
+          "mnemonic": "PHA",
+          "mode": "imp",
+          "C_semantic_read": false,
+          "C_overwrite": false
+        },
+        {
+          "physical_PRG": 127,
+          "PC": "E345",
+          "hex": "ad3901",
+          "instruction": "LDA $0139",
+          "mnemonic": "LDA",
+          "mode": "abs",
+          "C_semantic_read": false,
+          "C_overwrite": false
+        },
+        {
+          "physical_PRG": 127,
+          "PC": "E348",
+          "hex": "1031",
+          "instruction": "BPL $e37b",
+          "mnemonic": "BPL",
+          "mode": "rel",
+          "C_semantic_read": false,
+          "C_overwrite": false
+        },
+        {
+          "physical_PRG": 127,
+          "PC": "E34A",
+          "hex": "ee3a01",
+          "instruction": "INC $013a",
+          "mnemonic": "INC",
+          "mode": "abs",
+          "C_semantic_read": false,
+          "C_overwrite": false
+        },
+        {
+          "physical_PRG": 127,
+          "PC": "E34D",
+          "hex": "ad7507",
+          "instruction": "LDA $0775",
+          "mnemonic": "LDA",
+          "mode": "abs",
+          "C_semantic_read": false,
+          "C_overwrite": false
+        },
+        {
+          "physical_PRG": 127,
+          "PC": "E350",
+          "hex": "d01b",
+          "instruction": "BNE $e36d",
+          "mnemonic": "BNE",
+          "mode": "rel",
+          "C_semantic_read": false,
+          "C_overwrite": false
+        },
+        {
+          "physical_PRG": 127,
+          "PC": "E352",
+          "hex": "a91f",
+          "instruction": "LDA #$1f",
+          "mnemonic": "LDA",
+          "mode": "imm",
+          "C_semantic_read": false,
+          "C_overwrite": false
+        },
+        {
+          "physical_PRG": 127,
+          "PC": "E354",
+          "hex": "8d0352",
+          "instruction": "STA $5203",
+          "mnemonic": "STA",
+          "mode": "abs",
+          "C_semantic_read": false,
+          "C_overwrite": false
+        },
+        {
+          "physical_PRG": 127,
+          "PC": "E357",
+          "hex": "a980",
+          "instruction": "LDA #$80",
+          "mnemonic": "LDA",
+          "mode": "imm",
+          "C_semantic_read": false,
+          "C_overwrite": false
+        },
+        {
+          "physical_PRG": 127,
+          "PC": "E359",
+          "hex": "8d0452",
+          "instruction": "STA $5204",
+          "mnemonic": "STA",
+          "mode": "abs",
+          "C_semantic_read": false,
+          "C_overwrite": false
+        },
+        {
+          "physical_PRG": 127,
+          "PC": "E35C",
+          "hex": "ad7907",
+          "instruction": "LDA $0779",
+          "mnemonic": "LDA",
+          "mode": "abs",
+          "C_semantic_read": false,
+          "C_overwrite": false
+        },
+        {
+          "physical_PRG": 127,
+          "PC": "E35F",
+          "hex": "29fe",
+          "instruction": "AND #$fe",
+          "mnemonic": "AND",
+          "mode": "imm",
+          "C_semantic_read": false,
+          "C_overwrite": false
+        },
+        {
+          "physical_PRG": 127,
+          "PC": "E361",
+          "hex": "8d0020",
+          "instruction": "STA $2000",
+          "mnemonic": "STA",
+          "mode": "abs",
+          "C_semantic_read": false,
+          "C_overwrite": false
+        },
+        {
+          "physical_PRG": 127,
+          "PC": "E364",
+          "hex": "a900",
+          "instruction": "LDA #$00",
+          "mnemonic": "LDA",
+          "mode": "imm",
+          "C_semantic_read": false,
+          "C_overwrite": false
+        },
+        {
+          "physical_PRG": 127,
+          "PC": "E366",
+          "hex": "8d0520",
+          "instruction": "STA $2005",
+          "mnemonic": "STA",
+          "mode": "abs",
+          "C_semantic_read": false,
+          "C_overwrite": false
+        },
+        {
+          "physical_PRG": 127,
+          "PC": "E369",
+          "hex": "8d0520",
+          "instruction": "STA $2005",
+          "mnemonic": "STA",
+          "mode": "abs",
+          "C_semantic_read": false,
+          "C_overwrite": false
+        },
+        {
+          "physical_PRG": 127,
+          "PC": "E36C",
+          "hex": "58",
+          "instruction": "CLI",
+          "mnemonic": "CLI",
+          "mode": "imp",
+          "C_semantic_read": false,
+          "C_overwrite": false
+        },
+        {
+          "physical_PRG": 127,
+          "PC": "E36D",
+          "hex": "20a585",
+          "instruction": "JSR $85a5",
+          "mnemonic": "JSR",
+          "mode": "abs",
+          "C_semantic_read": false,
+          "C_overwrite": false
+        }
+      ],
+      "busy_Selected0": {
+        "passed": true,
+        "ordered_current_instructions": [
+          {
+            "physical_PRG": 126,
+            "PC": "85A5",
+            "hex": "ad0260",
+            "instruction": "LDA $6002",
+            "mnemonic": "LDA",
+            "mode": "abs",
+            "C_semantic_read": false,
+            "C_overwrite": false
+          },
+          {
+            "physical_PRG": 126,
+            "PC": "85A8",
+            "hex": "d006",
+            "instruction": "BNE $85b0",
+            "mnemonic": "BNE",
+            "mode": "rel",
+            "C_semantic_read": false,
+            "C_overwrite": false
+          },
+          {
+            "physical_PRG": 126,
+            "PC": "85AA",
+            "hex": "ad0a73",
+            "instruction": "LDA $730a",
+            "mnemonic": "LDA",
+            "mode": "abs",
+            "C_semantic_read": false,
+            "C_overwrite": false
+          },
+          {
+            "physical_PRG": 126,
+            "PC": "85AD",
+            "hex": "c902",
+            "instruction": "CMP #$02",
+            "mnemonic": "CMP",
+            "mode": "imm",
+            "C_semantic_read": false,
+            "C_overwrite": true
+          }
+        ],
+        "first_C_overwrite": {
+          "physical_PRG": 126,
+          "PC": "85AD",
+          "hex": "c902",
+          "instruction": "CMP #$02",
+          "mnemonic": "CMP",
+          "mode": "imm",
+          "C_semantic_read": false,
+          "C_overwrite": true
+        },
+        "semantic_C_reads_before_overwrite": 0
+      },
+      "busy_SelectedNonzero": {
+        "passed": true,
+        "ordered_current_instructions": [
+          {
+            "physical_PRG": 126,
+            "PC": "85A5",
+            "hex": "ad0260",
+            "instruction": "LDA $6002",
+            "mnemonic": "LDA",
+            "mode": "abs",
+            "C_semantic_read": false,
+            "C_overwrite": false
+          },
+          {
+            "physical_PRG": 126,
+            "PC": "85A8",
+            "hex": "d006",
+            "instruction": "BNE $85b0",
+            "mnemonic": "BNE",
+            "mode": "rel",
+            "C_semantic_read": false,
+            "C_overwrite": false
+          },
+          {
+            "physical_PRG": 126,
+            "PC": "85B0",
+            "hex": "38",
+            "instruction": "SEC",
+            "mnemonic": "SEC",
+            "mode": "imp",
+            "C_semantic_read": false,
+            "C_overwrite": true
+          }
+        ],
+        "first_C_overwrite": {
+          "physical_PRG": 126,
+          "PC": "85B0",
+          "hex": "38",
+          "instruction": "SEC",
+          "mnemonic": "SEC",
+          "mode": "imp",
+          "C_semantic_read": false,
+          "C_overwrite": true
+        },
+        "semantic_C_reads_before_overwrite": 0
+      },
+      "IRQ": {
+        "passed": true,
+        "ordered_current_instructions": [
+          {
+            "physical_PRG": 126,
+            "PC": "8000",
+            "hex": "48",
+            "instruction": "PHA",
+            "mnemonic": "PHA",
+            "mode": "imp",
+            "C_semantic_read": false,
+            "C_overwrite": false
+          },
+          {
+            "physical_PRG": 126,
+            "PC": "8001",
+            "hex": "8a",
+            "instruction": "TXA",
+            "mnemonic": "TXA",
+            "mode": "imp",
+            "C_semantic_read": false,
+            "C_overwrite": false
+          },
+          {
+            "physical_PRG": 126,
+            "PC": "8002",
+            "hex": "48",
+            "instruction": "PHA",
+            "mnemonic": "PHA",
+            "mode": "imp",
+            "C_semantic_read": false,
+            "C_overwrite": false
+          },
+          {
+            "physical_PRG": 126,
+            "PC": "8003",
+            "hex": "2c0452",
+            "instruction": "BIT $5204",
+            "mnemonic": "BIT",
+            "mode": "abs",
+            "C_semantic_read": false,
+            "C_overwrite": false
+          },
+          {
+            "physical_PRG": 126,
+            "PC": "8006",
+            "hex": "ad3801",
+            "instruction": "LDA $0138",
+            "mnemonic": "LDA",
+            "mode": "abs",
+            "C_semantic_read": false,
+            "C_overwrite": false
+          },
+          {
+            "physical_PRG": 126,
+            "PC": "8009",
+            "hex": "2901",
+            "instruction": "AND #$01",
+            "mnemonic": "AND",
+            "mode": "imm",
+            "C_semantic_read": false,
+            "C_overwrite": false
+          },
+          {
+            "physical_PRG": 126,
+            "PC": "800B",
+            "hex": "0a",
+            "instruction": "ASL A",
+            "mnemonic": "ASL",
+            "mode": "acc",
+            "C_semantic_read": false,
+            "C_overwrite": true
+          }
+        ],
+        "first_C_overwrite": {
+          "physical_PRG": 126,
+          "PC": "800B",
+          "hex": "0a",
+          "instruction": "ASL A",
+          "mnemonic": "ASL",
+          "mode": "acc",
+          "C_semantic_read": false,
+          "C_overwrite": true
+        },
+        "semantic_C_reads_before_overwrite": 0
+      },
+      "contract": "These prove that interrupted workingC cannot control an ISR predicate before its own overwrite. Hardware-saved P is interrupt transport restored byRTI; existing exact native-frame/stack contracts and retained normal/busy IRQ observations are referenced, not expanded into arbitrary pending-edge or foreign-stack-reader qualification."
+    },
+    "narrow_contract": "At these authored nativeMain returns only, changedC is dead to the foreground: normal82BFCMP013A or catchup nextnativePause26:B0F3CMP2 overwrites it before a C consumer. GetAreaMusic nonzeroMode never consumes incomingC; Mode0 preserves it. No globalP mask, no claim of exact publicP on unexecuted area/header combinations, and no direct/corrupted rendercaller grant."
+  },
+  "retained_scope": "Coldtitle/fullMain publicP exact remains its ownobservedcontract. Busy/catchup realcallerY/09 proofs retain their own16cases and interrupt timing limits. Existing7FF4/5/6 rarecall return-transport deltas remain raw; this receipt does not grant a broader memory equality mask or new indirectreader closure."
+}
