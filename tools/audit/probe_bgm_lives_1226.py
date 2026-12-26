@@ -24,6 +24,19 @@ def run(names):
                     exp=(loc[:466]+loc[466:491][::-1]+loc[491:510][::-1]).hex()
                     hook="""
 local expected='EXPECTED'
+local monitor=false
+emu.addMemoryCallback(guarded(function(pc)
+ local p=emu.convertAddress(pc)
+ if p and p.address//8192==14 then monitor=true;qm.io={}end
+end),emu.callbackType.exec,0xa3e5)
+local function log(a,v)
+ if monitor and #qm.io<50 then qm.io[#qm.io+1]=string.format('%04x=%02x',a,v)end
+end
+emu.addMemoryCallback(guarded(log),emu.callbackType.write,0x2000,0x2006)
+emu.addMemoryCallback(guarded(log),emu.callbackType.write,0x5120,0x5130)
+emu.addMemoryCallback(guarded(function(a,v)
+ if monitor and #qm.io<16 then log(a,v)end
+end),emu.callbackType.read,0x2007)
 emu.addMemoryCallback(guarded(function(pc)
  local p=emu.convertAddress(pc)
  if not lifeArmed or not p or p.address~=4*8192+0x1a2c then return end
@@ -47,12 +60,12 @@ end),emu.callbackType.exec,0xda2c)
                 r=C.T.B.Native.run(script,rom,Path('build/bgm-dpad-current-1225/capture'),H(data),180)
                 m=r['receipt']['qm']
                 if not r['passed']:
-                    print(r['receipt'].get('reason'),m.get('last_pc'),m.get('bad'),m.get('mismatches'),m.get('loading_PC_pages'),m.get('controller_frame_phases'),flush=True)
+                    print(r['receipt'].get('reason'),m.get('io'),m.get('last_pc'),m.get('bad'),m.get('mismatches'),m.get('loading_PC_pages'),m.get('controller_frame_phases'),flush=True)
                     rows.setdefault(name,{})[label]=dict(failed=r['receipt'].get('reason'))
                     continue
                 contract=C.stage_display_contract(name,roster[name],m['menu_name_tiles'],m['stage_top_name_row'],m['stage_hud_values'])
                 if not contract['passed'] or len(r['images'])!=2:print(len(r['images']),contract,flush=True)
-                row=dict(display=contract['passed'],controller=r['script_SHA256'],images=[H(base64.b64decode(x['base64'])) for x in r['images']],
+                row=dict(mismatches=m.get('mismatches'),display=contract['passed'],controller=r['script_SHA256'],images=[H(base64.b64decode(x['base64'])) for x in r['images']],
                     entry=m['lives']['frame']-m['confirm_frame'],exit=m['first_stage_frame']-m['lives']['frame'])
                 print(name,label,row['entry'],row['exit'],flush=True)
                 rows.setdefault(name,{})[label]=row

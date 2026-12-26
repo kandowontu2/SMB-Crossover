@@ -75,16 +75,13 @@ PopZ:
  pla
  sta $0146
  bit $2002
-Vblank:
- bit $2002
- bpl Vblank
+ jsr Wait
  lda $0742
  sta $2005
  lda $0743
  sta $2005
  lda $0771
  bne SkipDMA
- lda #0
  sta $2003
  lda #2
  sta $4014
@@ -98,7 +95,6 @@ Tags: .byte 83,67,77,49,50,51,90,71,97,98,99,100,101,102,103,104
 Route:
  pha
  stx $dff0
- stx $04
  lda #1
  sta $da2b
  lda #237
@@ -131,21 +127,26 @@ MetaDone:
  dex
  bne PageMeta
  jmp Dispatch
+Wait:
+ bit $2002
+ bpl Wait
+ rts
 .segment "SUN"
 Byte:
  stx $03
  ldx $01
  bpl Cached
  bit $2002
- lda $00
- bne Immediate
-Wait:
- bit $2002
- bpl Wait
-Immediate:
  lda $da2b
  sta $5130
  lda $da2a
+ ldx $00
+ bne Both
+ jsr Wait
+ bmi BGOnly
+Both:
+ sta $5127
+BGOnly:
  sta $512b
  lda $02
  lsr
@@ -175,8 +176,8 @@ Copy:
  sta $02
  inc $da2a
 Same:
- lda $01
- and #127
+ txa
+ eor $01
  tax
 Cached:
  lda $3000,x
@@ -192,6 +193,7 @@ Dispatch:
  lda #0
  sta $da26
  sta $da27
+ sta $04
  lda #248
  sta $02
  lda #128
