@@ -1,13 +1,13 @@
 """Root native boot, respawn, WWF and sound-menu controls for the joined child."""
 from pathlib import Path
 from hashlib import sha256
-import argparse,base64,json
+import argparse,base64,json,os
 import compose_lives_music_candidate_1225 as J
 import capture_lives_native_1214 as C
 import qualify_visible_splash_native_1214 as Boot
 import audit_lives_respawn_native_1215 as Death
 import probe_card_music_bpl_wwf_native_1225 as WWF
-import run_sound_menu_current_1130 as Sound
+import audit_bgm_navigation_native_1214 as Navigation
 
 H=lambda b:sha256(b).hexdigest()
 CHILD='eb8c67e81a75412708f2d881d117e370692ee0efd7f50ed32e1e84769e233aa0'
@@ -26,8 +26,22 @@ def main(a):
     target=C.T.B.SHARED/'candidate.nes';controller=C.T.B.SHARED/'controller.lua';idle=controller.read_bytes()
     assert idle.startswith(b'-- Shared Mesen queue idle.')and target.read_bytes()==raw
     roster=C.T.Q.R.PREV.roster(raw);path=a.output/'receipt.json'
-    q=dict(source_SHA256=H(Path(__file__).read_bytes()),parent_SHA256=H(raw),candidate_SHA256=CHILD,rows=[],
-        dependencies={Path(x.__file__).name:H(Path(x.__file__).read_bytes())for x in(J,C,Boot,Death,WWF,Sound)},
+    initial=J.B.ROOT/'docs/qa/lives-music-followup-initial-1225.json';assert initial.exists()
+    old=json.loads(path.read_bytes())if path.exists()else dict(rows=[])
+    def controller(group,payload,kind):
+        return(Boot.controller(payload)if group=='boot'else Death.controller(payload)if group=='three_lives'
+            else WWF.script(payload,roster['HULK HOGAN'],kind=='joined')if group=='WWF'else Navigation.controller(payload,True,False))
+    kept=[]
+    for r in old['rows']:
+        if not r['execution']['passed']:continue
+        payload=raw if r['kind']=='AEC2'else image
+        text=controller(r['group'],payload,r['kind'])
+        assert H(text.replace('\n',os.linesep).encode('utf-8'))==r['execution']['script_SHA256'],'Regenerated native controller differs'
+        kept.append(r)
+    q=dict(source_SHA256=H(Path(__file__).read_bytes()),parent_SHA256=H(raw),candidate_SHA256=CHILD,rows=kept,
+        previous_attempt=dict(path=initial.relative_to(J.B.ROOT).as_posix(),SHA256=H(initial.read_bytes()),
+            scope='Boot,three-lives,WWF completed; legacy37soundfixturefailedonAEC2beforecandidate. Passed groups reused only after exact regeneration of every actual controller SHA.'),
+        dependencies={Path(x.__file__).name:H(Path(x.__file__).read_bytes())for x in(J,C,Boot,Death,WWF,Navigation)},
         scope='Private joined native control groups only. Four maximum in-memory screenshots per run; no image/video files, installation or complete no-lag claim.')
     def save():
         t=path.with_suffix('.tmp');t.write_text(json.dumps(q,separators=(',',':'))+'\n');t.replace(path)
@@ -36,8 +50,11 @@ def main(a):
         for group in('boot','three_lives','WWF','sound_menu'):
             pair=[]
             for kind,payload in(('AEC2',raw),('joined',image)):
-                text=(Boot.controller(payload)if group=='boot'else Death.controller(payload)if group=='three_lives'
-                    else WWF.script(payload,roster['HULK HOGAN'],kind=='joined')if group=='WWF'else Sound.controller(payload))
+                found=[r for r in q['rows']if(r['group'],r['kind'])==(group,kind)]
+                assert len(found)<=1
+                if found:pair.append(found[0]);continue
+                if group=='sound_menu'and a.sound_kind not in('both',kind):continue
+                text=controller(group,payload,kind)
                 target.write_bytes(payload);controller.write_text(text,encoding='utf-8')
                 r=C.T.B.Native.run(controller,target,a.output/'capture',H(payload),240,long_no_capture=group in('three_lives','sound_menu'))
                 row=dict(group=group,kind=kind,receipt=r['receipt'],execution=execution(r),
@@ -54,8 +71,14 @@ def main(a):
                     cues=[x for x in w['queue_reads']if x['request']]
                     assert cues and all(x['request']==1 and x['actor']==5 and x['latches'][0]==1
                         and x['latches'][1]==16 and x['latches'][3]!=0 and any(x['active'])for x in cues)
-                else:assert not r['images']and r['receipt']['characters']==37
+                else:
+                    samples=r['receipt']['results'];assert not r['images']and len(samples)==576
+                    keys=('chrome_changed_frames','render_disabled_endframes','visible_render_disable_writes',
+                        'visible_render_enable_writes','visible_PPU_writes','visible_PPU_reads')
+                    counters={k:sum(s[k]for s in samples)for k in keys}
+                    row['flicker_counters']=counters;save();assert not any(counters.values()),counters
                 print('JOINED_FOLLOWUP',group,kind,'images',len(r['images']),flush=True)
+            if len(pair)!=2:continue
             if group=='boot':assert pair[0]['image_SHA256']==pair[1]['image_SHA256']
             elif group=='WWF':
                 x,y=[r['receipt']['qm']for r in pair]
@@ -65,7 +88,7 @@ def main(a):
                 def packets(s):return[(r['NMI'],r['address'],r['value'])for r in s['bpl_probe']['raw_packets']
                     if r['in_NMI']and r['address']not in(0x4014,0x4016)]
                 assert packets(x)==packets(y)
-        q['passed']=True;save()
+        q['passed']=len(q['rows'])==8 and all(r['execution']['passed']for r in q['rows']);save()
     except BaseException as error:
         q['failure']=repr(error);save();raise
     finally:
@@ -74,4 +97,4 @@ def main(a):
 
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--output',required=True,type=Path);main(p.parse_args())
+    p=argparse.ArgumentParser();p.add_argument('--output',required=True,type=Path);p.add_argument('--sound-kind',choices=('AEC2','joined','both'),default='both');main(p.parse_args())
