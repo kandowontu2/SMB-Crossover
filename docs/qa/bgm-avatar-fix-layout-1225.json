@@ -1,0 +1,40 @@
+{
+  "passed": true,
+  "source_only": true,
+  "qualified": false,
+  "installed": false,
+  "parent_SHA256": "4d9a296b983a9c87cd25ead15cad8a97029dd835c6139d1694c125423d4c7967",
+  "source_parent_SHA256": "eb8c67e81a75412708f2d881d117e370692ee0efd7f50ed32e1e84769e233aa0",
+  "candidate_SHA256": "f14993a8cdfd280dfda586c2a8f894736e85e6bc33a4efd2ce276ac3ad835499",
+  "source_SHA256": "156b871039275898952929605d6dffe0a1b6c84408f179141829cdca6102807a",
+  "sources": {
+    "tools/audit/study_bgm_cold_oam_mode0_1225.py": "72dcf52192dcfcdbae482762822d6d70909ae3f8f4bcf2797d1f60b5b8228ee2",
+    "tools/audit/study_bgm_celeste_colors_scoped_1225.py": "a62d2e1c8c8368fc59464a3b117d0f9c4d941286e44ecf4cfcf1cc6ae49575c6"
+  },
+  "exact_inverse": true,
+  "no_new_allocation": true,
+  "all_CHR_and_header_literal": true,
+  "C108_literal": true,
+  "Mode0_only_OAM_DMA": true,
+  "Colors_only_Mode0_fresh_entry": true,
+  "records": [
+    {
+      "offset": 115701,
+      "before_hex": "0878488a489848ada17d48a90420c280adf1dfc959d077adf2dfc90bd070babc0401adf0dfd97ea4f064ad7907297b8d0020a9008d01208d1540a207b50048ca10fa98208ea4aa689500e8e008d0f8ad460148a9008d46018d6a01a93d8d6c01a9a08d6d01a9be205a01688d46012c02202c022010fbad42078d0520ad43078d0520ad7a078d0120ad79078d00206820c28068a868aa68286053434d3132335a476162636465666768f06648a9008df0df8504a9018d3051a9ed8d27518d2b512c0220a91e8d0620e88e0620ad0720ad07209d2cdae8d0f7a22ead07209dfedae8d0f7a22cad0720e01490059d53d7b0039d42d9cad0ee4c2cda",
+      "after_hex": "0878488a489848ada17d48a90420c280adf1dfc959d077adf2dfc90bd070babc0401adf0dfd97ea4f064ad7907297b8d0020a9008d01208d1540a207b50048ca10fa98208ea4aa689500e8e008d0f8ad460148a9018d4601209280688d46012c02202c022010fbad42078d0520ad43078d0520ad7107d00aa9008d0320a9028d1440ad7a078d0120ad79078d00206820c28068a868aa68286053434d3132335a476162636465666768f06648a9008df0df8504a9018d3051a9ed8d27518d2b512c0220a91e8d0620e88e0620ad0720ad07209d2cdae8d0f7a22ead07209dfedae8d0f7a22cad0720e01490059d53d7b0039d42d9cad0ee4c2cda",
+      "role": "Existing250B Cold function: residentCHR bridge funds OAMADDR0/DMA2"
+    },
+    {
+      "offset": 670639,
+      "before_hex": "8d6a01a9a08d6c01a9b08d6d01a9e2205a01a9018dfd5f4ccbbb",
+      "after_hex": "4cd7bbad7107d005a9008dfd5f209abb4c35bfeaeaeaeaeaeaea",
+      "role": "Duplicate26B Ensure cold arm: tail-jump existingEnter funds Colors-only16B thunk"
+    },
+    {
+      "offset": 671008,
+      "before_hex": "209abb4c35bf",
+      "after_hex": "4ca2bbeaeaea",
+      "role": "Existing6B Colors entry redirects only to funded thunk"
+    }
+  ]
+}
