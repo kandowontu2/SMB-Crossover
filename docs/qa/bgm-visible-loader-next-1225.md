@@ -13,3 +13,30 @@ Existing page-wait and in-place staging experiments do not grant this implementa
 The original lives-screen goal is also unfinished: several character constructors still stall. Celeste's NES/EverDrive N8 Pro audio still needs the user's hardware listening retest. The stable Drive tester upload is deferred to the user; the last remotely verified build is A146, not a claim about its current contents.
 
 All work must remain above the user's 20% usage floor; stop starting tasks at 22% remaining and reserve the rest for a verified delivery, source push and handoff. Shared Mesen queue must remain idle when handed back. No releases, patch assets, ROM backups, videos or capture forests.
+
+## Read-only staging inventory retained at the stop
+
+This inventory reads current routing and retained receipts; it is not a new decode, overwrite test or allocation grant. Every listed output bank is the complete 8,192-byte output. Byte counts below are retained measurements and must be rebound to the installed inputs before a new transport is qualified.
+
+| Tag | Owner | Decoder | Output WRAM | Retained compressed bytes per output |
+| ---: | --- | --- | --- | --- |
+| 0 | Sunny | Sentinel | 5 + 6 | Current lengths not established here |
+| 1 | Contra Force quartet | Legacy byte-LZ | 5 + 6 | 5583 / 5083 |
+| 2 | Mini Mario | Legacy byte-LZ | 5 | Not established |
+| 3 | Grant | Legacy byte-LZ | 5 + 6 | 5801 / 4474 |
+| 4 | Sypha | Legacy byte-LZ | 5 + 6 | 5801 / 3607 |
+| 5 | Alucard | Legacy byte-LZ | 5 + 6 | 5801 / 4019 |
+| 6 | Celeste Mario | Extended byte-LZ | 5 + 6 | Historical 4823 / 5471; rebind after 4D9 host change |
+| 7 | Arthur | Extended byte-LZ | 5 | Not established |
+| 8 | Getsu Fuma | Extended byte-LZ | 5 + 6 | 5118 / 3112 |
+| 9 | Shinobi | Extended byte-LZ | 5 | 4301 |
+| 10 | Jay | Extended byte-LZ | 5 + 6 | 5181 / 4284 |
+| 11 | Steve | Extended byte-LZ | 5 + 6 | 2508 / 6157 |
+| 12 | Mr. Gimmick | Extended byte-LZ | 5 + 6 | 5711 / 5225 |
+| 13 | Sonic | Extended byte-LZ | 5 + 6 | 3351 / 3899 |
+| 14 | Super Sonic | Extended byte-LZ | 5 + 6 | 3280 / 3899 |
+| 15 | GB Pit | Extended byte-LZ | 5 | 5633 |
+
+Retained analysis covers the 22 listed two-bank outputs individually with one-byte prefetch; strict no-prefetch fails at zero-gap first banks for tags 3/4/5/8/11. Single-bank overwrite proofs remain open. Sonic and Super Sonic's combined streams fit in one bank at 7250/7179 bytes; the other retained two-bank combined streams exceed one bank. A single-bank route does not lease RAM6.
+
+Staging requires an invalid output and a stopped old audio owner. Sunny's sentinel reader needs its own closure; RAM7 retains its final Sunny bank14 and the shared Zelda tail. Preserve RAM4's Sunny resident code/public entry/decoder and live Zelda `$DC00..<$DF68`. The old Sunny v6 lengths 3118/3649 are obsolete. The boot cache at `$DF68..<$DFE8` is not a persistent FIFO lease. No all-16 mounted stager or funded generic fallback was produced in this inventory.
