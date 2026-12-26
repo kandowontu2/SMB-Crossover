@@ -1,0 +1,410 @@
+{
+  "schema": "music-current-public-caller-inventory-1225/v1",
+  "passed": true,
+  "source_only": true,
+  "CPU_executions": 0,
+  "state_or_cache_edits": 0,
+  "Mesen": false,
+  "ROM_files": 0,
+  "installed": false,
+  "source_SHA256": "14524803c9974acd73be3be757d92a757eb320b6452c12fae25709f764a92f30",
+  "current_ROM_SHA256": "aec2b8664a5d7de259098605aeb0a421e35042ed9cc1b4e3bfea6fdb952de1b8",
+  "candidate_SHA256": "3172d1925fa36f9b1dc5e19d8251914f01daafbc7a4ddd1c015a7c42dc6836b7",
+  "bindings": {
+    "candidate_SHA256": "3172d1925fa36f9b1dc5e19d8251914f01daafbc7a4ddd1c015a7c42dc6836b7",
+    "module_SHA256": "cdbbad30c0dd133c507d14a669d5c0f07228e6651b558c21b9756575f95a972f",
+    "frozen_observer_SHA256": "1c14003507fcf0163f3b3e09d2cedd63c08810f098eebb40632520f7d8ff7c16",
+    "layout_key": "Music_C108_paired_speed_layout_1225",
+    "layout_SHA256": "c144701ed8e6ea0fb7cbd36eafc245ad19d1a69f2032021f2eff4b47bd6376b0",
+    "fallback_key": "Music_C108_paired_speed_public32_1225",
+    "fallback_SHA256": "6c49b3b02fc8c4e72968985e937bc86098317891e3ec5d67aad4e9db6b4eca26",
+    "reader_key": "Music_C108_paired_speed_reader_exclusion_1225",
+    "reader_SHA256": "66333e63430482f1ac6298c981a4535b186a783859f7d11f164e46c62aba8558",
+    "serializer": "Compact insertion-order JSON subtree",
+    "adapter_only": "ModuleAPI facade and reviewed exact candidate/prerequisite constants; no frozen observer/protection/comparison changes."
+  },
+  "bound_sources": {
+    "src/game.s": "ce537bee52525815762b89d5e2a432aa10140bbadac28560344f18cf4c367dd6",
+    "src/character_select.s": "405bc5250be8dee5133460d961af489babbb505bff6deb3032d7af1ac42e8a42",
+    "src/bill_native_rare.s": "c0856a37991f5c57b7b772f6787ea2ae01d60e57c7f979215334e181415fd60d",
+    "src/mmc5.s": "83a46b7e0900f0bca284fbbb3a4436f583b004bb762f79f3a2358d72131cd8cb",
+    "src/sound_test.s": "9ddf8dc1b1fb29cbc4a0ccf5e5643775979192b4d667e40a1cfaee1e96d5d7d3",
+    "tools/reference/menu_input_1101_v3.inc": "a9f51e63adf44d0af07e250c026e873f50cdc73f018e69af9525f7772efd821e",
+    "src/chip_dale_motion.s": "4a8511435ce5faea5ee7d2122d8488d8c6da5d70642277d6bc41b1ad3e8806ec",
+    "src/megaman_audio.s": "f8ac9d24f911222b67ad3dbfae980d7441ca2e2f10a2221d179d365cac8e13d4",
+    "audio/megaman2/imported.s": "f63ffa2d943f9773e704469469c8883c3b69f2766e19df49626faa7457dc560b",
+    "tools/audit/compose_music_switch_1214.py": "351fe791df17898e2f7db51c5a3d5fc00f7a9001c75f82fe165c1e11dc67f273",
+    "tools/audit/select_music_cache_1214.py": "cc523c5008a6c62c75dacc9db7996b68190d9498446acffca9eb0dbf3841d4df",
+    "tools/audit/qualify_music_c108_pair_speed_foreign_1225.py": "a73d3d1fa936e2cd09cdcd8b04be97326bb2766cbcbbc4d590ed195e0660089a",
+    "tools/audit/qualify_music_c108_pair_speed_continuation_1225.py": "2b4a340f4c06f8c3320bfb4b4703ba925c54c40ade466e0d24b48e52002e2a6f"
+  },
+  "external_current_callers_literal_in_child": true,
+  "source_compiled_A14_current_HOOK660_SHA256": "1b9ccc1891ff853ebc46a1d1b656ed6c23bc76c2e5cea185ebeadff3d079c2d5",
+  "wrapper_source": "Browser:\n pha\n lda $7308\n and #$90\n cmp #$80\n bne ButtonDone\n lda $73c9\n cmp #66\n bcc EarlierRow\n sbc #60\n bne Prep\nEarlierRow:\n lda $73ca\n bne ButtonDone\n lda $73c9\n cmp #41\n bne OlderMusic\n lda #15\n bne Prep\nOlderMusic:\n cmp #10\n bcc ButtonDone\n cmp #13\n bcs Other\n sbc #6\n bne Prep\nOther:\n cmp #42\n beq NeedSunny\n cmp #FirstRow\n bcc ButtonDone\n cmp #65\n beq NeedMini\n bcs ButtonDone\n lda #1\n bne Prep\nNeedMini:\n lda #2\n bne Prep\nNeedSunny:\n lda #0\nPrep:\n jsr LoadIfNeeded\nButtonDone:\n pla\n sta $016a\n lda #$3e\n sta $016c\n lda #$a1\n sta $016d\n lda #$e3\n jmp $015a\n.segment \"GAME\"\nGame:\n pha\n txa\n pha\n lda $6002\n cmp #5\n bne NotCV\n lda $5fe7\n beq Confirm\n cmp #4\n beq Getsu\n bcs Confirm\n adc #2\n bne GameLoad\nGetsu:\n lda #8\n bne GameLoad\n\nNotCV:\n cmp #16\n bne Skip16\n lda $730b\n and #96\n cmp #32\n bne Miss16_32\n lda #10\n bne GameLoad\nMiss16_32:\n cmp #64\n bne Confirm\n lda #11\n bne GameLoad\n\nSkip16:\n cmp #43\n bne Skip43\n lda $5ffe\n sbc #3\n cmp #2\n bcs Confirm\n adc #13\n bne GameLoad\nSkip43:\n cmp #6\n bne Skip6\n lda $5fe0\n cmp #1\n bne Confirm\n lda #15\n bne GameLoad\n\nSkip6:\n tax\n bne Plain\n lda $730a\n cmp #4\n bne Confirm\n lda #6\n bne GameLoad\nPlain:\n ldx #6\nSearch:\n cmp Owner,x\n beq Hit\n dex\n bpl Search\n bmi Confirm\nOwner: .byte 23,31,41,32,42,36,26\nIndexByOwner: .byte 0,1,2,7,8,9,12\nHit:\n lda IndexByOwner,x\nGameLoad:\n jsr LoadIfNeeded\nConfirm:\n pla\n tax\n pla\n sta $016a\n lda #$58\n sta $016c\n lda #$be\n sta $016d\n lda #$94\n jmp $015a\n.segment \"LOAD\"\n",
+  "public_entries": {
+    "Browser": 41708,
+    "Game": 41803,
+    "LoadIfNeeded": 41957
+  },
+  "literal_A14_foreground_descriptors": [
+    {
+      "label": "Browser",
+      "target": [
+        142,
+        41708
+      ],
+      "context": "Mode0, menu8 SoundInput",
+      "physical_PRG": 66,
+      "PC": 42872,
+      "bytes": 15,
+      "hex": "a9ec8d6c01a9a28d6d01a98e205a01",
+      "SHA256": "fe9a6927666eb720560a30b213c51aae8c2f879bbc1d3554abe34897c46ebd84"
+    },
+    {
+      "label": "Game",
+      "target": [
+        142,
+        41803
+      ],
+      "context": "Mode0, menu2 CheckConfirm before mode increment",
+      "physical_PRG": 66,
+      "PC": 43035,
+      "bytes": 15,
+      "hex": "a94b8d6c01a9a38d6d01a98e205a01",
+      "SHA256": "430262592e89911838dc3ffc7af4cff87281f8691f7fe6c263ddfa80c6b69045"
+    }
+  ],
+  "all128_physical_PRG_banks_scanned": true,
+  "including_imported_E_physical_copies": true,
+  "A14_literal_selector_JSR_sites": [
+    {
+      "physical_PRG": 66,
+      "physical_offset": 1922,
+      "A_alias": 42882,
+      "file_offset": 542610
+    },
+    {
+      "physical_PRG": 66,
+      "physical_offset": 2085,
+      "A_alias": 43045,
+      "file_offset": 542773
+    }
+  ],
+  "A14_literal_selector_tail_sites": [],
+  "direct_LoadIfNeeded_JSRs": [
+    {
+      "physical_PRG": 14,
+      "physical_offset": 821,
+      "A_alias": 41781,
+      "file_offset": 115525
+    },
+    {
+      "physical_PRG": 14,
+      "physical_offset": 973,
+      "A_alias": 41933,
+      "file_offset": 115677
+    }
+  ],
+  "direct_LoadIfNeeded_JMPs": [],
+  "no_contiguous_Game_pointer_or_direct_JSR_JMP_literal": true,
+  "dispatcher": {
+    "OperMode_tree": {
+      "physical_PRG": 126,
+      "PC": 34712,
+      "bytes": 14,
+      "hex": "ad710720098aa6873887ea887c88",
+      "SHA256": "656837347e44bac62299822e96221cb52a102436e56bb3353b38f378878a75e7"
+    },
+    "mode_table": [
+      34726,
+      34616,
+      35050,
+      34940
+    ],
+    "Title_task_tree": {
+      "physical_PRG": 126,
+      "PC": 34726,
+      "bytes": 14,
+      "hex": "ad730720098ab48746875887c088",
+      "SHA256": "122113a86ec28094f7946d7ad04d00a1ab91d9e2287761e6daa2c6685552fa65"
+    },
+    "title_table": [
+      34740,
+      34630,
+      34648,
+      35008
+    ],
+    "Mode1_task_tree": {
+      "physical_PRG": 126,
+      "PC": 34616,
+      "bytes": 14,
+      "hex": "ad730720098ad287468768879a83",
+      "SHA256": "8ff5cc69cfdd64333e8a36d1fa0330f6ec1e5b45e80b3ef9ef6aaa0eec3d8cb1"
+    },
+    "game_table": [
+      34770,
+      34630,
+      34664,
+      33690
+    ],
+    "JumpEngine": {
+      "physical_PRG": 126,
+      "PC": 35337,
+      "bytes": 21,
+      "hex": "0aa8688507688508c8b1078509c8b107850a6c0900",
+      "SHA256": "12bbfa5755d34832fccb86867228ccd7e7ca35b71b8c75b25d2b66a189deb3c6"
+    },
+    "title_tail": {
+      "physical_PRG": 126,
+      "PC": 35008,
+      "bytes": 18,
+      "hex": "8d6a01a9ef8d6c01a9bb8d6d01a9894caa94",
+      "SHA256": "c63e35252520117e54f937028095a1fc6d64c6a437cb81d02163aecfe51974a7"
+    },
+    "native_menu": {
+      "physical_PRG": 9,
+      "PC": 48111,
+      "bytes": 89,
+      "hex": "20fbbb209594a9008df67f608d6a01a9a88d6c01a9a48d6d01a9c2205a01c900f0334c14bc0a9006adc3072045bc20308aee6207ee6907ee5c07ee7107adc2078d6f07a9008d73078d9f07a20fa9009daf07ca10fa608d6407",
+      "SHA256": "2b6e6e38e300463cc6e6e1bde772efec68833d09fc0c3f4333e8b6098751a026"
+    },
+    "menu_state_dispatch": {
+      "physical_PRG": 66,
+      "PC": 42185,
+      "bytes": 59,
+      "hex": "ad0773c901d0034c67a5c902d0034cb1a7c903d0034cc1a5c904d0034ceaa6c905d0034cc1a5c906d0034c9ca7c907d0034cc1a5c908d0034c75a7",
+      "SHA256": "ed55ecf3a73d4787885b0bc97506134e21e29a2846985ec6df7d6c76ef96cea2"
+    },
+    "initial_title_Confirm_instructions": [
+      {
+        "PC": 42278,
+        "hex": "ad0873",
+        "instruction": "LDA $7308"
+      },
+      {
+        "PC": 42281,
+        "hex": "292c",
+        "instruction": "AND #$2c"
+      },
+      {
+        "PC": 42283,
+        "hex": "f00b",
+        "instruction": "BEQ $a538"
+      },
+      {
+        "PC": 42285,
+        "hex": "adb97e",
+        "instruction": "LDA $7eb9"
+      },
+      {
+        "PC": 42288,
+        "hex": "4901",
+        "instruction": "EOR #$01"
+      },
+      {
+        "PC": 42290,
+        "hex": "8db97e",
+        "instruction": "STA $7eb9"
+      },
+      {
+        "PC": 42293,
+        "hex": "207bad",
+        "instruction": "JSR $ad7b"
+      },
+      {
+        "PC": 42296,
+        "hex": "ad0873",
+        "instruction": "LDA $7308"
+      },
+      {
+        "PC": 42299,
+        "hex": "2990",
+        "instruction": "AND #$90"
+      },
+      {
+        "PC": 42301,
+        "hex": "f025",
+        "instruction": "BEQ $a564"
+      },
+      {
+        "PC": 42303,
+        "hex": "adb97e",
+        "instruction": "LDA $7eb9"
+      },
+      {
+        "PC": 42306,
+        "hex": "f004",
+        "instruction": "BEQ $a548"
+      },
+      {
+        "PC": 42308,
+        "hex": "a903",
+        "instruction": "LDA #$03"
+      },
+      {
+        "PC": 42310,
+        "hex": "d011",
+        "instruction": "BNE $a559"
+      },
+      {
+        "PC": 42312,
+        "hex": "ad0360",
+        "instruction": "LDA $6003"
+      },
+      {
+        "PC": 42315,
+        "hex": "2910",
+        "instruction": "AND #$10"
+      },
+      {
+        "PC": 42317,
+        "hex": "f005",
+        "instruction": "BEQ $a554"
+      },
+      {
+        "PC": 42319,
+        "hex": "ad0360",
+        "instruction": "LDA $6003"
+      },
+      {
+        "PC": 42322,
+        "hex": "2980",
+        "instruction": "AND #$80"
+      },
+      {
+        "PC": 42324,
+        "hex": "8d0b73",
+        "instruction": "STA $730b"
+      },
+      {
+        "PC": 42327,
+        "hex": "a901",
+        "instruction": "LDA #$01"
+      },
+      {
+        "PC": 42329,
+        "hex": "a200",
+        "instruction": "LDX #$00"
+      },
+      {
+        "PC": 42331,
+        "hex": "8eb97e",
+        "instruction": "STX $7eb9"
+      },
+      {
+        "PC": 42334,
+        "hex": "8d0773",
+        "instruction": "STA $7307"
+      },
+      {
+        "PC": 42337,
+        "hex": "8d7507",
+        "instruction": "STA $0775"
+      },
+      {
+        "PC": 42340,
+        "hex": "a900",
+        "instruction": "LDA #$00"
+      },
+      {
+        "PC": 42342,
+        "hex": "60",
+        "instruction": "RTS"
+      }
+    ],
+    "edge_helper": {
+      "physical_PRG": 66,
+      "PC": 45248,
+      "bytes": 107,
+      "hex": "a5dc05ddaa8e08734d03602d08738d08738e0360ad0773c901d012ad08732920f046ad0b7309018d0b734c28b1c902d037ad0b732901f00bce0b73ad087309208d0873ad08732940d01ead08732920f017ad08732990f010ad087348a9208d0873205ca8688d08734cbba4",
+      "SHA256": "e747f80bd8f672758d22ad3ec0792667a5f185d065de74822275ec028749c7c7"
+    },
+    "edge_helper_no_direct_mode_or_menu_write": true
+  },
+  "normal_authored_Main_contexts": [
+    {
+      "entry": "Game",
+      "predicate": "OperMode0, OperMode_Task3, CrossoverMenuState2; B priority already refused, Start/A edge nonzero, existing ready gates accepted.",
+      "order": "title dispatcher ->9:BBEF ->9:BBFB ->66:A4A8/menu2 ->66:A81B ->14:Game ->14:GameLoad ->LoadIfNeeded ->Game Confirm tail94:BE58. Only after menu returns confirmed does9:BC29 INC0771.",
+      "scores10_11": "SelectedCharacter6002=16;730B&60=20 selects10,40 selects11; other masked values refuse. Existing constructor/header admission remains separate."
+    },
+    {
+      "entry": "Browser",
+      "predicate": "OperMode0, OperMode_Task3, CrossoverMenuState8 SoundInput; wrapper loads only when7308&90==80 and row supported.",
+      "scores10_11": "Actual immutable row70 selects10 and row71 selects11; wrapper Prep JSRLoadIfNeeded, then original SoundTestInput tailE3:A13E.",
+      "order": "same title dispatcher ->menu8 SoundInput66:A775 ->Browser14:A2EC ->Prep ->LoadIfNeeded ->original PRG99:A13E ->MenuIdle."
+    }
+  ],
+  "foreground_RAM_transport": {
+    "run_half_open": [
+      346,
+      379
+    ],
+    "ROM_load_half_open": [
+      8208,
+      8241
+    ],
+    "initial_hex": "8d6201ad450148a9428d45018d1551a94220defa8d7901688d45018d1551a94260",
+    "exact_33byte_SHA256": "c22c9c8d9efbb1836af4549d0601292c8150da3b3609c83d8192e2b0bb51fd4c",
+    "NextBank_operand": 354,
+    "SafecallA_operand": 362,
+    "target_operands": [
+      364,
+      365
+    ],
+    "sequence": "Actual descriptors write target low/high and8E immediately before JSR015A; transport writesNextBank, pushesCurrentBank, maps8E, reloadsSafecallA, JSRtarget, savesreturnA, restoresCurrentBank/A map and returns.",
+    "lifetime": "Existing public32, foreignBGM4, periodic37 and complete caller continuation receipts retain initialized native transport/state contracts; no transport patch or new execution here."
+  },
+  "numeric_Browser_aliases": [
+    {
+      "label": "Browser_JSR",
+      "occurrence": {
+        "physical_PRG": 81,
+        "physical_offset": 573,
+        "A_alias": 41533,
+        "file_offset": 664141
+      },
+      "current_owner": "CD_MOTION local X5ChipReleaseBridge",
+      "local_target": {
+        "physical_PRG": 81,
+        "PC": 41708,
+        "bytes": 18,
+        "hex": "8d6a01a9638d6c01a9a48d6d01a9d6205a01",
+        "SHA256": "675525d03c8a9516e329524f22681bdf348266505c93c4ad0b7bc8a27f518e8f"
+      },
+      "source_bank_context": "Existing owner executes in its own A window; numeric A2EC is not physicalPRG14. Imported/untyped mappings are not inferred from byte aliases."
+    },
+    {
+      "label": "Browser_JMP",
+      "occurrence": {
+        "physical_PRG": 9,
+        "physical_offset": 1787,
+        "A_alias": 42747,
+        "file_offset": 75531
+      },
+      "current_owner": "MM2_AUDIO local Mm2::_handle_played",
+      "local_target": {
+        "physical_PRG": 9,
+        "PC": 41708,
+        "bytes": 18,
+        "hex": "a00cb1eca002c4eef002290f85f4a5e8297f",
+        "SHA256": "2d86121a1d6dacd6214363de77f01bfc1a9dde8f83c4fa7cdddf965b2c358844"
+      },
+      "source_bank_context": "Existing owner executes in its own A window; numeric A2EC is not physicalPRG14. Imported/untyped mappings are not inferred from byte aliases."
+    }
+  ],
+  "prior_actual_observations": {
+    "Music_C108_paired_speed_foreign_callers_1225": "bd7d65dae40639ba93ef5b4408673d7474d7b81fe588bfd73ae9cb53716537a6",
+    "Music_C108_paired_speed_caller_continuation_1225_start10": "ddf7c8b75fb71b84ef3713b01fe6ff7e6a6c6882b940924ac256f439633fa52a",
+    "Music_C108_paired_speed_caller_continuation_1225_start11": "a4987f196d76a44eef17fb3556795d86b6516aab78e984e42d38ee939995c542"
+  },
+  "Mode1_gap_interpretation": "Game is the new-game/title selection wrapper label. The current authored producer executes before OperMode changes to1; an extra synthetic Mode1 Game call is not an observed producer and is not required by this typed menu path.",
+  "whole_program_computed_transport_closure": false,
+  "explicit_open_scope": [
+    "RAM015A is a public variable-target transport. This static inventory does not prove every writer of computed016C/016D/0162, every foreign/corrupted descriptor, old savestate, or arbitrary imported mapping.",
+    "No new genuine Mode1 Game caller was found or executed. The two earlier unavailable observations retain their original identities. A future supported computed/Mode1 ingress must be inventoried and qualified rather than relabelled or manufactured.",
+    "The literal scan includes every physical PRG bank; compressed CHR bytecode, runtime-generated code and arbitrary data interpreted as instructions are not claimed closed by raw patterns."
+  ],
+  "conclusion": "The bound current authored normal Main producer chain is Mode0/menu2 selection Start/A or Mode0/menu8 browser. Direct literal descriptor/call coverage is complete for the scanned current PRG bytes. Broader computed-transport/Mode1 scope remains explicitly open.",
+  "seconds": 0.778
+}

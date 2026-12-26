@@ -2,8 +2,120 @@
   "goal_complete": false,
   "installed_unchanged": true,
   "installed_SHA256": "aec2b8664a5d7de259098605aeb0a421e35042ed9cc1b4e3bfea6fdb952de1b8",
-  "source_SHA256": "c0ff015860ca6396ea573c21fa9206de8d23e4ac3d6b286b60173f0bd801e155",
+  "source_SHA256": "48235800ab984df80067917e41a3d65eec27d2116688423c4e3969276ee93712",
   "proofs": {
+    "Music_C108_final_wait_causal_1225": {
+      "path": "docs/qa/music-c108-final-wait-causal-1225.json",
+      "SHA256": "469fff61a9c61cc7b63220173353878b72ac3837ab539cf48f33e25b48809b00",
+      "source": "tools/audit/inspect_music_c108_final_wait_1225.py",
+      "source_SHA256": "1a29e440d6f370974c17f1e4c2ef4e2d7041807cd41cd6c323f98ce4f86ea748",
+      "scope": "Frozen scalarSteve source tail trace: hardwareoff publisher crossesedge; first2002 discardsflag;29,665CPUcycle wait is96.84percent of measuredtail. Modelphase, not nativeframe/subcycle proof."
+    },
+    "Music_C108_final_wait_layout_1225": {
+      "path": "docs/qa/music-c108-final-wait-layout-1225.json",
+      "SHA256": "2805e6b910f84b307c5ff26a1a280754ddff54407ca2b3d60f06f899ce3d4581",
+      "source": "tools/audit/study_music_c108_final_wait_layout_1225.py",
+      "source_SHA256": "be9673196040b8ba85bdcfea4266d18cc146f717616c9b5800ef16ec744f805a",
+      "scope": "Held205-byte fast-only design preservingpublisherA but clearingcurrentstatus stilllosestheedge. Layout only, noexecution."
+    },
+    "Music_C108_prepub_wait_layout_1225": {
+      "path": "docs/qa/music-c108-prepub-layout-1225.json",
+      "SHA256": "d963cf45f750723cb80175c50982ff0c1edc35a8df41ed8ca54859697830c2cd",
+      "source": "tools/audit/study_music_c108_prepub_wait_layout_1225.py",
+      "source_SHA256": "c5e5d2ebf9aad52074bb3d181d4bdfe02d9556bf9e860e6e21042b889de5c471",
+      "scope": "Separate206-byte prepublisher design: relocatednegativePulse/positiveFetch signfunding, genuineNMI beforepublisher, freshNMIwait andstackZP/returnA/carryrouting. Reader/public/publisherinterrupt gates pending; noexecution atlayoutstage."
+    },
+    "Music_C108_paired_speed_foreign_callers_1225": {
+      "path": "docs/qa/music-c108-paired-foreign-1225.json",
+      "SHA256": "37739491014c828bf6852d0bda4ded932275a813f1702ab0d5aa06609157bd0f",
+      "source": "tools/audit/qualify_music_c108_pair_speed_foreign_1225.py",
+      "source_SHA256": "a73d3d1fa936e2cd09cdcd8b04be97326bb2766cbcbbc4d590ed195e0660089a",
+      "scope": "Fast3172 four realMode8 cold/warm completeMain comparisons pass againstAEC2/AW. Detachedobserver tag/window corrections retained; naturalMode1 coverage not manufactured."
+    },
+    "Music_C108_paired_speed_caller_continuation_1225_start10": {
+      "path": "docs/qa/music-c108-paired-caller-start10-1225.json",
+      "SHA256": "cab0d837a4d0d0f664aa5cfff1a615bad768f7d95ad60036f49e1133d78f8873",
+      "source": "tools/audit/qualify_music_c108_pair_speed_continuation_1225.py",
+      "source_SHA256": "2b4a340f4c06f8c3320bfb4b4703ba925c54c40ade466e0d24b48e52002e2a6f",
+      "scope": "FastJay originalpendingMain andgenuinepad0release state andorderedIO matchAEC2/AW, sameCPU/stack; only typed ownConfirm relation atLoadboundary."
+    },
+    "Music_C108_paired_speed_caller_continuation_1225_start11": {
+      "path": "docs/qa/music-c108-paired-caller-start11-1225.json",
+      "SHA256": "4fc93f64ebe95252cfcb054adad0f58d06d8b4d3e352b65bd1d8da54f0cb254a",
+      "source": "tools/audit/qualify_music_c108_pair_speed_continuation_1225.py",
+      "source_SHA256": "2b4a340f4c06f8c3320bfb4b4703ba925c54c40ade466e0d24b48e52002e2a6f",
+      "scope": "FastSteve originalpendingMain andgenuinepad0release state andorderedIO matchAEC2/AW, sameCPU/stack; only typed ownConfirm relation atLoadboundary."
+    },
+    "Music_current_public_caller_inventory_1225": {
+      "path": "docs/qa/music-current-public-callers-1225.json",
+      "SHA256": "e794135bd47d6bba08d164962dbbbfee5275eb8389da22a5ae9684e545af09ac",
+      "source": "tools/audit/audit_music_public_caller_inventory_1225.py",
+      "source_SHA256": "14524803c9974acd73be3be757d92a757eb320b6452c12fae25709f764a92f30",
+      "scope": "Authored Game wrapper isMode0/menu2 beforemodeincrement; Browser isMode0/menu8. Two literalPRG14 descriptors/twoLoadJSRs bound; computedtransport/arbitraryforeignstate closure remainsopen."
+    },
+    "AEC2_card_music_BPL_route_comparison_1225": {
+      "path": "docs/qa/card-music-bpl-route-blocker-1225.json",
+      "SHA256": "56a6f0faa8102645b6fd8651982acff9e546889394eeb3aed62b456a28e43ef9",
+      "source": "tools/audit/check_card_music_bpl_routes_1225.py",
+      "source_SHA256": "4133a65e605f1ace1f5d1f9970606a7a148e74a32ab5d3aff5b01a7dc7cdbe28",
+      "scope": "FirstMario Task11 stops on Y18to01 exact-return mismatch; otherobservablesmatch withintentionalqueue/capturewrites. No laterTask12/otheractorqualification. FourmodeledWRAMbanks, notall8."
+    },
+    "AEC2_card_music_Y_first_use_1225": {
+      "path": "docs/qa/card-music-y-first-use-1225.json",
+      "SHA256": "a585ca44d754f2c2d4223f0c8664c9967e6f52f82808c7f8b1c7237a98e3a266",
+      "source": "tools/audit/audit_card_music_y_liveness_1225.py",
+      "source_SHA256": "c3906fd41ba61aff90e56f1ec73433ed78be42393787ceea88b9be96c37ddf90",
+      "scope": "OriginalMario sameCPU route provesYtransportonlyuntil8301LDY7; actualIRQhasnoYinput. Noaccess/mapWRAM4..7 inobservedinterval. Narrowordinarypathproof, noglobalYmask or8bankcontentsclaim."
+    },
+    "AEC2_card_music_BPL_plan_1225": {
+      "path": "docs/qa/card-music-bpl-plan-1225.json",
+      "SHA256": "c99d77d88104effd308de8361b87d743deae439770031b322f5d040e83cc5c82",
+      "source": "tools/audit/study_card_music_bpl_1225.py",
+      "source_SHA256": "59372751ffa4f1d546c97ba2789ffb0af0d183ecf80460c335c6c59d95d3b2b0",
+      "scope": "Unexecuted corrected Task11 BPL plan.49152 untouched public music-leaf cases prove Nclear including titleA0;32-byte code and existingpointerbyte exact inverse, native/2J/ANN inputdomains bound. Schedule/public ABI/audio timing remain separate."
+    },
+    "Music_C108_paired_speed_public32_1225": {
+      "path": "docs/qa/music-c108-paired-public32-1225.json",
+      "SHA256": "12204459f5d711943d656c44711f9822eaca882a09ad1214535f991d4efb7e3b",
+      "source": "tools/audit/qualify_music_c108_pair_speed_1225.py",
+      "source_SHA256": "3cdd3c7a07b2ae6a947546989df1102fce76fd59b386f3c8e10bc93b2cf2fd64",
+      "scope": "Faster3172 candidate:32 complete nonadmitted comparisons pass,26 exact8192-byte outputs and zero-low entries, revised loans/Loaded restoration and coherent helper exit verified. Warm unchanged;1549..5163cycle gains against scalarbc."
+    },
+    "Music_C108_paired_speed_reader_exclusion_1225": {
+      "path": "docs/qa/music-c108-paired-readers-1225.json",
+      "SHA256": "b11c1256b917dd07700864eaf02367b4e2cb60162d532a5da660aeea83338401",
+      "source": "tools/audit/audit_c108_pair_speed_readers_1225.py",
+      "source_SHA256": "e2180caaf480092ceb45dcdd3337780bf178bc2c13992617340b3b4ab048eb5b",
+      "scope": "Fresh119-byte helper/static reader exclusion on exact3172 child, existing206-byte grant only. Actual current code/private reader domains rebound; no native/production qualification."
+    },
+    "Music_C108_paired_speed_periodic_start10": {
+      "path": "docs/qa/music-c108-paired-start10-1225.json",
+      "SHA256": "4f3c474caea55b08a49f65fd30a4211e7e9f7bbce4e06b3130b150cb9ce45fc2",
+      "source": "tools/audit/observe_music_c108_pair_speed_periodic_1225.py",
+      "source_SHA256": "939115eeea0de68fc7293352630029420e4745377292def9a31bfb893f17ab50",
+      "scope": "Faster3172 serialJay Load-return comparison passes with19 modeled NMIs and9515 exact source reads, unchanged frozen protection and strict public-final state."
+    },
+    "Music_C108_paired_speed_periodic_start11": {
+      "path": "docs/qa/music-c108-paired-start11-1225.json",
+      "SHA256": "07db0c4fdc909641af2dccca3af6ee9ad48187e8b1e9a13cd5b86fcc64a32580",
+      "source": "tools/audit/observe_music_c108_pair_speed_periodic_1225.py",
+      "source_SHA256": "939115eeea0de68fc7293352630029420e4745377292def9a31bfb893f17ab50",
+      "scope": "Faster3172 serialSteve Load-return comparison passes with18 modeled NMIs and8720 exact source reads, unchanged frozen protection and strict public-final state."
+    },
+    "Music_C108_caller_continuation_1225_start10": {
+      "path": "docs/qa/music-c108-caller-start10-1225.json",
+      "SHA256": "1d4dc5f4d20e39884b7d3fb4d3b61a5e4885d82554be4217ecfe4389587c2892",
+      "source": "tools/audit/qualify_music_c108_caller_continuation_1225.py",
+      "source_SHA256": "0d3c5e3d5c16ba658a23b71e260c2bb6f1caf42ec2275e0f98e025bb40a331f2",
+      "scope": "Scalarbc: typed internal Confirm return-PC relation, original pendingMain and genuine pad0release match AEC2/AW completely, including1901 orderedwrites. No following-PC projection, state repair or whole-route hardware timing claim."
+    },
+    "Music_C108_caller_continuation_1225_start11": {
+      "path": "docs/qa/music-c108-caller-start11-1225.json",
+      "SHA256": "505f384e0a994b32d15c840e1d0e25547bf217839fd4ec6a5dd5266afd4ebda4",
+      "source": "tools/audit/qualify_music_c108_caller_continuation_1225.py",
+      "source_SHA256": "0d3c5e3d5c16ba658a23b71e260c2bb6f1caf42ec2275e0f98e025bb40a331f2",
+      "scope": "Scalarbc: typed internal Confirm return-PC relation, original pendingMain and genuine pad0release match AEC2/AW completely, including1899 orderedwrites. No following-PC projection, state repair or whole-route hardware timing claim."
+    },
     "AEC2_lives_audio_phase_gates_1225": {
       "path": "docs/qa/lives-audio-phase-gates-1225.json",
       "SHA256": "74efc26aeec581e6ad972638c1c722117212a42801d7692aef548561181ffce1",
@@ -123,10 +235,20 @@
     "Music_C108_native_diagnostic_1225": {
       "path": "docs/qa/music-c108-native-diagnostic-1225.json",
       "SHA256": "df656189341831246a1a2b0509c84fcb92ae0e48bf748d9be55d109382765480",
-      "scope": "Four real Mesen runs: exact menu/lives images; music-window input-free full frames17to0Jay/17to1Steve. Cold duration18to20frames. Private diagnostic only, residual/broader gates pending; no installed change."
+      "scope": "Scalar privateMesen: exact images; music input-free fullframes17to0Jay/17to1Steve. Cold duration18to20frames; broader gates pending. No installed change."
+    },
+    "Music_C108_paired_native_diagnostic_1225": {
+      "path": "docs/qa/music-c108-paired-native-diagnostic-1225.json",
+      "SHA256": "d0ba7371d2a93c50316df6cf9c8965c368394534fcf4aa48d279f28d33454ead",
+      "scope": "Paired privateMesen: both music input-free fullframes17to0, exactimages/renderedreads0. Elapsed18to20Jay/18to19Steve; timingvariants/broader gates pending. The harness initial-writer history refers to the earlier scalar attempt, not a failed fast run. No installed change."
+    },
+    "Music_C108_paired_native_timing_1225": {
+      "path": "docs/qa/music-c108-paired-timing-1225.json",
+      "SHA256": "f7ea86a6a8e58171a698e740b64f6631d0ae19a6d9da484fddb43a7e622ee203",
+      "scope": "SixteenMesen runs at1/2/7/15extra idleframes beforeStart: exactpairedimages, zero music input-freefullframes bothactors. No universalphase/otherconstructor/nightlyclaim."
     }
   },
-  "current_direction": "Both corrected source Load-return comparisons pass. First private Mesen diagnostic reduces17 input-free music frames to0Jay/1Steve with exact images, but adds2 elapsedframes. Faster3172 child is in source qualification; following Main, residual/fault/hardware/broad native gates remain open. Old Task11 lead branch defect identified; corrected schedule not executed.",
+  "current_direction": "Fast3172 source public32/reader/periodic/foreign4/followingMain pass.20pairednative runs acrossdelays0/1/2/7/15 givezero music input-freefullframes with exactimages. Finalhardwareoffwait dominatesextraelapsedtime; new6aa prepublisher206B design enterssourcequalification. BPLTask11 Ycounterexample retained; originalMario firstuseproof is narrow andcandidatecontinuation remainsunderreview.",
   "pending": [
     "Admitted periodic-NMI real Start, caller/stack/map/SMC/PPU source-read preservation, actual clocks/input and native pixel/audio/time qualification.",
     "Public-loader code funding and full current Rogue-page indirect/alternate/DMC closure before any proposed lease.",

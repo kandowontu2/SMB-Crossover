@@ -1,0 +1,2069 @@
+{
+  "input_SHA256": "aec2b8664a5d7de259098605aeb0a421e35042ed9cc1b4e3bfea6fdb952de1b8",
+  "source_SHA256": "c3906fd41ba61aff90e56f1ec73433ed78be42393787ceea88b9be96c37ddf90",
+  "source_only": true,
+  "BPL_schedule_executed": false,
+  "ROM_files": 0,
+  "Mesen": false,
+  "new_allocation": false,
+  "original_Y_proof": {
+    "passed": true,
+    "route_seed_Main": 162,
+    "original_state_at_seed": {
+      "native_SHA256": "70c808cf72919994c7dff4768e515177b919baee1ba8fe708660863d7c068aae",
+      "WRAM_SHA256s": [
+        "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+        "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+        "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+        "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47"
+      ],
+      "WRAM_banks": 4,
+      "VRAM_SHA256": "87297124e33b33fd58732d1e861b4ed94514158d85bd7b1ca015af6d31baea9d",
+      "maps": [
+        254,
+        215,
+        140,
+        255
+      ],
+      "banks": [
+        126,
+        87,
+        12,
+        127
+      ],
+      "CHR": [
+        14,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        21,
+        0,
+        1,
+        2,
+        3
+      ],
+      "PPU": [
+        168,
+        10236,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "protection": [
+        2,
+        1
+      ],
+      "pad": 0,
+      "serial": [
+        8,
+        8
+      ]
+    },
+    "checkpoints": [
+      {
+        "kind": "native_NMI",
+        "label": "NMI-before-Task10",
+        "entry": [
+          0,
+          0,
+          0,
+          49,
+          253,
+          33458
+        ],
+        "return_registers": [
+          0,
+          0,
+          0,
+          49,
+          253,
+          33458
+        ],
+        "NmiDisable_before": 0,
+        "NmiDisable_after": 255,
+        "PPUCTRL": 168,
+        "software_NmiDisable_write": false
+      },
+      {
+        "kind": "Task10_Main_return",
+        "registers": [
+          0,
+          12,
+          1,
+          50,
+          252,
+          33470
+        ],
+        "state": {
+          "OperMode": 1,
+          "OperMode_Task": 1,
+          "ScreenRoutineTask": 11,
+          "ScreenTimer": 7,
+          "GameEngineSubroutine": 0,
+          "Player_Y_Position": 88,
+          "FrameCounter": 160,
+          "SelectedCharacter": 0
+        }
+      },
+      {
+        "kind": "native_NMI",
+        "label": "NMI-before-Task11",
+        "entry": [
+          0,
+          12,
+          1,
+          51,
+          253,
+          33458
+        ],
+        "return_registers": [
+          0,
+          12,
+          1,
+          51,
+          253,
+          33458
+        ],
+        "NmiDisable_before": 0,
+        "NmiDisable_after": 255,
+        "PPUCTRL": 168,
+        "software_NmiDisable_write": false
+      },
+      {
+        "kind": "Task11_Main_return",
+        "registers": [
+          0,
+          255,
+          24,
+          50,
+          252,
+          33470
+        ],
+        "state": {
+          "OperMode": 1,
+          "OperMode_Task": 1,
+          "ScreenRoutineTask": 12,
+          "ScreenTimer": 7,
+          "GameEngineSubroutine": 0,
+          "Player_Y_Position": 88,
+          "FrameCounter": 161,
+          "SelectedCharacter": 0
+        }
+      },
+      {
+        "kind": "native_NMI",
+        "label": "NMI-after-Task11",
+        "entry": [
+          0,
+          255,
+          24,
+          51,
+          253,
+          33458
+        ],
+        "return_registers": [
+          0,
+          255,
+          24,
+          51,
+          253,
+          33458
+        ],
+        "NmiDisable_before": 0,
+        "NmiDisable_after": 255,
+        "PPUCTRL": 168,
+        "software_NmiDisable_write": false
+      }
+    ],
+    "events": [
+      {
+        "kind": "origin",
+        "label": "ActualJumpEngine Task11 Y=2*11+2",
+        "point": [
+          3,
+          46636
+        ],
+        "registers": [
+          182,
+          255,
+          24,
+          176,
+          242,
+          46636
+        ]
+      },
+      {
+        "kind": "transport_or_overwrite",
+        "phase": "NMI-after-Task11",
+        "point": [
+          127,
+          58175
+        ],
+        "registers": [
+          255,
+          255,
+          24,
+          165,
+          248,
+          58175
+        ],
+        "mnemonic": "TYA",
+        "Y_origin": true,
+        "A_origin": false,
+        "live_stack_origin_addresses": []
+      },
+      {
+        "kind": "transport_or_overwrite",
+        "phase": "NMI-after-Task11",
+        "point": [
+          127,
+          58176
+        ],
+        "registers": [
+          24,
+          255,
+          24,
+          37,
+          248,
+          58176
+        ],
+        "mnemonic": "PHA",
+        "Y_origin": true,
+        "A_origin": true,
+        "live_stack_origin_addresses": []
+      },
+      {
+        "kind": "transport_or_overwrite",
+        "phase": "NMI-after-Task11",
+        "point": [
+          127,
+          58251
+        ],
+        "registers": [
+          6,
+          255,
+          24,
+          37,
+          246,
+          58251
+        ],
+        "mnemonic": "LDY",
+        "Y_origin": true,
+        "A_origin": false,
+        "live_stack_origin_addresses": [
+          "01F8"
+        ]
+      },
+      {
+        "kind": "transport_or_overwrite",
+        "phase": "NMI-after-Task11",
+        "point": [
+          127,
+          58378
+        ],
+        "registers": [
+          140,
+          0,
+          0,
+          180,
+          247,
+          58378
+        ],
+        "mnemonic": "PLA",
+        "Y_origin": false,
+        "A_origin": false,
+        "live_stack_origin_addresses": [
+          "01F8"
+        ]
+      },
+      {
+        "kind": "transport_or_overwrite",
+        "phase": "NMI-after-Task11",
+        "point": [
+          127,
+          58379
+        ],
+        "registers": [
+          24,
+          0,
+          0,
+          52,
+          248,
+          58379
+        ],
+        "mnemonic": "TAY",
+        "Y_origin": false,
+        "A_origin": true,
+        "live_stack_origin_addresses": []
+      },
+      {
+        "kind": "transport_or_overwrite",
+        "phase": "next-original-Main-prefix",
+        "point": [
+          86,
+          41627
+        ],
+        "registers": [
+          255,
+          255,
+          24,
+          176,
+          242,
+          41627
+        ],
+        "mnemonic": "TYA",
+        "Y_origin": true,
+        "A_origin": false,
+        "live_stack_origin_addresses": []
+      },
+      {
+        "kind": "transport_or_overwrite",
+        "phase": "next-original-Main-prefix",
+        "point": [
+          86,
+          41628
+        ],
+        "registers": [
+          24,
+          255,
+          24,
+          48,
+          242,
+          41628
+        ],
+        "mnemonic": "PHA",
+        "Y_origin": true,
+        "A_origin": true,
+        "live_stack_origin_addresses": []
+      },
+      {
+        "kind": "transport_or_overwrite",
+        "phase": "next-original-Main-prefix",
+        "point": [
+          86,
+          41632
+        ],
+        "registers": [
+          0,
+          255,
+          24,
+          50,
+          241,
+          41632
+        ],
+        "mnemonic": "PLA",
+        "Y_origin": true,
+        "A_origin": false,
+        "live_stack_origin_addresses": [
+          "01F2"
+        ]
+      },
+      {
+        "kind": "transport_or_overwrite",
+        "phase": "next-original-Main-prefix",
+        "point": [
+          86,
+          41633
+        ],
+        "registers": [
+          24,
+          255,
+          24,
+          48,
+          242,
+          41633
+        ],
+        "mnemonic": "TAY",
+        "Y_origin": true,
+        "A_origin": true,
+        "live_stack_origin_addresses": []
+      },
+      {
+        "kind": "transport_or_overwrite",
+        "phase": "next-original-Main-prefix",
+        "point": [
+          86,
+          42446
+        ],
+        "registers": [
+          255,
+          255,
+          24,
+          176,
+          242,
+          42446
+        ],
+        "mnemonic": "TYA",
+        "Y_origin": true,
+        "A_origin": false,
+        "live_stack_origin_addresses": []
+      },
+      {
+        "kind": "transport_or_overwrite",
+        "phase": "next-original-Main-prefix",
+        "point": [
+          86,
+          42447
+        ],
+        "registers": [
+          24,
+          255,
+          24,
+          48,
+          242,
+          42447
+        ],
+        "mnemonic": "PHA",
+        "Y_origin": true,
+        "A_origin": true,
+        "live_stack_origin_addresses": []
+      },
+      {
+        "kind": "transport_or_overwrite",
+        "phase": "next-original-Main-prefix",
+        "point": [
+          86,
+          42451
+        ],
+        "registers": [
+          0,
+          255,
+          24,
+          51,
+          241,
+          42451
+        ],
+        "mnemonic": "PLA",
+        "Y_origin": true,
+        "A_origin": false,
+        "live_stack_origin_addresses": [
+          "01F2"
+        ]
+      },
+      {
+        "kind": "transport_or_overwrite",
+        "phase": "next-original-Main-prefix",
+        "point": [
+          86,
+          42452
+        ],
+        "registers": [
+          24,
+          255,
+          24,
+          49,
+          242,
+          42452
+        ],
+        "mnemonic": "TAY",
+        "Y_origin": true,
+        "A_origin": true,
+        "live_stack_origin_addresses": []
+      },
+      {
+        "kind": "transport_or_overwrite",
+        "phase": "next-original-Main-prefix",
+        "point": [
+          79,
+          48253
+        ],
+        "registers": [
+          1,
+          255,
+          24,
+          48,
+          244,
+          48253
+        ],
+        "mnemonic": "TYA",
+        "Y_origin": true,
+        "A_origin": false,
+        "live_stack_origin_addresses": []
+      },
+      {
+        "kind": "transport_or_overwrite",
+        "phase": "next-original-Main-prefix",
+        "point": [
+          79,
+          48254
+        ],
+        "registers": [
+          24,
+          255,
+          24,
+          48,
+          244,
+          48254
+        ],
+        "mnemonic": "PHA",
+        "Y_origin": true,
+        "A_origin": true,
+        "live_stack_origin_addresses": []
+      },
+      {
+        "kind": "transport_or_overwrite",
+        "phase": "next-original-Main-prefix",
+        "point": [
+          79,
+          48278
+        ],
+        "registers": [
+          0,
+          255,
+          24,
+          176,
+          243,
+          48278
+        ],
+        "mnemonic": "LDY",
+        "Y_origin": true,
+        "A_origin": false,
+        "live_stack_origin_addresses": [
+          "01F4"
+        ]
+      },
+      {
+        "kind": "transport_or_overwrite",
+        "phase": "next-original-Main-prefix",
+        "point": [
+          79,
+          48330
+        ],
+        "registers": [
+          187,
+          255,
+          0,
+          176,
+          243,
+          48330
+        ],
+        "mnemonic": "PLA",
+        "Y_origin": false,
+        "A_origin": false,
+        "live_stack_origin_addresses": [
+          "01F4"
+        ]
+      },
+      {
+        "kind": "transport_or_overwrite",
+        "phase": "next-original-Main-prefix",
+        "point": [
+          79,
+          48331
+        ],
+        "registers": [
+          24,
+          255,
+          0,
+          48,
+          244,
+          48331
+        ],
+        "mnemonic": "TAY",
+        "Y_origin": false,
+        "A_origin": true,
+        "live_stack_origin_addresses": []
+      },
+      {
+        "kind": "transport_or_overwrite",
+        "phase": "next-original-Main-prefix",
+        "point": [
+          93,
+          44257
+        ],
+        "registers": [
+          0,
+          255,
+          24,
+          50,
+          240,
+          44257
+        ],
+        "mnemonic": "TYA",
+        "Y_origin": true,
+        "A_origin": false,
+        "live_stack_origin_addresses": []
+      },
+      {
+        "kind": "transport_or_overwrite",
+        "phase": "next-original-Main-prefix",
+        "point": [
+          93,
+          44258
+        ],
+        "registers": [
+          24,
+          255,
+          24,
+          48,
+          240,
+          44258
+        ],
+        "mnemonic": "PHA",
+        "Y_origin": true,
+        "A_origin": true,
+        "live_stack_origin_addresses": []
+      },
+      {
+        "kind": "transport_or_overwrite",
+        "phase": "next-original-Main-prefix",
+        "point": [
+          93,
+          44273
+        ],
+        "registers": [
+          0,
+          255,
+          24,
+          176,
+          239,
+          44273
+        ],
+        "mnemonic": "LDY",
+        "Y_origin": true,
+        "A_origin": false,
+        "live_stack_origin_addresses": [
+          "01F0"
+        ]
+      },
+      {
+        "kind": "transport_or_overwrite",
+        "phase": "next-original-Main-prefix",
+        "point": [
+          93,
+          44300
+        ],
+        "registers": [
+          197,
+          255,
+          0,
+          176,
+          239,
+          44300
+        ],
+        "mnemonic": "PLA",
+        "Y_origin": false,
+        "A_origin": false,
+        "live_stack_origin_addresses": [
+          "01F0"
+        ]
+      },
+      {
+        "kind": "transport_or_overwrite",
+        "phase": "next-original-Main-prefix",
+        "point": [
+          93,
+          44301
+        ],
+        "registers": [
+          24,
+          255,
+          0,
+          48,
+          240,
+          44301
+        ],
+        "mnemonic": "TAY",
+        "Y_origin": false,
+        "A_origin": true,
+        "live_stack_origin_addresses": []
+      },
+      {
+        "kind": "transport_or_overwrite",
+        "phase": "next-original-Main-prefix",
+        "point": [
+          126,
+          33537
+        ],
+        "registers": [
+          0,
+          0,
+          24,
+          50,
+          250,
+          33537
+        ],
+        "mnemonic": "LDY",
+        "Y_origin": true,
+        "A_origin": false,
+        "live_stack_origin_addresses": []
+      }
+    ],
+    "first_semantic_consumer": null,
+    "first_complete_overwrite": {
+      "phase": "next-original-Main-prefix",
+      "after_point": [
+        126,
+        33539
+      ],
+      "last_opcode": "A0",
+      "mnemonic": "LDY",
+      "registers": [
+        0,
+        0,
+        7,
+        48,
+        250,
+        33539
+      ]
+    },
+    "IRQ": {
+      "passed": true,
+      "entry": [
+        0,
+        255,
+        24,
+        50,
+        252,
+        33470
+      ],
+      "return_registers": [
+        0,
+        255,
+        24,
+        50,
+        252,
+        33470
+      ],
+      "Y_origin_preserved": true,
+      "scope": "Actual IRQ handler on an I-clear original-state fork. Pending/hardware raster edge is unbound; conservative extra interrupt coverage, not a native phase claim."
+    },
+    "native_fields_repaired": false,
+    "CPU_reset_after_start": false,
+    "extra_gameplay_updates": 0,
+    "coverage": {
+      "initial_PRG_tags": [
+        254,
+        215,
+        140,
+        255
+      ],
+      "initial_6000_WRAM_bank": 0,
+      "access_counts": [
+        {
+          "phase": "NMI-after-Task11",
+          "kind": "read",
+          "physical_WRAM": 0,
+          "count": 15
+        },
+        {
+          "phase": "NMI-after-Task11",
+          "kind": "write",
+          "physical_WRAM": 0,
+          "count": 1
+        },
+        {
+          "phase": "NMI-before-Task10",
+          "kind": "read",
+          "physical_WRAM": 0,
+          "count": 15
+        },
+        {
+          "phase": "NMI-before-Task10",
+          "kind": "write",
+          "physical_WRAM": 0,
+          "count": 1
+        },
+        {
+          "phase": "NMI-before-Task11",
+          "kind": "read",
+          "physical_WRAM": 0,
+          "count": 15
+        },
+        {
+          "phase": "NMI-before-Task11",
+          "kind": "write",
+          "physical_WRAM": 0,
+          "count": 1
+        },
+        {
+          "phase": "next-original-Main-prefix",
+          "kind": "read",
+          "physical_WRAM": 0,
+          "count": 14
+        },
+        {
+          "phase": "next-original-Main-prefix",
+          "kind": "write",
+          "physical_WRAM": 0,
+          "count": 2
+        },
+        {
+          "phase": "original-Task10",
+          "kind": "read",
+          "physical_WRAM": 0,
+          "count": 37
+        },
+        {
+          "phase": "original-Task10",
+          "kind": "write",
+          "physical_WRAM": 0,
+          "count": 2
+        },
+        {
+          "phase": "original-Task11",
+          "kind": "read",
+          "physical_WRAM": 0,
+          "count": 16
+        },
+        {
+          "phase": "original-Task11",
+          "kind": "write",
+          "physical_WRAM": 0,
+          "count": 2
+        }
+      ],
+      "mapper_writes": [
+        {
+          "phase": "NMI-before-Task10",
+          "point": [
+            126,
+            40953
+          ],
+          "register": "5116",
+          "value": 221
+        },
+        {
+          "phase": "NMI-before-Task10",
+          "point": [
+            126,
+            32966
+          ],
+          "register": "5116",
+          "value": 244
+        },
+        {
+          "phase": "NMI-before-Task10",
+          "point": [
+            126,
+            32966
+          ],
+          "register": "5116",
+          "value": 245
+        },
+        {
+          "phase": "NMI-before-Task10",
+          "point": [
+            126,
+            32966
+          ],
+          "register": "5116",
+          "value": 198
+        },
+        {
+          "phase": "NMI-before-Task10",
+          "point": [
+            126,
+            32966
+          ],
+          "register": "5116",
+          "value": 244
+        },
+        {
+          "phase": "NMI-before-Task10",
+          "point": [
+            127,
+            61540
+          ],
+          "register": "5115",
+          "value": 224
+        },
+        {
+          "phase": "NMI-before-Task10",
+          "point": [
+            127,
+            65078
+          ],
+          "register": "5115",
+          "value": 191
+        },
+        {
+          "phase": "NMI-before-Task10",
+          "point": [
+            127,
+            61670
+          ],
+          "register": "5115",
+          "value": 133
+        },
+        {
+          "phase": "NMI-before-Task10",
+          "point": [
+            127,
+            61648
+          ],
+          "register": "5115",
+          "value": 215
+        },
+        {
+          "phase": "NMI-before-Task10",
+          "point": [
+            127,
+            58369
+          ],
+          "register": "5115",
+          "value": 215
+        },
+        {
+          "phase": "NMI-before-Task10",
+          "point": [
+            127,
+            58376
+          ],
+          "register": "5116",
+          "value": 140
+        },
+        {
+          "phase": "original-Task10",
+          "point": [
+            -1,
+            359
+          ],
+          "register": "5115",
+          "value": 191
+        },
+        {
+          "phase": "original-Task10",
+          "point": [
+            -1,
+            359
+          ],
+          "register": "5115",
+          "value": 154
+        },
+        {
+          "phase": "original-Task10",
+          "point": [
+            -1,
+            374
+          ],
+          "register": "5115",
+          "value": 215
+        },
+        {
+          "phase": "original-Task10",
+          "point": [
+            -1,
+            359
+          ],
+          "register": "5115",
+          "value": 214
+        },
+        {
+          "phase": "original-Task10",
+          "point": [
+            -1,
+            359
+          ],
+          "register": "5115",
+          "value": 206
+        },
+        {
+          "phase": "original-Task10",
+          "point": [
+            -1,
+            359
+          ],
+          "register": "5115",
+          "value": 221
+        },
+        {
+          "phase": "original-Task10",
+          "point": [
+            -1,
+            359
+          ],
+          "register": "5115",
+          "value": 207
+        },
+        {
+          "phase": "original-Task10",
+          "point": [
+            -1,
+            359
+          ],
+          "register": "5115",
+          "value": 187
+        },
+        {
+          "phase": "original-Task10",
+          "point": [
+            -1,
+            359
+          ],
+          "register": "5115",
+          "value": 206
+        },
+        {
+          "phase": "original-Task10",
+          "point": [
+            -1,
+            359
+          ],
+          "register": "5115",
+          "value": 221
+        },
+        {
+          "phase": "original-Task10",
+          "point": [
+            -1,
+            359
+          ],
+          "register": "5115",
+          "value": 197
+        },
+        {
+          "phase": "original-Task10",
+          "point": [
+            -1,
+            374
+          ],
+          "register": "5115",
+          "value": 187
+        },
+        {
+          "phase": "original-Task10",
+          "point": [
+            -1,
+            374
+          ],
+          "register": "5115",
+          "value": 215
+        },
+        {
+          "phase": "original-Task10",
+          "point": [
+            -1,
+            359
+          ],
+          "register": "5115",
+          "value": 131
+        },
+        {
+          "phase": "original-Task10",
+          "point": [
+            -1,
+            374
+          ],
+          "register": "5115",
+          "value": 215
+        },
+        {
+          "phase": "original-Task10",
+          "point": [
+            -1,
+            359
+          ],
+          "register": "5115",
+          "value": 197
+        },
+        {
+          "phase": "original-Task10",
+          "point": [
+            -1,
+            359
+          ],
+          "register": "5115",
+          "value": 131
+        },
+        {
+          "phase": "original-Task10",
+          "point": [
+            -1,
+            359
+          ],
+          "register": "5115",
+          "value": 193
+        },
+        {
+          "phase": "original-Task10",
+          "point": [
+            -1,
+            359
+          ],
+          "register": "5115",
+          "value": 252
+        },
+        {
+          "phase": "original-Task10",
+          "point": [
+            -1,
+            359
+          ],
+          "register": "5115",
+          "value": 190
+        },
+        {
+          "phase": "original-Task10",
+          "point": [
+            -1,
+            359
+          ],
+          "register": "5115",
+          "value": 206
+        },
+        {
+          "phase": "original-Task10",
+          "point": [
+            -1,
+            359
+          ],
+          "register": "5115",
+          "value": 131
+        },
+        {
+          "phase": "original-Task10",
+          "point": [
+            -1,
+            359
+          ],
+          "register": "5115",
+          "value": 252
+        },
+        {
+          "phase": "original-Task10",
+          "point": [
+            -1,
+            359
+          ],
+          "register": "5115",
+          "value": 207
+        },
+        {
+          "phase": "original-Task10",
+          "point": [
+            -1,
+            359
+          ],
+          "register": "5115",
+          "value": 200
+        },
+        {
+          "phase": "original-Task10",
+          "point": [
+            -1,
+            374
+          ],
+          "register": "5115",
+          "value": 207
+        },
+        {
+          "phase": "original-Task10",
+          "point": [
+            -1,
+            374
+          ],
+          "register": "5115",
+          "value": 252
+        },
+        {
+          "phase": "original-Task10",
+          "point": [
+            -1,
+            374
+          ],
+          "register": "5115",
+          "value": 131
+        },
+        {
+          "phase": "original-Task10",
+          "point": [
+            -1,
+            374
+          ],
+          "register": "5115",
+          "value": 206
+        },
+        {
+          "phase": "original-Task10",
+          "point": [
+            -1,
+            359
+          ],
+          "register": "5115",
+          "value": 131
+        },
+        {
+          "phase": "original-Task10",
+          "point": [
+            -1,
+            374
+          ],
+          "register": "5115",
+          "value": 206
+        },
+        {
+          "phase": "original-Task10",
+          "point": [
+            -1,
+            374
+          ],
+          "register": "5115",
+          "value": 190
+        },
+        {
+          "phase": "original-Task10",
+          "point": [
+            -1,
+            374
+          ],
+          "register": "5115",
+          "value": 131
+        },
+        {
+          "phase": "original-Task10",
+          "point": [
+            -1,
+            374
+          ],
+          "register": "5115",
+          "value": 197
+        },
+        {
+          "phase": "original-Task10",
+          "point": [
+            -1,
+            374
+          ],
+          "register": "5115",
+          "value": 215
+        },
+        {
+          "phase": "original-Task10",
+          "point": [
+            -1,
+            359
+          ],
+          "register": "5115",
+          "value": 191
+        },
+        {
+          "phase": "original-Task10",
+          "point": [
+            -1,
+            374
+          ],
+          "register": "5115",
+          "value": 215
+        },
+        {
+          "phase": "NMI-before-Task11",
+          "point": [
+            126,
+            40953
+          ],
+          "register": "5116",
+          "value": 221
+        },
+        {
+          "phase": "NMI-before-Task11",
+          "point": [
+            126,
+            32966
+          ],
+          "register": "5116",
+          "value": 244
+        },
+        {
+          "phase": "NMI-before-Task11",
+          "point": [
+            126,
+            32966
+          ],
+          "register": "5116",
+          "value": 245
+        },
+        {
+          "phase": "NMI-before-Task11",
+          "point": [
+            126,
+            32966
+          ],
+          "register": "5116",
+          "value": 198
+        },
+        {
+          "phase": "NMI-before-Task11",
+          "point": [
+            126,
+            32966
+          ],
+          "register": "5116",
+          "value": 244
+        },
+        {
+          "phase": "NMI-before-Task11",
+          "point": [
+            127,
+            61540
+          ],
+          "register": "5115",
+          "value": 224
+        },
+        {
+          "phase": "NMI-before-Task11",
+          "point": [
+            127,
+            65078
+          ],
+          "register": "5115",
+          "value": 191
+        },
+        {
+          "phase": "NMI-before-Task11",
+          "point": [
+            127,
+            61670
+          ],
+          "register": "5115",
+          "value": 133
+        },
+        {
+          "phase": "NMI-before-Task11",
+          "point": [
+            127,
+            61648
+          ],
+          "register": "5115",
+          "value": 215
+        },
+        {
+          "phase": "NMI-before-Task11",
+          "point": [
+            127,
+            58369
+          ],
+          "register": "5115",
+          "value": 215
+        },
+        {
+          "phase": "NMI-before-Task11",
+          "point": [
+            127,
+            58376
+          ],
+          "register": "5116",
+          "value": 140
+        },
+        {
+          "phase": "original-Task11",
+          "point": [
+            -1,
+            359
+          ],
+          "register": "5115",
+          "value": 191
+        },
+        {
+          "phase": "original-Task11",
+          "point": [
+            -1,
+            359
+          ],
+          "register": "5115",
+          "value": 154
+        },
+        {
+          "phase": "original-Task11",
+          "point": [
+            -1,
+            374
+          ],
+          "register": "5115",
+          "value": 215
+        },
+        {
+          "phase": "original-Task11",
+          "point": [
+            -1,
+            359
+          ],
+          "register": "5115",
+          "value": 214
+        },
+        {
+          "phase": "original-Task11",
+          "point": [
+            -1,
+            359
+          ],
+          "register": "5115",
+          "value": 206
+        },
+        {
+          "phase": "original-Task11",
+          "point": [
+            -1,
+            359
+          ],
+          "register": "5115",
+          "value": 221
+        },
+        {
+          "phase": "original-Task11",
+          "point": [
+            -1,
+            359
+          ],
+          "register": "5115",
+          "value": 207
+        },
+        {
+          "phase": "original-Task11",
+          "point": [
+            -1,
+            359
+          ],
+          "register": "5115",
+          "value": 187
+        },
+        {
+          "phase": "original-Task11",
+          "point": [
+            -1,
+            359
+          ],
+          "register": "5115",
+          "value": 206
+        },
+        {
+          "phase": "original-Task11",
+          "point": [
+            -1,
+            359
+          ],
+          "register": "5115",
+          "value": 221
+        },
+        {
+          "phase": "original-Task11",
+          "point": [
+            -1,
+            359
+          ],
+          "register": "5115",
+          "value": 197
+        },
+        {
+          "phase": "original-Task11",
+          "point": [
+            -1,
+            374
+          ],
+          "register": "5115",
+          "value": 187
+        },
+        {
+          "phase": "original-Task11",
+          "point": [
+            -1,
+            374
+          ],
+          "register": "5115",
+          "value": 215
+        },
+        {
+          "phase": "original-Task11",
+          "point": [
+            -1,
+            359
+          ],
+          "register": "5115",
+          "value": 131
+        },
+        {
+          "phase": "original-Task11",
+          "point": [
+            -1,
+            374
+          ],
+          "register": "5115",
+          "value": 215
+        },
+        {
+          "phase": "original-Task11",
+          "point": [
+            -1,
+            359
+          ],
+          "register": "5115",
+          "value": 197
+        },
+        {
+          "phase": "original-Task11",
+          "point": [
+            -1,
+            359
+          ],
+          "register": "5115",
+          "value": 131
+        },
+        {
+          "phase": "original-Task11",
+          "point": [
+            -1,
+            374
+          ],
+          "register": "5115",
+          "value": 197
+        },
+        {
+          "phase": "original-Task11",
+          "point": [
+            -1,
+            374
+          ],
+          "register": "5115",
+          "value": 215
+        },
+        {
+          "phase": "original-Task11",
+          "point": [
+            -1,
+            359
+          ],
+          "register": "5115",
+          "value": 191
+        },
+        {
+          "phase": "original-Task11",
+          "point": [
+            -1,
+            374
+          ],
+          "register": "5115",
+          "value": 215
+        },
+        {
+          "phase": "NMI-after-Task11",
+          "point": [
+            126,
+            40953
+          ],
+          "register": "5116",
+          "value": 221
+        },
+        {
+          "phase": "NMI-after-Task11",
+          "point": [
+            126,
+            32966
+          ],
+          "register": "5116",
+          "value": 244
+        },
+        {
+          "phase": "NMI-after-Task11",
+          "point": [
+            126,
+            32966
+          ],
+          "register": "5116",
+          "value": 245
+        },
+        {
+          "phase": "NMI-after-Task11",
+          "point": [
+            126,
+            32966
+          ],
+          "register": "5116",
+          "value": 198
+        },
+        {
+          "phase": "NMI-after-Task11",
+          "point": [
+            126,
+            32966
+          ],
+          "register": "5116",
+          "value": 244
+        },
+        {
+          "phase": "NMI-after-Task11",
+          "point": [
+            127,
+            61540
+          ],
+          "register": "5115",
+          "value": 224
+        },
+        {
+          "phase": "NMI-after-Task11",
+          "point": [
+            127,
+            65078
+          ],
+          "register": "5115",
+          "value": 191
+        },
+        {
+          "phase": "NMI-after-Task11",
+          "point": [
+            127,
+            61670
+          ],
+          "register": "5115",
+          "value": 133
+        },
+        {
+          "phase": "NMI-after-Task11",
+          "point": [
+            127,
+            61648
+          ],
+          "register": "5115",
+          "value": 215
+        },
+        {
+          "phase": "NMI-after-Task11",
+          "point": [
+            127,
+            58369
+          ],
+          "register": "5115",
+          "value": 215
+        },
+        {
+          "phase": "NMI-after-Task11",
+          "point": [
+            127,
+            58376
+          ],
+          "register": "5116",
+          "value": 140
+        },
+        {
+          "phase": "next-original-Main-prefix",
+          "point": [
+            -1,
+            359
+          ],
+          "register": "5115",
+          "value": 191
+        },
+        {
+          "phase": "next-original-Main-prefix",
+          "point": [
+            -1,
+            359
+          ],
+          "register": "5115",
+          "value": 154
+        },
+        {
+          "phase": "next-original-Main-prefix",
+          "point": [
+            -1,
+            374
+          ],
+          "register": "5115",
+          "value": 215
+        },
+        {
+          "phase": "next-original-Main-prefix",
+          "point": [
+            -1,
+            359
+          ],
+          "register": "5115",
+          "value": 214
+        },
+        {
+          "phase": "next-original-Main-prefix",
+          "point": [
+            -1,
+            359
+          ],
+          "register": "5115",
+          "value": 206
+        },
+        {
+          "phase": "next-original-Main-prefix",
+          "point": [
+            -1,
+            359
+          ],
+          "register": "5115",
+          "value": 221
+        },
+        {
+          "phase": "next-original-Main-prefix",
+          "point": [
+            -1,
+            359
+          ],
+          "register": "5115",
+          "value": 207
+        },
+        {
+          "phase": "next-original-Main-prefix",
+          "point": [
+            -1,
+            359
+          ],
+          "register": "5115",
+          "value": 187
+        },
+        {
+          "phase": "next-original-Main-prefix",
+          "point": [
+            -1,
+            359
+          ],
+          "register": "5115",
+          "value": 206
+        },
+        {
+          "phase": "next-original-Main-prefix",
+          "point": [
+            -1,
+            359
+          ],
+          "register": "5115",
+          "value": 221
+        },
+        {
+          "phase": "next-original-Main-prefix",
+          "point": [
+            -1,
+            359
+          ],
+          "register": "5115",
+          "value": 197
+        },
+        {
+          "phase": "next-original-Main-prefix",
+          "point": [
+            -1,
+            374
+          ],
+          "register": "5115",
+          "value": 187
+        },
+        {
+          "phase": "next-original-Main-prefix",
+          "point": [
+            -1,
+            374
+          ],
+          "register": "5115",
+          "value": 215
+        }
+      ],
+      "origin_stack_reads": [
+        {
+          "phase": "NMI-after-Task11",
+          "address": "01F8",
+          "mnemonic": "PLA"
+        },
+        {
+          "phase": "next-original-Main-prefix",
+          "address": "01F2",
+          "mnemonic": "PLA"
+        },
+        {
+          "phase": "next-original-Main-prefix",
+          "address": "01F2",
+          "mnemonic": "PLA"
+        },
+        {
+          "phase": "next-original-Main-prefix",
+          "address": "01F4",
+          "mnemonic": "PLA"
+        },
+        {
+          "phase": "next-original-Main-prefix",
+          "address": "01F0",
+          "mnemonic": "PLA"
+        }
+      ],
+      "banks4_to7_accesses": 0,
+      "banks4_to7_maps": 0,
+      "violations": [],
+      "contract": "Initialized MMC5mode3 and6000bank0, as set by actual MapperInit. The established4-bank source bus is retained. No mapping or CPU read/write of physicalWRAM4..7 occurs in these evaluated original intervals; their bytes are not snapshotted or compared.",
+      "prior_candidate_interval": "No BPL schedule was rerun. Its only added publicleaf was separately proved49152 times to map ROMA8 then ROMA3, with only nativeRAM/stack writes;32B plan contains no high-WRAM mapping. This is an exclusion proof, not an8-bank state comparison."
+    },
+    "narrow_contract": "Original initializedMode1/Task11 Mario path, ordinary non-catchup Idle continuation and the observed nativeNMI/carrier-helper branches only. IncomingTask11Y may differ without semantic effect through the next8301 LDY7. This does not authorize global Y masking for otheractors, mode0, other menu/IRQ states, lag-NMI cuts or corrupted/direct entries.",
+    "scope": "Original initializedMario livesTask10/11 CPU, same real stack through Idle, nativeNMI and nextMain prefix. No BPL schedule, otheractor, forced register restoration or native/emulator run."
+  },
+  "bindings": {
+    "spans": [
+      {
+        "physical_PRG": 126,
+        "PC": "8A09",
+        "bytes": 21,
+        "SHA256": "12bbfa5755d34832fccb86867228ccd7e7ca35b71b8c75b25d2b66a189deb3c6",
+        "hex": "0aa8688507688508c8b1078509c8b107850a6c0900",
+        "role": "JumpEngine complete native dispatcher"
+      },
+      {
+        "physical_PRG": 3,
+        "PC": "B21E",
+        "bytes": 36,
+        "SHA256": "90e7d1f45b3f6c8f1c9ead4db8b07dee9b76b28b9e07ff744e8a72952e82ee8d",
+        "hex": "ad3f0720098a42b2c7b2c1b2ecb259b425b3f0b325b36eb469b29eb42cb63bb64eb645b6",
+        "role": "ScreenRoutines and15 exact native task pointers"
+      },
+      {
+        "physical_PRG": 3,
+        "PC": "B645",
+        "bytes": 9,
+        "SHA256": "1be4798c61ef69788cb090ac58dd3babe262757b889bb344ec928b103d4224b8",
+        "hex": "a9fa2026b84c918760",
+        "role": "WriteTopScore fixedAFA call and sharedtail"
+      },
+      {
+        "physical_PRG": 3,
+        "PC": "B826",
+        "bytes": 3,
+        "SHA256": "72b53afc4c0759e2905920ca79818e7af9c2a6eb2866704b556e9ea8f0eff773",
+        "hex": "4c97be",
+        "role": "UpdateNumber relay"
+      },
+      {
+        "physical_PRG": 3,
+        "PC": "BE97",
+        "bytes": 18,
+        "SHA256": "4d15308396733634bf369c00b59973ff086c9a3061299b3e2c2aee3d255ac440",
+        "hex": "48c902f004c913d00320d0be68203fbfacae",
+        "role": "Title UpdateNumberAFA prefix"
+      },
+      {
+        "physical_PRG": 3,
+        "PC": "BF3F",
+        "bytes": 24,
+        "SHA256": "75586b5e7652c51c40965ddfad82de4a19dc747e3f09580fa1928e950ed8cd85",
+        "hex": "8503204abfa5034a4a4a4a186901290fc906b044480aa820",
+        "role": "Digit path overwrites incomingY viaTAY before indexeduse"
+      },
+      {
+        "physical_PRG": 126,
+        "PC": "82B2",
+        "bytes": 39,
+        "SHA256": "ef77ae3cf899bf49438323adc8200b052d062de279fa15982e49b19328fafbc2",
+        "hex": "ad3901f0fbad3a014820d98268cd3a01f0ee20c4edb0e9ad3a014820d98268a9008d3b014cb282",
+        "role": "IdleLoop complete actual normal/catchup entries"
+      },
+      {
+        "physical_PRG": 126,
+        "PC": "8000",
+        "bytes": 68,
+        "SHA256": "8af1e8156ac2ae750a69466fd0437f18d089645a0df552b01f02345b8a3e55b9",
+        "hex": "488a482c0452ad380129010a0a8d0620a9008d2851a9208d052029f80a0aae37018d3701a9002403eaeaea8a4a4a4a0d37018e05208d06208e3701eaeaeaeaea68aa6840",
+        "role": "IRQ handler"
+      },
+      {
+        "physical_PRG": 127,
+        "PC": "E33C",
+        "bytes": 15,
+        "SHA256": "4e2c6b317ad94b82c7552857d72c4388748f3fd79992d610e3be7ab7e38403fa",
+        "hex": "488a489848ada17d48ad39011031ee",
+        "role": "NMI native A/X/Y stack save"
+      },
+      {
+        "physical_PRG": 127,
+        "PC": "E37B",
+        "bytes": 26,
+        "SHA256": "974ec7762fa5b442167e91c0cde419d36366a23b0b5b95ff262b22db5e159236",
+        "hex": "ce3901ad790729fe8d0020ad7a0729e6ac7507d005ad7a07091e",
+        "role": "NMI overwrite of workingY after saving incomingY"
+      },
+      {
+        "physical_PRG": 127,
+        "PC": "E066",
+        "bytes": 28,
+        "SHA256": "adc1f676041433cc2ff70b3082f96d1616fa0e26ec64784413b221aac20f7169",
+        "hex": "a9038d00518d0151a9028d0251a9018d0351a9448d0551a9008d1351",
+        "role": "Actual MapperInit sets mode3 and6000WRAM bank0"
+      },
+      {
+        "physical_PRG": 3,
+        "PC": "BF97",
+        "bytes": 1,
+        "SHA256": "8d33f520a3c4cef80d2453aef81b612bfe1cb44c8b2025630ad38662763f13d3",
+        "hex": "60",
+        "role": "Rejected digit path returns without using incomingY"
+      }
+    ],
+    "sources": {
+      "src/game.s": "ce537bee52525815762b89d5e2a432aa10140bbadac28560344f18cf4c367dd6",
+      "src/reset.s": "e108562a322dfe93c95caec209dd44329bee5ecedc6bd08083f80497f05172f5",
+      "src/mmc5.s": "83a46b7e0900f0bca284fbbb3a4436f583b004bb762f79f3a2358d72131cd8cb",
+      "src/screen_render.s": "70a9d0da08fda03760437132a922ca4196ddc41a8c1b5fc7ecefe547ca18041d",
+      "src/hud_tail.s": "ac6acf8d558bc40044b4d45e349866aec11a156492ad52636d24e7975f5d475f",
+      "tools/audit/check_card_music_bpl_routes_1225.py": "4133a65e605f1ace1f5d1f9970606a7a148e74a32ab5d3aff5b01a7dc7cdbe28",
+      "tools/audit/study_card_music_bpl_1225.py": "59372751ffa4f1d546c97ba2789ffb0af0d183ecf80460c335c6c59d95d3b2b0"
+    },
+    "complete_IRQ_no_Y_input": [
+      {
+        "PC": "8000",
+        "instruction": "PHA"
+      },
+      {
+        "PC": "8001",
+        "instruction": "TXA"
+      },
+      {
+        "PC": "8002",
+        "instruction": "PHA"
+      },
+      {
+        "PC": "8003",
+        "instruction": "BIT $5204"
+      },
+      {
+        "PC": "8006",
+        "instruction": "LDA $0138"
+      },
+      {
+        "PC": "8009",
+        "instruction": "AND #$01"
+      },
+      {
+        "PC": "800B",
+        "instruction": "ASL A"
+      },
+      {
+        "PC": "800C",
+        "instruction": "ASL A"
+      },
+      {
+        "PC": "800D",
+        "instruction": "STA $2006"
+      },
+      {
+        "PC": "8010",
+        "instruction": "LDA #$00"
+      },
+      {
+        "PC": "8012",
+        "instruction": "STA $5128"
+      },
+      {
+        "PC": "8015",
+        "instruction": "LDA #$20"
+      },
+      {
+        "PC": "8017",
+        "instruction": "STA $2005"
+      },
+      {
+        "PC": "801A",
+        "instruction": "AND #$f8"
+      },
+      {
+        "PC": "801C",
+        "instruction": "ASL A"
+      },
+      {
+        "PC": "801D",
+        "instruction": "ASL A"
+      },
+      {
+        "PC": "801E",
+        "instruction": "LDX $0137"
+      },
+      {
+        "PC": "8021",
+        "instruction": "STA $0137"
+      },
+      {
+        "PC": "8024",
+        "instruction": "LDA #$00"
+      },
+      {
+        "PC": "8026",
+        "instruction": "BIT $03"
+      },
+      {
+        "PC": "8028",
+        "instruction": "NOP"
+      },
+      {
+        "PC": "8029",
+        "instruction": "NOP"
+      },
+      {
+        "PC": "802A",
+        "instruction": "NOP"
+      },
+      {
+        "PC": "802B",
+        "instruction": "TXA"
+      },
+      {
+        "PC": "802C",
+        "instruction": "LSR A"
+      },
+      {
+        "PC": "802D",
+        "instruction": "LSR A"
+      },
+      {
+        "PC": "802E",
+        "instruction": "LSR A"
+      },
+      {
+        "PC": "802F",
+        "instruction": "ORA $0137"
+      },
+      {
+        "PC": "8032",
+        "instruction": "STX $2005"
+      },
+      {
+        "PC": "8035",
+        "instruction": "STA $2006"
+      },
+      {
+        "PC": "8038",
+        "instruction": "STX $0137"
+      },
+      {
+        "PC": "803B",
+        "instruction": "NOP"
+      },
+      {
+        "PC": "803C",
+        "instruction": "NOP"
+      },
+      {
+        "PC": "803D",
+        "instruction": "NOP"
+      },
+      {
+        "PC": "803E",
+        "instruction": "NOP"
+      },
+      {
+        "PC": "803F",
+        "instruction": "NOP"
+      },
+      {
+        "PC": "8040",
+        "instruction": "PLA"
+      },
+      {
+        "PC": "8041",
+        "instruction": "TAX"
+      },
+      {
+        "PC": "8042",
+        "instruction": "PLA"
+      },
+      {
+        "PC": "8043",
+        "instruction": "RTI"
+      }
+    ],
+    "caller_domains": "Exact native JumpEngine producesY=2*task+2 for the15-entry ScreenRoutines table: Task11\u2192B62C/Y24, Task12\u2192B63B/Y26, Task14\u2192B645/Y30. Direct or corrupted entries without this native table ancestry are outside the proved contract.",
+    "WriteTopScore_scope": "Native Task14 beginsB645 withLDAFA; current UpdateNumber relay B826\u2192BE97 calls BF3F/BF4A. Low nibbleFA+1&15=11 is rejected before anyYindex; high nibble15+1&15=0 reachesBF55 TAY beforeYindex. This binds incomingY retirement only. The full title/sharedtail ABI and changed BPL schedule remain unqualified."
+  },
+  "passed": true
+}

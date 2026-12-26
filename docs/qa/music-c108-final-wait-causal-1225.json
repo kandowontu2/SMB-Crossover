@@ -1,0 +1,1918 @@
+{
+  "candidate_SHA256": "bc1c87a07acca526c37ffd1527a5681fa936700c3a7c4584ceb5d07d192546f9",
+  "module_SHA256": "d3b530b1116537021070c004dd3fca3add2942f2bf5bfcd7e0f4ccc8cfa2bd42",
+  "fallback_path": "C:\\Users\\kando\\Documents\\ChatGPT\\SMB Crossover\\docs\\qa\\music-c108-nonadmitted-1225.json",
+  "fallback_key": null,
+  "fallback_SHA256": "55f6bfe3876dc308aaa0b73bd245b808cb274c660436598560c233c89b354324",
+  "reader_closure_path": "C:\\Users\\kando\\Documents\\ChatGPT\\SMB Crossover\\docs\\qa\\music-c108-readers-1225.json",
+  "reader_closure_key": null,
+  "reader_closure_SHA256": "abfbcb566ca533e34066bb9bcf0fed301d86363adb4532e7a0bedea97753c888",
+  "proof_serializer": "UTF8 json.dumps(subtree,separators=(comma,colon)), retained insertion order",
+  "source_only": true,
+  "passed": false,
+  "source_qualified": false,
+  "Mesen": false,
+  "ROM_files": 0,
+  "installed": false,
+  "source_SHA256": "1a29e440d6f370974c17f1e4c2ef4e2d7041807cd41cd6c323f98ce4f86ea748",
+  "frozen_observer_SHA256": "1c14003507fcf0163f3b3e09d2cedd63c08810f098eebb40632520f7d8ff7c16",
+  "bc_code_size_design": {
+    "assembled_only": true,
+    "executed": false,
+    "new_ROM_image": false,
+    "helper_extra_bytes": 82,
+    "helper_parent_bytes": 124,
+    "helper_total_bytes": 206,
+    "helper_capacity": 206,
+    "helper_unused_bytes": 0,
+    "helper_hex": "a93d8d6c01a9a08d6d01a9be205a01ad8edbc934d033adf0dfe9634ad02ba207b50048ca10faee75072c0220a9008d3901ad79078d0020ad390110fba200689500e8e008d0f84c5faf2c02202c022010fb60",
+    "source": "\n.segment \"HELPER\"\nMusicPublishWait:\n lda #$3d\n sta $016c\n lda #$a0\n sta $016d\n lda #$be\n jsr $015a\n lda ReadSite0+1\n cmp #<Pulse\n bne FinalBlockingWait\n lda $dff0\n sbc #99\n lsr a\n bne FinalBlockingWait\n ldx #7\nFinalSaveZ:\n lda $00,x\n pha\n dex\n bpl FinalSaveZ\n inc $0775\n bit $2002\n lda #0\n sta $0139\n lda $0779\n sta $2000\nFinalNativeWait:\n lda $0139\n bpl FinalNativeWait\n ldx #0\nFinalPopZ:\n pla\n sta $00,x\n inx\n cpx #8\n bne FinalPopZ\n jmp MusicExit\nFinalBlockingWait:\n bit $2002\nFinalBlockingPoll:\n bit $2002\n bpl FinalBlockingPoll\n rts\n",
+    "symbols": {
+      "MusicPublishWait": 44974,
+      "FinalNativeWait": 45029,
+      "FinalBlockingWait": 45047
+    },
+    "A14_wiring_design": "Retarget the existing15-byte final publisher FarCall descriptor fromBE:A03D toEC:MusicPublishWait without length change; remove/pad exactly the existing8-byte BIT/BIT/BPL wait. Original publisher runs first via nested genuine FarCall. No caller ZP is borrowed for operands.",
+    "admission": "ReadSite0low must equalPulse. CMP equality provesC1 for SBC99; DFF0-99 shiftedright is zero only for committed tags99/100 (scores10/11). This rejects stalePulse afterSunny/legacy loads and current nonadmittedFetch. No new flag/RAM allocation.",
+    "ZP_contract": "After native publisher, push all8 restored caller ZP bytes on the genuine current stack; restoreall8 before JMPMusicExit. No borrowed ZP pointer. Register/flags outerLoad frame remains pending.",
+    "normal_service": "Temporary INC0775 keeps rendering off; clearPPUSTATUS once before enablingNMI, publish139=0 andMirrorCtrl hardwareon, then poll139 until genuine nativeNMI returns139FF. No controller polling or input/clock repair. SharedMusicExit then disableshardware and retires temporary775/mirror state.",
+    "blockers": [
+      "Code-size design only; A14 descriptor/wait edits are not assembled or executed here.",
+      "Scalarbc helper exit publishesAshadow8E while still executingROMA108: do not execute this wrapper onbc without separately fixing the known late-latched map hazard. Fast parent keepsEC coherent throughRTS.",
+      "At final wait the committed score is nowvalid; genuineNMI may consume/play completeRAM5/6 unlike muted partial-load NMIs. Bind full audio path, all8ZP restoration, native clock/input progression, allSMC/maps/CHR/PPU and DMC/IRQ bounds anew.",
+      "Prove exact wrapper A14 FarCall ingress/nestedFarCall016A=0 argument and SMC restoration, valid cache-tag admission acrosscold/warm/foreign/retry, stack floor, status/control edge ordering and full postwaitMain continuation.",
+      "No hardware phase, playback, sourcequalification, production or installation claim."
+    ]
+  },
+  "fast_code_size_design": {
+    "assembled_only": true,
+    "executed": false,
+    "new_ROM_image": false,
+    "helper_extra_bytes": 82,
+    "helper_parent_bytes": 119,
+    "helper_total_bytes": 201,
+    "helper_capacity": 206,
+    "helper_unused_bytes": 5,
+    "helper_hex": "a93d8d6c01a9a08d6d01a9be205a01ad8fdbc934d033adf0dfe9634ad02ba207b50048ca10faee75072c0220a9008d3901ad79078d0020ad390110fba200689500e8e008d0f84c5faf2c02202c022010fb60",
+    "source": "\n.segment \"HELPER\"\nMusicPublishWait:\n lda #$3d\n sta $016c\n lda #$a0\n sta $016d\n lda #$be\n jsr $015a\n lda ReadSite0+1\n cmp #<Pulse\n bne FinalBlockingWait\n lda $dff0\n sbc #99\n lsr a\n bne FinalBlockingWait\n ldx #7\nFinalSaveZ:\n lda $00,x\n pha\n dex\n bpl FinalSaveZ\n inc $0775\n bit $2002\n lda #0\n sta $0139\n lda $0779\n sta $2000\nFinalNativeWait:\n lda $0139\n bpl FinalNativeWait\n ldx #0\nFinalPopZ:\n pla\n sta $00,x\n inx\n cpx #8\n bne FinalPopZ\n jmp MusicExit\nFinalBlockingWait:\n bit $2002\nFinalBlockingPoll:\n bit $2002\n bpl FinalBlockingPoll\n rts\n",
+    "symbols": {
+      "MusicPublishWait": 44969,
+      "FinalNativeWait": 45024,
+      "FinalBlockingWait": 45042
+    },
+    "A14_wiring_design": "Retarget the existing15-byte final publisher FarCall descriptor fromBE:A03D toEC:MusicPublishWait without length change; remove/pad exactly the existing8-byte BIT/BIT/BPL wait. Original publisher runs first via nested genuine FarCall. No caller ZP is borrowed for operands.",
+    "admission": "ReadSite0low must equalPulse. CMP equality provesC1 for SBC99; DFF0-99 shiftedright is zero only for committed tags99/100 (scores10/11). This rejects stalePulse afterSunny/legacy loads and current nonadmittedFetch. No new flag/RAM allocation.",
+    "ZP_contract": "After native publisher, push all8 restored caller ZP bytes on the genuine current stack; restoreall8 before JMPMusicExit. No borrowed ZP pointer. Register/flags outerLoad frame remains pending.",
+    "normal_service": "Temporary INC0775 keeps rendering off; clearPPUSTATUS once before enablingNMI, publish139=0 andMirrorCtrl hardwareon, then poll139 until genuine nativeNMI returns139FF. No controller polling or input/clock repair. SharedMusicExit then disableshardware and retires temporary775/mirror state.",
+    "blockers": [
+      "Code-size design only; A14 descriptor/wait edits are not assembled or executed here.",
+      "Scalarbc helper exit publishesAshadow8E while still executingROMA108: do not execute this wrapper onbc without separately fixing the known late-latched map hazard. Fast parent keepsEC coherent throughRTS.",
+      "At final wait the committed score is nowvalid; genuineNMI may consume/play completeRAM5/6 unlike muted partial-load NMIs. Bind full audio path, all8ZP restoration, native clock/input progression, allSMC/maps/CHR/PPU and DMC/IRQ bounds anew.",
+      "Prove exact wrapper A14 FarCall ingress/nestedFarCall016A=0 argument and SMC restoration, valid cache-tag admission acrosscold/warm/foreign/retry, stack floor, status/control edge ordering and full postwaitMain continuation.",
+      "No hardware phase, playback, sourcequalification, production or installation claim."
+    ]
+  },
+  "normal_NMIs": 18,
+  "last_normal_NMI": {
+    "edges": [
+      {
+        "kind": "periodic",
+        "dots": 3367779,
+        "hardware_enabled_at_edge": true,
+        "enabled_span_at_edge": true,
+        "I_at_instruction_start": true,
+        "busy_at_instruction_start": 0
+      }
+    ],
+    "before": {
+      "regs": [
+        55,
+        255,
+        3,
+        52,
+        206,
+        56203
+      ],
+      "live_stack": "5ada0b2aa4af040000c14000abe1080f0b31cea30f006d01c229a86d01890cbcf1bb6d01c5ac946d01d75283bd82003be3",
+      "live_ZP04_07": "37bd20bd",
+      "SMC33": "8d6201ad450148a98e8d45018d1551a900204ba38d7901688d45018d1551a90060",
+      "counters": "00010000a603",
+      "Index": 19,
+      "Lower": "5b82848688c0c1c2c3cbd1d7a5a6a7a8ab4347a9a0ba47a9",
+      "Meta": "1c111111110a1a1a1612121635010101000c2c297a757649",
+      "RefillCall": "8eda",
+      "ReadSite0": "34da",
+      "EXT466": "bd02dc0091764d05af9eba64c5c05cd35ec3000935f3b3026da1e7412397cc5b",
+      "AUX25": "2756a4dcdd2ac380d6e63b9787225f82f54b71e058e307968c6bf8586901e807",
+      "SPLIT19": "98bb2f062d0550ddf3b92616a7dfba8fdf99610ac19ce88fe1163e8a48f347a7",
+      "cache_header": "00590b03",
+      "partial_RAM5": "09a09233d44ae85717b2a791b31ec6c3777eba32846521ea632cf3802694c2c8",
+      "partial_RAM6": "6532bfdecf9dab585693baad724b072e299d382a39160be11d8d13b094386b9b",
+      "maps": [
+        254,
+        6,
+        4,
+        255
+      ],
+      "low_bank": 0,
+      "CurrentBank": 6,
+      "CurrentBankC": 4,
+      "PPU_cursor": [
+        7937,
+        0,
+        150,
+        168
+      ],
+      "PPU_t_v_x_w": [
+        4416,
+        7937,
+        0,
+        0
+      ],
+      "physical_PPUMASK": 6,
+      "CHR": [
+        220,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        246,
+        4,
+        5,
+        6,
+        246
+      ],
+      "upper": 0,
+      "lastset": 1,
+      "FrameCounter": 37,
+      "ScreenTimer": 0,
+      "native_joypad": {
+        "SavedJoypad1Bits": 16,
+        "SavedJoypad2Bits": 0,
+        "CrossoverMenuButtons": 16,
+        "A_B_Buttons": 0,
+        "PreviousA_B_Buttons": 0,
+        "Up_Down_Buttons": 0,
+        "Left_Right_Buttons": 0,
+        "JoypadOverride": 0
+      },
+      "physical_controller_pad": 16,
+      "NmiDisable": 0,
+      "DisableScreenFlag": 1,
+      "Mirror_PPUMASK": 6
+    },
+    "after": {
+      "regs": [
+        55,
+        255,
+        3,
+        52,
+        206,
+        56203
+      ],
+      "live_stack": "5ada0b2aa4af040000c14000abe1080f0b31cea30f006d01c229a86d01890cbcf1bb6d01c5ac946d01d75283bd82003be3",
+      "live_ZP04_07": "37bd20bd",
+      "SMC33": "8d6201ad450148a98e8d45018d1551a900204ba38d7901688d45018d1551a90060",
+      "counters": "00010000a603",
+      "Index": 19,
+      "Lower": "5b82848688c0c1c2c3cbd1d7a5a6a7a8ab4347a9a0ba47a9",
+      "Meta": "1c111111110a1a1a1612121635010101000c2c297a757649",
+      "RefillCall": "8eda",
+      "ReadSite0": "34da",
+      "EXT466": "bd02dc0091764d05af9eba64c5c05cd35ec3000935f3b3026da1e7412397cc5b",
+      "AUX25": "2756a4dcdd2ac380d6e63b9787225f82f54b71e058e307968c6bf8586901e807",
+      "SPLIT19": "98bb2f062d0550ddf3b92616a7dfba8fdf99610ac19ce88fe1163e8a48f347a7",
+      "cache_header": "00590b03",
+      "partial_RAM5": "09a09233d44ae85717b2a791b31ec6c3777eba32846521ea632cf3802694c2c8",
+      "partial_RAM6": "6532bfdecf9dab585693baad724b072e299d382a39160be11d8d13b094386b9b",
+      "maps": [
+        254,
+        6,
+        4,
+        255
+      ],
+      "low_bank": 0,
+      "CurrentBank": 6,
+      "CurrentBankC": 4,
+      "PPU_cursor": [
+        7937,
+        0,
+        150,
+        168
+      ],
+      "PPU_t_v_x_w": [
+        0,
+        7937,
+        0,
+        0
+      ],
+      "physical_PPUMASK": 6,
+      "CHR": [
+        220,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        246,
+        4,
+        5,
+        6,
+        246
+      ],
+      "upper": 0,
+      "lastset": 1,
+      "FrameCounter": 37,
+      "ScreenTimer": 0,
+      "native_joypad": {
+        "SavedJoypad1Bits": 16,
+        "SavedJoypad2Bits": 0,
+        "CrossoverMenuButtons": 16,
+        "A_B_Buttons": 0,
+        "PreviousA_B_Buttons": 0,
+        "Up_Down_Buttons": 0,
+        "Left_Right_Buttons": 0,
+        "JoypadOverride": 0
+      },
+      "physical_controller_pad": 16,
+      "NmiDisable": 255,
+      "DisableScreenFlag": 1,
+      "Mirror_PPUMASK": 6
+    },
+    "minimum_SP": 193,
+    "IO": [
+      [
+        [
+          255,
+          58243
+        ],
+        8192,
+        168,
+        true,
+        3367920
+      ],
+      [
+        [
+          255,
+          58266
+        ],
+        8193,
+        6,
+        true,
+        3367989
+      ],
+      [
+        [
+          255,
+          58271
+        ],
+        8195,
+        0,
+        true,
+        3368007
+      ],
+      [
+        [
+          254,
+          40952
+        ],
+        20758,
+        221,
+        true,
+        3368112
+      ],
+      [
+        [
+          254,
+          32965
+        ],
+        20758,
+        244,
+        true,
+        3368226
+      ],
+      [
+        [
+          254,
+          32907
+        ],
+        8197,
+        0,
+        true,
+        3368340
+      ],
+      [
+        [
+          254,
+          32910
+        ],
+        8197,
+        0,
+        true,
+        3368352
+      ],
+      [
+        [
+          254,
+          32965
+        ],
+        20758,
+        245,
+        true,
+        3368427
+      ],
+      [
+        [
+          254,
+          32965
+        ],
+        20758,
+        198,
+        true,
+        3368520
+      ],
+      [
+        [
+          254,
+          32965
+        ],
+        20758,
+        244,
+        true,
+        3368679
+      ],
+      [
+        [
+          255,
+          58313
+        ],
+        8192,
+        168,
+        true,
+        3368817
+      ],
+      [
+        [
+          255,
+          57346
+        ],
+        16404,
+        2,
+        true,
+        3368916
+      ],
+      [
+        [
+          255,
+          57352
+        ],
+        8193,
+        6,
+        true,
+        3370482
+      ],
+      [
+        [
+          255,
+          57359
+        ],
+        16406,
+        1,
+        true,
+        3370509
+      ],
+      [
+        [
+          255,
+          57363
+        ],
+        16406,
+        0,
+        true,
+        3370527
+      ],
+      [
+        [
+          255,
+          61539
+        ],
+        20757,
+        224,
+        true,
+        3371433
+      ],
+      [
+        [
+          255,
+          65077
+        ],
+        20757,
+        191,
+        true,
+        3371550
+      ],
+      [
+        [
+          191,
+          46390
+        ],
+        24575,
+        1,
+        true,
+        3371700
+      ],
+      [
+        [
+          255,
+          61660
+        ],
+        20501,
+        0,
+        true,
+        3371862
+      ],
+      [
+        [
+          255,
+          61669
+        ],
+        20757,
+        133,
+        true,
+        3371901
+      ],
+      [
+        [
+          133,
+          47009
+        ],
+        20996,
+        0,
+        true,
+        3371964
+      ],
+      [
+        [
+          133,
+          47024
+        ],
+        16405,
+        0,
+        true,
+        3372018
+      ],
+      [
+        [
+          255,
+          61647
+        ],
+        20757,
+        6,
+        true,
+        3372069
+      ],
+      [
+        [
+          255,
+          58368
+        ],
+        20757,
+        6,
+        true,
+        3372111
+      ],
+      [
+        [
+          255,
+          58375
+        ],
+        20758,
+        4,
+        true,
+        3372147
+      ]
+    ],
+    "steps": 281,
+    "native_clock_differences": {},
+    "actual_clock_writer_instructions": [],
+    "native_joypad_before": {
+      "SavedJoypad1Bits": 16,
+      "SavedJoypad2Bits": 0,
+      "CrossoverMenuButtons": 16,
+      "A_B_Buttons": 0,
+      "PreviousA_B_Buttons": 0,
+      "Up_Down_Buttons": 0,
+      "Left_Right_Buttons": 0,
+      "JoypadOverride": 0
+    },
+    "native_joypad_after": {
+      "SavedJoypad1Bits": 16,
+      "SavedJoypad2Bits": 0,
+      "CrossoverMenuButtons": 16,
+      "A_B_Buttons": 0,
+      "PreviousA_B_Buttons": 0,
+      "Up_Down_Buttons": 0,
+      "Left_Right_Buttons": 0,
+      "JoypadOverride": 0
+    },
+    "actual_joypad_writer_instructions": [
+      {
+        "point": [
+          255,
+          57357
+        ],
+        "address": 220,
+        "value": 1,
+        "in_NMI": true,
+        "opcode": "86dc8e",
+        "name": "SavedJoypad1Bits"
+      },
+      {
+        "point": [
+          255,
+          57373
+        ],
+        "address": 221,
+        "value": 0,
+        "in_NMI": true,
+        "opcode": "36ddad",
+        "name": "SavedJoypad2Bits"
+      },
+      {
+        "point": [
+          255,
+          57382
+        ],
+        "address": 220,
+        "value": 2,
+        "in_NMI": true,
+        "opcode": "26dc90",
+        "name": "SavedJoypad1Bits"
+      },
+      {
+        "point": [
+          255,
+          57373
+        ],
+        "address": 221,
+        "value": 0,
+        "in_NMI": true,
+        "opcode": "36ddad",
+        "name": "SavedJoypad2Bits"
+      },
+      {
+        "point": [
+          255,
+          57382
+        ],
+        "address": 220,
+        "value": 4,
+        "in_NMI": true,
+        "opcode": "26dc90",
+        "name": "SavedJoypad1Bits"
+      },
+      {
+        "point": [
+          255,
+          57373
+        ],
+        "address": 221,
+        "value": 0,
+        "in_NMI": true,
+        "opcode": "36ddad",
+        "name": "SavedJoypad2Bits"
+      },
+      {
+        "point": [
+          255,
+          57382
+        ],
+        "address": 220,
+        "value": 8,
+        "in_NMI": true,
+        "opcode": "26dc90",
+        "name": "SavedJoypad1Bits"
+      },
+      {
+        "point": [
+          255,
+          57373
+        ],
+        "address": 221,
+        "value": 0,
+        "in_NMI": true,
+        "opcode": "36ddad",
+        "name": "SavedJoypad2Bits"
+      },
+      {
+        "point": [
+          255,
+          57382
+        ],
+        "address": 220,
+        "value": 17,
+        "in_NMI": true,
+        "opcode": "26dc90",
+        "name": "SavedJoypad1Bits"
+      },
+      {
+        "point": [
+          255,
+          57373
+        ],
+        "address": 221,
+        "value": 0,
+        "in_NMI": true,
+        "opcode": "36ddad",
+        "name": "SavedJoypad2Bits"
+      },
+      {
+        "point": [
+          255,
+          57382
+        ],
+        "address": 220,
+        "value": 34,
+        "in_NMI": true,
+        "opcode": "26dc90",
+        "name": "SavedJoypad1Bits"
+      },
+      {
+        "point": [
+          255,
+          57373
+        ],
+        "address": 221,
+        "value": 0,
+        "in_NMI": true,
+        "opcode": "36ddad",
+        "name": "SavedJoypad2Bits"
+      },
+      {
+        "point": [
+          255,
+          57382
+        ],
+        "address": 220,
+        "value": 68,
+        "in_NMI": true,
+        "opcode": "26dc90",
+        "name": "SavedJoypad1Bits"
+      },
+      {
+        "point": [
+          255,
+          57373
+        ],
+        "address": 221,
+        "value": 0,
+        "in_NMI": true,
+        "opcode": "36ddad",
+        "name": "SavedJoypad2Bits"
+      },
+      {
+        "point": [
+          255,
+          57382
+        ],
+        "address": 220,
+        "value": 136,
+        "in_NMI": true,
+        "opcode": "26dc90",
+        "name": "SavedJoypad1Bits"
+      },
+      {
+        "point": [
+          255,
+          57373
+        ],
+        "address": 221,
+        "value": 0,
+        "in_NMI": true,
+        "opcode": "36ddad",
+        "name": "SavedJoypad2Bits"
+      },
+      {
+        "point": [
+          255,
+          57382
+        ],
+        "address": 220,
+        "value": 16,
+        "in_NMI": true,
+        "opcode": "26dc90",
+        "name": "SavedJoypad1Bits"
+      }
+    ],
+    "physical_port_reads": [
+      {
+        "point": [
+          255,
+          57366
+        ],
+        "port": 16407,
+        "value": 0,
+        "clock": 3370539,
+        "in_NMI": true
+      },
+      {
+        "point": [
+          255,
+          57375
+        ],
+        "port": 16406,
+        "value": 0,
+        "clock": 3370581,
+        "in_NMI": true
+      },
+      {
+        "point": [
+          255,
+          57366
+        ],
+        "port": 16407,
+        "value": 0,
+        "clock": 3370629,
+        "in_NMI": true
+      },
+      {
+        "point": [
+          255,
+          57375
+        ],
+        "port": 16406,
+        "value": 0,
+        "clock": 3370671,
+        "in_NMI": true
+      },
+      {
+        "point": [
+          255,
+          57366
+        ],
+        "port": 16407,
+        "value": 0,
+        "clock": 3370719,
+        "in_NMI": true
+      },
+      {
+        "point": [
+          255,
+          57375
+        ],
+        "port": 16406,
+        "value": 0,
+        "clock": 3370761,
+        "in_NMI": true
+      },
+      {
+        "point": [
+          255,
+          57366
+        ],
+        "port": 16407,
+        "value": 0,
+        "clock": 3370809,
+        "in_NMI": true
+      },
+      {
+        "point": [
+          255,
+          57375
+        ],
+        "port": 16406,
+        "value": 1,
+        "clock": 3370851,
+        "in_NMI": true
+      },
+      {
+        "point": [
+          255,
+          57366
+        ],
+        "port": 16407,
+        "value": 0,
+        "clock": 3370899,
+        "in_NMI": true
+      },
+      {
+        "point": [
+          255,
+          57375
+        ],
+        "port": 16406,
+        "value": 0,
+        "clock": 3370941,
+        "in_NMI": true
+      },
+      {
+        "point": [
+          255,
+          57366
+        ],
+        "port": 16407,
+        "value": 0,
+        "clock": 3370989,
+        "in_NMI": true
+      },
+      {
+        "point": [
+          255,
+          57375
+        ],
+        "port": 16406,
+        "value": 0,
+        "clock": 3371031,
+        "in_NMI": true
+      },
+      {
+        "point": [
+          255,
+          57366
+        ],
+        "port": 16407,
+        "value": 0,
+        "clock": 3371079,
+        "in_NMI": true
+      },
+      {
+        "point": [
+          255,
+          57375
+        ],
+        "port": 16406,
+        "value": 0,
+        "clock": 3371121,
+        "in_NMI": true
+      },
+      {
+        "point": [
+          255,
+          57366
+        ],
+        "port": 16407,
+        "value": 0,
+        "clock": 3371169,
+        "in_NMI": true
+      },
+      {
+        "point": [
+          255,
+          57375
+        ],
+        "port": 16406,
+        "value": 0,
+        "clock": 3371211,
+        "in_NMI": true
+      }
+    ],
+    "physical_NMI_read_domains": [],
+    "stream_context_differences": {
+      "PPU_t_v_x_w": [
+        [
+          4416,
+          7937,
+          0,
+          0
+        ],
+        [
+          0,
+          7937,
+          0,
+          0
+        ]
+      ]
+    },
+    "next_reference_source_read": null,
+    "clock_contract": "Retain actual values and NMI writer PCs/opcodes. A clock/control delta alone is not corruption; no observer repair and no blanket temporal equality."
+  },
+  "tail_heads": [
+    {
+      "label": "MusicExit",
+      "point": [
+        236,
+        44895
+      ],
+      "dots": 3454839,
+      "cycles": 554334,
+      "regs": [
+        236,
+        0,
+        37,
+        181,
+        206,
+        44895
+      ],
+      "ZP00_07": "af04000000c0dabf",
+      "hardware_NMI": true,
+      "busy": 0,
+      "disable": 1,
+      "maps": [
+        254,
+        236,
+        4,
+        255
+      ],
+      "shadowA": 236,
+      "vblank": false
+    },
+    {
+      "label": "BlockingExit",
+      "point": [
+        236,
+        44923
+      ],
+      "dots": 3454947,
+      "cycles": 554370,
+      "regs": [
+        30,
+        0,
+        37,
+        53,
+        206,
+        44923
+      ],
+      "ZP00_07": "af04000000c0dabf",
+      "hardware_NMI": false,
+      "busy": 255,
+      "disable": 0,
+      "maps": [
+        254,
+        236,
+        4,
+        255
+      ],
+      "shadowA": 236,
+      "vblank": false
+    },
+    {
+      "label": "Loaded",
+      "point": [
+        4,
+        55913
+      ],
+      "dots": 3454995,
+      "cycles": 554386,
+      "regs": [
+        30,
+        142,
+        37,
+        181,
+        208,
+        55913
+      ],
+      "ZP00_07": "af04000000c0dabf",
+      "hardware_NMI": false,
+      "busy": 255,
+      "disable": 0,
+      "maps": [
+        254,
+        142,
+        4,
+        255
+      ],
+      "shadowA": 142,
+      "vblank": false
+    },
+    {
+      "label": "PopZ",
+      "point": [
+        142,
+        42028
+      ],
+      "dots": 3455079,
+      "cycles": 554414,
+      "regs": [
+        0,
+        0,
+        37,
+        55,
+        211,
+        42028
+      ],
+      "ZP00_07": "af04000000c0dabf",
+      "hardware_NMI": false,
+      "busy": 255,
+      "disable": 0,
+      "maps": [
+        254,
+        142,
+        4,
+        255
+      ],
+      "shadowA": 142,
+      "vblank": false
+    },
+    {
+      "label": "discard_status_before_wait",
+      "point": [
+        142,
+        42067
+      ],
+      "dots": 3457482,
+      "cycles": 555215,
+      "regs": [
+        0,
+        8,
+        63,
+        55,
+        219,
+        42067
+      ],
+      "ZP00_07": "af040000c14000ab",
+      "hardware_NMI": false,
+      "busy": 255,
+      "disable": 0,
+      "maps": [
+        254,
+        142,
+        4,
+        255
+      ],
+      "shadowA": 142,
+      "vblank": true
+    },
+    {
+      "label": "Vblank",
+      "point": [
+        142,
+        42070
+      ],
+      "dots": 3457494,
+      "cycles": 555219,
+      "regs": [
+        0,
+        8,
+        63,
+        183,
+        219,
+        42070
+      ],
+      "ZP00_07": "af040000c14000ab",
+      "hardware_NMI": false,
+      "busy": 255,
+      "disable": 0,
+      "maps": [
+        254,
+        142,
+        4,
+        255
+      ],
+      "shadowA": 142,
+      "vblank": false
+    },
+    {
+      "label": "after_wait_scroll_setup",
+      "point": [
+        142,
+        42075
+      ],
+      "dots": 3546489,
+      "cycles": 584884,
+      "regs": [
+        0,
+        8,
+        63,
+        183,
+        219,
+        42075
+      ],
+      "ZP00_07": "af040000c14000ab",
+      "hardware_NMI": false,
+      "busy": 255,
+      "disable": 0,
+      "maps": [
+        254,
+        142,
+        4,
+        255
+      ],
+      "shadowA": 142,
+      "vblank": false
+    },
+    {
+      "label": "Restore",
+      "point": [
+        142,
+        42099
+      ],
+      "dots": 3546585,
+      "cycles": 584916,
+      "regs": [
+        168,
+        8,
+        63,
+        181,
+        219,
+        42099
+      ],
+      "ZP00_07": "af040000c14000ab",
+      "hardware_NMI": true,
+      "busy": 255,
+      "disable": 0,
+      "maps": [
+        254,
+        142,
+        4,
+        255
+      ],
+      "shadowA": 142,
+      "vblank": false
+    },
+    {
+      "label": "Load_return",
+      "point": [
+        142,
+        41935
+      ],
+      "dots": 3546735,
+      "cycles": 584966,
+      "regs": [
+        11,
+        15,
+        8,
+        49,
+        226,
+        41935
+      ]
+    }
+  ],
+  "tail_IO": [
+    {
+      "point": [
+        236,
+        44907
+      ],
+      "dots": 3454881,
+      "address": 8192,
+      "value": 40,
+      "in_NMI": false
+    },
+    {
+      "point": [
+        236,
+        44912
+      ],
+      "dots": 3454899,
+      "address": 313,
+      "value": 255,
+      "in_NMI": false
+    },
+    {
+      "point": [
+        236,
+        44915
+      ],
+      "dots": 3454911,
+      "address": 1909,
+      "value": 0,
+      "in_NMI": false
+    },
+    {
+      "point": [
+        236,
+        44920
+      ],
+      "dots": 3454935,
+      "address": 1914,
+      "value": 30,
+      "in_NMI": false
+    },
+    {
+      "point": [
+        4,
+        55910
+      ],
+      "dots": 3454983,
+      "address": 20757,
+      "value": 142,
+      "in_NMI": false
+    },
+    {
+      "point": [
+        -1,
+        358
+      ],
+      "dots": 3455598,
+      "address": 20757,
+      "value": 190,
+      "in_NMI": false
+    },
+    {
+      "point": [
+        -1,
+        373
+      ],
+      "dots": 3457422,
+      "address": 20757,
+      "value": 142,
+      "in_NMI": false
+    },
+    {
+      "point": [
+        142,
+        42090
+      ],
+      "dots": 3546549,
+      "address": 8193,
+      "value": 30,
+      "in_NMI": false
+    },
+    {
+      "point": [
+        142,
+        42096
+      ],
+      "dots": 3546573,
+      "address": 8192,
+      "value": 168,
+      "in_NMI": false
+    },
+    {
+      "point": [
+        254,
+        32965
+      ],
+      "dots": 3546627,
+      "address": 20758,
+      "value": 225,
+      "in_NMI": false
+    }
+  ],
+  "status_reads": [
+    {
+      "point": [
+        142,
+        42067
+      ],
+      "dots": 3457482,
+      "before_flag": true,
+      "value": 128
+    },
+    {
+      "point": [
+        142,
+        42070
+      ],
+      "dots": 3457494,
+      "before_flag": false,
+      "value": 0
+    },
+    {
+      "point": [
+        142,
+        42070
+      ],
+      "dots": 3457515,
+      "before_flag": false,
+      "value": 0
+    },
+    {
+      "point": [
+        142,
+        42070
+      ],
+      "dots": 3457536,
+      "before_flag": false,
+      "value": 0
+    },
+    {
+      "point": [
+        142,
+        42070
+      ],
+      "dots": 3546471,
+      "before_flag": true,
+      "value": 128
+    }
+  ],
+  "status_read_count": 4239,
+  "per_PC": {
+    "EC:AF5F": {
+      "instructions": 1,
+      "CPU_cycles": 4,
+      "phase_dots": 12
+    },
+    "EC:AF62": {
+      "instructions": 1,
+      "CPU_cycles": 2,
+      "phase_dots": 6
+    },
+    "EC:AF64": {
+      "instructions": 1,
+      "CPU_cycles": 2,
+      "phase_dots": 6
+    },
+    "EC:AF66": {
+      "instructions": 1,
+      "CPU_cycles": 4,
+      "phase_dots": 12
+    },
+    "EC:AF69": {
+      "instructions": 1,
+      "CPU_cycles": 2,
+      "phase_dots": 6
+    },
+    "EC:AF6B": {
+      "instructions": 1,
+      "CPU_cycles": 4,
+      "phase_dots": 12
+    },
+    "EC:AF6E": {
+      "instructions": 1,
+      "CPU_cycles": 2,
+      "phase_dots": 6
+    },
+    "EC:AF70": {
+      "instructions": 1,
+      "CPU_cycles": 4,
+      "phase_dots": 12
+    },
+    "EC:AF73": {
+      "instructions": 1,
+      "CPU_cycles": 6,
+      "phase_dots": 18
+    },
+    "EC:AF76": {
+      "instructions": 1,
+      "CPU_cycles": 2,
+      "phase_dots": 6
+    },
+    "EC:AF78": {
+      "instructions": 1,
+      "CPU_cycles": 4,
+      "phase_dots": 12
+    },
+    "EC:AF7B": {
+      "instructions": 1,
+      "CPU_cycles": 2,
+      "phase_dots": 6
+    },
+    "EC:AF7D": {
+      "instructions": 1,
+      "CPU_cycles": 4,
+      "phase_dots": 12
+    },
+    "EC:AF80": {
+      "instructions": 1,
+      "CPU_cycles": 6,
+      "phase_dots": 18
+    },
+    "04:DA66": {
+      "instructions": 1,
+      "CPU_cycles": 4,
+      "phase_dots": 12
+    },
+    "04:DA69": {
+      "instructions": 1,
+      "CPU_cycles": 4,
+      "phase_dots": 12
+    },
+    "04:DA6A": {
+      "instructions": 1,
+      "CPU_cycles": 2,
+      "phase_dots": 6
+    },
+    "04:DA6B": {
+      "instructions": 1,
+      "CPU_cycles": 4,
+      "phase_dots": 12
+    },
+    "04:DA6E": {
+      "instructions": 1,
+      "CPU_cycles": 4,
+      "phase_dots": 12
+    },
+    "04:DA71": {
+      "instructions": 1,
+      "CPU_cycles": 2,
+      "phase_dots": 6
+    },
+    "04:DA73": {
+      "instructions": 1,
+      "CPU_cycles": 4,
+      "phase_dots": 12
+    },
+    "04:DA76": {
+      "instructions": 1,
+      "CPU_cycles": 6,
+      "phase_dots": 18
+    },
+    "8E:A42B": {
+      "instructions": 1,
+      "CPU_cycles": 2,
+      "phase_dots": 6
+    },
+    "8E:A42C": {
+      "instructions": 8,
+      "CPU_cycles": 32,
+      "phase_dots": 96
+    },
+    "8E:A42D": {
+      "instructions": 8,
+      "CPU_cycles": 32,
+      "phase_dots": 96
+    },
+    "8E:A42F": {
+      "instructions": 8,
+      "CPU_cycles": 16,
+      "phase_dots": 48
+    },
+    "8E:A430": {
+      "instructions": 8,
+      "CPU_cycles": 16,
+      "phase_dots": 48
+    },
+    "8E:A432": {
+      "instructions": 8,
+      "CPU_cycles": 23,
+      "phase_dots": 69
+    },
+    "8E:A434": {
+      "instructions": 1,
+      "CPU_cycles": 4,
+      "phase_dots": 12
+    },
+    "8E:A437": {
+      "instructions": 1,
+      "CPU_cycles": 3,
+      "phase_dots": 9
+    },
+    "8E:A438": {
+      "instructions": 1,
+      "CPU_cycles": 2,
+      "phase_dots": 6
+    },
+    "8E:A43A": {
+      "instructions": 1,
+      "CPU_cycles": 4,
+      "phase_dots": 12
+    },
+    "8E:A43D": {
+      "instructions": 1,
+      "CPU_cycles": 4,
+      "phase_dots": 12
+    },
+    "8E:A440": {
+      "instructions": 1,
+      "CPU_cycles": 2,
+      "phase_dots": 6
+    },
+    "8E:A442": {
+      "instructions": 1,
+      "CPU_cycles": 4,
+      "phase_dots": 12
+    },
+    "8E:A445": {
+      "instructions": 1,
+      "CPU_cycles": 2,
+      "phase_dots": 6
+    },
+    "8E:A447": {
+      "instructions": 1,
+      "CPU_cycles": 4,
+      "phase_dots": 12
+    },
+    "8E:A44A": {
+      "instructions": 1,
+      "CPU_cycles": 2,
+      "phase_dots": 6
+    },
+    "8E:A44C": {
+      "instructions": 1,
+      "CPU_cycles": 6,
+      "phase_dots": 18
+    },
+    "-1:015A": {
+      "instructions": 1,
+      "CPU_cycles": 4,
+      "phase_dots": 12
+    },
+    "-1:015D": {
+      "instructions": 1,
+      "CPU_cycles": 4,
+      "phase_dots": 12
+    },
+    "-1:0160": {
+      "instructions": 1,
+      "CPU_cycles": 3,
+      "phase_dots": 9
+    },
+    "-1:0161": {
+      "instructions": 1,
+      "CPU_cycles": 2,
+      "phase_dots": 6
+    },
+    "-1:0163": {
+      "instructions": 1,
+      "CPU_cycles": 4,
+      "phase_dots": 12
+    },
+    "-1:0166": {
+      "instructions": 1,
+      "CPU_cycles": 4,
+      "phase_dots": 12
+    },
+    "-1:0169": {
+      "instructions": 1,
+      "CPU_cycles": 2,
+      "phase_dots": 6
+    },
+    "-1:016B": {
+      "instructions": 1,
+      "CPU_cycles": 6,
+      "phase_dots": 18
+    },
+    "BE:A03D": {
+      "instructions": 1,
+      "CPU_cycles": 4,
+      "phase_dots": 12
+    },
+    "BE:A040": {
+      "instructions": 1,
+      "CPU_cycles": 2,
+      "phase_dots": 6
+    },
+    "BE:A042": {
+      "instructions": 1,
+      "CPU_cycles": 3,
+      "phase_dots": 9
+    },
+    "BE:A0D3": {
+      "instructions": 1,
+      "CPU_cycles": 3,
+      "phase_dots": 9
+    },
+    "BE:A0D4": {
+      "instructions": 1,
+      "CPU_cycles": 2,
+      "phase_dots": 6
+    },
+    "BE:A0D5": {
+      "instructions": 1,
+      "CPU_cycles": 3,
+      "phase_dots": 9
+    },
+    "BE:A0D6": {
+      "instructions": 1,
+      "CPU_cycles": 2,
+      "phase_dots": 6
+    },
+    "BE:A0D8": {
+      "instructions": 1,
+      "CPU_cycles": 4,
+      "phase_dots": 12
+    },
+    "BE:A0DB": {
+      "instructions": 1,
+      "CPU_cycles": 2,
+      "phase_dots": 6
+    },
+    "BE:A0DD": {
+      "instructions": 1,
+      "CPU_cycles": 2,
+      "phase_dots": 6
+    },
+    "BE:A0DF": {
+      "instructions": 1,
+      "CPU_cycles": 2,
+      "phase_dots": 6
+    },
+    "BE:A0E1": {
+      "instructions": 1,
+      "CPU_cycles": 2,
+      "phase_dots": 6
+    },
+    "BE:A0E3": {
+      "instructions": 1,
+      "CPU_cycles": 2,
+      "phase_dots": 6
+    },
+    "BE:A0E5": {
+      "instructions": 1,
+      "CPU_cycles": 3,
+      "phase_dots": 9
+    },
+    "BE:A0F4": {
+      "instructions": 1,
+      "CPU_cycles": 2,
+      "phase_dots": 6
+    },
+    "BE:A0F6": {
+      "instructions": 1,
+      "CPU_cycles": 4,
+      "phase_dots": 12
+    },
+    "BE:A0F9": {
+      "instructions": 1,
+      "CPU_cycles": 5,
+      "phase_dots": 15
+    },
+    "BE:A0FC": {
+      "instructions": 1,
+      "CPU_cycles": 3,
+      "phase_dots": 9
+    },
+    "BE:A10B": {
+      "instructions": 12,
+      "CPU_cycles": 60,
+      "phase_dots": 180
+    },
+    "BE:A10E": {
+      "instructions": 12,
+      "CPU_cycles": 24,
+      "phase_dots": 72
+    },
+    "BE:A10F": {
+      "instructions": 12,
+      "CPU_cycles": 46,
+      "phase_dots": 138
+    },
+    "BE:A0E7": {
+      "instructions": 11,
+      "CPU_cycles": 22,
+      "phase_dots": 66
+    },
+    "BE:A0E9": {
+      "instructions": 11,
+      "CPU_cycles": 24,
+      "phase_dots": 72
+    },
+    "BE:A0EB": {
+      "instructions": 10,
+      "CPU_cycles": 20,
+      "phase_dots": 60
+    },
+    "BE:A0ED": {
+      "instructions": 10,
+      "CPU_cycles": 22,
+      "phase_dots": 66
+    },
+    "BE:A0EF": {
+      "instructions": 11,
+      "CPU_cycles": 44,
+      "phase_dots": 132
+    },
+    "BE:A0F2": {
+      "instructions": 11,
+      "CPU_cycles": 33,
+      "phase_dots": 99
+    },
+    "BE:A0FF": {
+      "instructions": 11,
+      "CPU_cycles": 22,
+      "phase_dots": 66
+    },
+    "BE:A101": {
+      "instructions": 11,
+      "CPU_cycles": 44,
+      "phase_dots": 132
+    },
+    "BE:A104": {
+      "instructions": 11,
+      "CPU_cycles": 55,
+      "phase_dots": 165
+    },
+    "BE:A107": {
+      "instructions": 11,
+      "CPU_cycles": 22,
+      "phase_dots": 66
+    },
+    "BE:A108": {
+      "instructions": 11,
+      "CPU_cycles": 44,
+      "phase_dots": 132
+    },
+    "BE:A12E": {
+      "instructions": 1,
+      "CPU_cycles": 4,
+      "phase_dots": 12
+    },
+    "BE:A131": {
+      "instructions": 1,
+      "CPU_cycles": 4,
+      "phase_dots": 12
+    },
+    "BE:A141": {
+      "instructions": 1,
+      "CPU_cycles": 4,
+      "phase_dots": 12
+    },
+    "BE:A144": {
+      "instructions": 1,
+      "CPU_cycles": 4,
+      "phase_dots": 12
+    },
+    "BE:A111": {
+      "instructions": 1,
+      "CPU_cycles": 2,
+      "phase_dots": 6
+    },
+    "BE:A113": {
+      "instructions": 1,
+      "CPU_cycles": 4,
+      "phase_dots": 12
+    },
+    "BE:A116": {
+      "instructions": 1,
+      "CPU_cycles": 4,
+      "phase_dots": 12
+    },
+    "BE:A117": {
+      "instructions": 1,
+      "CPU_cycles": 2,
+      "phase_dots": 6
+    },
+    "BE:A118": {
+      "instructions": 1,
+      "CPU_cycles": 4,
+      "phase_dots": 12
+    },
+    "BE:A119": {
+      "instructions": 1,
+      "CPU_cycles": 4,
+      "phase_dots": 12
+    },
+    "BE:A11C": {
+      "instructions": 1,
+      "CPU_cycles": 2,
+      "phase_dots": 6
+    },
+    "BE:A11E": {
+      "instructions": 1,
+      "CPU_cycles": 4,
+      "phase_dots": 12
+    },
+    "BE:A121": {
+      "instructions": 1,
+      "CPU_cycles": 4,
+      "phase_dots": 12
+    },
+    "BE:A124": {
+      "instructions": 1,
+      "CPU_cycles": 6,
+      "phase_dots": 18
+    },
+    "-1:016E": {
+      "instructions": 1,
+      "CPU_cycles": 4,
+      "phase_dots": 12
+    },
+    "-1:0171": {
+      "instructions": 1,
+      "CPU_cycles": 4,
+      "phase_dots": 12
+    },
+    "-1:0172": {
+      "instructions": 1,
+      "CPU_cycles": 4,
+      "phase_dots": 12
+    },
+    "-1:0175": {
+      "instructions": 1,
+      "CPU_cycles": 4,
+      "phase_dots": 12
+    },
+    "-1:0178": {
+      "instructions": 1,
+      "CPU_cycles": 2,
+      "phase_dots": 6
+    },
+    "-1:017A": {
+      "instructions": 1,
+      "CPU_cycles": 6,
+      "phase_dots": 18
+    },
+    "8E:A44F": {
+      "instructions": 1,
+      "CPU_cycles": 4,
+      "phase_dots": 12
+    },
+    "8E:A450": {
+      "instructions": 1,
+      "CPU_cycles": 4,
+      "phase_dots": 12
+    },
+    "8E:A453": {
+      "instructions": 1,
+      "CPU_cycles": 4,
+      "phase_dots": 12
+    },
+    "8E:A456": {
+      "instructions": 4238,
+      "CPU_cycles": 16952,
+      "phase_dots": 50856
+    },
+    "8E:A459": {
+      "instructions": 4238,
+      "CPU_cycles": 12713,
+      "phase_dots": 38139
+    },
+    "8E:A45B": {
+      "instructions": 1,
+      "CPU_cycles": 4,
+      "phase_dots": 12
+    },
+    "8E:A45E": {
+      "instructions": 1,
+      "CPU_cycles": 4,
+      "phase_dots": 12
+    },
+    "8E:A461": {
+      "instructions": 1,
+      "CPU_cycles": 4,
+      "phase_dots": 12
+    },
+    "8E:A464": {
+      "instructions": 1,
+      "CPU_cycles": 4,
+      "phase_dots": 12
+    },
+    "8E:A467": {
+      "instructions": 1,
+      "CPU_cycles": 4,
+      "phase_dots": 12
+    },
+    "8E:A46A": {
+      "instructions": 1,
+      "CPU_cycles": 4,
+      "phase_dots": 12
+    },
+    "8E:A46D": {
+      "instructions": 1,
+      "CPU_cycles": 4,
+      "phase_dots": 12
+    },
+    "8E:A470": {
+      "instructions": 1,
+      "CPU_cycles": 4,
+      "phase_dots": 12
+    },
+    "8E:A473": {
+      "instructions": 1,
+      "CPU_cycles": 4,
+      "phase_dots": 12
+    },
+    "8E:A474": {
+      "instructions": 1,
+      "CPU_cycles": 6,
+      "phase_dots": 18
+    },
+    "FE:80C2": {
+      "instructions": 1,
+      "CPU_cycles": 4,
+      "phase_dots": 12
+    },
+    "FE:80C5": {
+      "instructions": 1,
+      "CPU_cycles": 4,
+      "phase_dots": 12
+    },
+    "FE:80C8": {
+      "instructions": 1,
+      "CPU_cycles": 6,
+      "phase_dots": 18
+    },
+    "8E:A477": {
+      "instructions": 1,
+      "CPU_cycles": 4,
+      "phase_dots": 12
+    },
+    "8E:A478": {
+      "instructions": 1,
+      "CPU_cycles": 2,
+      "phase_dots": 6
+    },
+    "8E:A479": {
+      "instructions": 1,
+      "CPU_cycles": 4,
+      "phase_dots": 12
+    },
+    "8E:A47A": {
+      "instructions": 1,
+      "CPU_cycles": 2,
+      "phase_dots": 6
+    },
+    "8E:A47B": {
+      "instructions": 1,
+      "CPU_cycles": 4,
+      "phase_dots": 12
+    },
+    "8E:A47C": {
+      "instructions": 1,
+      "CPU_cycles": 4,
+      "phase_dots": 12
+    },
+    "8E:A47D": {
+      "instructions": 1,
+      "CPU_cycles": 6,
+      "phase_dots": 18
+    }
+  },
+  "timing_scope": "Same source Phase:89342dots/frame, fixed514DMA upper envelope, instruction-boundary IO, no subcycle/parity/hardware qualification. Absolute source phases are not native frame578.",
+  "source_trace_passed": true,
+  "seconds": 60.426
+}

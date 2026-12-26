@@ -169,13 +169,53 @@ def compare(left,right,label):
     if fields:raise O.FirstCounterexample(label,dict(fields=fields,parent={k:left[k]for k in fields},child={k:right[k]for k in fields}))
 
 
+def return_relation(image,obj,layout):
+    """Bind the sole typed internal PC relation to exact authored call bytes."""
+    z=obj['symbols'];game,confirm,load=(z[n]for n in('GameLoad','Confirm','LoadIfNeeded'))
+    assert confirm==game+3 and load==0xa3e5
+    call_row=next(r for r in obj['instructions']if r['pc']==game)
+    confirm_row=next(r for r in obj['instructions']if r['pc']==confirm)
+    segment=call_row['segment'];assert segment in('HOOK','GAME')
+    assert call_row==dict(pc=game,op='JSR',mode='abs',operand=load,segment=segment)
+    assert confirm_row==dict(pc=confirm,op='PLA',mode='imp',operand=None,segment=segment)
+    # AEC2 still names its whole allocated A2EC hook HOOK; the reviewed
+    # compaction splits that same source envelope into GAME and other leaves.
+    base=layout[segment][0]if segment in layout else 0xa2ec
+    assert base==min(r['pc']for r in obj['instructions']if r['segment']==segment)
+    emitted=obj['images'][segment]
+    offset=16+14*8192+(game&8191);call=image[offset:offset+3]
+    assert call==emitted[game-base:game-base+3]==b'\x20'+load.to_bytes(2,'little')
+    offset=16+14*8192+(confirm&8191);suffix=image[offset:offset+21]
+    assert suffix==emitted[confirm-base:confirm-base+21]
+    assert suffix.hex()=='68aa688d6a01a9588d6c01a9be8d6d01a9944c5a01'
+    return dict(physical_PRG=14,raw_A_tag=0x8e,source_segment=segment,GameLoad=game,Confirm=confirm,LoadIfNeeded=load,
+        emitted_call_hex=call.hex(),Confirm_continuation21_hex=suffix.hex(),
+        derivation='The existing GAME caller compacted by one byte before GameLoad. Exact JSR20E5A3 returns to its own Confirm=GameLoad+3 (PLA); public LoadIfNeeded remainsA3E5. Following21 bytes are identical. No arbitrary PC or completed Main PC is projected.')
+
+
+def compare_load(left,right,left_contract,right_contract,label):
+    for row,contract in((left,left_contract),(right,right_contract)):
+        actual=row['public']['regs']
+        assert row['point']==(contract['raw_A_tag'],contract['Confirm'])
+        assert actual[5]==contract['Confirm']==contract['GameLoad']+3
+    assert left['public']['regs'][4]==right['public']['regs'][4]
+    # Compare every raw field, including A/X/Y/P/SP. Only the source-bound
+    # internal JSR return PC has a typed role in this comparison representation.
+    a=dict(left['public']);b=dict(right['public'])
+    a['regs']=a['regs'][:5]+['own_GameLoad_JSR_Confirm']
+    b['regs']=b['regs'][:5]+['own_GameLoad_JSR_Confirm']
+    compare(a,b,label)
+
+
 def run(args):
     started=time.monotonic();assert H(Path(O.__file__).read_bytes())==FROZEN_SHA
     raw,image,p,binding=O.reviewed_inputs(args);target,name=(10,'JAY MCCRAY')if args.stage=='start10'else(11,'STEVE HERMANN')
     path=args.output/'receipt.json';initial=json.loads(path.read_bytes());key=KEY+'_'+args.stage
     frozen={k:H(J(v))for k,v in initial.items()if k!=key};previous=initial.get(key,{})
     histories=previous.get('histories',[])
-    if previous.get('failure'):histories=histories+[dict(source_SHA256=previous['source_SHA256'],failure=previous['failure'],first_counterexample=previous.get('first_counterexample'))]
+    if previous.get('failure'):histories=histories+[dict(source_SHA256=previous['source_SHA256'],failure=previous['failure'],
+        first_counterexample=previous.get('first_counterexample'),seconds=previous.get('seconds'),
+        failed_observer_source_checkpoint=previous.get('failed_observer_source_checkpoint'))]
     positive_keys=[O.PUBLIC_KEY+'_'+s for s in('start10','start11')]
     q=dict(binding,source_only=True,source_qualified=False,native_qualified=False,passed=False,Mesen=False,ROM_files=0,installed=False,
         stage=args.stage,source_SHA256=H(Path(__file__).read_bytes()),frozen_observer_SHA256=FROZEN_SHA,histories=histories,
@@ -196,13 +236,20 @@ def run(args):
         current[key]=q;temp=path.with_suffix('.tmp');temp.write_text(json.dumps(current,separators=(',',':'))+'\n');temp.replace(path)
     try:
         C=importlib.import_module(O.CANDIDATE_MODULE);aw=C.A.compose(raw,p['parent'])
+        contracts=dict(AEC2=return_relation(raw,p['parent']['before'],p['parent']['layout']),
+            Awindow=return_relation(aw,p['parent']['after'],p['parent']['layout']),
+            candidate=return_relation(image,p['obj'],p['layout']))
+        assert contracts['AEC2']['Confirm']==contracts['candidate']['Confirm']+1
+        assert contracts['Awindow']==contracts['candidate']
+        q['typed_internal_return_PC_contracts']=contracts
         original=actual(raw,p['parent']['before'],name,target,old=True);q['controls']['AEC2']=summary(original);save()
         blocking=actual(aw,p['parent']['after'],name,target,reference=original.cadence_source_trace)
         q['controls']['Awindow']=summary(blocking);save()
         candidate=actual(image,p['obj'],name,target,reference=original.cadence_source_trace,periodic=True)
         q['candidate']=summary(candidate);save()
         for label,control in(('AEC2',original),('Awindow',blocking)):
-            compare(control.continuation_load_record['public'],candidate.continuation_load_record['public'],label+'_strict_Load_return')
+            compare_load(control.continuation_load_record,candidate.continuation_load_record,
+                contracts[label],contracts['candidate'],label+'_typed_Load_return')
             assert len(control.cadence_source_trace)==len(candidate.cadence_source_trace)
             for a,b in zip(control.continuation_checkpoints,candidate.continuation_checkpoints):
                 compare(a['public'],b['public'],label+'_'+a['stage']+'_public_state')
