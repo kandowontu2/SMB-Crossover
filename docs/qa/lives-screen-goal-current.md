@@ -1,5 +1,8 @@
 # Lives-screen goal
 
+**December 26 update** — [2F3CBC9D is installed and verified](bgm-visible-1226.md). All 16 tested BGM groups started with a stable picture. The next priority is reducing the longer waits. The notes below describe earlier builds.
+
+
 The Downloads nightly is **0B1A9F9F**. DK's roster overlap, Options movement/toggle flicker, cold-load missing sprites, Celeste palette and legacy portrait CHR inheritance are fixed. Celeste audio-driver ownership is repaired, pending hardware listening. The latest exact Downloads file passes cold boot and all 13 selectable reported legacy portraits after an expanded portrait, before/after A. See the [current menu/audio follow-up](menu-audio-followup-1225.md). **Song-start blackouts and character-constructor stalls remain.** The last remotely verified tester build is A146; the user is updating it manually. No release, patch or backup was created.
 
 The preceding EB8C delivery passed seven actual lives-to-stage launches. Jay and Steve's music-loading missed-input frames fell from 17 to zero; their character constructors still each missed 121 pre-card input frames. Those constructors are unchanged by the menu/audio repair.

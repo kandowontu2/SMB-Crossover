@@ -1,5 +1,8 @@
 # Next requirement: never blank the BGM screen
 
+**December 26 update** — [2F3CBC9D is installed and verified](bgm-visible-1226.md). All 16 tested BGM groups started with a stable picture. The next priority is reducing the longer waits. The notes below describe earlier builds.
+
+
 The user explicitly requires the screen to remain visible when starting **every** song, including Alucard and Arthur. This remains unfinished. Do not describe the BGM screen as fully fixed because its portraits are now correct.
 
 Current installed nightly is **0B1A9F9F**. It fixes inherited direct-CHR interpretation in legacy portraits. Source checks cover all 75 routes and canonical indexed artwork. Native checks cover all 13 selectable reported rows after Mini Mario, before and after A; Mario/Mega Man also match clean reference frames pixel for pixel. The exact Downloads file passes the same 26 portrait observations and cold boot. The prior Options 29-byte toggle fix, cold-load OAM refresh, palette repair and Celeste audio ownership repair remain included.
