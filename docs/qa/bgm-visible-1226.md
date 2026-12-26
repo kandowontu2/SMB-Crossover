@@ -1,5 +1,11 @@
 # BGM test visibility, December 26
 
+## Installed menu and lives checks
+
+The [directory check](bgm-installed-directory-1226.json) covered 576 actions across 72 rows. The [first half](bgm-cues-0-35-1226.json) and [second half](bgm-cues-36-71-1226.json) covered all 14 cues per row. Across 1,008 starts and 30,546 observed frames, Mesen showed no blank frames or changes to the fixed header and footer. This visual test cannot establish audio fidelity or the correctness of every portrait. Celeste Mario still needs a physical NES and N8 Pro listening check.
+
+The [17-character timing run](bgm-lives-installed-1226.json) measured 167 frames to the card for Jay, 166 for Steve and 157 for Burns. Mario and Sunny took 18 each. Music accounted for 28, 27 and 26 missed input polls respectively for the three slowest entries. Profile their other initialization work separately. The user prioritized a stable picture over shortening these waits.
+
 **380ABE94 is the current Downloads nightly.** It retains the stable picture during all 16 tested cold starts and reduces loading time from the first no-blink revision. The [installed checks](bgm-quick-delivery-1226.json) matched the private candidate for cold boot and sustained playback. Both sides of installation passed the patch guard. No Drive upload or GitHub release was made.
 
 The second revision changes only 510 bytes in CHR493. The reader copies an entire literal run when it fits both the remaining fragment and the current cache. Otherwise it falls back to the single-byte reader. The [11,152 boundary cases](bgm-quick-boundaries-1226.json) cover carry, byte limits and both directory modes. [All 28 decoded images](bgm-quick-cpu-1226.json) matched the installed baseline hashes. The full remount resets the modified opcode and operands before every cold entry.

@@ -68,4 +68,4 @@ Longer stage controls exposed idle lag that the original four-update sample miss
 
 Per-bank compressed music staging reproduces all 22 banks in a data simulation, but its controller is not mounted or qualified. Larger FIFO refills that distort text remain rejected. Neither experiment is included in the nightly.
 
-Detailed evidence and handoff: [lives-progress-1221.json](lives-progress-1221.json). Stop new work at **22% account usage remaining**, reserving room to save and push before the user's **20% floor**. The goal remains open.
+The [December 21 handoff](lives-progress-1221.json) is historical. See the [December 26 installed timing results](bgm-lives-installed-1226.json) for the current baseline. The goal remains open.
