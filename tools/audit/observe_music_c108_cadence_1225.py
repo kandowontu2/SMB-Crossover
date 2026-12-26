@@ -13,6 +13,7 @@ import argparse,importlib,inspect,json,traceback
 
 ROOT=Path(__file__).resolve().parents[2]
 KEY='Music_C108_periodic_Start_scaffold_1225'
+PUBLIC_KEY='Music_C108_periodic_public_final_1225'
 CANDIDATE='bc1c87a07acca526c37ffd1527a5681fa936700c3a7c4584ceb5d07d192546f9'
 CANDIDATE_MODULE='study_music_c108_pulse_alternative_1225'
 FRAME_DOTS=89342
@@ -128,14 +129,15 @@ def snapshot(cpu,z,CT):
     m=cpu.memory
     read=lambda address:physical(m,address)
     block=lambda address,length:bytes(read(address+i)for i in range(length))
+    reader=lambda address,length:bytes(m.ram[4][(address+i)&8191]for i in range(length))
     joy_names=('SavedJoypad1Bits','SavedJoypad2Bits','CrossoverMenuButtons','A_B_Buttons',
         'PreviousA_B_Buttons','Up_Down_Buttons','Left_Right_Buttons','JoypadOverride')
     joy={name:CT.N.get(m,name)for name in joy_names if name in m.bundle['syms']}
     return dict(regs=list(CT.regs(cpu)),live_stack=block(0x101+cpu.sp,255-cpu.sp).hex(),
         live_ZP04_07=block(4,4).hex(),SMC33=block(0x15a,33).hex(),
-        counters=bytes(m.ram[4][0x1a26:0x1a2c]).hex(),Index=read(z['Index']+1),
-        Lower=block(z['Lower'],24).hex(),Meta=block(z['Meta'],24).hex(),
-        RefillCall=block(z['RefillCall']+1,2).hex(),ReadSite0=block(z['ReadSite0']+1,2).hex(),
+        counters=bytes(m.ram[4][0x1a26:0x1a2c]).hex(),Index=m.ram[4][(z['Index']+1)&8191],
+        Lower=reader(z['Lower'],24).hex(),Meta=reader(z['Meta'],24).hex(),
+        RefillCall=reader(z['RefillCall']+1,2).hex(),ReadSite0=reader(z['ReadSite0']+1,2).hex(),
         EXT466=H(bytes(m.ram[4][0x1a2c:0x1bfe])),AUX25=H(bytes(m.ram[4][0x1767:0x1780])),
         SPLIT19=H(bytes(m.ram[4][0x1943:0x1956])),
         cache_header=bytes(m.ram[4][0x1ff0:0x1ff4]).hex(),
@@ -153,6 +155,47 @@ PROTECTED=('regs','live_stack','live_ZP04_07','SMC33','counters','Index','Lower'
     'ReadSite0','EXT466','AUX25','SPLIT19','cache_header','partial_RAM5','partial_RAM6','maps','low_bank',
     'CurrentBank','CurrentBankC','DisableScreenFlag')
 STREAM_CONTEXT=('PPU_cursor','PPU_t_v_x_w','CHR','upper','lastset')
+
+
+def public_return(cpu,obj,CT):
+    """Validate owned physical bytes, then project only their compiled storage."""
+    m=cpu.memory;z=obj['symbols'];actual=bytes(m.ram[4][0x1a2c:0x1bfe])
+    expected=obj['images']['EXT'].ljust(466,b'\0');assert len(actual)==len(expected)==466
+    mutable=set(range(z['Lower']-0xda2c,z['Lower']-0xda2c+24))
+    mutable.update((z['Index']+1-0xda2c,z['RefillCall']+1-0xda2c,z['RefillCall']+2-0xda2c,z['ReadSite0']+1-0xda2c))
+    bad=[(i,a,b)for i,(a,b)in enumerate(zip(actual,expected))if i not in mutable and a!=b]
+    if bad:raise FirstCounterexample('public_final_static_EXT_mutation',dict(differences=bad[:24]))
+    own=lambda at,n:bytes(m.ram[4][(at+i)&8191]for i in range(n))
+    callback=int.from_bytes(own(z['RefillCall']+1,2),'little')
+    if callback not in(0xd9e1,z['Refill']):raise FirstCounterexample('public_final_reader_callback',dict(value=callback))
+    entry=int.from_bytes(own(z['ReadSite0']+1,2),'little')
+    allowed=(z['Fetch'],z['Pulse'])if 'Pulse'in z else(z['Fetch'],)
+    if entry not in allowed:raise FirstCounterexample('public_final_token_reader',dict(value=entry))
+    if 'Pulse'in z:
+        assert z['Pulse']>>8==z['Fetch']>>8 and z['Pulse']&255!=z['Fetch']&255
+        assert entry==z['Pulse'],'Actual admitted Start must retain its declared Pulse operand'
+    aux=bytes(m.ram[4][0x1767:0x1780]);split=bytes(m.ram[4][0x1943:0x1956])
+    if aux[-1:]!=b'\0'or split!=obj['images']['SPLIT']:
+        raise FirstCounterexample('public_final_AUX_or_SPLIT_static_bytes',dict(AUX=aux.hex(),SPLIT=split.hex()))
+    ram=[]
+    for bank,data in enumerate(m.ram):
+        copy=bytearray(data)
+        if bank==4:
+            copy[0x1a2c:0x1bfe]=bytes(466);copy[0x1767:0x1780]=bytes(25);copy[0x1943:0x1956]=bytes(19)
+        ram.append(H(copy))
+    native=CT.peek(m,0,0x17b)+CT.peek(m,0x101+cpu.sp,0x8000)
+    state=dict(regs=list(CT.regs(cpu)),native_SHA256=H(native),all8RAM_SHA256=ram,
+        logical_reader=dict(Index=own(z['Index']+1,1).hex(),Lower=own(z['Lower'],24).hex(),Meta=aux[:24].hex(),
+            callback='Refill'if callback==z['Refill']else'Native',counters=bytes(m.ram[4][0x1a26:0x1a2c]).hex()),
+        maps=list(m.rawtags),banks=list(m.banks),low_bank=m.low_bank,CurrentBank=physical(m,0x145),CurrentBankC=physical(m,0x7da1),
+        PPU=[m.ppu_addr,m.toggle,m.buffer,m.ppuctrl],PPU_shadow=m.cadence_ppu.state(),
+        CHR=list(m.chr_latches),upper=m.upper,lastset=m.lastset,VRAM_SHA256=H(bytes(m.vram)),
+        native_joypad=snapshot(cpu,z,CT)['native_joypad'],FrameCounter=CT.N.get(m,'FrameCounter'),ScreenTimer=CT.N.get(m,'ScreenTimer'))
+    detail=dict(validated_static_EXT_bytes=466-len(mutable),declared_mutable_offsets=sorted(mutable),
+        AUX_padding_and_SPLIT19_exact=True,token_reader='PulseThenFetch'if 'Pulse'in z else'Fetch',
+        inactive_stack_exclusion=[0x17b,0x101+cpu.sp],
+        projection='Only physical RAM4 EXT466/AUX25/SPLIT19 after static validation and logical reader comparison. No native RAM, clock, input, output-score or peripheral state repair/mask.')
+    return state,detail
 
 
 def check_interrupt(cpu,z,CT,base_step):
@@ -320,7 +363,9 @@ def observer_types(prior,obj,CT,target,reference=None,periodic=True):
                     m.cadence_return=((word+1)&65535,(self.sp+2)&255)
                     m.cadence.active=True
             if m.cadence_return==(self.pc,self.sp):
-                m.cadence_final=snapshot(self,z,CT);raise LoadReturned(m)
+                m.cadence_final=snapshot(self,z,CT)
+                m.cadence_public_final,m.cadence_public_validation=public_return(self,obj,CT)
+                raise LoadReturned(m)
             return self.one()
     return Bus,CPU
 
@@ -399,8 +444,9 @@ def run(args):
     raw,image,p,binding=reviewed_inputs(args)
     target,name=(10,'JAY MCCRAY')if args.stage=='start10'else(11,'STEVE HERMANN')
     source=Path(__file__);path=args.output/'receipt.json';initial=json.loads(path.read_bytes())
-    frozen={k:H(J(v))for k,v in initial.items()if k!=KEY}
-    previous=initial.get(KEY,{})
+    key=PUBLIC_KEY+'_'+args.stage
+    frozen={k:H(J(v))for k,v in initial.items()if k!=key}
+    previous=initial.get(key,{})
     history=list(previous.get('histories',[]))
     if previous.get('first_counterexample')or previous.get('observer_or_unbound_timing_failure'):
         history.append({key:previous[key]for key in('source_SHA256','candidate_SHA256','stage','first_counterexample',
@@ -417,22 +463,30 @@ def run(args):
         else:dynamic_models.append(cls.__module__+'.'+cls.__name__)
     model_files.add(str(ROOT/'tools/audit/arthur_cache_host_controls_v1.py'))
     model_hashes={name:H(Path(name).read_bytes())for name in sorted(model_files)}
+    first=initial[KEY];first_doc=ROOT/'docs/qa/music-c108-start10-diagnostic-1225.json'
     q=dict(binding,source_only=True,scaffold_was_unexecuted_until_root_gate=True,source_qualified=False,
         native_qualified=False,Mesen=False,ROM_files=0,installed=False,passed=False,
         source_SHA256=H(source.read_bytes()),stage=args.stage,histories=history,CPU_and_peripheral_model_files_before=model_hashes,
         dynamic_model_classes=dynamic_models,
+        first_positive_preserved=dict(aggregate_key=KEY,canonical_SHA256=H(J(first)),
+            QA_path=first_doc.relative_to(ROOT).as_posix(),QA_SHA256=H(first_doc.read_bytes()),
+            source_SHA256=first['source_SHA256'],normal_NMIs=len(first['normal_NMIs']),
+            scope='Exact original19-NMI diagnostic and its two setup histories remain literal; its final mapped-reader metadata limitation is retained.'),
         timing_model=dict(frame_dots=FRAME_DOTS,CPU_cycles_per_frame='89342/3',vblank_dots=VBLANK_DOTS,
             MMIO_alignment='instruction boundary; not subcycle hardware qualification',DMA=514,
             DMA_representation='Fixed514 upper-envelope phase cost, not actual513/514 parity; CPU.processorCycles remains instruction-only.',
             DMC='stop if enabled; no assumed zero steals',IRQ='I1 decoder; raster with rendering enabled stops as unbound'))
     def save():
-        current=json.loads(path.read_bytes());assert {k:H(J(v))for k,v in current.items()if k!=KEY}==frozen
-        current[KEY]=q;temp=path.with_suffix('.tmp');temp.write_text(json.dumps(current,separators=(',',':'))+'\n');temp.replace(path)
+        current=json.loads(path.read_bytes());assert {k:H(J(v))for k,v in current.items()if k!=key}==frozen
+        current[key]=q;temp=path.with_suffix('.tmp');temp.write_text(json.dumps(current,separators=(',',':'))+'\n');temp.replace(path)
     try:
         candidate=importlib.import_module(CANDIDATE_MODULE)
         control=candidate.A.compose(raw,p['parent'])
         baseline=actual_start(control,p['parent']['after'],name,target,periodic=False)
         q.update(blocking_control_entry=baseline.cadence_call,blocking_control_final=baseline.cadence_final,
+            blocking_control_public_final=baseline.cadence_public_final,
+            blocking_control_public_validation=baseline.cadence_public_validation,
+            blocking_control_Load_ingresses=baseline.cadence_load_ingresses,
             blocking_control_source_read_count=len(baseline.cadence_source_trace),
             blocking_control_source_sequence_SHA256=H(J(baseline.cadence_source_trace)));save()
         m=actual_start(image,p['obj'],name,target,reference=baseline.cadence_source_trace)
@@ -442,9 +496,17 @@ def run(args):
             blocking_control_entry=baseline.cadence_call,blocking_control_final=baseline.cadence_final,
             compressed_source_sequence_SHA256=H(J(m.cadence_source_trace)),compressed_source_read_count=len(m.cadence_source_trace))
         q['phase_events']=m.cadence.events
+        q.update(candidate_public_final=m.cadence_public_final,candidate_public_validation=m.cadence_public_validation,
+            candidate_Load_ingresses=m.cadence_load_ingresses)
+        differences=[name for name in baseline.cadence_public_final if baseline.cadence_public_final[name]!=m.cadence_public_final[name]]
+        if differences:
+            raise FirstCounterexample('complete_Load_public_final_difference',dict(fields=differences,
+                parent={name:baseline.cadence_public_final[name]for name in differences},
+                child={name:m.cadence_public_final[name]for name in differences}))
+        q['public_final_comparison_passed']=True
         # Final native/audio temporal differences require their explicit caller
         # contract, not blanket masks or patched FrameCounter/ScreenTimer values.
-        q['remaining']='Final paired actual-Start public/native/audio temporal comparison and broader phase/fault/native gates remain. No automatic promotion.'
+        q['remaining']='Actual Load return boundary compared. Complete following Main/caller input/audio continuation, broader phase/fault/native gates and hardware timing remain. No automatic promotion.'
     except FirstCounterexample as error:
         q['first_counterexample']=dict(kind=error.kind,detail=error.detail)
         q['CPU_and_peripheral_model_files_after']={name:H(Path(name).read_bytes())for name in sorted(model_files)}
