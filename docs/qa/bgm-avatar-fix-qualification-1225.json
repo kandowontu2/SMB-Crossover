@@ -1,0 +1,73 @@
+{
+  "qualified": true,
+  "installed": false,
+  "full_goal_complete": false,
+  "parent_SHA256": "4d9a296b983a9c87cd25ead15cad8a97029dd835c6139d1694c125423d4c7967",
+  "candidate_SHA256": "f14993a8cdfd280dfda586c2a8f894736e85e6bc33a4efd2ce276ac3ad835499",
+  "component_source_SHA256": "156b871039275898952929605d6dffe0a1b6c84408f179141829cdca6102807a",
+  "layout_SHA256": "541e7d22ced5f9c1a592970824cc7ded2d3e619ca4dc1e3ebca5cff074da8324",
+  "avatar_native_SHA256": "ff5d67ca8163c405a4dcb3640d12a67c8029bd4c788ce04f535ac264bc862875",
+  "normal_controls_SHA256": "0fa18f6db702cab25282bc6ed5cbfbcd6d4bd9e39d559bbdf1da011bf1c9f39f",
+  "source_proofs": [
+    {
+      "path": "build/music-page-wait-1215/receipt.json",
+      "key": "BGM_Mode0_OAM_and_scoped_colors_source_1225",
+      "subtree_SHA256": "8281729f4f864041aa6e6e17065a2cbda85c647d1e0b63635326fc74dda41168",
+      "source": "tools/audit/qualify_bgm_cold_oam_and_colors_1225.py",
+      "source_SHA256": "6129b668748506575f14bcf0a823faf77e23f1f64130c084bb08592bffa562b0"
+    },
+    {
+      "path": "build/menu-nmi-copy-publish-1215/receipt.json",
+      "key": "BGM_restore_Colors_independent_static_1225",
+      "subtree_SHA256": "a544b4f509975a53cbf1623bb21706be4dbe646cc5de8e5a3f81152827195835",
+      "source": "tools/audit/audit_bgm_restore_colors_review_1225.py",
+      "source_SHA256": "6fa6f9b3b9cdd2af6f7a67229727b2f72dc82aec44d4863d14508b38e3825a60"
+    },
+    {
+      "path": "build/menu-nmi-copy-publish-1215/receipt.json",
+      "key": "BGM_restore_return_latch_classification_1225",
+      "subtree_SHA256": "7f04ec8a56b96587f6578961522d1452e8c7be0980ae887877b106c435be6bfd",
+      "source": "tools/audit/audit_bgm_return_latch_classification_1225.py",
+      "source_SHA256": "c1f7a9090cadf941de833ebf51eb8e4107fc993c262f5caac90d7c1069855bb4"
+    },
+    {
+      "path": "build/music-page-wait-1215/receipt.json",
+      "key": "BGM_restore_actual_SMC_first_use_1225",
+      "subtree_SHA256": "d1af63e4bed5e115f0bc0a20632f108a0517699848a2cd2a2f872abd10f52315",
+      "source": "tools/audit/qualify_bgm_restore_smc_first_use_1225.py",
+      "source_SHA256": "05fb1ed68d77df2ef48c51ac60dec92e8934d070f03285b62e10b03299ebea53"
+    },
+    {
+      "path": "build/music-page-wait-1215/receipt.json",
+      "key": "BGM_restore_preenable_to_return_ISR_1225",
+      "subtree_SHA256": "3dd29343e30fc80b710d092d09359003c43702b1361c48b5f33d025ed2f8f089",
+      "source": "tools/audit/qualify_bgm_restore_smc_isr_window_1225.py",
+      "source_SHA256": "a8c9dc77b9bf569acccfca2a8706ea1a48677458a0153f86843650eac3a3142f"
+    }
+  ],
+  "record_spans": [
+    {
+      "offset": 115701,
+      "before_hex": "0878488a489848ada17d48a90420c280adf1dfc959d077adf2dfc90bd070babc0401adf0dfd97ea4f064ad7907297b8d0020a9008d01208d1540a207b50048ca10fa98208ea4aa689500e8e008d0f8ad460148a9008d46018d6a01a93d8d6c01a9a08d6d01a9be205a01688d46012c02202c022010fbad42078d0520ad43078d0520ad7a078d0120ad79078d00206820c28068a868aa68286053434d3132335a476162636465666768f06648a9008df0df8504a9018d3051a9ed8d27518d2b512c0220a91e8d0620e88e0620ad0720ad07209d2cdae8d0f7a22ead07209dfedae8d0f7a22cad0720e01490059d53d7b0039d42d9cad0ee4c2cda",
+      "after_hex": "0878488a489848ada17d48a90420c280adf1dfc959d077adf2dfc90bd070babc0401adf0dfd97ea4f064ad7907297b8d0020a9008d01208d1540a207b50048ca10fa98208ea4aa689500e8e008d0f8ad460148a9018d4601209280688d46012c02202c022010fbad42078d0520ad43078d0520ad7107d00aa9008d0320a9028d1440ad7a078d0120ad79078d00206820c28068a868aa68286053434d3132335a476162636465666768f06648a9008df0df8504a9018d3051a9ed8d27518d2b512c0220a91e8d0620e88e0620ad0720ad07209d2cdae8d0f7a22ead07209dfedae8d0f7a22cad0720e01490059d53d7b0039d42d9cad0ee4c2cda",
+      "role": "Existing250B Cold function: residentCHR bridge funds OAMADDR0/DMA2"
+    },
+    {
+      "offset": 670639,
+      "before_hex": "8d6a01a9a08d6c01a9b08d6d01a9e2205a01a9018dfd5f4ccbbb",
+      "after_hex": "4cd7bbad7107d005a9008dfd5f209abb4c35bfeaeaeaeaeaeaea",
+      "role": "Duplicate26B Ensure cold arm: tail-jump existingEnter funds Colors-only16B thunk"
+    },
+    {
+      "offset": 671008,
+      "before_hex": "209abb4c35bf",
+      "after_hex": "4ca2bbeaeaea",
+      "role": "Existing6B Colors entry redirects only to funded thunk"
+    }
+  ],
+  "limits": [
+    "Cold song loading still blanks the screen; 203 black frames across eight targeted cold starts, including106Sunny.",
+    "Celeste hardware audio listening retest remains pending.",
+    "Character-constructor loading stalls remain."
+  ]
+}

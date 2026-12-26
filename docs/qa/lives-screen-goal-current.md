@@ -1,6 +1,6 @@
 # Lives-screen goal
 
-The Downloads nightly is **4D9A296B**. DK's roster-arrow overlap, Options navigation flicker, mixed-input BGM preloads and Celeste audio-driver ownership are repaired. Seven composed native controls passed; four actual Downloads controls match the tested image exactly. See the [current menu/audio follow-up](menu-audio-followup-1225.md). The public tester file still contains **A1464B5B**; the user will update that same file later. No release, patch or backup was created.
+The Downloads nightly is **F14993A8**. It includes the preceding 4D9 fixes for DK's roster-arrow overlap, Options navigation, mixed-input BGM preloads and Celeste audio-driver ownership, plus the missing-sprite and wrong-color BGM avatar repairs. All 56 targeted BGM transitions and eight normal controls pass; the actual Downloads boot, 56 transitions and Jay/Celeste launches match the tested image. See the [current menu/audio follow-up](menu-audio-followup-1225.md). Cold song blackouts and character-constructor stalls remain. The public tester file still contains **A1464B5B**; the user will update that same file later. No release, patch or backup was created.
 
 The preceding EB8C delivery passed seven actual lives-to-stage launches. Jay and Steve's music-loading missed-input frames fell from 17 to zero; their character constructors still each missed 121 pre-card input frames. Those constructors are unchanged by the menu/audio repair.
 
