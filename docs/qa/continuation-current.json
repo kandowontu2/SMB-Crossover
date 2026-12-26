@@ -605,13 +605,13 @@
     "storage": "Completed receipts were moved into Docs; generated build copies were removed. Final delivery check:build2,931,531,805bytes/19,997files, below5GB/20,000caps. Shared native queue contains only candidate.nes (exact installed ddfd bytes) and its generated controller. No videos, captures, backups or releases. A new small FF lifetime source study may add one owned receipt."
   },
   "CURRENT_NIGHTLY": {
-    "sha256": "d8c642cfda285525b9064b3169c8c9e83001781167de67aa84c60cdd27504e09",
-    "parent_sha256": "f14993a8cdfd280dfda586c2a8f894736e85e6bc33a4efd2ce276ac3ad835499",
+    "sha256": "0b1a9f9fba9962ea06b8e969d777c16fa64290d84fd373776d6e893ac14cdbcc",
+    "parent_sha256": "d8c642cfda285525b9064b3169c8c9e83001781167de67aa84c60cdd27504e09",
     "research_parent_sha256": "a1464b5bae60663f3bf586fcfa0691d82fd3ecd8f875912a82cfcf556789e8f1",
     "path": "C:\\Users\\kando\\Downloads\\SMB-Crossover-Latest-WIP-MMC5.nes",
-    "receipt_path": "docs/qa/options-toggle-fix-delivery-1225.json",
-    "composer": "tools/audit/compose_options_changed_row_cursor_1225.py",
-    "verification": "Same-name Downloads boot,12toggles+8Dpadmoves exacttoqualifiednativecandidate, and14CF/CelesteBGMtransitioncontrols. All29Btoggle/20Bnavigation redraws finishinsidevblank.",
+    "receipt_path": "docs/qa/bgm-legacy-reset-delivery-1225.json",
+    "composer": "tools/audit/study_bgm_legacy_wide_reset_1225.py",
+    "verification": "ExactDownloadsfilename coldboot andall13reportedselectablelegacyrowsafterexpandedpreview, before/afterA. Nativeobservations/imagesexacttestedcandidate; same-namepatchguardspass.",
     "public_tester_matches": false
   },
   "ACTIVE_NATIVE_QUEUE": "Root owns one Mesen queue. The combined private test and Downloads delivery finished successfully. The shared candidate matches the installed ROM and the controller is idle. No backups, captures, patches or releases.",
@@ -1501,6 +1501,19 @@
       "BGMcoldblackoutsremain.",
       "Characterconstructorstallsremain.",
       "CelesteN8Prolisteningretestpending."
+    ],
+    "stop_new_work_remaining_percent": 22,
+    "stop_before_remaining_percent": 20
+  },
+  "current_revision_1225_legacy_BGM": {
+    "installed_SHA256": "0b1a9f9fba9962ea06b8e969d777c16fa64290d84fd373776d6e893ac14cdbcc",
+    "complete_goal": false,
+    "delivery": "docs/qa/bgm-legacy-reset-delivery-1225.json",
+    "fixed": "LegacyBGMportraitsno longerinheritdirectCHRinterpretationfromexpandedportraits.",
+    "remaining": [
+      "ColdBGMloadingblackoutsremain.",
+      "Characterconstructorstallsremain.",
+      "Celestehardwareaudioretestpending."
     ],
     "stop_new_work_remaining_percent": 22,
     "stop_before_remaining_percent": 20

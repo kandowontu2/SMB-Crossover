@@ -1,8 +1,10 @@
 # Menu and Celeste audio follow-up
 
-Installed nightly: **D8C642CF**, at `Downloads/SMB-Crossover-Latest-WIP-MMC5.nes`. It includes DK, Options movement/toggles, the mixed-input BGM guard, Celeste audio, cold-load OAM and Celeste palette repairs. The newly reproduced legacy-avatar history bug is still open.
+Installed nightly: **0B1A9F9F**, at `Downloads/SMB-Crossover-Latest-WIP-MMC5.nes`. It includes DK, Options movement/toggles, the mixed-input BGM guard, Celeste audio, cold-load OAM, Celeste palette and legacy-avatar history repairs. Song-start blanking remains open.
 
-**New user report:** Bill, Bass, Sophia, Simon, Scrooge, Samus, Ryu, Rygar, Pit, Mega Man, Mario/Luigi, Link and Lance can show garbled BGM portraits after an expanded portrait. Native Mini→Mario and Celeste→Mega comparisons reproduce it. Legacy BGM rendering omits character select's graphics reset and inherits direct CHR modes/windows. This is distinct from the repaired cold-load missing-sprite bug; transition stability alone does not establish canonical art. See [the retained diagnostic](bgm-legacy-corruption-1225.json).
+**Legacy-avatar report fixed:** Bill, Bass, Sophia, Simon, Scrooge, Samus, Ryu, Rygar, Pit, Mega Man, Mario/Luigi, Link and Lance inherited direct CHR interpretation after expanded portraits. The three-byte BGM-only reset passes all 75 source routes and all 13 selectable reported rows after Mini, before/after A. Mario/Mega screenshots also match clean reference frames exactly. The actual Downloads build repeats those native observations. See [the original diagnostic](bgm-legacy-corruption-1225.json) and [delivery](bgm-legacy-reset-delivery-1225.json).
+
+**Current top priority:** the screen must never blink while starting songs. Alucard and Arthur still expose the blocking load paths. See [the visible-loader handoff](bgm-visible-loader-next-1225.md); do not conflate this unfinished requirement with corrected avatars.
 
 | Report | Finding and verification |
 | --- | --- |
