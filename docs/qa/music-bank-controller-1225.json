@@ -1,0 +1,579 @@
+{
+  "source_only": true,
+  "implementation": true,
+  "mounted": false,
+  "installable": false,
+  "Mesen": false,
+  "ROM_files": 0,
+  "parent_SHA256": "a1464b5bae60663f3bf586fcfa0691d82fd3ecd8f875912a82cfcf556789e8f1",
+  "installed_input_SHA256": "aec2b8664a5d7de259098605aeb0a421e35042ed9cc1b4e3bfea6fdb952de1b8",
+  "source_SHA256": "64d967a346a66b0de4cfa5abe9d72996991db29f30f181aba31b3289f83d7b43",
+  "source": "\n.segment \"EXT\"\nEntry:\n sec\n sbc #10\n asl a\n sta Actor+1\n lda #$91\n sta TransferStore\n jsr Pass\n bcs Exit\n lda #$d1\n sta TransferStore\n jsr Pass\n bcs Exit\n ldx Actor+1\n jsr PrimeDecode\n bcs Exit\n ldx Actor+1\n inx\n jsr PrimeDecode\nExit:\n php\n lda #0\n sta $5113\n plp\n rts\nPass:\nActor:\n ldx #0\n lda InitialLow,x\n sta CarrierLow+1\n lda InitialMeta,x\n sta CarrierMeta+1\n lda #0\n sta $da26\n sta $da27\n jsr Transfer\n bcs PassExit\n inx\n jmp Transfer\nPassExit:\n rts\nTransfer:\n lda Banks,x\n sta $5113\n lda StartLow,x\n sta $00\n lda StartHigh,x\n sta $01\n ldy #0\nTransferByte:\n jsr Fetch\nTransferStore:\n sta ($00),y\n cmp ($00),y\n bne TransferBad\n inc $00\n bne TransferByte\n inc $01\n bpl TransferByte\n clc\n rts\nTransferBad:\n sec\n rts\nPrimeDecode:\n lda Banks,x\n sta $5113\n sta ActiveBank+1\n lda StartLow,x\n sta InputRead+1\n lda StartHigh,x\n sta InputRead+2\n jsr Prefetch\nDecode:\n lda #0\n sta $00\n lda #$60\n sta $01\n ldy #0\nNext:\n lda $01\n bmi Finished\n jsr CPUReader\n tax\n bpl Literal\n ora #$f0\n sta $03\n jsr CPUReader\n clc\n adc $00\n sta $02\n lda $03\n adc $01\n sta $03\n cmp #$60\n bcc DecodeBad\n txa\n lsr a\n lsr a\n lsr a\n lsr a\n sec\n sbc #5\n cmp #10\n bne Short\n jsr CPUReader\nShort:\n tax\nCopy:\n lda ($02),y\n jsr Emit\n inc $02\n bne SourceNext\n inc $03\nSourceNext:\n dex\n bne Copy\n beq Next\nLiteral:\n inx\nLit:\n jsr CPUReader\n jsr Emit\n dex\n bne Lit\n beq Next\nFinished:\n lda InputRead+2\n cmp #$81\n bne DecodeBad\n clc\n rts\nDecodeBad:\n sec\n rts\nEmit:\n pha\n lda $01\n bmi EmitBad\n cmp InputRead+2\n bcc EmitGood\n bne EmitBad\n lda $00\n cmp InputRead+1\n bcs EmitBad\nEmitGood:\n pla\n sta ($00),y\n inc $00\n bne EmitExit\n inc $01\n jsr WaitNormalNMI\nEmitExit:\n rts\nEmitBad:\n pla\n jmp NestedBad\nCPUReader:\n lda #0\n pha\n lda InputRead+2\n cmp #$80\n beq LastCached\n bcs ReaderBad\n jsr Prefetch\n pla\n rts\nLastCached:\n inc InputRead+2\n pla\n rts\nReaderBad:\n pla\nNestedBad:\n pla\n pla\n sec\n rts\nPrefetch:\nInputRead:\n lda $7fff\n sta CPUReader+1\n inc InputRead+1\n bne PrefetchExit\n inc InputRead+2\nPrefetchExit:\n rts\nFetch:\n lda $da26\n bne ReadByte\n lda $da27\n bne BorrowHigh\nCarrierMeta:\n lda #0\n and #3\n sta $5130\nCarrierLow:\n lda #0\n sta $5127\n sta $512b\n bit $2002\n lda CarrierMeta+1\n lsr a\n lsr a\n lsr a\n lsr a\n lsr a\n ora #$1c\n sta $2006\n lda CarrierMeta+1\n and #$1c\n asl a\n asl a\n asl a\n sta $2006\n lda $2007\n lda $2007\n sta $da26\n lda $2007\n sta $da27\n lda $2007\n sta CarrierLow+1\n lda $2007\n sta CarrierMeta+1\n lda $da26\n bne ReadByte\nBorrowHigh:\n dec $da27\nReadByte:\n dec $da26\n lda $2007\n rts\n.segment \"AUX\"\nStartLow: .byte $c3,$44,$34,$f3\nStartHigh: .byte $6b,$6f,$76,$67\nBanks: .byte 5,6,5,6\nInitialLow: .byte 71,0,42\nInitialMeta: .byte 44,0,85\n.segment \"WAIT\"\nWaitNormalNMI:\n php\n pha\n lda $00\n pha\n lda $01\n pha\n lda #0\n sta $5113\n sta $0139\n lda $0779\n sta $2000\nAwaitNMI:\n bit $0139\n bpl AwaitNMI\n lda $0779\n and #$7b\n sta $2000\nActiveBank:\n lda #0\n sta $5113\n pla\n sta $01\n pla\n sta $00\n pla\n plp\n rts\n",
+  "symbols": {
+    "Entry": 55852,
+    "Exit": 55894,
+    "Pass": 55902,
+    "Actor": 55902,
+    "PassExit": 55933,
+    "Transfer": 55934,
+    "TransferByte": 55952,
+    "TransferStore": 55955,
+    "TransferBad": 55971,
+    "PrimeDecode": 55973,
+    "Decode": 55997,
+    "Next": 56007,
+    "Short": 56054,
+    "Copy": 56055,
+    "SourceNext": 56066,
+    "Literal": 56071,
+    "Lit": 56072,
+    "Finished": 56083,
+    "DecodeBad": 56092,
+    "Emit": 56094,
+    "EmitGood": 56113,
+    "EmitExit": 56125,
+    "EmitBad": 56126,
+    "CPUReader": 56130,
+    "LastCached": 56147,
+    "ReaderBad": 56152,
+    "NestedBad": 56153,
+    "Prefetch": 56157,
+    "InputRead": 56157,
+    "PrefetchExit": 56171,
+    "Fetch": 56172,
+    "CarrierMeta": 56182,
+    "CarrierLow": 56189,
+    "BorrowHigh": 56256,
+    "ReadByte": 56259,
+    "StartLow": 55143,
+    "StartHigh": 55147,
+    "Banks": 55151,
+    "InitialLow": 55155,
+    "InitialMeta": 55158,
+    "WaitNormalNMI": 55552,
+    "AwaitNMI": 55574,
+    "ActiveBank": 55587
+  },
+  "sizes": {
+    "EXT": 414,
+    "AUX": 18,
+    "SPLIT": 0,
+    "WAIT": 49
+  },
+  "runtime_fits": true,
+  "runtime_limits": {
+    "EXT": [
+      55852,
+      466
+    ],
+    "AUX": [
+      55143,
+      25
+    ],
+    "SPLIT": [
+      55619,
+      22
+    ],
+    "WAIT": [
+      55552,
+      67
+    ]
+  },
+  "rows": [
+    {
+      "tag": 10,
+      "encoded_bytes": [
+        5181,
+        4284
+      ],
+      "output_SHA256": [
+        "8e03bbbc1679dc2fa3007f6c8ced7e28ce751b9e15bf1d68c40b0728751787c1",
+        "1b60163d2b4876a45272fa50fbae6f53ffc241a98f36378723246ee3a99ac583"
+      ],
+      "real_splits": [
+        {
+          "bank": 5,
+          "index": 18,
+          "remaining": 587,
+          "pos": 433,
+          "limit": 1020,
+          "base": 1126420,
+          "next_low": 77,
+          "next_meta": 0,
+          "encoded_boundary": 5181
+        },
+        {
+          "bank": 6,
+          "index": 18,
+          "remaining": 0,
+          "pos": 637,
+          "limit": 637,
+          "base": 1353748,
+          "next_low": 71,
+          "next_meta": 44,
+          "encoded_boundary": 9465
+        }
+      ],
+      "run": {
+        "success": true,
+        "exact": [
+          true,
+          true
+        ],
+        "cycles": 2499773,
+        "phase_cycles": {
+          "pass1": 22,
+          "pass2": 446572,
+          "decode0": 883655,
+          "decode1": 1719615
+        },
+        "output_writes": [
+          8192,
+          8192
+        ],
+        "minimum_unread_gap": [
+          1,
+          1
+        ],
+        "stage_writes": 9465,
+        "PPU_reads": 19030,
+        "component_wait_seams": 64,
+        "AXYP_SP": [
+          0,
+          0,
+          0,
+          50,
+          215
+        ],
+        "component_steps": 630798,
+        "cycles_by_region": {
+          "entry": 81,
+          "pass_setup": 82,
+          "transfer": 502301,
+          "linked_PPU_reader": 381224,
+          "prime": 68,
+          "prefetch_reader": 511298,
+          "token_decoder": 456599,
+          "emit_and_unread_guard": 642616,
+          "component_wait_seam": 5504
+        },
+        "routine_visits": {
+          "Fetch": 18930,
+          "CPUReader": 9465,
+          "Prefetch": 9465,
+          "Emit": 16384
+        },
+        "input_prefetch_reads": [
+          5181,
+          4284
+        ],
+        "no_prefetch_past_8000": true,
+        "live_caller_stack_preserved": true,
+        "public_fixture_AXYP_ZP_SP_preserved": false,
+        "RAM7_unchanged": true,
+        "D800_unchanged": true,
+        "split_snapshots": [
+          {
+            "pass_number": 1,
+            "remaining": 587,
+            "next_low": 77,
+            "next_meta": 0,
+            "PPUv": 7606,
+            "physical_page": 76
+          },
+          {
+            "pass_number": 2,
+            "remaining": 587,
+            "next_low": 77,
+            "next_meta": 0,
+            "PPUv": 7606,
+            "physical_page": 76
+          }
+        ],
+        "fault_used": false
+      }
+    },
+    {
+      "tag": 11,
+      "encoded_bytes": [
+        2508,
+        6157
+      ],
+      "output_SHA256": [
+        "09a09233d44ae85717b2a791b31ec6c3777eba32846521ea632cf3802694c2c8",
+        "6629db106a2944cc8424ad67d76f38e32bb4fe65dccffe4fb2a6014db9e4e730"
+      ],
+      "real_splits": [
+        {
+          "bank": 5,
+          "index": 19,
+          "remaining": 900,
+          "pos": 120,
+          "limit": 1020,
+          "base": 1918996,
+          "next_low": 87,
+          "next_meta": 3,
+          "encoded_boundary": 2508
+        },
+        {
+          "bank": 6,
+          "index": 19,
+          "remaining": 0,
+          "pos": 225,
+          "limit": 225,
+          "base": 1484116,
+          "next_low": 42,
+          "next_meta": 85,
+          "encoded_boundary": 8665
+        }
+      ],
+      "run": {
+        "success": true,
+        "exact": [
+          true,
+          true
+        ],
+        "cycles": 2396827,
+        "phase_cycles": {
+          "pass1": 22,
+          "pass2": 409021,
+          "decode0": 809353,
+          "decode1": 1489334
+        },
+        "output_writes": [
+          8192,
+          8192
+        ],
+        "minimum_unread_gap": [
+          1,
+          1
+        ],
+        "stage_writes": 8665,
+        "PPU_reads": 17440,
+        "component_wait_seams": 64,
+        "AXYP_SP": [
+          0,
+          0,
+          0,
+          50,
+          215
+        ],
+        "component_steps": 607000,
+        "cycles_by_region": {
+          "entry": 81,
+          "pass_setup": 82,
+          "transfer": 459859,
+          "linked_PPU_reader": 349364,
+          "prime": 68,
+          "prefetch_reader": 468083,
+          "token_decoder": 466400,
+          "emit_and_unread_guard": 647386,
+          "component_wait_seam": 5504
+        },
+        "routine_visits": {
+          "Fetch": 17330,
+          "CPUReader": 8665,
+          "Prefetch": 8665,
+          "Emit": 16384
+        },
+        "input_prefetch_reads": [
+          2508,
+          6157
+        ],
+        "no_prefetch_past_8000": true,
+        "live_caller_stack_preserved": true,
+        "public_fixture_AXYP_ZP_SP_preserved": false,
+        "RAM7_unchanged": true,
+        "D800_unchanged": true,
+        "split_snapshots": [
+          {
+            "pass_number": 1,
+            "remaining": 900,
+            "next_low": 87,
+            "next_meta": 3,
+            "PPUv": 7293,
+            "physical_page": 850
+          },
+          {
+            "pass_number": 2,
+            "remaining": 900,
+            "next_low": 87,
+            "next_meta": 3,
+            "PPUv": 7293,
+            "physical_page": 850
+          }
+        ],
+        "fault_used": false
+      }
+    }
+  ],
+  "focused_faults": [
+    {
+      "kind": "stage",
+      "ordinal": 1,
+      "run": {
+        "success": false,
+        "exact": [
+          false,
+          false
+        ],
+        "cycles": 265,
+        "phase_cycles": {
+          "pass1": 22
+        },
+        "output_writes": [
+          0,
+          0
+        ],
+        "minimum_unread_gap": [
+          8193,
+          8193
+        ],
+        "stage_writes": 1,
+        "PPU_reads": 6,
+        "component_wait_seams": 0,
+        "AXYP_SP": [
+          0,
+          0,
+          0,
+          177,
+          215
+        ],
+        "component_steps": 76,
+        "cycles_by_region": {
+          "entry": 44,
+          "pass_setup": 43,
+          "transfer": 52,
+          "linked_PPU_reader": 126
+        },
+        "routine_visits": {
+          "Fetch": 1,
+          "CPUReader": 0,
+          "Prefetch": 0,
+          "Emit": 0
+        },
+        "input_prefetch_reads": [
+          0,
+          0
+        ],
+        "no_prefetch_past_8000": true,
+        "live_caller_stack_preserved": true,
+        "public_fixture_AXYP_ZP_SP_preserved": false,
+        "RAM7_unchanged": true,
+        "D800_unchanged": true,
+        "split_snapshots": [],
+        "fault_used": true
+      }
+    },
+    {
+      "kind": "input",
+      "ordinal": 6,
+      "run": {
+        "success": false,
+        "exact": [
+          false,
+          false
+        ],
+        "cycles": 446814,
+        "phase_cycles": {
+          "pass1": 22,
+          "pass2": 446572
+        },
+        "output_writes": [
+          0,
+          0
+        ],
+        "minimum_unread_gap": [
+          8193,
+          8193
+        ],
+        "stage_writes": 9465,
+        "PPU_reads": 9521,
+        "component_wait_seams": 0,
+        "AXYP_SP": [
+          0,
+          0,
+          0,
+          177,
+          215
+        ],
+        "component_steps": 104725,
+        "cycles_by_region": {
+          "entry": 58,
+          "pass_setup": 84,
+          "transfer": 255934,
+          "linked_PPU_reader": 190738
+        },
+        "routine_visits": {
+          "Fetch": 9466,
+          "CPUReader": 0,
+          "Prefetch": 0,
+          "Emit": 0
+        },
+        "input_prefetch_reads": [
+          0,
+          0
+        ],
+        "no_prefetch_past_8000": true,
+        "live_caller_stack_preserved": true,
+        "public_fixture_AXYP_ZP_SP_preserved": false,
+        "RAM7_unchanged": true,
+        "D800_unchanged": true,
+        "split_snapshots": [
+          {
+            "pass_number": 1,
+            "remaining": 587,
+            "next_low": 77,
+            "next_meta": 0,
+            "PPUv": 7606,
+            "physical_page": 76
+          }
+        ],
+        "fault_used": true
+      }
+    }
+  ],
+  "public_caller_fixture": {
+    "success": true,
+    "exact": [
+      true,
+      true
+    ],
+    "cycles": 2499946,
+    "phase_cycles": {
+      "pass1": 97,
+      "pass2": 446647,
+      "decode0": 883730,
+      "decode1": 1719690
+    },
+    "output_writes": [
+      8192,
+      8192
+    ],
+    "minimum_unread_gap": [
+      1,
+      1
+    ],
+    "stage_writes": 9465,
+    "PPU_reads": 19030,
+    "component_wait_seams": 64,
+    "AXYP_SP": [
+      10,
+      57,
+      103,
+      113,
+      215
+    ],
+    "component_steps": 630855,
+    "cycles_by_region": {
+      "caller_fixture": 173,
+      "entry": 81,
+      "pass_setup": 82,
+      "transfer": 502301,
+      "linked_PPU_reader": 381224,
+      "prime": 68,
+      "prefetch_reader": 511298,
+      "token_decoder": 456599,
+      "emit_and_unread_guard": 642616,
+      "component_wait_seam": 5504
+    },
+    "routine_visits": {
+      "Fetch": 18930,
+      "CPUReader": 9465,
+      "Prefetch": 9465,
+      "Emit": 16384
+    },
+    "input_prefetch_reads": [
+      5181,
+      4284
+    ],
+    "no_prefetch_past_8000": true,
+    "live_caller_stack_preserved": true,
+    "public_fixture_AXYP_ZP_SP_preserved": true,
+    "RAM7_unchanged": true,
+    "D800_unchanged": true,
+    "split_snapshots": [
+      {
+        "pass_number": 1,
+        "remaining": 587,
+        "next_low": 77,
+        "next_meta": 0,
+        "PPUv": 7606,
+        "physical_page": 76
+      },
+      {
+        "pass_number": 2,
+        "remaining": 587,
+        "next_low": 77,
+        "next_meta": 0,
+        "PPUv": 7606,
+        "physical_page": 76
+      }
+    ],
+    "fault_used": false
+  },
+  "eof_boundary": {
+    "passed": true,
+    "cases": [
+      {
+        "source_pointer": 32767,
+        "source_reads": [
+          1,
+          0
+        ],
+        "returned_A": 60,
+        "returned_SP": 215,
+        "cycles": 59,
+        "extra_request_unwinds_decoder": false
+      },
+      {
+        "source_pointer": 32768,
+        "source_reads": [
+          0,
+          0
+        ],
+        "returned_A": 60,
+        "returned_SP": 215,
+        "cycles": 30,
+        "extra_request_unwinds_decoder": false
+      },
+      {
+        "source_pointer": 33024,
+        "source_reads": [
+          0,
+          0
+        ],
+        "returned_A": 63,
+        "returned_SP": 215,
+        "cycles": 36,
+        "extra_request_unwinds_decoder": true
+      }
+    ]
+  },
+  "rejected_for_speed": true,
+  "source_budget": {
+    "EXT_AUX_used": 432,
+    "source512_maximum": 512,
+    "WAIT_used": 49,
+    "WAIT_maximum": 67,
+    "original_generic_blocking_source_preserved_in_candidate": false,
+    "combined_generic_specialized_funded": false
+  },
+  "cost_scope": "RP2A03 instruction cycles from component bus; wait flags are immediately ready. No real normal-NMI, video or wall-clock wait included.",
+  "baseline_scope": "Historical actual A146 Start music704879 cycles, not a fresh matched AEC2 baseline. Candidate is rejected even against this slower historical value.",
+  "cost_findings": [
+    "Copy plus independent source replay/readback alone costs883633 Jay /809331 Steve cycles, before CPU decode; the entire old actual Jay load was704879.",
+    "The SMC reader costs511298/468083 cycles across9465/8665 logical bytes, about54 cycles per byte before its caller JSR is counted. Its nested Prefetch call and PHA/PLA dominate.",
+    "Per-output Emit and unread-input guard cost642616/647386 cycles across16384 writes, about39 cycles per output before caller JSR. Per-byte pointer increments also replace old fast indexed runs.",
+    "Token decoder itself costs456599/466400 cycles, linked PPU fetch381224/349364, and transfer loop502301/459859.",
+    "Sharing Prefetch inline saves12 cycles per input (113580/103980) and removing the immediate copy-pass readback CMP saves about5 per input (47325/43325). Those optimistic savings still leave more than2.2m cycles, so they do not support another candidate.",
+    "A plausible faster direction requires direct-PPU token/decoder optimization or a substantially smaller compatible stream, rather than this extra staging and replay. Neither is demonstrated or authorized as a new candidate here."
+  ],
+  "scope": "6502 component execution and small caller save/restore fixture, no source mount integration.",
+  "remaining": [
+    "Runtime/source coexistence with all original blocking callers.",
+    "Parent raw mount and real normal-NMI/IRQ/cache-header publication qualification.",
+    "Carrier-header faults, arbitrary malformed encoded input, retry/cache-header commit and partial-output native isolation.",
+    "Native wall time, input cadence, visible pixels, and exact-hash delivery."
+  ]
+}

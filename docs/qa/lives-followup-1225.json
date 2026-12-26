@@ -1,0 +1,53 @@
+{
+  "goal_complete": false,
+  "installed_unchanged": true,
+  "installed_SHA256": "aec2b8664a5d7de259098605aeb0a421e35042ed9cc1b4e3bfea6fdb952de1b8",
+  "source_SHA256": "1cdca1439ef9c4fd6b7adbb018f0707c65524bcaaa9d10c6c397fe2d2687db60",
+  "proofs": {
+    "Music_bank_staging_controller_1221": {
+      "path": "docs/qa/music-bank-controller-1225.json",
+      "SHA256": "c01d4afa321faa34e023499a5b8daa7ddbe150c3be7a7ed961992f9e5a1260b9",
+      "source": "tools/audit/study_music_bank_controller_1221.py",
+      "source_SHA256": "64d967a346a66b0de4cfa5abe9d72996991db29f30f181aba31b3289f83d7b43",
+      "scope": "Rejected for speed. Exact two-bank outputs and bounded input in a component fixture; no integrated public, interrupt or native qualification."
+    },
+    "Music_wait_raw_mount_1221": {
+      "path": "docs/qa/music-raw-wait-mount-1225.json",
+      "SHA256": "ae4154269e757bd10ae608d3d965951951a0c8884a0925d2d95849b3214e663f",
+      "source": "tools/audit/study_music_wait_raw_mount_1221.py",
+      "source_SHA256": "a606110bc9514b123ffed0f2f204f58e16fdba6238fc78b810e8a13a96600043",
+      "scope": "Isolated raw mount, one real Start and focused faults; no complete public composer. At least82 additional code bytes required;64 page waits are not a wall-time improvement."
+    },
+    "Jay_typed_postwrapper_tail_1221": {
+      "path": "docs/qa/jay-typed-postwrapper-tail-1225.json",
+      "SHA256": "561f10599c4059bb078dbb03cd667dae1568f763ee7f2b9d97de4882bfdea78f",
+      "source": "tools/audit/study_jay_typed_postwrapper_tail_1221.py",
+      "source_SHA256": "e4d871995e38361344ce37e58225ade625b8d7bac8e1d645c958201e3c5f25b0",
+      "scope": "Typed carry producer only. Both pending/skipped constructors and foreign callbacks pass; forced nested-NMI A/C map changes keep qualification held. No DMA/controller or cadence change."
+    },
+    "Music_Awindow_output_layout_1225": {
+      "path": "docs/qa/music-awindow-layout-1225.json",
+      "SHA256": "caa7c924f571bde208a1a805b8940b3247e5cb0e13bc7c5ac5cc499769711ae1",
+      "scope": "New output-window/ZP/scatter layout only. Hardware NMI remains disabled. Runtime32 comparison and future admission/interrupt/native work are separate."
+    }
+  },
+  "current_direction": "Keep physical low RAM0 for native NMI; stage generic output in A-window RAM5/6, preserve caller ZP00..07. Prove whole-loader behavior before enabling interrupts.",
+  "pending": [
+    "A-window32 public/output comparisons and exact mutable-code/data closure.",
+    "Typed continuous-NMI admission, real caller/stack/map/SMC/PPU state and native time/input/pixel qualification.",
+    "Public-loader code funding and full current Rogue-page indirect/alternate/DMC closure before any proposed lease.",
+    "Jay/Steve loader wall time, remaining character constructors and lives-screen exits."
+  ],
+  "cleanup": {
+    "path": "build/jay-fifo-source-milestone-1215/current.json",
+    "removed_generated_duplicate": true,
+    "bytes": 25560,
+    "SHA256": "c506b6bdfd004da306641032171f6ba366743580f5a94d0a9d688f3065e1ec3c",
+    "retained": "docs/qa/lives-progress-1221.json",
+    "scope": "Exact bytes compared before unlink; unique sources and evidence retained."
+  },
+  "usage": {
+    "stop_new_work_remaining_percent": 22,
+    "stop_before_remaining_percent": 20
+  }
+}
