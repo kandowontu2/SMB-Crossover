@@ -1,0 +1,183 @@
+{
+  "source_only": true,
+  "layout_only": true,
+  "source_qualified": false,
+  "native_qualified": false,
+  "installed": false,
+  "ROM_files": 0,
+  "Mesen": false,
+  "parent_SHA256": "aec2b8664a5d7de259098605aeb0a421e35042ed9cc1b4e3bfea6fdb952de1b8",
+  "parent_layout_source_SHA256": "1b783bc0e9a790366159dba2d30f31573ee6122e6b39fa3fbc7ca9ad4086573a",
+  "source_SHA256": "e33001a76a55436b5916e327db64cc5e6b8eb88bf4d7e4d8dba606617ca029ae",
+  "compact_parent_SHA256": "340c3b0b4225caa5e07c5ca64dd384dc68dff0d02c255cf67b829be3cbee721a",
+  "dormant": {
+    "EXT_bytes": 464,
+    "AUX_bytes": 24,
+    "SPLIT_bytes": 19,
+    "source_packet_used_bytes": 510,
+    "scalar_Copy_bytes": 8,
+    "paired_Copy_bytes": 16,
+    "Pulse_bytes": 14,
+    "Pulse": 55860,
+    "Fetch": 55928,
+    "code_SHA256": "cbd2e42b330d3815f2dfa77351d644917c75ba20b9207365d667b2aba11f7add",
+    "ReadSite0_still_Fetch": true,
+    "hardware_NMI_enable_unchanged": true
+  },
+  "full_admitted_layouts": [
+    {
+      "name": "FarCall",
+      "rejected": true,
+      "EXT_bytes": 516,
+      "EXT_limit": 466,
+      "EXT_deficit": 50,
+      "hypothetical_packet_bytes": 560,
+      "source_deficit": 48,
+      "scattered_HOOK_holes_only": 5,
+      "optimistic_EXT_deficit_even_if_five_bytes_were_usable": 45,
+      "gate_bytes": 45,
+      "gate_hex": "4ac905d025ad077349020d71070daf040d74070d46010d7507d00fad7a07c91ed0082cfb023003a93460a9ac60",
+      "gate_leaf": {
+        "passed": true,
+        "cases": 69632,
+        "exact_X_Y_SP": true,
+        "scope": "Finite detached45B leaf logic. No mapper loan, FarCall, native Start, interrupts or public return qualification."
+      },
+      "call_bytes": 21,
+      "entry_bytes": 5,
+      "exit_bytes": 26,
+      "symbols": {
+        "AdmissionCall": 55882,
+        "AdmissionLifetime": 55903,
+        "BlockingSetup": 55908,
+        "Single": 55940,
+        "BlockingFinish": 55966,
+        "Loaded": 55966,
+        "Pulse": 55860,
+        "Fetch": 55980,
+        "ReadSite0": 56258
+      },
+      "same_high_page": true,
+      "Pulse_positive_Fetch_negative": true,
+      "source": "FirstRow=61\nPastRow=65\n\n.segment \"BROWSER\"\nBrowser:\n pha\n lda $7308\n and #$90\n cmp #$80\n bne ButtonDone\n lda $73c9\n cmp #66\n bcc EarlierRow\n sbc #60\n bne Prep\nEarlierRow:\n lda $73ca\n bne ButtonDone\n lda $73c9\n cmp #41\n bne OlderMusic\n lda #15\n bne Prep\nOlderMusic:\n cmp #10\n bcc ButtonDone\n cmp #13\n bcs Other\n sbc #6\n bne Prep\nOther:\n cmp #42\n beq NeedSunny\n cmp #FirstRow\n bcc ButtonDone\n cmp #65\n beq NeedMini\n bcs ButtonDone\n lda #1\n bne Prep\nNeedMini:\n lda #2\n bne Prep\nNeedSunny:\n lda #0\nPrep:\n jsr LoadIfNeeded\nButtonDone:\n pla\n sta $016a\n lda #$3e\n sta $016c\n lda #$a1\n sta $016d\n lda #$e3\n jmp $015a\n.segment \"GAME\"\nGame:\n pha\n txa\n pha\n lda $6002\n cmp #5\n bne NotCV\n lda $5fe7\n beq Confirm\n cmp #4\n beq Getsu\n bcs Confirm\n adc #2\n bne GameLoad\nGetsu:\n lda #8\n bne GameLoad\n\nNotCV:\n cmp #16\n bne Skip16\n lda $730b\n and #96\n cmp #32\n bne Miss16_32\n lda #10\n bne GameLoad\nMiss16_32:\n cmp #64\n bne Confirm\n lda #11\n bne GameLoad\n\nSkip16:\n cmp #43\n bne Skip43\n lda $5ffe\n sbc #3\n cmp #2\n bcs Confirm\n adc #13\n bne GameLoad\nSkip43:\n cmp #6\n bne Skip6\n lda $5fe0\n cmp #1\n bne Confirm\n lda #15\n bne GameLoad\n\nSkip6:\n tax\n bne Plain\n lda $730a\n cmp #4\n bne Confirm\n lda #6\n bne GameLoad\nPlain:\n ldx #6\nSearch:\n cmp Owner,x\n beq Hit\n dex\n bpl Search\n bmi Confirm\nOwner: .byte 23,31,41,32,42,36,26\nIndexByOwner: .byte 0,1,2,7,8,9,12\nHit:\n lda IndexByOwner,x\nGameLoad:\n jsr LoadIfNeeded\nConfirm:\n pla\n tax\n pla\n sta $016a\n lda #$58\n sta $016c\n lda #$be\n sta $016d\n lda #$94\n jmp $015a\n.segment \"LOAD\"\nLoadIfNeeded:\n php\n sei\n pha\n txa\n pha\n tya\n pha\n lda $7da1\n pha\n lda #4\n jsr $80c2\n lda $dff1\n cmp #$59\n bne Restore\n lda $dff2\n cmp #11\n bne Restore\n tsx\n ldy $0104,x\n lda $dff0\n cmp Tags,y\n beq Restore\nCold:\n lda $0779\n and #$7b\n sta $2000\n lda #0\n sta $2001\n sta $4015\n ldx #7\nSaveZ:\n lda $00,x\n pha\n dex\n bpl SaveZ\n tya\n jsr Route\n tax\nPopZ:\n pla\n sta $00,x\n inx\n cpx #8\n bne PopZ\n lda $0146\n pha\n lda #0\n sta $0146\n sta $016a\n lda #$3d\n sta $016c\n lda #$a0\n sta $016d\n lda #$be\n jsr $015a\n pla\n sta $0146\n bit $2002\nVblank:\n bit $2002\n bpl Vblank\n lda $0742\n sta $2005\n lda $0743\n sta $2005\n lda $077a\n sta $2001\n lda $0779\n sta $2000\nRestore:\n pla\n jsr $80c2\n pla\n tay\n pla\n tax\n pla\n plp\n rts\nTags: .byte 83,67,77,49,50,51,90,71,97,98,99,100,101,102,103,104\n\nRoute:\n beq RestoreSunny\nMore:\n pha\n lda #0\n sta $dff0\n lda #1\n sta $5130\n lda #237\n sta $5127\n sta $512b\n bit $2002\n lda #$1e\n sta $2006\n ldx #0\n stx $2006\n lda $2007\nPageOne:\n lda $2007\n sta $da2c,x\n inx\n bne PageOne\n ldx #46\nPageTwo:\n lda $2007\n sta $dafe,x\n inx\n bne PageTwo\n ldx #44\nPageMeta:\n lda $2007\n cpx #20\n bcc SplitStore\n sta $d753,x\n bcs MetaDone\nSplitStore:\n sta $d942,x\nMetaDone:\n dex\n bne PageMeta\n jmp Dispatch\n.segment \"ARTHUR\"\nArthurEntry:\n lda $6002\n cmp #32\n beq Arthur\n jmp $a610\nArthur:\n lda #$ee\n sta $5117\n lda #5\n sta $5116\n jmp $c000\n\n.segment \"SUNNY\"\nRestoreSunny:\n sta $dff0\n sta $da26\n sta $da27\n lda #$ea\n sta $da2a\n lda #2\n sta $da2b\n ldx #2\n ldy #0\nSkipPage:\n jsr $d9e1\n iny\n bne SkipPage\n dex\n bne SkipPage\n ldy #99\nSkipTail:\n jsr $d9e1\n dey\n bne SkipTail\n lda #$4c\n sta $d8ab\n lda #$e1\n sta $d8ac\n lda #$d9\n sta $d8ad\n lda #5\n jsr Original\n lda #6\n jsr Original\n lda #$ad\n sta $d8ab\n lda #$53\n sta $dff0\n tya\n sta $5113\n rts\n.segment \"ORIGINAL\"\nOriginal:\n sta $5113\n lda #$60\n sta $d8cc\n lda #$20\n sta $d8e8\n sty $d8cb\n sty $d8e7\n jmp $d800\n\n.segment \"EXT\"\nDispatch:\n pla\n cmp #6\n bcs NewTag\n jmp LegacyRoute\nPulse:\n lda #0\n sta $0139\n lda $0779\n sta $2000\n jmp Fetch\nNewTag:\nExtended:\n pha\n stx $da26\n stx $da27\n tax\nAdmissionCall:\n sta $016a\n lda #<PulseGate\n sta $016c\n lda #>PulseGate\n sta $016d\n lda #$be\n jsr $015a\n sta ReadSite0+1\nAdmissionLifetime:\n bmi BlockingSetup\n inc $0775\nBlockingSetup:\n lda StreamStart-6,x\nSelectorSave:\n pha\n and #$7f\n sta Index+1\n lda #<Refill\n sta RefillCall+1\n lda #>Refill\n sta RefillCall+2\n lda #5\n jsr Decode\nSelectorPop:\n pla\n bpl Single\n lda #6\n jsr Decode\nSingle:\n bit ReadSite0+1\n bmi BlockingFinish\n lda $0779\n and #$7b\n sta $2000\n lda #$ff\n sta $0139\n dec $0775\n lda #$1e\n sta $077a\nBlockingFinish:\nLoaded:\n pla\n tax\n lda Tags,x\n sta $dff0\n lda #0\n sta $5113\n rts\nFetch:\n lda $da26\n bne ReadByte\nCheckHigh:\n lda $da27\n beq RefillCall\nBorrowHigh:\n dec $da27\nReadByte:\n dec $da26\n lda $2007\n rts\nRefillCall:\n jmp $d9e1\nRefill:\n txa\n pha\nIndex:\n ldx #0\n lda Meta,x\n and #3\n sta $5130\n lda Lower,x\n sta $5127\n sta $512b\n bit $2002\n lda Meta,x\n lsr a\n lsr a\n lsr a\n lsr a\n lsr a\n pha\n ora #$1c\n sta $2006\n lda Meta,x\n and #$1c\n asl a\n asl a\n asl a\n sta $2006\n eor #$ff\n clc\n adc #1\n sta $da26\n pla\n eor #3\n adc #0\n sta $da27\n lda $2007\n cpx #16\n bcc PriorSuffix\n lda $2007\n sta $da26\n lda $2007\n sta $da27\n lda $2007\n sta Lower,x\n lda $2007\n sta Meta,x\n jmp ReadyByte\nPriorSuffix:\n inc Index+1\nReadyByte:\n pla\n tax\nRead:\n jmp Fetch\nLower: .byte 91,130,132,134,136,192,193,194,195,203,209,215,165,166,167,168,171,67,71,42,160,186,71,169\nLegacyRoute:\n stx $da26\n stx $da27\n stx $da2b\n tax\n pha\n cmp #2\n bne Two\n lda #111\n sta $da2a\n lda #5\n jsr OldDecode\n jmp Loaded\nTwo:\n lda #1\n sta $da2b\n lda #52\n cpx #1\n beq Core\n lda #220\nCore:\n sta $da2a\n lda #5\n jsr OldDecode\n pla\n pha\n cmp #1\n beq Score\n tax\n lda Pages-3,x\n sta $da2a\n lda #0\n sta $da26\n sta $da27\n ldy Low-3,x\n lda High-3,x\n tax\n cpy #0\n beq Check\nTail:\n jsr $d9e1\n dey\n bne Tail\nCheck:\n cpx #0\n beq Score\nPage:\n jsr $d9e1\n iny\n bne Page\n dex\n bne Page\nScore:\n lda #6\n jsr OldDecode\n jmp Loaded\nDecode:\nOldDecode:\n sta $0145\n sta $5115\n lda #0\n sta $04\n lda #$a0\n sta $05\nNext:\n ldy #0\nReadSite0:\n jsr Fetch\n bmi Match\n tax\nLit:\nReadSite1:\n txa\n cmp $da26\n bcs LiteralSlow\n eor #$ff\n adc $da26\n sta $da26\nLiteralFast:\n lda $2007\n sta ($04),y\n iny\n dex\n bpl LiteralFast\n bmi Advance\nLiteralSlow:\n jsr Fetch\n sta ($04),y\n iny\n dex\n bpl LiteralSlow\n bmi Advance\nMatch:\n tax\n ora #$f0\n sta $07\nReadSite2:\n jsr Fetch\n clc\n adc $04\n sta $06\n lda $07\n adc $05\n sta $07\n txa\n lsr a\n lsr a\n lsr a\n lsr a\n sec\n sbc #5\n cmp #10\n bne Short\nReadSite3:\n jsr Fetch\nShort:\n tax\nCopy:\n lda ($06),y\n sta ($04),y\n iny\n dex\n bne Copy\nAdvance:\n tya\n clc\n adc $04\n sta $04\n bcc Next\n inc $05\n lda $05\n cmp #$c0\n bne Next\n lda #$8e\n sta $0145\n sta $5115\n rts\n\n.segment \"GB\"\n\nGbEntry:\n jsr $dd93\n beq GbOld\n stx $5116\n cmp $dff0\n bne GbOld\n cmp #$65\n beq $a580\n lda #$ee\n sta $5117\n sty $5116\n jmp $c000\nGbOld:\n lda #$a6\n jmp $9a06\n\n.segment \"AUX\"\nMeta: .byte 28,17,17,17,17,10,26,26,22,18,18,22,53,1,1,1,0,12,44,85,122,117,118,73\n\n.segment \"SPLIT\"\nStreamStart: .byte 128,12,144,17,146,147,148,149,150,23\nPages: .byte 225,230,233\nHigh: .byte 2,0,2\nLow: .byte 169,35,58\n\n.segment \"GATE\"\nPulseGate:\n lsr a\n cmp #5\n bne Refuse\n lda $7307\n eor #2\n ora $0771\n ora $04af\n ora $0774\n ora $0146\n ora $0775\n bne Refuse\n lda $077a\n cmp #$1e\n bne Refuse\n bit $02fb\n bmi Refuse\n lda #<Pulse\n rts\nRefuse:\n lda #<Fetch\n rts\n",
+      "images_SHA256": {
+        "BROWSER": "5286c26a3f3fbd928095d9ee80200bea998ca6d221b88b6a8a8a6aaafc3a408a",
+        "GAME": "8254b99e22b5fe6d58f955510893c0733a67b3659582561c82536c170b9726d7",
+        "LOAD": "65093f4405000d19bb9a11e9613b733add78cef577b4733a862a47e32b5c4032",
+        "ARTHUR": "d11fb5c707d60d2a9405992f9a441cdb2b69918b7f00344154d73f9be8f9d34b",
+        "SUNNY": "d59dc2642c5fc23a4e9a634eda222e73a5df2b84347459ea2374bac85bf352a9",
+        "ORIGINAL": "b6b96985f74f076804529206c67036d7ceb56a496d3da5bc38a5afb9af703cf5",
+        "GB": "f40c7c7ce0f5016228633b5882f3818f5d244bb939e1c2bf946929725174282b",
+        "EXT": "465fe1f37242e3176421f89ef306bbf68dc6dc2896681636e026c0d399195c4d",
+        "AUX": "23373c7989784278e9198fec7073120c83f021ea9709d33b9d1d2d16b03f2cee",
+        "SPLIT": "98bb2f062d0550ddf3b92616a7dfba8fdf99610ac19ce88fe1163e8a48f347a7",
+        "GATE": "b20371113922a0f0f8fa486969563d7b501229c9f4ae6ae40b8604a29531fcc4"
+      }
+    },
+    {
+      "name": "hardware_A62_loan",
+      "rejected": true,
+      "EXT_bytes": 512,
+      "EXT_limit": 466,
+      "EXT_deficit": 46,
+      "hypothetical_packet_bytes": 556,
+      "source_deficit": 44,
+      "scattered_HOOK_holes_only": 5,
+      "optimistic_EXT_deficit_even_if_five_bytes_were_usable": 41,
+      "gate_bytes": 45,
+      "gate_hex": "4ac905d025ad077349020d71070daf040d74070d46010d7507d00fad7a07c91ed0082cfb023003a93460a9a860",
+      "gate_leaf": {
+        "passed": true,
+        "cases": 69632,
+        "exact_X_Y_SP": true,
+        "scope": "Finite detached45B leaf logic. No mapper loan, FarCall, native Start, interrupts or public return qualification."
+      },
+      "call_bytes": 17,
+      "entry_bytes": 5,
+      "exit_bytes": 26,
+      "symbols": {
+        "AdmissionCall": 55882,
+        "AdmissionLifetime": 55899,
+        "BlockingSetup": 55904,
+        "Single": 55936,
+        "BlockingFinish": 55962,
+        "Loaded": 55962,
+        "Pulse": 55860,
+        "Fetch": 55976,
+        "ReadSite0": 56254
+      },
+      "same_high_page": true,
+      "Pulse_positive_Fetch_negative": true,
+      "source": "FirstRow=61\nPastRow=65\n\n.segment \"BROWSER\"\nBrowser:\n pha\n lda $7308\n and #$90\n cmp #$80\n bne ButtonDone\n lda $73c9\n cmp #66\n bcc EarlierRow\n sbc #60\n bne Prep\nEarlierRow:\n lda $73ca\n bne ButtonDone\n lda $73c9\n cmp #41\n bne OlderMusic\n lda #15\n bne Prep\nOlderMusic:\n cmp #10\n bcc ButtonDone\n cmp #13\n bcs Other\n sbc #6\n bne Prep\nOther:\n cmp #42\n beq NeedSunny\n cmp #FirstRow\n bcc ButtonDone\n cmp #65\n beq NeedMini\n bcs ButtonDone\n lda #1\n bne Prep\nNeedMini:\n lda #2\n bne Prep\nNeedSunny:\n lda #0\nPrep:\n jsr LoadIfNeeded\nButtonDone:\n pla\n sta $016a\n lda #$3e\n sta $016c\n lda #$a1\n sta $016d\n lda #$e3\n jmp $015a\n.segment \"GAME\"\nGame:\n pha\n txa\n pha\n lda $6002\n cmp #5\n bne NotCV\n lda $5fe7\n beq Confirm\n cmp #4\n beq Getsu\n bcs Confirm\n adc #2\n bne GameLoad\nGetsu:\n lda #8\n bne GameLoad\n\nNotCV:\n cmp #16\n bne Skip16\n lda $730b\n and #96\n cmp #32\n bne Miss16_32\n lda #10\n bne GameLoad\nMiss16_32:\n cmp #64\n bne Confirm\n lda #11\n bne GameLoad\n\nSkip16:\n cmp #43\n bne Skip43\n lda $5ffe\n sbc #3\n cmp #2\n bcs Confirm\n adc #13\n bne GameLoad\nSkip43:\n cmp #6\n bne Skip6\n lda $5fe0\n cmp #1\n bne Confirm\n lda #15\n bne GameLoad\n\nSkip6:\n tax\n bne Plain\n lda $730a\n cmp #4\n bne Confirm\n lda #6\n bne GameLoad\nPlain:\n ldx #6\nSearch:\n cmp Owner,x\n beq Hit\n dex\n bpl Search\n bmi Confirm\nOwner: .byte 23,31,41,32,42,36,26\nIndexByOwner: .byte 0,1,2,7,8,9,12\nHit:\n lda IndexByOwner,x\nGameLoad:\n jsr LoadIfNeeded\nConfirm:\n pla\n tax\n pla\n sta $016a\n lda #$58\n sta $016c\n lda #$be\n sta $016d\n lda #$94\n jmp $015a\n.segment \"LOAD\"\nLoadIfNeeded:\n php\n sei\n pha\n txa\n pha\n tya\n pha\n lda $7da1\n pha\n lda #4\n jsr $80c2\n lda $dff1\n cmp #$59\n bne Restore\n lda $dff2\n cmp #11\n bne Restore\n tsx\n ldy $0104,x\n lda $dff0\n cmp Tags,y\n beq Restore\nCold:\n lda $0779\n and #$7b\n sta $2000\n lda #0\n sta $2001\n sta $4015\n ldx #7\nSaveZ:\n lda $00,x\n pha\n dex\n bpl SaveZ\n tya\n jsr Route\n tax\nPopZ:\n pla\n sta $00,x\n inx\n cpx #8\n bne PopZ\n lda $0146\n pha\n lda #0\n sta $0146\n sta $016a\n lda #$3d\n sta $016c\n lda #$a0\n sta $016d\n lda #$be\n jsr $015a\n pla\n sta $0146\n bit $2002\nVblank:\n bit $2002\n bpl Vblank\n lda $0742\n sta $2005\n lda $0743\n sta $2005\n lda $077a\n sta $2001\n lda $0779\n sta $2000\nRestore:\n pla\n jsr $80c2\n pla\n tay\n pla\n tax\n pla\n plp\n rts\nTags: .byte 83,67,77,49,50,51,90,71,97,98,99,100,101,102,103,104\n\nRoute:\n beq RestoreSunny\nMore:\n pha\n lda #0\n sta $dff0\n lda #1\n sta $5130\n lda #237\n sta $5127\n sta $512b\n bit $2002\n lda #$1e\n sta $2006\n ldx #0\n stx $2006\n lda $2007\nPageOne:\n lda $2007\n sta $da2c,x\n inx\n bne PageOne\n ldx #46\nPageTwo:\n lda $2007\n sta $dafe,x\n inx\n bne PageTwo\n ldx #44\nPageMeta:\n lda $2007\n cpx #20\n bcc SplitStore\n sta $d753,x\n bcs MetaDone\nSplitStore:\n sta $d942,x\nMetaDone:\n dex\n bne PageMeta\n jmp Dispatch\n.segment \"ARTHUR\"\nArthurEntry:\n lda $6002\n cmp #32\n beq Arthur\n jmp $a610\nArthur:\n lda #$ee\n sta $5117\n lda #5\n sta $5116\n jmp $c000\n\n.segment \"SUNNY\"\nRestoreSunny:\n sta $dff0\n sta $da26\n sta $da27\n lda #$ea\n sta $da2a\n lda #2\n sta $da2b\n ldx #2\n ldy #0\nSkipPage:\n jsr $d9e1\n iny\n bne SkipPage\n dex\n bne SkipPage\n ldy #99\nSkipTail:\n jsr $d9e1\n dey\n bne SkipTail\n lda #$4c\n sta $d8ab\n lda #$e1\n sta $d8ac\n lda #$d9\n sta $d8ad\n lda #5\n jsr Original\n lda #6\n jsr Original\n lda #$ad\n sta $d8ab\n lda #$53\n sta $dff0\n tya\n sta $5113\n rts\n.segment \"ORIGINAL\"\nOriginal:\n sta $5113\n lda #$60\n sta $d8cc\n lda #$20\n sta $d8e8\n sty $d8cb\n sty $d8e7\n jmp $d800\n\n.segment \"EXT\"\nDispatch:\n pla\n cmp #6\n bcs NewTag\n jmp LegacyRoute\nPulse:\n lda #0\n sta $0139\n lda $0779\n sta $2000\n jmp Fetch\nNewTag:\nExtended:\n pha\n stx $da26\n stx $da27\n tax\nAdmissionCall:\n ldy #$8e\n lda #$be\n sta $5115\n txa\n jsr PulseGate\n sty $5115\n sta ReadSite0+1\nAdmissionLifetime:\n bmi BlockingSetup\n inc $0775\nBlockingSetup:\n lda StreamStart-6,x\nSelectorSave:\n pha\n and #$7f\n sta Index+1\n lda #<Refill\n sta RefillCall+1\n lda #>Refill\n sta RefillCall+2\n lda #5\n jsr Decode\nSelectorPop:\n pla\n bpl Single\n lda #6\n jsr Decode\nSingle:\n bit ReadSite0+1\n bmi BlockingFinish\n lda $0779\n and #$7b\n sta $2000\n lda #$ff\n sta $0139\n dec $0775\n lda #$1e\n sta $077a\nBlockingFinish:\nLoaded:\n pla\n tax\n lda Tags,x\n sta $dff0\n lda #0\n sta $5113\n rts\nFetch:\n lda $da26\n bne ReadByte\nCheckHigh:\n lda $da27\n beq RefillCall\nBorrowHigh:\n dec $da27\nReadByte:\n dec $da26\n lda $2007\n rts\nRefillCall:\n jmp $d9e1\nRefill:\n txa\n pha\nIndex:\n ldx #0\n lda Meta,x\n and #3\n sta $5130\n lda Lower,x\n sta $5127\n sta $512b\n bit $2002\n lda Meta,x\n lsr a\n lsr a\n lsr a\n lsr a\n lsr a\n pha\n ora #$1c\n sta $2006\n lda Meta,x\n and #$1c\n asl a\n asl a\n asl a\n sta $2006\n eor #$ff\n clc\n adc #1\n sta $da26\n pla\n eor #3\n adc #0\n sta $da27\n lda $2007\n cpx #16\n bcc PriorSuffix\n lda $2007\n sta $da26\n lda $2007\n sta $da27\n lda $2007\n sta Lower,x\n lda $2007\n sta Meta,x\n jmp ReadyByte\nPriorSuffix:\n inc Index+1\nReadyByte:\n pla\n tax\nRead:\n jmp Fetch\nLower: .byte 91,130,132,134,136,192,193,194,195,203,209,215,165,166,167,168,171,67,71,42,160,186,71,169\nLegacyRoute:\n stx $da26\n stx $da27\n stx $da2b\n tax\n pha\n cmp #2\n bne Two\n lda #111\n sta $da2a\n lda #5\n jsr OldDecode\n jmp Loaded\nTwo:\n lda #1\n sta $da2b\n lda #52\n cpx #1\n beq Core\n lda #220\nCore:\n sta $da2a\n lda #5\n jsr OldDecode\n pla\n pha\n cmp #1\n beq Score\n tax\n lda Pages-3,x\n sta $da2a\n lda #0\n sta $da26\n sta $da27\n ldy Low-3,x\n lda High-3,x\n tax\n cpy #0\n beq Check\nTail:\n jsr $d9e1\n dey\n bne Tail\nCheck:\n cpx #0\n beq Score\nPage:\n jsr $d9e1\n iny\n bne Page\n dex\n bne Page\nScore:\n lda #6\n jsr OldDecode\n jmp Loaded\nDecode:\nOldDecode:\n sta $0145\n sta $5115\n lda #0\n sta $04\n lda #$a0\n sta $05\nNext:\n ldy #0\nReadSite0:\n jsr Fetch\n bmi Match\n tax\nLit:\nReadSite1:\n txa\n cmp $da26\n bcs LiteralSlow\n eor #$ff\n adc $da26\n sta $da26\nLiteralFast:\n lda $2007\n sta ($04),y\n iny\n dex\n bpl LiteralFast\n bmi Advance\nLiteralSlow:\n jsr Fetch\n sta ($04),y\n iny\n dex\n bpl LiteralSlow\n bmi Advance\nMatch:\n tax\n ora #$f0\n sta $07\nReadSite2:\n jsr Fetch\n clc\n adc $04\n sta $06\n lda $07\n adc $05\n sta $07\n txa\n lsr a\n lsr a\n lsr a\n lsr a\n sec\n sbc #5\n cmp #10\n bne Short\nReadSite3:\n jsr Fetch\nShort:\n tax\nCopy:\n lda ($06),y\n sta ($04),y\n iny\n dex\n bne Copy\nAdvance:\n tya\n clc\n adc $04\n sta $04\n bcc Next\n inc $05\n lda $05\n cmp #$c0\n bne Next\n lda #$8e\n sta $0145\n sta $5115\n rts\n\n.segment \"GB\"\n\nGbEntry:\n jsr $dd93\n beq GbOld\n stx $5116\n cmp $dff0\n bne GbOld\n cmp #$65\n beq $a580\n lda #$ee\n sta $5117\n sty $5116\n jmp $c000\nGbOld:\n lda #$a6\n jmp $9a06\n\n.segment \"AUX\"\nMeta: .byte 28,17,17,17,17,10,26,26,22,18,18,22,53,1,1,1,0,12,44,85,122,117,118,73\n\n.segment \"SPLIT\"\nStreamStart: .byte 128,12,144,17,146,147,148,149,150,23\nPages: .byte 225,230,233\nHigh: .byte 2,0,2\nLow: .byte 169,35,58\n\n.segment \"GATE\"\nPulseGate:\n lsr a\n cmp #5\n bne Refuse\n lda $7307\n eor #2\n ora $0771\n ora $04af\n ora $0774\n ora $0146\n ora $0775\n bne Refuse\n lda $077a\n cmp #$1e\n bne Refuse\n bit $02fb\n bmi Refuse\n lda #<Pulse\n rts\nRefuse:\n lda #<Fetch\n rts\n",
+      "images_SHA256": {
+        "BROWSER": "5286c26a3f3fbd928095d9ee80200bea998ca6d221b88b6a8a8a6aaafc3a408a",
+        "GAME": "8254b99e22b5fe6d58f955510893c0733a67b3659582561c82536c170b9726d7",
+        "LOAD": "65093f4405000d19bb9a11e9613b733add78cef577b4733a862a47e32b5c4032",
+        "ARTHUR": "d11fb5c707d60d2a9405992f9a441cdb2b69918b7f00344154d73f9be8f9d34b",
+        "SUNNY": "d59dc2642c5fc23a4e9a634eda222e73a5df2b84347459ea2374bac85bf352a9",
+        "ORIGINAL": "b6b96985f74f076804529206c67036d7ceb56a496d3da5bc38a5afb9af703cf5",
+        "GB": "f40c7c7ce0f5016228633b5882f3818f5d244bb939e1c2bf946929725174282b",
+        "EXT": "13a2bbc170799d7fab7861a76e3b452241a6002767362d5b0168622274c10b3d",
+        "AUX": "23373c7989784278e9198fec7073120c83f021ea9709d33b9d1d2d16b03f2cee",
+        "SPLIT": "98bb2f062d0550ddf3b92616a7dfba8fdf99610ac19ce88fe1163e8a48f347a7",
+        "GATE": "464edea1294aa4a5502bdf6167cd1110757eb57704aa4157a74f7a27e33e0384"
+      }
+    }
+  ],
+  "token_rearm_bound": {
+    "passed": true,
+    "reader_instruction_count": 58,
+    "overcounted_decoder_instruction_count": 61,
+    "rows": [
+      {
+        "score": 10,
+        "tokens": 1805,
+        "maximum": {
+          "bank": 5,
+          "kind": "literal",
+          "length": 115,
+          "payload_reads": 116,
+          "fragment_refills": 0,
+          "bound_cycles": 6694
+        },
+        "max_fragment_refills_per_token": 1,
+        "minimum_fragment_payload": 637,
+        "output_SHA256": [
+          "8e03bbbc1679dc2fa3007f6c8ced7e28ce751b9e15bf1d68c40b0728751787c1",
+          "1b60163d2b4876a45272fa50fbae6f53ffc241a98f36378723246ee3a99ac583"
+        ]
+      },
+      {
+        "score": 11,
+        "tokens": 1831,
+        "maximum": {
+          "bank": 6,
+          "kind": "literal",
+          "length": 116,
+          "payload_reads": 117,
+          "fragment_refills": 0,
+          "bound_cycles": 6748
+        },
+        "max_fragment_refills_per_token": 1,
+        "minimum_fragment_payload": 225,
+        "output_SHA256": [
+          "09a09233d44ae85717b2a791b31ec6c3777eba32846521ea632cf3802694c2c8",
+          "6629db106a2944cc8424ad67d76f38e32bb4fe65dccffe4fb2a6014db9e4e730"
+        ]
+      }
+    ],
+    "method": "Every actual score10/11 token. Bound=Pulse17 + all decoder instructions*7 + every payload Fetch40 + every refill all reader instructions*7 + literal loop14/byte or scalar match20/byte including indexed-read/branch page crossings. Whole fixed decoder counted again even where loops overlap.",
+    "limits": "Valid exact archive streams only; excludes interrupts and gate/mount/Main duration. It bounds rearm frequency, not runtime safety."
+  },
+  "gate_source": "\n.segment \"GATE\"\nPulseGate:\n lsr a\n cmp #5\n bne Refuse\n lda $7307\n eor #2\n ora $0771\n ora $04af\n ora $0774\n ora $0146\n ora $0775\n bne Refuse\n lda $077a\n cmp #$1e\n bne Refuse\n bit $02fb\n bmi Refuse\n lda #<Pulse\n rts\nRefuse:\n lda #<Fetch\n rts\n",
+  "Pulse_source": "Pulse:\n lda #0\n sta $0139\n lda $0779\n sta $2000\n jmp Fetch\n",
+  "dominator": "Actual More PHA/LDA0/STA DFF0 precedes raw source mount and Dispatch; no gate may be called without this cache-invalid dominator. Gate intentionally omits DFF0 read.",
+  "lifetime": "Admit only originalMirror1E/Disable0. Increment0775 before first Pulse. Before final Loaded, hardware NMI off, native Main busy0139=FF,0775 decremented and exact1E restored. Normal NMI may otherwise change Mirror and enable rendering.",
+  "loan": "C4 executes the A62 loan with NMIoff/I1; Y8E restores physicalA14 without changing returnedA/N. Xscore retained. First Pulse occurs only after nativeA14 restoration. No actual loan qualification.",
+  "pending": [
+    "Complete layouts exceed EXT and source512; no execution/composition permitted. PRG87 remains ungranted.",
+    "Actual Start10/11 and empty/pending-free producer closure, full source/split remount verification, default blocking calls.",
+    "Every actual NMI/IRQ head: full ZP/SMC/stack/WRAM/PPU/maps/low0 and physical mask; public return/post-load A62 refusal.",
+    "Native continuous wall time and visible delivery. Final-NMI publisher-tail funding idea remains separate and unimplemented."
+  ]
+}

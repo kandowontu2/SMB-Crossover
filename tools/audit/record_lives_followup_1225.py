@@ -7,6 +7,18 @@ ROOT=Path(__file__).resolve().parents[2]
 H=lambda b:sha256(b).hexdigest()
 PIN='aec2b8664a5d7de259098605aeb0a421e35042ed9cc1b4e3bfea6fdb952de1b8'
 ROWS=(
+    ('build/music-page-wait-1215/receipt.json','Music_continuous_pulse_layout_1225',
+     'music-continuous-pulse-layout-1225.json','tools/audit/study_music_continuous_pulse_layout_1225.py',
+     'Dormant pulse, finite gate logic and token rearm bounds only. Direct FarCall/loan layouts are too large; C108 is a separate funded alternative. No executed admitted interrupts.'),
+    ('build/music-page-wait-1215/receipt.json','Music_C108_pulse_alternative_layout_1225',
+     'music-c108-layout-1225.json','tools/audit/study_music_c108_pulse_alternative_1225.py',
+     'Source-only alternative within the existing206-byte Jay/Steve child. Exact local preimage/inverse; mutually exclusive with the older private coroutine frontend. No new allocation or admitted runtime qualification.'),
+    ('build/music-page-wait-1215/receipt.json','Music_C108_nonadmitted_public32_1225',
+     'music-c108-nonadmitted-1225.json','tools/audit/qualify_music_c108_nonadmitted_1225.py',
+     'All32 nonadmitted cold/warm comparisons match AEC2 and A-window controls. Forty loan writes, ten common preparation and first-token X lifetimes pass. No admitted NMI, native or delivery claim.'),
+    ('build/split-isr-1215/receipt.json','Music_C108_current_reader_exclusion_1225',
+     'music-c108-readers-1225.json','tools/audit/audit_c108_music_helper_readers_1225.py',
+     'Fresh exact AEC2 C108 reader exclusion, including current private carriers and qualified decoder-retirement bindings. Static source/read domains only; admitted interrupt/native behavior remains separate.'),
     ('build/menu-nmi-copy-publish-1215/receipt.json','Music_Awindow_outputs_positive_1225',
      'music-awindow-positive-1225.json','tools/audit/qualify_music_awindow_outputs_1225.py',
      'All32 cold/warm comparisons pass with exact final public state and declared mapper/source-read substitutions. NMI remains disabled. This prepares interruptible loading; it is not a standalone speed improvement.'),
@@ -44,8 +56,8 @@ def run(out):
         scope='Output-window/ZP/scatter layout. Runtime32 comparison is separately retained; hardware NMI remains disabled. Admission/interrupt/native work is unqualified.')
     result=dict(goal_complete=False,installed_unchanged=True,installed_SHA256=PIN,
         source_SHA256=H(Path(__file__).read_bytes()),proofs=proofs,
-        current_direction='Keep physical low RAM0 for native NMI; stage generic output in A-window RAM5/6, preserve caller ZP00..07. Prove whole-loader behavior before enabling interrupts.',
-        pending=['Typed continuous-NMI admission, real caller/stack/map/SMC/PPU state and native time/input/pixel qualification.',
+        current_direction='C108 source-only alternative fits the existing206-byte child; current reader exclusion and32 nonadmitted public comparisons pass. Next execute genuine score10 Start with periodic normal NMI and stop on the first live decoder/source-read mismatch.',
+        pending=['Admitted periodic-NMI real Start, caller/stack/map/SMC/PPU source-read preservation, actual clocks/input and native pixel/audio/time qualification.',
                  'Public-loader code funding and full current Rogue-page indirect/alternate/DMC closure before any proposed lease.',
                  'Jay/Steve loader wall time, remaining character constructors and lives-screen exits.'],
         cleanup=dict(path='build/jay-fifo-source-milestone-1215/current.json',
@@ -59,7 +71,7 @@ def run(out):
     assert history['CURRENT_NIGHTLY']['sha256']==PIN
     history['current_revision_1225']=dict(path='docs/qa/lives-followup-1225.json',SHA256=H(data),
         installed_unchanged=PIN,goal_complete=False,
-        current='A-window music-output layout fits existing envelopes and all32 public/output comparisons pass with NMI off. Continuous-NMI admission, screen-mask lifetime and interrupt behavior remain pending. Rejected slow staging and unfunded raw-wait design retained; no PRG87 grant. Typed SEC producer held for nested-NMI map restoration. No new nightly delivery.')
+        current='C108 alternative fits existing206-byte Jay/Steve lease with124 helper bytes. Fresh AEC2 reader closure and32 nonadmitted public comparisons pass; cold scalar/helper overhead1643..5242cycles, warm0. Root authorized the first admitted periodic-NMI source observer after separate gates; results/native/production qualification pending. Rejected staged controller and unfunded raw wait retained; no PRG87 grant or new nightly delivery.')
     note.write_text(json.dumps(history,indent=2)+'\n')
     assert installed.read_bytes()==before
     print('LIVES_FOLLOWUP_SAVED',len(proofs),PIN,flush=True)

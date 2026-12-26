@@ -10,9 +10,15 @@ Final public state, music outputs and the declared PPU source reads match.
 Cold calls cost up to 692 additional CPU cycles; this prepares interruptible
 loading rather than providing a speed gain on its own.
 
-The next work is to qualify interrupt admission and preserve the screen mask,
-compressed-input cursor, mappings and audio state throughout loading. Emulator
-timing and display tests must follow before this can replace the nightly.
+The interrupt-enabled candidate now fits the existing 206-byte Jay/Steve ROM
+allocation, using 124 bytes. Its current reader audit and all 32 blocking-loader
+comparisons pass. These checks establish that the other loader paths retain
+their public behavior; they do not establish that interrupts are safe yet.
+
+The next check runs Jay's genuine Start sequence with periodic native interrupts.
+It must preserve the compressed-input reads, live decoder state, mappings and
+screen mask without repairing state in the observer. Emulator timing, display
+and audio checks must follow before this can replace the nightly.
 
 Other experiments remain separate:
 

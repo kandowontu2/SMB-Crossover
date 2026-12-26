@@ -2,8 +2,36 @@
   "goal_complete": false,
   "installed_unchanged": true,
   "installed_SHA256": "aec2b8664a5d7de259098605aeb0a421e35042ed9cc1b4e3bfea6fdb952de1b8",
-  "source_SHA256": "edc7c4dfc7a89d4357a45dfa04a14120ec3b493673adf3cf99c4ca35cabca5a5",
+  "source_SHA256": "2c621195776eb2d29de31cd719f57b5e20049f2a740aff602a0643b65b9ade27",
   "proofs": {
+    "Music_continuous_pulse_layout_1225": {
+      "path": "docs/qa/music-continuous-pulse-layout-1225.json",
+      "SHA256": "14adbe6c338e0f2ca74ba7afb03f694799f93e81d610a8d17e192f2fb93754b5",
+      "source": "tools/audit/study_music_continuous_pulse_layout_1225.py",
+      "source_SHA256": "e33001a76a55436b5916e327db64cc5e6b8eb88bf4d7e4d8dba606617ca029ae",
+      "scope": "Dormant pulse, finite gate logic and token rearm bounds only. Direct FarCall/loan layouts are too large; C108 is a separate funded alternative. No executed admitted interrupts."
+    },
+    "Music_C108_pulse_alternative_layout_1225": {
+      "path": "docs/qa/music-c108-layout-1225.json",
+      "SHA256": "40c23b877bbf2c5181fb172e23c0567d09ddfab6c66a416520e7490930136e15",
+      "source": "tools/audit/study_music_c108_pulse_alternative_1225.py",
+      "source_SHA256": "d3b530b1116537021070c004dd3fca3add2942f2bf5bfcd7e0f4ccc8cfa2bd42",
+      "scope": "Source-only alternative within the existing206-byte Jay/Steve child. Exact local preimage/inverse; mutually exclusive with the older private coroutine frontend. No new allocation or admitted runtime qualification."
+    },
+    "Music_C108_nonadmitted_public32_1225": {
+      "path": "docs/qa/music-c108-nonadmitted-1225.json",
+      "SHA256": "712102166b2ad31fe4bc44072766c6b6afacac7e4d26cd1ae86d3be2a1169fc8",
+      "source": "tools/audit/qualify_music_c108_nonadmitted_1225.py",
+      "source_SHA256": "9a5f0df36c8b10c3ddb93ec5f0a4a756a523b60218f708469451f529963e8619",
+      "scope": "All32 nonadmitted cold/warm comparisons match AEC2 and A-window controls. Forty loan writes, ten common preparation and first-token X lifetimes pass. No admitted NMI, native or delivery claim."
+    },
+    "Music_C108_current_reader_exclusion_1225": {
+      "path": "docs/qa/music-c108-readers-1225.json",
+      "SHA256": "8883774aea9732fefc77f0af30c60f3b4b4436246976f8722aa9830f05259a08",
+      "source": "tools/audit/audit_c108_music_helper_readers_1225.py",
+      "source_SHA256": "805f157ed2474c06f6ebe1227da24c4a2f2a1b6f97f75142f3fa1d8cc8865bfb",
+      "scope": "Fresh exact AEC2 C108 reader exclusion, including current private carriers and qualified decoder-retirement bindings. Static source/read domains only; admitted interrupt/native behavior remains separate."
+    },
     "Music_Awindow_outputs_positive_1225": {
       "path": "docs/qa/music-awindow-positive-1225.json",
       "SHA256": "fcf0a3980b78abf4d1c7f53125e6d3d64e3a394109193bfb3453bf836c53f6ab",
@@ -45,9 +73,9 @@
       "scope": "Output-window/ZP/scatter layout. Runtime32 comparison is separately retained; hardware NMI remains disabled. Admission/interrupt/native work is unqualified."
     }
   },
-  "current_direction": "Keep physical low RAM0 for native NMI; stage generic output in A-window RAM5/6, preserve caller ZP00..07. Prove whole-loader behavior before enabling interrupts.",
+  "current_direction": "C108 source-only alternative fits the existing206-byte child; current reader exclusion and32 nonadmitted public comparisons pass. Next execute genuine score10 Start with periodic normal NMI and stop on the first live decoder/source-read mismatch.",
   "pending": [
-    "Typed continuous-NMI admission, real caller/stack/map/SMC/PPU state and native time/input/pixel qualification.",
+    "Admitted periodic-NMI real Start, caller/stack/map/SMC/PPU source-read preservation, actual clocks/input and native pixel/audio/time qualification.",
     "Public-loader code funding and full current Rogue-page indirect/alternate/DMC closure before any proposed lease.",
     "Jay/Steve loader wall time, remaining character constructors and lives-screen exits."
   ],
