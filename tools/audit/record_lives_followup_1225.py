@@ -345,6 +345,30 @@ def run(out):
     if followup_failed.exists():
         proofs['Lives_music_joined_followup_initial_blocker_1225']=dict(path=followup_failed.relative_to(ROOT).as_posix(),SHA256=H(followup_failed.read_bytes()),
             scope='Joined/privatepairs pass4splashimages,coldtitle,Mario3naturallives/GameOver,andWWFstate/audio. Legacy37soundfixturefailsopeningmenuonAEC2beforecandidateattempt. Use currenttitle-aware576-navigationfixture; no new-ROMaudio defect inferred.')
+    joined_source=json.loads((ROOT/'build/split-isr-1215/receipt.json').read_bytes()).get('EB8C_joined_Start_lives_routes_1225')
+    if joined_source and joined_source.get('passed'):
+        source='tools/audit/qualify_joined_lives_music_routes_1225.py'
+        assert joined_source['source_SHA256']==H((ROOT/source).read_bytes())
+        data=(json.dumps(joined_source,separators=(',',':'))+'\n').encode();target=ROOT/'docs/qa/lives-music-joined-source-1225.json'
+        if target.exists():assert target.read_bytes()==data
+        else:target.write_bytes(data)
+        proofs['EB8C_joined_Start_lives_routes_1225']=dict(path=target.relative_to(ROOT).as_posix(),SHA256=H(data),source=source,
+            source_SHA256=joined_source['source_SHA256'],scope='Four actual8-bank routes throughLoad/pendingMain/release/Idle/Task11/12/setup pass. JayE110lead exactwriter/literal+shiftedaudio readers closed; Steve noEdelta. Extra19foreground PPUDATAreads are SPLIT19mount, not NMIcount. Historyretained; no whole-routephysicaltiming claim.')
+    for file,name,key,script,scope in(
+        ('build/lives-music-joined-native-1225/receipt.json','lives-music-joined-native-1225.json','Lives_music_joined_native_1225',
+         'probe_lives_music_joined_1225.py','FortyMesenruns/20pairedcases:12actors plusJay/Steve5Starttimings. Exactimages andcuepackets; Jay/Steve music17→0input-freefullframes, remainingconstructor121. No fullgoalcompletion.'),
+        ('build/lives-music-native-followup-1225/receipt.json','lives-music-native-followup-1225.json','Lives_music_native_followup_1225',
+         'qualify_lives_music_native_followup_1225.py','Eightnativecontrols: stablepairedsplash/title5/427, Mario3naturallives/GameOver, WWFentry/no-restart/sameNMIpackets,576heldBGMnavigationeachwithzero6flickercounters. Oldfixture/setupfailuresretained.')):
+        src=ROOT/file
+        if not src.exists():continue
+        n=json.loads(src.read_bytes())
+        ready=(n.get('passed')if key=='Lives_music_native_followup_1225'else len(n.get('rows',[]))==40 and len(n.get('completed',[]))==20 and not n.get('failure'))
+        if not ready:continue
+        assert n['source_SHA256']==H((ROOT/'tools/audit'/script).read_bytes())
+        data=(json.dumps(n,separators=(',',':'))+'\n').encode();target=ROOT/'docs/qa'/name
+        if target.exists():assert target.read_bytes()==data
+        else:target.write_bytes(data)
+        proofs[key]=dict(path=target.relative_to(ROOT).as_posix(),SHA256=H(data),scope=scope)
     result=dict(goal_complete=False,installed_unchanged=True,installed_SHA256=PIN,
         source_SHA256=H(Path(__file__).read_bytes()),proofs=proofs,
         current_direction='Hold6aa: sourcecaller checks and20native timing runs pass but noelapsed benefit over simpler3172. Prioritize3172 production gates with22finite clean-history controls. BPLordinaryfouractors,16busycatchup sourcecases andbroadernativecontrols pass untilHogan distinctmusic packet; exactcurrentPRG29owner investigation required. No installation.',

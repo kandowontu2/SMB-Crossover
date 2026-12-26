@@ -28,17 +28,21 @@ def main(a):
     roster=C.T.Q.R.PREV.roster(raw);path=a.output/'receipt.json'
     initial=J.B.ROOT/'docs/qa/lives-music-followup-initial-1225.json';assert initial.exists()
     old=json.loads(path.read_bytes())if path.exists()else dict(rows=[])
-    def controller(group,payload,kind):
+    def make_script(group,payload,kind):
         return(Boot.controller(payload)if group=='boot'else Death.controller(payload)if group=='three_lives'
             else WWF.script(payload,roster['HULK HOGAN'],kind=='joined')if group=='WWF'else Navigation.controller(payload,True,False))
     kept=[]
     for r in old['rows']:
         if not r['execution']['passed']:continue
         payload=raw if r['kind']=='AEC2'else image
-        text=controller(r['group'],payload,r['kind'])
+        text=make_script(r['group'],payload,r['kind'])
         assert H(text.replace('\n',os.linesep).encode('utf-8'))==r['execution']['script_SHA256'],'Regenerated native controller differs'
         kept.append(r)
-    q=dict(source_SHA256=H(Path(__file__).read_bytes()),parent_SHA256=H(raw),candidate_SHA256=CHILD,rows=kept,
+    setup_failures=list(old.get('setup_failures',[]))
+    if old.get('failure')=="AttributeError(\"'function' object has no attribute 'write_text'\")":
+        setup_failures.append(dict(source_SHA256=old['source_SHA256'],error=old['failure'],
+            scope='New script factory shadowed controller Path. Stopped before sound-menu emulator launch; six earlier groups remain exact and shared script stayed idle. Factory renamed.'))
+    q=dict(source_SHA256=H(Path(__file__).read_bytes()),parent_SHA256=H(raw),candidate_SHA256=CHILD,rows=kept,setup_failures=setup_failures,
         previous_attempt=dict(path=initial.relative_to(J.B.ROOT).as_posix(),SHA256=H(initial.read_bytes()),
             scope='Boot,three-lives,WWF completed; legacy37soundfixturefailedonAEC2beforecandidate. Passed groups reused only after exact regeneration of every actual controller SHA.'),
         dependencies={Path(x.__file__).name:H(Path(x.__file__).read_bytes())for x in(J,C,Boot,Death,WWF,Navigation)},
@@ -54,7 +58,7 @@ def main(a):
                 assert len(found)<=1
                 if found:pair.append(found[0]);continue
                 if group=='sound_menu'and a.sound_kind not in('both',kind):continue
-                text=controller(group,payload,kind)
+                text=make_script(group,payload,kind)
                 target.write_bytes(payload);controller.write_text(text,encoding='utf-8')
                 r=C.T.B.Native.run(controller,target,a.output/'capture',H(payload),240,long_no_capture=group in('three_lives','sound_menu'))
                 row=dict(group=group,kind=kind,receipt=r['receipt'],execution=execution(r),
