@@ -2,8 +2,22 @@
   "goal_complete": false,
   "installed_unchanged": true,
   "installed_SHA256": "aec2b8664a5d7de259098605aeb0a421e35042ed9cc1b4e3bfea6fdb952de1b8",
-  "source_SHA256": "1cdca1439ef9c4fd6b7adbb018f0707c65524bcaaa9d10c6c397fe2d2687db60",
+  "source_SHA256": "edc7c4dfc7a89d4357a45dfa04a14120ec3b493673adf3cf99c4ca35cabca5a5",
   "proofs": {
+    "Music_Awindow_outputs_positive_1225": {
+      "path": "docs/qa/music-awindow-positive-1225.json",
+      "SHA256": "fcf0a3980b78abf4d1c7f53125e6d3d64e3a394109193bfb3453bf836c53f6ab",
+      "source": "tools/audit/qualify_music_awindow_outputs_1225.py",
+      "source_SHA256": "4a63d0869191bdf420ab53c1a04810f8bd228a9a06c5db521cf7360021a94c91",
+      "scope": "All32 cold/warm comparisons pass with exact final public state and declared mapper/source-read substitutions. NMI remains disabled. This prepares interruptible loading; it is not a standalone speed improvement."
+    },
+    "Music_wait_Rda94_funding_1221": {
+      "path": "docs/qa/music-wait-rda94-funding-1225.json",
+      "SHA256": "5d33b64ee063082e146a2e9660247eb29515ee4fad7281e32733842772166e83",
+      "source": "tools/audit/audit_music_wait_rda94_funding_1221.py",
+      "source_SHA256": "ee44e97da3a939e1a85df1c570454a28b49b011e6d101b6fc9a857887ae0a9a4",
+      "scope": "Logical reader and declared pointer cases pass. Current native/indirect/alternate/DMC ownership remains open; no new ROM lease or helper installation."
+    },
     "Music_bank_staging_controller_1221": {
       "path": "docs/qa/music-bank-controller-1225.json",
       "SHA256": "c01d4afa321faa34e023499a5b8daa7ddbe150c3be7a7ed961992f9e5a1260b9",
@@ -28,12 +42,11 @@
     "Music_Awindow_output_layout_1225": {
       "path": "docs/qa/music-awindow-layout-1225.json",
       "SHA256": "caa7c924f571bde208a1a805b8940b3247e5cb0e13bc7c5ac5cc499769711ae1",
-      "scope": "New output-window/ZP/scatter layout only. Hardware NMI remains disabled. Runtime32 comparison and future admission/interrupt/native work are separate."
+      "scope": "Output-window/ZP/scatter layout. Runtime32 comparison is separately retained; hardware NMI remains disabled. Admission/interrupt/native work is unqualified."
     }
   },
   "current_direction": "Keep physical low RAM0 for native NMI; stage generic output in A-window RAM5/6, preserve caller ZP00..07. Prove whole-loader behavior before enabling interrupts.",
   "pending": [
-    "A-window32 public/output comparisons and exact mutable-code/data closure.",
     "Typed continuous-NMI admission, real caller/stack/map/SMC/PPU state and native time/input/pixel qualification.",
     "Public-loader code funding and full current Rogue-page indirect/alternate/DMC closure before any proposed lease.",
     "Jay/Steve loader wall time, remaining character constructors and lives-screen exits."

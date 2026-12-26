@@ -7,6 +7,12 @@ ROOT=Path(__file__).resolve().parents[2]
 H=lambda b:sha256(b).hexdigest()
 PIN='aec2b8664a5d7de259098605aeb0a421e35042ed9cc1b4e3bfea6fdb952de1b8'
 ROWS=(
+    ('build/menu-nmi-copy-publish-1215/receipt.json','Music_Awindow_outputs_positive_1225',
+     'music-awindow-positive-1225.json','tools/audit/qualify_music_awindow_outputs_1225.py',
+     'All32 cold/warm comparisons pass with exact final public state and declared mapper/source-read substitutions. NMI remains disabled. This prepares interruptible loading; it is not a standalone speed improvement.'),
+    ('build/split-isr-1215/receipt.json','Music_wait_Rda94_funding_1221',
+     'music-wait-rda94-funding-1225.json','tools/audit/audit_music_wait_rda94_funding_1221.py',
+     'Logical reader and declared pointer cases pass. Current native/indirect/alternate/DMC ownership remains open; no new ROM lease or helper installation.'),
     ('build/split-isr-1215/receipt.json','Music_bank_staging_controller_1221',
      'music-bank-controller-1225.json','tools/audit/study_music_bank_controller_1221.py',
      'Rejected for speed. Exact two-bank outputs and bounded input in a component fixture; no integrated public, interrupt or native qualification.'),
@@ -35,12 +41,11 @@ def run(out):
     assert q['layout_only']and q['hardware_NMI_enable_unchanged']and q['parent_SHA256']==PIN
     assert q['source_SHA256']==H((ROOT/'tools/audit/study_music_awindow_outputs_1225.py').read_bytes())
     proofs['Music_Awindow_output_layout_1225']=dict(path=layout.relative_to(ROOT).as_posix(),SHA256=H(layout.read_bytes()),
-        scope='New output-window/ZP/scatter layout only. Hardware NMI remains disabled. Runtime32 comparison and future admission/interrupt/native work are separate.')
+        scope='Output-window/ZP/scatter layout. Runtime32 comparison is separately retained; hardware NMI remains disabled. Admission/interrupt/native work is unqualified.')
     result=dict(goal_complete=False,installed_unchanged=True,installed_SHA256=PIN,
         source_SHA256=H(Path(__file__).read_bytes()),proofs=proofs,
         current_direction='Keep physical low RAM0 for native NMI; stage generic output in A-window RAM5/6, preserve caller ZP00..07. Prove whole-loader behavior before enabling interrupts.',
-        pending=['A-window32 public/output comparisons and exact mutable-code/data closure.',
-                 'Typed continuous-NMI admission, real caller/stack/map/SMC/PPU state and native time/input/pixel qualification.',
+        pending=['Typed continuous-NMI admission, real caller/stack/map/SMC/PPU state and native time/input/pixel qualification.',
                  'Public-loader code funding and full current Rogue-page indirect/alternate/DMC closure before any proposed lease.',
                  'Jay/Steve loader wall time, remaining character constructors and lives-screen exits.'],
         cleanup=dict(path='build/jay-fifo-source-milestone-1215/current.json',
@@ -54,7 +59,7 @@ def run(out):
     assert history['CURRENT_NIGHTLY']['sha256']==PIN
     history['current_revision_1225']=dict(path='docs/qa/lives-followup-1225.json',SHA256=H(data),
         installed_unchanged=PIN,goal_complete=False,
-        current='A-window music-output layout fits existing envelopes;32-call public comparison pending. Rejected slow staging and unfunded raw-wait design retained. Typed SEC producer remains held for nested-NMI map restoration. No new nightly delivery.')
+        current='A-window music-output layout fits existing envelopes and all32 public/output comparisons pass with NMI off. Continuous-NMI admission, screen-mask lifetime and interrupt behavior remain pending. Rejected slow staging and unfunded raw-wait design retained; no PRG87 grant. Typed SEC producer held for nested-NMI map restoration. No new nightly delivery.')
     note.write_text(json.dumps(history,indent=2)+'\n')
     assert installed.read_bytes()==before
     print('LIVES_FOLLOWUP_SAVED',len(proofs),PIN,flush=True)
