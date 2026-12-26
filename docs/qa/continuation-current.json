@@ -605,13 +605,13 @@
     "storage": "Completed receipts were moved into Docs; generated build copies were removed. Final delivery check:build2,931,531,805bytes/19,997files, below5GB/20,000caps. Shared native queue contains only candidate.nes (exact installed ddfd bytes) and its generated controller. No videos, captures, backups or releases. A new small FF lifetime source study may add one owned receipt."
   },
   "CURRENT_NIGHTLY": {
-    "sha256": "eb8c67e81a75412708f2d881d117e370692ee0efd7f50ed32e1e84769e233aa0",
-    "parent_sha256": "aec2b8664a5d7de259098605aeb0a421e35042ed9cc1b4e3bfea6fdb952de1b8",
+    "sha256": "4d9a296b983a9c87cd25ead15cad8a97029dd835c6139d1694c125423d4c7967",
+    "parent_sha256": "eb8c67e81a75412708f2d881d117e370692ee0efd7f50ed32e1e84769e233aa0",
     "research_parent_sha256": "a1464b5bae60663f3bf586fcfa0691d82fd3ecd8f875912a82cfcf556789e8f1",
     "path": "C:\\Users\\kando\\Downloads\\SMB-Crossover-Latest-WIP-MMC5.nes",
-    "receipt_path": "docs/qa/lives-music-nightly-delivery-1225.json",
-    "composer": "tools/audit/compose_lives_music_candidate_1225.py",
-    "verification": "Same-name Downloads cold boot and seven actual lives-to-stage controls exactly match the qualified private child. Includes music polls, actual initial audio packets, images, names and measured timings. Full loading/exit-lag goal remains open.",
+    "receipt_path": "docs/qa/menu-audio-repairs-delivery-1225.json",
+    "composer": "tools/audit/compose_menu_audio_repairs_1225.py",
+    "verification": "Same-name Downloads cold boot, Options Down8, DK visit/leave/revisit and Celeste lives-to-stage exactly match the tested composed image. Celeste512-frame playback is qualified on the identical candidate bytes; hardware listening remains pending.",
     "public_tester_matches": false
   },
   "ACTIVE_NATIVE_QUEUE": "Root owns one Mesen queue. The combined private test and Downloads delivery finished successfully. The shared candidate matches the installed ROM and the controller is idle. No backups, captures, patches or releases.",
@@ -1453,6 +1453,24 @@
     "open_reports": [
       "BGM portraitcenter/cold-songtransition notcoveredby576settlednavigationchecks.",
       "CelesteMM5hardwareaudio unchangedbythislivesupdate; source/drivercomparisonactive."
+    ],
+    "stop_new_work_remaining_percent": 22,
+    "stop_before_remaining_percent": 20
+  },
+  "current_revision_1225_menu_audio": {
+    "installed_SHA256": "4d9a296b983a9c87cd25ead15cad8a97029dd835c6139d1694c125423d4c7967",
+    "complete_goal": false,
+    "delivery": "docs/qa/menu-audio-repairs-delivery-1225.json",
+    "fixes": [
+      "DK bottom-row arrows no longer erase portraits.",
+      "Options Dpad movement queues only20bytes and stays insidevblank.",
+      "MixedA+Dpad BGM inputs no longer cold-load the wrong prior identity.",
+      "Celeste wholeaudioentry avoids vanilla postPlay DAC reset and duplicateclock."
+    ],
+    "remaining": [
+      "NES/N8Pro listening test remains required.",
+      "BGM cold-load blackouts and avatar/OAM/palette repair remain separate work.",
+      "Character constructor stalls remain; this does not complete the lives-screen lag goal."
     ],
     "stop_new_work_remaining_percent": 22,
     "stop_before_remaining_percent": 20
