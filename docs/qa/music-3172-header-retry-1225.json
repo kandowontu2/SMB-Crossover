@@ -1,0 +1,2100 @@
+{
+  "candidate_SHA256": "3172d1925fa36f9b1dc5e19d8251914f01daafbc7a4ddd1c015a7c42dc6836b7",
+  "module_SHA256": "cdbbad30c0dd133c507d14a669d5c0f07228e6651b558c21b9756575f95a972f",
+  "frozen_observer_SHA256": "1c14003507fcf0163f3b3e09d2cedd63c08810f098eebb40632520f7d8ff7c16",
+  "layout_key": "Music_C108_paired_speed_layout_1225",
+  "layout_SHA256": "c144701ed8e6ea0fb7cbd36eafc245ad19d1a69f2032021f2eff4b47bd6376b0",
+  "fallback_key": "Music_C108_paired_speed_public32_1225",
+  "fallback_SHA256": "6c49b3b02fc8c4e72968985e937bc86098317891e3ec5d67aad4e9db6b4eca26",
+  "reader_key": "Music_C108_paired_speed_reader_exclusion_1225",
+  "reader_SHA256": "66333e63430482f1ac6298c981a4535b186a783859f7d11f164e46c62aba8558",
+  "serializer": "Compact insertion-order JSON subtree",
+  "adapter_only": "ModuleAPI facade and reviewed exact candidate/prerequisite constants; no frozen observer/protection/comparison changes.",
+  "source_only": true,
+  "passed": true,
+  "source_qualified": false,
+  "native_qualified": false,
+  "Mesen": false,
+  "ROM_files": 0,
+  "installed": false,
+  "source_SHA256": "d5e836f74cc0992e7cd1ab64aa7925aa30539bea876332290b7fac426d12d76d",
+  "NMI_executions": 0,
+  "rows": [
+    {
+      "target": 10,
+      "checked_read_address": 57329,
+      "passed": true,
+      "variants": [
+        {
+          "kind": "AEC2",
+          "refused": {
+            "regs": [
+              10,
+              57,
+              103,
+              113,
+              215,
+              23296
+            ],
+            "native_SHA256": "cb865cbfb03984d5f9e15b896dcf9665c16072b6bf968dc35cb87bcf73f3ccd5",
+            "all8RAM_SHA256": [
+              "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+              "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+              "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+              "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+              "5c32dce09355534ee70d9b5bcda2a9cb44fdbc3fb49f512161c538deafe6e089",
+              "cbba494123addfd241d15e1bec8a9913220961d563a9a5f53507ee1c063cfd87",
+              "5951cdbc27c395c66a4ccf81d682ddcb51d562f6606aa28ce8ce14cbd67f48c8",
+              "52722fa1a427e4a9c135706f208e5c57299cb18920c21f9e57ff096b7432521b"
+            ],
+            "logical_reader": null,
+            "maps": [
+              254,
+              142,
+              4,
+              255
+            ],
+            "lowbank": 0,
+            "banks": [
+              126,
+              14,
+              4,
+              127
+            ],
+            "PPU": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "CHR": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "upper": 0,
+            "VRAM_SHA256": "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe"
+          },
+          "refusal": {
+            "cycles": 83,
+            "minimum_SP": 208,
+            "steps": 25,
+            "private_head_contexts": 0,
+            "static_mount": null,
+            "declared_mapper_differences": [],
+            "total_PPU_reads": 0,
+            "worker_packet_reads": 0,
+            "remaining_PPU_reads": 0,
+            "remaining_PPU_read_order_SHA256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "normalized_ordered_IO_SHA256": "972b22635dc25be1ef97fed14c4b0dfd0693243e40b6391ec35687aab21e818a",
+            "state_summary": {
+              "regs": [
+                10,
+                57,
+                103,
+                113,
+                215,
+                23296
+              ],
+              "native_SHA256": "cb865cbfb03984d5f9e15b896dcf9665c16072b6bf968dc35cb87bcf73f3ccd5",
+              "all8RAM_SHA256": [
+                "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+                "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+                "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+                "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+                "5c32dce09355534ee70d9b5bcda2a9cb44fdbc3fb49f512161c538deafe6e089",
+                "cbba494123addfd241d15e1bec8a9913220961d563a9a5f53507ee1c063cfd87",
+                "5951cdbc27c395c66a4ccf81d682ddcb51d562f6606aa28ce8ce14cbd67f48c8",
+                "52722fa1a427e4a9c135706f208e5c57299cb18920c21f9e57ff096b7432521b"
+              ],
+              "logical_reader": null,
+              "maps": [
+                254,
+                142,
+                4,
+                255
+              ],
+              "lowbank": 0,
+              "banks": [
+                126,
+                14,
+                4,
+                127
+              ],
+              "PPU": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "CHR": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "upper": 0,
+              "VRAM_SHA256": "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe"
+            }
+          },
+          "retry": {
+            "regs": [
+              10,
+              57,
+              103,
+              113,
+              215,
+              23296
+            ],
+            "native_SHA256": "835aa3be60076baaef68941e3252d039a6a0f705020073e5aba24ffdeb07a0d2",
+            "all8RAM_SHA256": [
+              "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+              "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+              "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+              "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+              "a0781e5cdcb38dd00d60d59381ac4deebe93fa80fc17739ffbd64c657f011202",
+              "8e03bbbc1679dc2fa3007f6c8ced7e28ce751b9e15bf1d68c40b0728751787c1",
+              "1b60163d2b4876a45272fa50fbae6f53ffc241a98f36378723246ee3a99ac583",
+              "52722fa1a427e4a9c135706f208e5c57299cb18920c21f9e57ff096b7432521b"
+            ],
+            "logical_reader": {
+              "index": 18,
+              "lower": "5b82848688c0c1c2c3cbd1d7a5a6a7a8ab43472aa0ba47a9",
+              "meta": "1c111111110a1a1a1612121635010101000c2c557a757649",
+              "reader": "extended"
+            },
+            "maps": [
+              254,
+              142,
+              4,
+              255
+            ],
+            "lowbank": 0,
+            "banks": [
+              126,
+              14,
+              4,
+              127
+            ],
+            "PPU": [
+              168,
+              7810,
+              0,
+              0
+            ],
+            "CHR": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "upper": 0,
+            "VRAM_SHA256": "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe"
+          },
+          "retry_summary": {
+            "cycles": 508308,
+            "minimum_SP": 194,
+            "steps": 148683,
+            "private_head_contexts": 278,
+            "static_mount": {
+              "passed": true,
+              "EXT_bytes": 466,
+              "static_EXT_bytes": 439,
+              "declared_EXT_mutable_offsets": [
+                83,
+                84,
+                88,
+                192,
+                193,
+                194,
+                195,
+                196,
+                197,
+                198,
+                199,
+                200,
+                201,
+                202,
+                203,
+                204,
+                205,
+                206,
+                207,
+                208,
+                209,
+                210,
+                211,
+                212,
+                213,
+                214,
+                215
+              ],
+              "AUX_pad_verified": true,
+              "SPLIT19_verified_against": "initial parent RAM4 bytes"
+            },
+            "declared_mapper_differences": [
+              {
+                "point": [
+                  4,
+                  56176
+                ],
+                "address": 20755,
+                "value": 5,
+                "A_before": 142,
+                "low_before": 0,
+                "CurrentBank": 142,
+                "meaning": "matching physical output bank"
+              },
+              {
+                "point": [
+                  4,
+                  56176
+                ],
+                "address": 20755,
+                "value": 6,
+                "A_before": 142,
+                "low_before": 5,
+                "CurrentBank": 142,
+                "meaning": "matching physical output bank"
+              }
+            ],
+            "total_PPU_reads": 10007,
+            "worker_packet_reads": 492,
+            "remaining_PPU_reads": 9515,
+            "remaining_PPU_read_order_SHA256": "91eb4122bebc5983f06b8db1a63e21d6e7f8f762bb7ca57c070cc46a29b8d1eb",
+            "normalized_ordered_IO_SHA256": "14f7441fe7f984a40111012bfbc0f4d40318d5f8918f92a2ccf03f6e098c0201",
+            "state_summary": {
+              "regs": [
+                10,
+                57,
+                103,
+                113,
+                215,
+                23296
+              ],
+              "native_SHA256": "835aa3be60076baaef68941e3252d039a6a0f705020073e5aba24ffdeb07a0d2",
+              "all8RAM_SHA256": [
+                "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+                "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+                "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+                "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+                "a0781e5cdcb38dd00d60d59381ac4deebe93fa80fc17739ffbd64c657f011202",
+                "8e03bbbc1679dc2fa3007f6c8ced7e28ce751b9e15bf1d68c40b0728751787c1",
+                "1b60163d2b4876a45272fa50fbae6f53ffc241a98f36378723246ee3a99ac583",
+                "52722fa1a427e4a9c135706f208e5c57299cb18920c21f9e57ff096b7432521b"
+              ],
+              "logical_reader": {
+                "index": 18,
+                "lower": "5b82848688c0c1c2c3cbd1d7a5a6a7a8ab43472aa0ba47a9",
+                "meta": "1c111111110a1a1a1612121635010101000c2c557a757649",
+                "reader": "extended"
+              },
+              "maps": [
+                254,
+                142,
+                4,
+                255
+              ],
+              "lowbank": 0,
+              "banks": [
+                126,
+                14,
+                4,
+                127
+              ],
+              "PPU": [
+                168,
+                7810,
+                0,
+                0
+              ],
+              "CHR": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "upper": 0,
+              "VRAM_SHA256": "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe"
+            }
+          },
+          "clean_summary": {
+            "cycles": 508308,
+            "minimum_SP": 194,
+            "steps": 148683,
+            "private_head_contexts": 278,
+            "static_mount": {
+              "passed": true,
+              "EXT_bytes": 466,
+              "static_EXT_bytes": 439,
+              "declared_EXT_mutable_offsets": [
+                83,
+                84,
+                88,
+                192,
+                193,
+                194,
+                195,
+                196,
+                197,
+                198,
+                199,
+                200,
+                201,
+                202,
+                203,
+                204,
+                205,
+                206,
+                207,
+                208,
+                209,
+                210,
+                211,
+                212,
+                213,
+                214,
+                215
+              ],
+              "AUX_pad_verified": true,
+              "SPLIT19_verified_against": "initial parent RAM4 bytes"
+            },
+            "declared_mapper_differences": [
+              {
+                "point": [
+                  4,
+                  56176
+                ],
+                "address": 20755,
+                "value": 5,
+                "A_before": 142,
+                "low_before": 0,
+                "CurrentBank": 142,
+                "meaning": "matching physical output bank"
+              },
+              {
+                "point": [
+                  4,
+                  56176
+                ],
+                "address": 20755,
+                "value": 6,
+                "A_before": 142,
+                "low_before": 5,
+                "CurrentBank": 142,
+                "meaning": "matching physical output bank"
+              }
+            ],
+            "total_PPU_reads": 10007,
+            "worker_packet_reads": 492,
+            "remaining_PPU_reads": 9515,
+            "remaining_PPU_read_order_SHA256": "91eb4122bebc5983f06b8db1a63e21d6e7f8f762bb7ca57c070cc46a29b8d1eb",
+            "normalized_ordered_IO_SHA256": "14f7441fe7f984a40111012bfbc0f4d40318d5f8918f92a2ccf03f6e098c0201",
+            "state_summary": {
+              "regs": [
+                10,
+                57,
+                103,
+                113,
+                215,
+                23296
+              ],
+              "native_SHA256": "835aa3be60076baaef68941e3252d039a6a0f705020073e5aba24ffdeb07a0d2",
+              "all8RAM_SHA256": [
+                "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+                "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+                "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+                "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+                "a0781e5cdcb38dd00d60d59381ac4deebe93fa80fc17739ffbd64c657f011202",
+                "8e03bbbc1679dc2fa3007f6c8ced7e28ce751b9e15bf1d68c40b0728751787c1",
+                "1b60163d2b4876a45272fa50fbae6f53ffc241a98f36378723246ee3a99ac583",
+                "52722fa1a427e4a9c135706f208e5c57299cb18920c21f9e57ff096b7432521b"
+              ],
+              "logical_reader": {
+                "index": 18,
+                "lower": "5b82848688c0c1c2c3cbd1d7a5a6a7a8ab43472aa0ba47a9",
+                "meta": "1c111111110a1a1a1612121635010101000c2c557a757649",
+                "reader": "extended"
+              },
+              "maps": [
+                254,
+                142,
+                4,
+                255
+              ],
+              "lowbank": 0,
+              "banks": [
+                126,
+                14,
+                4,
+                127
+              ],
+              "PPU": [
+                168,
+                7810,
+                0,
+                0
+              ],
+              "CHR": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "upper": 0,
+              "VRAM_SHA256": "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe"
+            }
+          },
+          "fault": {
+            "request": 1,
+            "point": [
+              142,
+              41976
+            ],
+            "address": 57329,
+            "original": 89,
+            "returned": 88,
+            "underlying_header": "53590b03",
+            "method": "One actual CPU LDA read XOR1; underlying physicalRAM unchanged; metadata disarms fault automatically."
+          },
+          "native_publication_writes": [
+            {
+              "request": 2,
+              "point": [
+                142,
+                42140
+              ],
+              "address": 57328,
+              "value": 0
+            },
+            {
+              "request": 2,
+              "point": [
+                4,
+                55905
+              ],
+              "address": 57328,
+              "value": 99
+            }
+          ],
+          "header_before": "53590b03",
+          "header_after": "63590b03"
+        },
+        {
+          "kind": "paired",
+          "refused": {
+            "regs": [
+              10,
+              57,
+              103,
+              113,
+              215,
+              23296
+            ],
+            "native_SHA256": "cb865cbfb03984d5f9e15b896dcf9665c16072b6bf968dc35cb87bcf73f3ccd5",
+            "all8RAM_SHA256": [
+              "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+              "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+              "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+              "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+              "5c32dce09355534ee70d9b5bcda2a9cb44fdbc3fb49f512161c538deafe6e089",
+              "cbba494123addfd241d15e1bec8a9913220961d563a9a5f53507ee1c063cfd87",
+              "5951cdbc27c395c66a4ccf81d682ddcb51d562f6606aa28ce8ce14cbd67f48c8",
+              "52722fa1a427e4a9c135706f208e5c57299cb18920c21f9e57ff096b7432521b"
+            ],
+            "logical_reader": null,
+            "maps": [
+              254,
+              142,
+              4,
+              255
+            ],
+            "lowbank": 0,
+            "banks": [
+              126,
+              14,
+              4,
+              127
+            ],
+            "PPU": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "CHR": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "upper": 0,
+            "VRAM_SHA256": "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe"
+          },
+          "refusal": {
+            "cycles": 107,
+            "minimum_SP": 206,
+            "steps": 29,
+            "private_head_contexts": 0,
+            "static_mount": null,
+            "declared_mapper_differences": [],
+            "total_PPU_reads": 0,
+            "worker_packet_reads": 0,
+            "remaining_PPU_reads": 0,
+            "remaining_PPU_read_order_SHA256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "normalized_ordered_IO_SHA256": "972b22635dc25be1ef97fed14c4b0dfd0693243e40b6391ec35687aab21e818a",
+            "state_summary": {
+              "regs": [
+                10,
+                57,
+                103,
+                113,
+                215,
+                23296
+              ],
+              "native_SHA256": "cb865cbfb03984d5f9e15b896dcf9665c16072b6bf968dc35cb87bcf73f3ccd5",
+              "all8RAM_SHA256": [
+                "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+                "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+                "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+                "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+                "5c32dce09355534ee70d9b5bcda2a9cb44fdbc3fb49f512161c538deafe6e089",
+                "cbba494123addfd241d15e1bec8a9913220961d563a9a5f53507ee1c063cfd87",
+                "5951cdbc27c395c66a4ccf81d682ddcb51d562f6606aa28ce8ce14cbd67f48c8",
+                "52722fa1a427e4a9c135706f208e5c57299cb18920c21f9e57ff096b7432521b"
+              ],
+              "logical_reader": null,
+              "maps": [
+                254,
+                142,
+                4,
+                255
+              ],
+              "lowbank": 0,
+              "banks": [
+                126,
+                14,
+                4,
+                127
+              ],
+              "PPU": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "CHR": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "upper": 0,
+              "VRAM_SHA256": "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe"
+            }
+          },
+          "retry": {
+            "regs": [
+              10,
+              57,
+              103,
+              113,
+              215,
+              23296
+            ],
+            "native_SHA256": "835aa3be60076baaef68941e3252d039a6a0f705020073e5aba24ffdeb07a0d2",
+            "all8RAM_SHA256": [
+              "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+              "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+              "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+              "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+              "a0781e5cdcb38dd00d60d59381ac4deebe93fa80fc17739ffbd64c657f011202",
+              "8e03bbbc1679dc2fa3007f6c8ced7e28ce751b9e15bf1d68c40b0728751787c1",
+              "1b60163d2b4876a45272fa50fbae6f53ffc241a98f36378723246ee3a99ac583",
+              "52722fa1a427e4a9c135706f208e5c57299cb18920c21f9e57ff096b7432521b"
+            ],
+            "logical_reader": {
+              "index": 18,
+              "lower": "5b82848688c0c1c2c3cbd1d7a5a6a7a8ab43472aa0ba47a9",
+              "meta": "1c111111110a1a1a1612121635010101000c2c557a757649",
+              "reader": "extended"
+            },
+            "maps": [
+              254,
+              142,
+              4,
+              255
+            ],
+            "lowbank": 0,
+            "banks": [
+              126,
+              14,
+              4,
+              127
+            ],
+            "PPU": [
+              168,
+              7810,
+              0,
+              0
+            ],
+            "CHR": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "upper": 0,
+            "VRAM_SHA256": "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe"
+          },
+          "retry_summary": {
+            "cycles": 509117,
+            "minimum_SP": 190,
+            "steps": 148947,
+            "private_head_contexts": 278,
+            "static_mount": {
+              "passed": true,
+              "EXT_bytes": 466,
+              "static_EXT_bytes": 439,
+              "declared_EXT_mutable_offsets": [
+                101,
+                102,
+                106,
+                210,
+                211,
+                212,
+                213,
+                214,
+                215,
+                216,
+                217,
+                218,
+                219,
+                220,
+                221,
+                222,
+                223,
+                224,
+                225,
+                226,
+                227,
+                228,
+                229,
+                230,
+                231,
+                232,
+                233
+              ],
+              "AUX_pad_verified": true,
+              "SPLIT19_verified_against": "emitted child bytes"
+            },
+            "declared_mapper_differences": [
+              {
+                "point": [
+                  4,
+                  56197
+                ],
+                "address": 20757,
+                "value": 5,
+                "A_before": 142,
+                "low_before": 0,
+                "CurrentBank": 5,
+                "meaning": "matching physical output bank"
+              },
+              {
+                "point": [
+                  4,
+                  56197
+                ],
+                "address": 20757,
+                "value": 6,
+                "A_before": 5,
+                "low_before": 0,
+                "CurrentBank": 6,
+                "meaning": "matching physical output bank"
+              },
+              {
+                "point": [
+                  4,
+                  55915
+                ],
+                "address": 20757,
+                "value": 142,
+                "A_before": 236,
+                "low_before": 0,
+                "CurrentBank": 142,
+                "meaning": "child-only A14 restoration after one decoded bank"
+              }
+            ],
+            "total_PPU_reads": 10026,
+            "worker_packet_reads": 511,
+            "remaining_PPU_reads": 9515,
+            "remaining_PPU_read_order_SHA256": "91eb4122bebc5983f06b8db1a63e21d6e7f8f762bb7ca57c070cc46a29b8d1eb",
+            "normalized_ordered_IO_SHA256": "14f7441fe7f984a40111012bfbc0f4d40318d5f8918f92a2ccf03f6e098c0201",
+            "state_summary": {
+              "regs": [
+                10,
+                57,
+                103,
+                113,
+                215,
+                23296
+              ],
+              "native_SHA256": "835aa3be60076baaef68941e3252d039a6a0f705020073e5aba24ffdeb07a0d2",
+              "all8RAM_SHA256": [
+                "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+                "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+                "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+                "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+                "a0781e5cdcb38dd00d60d59381ac4deebe93fa80fc17739ffbd64c657f011202",
+                "8e03bbbc1679dc2fa3007f6c8ced7e28ce751b9e15bf1d68c40b0728751787c1",
+                "1b60163d2b4876a45272fa50fbae6f53ffc241a98f36378723246ee3a99ac583",
+                "52722fa1a427e4a9c135706f208e5c57299cb18920c21f9e57ff096b7432521b"
+              ],
+              "logical_reader": {
+                "index": 18,
+                "lower": "5b82848688c0c1c2c3cbd1d7a5a6a7a8ab43472aa0ba47a9",
+                "meta": "1c111111110a1a1a1612121635010101000c2c557a757649",
+                "reader": "extended"
+              },
+              "maps": [
+                254,
+                142,
+                4,
+                255
+              ],
+              "lowbank": 0,
+              "banks": [
+                126,
+                14,
+                4,
+                127
+              ],
+              "PPU": [
+                168,
+                7810,
+                0,
+                0
+              ],
+              "CHR": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "upper": 0,
+              "VRAM_SHA256": "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe"
+            }
+          },
+          "clean_summary": {
+            "cycles": 509117,
+            "minimum_SP": 190,
+            "steps": 148947,
+            "private_head_contexts": 278,
+            "static_mount": {
+              "passed": true,
+              "EXT_bytes": 466,
+              "static_EXT_bytes": 439,
+              "declared_EXT_mutable_offsets": [
+                101,
+                102,
+                106,
+                210,
+                211,
+                212,
+                213,
+                214,
+                215,
+                216,
+                217,
+                218,
+                219,
+                220,
+                221,
+                222,
+                223,
+                224,
+                225,
+                226,
+                227,
+                228,
+                229,
+                230,
+                231,
+                232,
+                233
+              ],
+              "AUX_pad_verified": true,
+              "SPLIT19_verified_against": "emitted child bytes"
+            },
+            "declared_mapper_differences": [
+              {
+                "point": [
+                  4,
+                  56197
+                ],
+                "address": 20757,
+                "value": 5,
+                "A_before": 142,
+                "low_before": 0,
+                "CurrentBank": 5,
+                "meaning": "matching physical output bank"
+              },
+              {
+                "point": [
+                  4,
+                  56197
+                ],
+                "address": 20757,
+                "value": 6,
+                "A_before": 5,
+                "low_before": 0,
+                "CurrentBank": 6,
+                "meaning": "matching physical output bank"
+              },
+              {
+                "point": [
+                  4,
+                  55915
+                ],
+                "address": 20757,
+                "value": 142,
+                "A_before": 236,
+                "low_before": 0,
+                "CurrentBank": 142,
+                "meaning": "child-only A14 restoration after one decoded bank"
+              }
+            ],
+            "total_PPU_reads": 10026,
+            "worker_packet_reads": 511,
+            "remaining_PPU_reads": 9515,
+            "remaining_PPU_read_order_SHA256": "91eb4122bebc5983f06b8db1a63e21d6e7f8f762bb7ca57c070cc46a29b8d1eb",
+            "normalized_ordered_IO_SHA256": "14f7441fe7f984a40111012bfbc0f4d40318d5f8918f92a2ccf03f6e098c0201",
+            "state_summary": {
+              "regs": [
+                10,
+                57,
+                103,
+                113,
+                215,
+                23296
+              ],
+              "native_SHA256": "835aa3be60076baaef68941e3252d039a6a0f705020073e5aba24ffdeb07a0d2",
+              "all8RAM_SHA256": [
+                "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+                "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+                "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+                "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+                "a0781e5cdcb38dd00d60d59381ac4deebe93fa80fc17739ffbd64c657f011202",
+                "8e03bbbc1679dc2fa3007f6c8ced7e28ce751b9e15bf1d68c40b0728751787c1",
+                "1b60163d2b4876a45272fa50fbae6f53ffc241a98f36378723246ee3a99ac583",
+                "52722fa1a427e4a9c135706f208e5c57299cb18920c21f9e57ff096b7432521b"
+              ],
+              "logical_reader": {
+                "index": 18,
+                "lower": "5b82848688c0c1c2c3cbd1d7a5a6a7a8ab43472aa0ba47a9",
+                "meta": "1c111111110a1a1a1612121635010101000c2c557a757649",
+                "reader": "extended"
+              },
+              "maps": [
+                254,
+                142,
+                4,
+                255
+              ],
+              "lowbank": 0,
+              "banks": [
+                126,
+                14,
+                4,
+                127
+              ],
+              "PPU": [
+                168,
+                7810,
+                0,
+                0
+              ],
+              "CHR": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "upper": 0,
+              "VRAM_SHA256": "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe"
+            }
+          },
+          "fault": {
+            "request": 1,
+            "point": [
+              142,
+              41973
+            ],
+            "address": 57329,
+            "original": 89,
+            "returned": 88,
+            "underlying_header": "53590b03",
+            "method": "One actual CPU LDA read XOR1; underlying physicalRAM unchanged; metadata disarms fault automatically."
+          },
+          "native_publication_writes": [
+            {
+              "request": 2,
+              "point": [
+                142,
+                42131
+              ],
+              "address": 57328,
+              "value": 0
+            },
+            {
+              "request": 2,
+              "point": [
+                4,
+                55923
+              ],
+              "address": 57328,
+              "value": 99
+            }
+          ],
+          "header_before": "53590b03",
+          "header_after": "63590b03"
+        }
+      ]
+    },
+    {
+      "target": 11,
+      "checked_read_address": 57330,
+      "passed": true,
+      "variants": [
+        {
+          "kind": "AEC2",
+          "refused": {
+            "regs": [
+              11,
+              57,
+              103,
+              113,
+              215,
+              23296
+            ],
+            "native_SHA256": "cb865cbfb03984d5f9e15b896dcf9665c16072b6bf968dc35cb87bcf73f3ccd5",
+            "all8RAM_SHA256": [
+              "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+              "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+              "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+              "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+              "5c32dce09355534ee70d9b5bcda2a9cb44fdbc3fb49f512161c538deafe6e089",
+              "cbba494123addfd241d15e1bec8a9913220961d563a9a5f53507ee1c063cfd87",
+              "5951cdbc27c395c66a4ccf81d682ddcb51d562f6606aa28ce8ce14cbd67f48c8",
+              "52722fa1a427e4a9c135706f208e5c57299cb18920c21f9e57ff096b7432521b"
+            ],
+            "logical_reader": null,
+            "maps": [
+              254,
+              142,
+              4,
+              255
+            ],
+            "lowbank": 0,
+            "banks": [
+              126,
+              14,
+              4,
+              127
+            ],
+            "PPU": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "CHR": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "upper": 0,
+            "VRAM_SHA256": "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe"
+          },
+          "refusal": {
+            "cycles": 90,
+            "minimum_SP": 208,
+            "steps": 28,
+            "private_head_contexts": 0,
+            "static_mount": null,
+            "declared_mapper_differences": [],
+            "total_PPU_reads": 0,
+            "worker_packet_reads": 0,
+            "remaining_PPU_reads": 0,
+            "remaining_PPU_read_order_SHA256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "normalized_ordered_IO_SHA256": "972b22635dc25be1ef97fed14c4b0dfd0693243e40b6391ec35687aab21e818a",
+            "state_summary": {
+              "regs": [
+                11,
+                57,
+                103,
+                113,
+                215,
+                23296
+              ],
+              "native_SHA256": "cb865cbfb03984d5f9e15b896dcf9665c16072b6bf968dc35cb87bcf73f3ccd5",
+              "all8RAM_SHA256": [
+                "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+                "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+                "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+                "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+                "5c32dce09355534ee70d9b5bcda2a9cb44fdbc3fb49f512161c538deafe6e089",
+                "cbba494123addfd241d15e1bec8a9913220961d563a9a5f53507ee1c063cfd87",
+                "5951cdbc27c395c66a4ccf81d682ddcb51d562f6606aa28ce8ce14cbd67f48c8",
+                "52722fa1a427e4a9c135706f208e5c57299cb18920c21f9e57ff096b7432521b"
+              ],
+              "logical_reader": null,
+              "maps": [
+                254,
+                142,
+                4,
+                255
+              ],
+              "lowbank": 0,
+              "banks": [
+                126,
+                14,
+                4,
+                127
+              ],
+              "PPU": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "CHR": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "upper": 0,
+              "VRAM_SHA256": "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe"
+            }
+          },
+          "retry": {
+            "regs": [
+              11,
+              57,
+              103,
+              113,
+              215,
+              23296
+            ],
+            "native_SHA256": "dd9decd82b646fdfcf89da33957deec5a61d240ed9f71f4b038fecb89a183b90",
+            "all8RAM_SHA256": [
+              "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+              "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+              "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+              "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+              "e7b03163ed223f6195610176a967f524f038a545cdd2faa8760458995242afbe",
+              "09a09233d44ae85717b2a791b31ec6c3777eba32846521ea632cf3802694c2c8",
+              "6629db106a2944cc8424ad67d76f38e32bb4fe65dccffe4fb2a6014db9e4e730",
+              "52722fa1a427e4a9c135706f208e5c57299cb18920c21f9e57ff096b7432521b"
+            ],
+            "logical_reader": {
+              "index": 19,
+              "lower": "5b82848688c0c1c2c3cbd1d7a5a6a7a8ab43472aa0ba47a9",
+              "meta": "1c111111110a1a1a1612121635010101000c2c557a757649",
+              "reader": "extended"
+            },
+            "maps": [
+              254,
+              142,
+              4,
+              255
+            ],
+            "lowbank": 0,
+            "banks": [
+              126,
+              14,
+              4,
+              127
+            ],
+            "PPU": [
+              168,
+              7718,
+              0,
+              0
+            ],
+            "CHR": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "upper": 0,
+            "VRAM_SHA256": "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe"
+          },
+          "retry_summary": {
+            "cycles": 502245,
+            "minimum_SP": 194,
+            "steps": 147974,
+            "private_head_contexts": 278,
+            "static_mount": {
+              "passed": true,
+              "EXT_bytes": 466,
+              "static_EXT_bytes": 439,
+              "declared_EXT_mutable_offsets": [
+                83,
+                84,
+                88,
+                192,
+                193,
+                194,
+                195,
+                196,
+                197,
+                198,
+                199,
+                200,
+                201,
+                202,
+                203,
+                204,
+                205,
+                206,
+                207,
+                208,
+                209,
+                210,
+                211,
+                212,
+                213,
+                214,
+                215
+              ],
+              "AUX_pad_verified": true,
+              "SPLIT19_verified_against": "initial parent RAM4 bytes"
+            },
+            "declared_mapper_differences": [
+              {
+                "point": [
+                  4,
+                  56176
+                ],
+                "address": 20755,
+                "value": 5,
+                "A_before": 142,
+                "low_before": 0,
+                "CurrentBank": 142,
+                "meaning": "matching physical output bank"
+              },
+              {
+                "point": [
+                  4,
+                  56176
+                ],
+                "address": 20755,
+                "value": 6,
+                "A_before": 142,
+                "low_before": 5,
+                "CurrentBank": 142,
+                "meaning": "matching physical output bank"
+              }
+            ],
+            "total_PPU_reads": 9212,
+            "worker_packet_reads": 492,
+            "remaining_PPU_reads": 8720,
+            "remaining_PPU_read_order_SHA256": "60882666f5db34e71cb8df60f4d11f5c3b41d96a184aaf068fefee58332912db",
+            "normalized_ordered_IO_SHA256": "7412ec438d162a3d46d83ca78b53080d35e71b57f14f1b5a4d008fc107b4f915",
+            "state_summary": {
+              "regs": [
+                11,
+                57,
+                103,
+                113,
+                215,
+                23296
+              ],
+              "native_SHA256": "dd9decd82b646fdfcf89da33957deec5a61d240ed9f71f4b038fecb89a183b90",
+              "all8RAM_SHA256": [
+                "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+                "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+                "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+                "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+                "e7b03163ed223f6195610176a967f524f038a545cdd2faa8760458995242afbe",
+                "09a09233d44ae85717b2a791b31ec6c3777eba32846521ea632cf3802694c2c8",
+                "6629db106a2944cc8424ad67d76f38e32bb4fe65dccffe4fb2a6014db9e4e730",
+                "52722fa1a427e4a9c135706f208e5c57299cb18920c21f9e57ff096b7432521b"
+              ],
+              "logical_reader": {
+                "index": 19,
+                "lower": "5b82848688c0c1c2c3cbd1d7a5a6a7a8ab43472aa0ba47a9",
+                "meta": "1c111111110a1a1a1612121635010101000c2c557a757649",
+                "reader": "extended"
+              },
+              "maps": [
+                254,
+                142,
+                4,
+                255
+              ],
+              "lowbank": 0,
+              "banks": [
+                126,
+                14,
+                4,
+                127
+              ],
+              "PPU": [
+                168,
+                7718,
+                0,
+                0
+              ],
+              "CHR": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "upper": 0,
+              "VRAM_SHA256": "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe"
+            }
+          },
+          "clean_summary": {
+            "cycles": 502245,
+            "minimum_SP": 194,
+            "steps": 147974,
+            "private_head_contexts": 278,
+            "static_mount": {
+              "passed": true,
+              "EXT_bytes": 466,
+              "static_EXT_bytes": 439,
+              "declared_EXT_mutable_offsets": [
+                83,
+                84,
+                88,
+                192,
+                193,
+                194,
+                195,
+                196,
+                197,
+                198,
+                199,
+                200,
+                201,
+                202,
+                203,
+                204,
+                205,
+                206,
+                207,
+                208,
+                209,
+                210,
+                211,
+                212,
+                213,
+                214,
+                215
+              ],
+              "AUX_pad_verified": true,
+              "SPLIT19_verified_against": "initial parent RAM4 bytes"
+            },
+            "declared_mapper_differences": [
+              {
+                "point": [
+                  4,
+                  56176
+                ],
+                "address": 20755,
+                "value": 5,
+                "A_before": 142,
+                "low_before": 0,
+                "CurrentBank": 142,
+                "meaning": "matching physical output bank"
+              },
+              {
+                "point": [
+                  4,
+                  56176
+                ],
+                "address": 20755,
+                "value": 6,
+                "A_before": 142,
+                "low_before": 5,
+                "CurrentBank": 142,
+                "meaning": "matching physical output bank"
+              }
+            ],
+            "total_PPU_reads": 9212,
+            "worker_packet_reads": 492,
+            "remaining_PPU_reads": 8720,
+            "remaining_PPU_read_order_SHA256": "60882666f5db34e71cb8df60f4d11f5c3b41d96a184aaf068fefee58332912db",
+            "normalized_ordered_IO_SHA256": "7412ec438d162a3d46d83ca78b53080d35e71b57f14f1b5a4d008fc107b4f915",
+            "state_summary": {
+              "regs": [
+                11,
+                57,
+                103,
+                113,
+                215,
+                23296
+              ],
+              "native_SHA256": "dd9decd82b646fdfcf89da33957deec5a61d240ed9f71f4b038fecb89a183b90",
+              "all8RAM_SHA256": [
+                "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+                "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+                "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+                "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+                "e7b03163ed223f6195610176a967f524f038a545cdd2faa8760458995242afbe",
+                "09a09233d44ae85717b2a791b31ec6c3777eba32846521ea632cf3802694c2c8",
+                "6629db106a2944cc8424ad67d76f38e32bb4fe65dccffe4fb2a6014db9e4e730",
+                "52722fa1a427e4a9c135706f208e5c57299cb18920c21f9e57ff096b7432521b"
+              ],
+              "logical_reader": {
+                "index": 19,
+                "lower": "5b82848688c0c1c2c3cbd1d7a5a6a7a8ab43472aa0ba47a9",
+                "meta": "1c111111110a1a1a1612121635010101000c2c557a757649",
+                "reader": "extended"
+              },
+              "maps": [
+                254,
+                142,
+                4,
+                255
+              ],
+              "lowbank": 0,
+              "banks": [
+                126,
+                14,
+                4,
+                127
+              ],
+              "PPU": [
+                168,
+                7718,
+                0,
+                0
+              ],
+              "CHR": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "upper": 0,
+              "VRAM_SHA256": "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe"
+            }
+          },
+          "fault": {
+            "request": 1,
+            "point": [
+              142,
+              41983
+            ],
+            "address": 57330,
+            "original": 11,
+            "returned": 10,
+            "underlying_header": "53590b03",
+            "method": "One actual CPU LDA read XOR1; underlying physicalRAM unchanged; metadata disarms fault automatically."
+          },
+          "native_publication_writes": [
+            {
+              "request": 2,
+              "point": [
+                142,
+                42140
+              ],
+              "address": 57328,
+              "value": 0
+            },
+            {
+              "request": 2,
+              "point": [
+                4,
+                55905
+              ],
+              "address": 57328,
+              "value": 100
+            }
+          ],
+          "header_before": "53590b03",
+          "header_after": "64590b03"
+        },
+        {
+          "kind": "paired",
+          "refused": {
+            "regs": [
+              11,
+              57,
+              103,
+              113,
+              215,
+              23296
+            ],
+            "native_SHA256": "cb865cbfb03984d5f9e15b896dcf9665c16072b6bf968dc35cb87bcf73f3ccd5",
+            "all8RAM_SHA256": [
+              "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+              "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+              "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+              "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+              "5c32dce09355534ee70d9b5bcda2a9cb44fdbc3fb49f512161c538deafe6e089",
+              "cbba494123addfd241d15e1bec8a9913220961d563a9a5f53507ee1c063cfd87",
+              "5951cdbc27c395c66a4ccf81d682ddcb51d562f6606aa28ce8ce14cbd67f48c8",
+              "52722fa1a427e4a9c135706f208e5c57299cb18920c21f9e57ff096b7432521b"
+            ],
+            "logical_reader": null,
+            "maps": [
+              254,
+              142,
+              4,
+              255
+            ],
+            "lowbank": 0,
+            "banks": [
+              126,
+              14,
+              4,
+              127
+            ],
+            "PPU": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "CHR": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "upper": 0,
+            "VRAM_SHA256": "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe"
+          },
+          "refusal": {
+            "cycles": 114,
+            "minimum_SP": 206,
+            "steps": 32,
+            "private_head_contexts": 0,
+            "static_mount": null,
+            "declared_mapper_differences": [],
+            "total_PPU_reads": 0,
+            "worker_packet_reads": 0,
+            "remaining_PPU_reads": 0,
+            "remaining_PPU_read_order_SHA256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "normalized_ordered_IO_SHA256": "972b22635dc25be1ef97fed14c4b0dfd0693243e40b6391ec35687aab21e818a",
+            "state_summary": {
+              "regs": [
+                11,
+                57,
+                103,
+                113,
+                215,
+                23296
+              ],
+              "native_SHA256": "cb865cbfb03984d5f9e15b896dcf9665c16072b6bf968dc35cb87bcf73f3ccd5",
+              "all8RAM_SHA256": [
+                "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+                "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+                "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+                "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+                "5c32dce09355534ee70d9b5bcda2a9cb44fdbc3fb49f512161c538deafe6e089",
+                "cbba494123addfd241d15e1bec8a9913220961d563a9a5f53507ee1c063cfd87",
+                "5951cdbc27c395c66a4ccf81d682ddcb51d562f6606aa28ce8ce14cbd67f48c8",
+                "52722fa1a427e4a9c135706f208e5c57299cb18920c21f9e57ff096b7432521b"
+              ],
+              "logical_reader": null,
+              "maps": [
+                254,
+                142,
+                4,
+                255
+              ],
+              "lowbank": 0,
+              "banks": [
+                126,
+                14,
+                4,
+                127
+              ],
+              "PPU": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "CHR": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "upper": 0,
+              "VRAM_SHA256": "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe"
+            }
+          },
+          "retry": {
+            "regs": [
+              11,
+              57,
+              103,
+              113,
+              215,
+              23296
+            ],
+            "native_SHA256": "dd9decd82b646fdfcf89da33957deec5a61d240ed9f71f4b038fecb89a183b90",
+            "all8RAM_SHA256": [
+              "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+              "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+              "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+              "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+              "e7b03163ed223f6195610176a967f524f038a545cdd2faa8760458995242afbe",
+              "09a09233d44ae85717b2a791b31ec6c3777eba32846521ea632cf3802694c2c8",
+              "6629db106a2944cc8424ad67d76f38e32bb4fe65dccffe4fb2a6014db9e4e730",
+              "52722fa1a427e4a9c135706f208e5c57299cb18920c21f9e57ff096b7432521b"
+            ],
+            "logical_reader": {
+              "index": 19,
+              "lower": "5b82848688c0c1c2c3cbd1d7a5a6a7a8ab43472aa0ba47a9",
+              "meta": "1c111111110a1a1a1612121635010101000c2c557a757649",
+              "reader": "extended"
+            },
+            "maps": [
+              254,
+              142,
+              4,
+              255
+            ],
+            "lowbank": 0,
+            "banks": [
+              126,
+              14,
+              4,
+              127
+            ],
+            "PPU": [
+              168,
+              7718,
+              0,
+              0
+            ],
+            "CHR": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "upper": 0,
+            "VRAM_SHA256": "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe"
+          },
+          "retry_summary": {
+            "cycles": 503055,
+            "minimum_SP": 190,
+            "steps": 148238,
+            "private_head_contexts": 278,
+            "static_mount": {
+              "passed": true,
+              "EXT_bytes": 466,
+              "static_EXT_bytes": 439,
+              "declared_EXT_mutable_offsets": [
+                101,
+                102,
+                106,
+                210,
+                211,
+                212,
+                213,
+                214,
+                215,
+                216,
+                217,
+                218,
+                219,
+                220,
+                221,
+                222,
+                223,
+                224,
+                225,
+                226,
+                227,
+                228,
+                229,
+                230,
+                231,
+                232,
+                233
+              ],
+              "AUX_pad_verified": true,
+              "SPLIT19_verified_against": "emitted child bytes"
+            },
+            "declared_mapper_differences": [
+              {
+                "point": [
+                  4,
+                  56197
+                ],
+                "address": 20757,
+                "value": 5,
+                "A_before": 142,
+                "low_before": 0,
+                "CurrentBank": 5,
+                "meaning": "matching physical output bank"
+              },
+              {
+                "point": [
+                  4,
+                  56197
+                ],
+                "address": 20757,
+                "value": 6,
+                "A_before": 5,
+                "low_before": 0,
+                "CurrentBank": 6,
+                "meaning": "matching physical output bank"
+              },
+              {
+                "point": [
+                  4,
+                  55915
+                ],
+                "address": 20757,
+                "value": 142,
+                "A_before": 236,
+                "low_before": 0,
+                "CurrentBank": 142,
+                "meaning": "child-only A14 restoration after one decoded bank"
+              }
+            ],
+            "total_PPU_reads": 9231,
+            "worker_packet_reads": 511,
+            "remaining_PPU_reads": 8720,
+            "remaining_PPU_read_order_SHA256": "60882666f5db34e71cb8df60f4d11f5c3b41d96a184aaf068fefee58332912db",
+            "normalized_ordered_IO_SHA256": "7412ec438d162a3d46d83ca78b53080d35e71b57f14f1b5a4d008fc107b4f915",
+            "state_summary": {
+              "regs": [
+                11,
+                57,
+                103,
+                113,
+                215,
+                23296
+              ],
+              "native_SHA256": "dd9decd82b646fdfcf89da33957deec5a61d240ed9f71f4b038fecb89a183b90",
+              "all8RAM_SHA256": [
+                "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+                "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+                "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+                "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+                "e7b03163ed223f6195610176a967f524f038a545cdd2faa8760458995242afbe",
+                "09a09233d44ae85717b2a791b31ec6c3777eba32846521ea632cf3802694c2c8",
+                "6629db106a2944cc8424ad67d76f38e32bb4fe65dccffe4fb2a6014db9e4e730",
+                "52722fa1a427e4a9c135706f208e5c57299cb18920c21f9e57ff096b7432521b"
+              ],
+              "logical_reader": {
+                "index": 19,
+                "lower": "5b82848688c0c1c2c3cbd1d7a5a6a7a8ab43472aa0ba47a9",
+                "meta": "1c111111110a1a1a1612121635010101000c2c557a757649",
+                "reader": "extended"
+              },
+              "maps": [
+                254,
+                142,
+                4,
+                255
+              ],
+              "lowbank": 0,
+              "banks": [
+                126,
+                14,
+                4,
+                127
+              ],
+              "PPU": [
+                168,
+                7718,
+                0,
+                0
+              ],
+              "CHR": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "upper": 0,
+              "VRAM_SHA256": "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe"
+            }
+          },
+          "clean_summary": {
+            "cycles": 503055,
+            "minimum_SP": 190,
+            "steps": 148238,
+            "private_head_contexts": 278,
+            "static_mount": {
+              "passed": true,
+              "EXT_bytes": 466,
+              "static_EXT_bytes": 439,
+              "declared_EXT_mutable_offsets": [
+                101,
+                102,
+                106,
+                210,
+                211,
+                212,
+                213,
+                214,
+                215,
+                216,
+                217,
+                218,
+                219,
+                220,
+                221,
+                222,
+                223,
+                224,
+                225,
+                226,
+                227,
+                228,
+                229,
+                230,
+                231,
+                232,
+                233
+              ],
+              "AUX_pad_verified": true,
+              "SPLIT19_verified_against": "emitted child bytes"
+            },
+            "declared_mapper_differences": [
+              {
+                "point": [
+                  4,
+                  56197
+                ],
+                "address": 20757,
+                "value": 5,
+                "A_before": 142,
+                "low_before": 0,
+                "CurrentBank": 5,
+                "meaning": "matching physical output bank"
+              },
+              {
+                "point": [
+                  4,
+                  56197
+                ],
+                "address": 20757,
+                "value": 6,
+                "A_before": 5,
+                "low_before": 0,
+                "CurrentBank": 6,
+                "meaning": "matching physical output bank"
+              },
+              {
+                "point": [
+                  4,
+                  55915
+                ],
+                "address": 20757,
+                "value": 142,
+                "A_before": 236,
+                "low_before": 0,
+                "CurrentBank": 142,
+                "meaning": "child-only A14 restoration after one decoded bank"
+              }
+            ],
+            "total_PPU_reads": 9231,
+            "worker_packet_reads": 511,
+            "remaining_PPU_reads": 8720,
+            "remaining_PPU_read_order_SHA256": "60882666f5db34e71cb8df60f4d11f5c3b41d96a184aaf068fefee58332912db",
+            "normalized_ordered_IO_SHA256": "7412ec438d162a3d46d83ca78b53080d35e71b57f14f1b5a4d008fc107b4f915",
+            "state_summary": {
+              "regs": [
+                11,
+                57,
+                103,
+                113,
+                215,
+                23296
+              ],
+              "native_SHA256": "dd9decd82b646fdfcf89da33957deec5a61d240ed9f71f4b038fecb89a183b90",
+              "all8RAM_SHA256": [
+                "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+                "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+                "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+                "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+                "e7b03163ed223f6195610176a967f524f038a545cdd2faa8760458995242afbe",
+                "09a09233d44ae85717b2a791b31ec6c3777eba32846521ea632cf3802694c2c8",
+                "6629db106a2944cc8424ad67d76f38e32bb4fe65dccffe4fb2a6014db9e4e730",
+                "52722fa1a427e4a9c135706f208e5c57299cb18920c21f9e57ff096b7432521b"
+              ],
+              "logical_reader": {
+                "index": 19,
+                "lower": "5b82848688c0c1c2c3cbd1d7a5a6a7a8ab43472aa0ba47a9",
+                "meta": "1c111111110a1a1a1612121635010101000c2c557a757649",
+                "reader": "extended"
+              },
+              "maps": [
+                254,
+                142,
+                4,
+                255
+              ],
+              "lowbank": 0,
+              "banks": [
+                126,
+                14,
+                4,
+                127
+              ],
+              "PPU": [
+                168,
+                7718,
+                0,
+                0
+              ],
+              "CHR": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "upper": 0,
+              "VRAM_SHA256": "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe"
+            }
+          },
+          "fault": {
+            "request": 1,
+            "point": [
+              142,
+              41980
+            ],
+            "address": 57330,
+            "original": 11,
+            "returned": 10,
+            "underlying_header": "53590b03",
+            "method": "One actual CPU LDA read XOR1; underlying physicalRAM unchanged; metadata disarms fault automatically."
+          },
+          "native_publication_writes": [
+            {
+              "request": 2,
+              "point": [
+                142,
+                42131
+              ],
+              "address": 57328,
+              "value": 0
+            },
+            {
+              "request": 2,
+              "point": [
+                4,
+                55923
+              ],
+              "address": 57328,
+              "value": 100
+            }
+          ],
+          "header_before": "53590b03",
+          "header_after": "64590b03"
+        }
+      ]
+    }
+  ],
+  "recipes": {
+    "AEC2": "d39677d4a4d6056b0f371cc7b9d74deadf32132ee0ca1ba4793c2c43361e3700",
+    "fast": "478c5b17f543b67d8600c97c67ec92238a2613cc396eed866636005672bd83ce"
+  },
+  "prior_guard_test_source_SHA256": "33da3e3ae3861bc5a579da5c17c4ac0971bc70a934def61e0294810329145bee",
+  "scope": "Detached complete actualLoadIfNeeded API calls on standard mapper/8ZP fixture, not fabricatedMaincontinuation or automaticretry promise. Natural53590B03 header never seeded/repaired. One-shot readfault self-disarms, then same memory receives cleannew API request.",
+  "no_invented_recovery": "Only actualDFF1/DFF2 checks beforeCold. No compressedpayload/readback checksum or unsupported raw-mount fault guarantee.",
+  "setup_history": [
+    {
+      "source_SHA256": "67cbdb10806f719d9c2b76167ec4a593222a1d198a9fe94ccf0288f635b5675d",
+      "issue": "CLI passedPath ratherthanNamespace; stoppedbeforefixture/APIexecution. Entrypointcorrected only."
+    }
+  ],
+  "models_before": {
+    "C:\\Users\\kando\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\py65\\devices\\mpu6502.py": "15d93835b4f279b702270d9a0b417938291347ec57cc12d9e0307cd344d381fe",
+    "C:\\Users\\kando\\Documents\\ChatGPT\\SMB Crossover\\tools\\audit\\arthur_cache_host_controls_v1.py": "5aae51f8142f0c385ff51304a8f5fa05de1828ff6cecf77035db61b994bdfd55",
+    "C:\\Users\\kando\\Documents\\ChatGPT\\SMB Crossover\\tools\\audit\\audit_menu_roster_nmi_budget_1214.py": "a42d3a7076f6f6bda71a121f7395498d74baaf7d9775f41deadc436bf03c10d5",
+    "C:\\Users\\kando\\Documents\\ChatGPT\\SMB Crossover\\tools\\audit\\check_mike_draw_return_1130.py": "f717658429b74e9efe52d434640134f3fb2549ac6f164ccfe44652849b08919b",
+    "C:\\Users\\kando\\Documents\\ChatGPT\\SMB Crossover\\tools\\audit\\qualify_empty_actor_music_m0_1214.py": "cec8180f4d0f96b8921fb7e111581aac75881f2b59f7ccebcf91bca92679655a",
+    "C:\\Users\\kando\\Documents\\ChatGPT\\SMB Crossover\\tools\\audit\\verify_native_relocation.py": "1bab7154bc2e5468e827087d14030a7e30c4d3676db5e775ef15de4d0c34ce11"
+  },
+  "models_after": {
+    "C:\\Users\\kando\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\py65\\devices\\mpu6502.py": "15d93835b4f279b702270d9a0b417938291347ec57cc12d9e0307cd344d381fe",
+    "C:\\Users\\kando\\Documents\\ChatGPT\\SMB Crossover\\tools\\audit\\arthur_cache_host_controls_v1.py": "5aae51f8142f0c385ff51304a8f5fa05de1828ff6cecf77035db61b994bdfd55",
+    "C:\\Users\\kando\\Documents\\ChatGPT\\SMB Crossover\\tools\\audit\\audit_menu_roster_nmi_budget_1214.py": "a42d3a7076f6f6bda71a121f7395498d74baaf7d9775f41deadc436bf03c10d5",
+    "C:\\Users\\kando\\Documents\\ChatGPT\\SMB Crossover\\tools\\audit\\check_mike_draw_return_1130.py": "f717658429b74e9efe52d434640134f3fb2549ac6f164ccfe44652849b08919b",
+    "C:\\Users\\kando\\Documents\\ChatGPT\\SMB Crossover\\tools\\audit\\qualify_empty_actor_music_m0_1214.py": "cec8180f4d0f96b8921fb7e111581aac75881f2b59f7ccebcf91bca92679655a",
+    "C:\\Users\\kando\\Documents\\ChatGPT\\SMB Crossover\\tools\\audit\\verify_native_relocation.py": "1bab7154bc2e5468e827087d14030a7e30c4d3676db5e775ef15de4d0c34ce11"
+  },
+  "seconds": 22.622
+}

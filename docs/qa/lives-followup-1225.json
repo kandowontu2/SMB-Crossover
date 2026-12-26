@@ -2,8 +2,29 @@
   "goal_complete": false,
   "installed_unchanged": true,
   "installed_SHA256": "aec2b8664a5d7de259098605aeb0a421e35042ed9cc1b4e3bfea6fdb952de1b8",
-  "source_SHA256": "e8096e6e3aad49edd49eec90a3bc1d07e196eed2aaf30921ff94fcbfdee7af85",
+  "source_SHA256": "8a3f1f656c5c9edfdb854e1a217742e7389d1aeb5c662d5defac72cd569b8492",
   "proofs": {
+    "Music_3172_within_Load_input_1225_start10": {
+      "path": "docs/qa/music-3172-input-start10-1225.json",
+      "SHA256": "4a298ed53127f6b6e494ac5a61842cdaaec2f15402423fd87068b38dbde7955d",
+      "source": "tools/audit/qualify_music_3172_input_changes_1225.py",
+      "source_SHA256": "73b2d074c9f414b0a87dd3770e7ca92126f26196682613a7e2875ef0acae9c50",
+      "scope": "Jay two genuine external-input schedules atpendingNMI edges, all16serialbits/nativeDC/DD andcompleteoriginalMain/pad0release exact. Only typed expected input change, no state repair."
+    },
+    "Music_3172_within_Load_input_1225_start11": {
+      "path": "docs/qa/music-3172-input-start11-1225.json",
+      "SHA256": "768d5873e4ed5dfe1935316d75f60ba15e370e2c9ea80188f4191a484258aefe",
+      "source": "tools/audit/qualify_music_3172_input_changes_1225.py",
+      "source_SHA256": "73b2d074c9f414b0a87dd3770e7ca92126f26196682613a7e2875ef0acae9c50",
+      "scope": "Steve two genuine external-input schedules, same precise native-produced input andsameMain continuation assertions. Fixed source timing model retains its stated limits."
+    },
+    "Music_3172_header_read_refusal_retry_1225": {
+      "path": "docs/qa/music-3172-header-retry-1225.json",
+      "SHA256": "289a3283326377f9f7c1475612f1c95248d44288964fa77e513a3235111f3202",
+      "source": "tools/audit/qualify_music_3172_header_read_retry_1225.py",
+      "source_SHA256": "d5e836f74cc0992e7cd1ab64aa7925aa30539bea876332290b7fac426d12d76d",
+      "scope": "Two one-shotDFF1/DFF2read faults refuse beforeprivatehead/PPU/RAMwrites. SubsequentcleanexplicitAPI requestonsameunrepairedmemory matchesAEC2 andcleanreference; no automaticMainretry or payloadchecksum claim."
+    },
     "Lives_music_joined_layout_1225": {
       "path": "docs/qa/lives-music-composition-layout-1225.json",
       "SHA256": "b3b6d6c0f408f0781b686fcb8f8bbfd6179d79388ca584c688857f7c3df3129a",
@@ -326,6 +347,13 @@
       "source_SHA256": "e4d871995e38361344ce37e58225ade625b8d7bac8e1d645c958201e3c5f25b0",
       "scope": "Typed carry producer only. Both pending/skipped constructors and foreign callbacks pass; forced nested-NMI A/C map changes keep qualification held. No DMA/controller or cadence change."
     },
+    "Music_Hogan_current_identity_and_latch_1225": {
+      "path": "docs/qa/card-music-bpl-wwf-identity-1225.json",
+      "SHA256": "111a13e202a24977c2097edae422c6b022b37cb850be5f63a29f1bc13911745f",
+      "source": "tools/audit/audit_hogan_music_identity_1225.py",
+      "source_SHA256": "dcd697c4ea4637e3ee82886063e2b29dc3ae1b1143b63f02f86209786511b80b",
+      "scope": "Exact source/compiled wrestlerorder andtheme table bindHoganactor5\u2192theme1. BFAA nonzero tempo predicate; BFA8=8*(rawtheme+1)afterInitTrack. Corrects earlieractor0/theme6assumption withoutchangingoldproof."
+    },
     "AEC2_card_music_carry_contract_1225": {
       "path": "docs/qa/card-music-bpl-carry-contract-1225.json",
       "SHA256": "a937d73bb20eaa0eee29758876cc80c446aaa4874f670382d0f28e0a218083a2",
@@ -444,6 +472,16 @@
       "path": "docs/qa/card-music-bpl-wwf-state-initial-1225.json",
       "SHA256": "b9a3d034a14b09b281216d685b2abe99d2287892171c648ff89ecf0b4ac5f193",
       "scope": "First runtime state check wrongly expected actor0/theme6. Baseline observed actor5/rawtheme1/active channels144 andstopped before rowappend; failuretext retains cue snapshot. No data repair or acceptance; corrected identity binding required."
+    },
+    "Card_music_BPL_WWF_state_1225": {
+      "path": "docs/qa/card-music-bpl-wwf-state-1225.json",
+      "SHA256": "622ff26252a4dddd6238c34cb024ec797545f0842767a2f284477b0f1532881a",
+      "scope": "Corrected nativepair: equalcompleteinitialchannel/latch state andtickcount, actualsame-theme1cues/activechannels, noInitTrackafterTask11, exact4sameNMIpackets/images/stageframe. Oldfailedassumption preserved."
+    },
+    "Lives_music_joined_followup_initial_blocker_1225": {
+      "path": "docs/qa/lives-music-followup-initial-1225.json",
+      "SHA256": "130b1e1abaa49a933819cd52b80260ddd1def58a8a79c1494c17d14c86f5c1cb",
+      "scope": "Joined/privatepairs pass4splashimages,coldtitle,Mario3naturallives/GameOver,andWWFstate/audio. Legacy37soundfixturefailsopeningmenuonAEC2beforecandidateattempt. Use currenttitle-aware576-navigationfixture; no new-ROMaudio defect inferred."
     }
   },
   "current_direction": "Hold6aa: sourcecaller checks and20native timing runs pass but noelapsed benefit over simpler3172. Prioritize3172 production gates with22finite clean-history controls. BPLordinaryfouractors,16busycatchup sourcecases andbroadernativecontrols pass untilHogan distinctmusic packet; exactcurrentPRG29owner investigation required. No installation.",

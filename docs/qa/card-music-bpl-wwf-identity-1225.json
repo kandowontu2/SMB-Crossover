@@ -1,0 +1,161 @@
+{
+  "schema": "hogan-current-identity-and-latch-1225/v1",
+  "passed": true,
+  "static_only": true,
+  "CPU_executions": 0,
+  "Mesen": false,
+  "ROM_files": 0,
+  "installed": false,
+  "source_SHA256": "dcd697c4ea4637e3ee82886063e2b29dc3ae1b1143b63f02f86209786511b80b",
+  "current_ROM_SHA256": "aec2b8664a5d7de259098605aeb0a421e35042ed9cc1b4e3bfea6fdb952de1b8",
+  "superseded_claim": {
+    "key": "Music_Hogan_continuous_clock_ownership_1225",
+    "subtree_SHA256": "2dc1e1860b05bf16ee3757af791649eba74e93ec582bdca443e19b5c26256cb3",
+    "source_SHA256": "46a2a385433bcd477400f4208a3d1f344ffb93c4c635a432f0cb714003c2a0a4",
+    "wrong_field": "Hogan_ground_theme=6 assumed actor0; actualHogan isactor5. Earlier source/key remainliteral."
+  },
+  "source_order_binding": {
+    "names": [
+      "TED DIBIASE",
+      "BAM BAM BIGELOW",
+      "HONKY TONK MAN",
+      "RANDY SAVAGE",
+      "ANDRE THE GIANT",
+      "HULK HOGAN"
+    ],
+    "themes": [
+      6,
+      7,
+      4,
+      2,
+      5,
+      1
+    ],
+    "Hogan_actor": 5,
+    "Hogan_theme": 1,
+    "order_source": "tools\\audit\\audit_wrestler_music_1212.py",
+    "order_source_SHA256": "955794eb30d1561a97bf8f6a2dee5191eef75e1fb9a049ee9e554a26f1591c73"
+  },
+  "actual_compiled_selector": {
+    "actor_read": {
+      "pc": 41086,
+      "op": "LDX",
+      "mode": "abs",
+      "operand": 49195,
+      "segment": "PICK"
+    },
+    "theme_read": {
+      "pc": 41101,
+      "op": "LDA",
+      "mode": "abx",
+      "operand": 42924,
+      "segment": "PICK"
+    },
+    "latch_compare": {
+      "pc": 41104,
+      "op": "CMP",
+      "mode": "abs",
+      "operand": 49063,
+      "segment": "PICK"
+    },
+    "table_CPU_half_open": [
+      42924,
+      42930
+    ],
+    "table_file_half_open": [
+      1702844,
+      1702850
+    ],
+    "table_hex": "060704020501",
+    "actor5_read_address": 42929,
+    "actor5_literal": 1,
+    "current_PICK32_SHA256": "a1bb490432977f2ad27af6a1f6d0c1742581f067db16348d4c4be5df04bac152",
+    "current_ENTRY71_SHA256": "50e24f4be0b64e2f27ea4cb804f05b82285b27de58d4891750390edf8ab5ac94"
+  },
+  "correct_memory_mapping": {
+    "code": "WRAM1 A000..<C000 during native entry/queue read; physicalWorkRam offset8192+(CPU&1FFF).",
+    "raw_theme_latch": {
+      "CPU": 49063,
+      "physical_WRAM": 1,
+      "physical_offset": 16295
+    },
+    "encoded_request": {
+      "CPU": 49064,
+      "physical_WRAM": 1,
+      "physical_offset": 16296
+    },
+    "tempo_initialized": {
+      "CPU": 49066,
+      "physical_WRAM": 1,
+      "physical_offset": 16298
+    },
+    "actor": {
+      "CPU": 49195,
+      "physical_WRAM": 2,
+      "physical_offset": 16427
+    },
+    "channels": {
+      "CPU": [
+        50432,
+        50624
+      ],
+      "physical_WRAM": 2
+    }
+  },
+  "initialization_predicate": {
+    "read": {
+      "pc": 49084,
+      "op": "LDA",
+      "mode": "abs",
+      "operand": 49066,
+      "segment": "ENTRY"
+    },
+    "source": "LDA BFAA / BNE WfReady. BFAA is the original driver tempo byte set by InitTrack, used as a nonzero ready predicate, not a boolean. Native value3 is valid nonzero.",
+    "original_tempo_store_PC": 40998
+  },
+  "encoded_BFA8": {
+    "formula": "InitTrack inputr -> threeASL ->8r, then4channel iterations eachadd2 andstoreY, final8r+8. Decode (BFA8>>3)-1 foradmittedthemes. BFA8 is not a rawtheme latch after InitTrack.",
+    "initial_encoding_half_open": [
+      41018,
+      41025
+    ],
+    "per_channel_increment_half_open": [
+      41062,
+      41070
+    ],
+    "channel_loop_bound": 16,
+    "channel_X_step": 4,
+    "native16_decodes_to_theme": 1,
+    "InitTrack_code_half_open": [
+      40987,
+      41079
+    ],
+    "InitTrack_SHA256": "9db3838cd867a08ff6a2c71a5270a74dc0557940b21b20844b42710c84857e11"
+  },
+  "supplied_native_input": {
+    "provenance": "Root retained failed native observer; no source state manufactured or nativevalueignored.",
+    "latch_bytes": [
+      1,
+      16,
+      2,
+      3,
+      115,
+      132,
+      0,
+      16,
+      164,
+      4
+    ],
+    "actor": 5,
+    "active_music_channel_bytes": [
+      144,
+      144,
+      144,
+      144
+    ],
+    "queue": 1,
+    "interpretation": "Raw latch1, encodedrequest16\u2192theme1, tempo3\u2192initialized, actor5\u2192tabletheme1. Request1 takesgroundselector withoutincrementingactorindex. CMP1==latch1 definesZ1; nonzeromusicchannels selecttick andsuppressInitTrack."
+  },
+  "root_native_assertion": "Require actor==5, request==1, BFA7==1, BFA8==16, BFAA!=0 andactivechannels atcue; no newInitTrackafterTask11. Retainentry/tickordinal/init history/all4absoluteNMIpackets/images/stageframe equality. This corrects expectedidentity, not anignore or loosened mappingcheck.",
+  "remaining": "Root owns corrected native rerun/retention. No nativepass is claimed here; failed theme6 assertion and physicalinput remainliteral."
+}

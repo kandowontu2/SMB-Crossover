@@ -7,6 +7,15 @@ ROOT=Path(__file__).resolve().parents[2]
 H=lambda b:sha256(b).hexdigest()
 PIN='aec2b8664a5d7de259098605aeb0a421e35042ed9cc1b4e3bfea6fdb952de1b8'
 ROWS=(
+    ('build/menu-nmi-copy-publish-1215/receipt.json','Music_3172_within_Load_input_1225_start10',
+     'music-3172-input-start10-1225.json','tools/audit/qualify_music_3172_input_changes_1225.py',
+     'Jay two genuine external-input schedules atpendingNMI edges, all16serialbits/nativeDC/DD andcompleteoriginalMain/pad0release exact. Only typed expected input change, no state repair.'),
+    ('build/menu-nmi-copy-publish-1215/receipt.json','Music_3172_within_Load_input_1225_start11',
+     'music-3172-input-start11-1225.json','tools/audit/qualify_music_3172_input_changes_1225.py',
+     'Steve two genuine external-input schedules, same precise native-produced input andsameMain continuation assertions. Fixed source timing model retains its stated limits.'),
+    ('build/menu-nmi-copy-publish-1215/receipt.json','Music_3172_header_read_refusal_retry_1225',
+     'music-3172-header-retry-1225.json','tools/audit/qualify_music_3172_header_read_retry_1225.py',
+     'Two one-shotDFF1/DFF2read faults refuse beforeprivatehead/PPU/RAMwrites. SubsequentcleanexplicitAPI requestonsameunrepairedmemory matchesAEC2 andcleanreference; no automaticMainretry or payloadchecksum claim.'),
     ('build/lives-music-composition-1225/receipt.json',None,
      'lives-music-composition-layout-1225.json','tools/audit/compose_lives_music_candidate_1225.py',
      'Private3172+BPL five-span compositionEB8C: exact two component inverses, byte-disjoint commutation, complete660B authored hook inverse and ten rejected alteredchildren. No temporal/native qualification or install.'),
@@ -147,6 +156,9 @@ ROWS=(
      'Typed carry producer only. Both pending/skipped constructors and foreign callbacks pass; forced nested-NMI A/C map changes keep qualification held. No DMA/controller or cadence change.'))
 
 STATIC_ROWS=(
+    ('build/music-page-wait-1215/receipt.json','Music_Hogan_current_identity_and_latch_1225',
+     'card-music-bpl-wwf-identity-1225.json','tools/audit/audit_hogan_music_identity_1225.py',
+     'Exact source/compiled wrestlerorder andtheme table bindHoganactor5→theme1. BFAA nonzero tempo predicate; BFA8=8*(rawtheme+1)afterInitTrack. Corrects earlieractor0/theme6assumption withoutchangingoldproof.'),
     ('build/split-isr-1215/receipt.json','AEC2_card_music_carry_contract_1225',
      'card-music-bpl-carry-contract-1225.json','tools/audit/audit_card_music_carry_contract_1225.py',
      'NonzeroMode music leaf overwrites incomingC; Mode0 preservesC. Normal/catchup foreground andISR workingcarry first-use kills bound. Broader publicP equality is not claimed and no status mask is introduced.'),
@@ -312,6 +324,27 @@ def run(out):
     if wwf_failed.exists():
         proofs['Card_music_BPL_WWF_state_initial_blocker_1225']=dict(path=wwf_failed.relative_to(ROOT).as_posix(),SHA256=H(wwf_failed.read_bytes()),
             scope='First runtime state check wrongly expected actor0/theme6. Baseline observed actor5/rawtheme1/active channels144 andstopped before rowappend; failuretext retains cue snapshot. No data repair or acceptance; corrected identity binding required.')
+    wwf=ROOT/'build/card-music-bpl-wwf-native-1225/receipt.json'
+    if wwf.exists():
+        n=json.loads(wwf.read_bytes())
+        if n.get('diagnostic_completed')and n.get('corrected_identity_source_binding'):
+            assert n['source_SHA256']==H((ROOT/'tools/audit/probe_card_music_bpl_wwf_native_1225.py').read_bytes())and len(n['rows'])==2
+            data=(json.dumps(n,separators=(',',':'))+'\n').encode();target=ROOT/'docs/qa/card-music-bpl-wwf-state-1225.json'
+            if target.exists():assert target.read_bytes()==data
+            else:target.write_bytes(data)
+            proofs['Card_music_BPL_WWF_state_1225']=dict(path=target.relative_to(ROOT).as_posix(),SHA256=H(data),
+                scope='Corrected nativepair: equalcompleteinitialchannel/latch state andtickcount, actualsame-theme1cues/activechannels, noInitTrackafterTask11, exact4sameNMIpackets/images/stageframe. Oldfailedassumption preserved.')
+    followup_failed=ROOT/'docs/qa/lives-music-followup-initial-1225.json'
+    if not followup_failed.exists():
+        source=ROOT/'build/lives-music-native-followup-1225/receipt.json'
+        if source.exists():
+            n=json.loads(source.read_bytes())
+            if n.get('failure'):
+                assert n['source_SHA256']==H((ROOT/'tools/audit/qualify_lives_music_native_followup_1225.py').read_bytes())
+                followup_failed.write_text(json.dumps(n,separators=(',',':'))+'\n')
+    if followup_failed.exists():
+        proofs['Lives_music_joined_followup_initial_blocker_1225']=dict(path=followup_failed.relative_to(ROOT).as_posix(),SHA256=H(followup_failed.read_bytes()),
+            scope='Joined/privatepairs pass4splashimages,coldtitle,Mario3naturallives/GameOver,andWWFstate/audio. Legacy37soundfixturefailsopeningmenuonAEC2beforecandidateattempt. Use currenttitle-aware576-navigationfixture; no new-ROMaudio defect inferred.')
     result=dict(goal_complete=False,installed_unchanged=True,installed_SHA256=PIN,
         source_SHA256=H(Path(__file__).read_bytes()),proofs=proofs,
         current_direction='Hold6aa: sourcecaller checks and20native timing runs pass but noelapsed benefit over simpler3172. Prioritize3172 production gates with22finite clean-history controls. BPLordinaryfouractors,16busycatchup sourcecases andbroadernativecontrols pass untilHogan distinctmusic packet; exactcurrentPRG29owner investigation required. No installation.',

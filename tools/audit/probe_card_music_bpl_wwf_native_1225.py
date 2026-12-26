@@ -72,12 +72,17 @@ def main(a):
     prior=B.Plan.ROOT/'docs/qa/card-music-bpl-wwf-initial-1225.json';assert json.loads(prior.read_bytes())['diagnostic_completed']
     owner=json.loads((B.Plan.ROOT/'build/music-page-wait-1215/receipt.json').read_bytes())['Music_Hogan_continuous_clock_ownership_1225']
     assert owner['source_SHA256']==H((B.Plan.ROOT/'tools/audit/audit_hogan_music_clock_1225.py').read_bytes())
+    identity=json.loads((B.Plan.ROOT/'build/music-page-wait-1215/receipt.json').read_bytes())['Music_Hogan_current_identity_and_latch_1225']
+    assert identity['source_SHA256']==H((B.Plan.ROOT/'tools/audit/audit_hogan_music_identity_1225.py').read_bytes())
+    state_failed=B.Plan.ROOT/'docs/qa/card-music-bpl-wwf-state-initial-1225.json';assert state_failed.exists()
     target=B.C.T.B.SHARED/'candidate.nes';controller=B.C.T.B.SHARED/'controller.lua';idle=controller.read_bytes()
     assert idle.startswith(b'-- Shared Mesen queue idle.')and target.read_bytes()==raw
     roster=B.C.T.Q.R.PREV.roster(raw);path=a.output/'receipt.json'
     q=dict(source_SHA256=H(Path(__file__).read_bytes()),watch_source_SHA256=H(Path(B.__file__).read_bytes()),
         initial_counterexample_SHA256=H(blocked.read_bytes()),parent_SHA256=H(raw),candidate_SHA256=H(image),rows=[],
         prior_same_NMI_receipt_SHA256=H(prior.read_bytes()),driver_source_binding=H(json.dumps(owner,separators=(',',':')).encode()),
+        corrected_identity_source_binding=H(json.dumps(identity,separators=(',',':')).encode()),
+        initial_state_assertion_SHA256=H(state_failed.read_bytes()),
         scope='Private same-Task11-NMI WWF comparison with exact runtime channel/latch state and no-restart call observation. No ROM installation, image files or raw traffic omission.')
     def save():
         t=path.with_suffix('.tmp');t.write_text(json.dumps(q,separators=(',',':'))+'\n');t.replace(path)
@@ -88,16 +93,17 @@ def main(a):
             r=B.C.T.B.Native.run(controller,target,a.output/'capture',H(payload),180)
             assert r['passed']and len(r['images'])==2
             state=r['receipt']['qm'];probe=state['bpl_probe'];assert probe['Task11_origin_frame']
-            wf=state['WWF_driver'];assert wf['started']and wf['entry_frame']==probe['Task11_origin_frame']
-            assert wf['initializations']and not any(x['after_Task11']for x in wf['initializations'])
-            cues=[x for x in wf['queue_reads']if x['request']]
-            assert cues and all(x['request']==1 and x['latches'][0]==6 and any(x['active'])for x in cues),cues
             packets=[(x['NMI'],x['address'],x['value'])for x in probe['raw_packets']
                 if x['in_NMI']and x['address']not in(0x4014,0x4016)]
             row=dict(kind=kind,qm=state,audio_first_four_Task11_NMIs=packets,
                 image_SHA256=[H(base64.b64decode(x['base64']))for x in r['images']],
                 script_SHA256=r['script_SHA256'],emulator_SHA256=r['emulator_SHA256'],seconds=r['seconds'])
             q['rows'].append(row);save()
+            wf=state['WWF_driver'];assert wf['started']and wf['entry_frame']==probe['Task11_origin_frame']
+            assert wf['initializations']and not any(x['after_Task11']for x in wf['initializations'])
+            cues=[x for x in wf['queue_reads']if x['request']]
+            assert cues and all(x['request']==1 and x['actor']==5 and x['latches'][0]==1
+                and x['latches'][1]==16 and x['latches'][3]!=0 and any(x['active'])for x in cues),cues
             print('BPL_WWF_SAME_NMI',kind,probe['Task11_origin_frame'],len(packets),flush=True)
         a0,a1=q['rows'];assert a0['qm']['bpl_probe']['Task11_origin_frame']==a1['qm']['bpl_probe']['Task11_origin_frame']
         assert a0['qm']['first_stage_frame']==a1['qm']['first_stage_frame']
