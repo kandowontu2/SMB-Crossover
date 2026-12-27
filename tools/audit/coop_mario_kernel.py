@@ -107,11 +107,13 @@ clc
 adc $5c05
 sec
 sbc $071f
+sta $5c01
 cmp #$f1
 bcc @keep
-lda #$00
+; The camera overtook P2. Rejoin at P1's feet instead of pushing
+; the trailing player through solid tiles along the screen boundary.
+jsr @respawn
 keep:
-sta $5c01
 lda $071f
 sta $5c05
 lda $dd

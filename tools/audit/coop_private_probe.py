@@ -30,7 +30,7 @@ def check_transitions(image):
                 assert cpu.pc==0x8000 and m[0x5c00]==0
     return 39
 
-def run(fire=False,both=False,impact=False,natural=False,guests=False,luigi=False,mega=False):
+def run(fire=False,both=False,impact=False,natural=False,guests=False,luigi=False,mega=False,camera=False):
     fire=fire or impact
     fire=fire or both
     receipt="coop-four-shots.json" if both else "coop-fire-fixture.json" if fire else "coop-private-probe.json"
@@ -38,6 +38,7 @@ def run(fire=False,both=False,impact=False,natural=False,guests=False,luigi=Fals
     if natural:receipt="coop-natural.json"
     if guests:receipt="coop-guests-luigi.json" if luigi else "coop-guests.json"
     if mega:receipt="coop-p2-mega.json"
+    if camera:receipt="coop-camera.json"
     parent=native.Lives.T.B.ROM.read_bytes()
     assert sha256(parent).hexdigest()=='0293b56c55700e0ae3627921847c9475acbc3deae64cdbdc04ea0e28336dbb39'
     import compose_deferred_music_1226 as C
@@ -161,6 +162,9 @@ end),emu.eventType.endFrame)
         if guests:
             from coop_guests import route
             text=route(text,args[1],luigi)
+        if camera:
+            from coop_camera import route
+            text=route(text)
         if natural:
             from coop_natural import route
             text=route(text)
@@ -174,6 +178,10 @@ end),emu.eventType.endFrame)
     with patch.object(subprocess,"Popen",dual),patch.object(native.Lives,'controller',controller):
         result=native.verify_game(image,names=guests or ('MARIO','LUIGI'),roster_source=roster_base,
             receipt_name=receipt)
+    if camera:
+        from coop_camera import check
+        check(result)
+        return
     if mega:
         from coop_mega_probe import check
         check(result)
