@@ -108,6 +108,20 @@ end),emu.callbackType.read,0xa980,0xab3f)
     if mode=='pit':
         text=text.replace('n==35 or n==43','(n>=35 and n<=40) or n==43')
     if mode in ('samus','bill','lance','contra'):
+        text+="""
+local previousC
+emu.addMemoryCallback(guarded(function(a)
+ if emu.convertAddress(a).address//8192~=120 then return end
+ assert(not previousC,'Reentered native renderer')
+ previousC={r(0x7da1),emu.convertAddress(0xc000).address}
+end),emu.callbackType.exec,0xac37)
+emu.addMemoryCallback(guarded(function(a)
+ if not previousC or emu.convertAddress(a).address//8192~=120 then return end
+ assert(previousC[1]==r(0x7da1) and previousC[2]==emu.convertAddress(0xc000).address,'P2 native bank restoration')
+ previousC=nil
+ qm.restores=(qm.restores or 0)+1
+end),emu.callbackType.exec,0xa888)
+"""
         text=text.replace('>=186','>=250').replace('#audio.frames<=192','#audio.frames<=400')
         text=text.replace('b=n==35','up=n>=160 and n<180,down=n>=223 and n<235,b=n>=163 and n<166 or n>=172 and n<175 or n>=225 and n<228 or n==35')
         text=text.replace('right=n>=70','right=n>=171 and n<200 or n>=70').replace('left=n>=121','left=n>=223 and n<235 or n>=121')
@@ -171,6 +185,7 @@ def check(result,requested,receipt):
             assert poses['30'][::2][:2]==[213,4] and poses['90'][::2][:2]==[213,4]
             assert any(s[0]==214 and s[2]==6 for s in poses.values()),poses
         elif mode in ('samus','bill','lance'):
+            assert q['restores']>120
             aim=q['aim']
             expected={'bill':(32,32,33),'lance':(124,126,127),'samus':(155,155,None)}[mode]
             for n in (168,176,228):
@@ -196,7 +211,7 @@ def check(result,requested,receipt):
                 assert any(a[1]==b[1] and a[2]!=b[2] and a[0]<b[0] and a[4]<b[4]
                            for a in shots for b in shots),shots
         for row in poses.values():
-            assert row[8:]==[3 if requested=='contra' else 0 if name=='MARIO' else 8,{'proto':129,'samus':3,'bill':131,'lance':133,'pit':9}.get(mode,1)],row
+            assert row[8:]==[3 if requested=='contra' else 0 if name=='MARIO' else 8,{'proto':129,'samus':135,'bill':131,'lance':133,'pit':9}.get(mode,1)],row
             assert row[2]>0,row
         if mode in ('bill','lance'):
             stand,jump=(([34,27,10],[37,30,5]) if mode=='bill' else ([117,81,12],[124,86,6]))

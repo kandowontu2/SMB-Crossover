@@ -103,7 +103,7 @@ def check(image):
     # Run launch and two subsequent updates in an empty room. Reverse facing
     # and release B on the second update. Cross a camera page on the third.
     trajectories=0
-    for hero in (1,129,3,131,133):
+    for hero in (1,129,135,131,133):
         for facing in (1,-1):
             for airborne in (False,True):
                 for horizontal in (False,True):
@@ -118,7 +118,7 @@ def check(image):
                         m[0x5db7]=254
                         m[0xdd]=64 | ((1 if facing>0 else 2) if horizontal else 0) | {-1:8,0:0,1:4}[vertical]
                         dx,dy=4*facing,0
-                        if hero==3 and vertical<0:
+                        if hero==135 and vertical<0:
                             dx,dy=0,-4
                         if hero in (131,133) and vertical:
                             if horizontal:
@@ -161,3 +161,45 @@ def check(image):
                             assert m[0x74b]==m[0x104]==int(take)
                             coins+=1
     return dict(contacts=contacts,shot_bounds=shots,trajectories=trajectories,sword_bounds=melee,coin_cells=coins)
+
+
+def check_native_poses(image):
+    """Exercise the assembled native reader with free, partial and full OAM."""
+    cpu=MPU()
+    m=cpu.memory
+    start=16+120*8192
+    m[0xa000:0xc000]=image[start:start+8192]
+    cases=0
+    for pose,left,free in product(range(28),(0,1),(0,2,60)):
+        hero=131 if pose<10 else 133 if pose<20 else 135
+        index=pose%10
+        m[0x768],m[0x5da2],m[0x5d9f]=hero,left*64,0
+        m[0xdd]=8 if index==7 else 9 if index==8 else 5 if index==9 else 0
+        m[0x5d9d],m[0x5d9e]=96,128
+        m[0x7da1]=m[0x5116]=0xbe
+        m[0x200:0x300]=[77]*256
+        m[0x210:0x210+4*free:4]=[248]*free
+        expected=m[0x200:0x300]
+        cpu.a,cpu.x,cpu.pc=hero,min(index,6),0xac37
+        cpu.stPushWord(0x7fff)
+        switches=[]
+        for _ in range(1400):
+            if cpu.pc==0x8000:
+                break
+            old=m[0x5116]
+            cpu.step()
+            if m[0x5116]!=old:
+                switches.append(m[0x5116])
+                at=16+(m[0x5116]&127)*8192
+                m[0xc000:0xe000]=image[at:at+8192]
+        bank=13 if hero==135 else 19
+        assert switches==[bank|128,0xbe] and m[0x7da1]==0xbe
+        assert cpu.pc==0x8000 and cpu.sp==255 and m[0x14e]==m[0xac0b+pose]
+        p=0xab50+left*56+pose
+        addr=16+bank*8192+m[p]+256*m[p+28]-0xc000
+        for i in range(0,min(image[addr],4*free),4):
+            tile,attr,y,x=image[addr+i+1:addr+i+5]
+            expected[16+i:20+i]=[(112+y)&255,tile|193,(attr&192)|((attr&3) or 1),(96+x)&255]
+        assert m[0x200:0x300]==expected,(pose,left,free)
+        cases+=1
+    return cases

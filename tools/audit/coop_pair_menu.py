@@ -253,7 +253,7 @@ dex
 bne @contra
 lda $5fee
 bne @reject
-ldx #$03
+ldx #$87
 bne @chosen
 contra:
 dex

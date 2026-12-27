@@ -234,8 +234,8 @@ end),emu.callbackType.write,0x5124,0x5130)
 local beforeSwap=nil
 emu.addMemoryCallback(guarded(function(a)
  local bank=emu.convertAddress(a).address//8192
- assert((bank~=43 and bank~=109 or a>=0xebcc and a<0xec0b) and bank~=119 and bank~=120 and (bank~=110 or a>=0xebd0),'Alias execute '..string.format('%x/%x',bank,a))
-end),emu.callbackType.exec,0xe880,0xed02)
+ assert((bank~=43 and bank~=109 and bank~=110 and bank~=119 and bank~=120) or a>=0xebcc and (bank==110 or a<0xec0b),'Co-op alias '..bank..'/'..a)
+end),emu.callbackType.exec,0xe880,0xed09)
 emu.addMemoryCallback(guarded(function(a)
  if emu.convertAddress(a).address//8192~=120 or r(0x6002)~=18 then return end
  if a==0xa965 and not beforeSwap then

@@ -379,18 +379,17 @@ lda $09
 adc #$d0
 sta $09
 column:
-lda #$00
-sta $0717
+ldx #$00
+stx $0717
 lda $5daa
 sta $075b
-cmp #$01
-lda #$00
-rol a
-eor #$01
-sta $0759
-lsr a
+bne @large
+inx
+large:
+stx $0759
 lda #$10
-bcs @small
+dex
+beq @small
 asl a
 small:
 clc
@@ -419,7 +418,7 @@ rts
 ; $80 marks an active vertical lane with zero horizontal displacement.
 aim:
 lda $0768
-cmp #$03
+cmp #$87
 beq @beam
 cmp #$83
 bcc @flat

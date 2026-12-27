@@ -45,7 +45,7 @@ def check_swimming(image):
     from py65.devices.mpu6502 import MPU
     base=16+43*8192
     cases=0
-    for partner in (0,8,10,12,1,129,3,131,133,5,7,13,9):
+    for partner in (0,8,10,12,1,129,135,131,133,5,7,13,9):
         for form in range(3):
             for phase in range(4):
                 cpu=MPU()

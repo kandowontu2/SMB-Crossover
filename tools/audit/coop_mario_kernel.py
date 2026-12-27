@@ -57,16 +57,8 @@ def mount(image,bank,source):
     if bank==119:
         assert len(code)<=256
         code=code.ljust(256,b"\xea")+records()
-        from coop_second_guest import POINTER,samus_records
-        extension=samus_records(assemble(POINTER,0xab52))
-        assert len(extension)<=0x150,len(extension)
-        from coop_second_guest import link_extension,PARTNER_POINTER
-        extension=extension.ljust(0x150,b'\xea')+link_extension(assemble(PARTNER_POINTER,0xac92))
-        assert len(extension)<=0xdc8-0xb42
-        assert image[start+706:start+706+len(extension)]==image[reference+706:reference+706+len(extension)]
-        image[start+706:start+706+len(extension)]=extension
     if bank==120:
-        assert len(code)<=229
+        assert len(code)<=229,len(code)
         code=code.ljust(229,b"\xea")+assemble(EXCHANGE,0xa965)
         assert len(code)<=256
         code=code.ljust(256,b"\xea")+bytes.fromhex('24241418140c1815 23240219 233904')
@@ -75,17 +67,17 @@ def mount(image,bank,source):
         poses=proto_records()
         assert len(poses)==220  # Status worker starts immediately after these records.
         code=code.ljust(320,b"\xea")+poses
-        from coop_second_guest import UPPER_POINTER,contra_records
-        worker=assemble(UPPER_POINTER,0xab50)
-        assert len(worker)<=80
-        extra=worker.ljust(80,b'\xea')+contra_records()
-        assert len(extra)<=0xe34-0xb50
-        at,ref=start+0x2d0,reference+0x2d0
-        # Skip the original bank-specific code at $ADC8..$ADD3.
-        for lo,hi in ((0,0xdc8-0xb50),(0xdd4-0xb50,len(extra))):
-            assert image[at+lo:at+hi]==image[ref+lo:ref+hi]
-            image[at+lo:at+hi]=extra[lo:hi]
-    limit={43:0xe36,110:0xbd0}.get(bank,0xb42)
+    if bank in (119,120):
+        from coop_second_guest import guest_extensions
+        end=0xb42 if bank==119 else 0xb50
+        for off,data in guest_extensions(image,bank):
+            assert off>=end
+            end=off+len(data)
+            assert end<=0xbcc or 0xc0b<=off<end<=0xd0a,hex(end)
+            a,b=start+off-0x880,reference+off-0x880
+            assert image[a:a+len(data)]==image[b:b+len(data)]
+            image[a:a+len(data)]=data
+    limit={43:0xd0a,110:0xbcc}.get(bank,0xb42)
     assert len(code)<=limit-0x880,len(code)
     if bank==43:
         # PRG29 calls the seven original nine-byte audio leaves through E.

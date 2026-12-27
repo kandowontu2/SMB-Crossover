@@ -92,7 +92,7 @@ lda $5d9f
 beq @form
 inx
 form:
-jsr $ac92
+jsr $ab60
 header:
 ldy #$00
 lda ($09),y
@@ -122,20 +122,7 @@ PARTNER_POINTER="""
 ldy $0768
 cpy #$05
 bcs @link
-cpy #$03
-bne @buster
-lda $dd
-and #$08
-beq @samus
-ldx #$07
-samus:
-lda $ab42,x
-sta $09
-lda $ab4a,x
-sta $0a
-rts
-buster:
-jmp $ab52
+jmp $ab42
 link:
 lda $5dac
 beq @stride
@@ -170,9 +157,9 @@ zelda:
 adc #$0a
 tax
 table:
-lda $acf6,x
+lda $ac0b,x
 sta $09
-lda $acfb,x
+lda $ac10,x
 sta $0a
 rts
 """
@@ -293,52 +280,11 @@ def proto_records():
 PROTO='lda $013c\nbne @next\njsr @mega\nnext:'+GUEST.split('next:',1)[1].split('form:',1)[0]+"""
 form:
 lda $0768
-cmp #$83
-bcc @normal
-lda $5d9f
-bne @normal
-lda $dd
-and #$0f
-tay
-lda $ae24,y
-beq @normal
-tax
-normal:
-jsr $ab50
-start:
-"""+GUEST.split('start:',1)[1].replace('sbc #$20','sbc #$28',1)
-
-UPPER_POINTER="""
-lda $0768
 cmp #$81
 beq @proto
-cmp #$85
-bne @bill
-txa
-adc #$09
-tax
-bill:
-lda $aba0,x
-sta $09
-lda $abb4,x
-sta $0a
-ldy #$00
-lda ($09),y
-cmp $014e
-bne @publish
-bit $73e7
-bpl @ready
-publish:
-sta $014e
-sty $73e7
-inc $0146
-ready:
-rts
+jmp $ac37
 proto:
-lda $a9c0,x
-sta $09
-lda $a9c7,x
-sta $0a
+jsr $abc0
 ldy #$00
 lda ($09),y
 sta $014e
@@ -347,63 +293,23 @@ sta $73e7
 lda #$01
 sta $73ee
 sta $0146
+start:
+"""+GUEST.split('start:',1)[1].replace('sbc #$20','sbc #$28',1)
+
+PROTO_PTR="""
+lda $a9c0,x
+sta $09
+lda $a9c7,x
+sta $0a
 rts
 """
 
-def contra_records():
-    """Shared air and air-fire pose, distinct standing fire and walk cycles."""
-    out=bytearray(40)
-    for base,hero,prefix in ((0,'BILL','RgBILL0'),(10,'LANCE','RgLANCE')):
-        source=Path(f'src/{hero.lower()}_metasprites.inc').read_text()
-        banks=source.split(f'Rg{hero}Banks:')[1].splitlines()[1].split('.byte')[1]
-        pages=[int(v.strip().replace('$','0x'),0) for v in banks.split(',')]
-        labels=re.findall(r'<(\w+)Right',source.split(f'Rg{hero}RightLo:')[1].splitlines()[1])
-        seen={}
-        for i,index in enumerate((0,1,2,3,4,9,4,17,18,19)):
-            if index not in seen:
-                name=labels[index]
-                assert name.startswith(prefix+'_')
-                body=source.split(name+'Right:\n')[1].split('Rg')[0]
-                parts=re.findall(r'MetaspriteVramOffset\{\$(..)\}, \{SPRITE_BANK_0\}, \$(..), (-?\d+), (-?\d+)',body)
-                assert 0<len(parts)*4==int(body.splitlines()[0].split()[1])
-                if len(out)<=552 and len(out)+2+3*len(parts)>552:
-                    out=out.ljust(0xadd4-0xaba0,b'\x00')
-                seen[index]=0xaba0+len(out)
-                out.extend((pages[index],len(parts)))
-                for t,a,y,x in parts:
-                    tile,attr=int(t,16),int(a,16)
-                    assert tile<64 and attr&56==0 and 0<=int(y)+24<64,(name,tile,attr,y)
-                    out.extend((tile|(attr&192),(int(y)+24)|((attr&3)<<6),int(x)&255))
-            out[base+i],out[20+base+i]=seen[index]&255,seen[index]>>8
-    assert len(out)<=0xae24-0xaba0
-    return out.ljust(0xae24-0xaba0,b'\x00')+bytes((0,0,0,0,0,9,9,9,7,8,8,8,7,8,8,8))
-
-def samus_records(pointer):
-    source=Path('src/samus_metasprites.inc').read_text()
-    labels=re.findall(r'<SmP0_(\w+)Right',source.split('SamusPoseRightLo:')[1].splitlines()[1])
-    banks=re.findall(r'\$(..)',source.split('SamusPoseBanks:')[1].splitlines()[1])
-    out=bytearray(16)+pointer
-    for i,name in enumerate(('STAND','WALK1','WALK2','WALK3','JUMP','SHOOT','JUMPSHOOT','UPSHOOT')):
-        addr=0xab42+len(out)
-        out[i],out[i+8]=addr&255,addr>>8
-        body=source.split(f'SmP0_{name}Right:\n')[1].split('SmP')[0]
-        pieces=re.findall(r'MetaspriteVramOffset\{\$(..)\}, \{SPRITE_BANK_0\}, \$(..), (-?\d+), (-?\d+)',body)
-        assert 0<len(pieces)*4==int(body.splitlines()[0].split()[1])
-        out.extend([int(banks[labels.index(name)],16),len(pieces)])
-        for t,a,y,x in pieces:
-            tile,attr=int(t,16),int(a,16)
-            assert tile<64 and attr&56==0 and 0<=int(y)+16<64
-            out.extend((tile|(attr&192),(int(y)+16)|((attr&3)<<6),int(x)&255))
-    return out
-
-def link_extension(worker):
-    """Use Link's existing 8x16 body and sword tiles in sprite slot 7."""
-    assert len(worker)<=0xacf6-0xac92
+def link_extension():
     source=Path('src/link_metasprites.inc').read_text()
     banks=re.findall(r'\$(..)',source.split('RgLINKBanks:')[1].splitlines()[1])
     out=bytearray(30)
     for i,(name,index) in enumerate((('STAND',0),('WALK1',1),('ATTACK1',9),('ATTACK2',10),('ATTACK3',11))):
-        addr=0xacf6+len(out)
+        addr=0xac0b+len(out)
         out[i],out[i+5]=addr&255,addr>>8
         body=source.split(f'RgLINK0_{name}Right:\n')[1].split('Rg')[0]
         parts=re.findall(r'MetaspriteVramOffset\{\$(..)\}, \{SPRITE_BANK_0\}, \$(..), (-?\d+), (-?\d+)',body)
@@ -418,7 +324,7 @@ def link_extension(worker):
         if i==3:
             out[13],out[18]=out[12],out[17]
             continue
-        addr=0xacf6+len(out)
+        addr=0xac0b+len(out)
         out[i+10],out[i+15]=addr&255,addr>>8
         body=z2.split(f'Z2Pose{pose}Right:\n')[1].split('Z2Pose')[0]
         parts=re.findall(r'MetaspriteVramOffset\{\$(..)\}, \{SPRITE_BANK_0\}, \$(..), (-?\d+), (-?\d+)',body)
@@ -427,10 +333,93 @@ def link_extension(worker):
         for t,a,y,x in parts:
             assert int(t,16)<64 and int(a,16)==64
             out.extend((int(t,16)|64,int(y)+16,int(x)&255))
-    whip=0xacf6+len(out)
+    whip=0xac0b+len(out)
     out.extend(simon_frame('ATTACK3',11))
-    recovery=0xacf6+len(out)
+    recovery=0xac0b+len(out)
     out.extend(simon_frame('ATTACK2',10))
     for i,addr in enumerate((0xa980+398,0xa980+412,whip,whip,recovery)):
         out[20+i],out[25+i]=addr&255,addr>>8
-    return worker.ljust(0xacf6-0xac92,b'\xea')+out
+    return out
+
+def guest_extensions(image,bank):
+    from coop_mario_kernel import assemble
+    from coop_native_pose import READER
+    if bank==119:
+        return ((0xb42,assemble(POINTER,0xab42)),(0xb60,assemble(PARTNER_POINTER,0xab60)),(0xc0b,link_extension()))
+    assert bank==120
+    tables=bytearray(112)
+    pages=bytearray()
+    for hero,physical in [('bill',19),('lance',19),('samus',13)]:
+        src=Path(f'src/{hero}_metasprites.inc').read_text()
+        data=image[16+physical*8192:16+(physical+1)*8192]
+        if hero=='samus':
+            labels=re.findall(r'<(\w+)Right',src.split('SamusPoseRightLo:')[1].splitlines()[1])
+            banks=[int(x,16) for x in re.findall(r'\$(..)',src.split('SamusPoseBanks:')[1].splitlines()[1])]
+            indices=[labels.index('SmP0_'+p) for p in ('STAND','WALK1','WALK2','WALK3','JUMP','SHOOT','JUMPSHOOT','UPSHOOT')]
+        else:
+            prefix='Rg'+hero.upper()
+            labels=re.findall(r'<(\w+)Right',src.split(prefix+'RightLo:')[1].splitlines()[1])
+            banks=[int(v.strip().replace('$','0x'),0) for v in src.split(prefix+'Banks:')[1].splitlines()[1].split('.byte')[1].split(',')]
+            indices=(0,1,2,3,4,9,4,17,18,19)
+        for i in indices:
+            for side,face in enumerate(('Right','Left')):
+                name=labels[i]+face
+                lines=src.split(name+':')[1].splitlines()
+                n=int(lines[1].split()[1])
+                parts=re.findall(r'MetaspriteVramOffset\{\$(..)\}, \{SPRITE_BANK_0\}, \$(..), (-?\d+), (-?\d+)','\n'.join(lines[2:2+n//4]))
+                assert n==4*len(parts)>0
+                raw=bytes([n])+b''.join(bytes([int(t,16),int(a,16),int(y)&255,int(x)&255]) for t,a,y,x in parts)
+                addr=data.find(raw)
+                assert addr>=0,name
+                pos=side*56+len(pages)
+                tables[pos],tables[pos+28]=addr&255,0xc0+(addr>>8)
+            pages.append(banks[i])
+    assert len(pages)==28
+    pages.extend((0,0,0,0,0,9,9,9,7,8,8,8,7,8,8,8))
+    scan=READER.split('pointer:')[1].replace('$c6ce','$ab50').replace('$c7ca','$ab6c').replace('$c4d6','$ab88').replace('$c5d2','$aba4')
+    scan=scan.replace('sbc #$18','sbc #$10').replace('ora #$01\nsta $0202,x','and #$c3\nsta $0202,x\nand #$03\nbne @palette\ninc $0202,x\npalette:')
+    return ((0xb50,tables+assemble(PROTO_PTR,0xabc0)),(0xc0b,pages),(0xc37,assemble(NATIVE+scan,0xac37)))
+
+NATIVE="""
+cmp #$87
+bne @soldier
+lda $dd
+and #$08
+beq @suit
+ldx #$07
+suit:
+txa
+clc
+adc #$14
+tax
+ldy #$8d
+bne @map
+soldier:
+lda $5d9f
+bne @variant
+lda $dd
+and #$0f
+tay
+lda $ac27,y
+beq @variant
+tax
+variant:
+lda $0768
+cmp #$85
+bne @bill
+txa
+adc #$09
+tax
+bill:
+ldy #$93
+map:
+lda $7da1
+pha
+sty $7da1
+sty $5116
+lda $ac0b,x
+sta $014e
+ldy #$00
+sty $73e7
+inc $0146
+"""
