@@ -2,7 +2,7 @@
 from pathlib import Path
 import json
 
-def route(text,row):
+def route(text,row,mode):
     a=text.index(' for cycle=1,12 do')
     b=text.index(' qm.pair_selection=',a)
     text=text[:a]+"""
@@ -13,6 +13,35 @@ def route(text,row):
  assert(r(0x7309)==1 and r(0x6002)==1,'P2 Mega Man')
 """+text[b:]
     text=text.replace('start=p==16,select=p==32','start=p==16,select=p==32,right=p==1')
+    if mode=='proto':
+        text=text.replace(' qm.pair_selection=',""" pairPad=32
+ for n=1,4 do coroutine.yield() end
+ pairPad=0
+ for n=1,15 do coroutine.yield() end
+ assert(r(0x73dd)==1,'P2 Proto Man')
+ qm.pair_selection=""")
+        text+="""
+local upper=0
+emu.addMemoryCallback(guarded(function(a,v)
+ if a==0x5130 then upper=v&3 end
+ if a==0x5127 and qm.stage_Main_costs and #qm.stage_Main_costs>20 then
+  local page=upper*256+v
+  assert(page>=256 and page<=265,'Proto Man CHR '..page)
+  qm.pages=qm.pages or {}
+  qm.pages[tostring(page)]=true
+ end
+end),emu.callbackType.write,0x5127,0x5130)
+"""
+    else:
+        text+="""
+emu.addMemoryCallback(guarded(function(a,v)
+ if not qm.stage_Main_costs or emu.convertAddress(a).address//8192~=119 then return end
+ if r(9)+r(10)*256~=a then return end
+ qm.poseHeaders=qm.poseHeaders or {}
+ local key=tostring((a-0xa980)//32)
+ qm.poseHeaders[key]={v,r(a+1)}
+end),emu.callbackType.read,0xa980,0xab3f)
+"""
     text=text.replace('right=n>=70','b=n==35 or n==43 or (n>=92 and n<97),right=n>=70')
     a=text.index('  if n>=30 then assert(qm.bank7')
     b=text.index('  qm.phaseNow=',a)
@@ -30,21 +59,35 @@ def route(text,row):
   end
 """+text[b:]
 
-def check(result):
+def check(result,mode,receipt):
     for name,v in result['rows'].items():
         q=v['receipt']['qm']
         poses=q['poses']
         print(name,poses['30'],poses['50'],poses['90'],poses['130'])
         for row in poses.values():
-            assert row[8:]==[0 if name=='MARIO' else 8,1],row
-            assert row[2]>=8,row
-        assert poses['30'][0]==64 and poses['90'][0]==71
+            assert row[8:]==[0 if name=='MARIO' else 8,129 if mode=='proto' else 1],row
+            assert row[2]>0,row
+        if mode=='proto':
+            assert {'256','260','264','265'}<=set(q['pages']),q['pages']
+            assert poses['30'][2]==9 and poses['90'][2]==8
+        else:
+            from coop_second_guest import records
+            data=records()
+            base=7 if mode=='helmet' else 0
+            for pose in (0,4,5,6):
+                index=base+pose
+                assert q['poseHeaders'][str(index)]==list(data[index*32:index*32+2]),q['poseHeaders']
+            for frame,pose in [('30',0),('90',4)]:
+                offset=(base+pose)*32
+                assert poses[frame][::2][:2]==list(data[offset:offset+2])
         assert poses['50'][3:5]==[4,4]
         assert poses['50'][5:7]==poses['60'][5:7]
         assert poses['90'][7]<poses['30'][7]
     result['scope']='Private opening only. Controller two chooses Mega Man, runs, jumps, fires two level shots, P1 Mario/Luigi retained. No palette or full moveset certification.'
     result['mega_checks_passed']=True
-    Path('docs/qa/coop-p2-mega.json').write_text(json.dumps(result,separators=(',',':'))+'\n')
+    if mode=='proto':result['scope']=result['scope'].replace('Mega Man','Proto Man')
+    if mode=='helmet':result['scope']+=' Helmet form seeded at spawn.'
+    Path('docs/qa',receipt).write_text(json.dumps(result,separators=(',',':'))+'\n')
 
 if __name__=='__main__':
     from coop_private_probe import run

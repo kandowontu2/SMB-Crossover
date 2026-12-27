@@ -53,6 +53,8 @@ def run(fire=False,both=False,impact=False,natural=False,guests=False,luigi=Fals
         if guests[0] in ROW2:receipt='coop-row2-luigi.json' if luigi else 'coop-row2.json'
         if guests[0]=='ROLL':receipt='coop-roll-luigi.json' if luigi else 'coop-roll.json'
     if mega:receipt="coop-p2-mega.json"
+    if mega=='proto':receipt="coop-p2-proto.json"
+    if mega=='helmet':receipt="coop-p2-helmet.json"
     if camera:receipt="coop-camera.json"
     if stage:receipt="coop-stage-powered.json" if stage=='powered' else "coop-stage.json"
     parent=native.Lives.T.B.ROM.read_bytes()
@@ -68,7 +70,7 @@ def run(fire=False,both=False,impact=False,natural=False,guests=False,luigi=Fals
         altered=kernel.SOURCE.replace('reset:\n','reset:\ncmp #$04\nbne @ordinary\nlsr a\nsta $5daa\nordinary:\n',1)
         with patch.object(kernel,'SOURCE',altered):
             image=compose(probe(parent))
-    if fire:
+    if fire or mega=='helmet':
         # Test-only starting form. Keep the actual shot worker and all inputs.
         import coop_mario_kernel as kernel
         seed='stx $5daa\n'
@@ -179,7 +181,7 @@ end),emu.eventType.endFrame)
 """
         if mega:
             from coop_mega_probe import route
-            text=route(text,args[1])
+            text=route(text,args[1],mega)
         if guests:
             from coop_guests import route
             text=route(text,args[1],luigi)
@@ -212,7 +214,7 @@ end),emu.eventType.endFrame)
         return
     if mega:
         from coop_mega_probe import check
-        check(result)
+        check(result,mega,receipt)
         return
     if guests:
         from coop_guests import check

@@ -1,6 +1,6 @@
 """Private 6502 prototype. E-window audio alias use still requires qualification."""
 from coop_pair_shots import SHOTS
-from coop_second_guest import GUEST,records
+from coop_second_guest import GUEST,records,PROTO,proto_records
 from py65.assembler import Assembler
 from py65.devices.mpu6502 import MPU
 
@@ -40,16 +40,20 @@ def probe(parent):
     mount(image,43,SOURCE)
     mount(image,110,SHOTS)
     mount(image,119,GUEST)
+    mount(image,120,PROTO)
     return bytes(image)
 
 def mount(image,bank,source):
-    assert bank in (43,109,110,119)
+    assert bank in (43,109,110,119,120)
     start=16+bank*8192+0x880
     reference=16+127*8192+0x880
     code=assemble(source,0xa880)
     if bank==119:
         assert len(code)<=256
         code=code.ljust(256,b"\xea")+records()
+    if bank==120:
+        assert len(code)<=320
+        code=code.ljust(320,b"\xea")+proto_records()
     assert len(code)<=0xb42-0x880,len(code)
     assert image[start:start+len(code)]==image[reference:reference+len(code)]
     image[start:start+len(code)]=code
@@ -142,9 +146,8 @@ jsr @side
 bne @vertical
 dec $5d9d
 vertical:
-lda $dd
-and #$80
-beq @edge
+bit $dd
+bpl @edge
 bit $5da0
 bmi @edge
 lda $5d9f
@@ -224,7 +227,10 @@ lda #$80
 sta $016c
 lda #$a8
 sta $016d
+lda $0768
+asl a
 lda #$f7
+adc #$00
 jmp $015a
 head:
 lda $5d9e
@@ -252,9 +258,8 @@ adc #$0e
 jmp @tile
 pair:
 sta $5da6
-lda #$03
-sta $5da5
-lda $5da6
+ldx #$03
+stx $5da5
 jsr @tile
 bne @done
 lda #$0c
@@ -266,8 +271,7 @@ bcc @roof
 cmp #$f0
 bcs @air
 and #$f0
-sec
-sbc #$20
+adc #$e0
 sta $5da7
 lda $5d9d
 clc
@@ -439,8 +443,8 @@ dex
 jsr @collect
 render:
 lda $0768
-cmp #$01
-bne @brother
+lsr a
+bcc @brother
 rts
 brother:
 ; Index one of five poses in the lower or upper half of the pair table.

@@ -71,6 +71,9 @@ ldx #$a9
 cmp #$08
 bcc @low
 inx
+cmp #$10
+bcc @low
+inx
 low:
 stx $0a
 asl a
@@ -167,3 +170,40 @@ bne @scan
 done:
 rts
 """
+
+def proto_records():
+    source=Path('src/protoman_art.inc').read_text()
+    labels=re.findall(r'<Proto(\w+)Right',source.split('ProtoPoseRightLo:')[1].splitlines()[1])
+    banks=re.findall(r'PROTO_CHR_FIRST\+(\d+)',source.split('ProtoPoseChrLo:')[1].splitlines()[1])
+    poses=('STAND','WALK1','WALK2','WALK3','JUMP','SHOOT','JUMPSHOOT')
+    out=bytearray(14)
+    for i,name in enumerate(poses):
+        addr=0xa9c0+len(out)
+        out[i],out[7+i]=addr&255,addr>>8
+        body=source.split(f'Proto{name}Right:\n')[1].split('Proto')[0]
+        parts=re.findall(r'MetaspriteVramOffset\{\$(..)\}, \{SPRITE_BANK_0\}, \$(..), (-?\d+), (-?\d+)',body)
+        assert len(parts)*4==int(body.splitlines()[0].split()[1])
+        out.extend([int(banks[labels.index(name)]),len(parts)])
+        for t,a,y,x in parts:
+            tile,attr=int(t,16),int(a,16)
+            assert tile<64 and attr&60==0 and 0<=int(y)<64
+            out.extend([tile|(attr&192),int(y)|((attr&3)<<6),int(x)&255])
+    return out
+
+# The high bit dispatch in the shared movement bank selects this renderer.
+PROTO='jsr @mega\nnext:'+GUEST.split('next:',1)[1].split('form:',1)[0]+"""
+form:
+lda $a9c0,x
+sta $09
+lda $a9c7,x
+sta $0a
+ldy #$00
+lda ($09),y
+sta $014e
+lda #$81
+sta $73e7
+lda #$01
+sta $73ee
+sta $0146
+start:
+"""+GUEST.split('start:',1)[1]

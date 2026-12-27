@@ -128,14 +128,18 @@ dex
 bne @reject
 lda $73dd
 beq @accept
-bne @reject
+; P2 Proto Man uses the high bit, with the low bit retaining Buster behavior.
+ldx #$81
+lda #$00
+beq @chosen
 plain:
 lda $730a
 lsr a
 bne @reject
 accept:
-sta $5daa
 ldx $6002
+chosen:
+sta $5daa
 lda $076b
 sta $73dd
 lda $0767
