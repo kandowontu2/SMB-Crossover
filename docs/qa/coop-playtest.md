@@ -21,6 +21,7 @@ Use Left and Right to move and A to jump. Tap B for each shot. P2 can have two s
 | Mega Man, Proto Man | Fire forward on the ground or while jumping. |
 | Samus | Hold Up and tap B to shoot vertically, including while moving. |
 | Bill, Lance | Aim with the D-pad and tap B. Hold Up to shoot vertically. Combine Left or Right with Up or Down for a diagonal shot. Shoot straight down while airborne. |
+| Link | Tap B to thrust the sword in the direction Link faces. The first part of the swing reaches farthest. Release and press B again for the next attack. Zelda II Link is still locked on P2. |
 
 ## Remaining checks
 

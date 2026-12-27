@@ -6,6 +6,11 @@ jsr @bump
 lda #$00
 sta $5dba
 nohit:
+lda $0768
+cmp #$05
+bne @ranged
+rts
+ranged:
 lda $dd
 and #$40
 tax

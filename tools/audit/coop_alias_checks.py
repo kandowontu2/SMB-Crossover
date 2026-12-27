@@ -34,7 +34,8 @@ def run():
     ranges.append((120,0xdd4,0xba0+len(contra_records())-0xdd4))
     ranges.append((109,0xb42,len(K.assemble(M.COMMIT,0xab42))))
     from coop_second_guest import POINTER,samus_records
-    ranges.append((119,0xb42,len(samus_records(K.assemble(POINTER,0xab52)))))
+    from coop_second_guest import link_extension,PARTNER_POINTER
+    ranges.append((119,0xb42,0x150+len(link_extension(K.assemble(PARTNER_POINTER,0xac92)))))
     ranges.append((14,0x42e,44))
     ranges.extend([(66,0xdae,1),(66,0xdcf,18)])
     for bank,start,size in ranges:
@@ -81,13 +82,13 @@ local function guardSamus(a)
   assert(p.address//8192~=119,'Audio entered P2 Samus records '..a)
  end
 end
-emu.addMemoryCallback(guarded(guardSamus),emu.callbackType.exec,0xeb42,0xec91)
-emu.addMemoryCallback(guarded(guardSamus),emu.callbackType.read,0xeb42,0xec91)
+emu.addMemoryCallback(guarded(guardSamus),emu.callbackType.exec,0xeb42,0xedc7)
+emu.addMemoryCallback(guarded(guardSamus),emu.callbackType.read,0xeb42,0xedc7)
 local function guardContra(a)
  local p=emu.convertAddress(a)
  if p and p.memType==emu.memType.nesPrgRom then
   local bank=p.address//8192
-  assert((bank~=120 or a>=0xedc8 and a<0xedd4) and (bank~=109 or a>=0xeb92) and (bank~=43 or a>=0xecf0) and (bank~=110 or a>=0xebf0),'Audio entered co-op extension '..a)
+  assert((bank~=120 or a>=0xedc8 and a<0xedd4) and (bank~=109 or a>=0xeb92) and (bank~=43 or a>=0xed00) and (bank~=110 or a>=0xebf0),'Audio entered co-op extension '..a)
  end
 end
 emu.addMemoryCallback(guarded(guardContra),emu.callbackType.exec,0xeb42,0xee33)

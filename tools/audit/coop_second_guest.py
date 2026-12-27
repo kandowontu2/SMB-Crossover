@@ -62,7 +62,25 @@ lda $5d9f
 beq @form
 inx
 form:
+jsr $ac92
+header:
+ldy #$00
+lda ($09),y
+cmp $014e
+bne @publish
+bit $73e7
+bpl @start
+publish:
+sta $014e
+sty $73e7
+inc $0146
+start:
+"""
+
+PARTNER_POINTER="""
 ldy $0768
+cpy #$05
+beq @link
 cpy #$03
 bne @buster
 lda $dd
@@ -74,19 +92,38 @@ lda $ab42,x
 sta $09
 lda $ab4a,x
 sta $0a
-jmp @header
+rts
 buster:
-jsr $ab52
-header:
-ldy #$00
-lda ($09),y
-cmp $014e
-beq @start
-publish:
-sta $014e
-sty $73e7
-inc $0146
-start:
+jmp $ab52
+link:
+lda $5dac
+beq @stride
+ldx #$02
+cmp #$08
+bcs @pose
+inx
+cmp #$04
+bcs @pose
+inx
+bne @pose
+stride:
+ldx #$01
+lda $5d9f
+bne @pose
+dex
+lda $dd
+and #$03
+beq @pose
+lda $5da3
+and #$04
+beq @pose
+inx
+pose:
+lda $acf0,x
+sta $09
+lda $acf5,x
+sta $0a
+rts
 """
 
 POINTER="""
@@ -320,3 +357,22 @@ def samus_records(pointer):
             assert tile<64 and attr&56==0 and 0<=int(y)+16<64
             out.extend((tile|(attr&192),(int(y)+16)|((attr&3)<<6),int(x)&255))
     return out
+
+def link_extension(worker):
+    """Use Link's existing 8x16 body and sword tiles in sprite slot 7."""
+    assert len(worker)<=0xacf0-0xac92
+    source=Path('src/link_metasprites.inc').read_text()
+    banks=re.findall(r'\$(..)',source.split('RgLINKBanks:')[1].splitlines()[1])
+    out=bytearray(10)
+    for i,(name,index) in enumerate((('STAND',0),('WALK1',1),('ATTACK1',9),('ATTACK2',10),('ATTACK3',11))):
+        addr=0xacf0+len(out)
+        out[i],out[i+5]=addr&255,addr>>8
+        body=source.split(f'RgLINK0_{name}Right:\n')[1].split('Rg')[0]
+        parts=re.findall(r'MetaspriteVramOffset\{\$(..)\}, \{SPRITE_BANK_0\}, \$(..), (-?\d+), (-?\d+)',body)
+        assert 0<len(parts)*4==int(body.splitlines()[0].split()[1])
+        out.extend((int(banks[index],16),len(parts)))
+        for t,a,y,x in parts:
+            tile,attr=int(t,16),int(a,16)
+            assert tile<64 and attr&63==0 and 0<=int(y)+16<64
+            out.extend((tile|attr,int(y)+16,int(x)&255))
+    return worker.ljust(0xacf0-0xac92,b'\xea')+out

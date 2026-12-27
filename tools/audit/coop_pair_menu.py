@@ -248,11 +248,18 @@ ldx #$03
 bne @chosen
 contra:
 dex
-bne @reject
+bne @sword
 ldx #$83
 lda $6c05
 beq @chosen
 ldx #$85
+bne @chosen
+sword:
+dex
+txa
+ora $73f8
+bne @reject
+ldx #$05
 bne @chosen
 plain:
 lda $730a
@@ -336,6 +343,11 @@ bne @available
 second:
 ldy $7309
 beq @brother
+cpy #$04
+bne @regular
+lda $73f8
+beq @available
+regular:
 cpy #$03
 beq @available
 cpy #$02

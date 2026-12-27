@@ -51,6 +51,29 @@ def check(image):
                 else:
                     assert m[0x5daa]==2 and not m[0x5da8] and not m[0x105],(actor,mode)
                 contacts+=1
+    # Leave the enemy alive in the stub to prove the same thrust can't
+    # trigger a second hit even on an enemy that survives the first.
+    m[0x9a8f:0x9a92]=[0xe6,0x02,0x60]
+    melee=0
+    for slot in range(6):
+        for sign in (-1,1):
+            for timer in (0,1,4,7,8,12):
+                for gap in (-20,3,4,16,21,22,29,30):
+                    m[0x10:0x16]=[0]*6
+                    m[0x10+slot],m[0x17+slot],m[0x1f+slot]=1,6,0
+                    m[0xa5+slot],m[0x76+slot],m[0xbe+slot]=1,112+sign*gap,184
+                    m[0x5d9d:0x5da0]=[112,192,0]
+                    m[0x768],m[0x5da2]=5,64 if sign<0 else 0
+                    m[0x5dac],m[0x5dad],m[0x5da8]=timer,0,0
+                    m[2],m[4],m[13]=0,77,88
+                    run(entry)
+                    expected=timer>0 and 4<=gap<(30 if timer>=8 else 22)
+                    assert m[2]==m[0x5dad]==expected,(timer,gap,slot,sign)
+                    if expected:
+                        run(entry)
+                        assert m[2]==1
+                    assert (m[4],m[13])==(77,88)
+                    melee+=1
     entry=load(110,'a0 05 b9 10 00')
     # Count the native collision ingress, without invoking its unrelated
     # reward code. Mesen's impact route exercises that continuation.
@@ -107,4 +130,4 @@ def check(image):
                             m[0xdd]=0
                             m[0x5da2]^=64
                         trajectories+=1
-    return dict(contacts=contacts,shot_bounds=shots,trajectories=trajectories)
+    return dict(contacts=contacts,shot_bounds=shots,trajectories=trajectories,sword_bounds=melee)

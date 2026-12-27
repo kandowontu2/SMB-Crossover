@@ -55,6 +55,9 @@ def mount(image,bank,source):
         from coop_second_guest import POINTER,samus_records
         extension=samus_records(assemble(POINTER,0xab52))
         assert len(extension)<=0x150,len(extension)
+        from coop_second_guest import link_extension,PARTNER_POINTER
+        extension=extension.ljust(0x150,b'\xea')+link_extension(assemble(PARTNER_POINTER,0xac92))
+        assert len(extension)<=0xdc8-0xb42
         assert image[start+706:start+706+len(extension)]==image[reference+706:reference+706+len(extension)]
         image[start+706:start+706+len(extension)]=extension
     if bank==120:
@@ -77,7 +80,7 @@ def mount(image,bank,source):
         for lo,hi in ((0,0xdc8-0xb50),(0xdd4-0xb50,len(extra))):
             assert image[at+lo:at+hi]==image[ref+lo:ref+hi]
             image[at+lo:at+hi]=extra[lo:hi]
-    limit={43:0xcf0,110:0xbf0}.get(bank,0xb42)
+    limit={43:0xd00,110:0xbf0}.get(bank,0xb42)
     assert len(code)<=limit-0x880,len(code)
     assert image[start:start+len(code)]==image[reference:reference+len(code)]
     image[start:start+len(code)]=code
@@ -314,6 +317,11 @@ sta $5db9
 draw:
 lda #$00
 sta $5dab
+lda $0768
+cmp #$05
+bne @normalContact
+jsr @swordTick
+normalContact:
 jsr @contact
 sta $016a
 lda #$80
@@ -415,7 +423,9 @@ ldx #$05
 enemy:
 lda $10,x
 cmp #$01
-bne @skip
+beq @live
+jmp @skip
+live:
 lda $17,x
 cmp #$2e
 beq @item
@@ -455,6 +465,13 @@ sta $5da9
 lda $5d,x
 sbc $071d
 bne @skip
+lda $0768
+cmp #$05
+bne @touch
+jsr @swordHit
+bcc @touch
+rts
+touch:
 lda $5da9
 sec
 sbc $5d9d
@@ -666,6 +683,84 @@ rts
 ; 4 + native popup index for airborne foes defeated by a stomp.
 policy:
 .hex 01010101000a020a0600030303030202020903000603
+swordTick:
+lda $5dac
+beq @press
+dec $5dac
+press:
+lda $dd
+and #$40
+tax
+eor $5db6
+and $dd
+stx $5db6
+beq @idle
+lda $5dac
+bne @idle
+sta $5dad
+lda #$0c
+sta $5dac
+idle:
+rts
+swordHit:
+lda $5dac
+beq @miss
+lda $5dad
+bne @miss
+lda $17,x
+cmp #$2e
+beq @miss
+cmp #$15
+beq @miss
+lda $5da9
+sec
+sbc $5d9d
+bit $5da2
+bvs @facingLeft
+bcc @miss
+bcs @reach
+facingLeft:
+bcs @miss
+eor #$ff
+adc #$01
+reach:
+cmp #$04
+bcc @miss
+cmp #$1e
+bcs @miss
+cmp #$16
+bcc @level
+ldy $5dac
+cpy #$08
+bcc @miss
+level:
+lda $5d9e
+sec
+sbc $be,x
+bcs @lower
+cmp #$f5
+bcc @miss
+bcs @strike
+lower:
+cmp #$0c
+bcs @miss
+strike:
+inc $5dad
+lda $04
+pha
+lda $0d
+pha
+stx $04
+jsr $9a8f
+pla
+sta $0d
+pla
+sta $04
+sec
+rts
+miss:
+clc
+rts
 
 """
 

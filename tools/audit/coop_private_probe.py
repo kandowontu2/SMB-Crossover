@@ -9,13 +9,13 @@ def check_transitions(image):
     """Stop just before P2 physics or at the return to the native renderer."""
     from py65.devices.mpu6502 import MPU
     base=16+43*8192
-    code=image[base+0x880:base+0xcf0]
+    code=image[base+0x880:base+0xd00]
     step=0xa880+code.index(bytes.fromhex('ad 9d 5d 18 6d a1 5d'))
     for state in range(13):
         for form in range(3):
             cpu=MPU()
             m=cpu.memory
-            m[0xa880:0xacf0]=code
+            m[0xa880:0xad00]=code
             m[0x15a]=0x60
             m[0x767]=m[0x5d9c]=0xc2
             m[15],m[0x5d9d],m[0x5d9e],m[0x5daa]=state,96,112,form
@@ -229,7 +229,10 @@ end),emu.eventType.endFrame)
             from coop_mega_probe import route
             text=route(text,args[1],mega)
         if alt:
-            from coop_mushroom_probe import route
+            if alt=='link':
+                from coop_link_probe import route
+            else:
+                from coop_mushroom_probe import route
             text=route(text,alt)
         if guests and mega!='contra':
             from coop_guests import route
@@ -315,7 +318,10 @@ end),emu.eventType.endFrame)
         check(result,stage=='powered',receipt)
         return
     if alt:
-        from coop_mushroom_probe import check
+        if alt=='link':
+            from coop_link_probe import check
+        else:
+            from coop_mushroom_probe import check
         check(result,alt,receipt)
         return
     if camera:
