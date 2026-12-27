@@ -9,6 +9,7 @@ import json
 from py65.devices.mpu6502 import MPU
 
 PARTNERS = {
+    'FF FIGHTER':145,'FF WHITE MAGE':147,'FF BLACK MAGE':149,'FF THIEF':151,
     'MARIO':0, 'LUIGI':8, 'TOAD':10, 'PEACH':12, 'MEGA MAN':1,
     'PROTO MAN':129, 'SAMUS ARAN':135, 'BILL RIZER':131, 'LANCE BEAN':133,
     'LINK':5, 'ZELDA II LINK':7, 'SIMON BELMONT':13, 'PIT':9, 'GB PIT':9,
@@ -18,11 +19,11 @@ PARTNERS = {
 
 def check(image, rows):
     assert len(rows)==102 and PARTNERS.keys()<=rows.keys()
-    pages={i:image[16+i*8192:16+(i+1)*8192] for i in (109,120)}
+    pages={i:image[16+i*8192:16+(i+1)*8192] for i in (109,120,125)}
     cpu=MPU(memory=bytearray(65536))
     m=cpu.memory
     # Slot, raw identity and the alternates that P2 can change with Select.
-    saved=(0x7309,0x730b,0x6002,0x730a,0x73dd,0x6c05,0x73f8,0x5eaf,0x73df,*range(0x5fe0,0x5fef),0x7ffc)
+    saved=(0x7309,0x730b,0x6002,0x730a,0x73dd,0x6c05,0x73f8,0x5eaf,0x73df,*range(0x5fe0,0x5ff0),0x7ffc)
     # Preserve other slots' dormant flags. Only clear the target slot's
     # selector fields and the values we explicitly exercise restoring.
     selectors={slot:set(saved) for slot in range(32)}
@@ -35,10 +36,13 @@ def check(image, rows):
         for v in row['checks']:m[v['address']]=v['value']
     def tick(first,second):
         m[0xdc],m[0xdd]=first,second
-        m[0xa000:0xc000]=pages[120]
+        m[0xa000:0xc000]=pages[125]
         cpu.pc=0xaa9a
         cpu.stPushWord(0x7fff)
+        trace=[]
         for _ in range(420):
+            trace.append(hex(cpu.pc))
+            assert cpu.pc,(m[0x6002],trace[-25:])
             if cpu.pc==0x8000:
                 assert cpu.sp==255
                 return
@@ -60,7 +64,7 @@ def check(image, rows):
         raise AssertionError(hex(cpu.pc))
 
     accepted=locked=0
-    selectable={*range(12),13,15}
+    selectable={*range(12),13,15,21}
     for name,lead in rows.items():
         m[:0x8000]=bytes(0x8000)
         select(lead)

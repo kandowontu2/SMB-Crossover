@@ -90,9 +90,11 @@ def compose(parent):
     # The parent has saved Y and P. The continuation reads only the edge
     # latch and restores X from the held mask before dispatch.
     image[entry:entry+20]=bytes.fromhex(
-        '8d 6a 01 a9 9a 8d 6c 01 a9 aa 8d 6d 01 a9 f8 20 5a 01 ea ea')
+        '8d 6a 01 a9 9a 8d 6c 01 a9 aa 8d 6d 01 a9 fd 20 5a 01 ea ea')
+    from coop_ff import mount_partner
+    mount_partner(image)
     at=16+120*8192+0xa9a
-    code=assemble(STATUS,0xaa9a)
+    code=assemble(DISPATCH,0xaa9a)
     assert len(code)<=0xb50-0xa9a,len(code)
     ref=16+127*8192+0xa9a
     assert image[at:at+len(code)]==image[ref:ref+len(code)]
@@ -163,7 +165,7 @@ sta $0146
     image[at:at+len(before)]=after
 
 SAVE_LEAD="""
-ldx #$0e
+ldx #$0f
 variants:
 lda $5fe0,x
 sta $5dad,x
@@ -220,6 +222,8 @@ lda $dc,x
 dex
 bne @edges
 ldx $7309
+cpx #$15
+beq @edges
 cpx #$0f
 beq @edges
 cpx #$0d
@@ -285,11 +289,10 @@ bne @chosen
 contra:
 dex
 bne @sword
-ldx #$83
 lda $6c05
-beq @chosen
-ldx #$85
-bne @chosen
+asl a
+adc #$83
+bne @partner
 sword:
 dex
 beq @links
@@ -298,6 +301,7 @@ links:
 lda $73f8
 asl a
 ora #$05
+partner:
 tax
 bne @chosen
 plain:
@@ -319,7 +323,7 @@ jmp $ab42
 stx $0768
 lda $5fe0
 sta $076b
-ldy #$0e
+ldy #$0f
 variants:
 lda $5dad,y
 sta $5fe0,y
@@ -368,8 +372,28 @@ rts
 
 # Expose the owner and availability on the same row as the canonical name.
 # The first and last eight cells are outside the full 16-tile name field.
+DISPATCH="""
+cmp #$91
+bcc @old
+lda #$fd
+jmp $015a
+old:
+cmp #$89
+bne @action
+jsr $ab90
+action:
+jmp $a88a
+"""
+
 STATUS="""
 lda $6002
+cmp #$16
+bne @mike
+lda $5fef
+asl a
+ora #$91
+bne @selected
+mike:
 cmp #$10
 bne @ordinary
 lda $730b
@@ -377,7 +401,7 @@ and #$60
 ora #$11
 bne @selected
 ordinary:
-jsr $a920
+jsr $a9c0
 selected:
 sta $016a
 jsr @status

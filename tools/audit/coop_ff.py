@@ -1,8 +1,80 @@
-"""Private P2 Final Fantasy decoder. No ROM allocation or installation."""
+"""Private P2 class renderer and selector. Keep E125 playback intact."""
 from itertools import product
 from pathlib import Path
 from py65.devices.mpu6502 import MPU
 from coop_mario_kernel import assemble
+
+CLASSES=('fighter','white','black','thief')
+PAGES=({764,766,779},{782},{767,774,784},{761,785})
+
+def route(text,row,mode):
+    import coop_mega_probe
+    text=coop_mega_probe.route(text,row,'mega')
+    text=text.replace('right=p==1','right=p==1,down=p==4')
+    text=text.replace(' qm.pair_selection=',"""
+ for _,key in ipairs({4,4,1,1,1,1}) do
+  pairPad=key
+  for j=1,4 do coroutine.yield() end
+  pairPad=0
+  for j=1,15 do coroutine.yield() end
+ end
+ assert(r(0x7309)==21 and r(0x6002)==22,'FF slot '..r(0x7309))
+ for j=1,4 do
+  if r(0x5fef)==CLASS then break end
+  pairPad=32
+  for k=1,4 do coroutine.yield() end
+  pairPad=0
+  for k=1,15 do coroutine.yield() end
+ end
+ assert(r(0x5fef)==CLASS and r(0x766)==2,'FF class unavailable')
+ qm.pair_selection=""".replace('CLASS',str(CLASSES.index(mode))))
+    return text+"""
+emu.addMemoryCallback(guarded(function(a,v)
+ if not qm.stage_Main_costs or #qm.stage_Main_costs<30 then return end
+ qm.classPages=qm.classPages or {}
+ qm.classPages[tostring(qm.upper*256+v)]=r(0x72da)
+end),emu.callbackType.write,0x5127)
+"""
+
+def check_opening(result,mode,receipt):
+    assert result['passed'] and set(result['rows'])=={'MARIO','LUIGI'}
+    i=CLASSES.index(mode)
+    for name,v in result['rows'].items():
+        q=v['receipt']['qm']
+        assert q['classPages']=={str(page):255 for page in PAGES[i]}
+        assert q['poses']['30'][:3]==[[11,11,10],[14,14,11],[6,6,11],[17,17,11]][i]
+        assert q['poses']['90'][:3]==[[254,254,13],[14,14,11],[255,255,13],[17,17,11]][i]
+        assert q['poses']['90'][7]<q['poses']['30'][7]
+        assert q['ringChecks']>0 and len(q['poses'])==121
+        assert all(p[8:]==[0 if name=='MARIO' else 8,145+2*i] for p in q['poses'].values())
+
+def mount_partner(image):
+    from coop_pair_menu import STATUS
+    from coop_second_guest import PROTO
+    # Reuse the original selector and its backward branches in the new bank.
+    selector=PROTO.split('first:\nrts\n',1)[1].split('.org a900')[0]
+    selector+='\n.org a9c0\n'+PROTO.split('.org a920')[1].split('.org a95d')[0]
+    selector=selector.replace('jmp $ac1a','lda $73df\nbne @none\nlda #$15\nrts')
+    code=assemble("""
+lda $0768
+and #$06
+lsr a
+jsr @body
+sta $016a
+lda #$70
+sta $016c
+lda #$a9
+sta $016d
+lda #$ed
+jmp $015a
+body:
+"""+SELECT+READER+'\n.org a9b0\n'+selector+'\n.org aa80\n.hex 24241418140c181523240219233904\n.org aa9a\n'+STATUS.replace('$a98','$aa8').replace('done','statusDone'),0xa880)
+    assert len(code)<=0xb68-0x880,len(code)
+    start=16+125*8192+0x880
+    ref=16+127*8192+0x880
+    assert image[start:start+len(code)]==image[ref:ref+len(code)]
+    image[start:start+len(code)]=code
+    return (125,0x880,len(code))
 
 # Input A = class 0..3. Preserve existing P2 movement and attack timing.
 SELECT="""

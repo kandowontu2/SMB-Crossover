@@ -35,12 +35,13 @@ def run():
     base=N.Lives.T.B.ROM.read_bytes()
     assert N.H(base)=='0293b56c55700e0ae3627921847c9475acbc3deae64cdbdc04ea0e28336dbb39'
     trial=M.compose(K.probe(base))
-    # E125 actively executes at EB84 during playback. Keep the entire
-    # bank intact except for the shared NMI guard, even on untested cues.
+    # E125 playback starts within the protected EB68..EC0B span.
     from coop_nmi import install
     protected=bytearray(base)
     protected[16+126*8192+0x41a:16+126*8192+0x447]=K.assemble(K.DISPATCH,0x841a).ljust(45,b'\xea')
     nmi_spans=install(protected)
+    from coop_ff import mount_partner
+    ff_span=mount_partner(protected)
     start=16+125*8192
     assert trial[start:start+8192]==protected[start:start+8192]
     offset=16+86*8192
@@ -59,7 +60,7 @@ def run():
     ranges=[(120,0x880,320),(119,0x880,256+len(K.records(trial))),(110,0x880,len(K.assemble(K.SHOTS,0xa880))),(43,0x880,len(K.assemble(K.SOURCE,0xa880))),
             (109,0x880,len(K.assemble(M.MENU,0xa880))),
             (109,0x970,len(K.assemble(K.DRAW,0xa970))),(126,0x41a,45),(66,0x10c0,20)]
-    ranges.append((120,0xa9a,len(K.assemble(M.STATUS,0xaa9a))))
+    ranges.extend([ff_span,(120,0xa9a,len(K.assemble(M.DISPATCH,0xaa9a)))])
     from coop_second_guest import guest_extensions
     for bank in (119,120):
         ranges.extend((bank,i,len(data)) for i,data in guest_extensions(trial,bank))

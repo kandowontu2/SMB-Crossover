@@ -15,6 +15,25 @@ def run():
     image=audit.M.compose(audit.K.probe(base))
     digest=audit.N.H(image)
     assert digest==proof['candidate']
+    from coop_ff import CLASSES,check_opening,check as check_classes
+    assert check_classes(image)==(504,254)
+    for mode in CLASSES:
+        opening=read('p2-'+mode)
+        assert opening['candidate_SHA256']==digest
+        check_opening(opening,mode,None)
+        from coop_ff import PAGES
+        stage=read('stage-'+mode)
+        assert stage['passed'] and stage['candidate_SHA256']==digest
+        assert set(stage['rows'])=={'MARIO','LUIGI'}
+        for name,row in stage['rows'].items():
+            q=row['receipt']['qm']
+            i=CLASSES.index(mode)
+            lead=int(name=='LUIGI')
+            assert q['pole']<q['arrived']<=q['finished']-32
+            assert q['reentry']==[8*lead,145+2*i,lead]
+            assert q['route'][-1][5:10]==[8,1,194,145+2*i,194]
+            assert q['reentryWrites']>5 and q['ringChecks']>0 and q['classReturn']
+            assert all(int(p) in PAGES[i] and v==255 for p,v in q['classReturn'].items())
     from coop_stage import GUNNERS,check_gunner
     for partner in GUNNERS:
         stage=read('stage-'+partner)
@@ -88,7 +107,7 @@ def run():
             assert result['mega_checks_passed'] and set(result['rows'])=={'PIT','GB PIT'}
         if name=='private-probe':
             assert result['dual_checks_passed'] and result['synthetic_rejoin_checks']==768
-            assert result['synthetic_swim_checks']==276
+            assert result['synthetic_swim_checks']==324
         if name=='solo-native':
             assert len(result['rows'])==12
         if name=='alias-sound':
