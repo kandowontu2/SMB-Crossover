@@ -114,7 +114,7 @@ rts
 save:
 ldx $7309
 beq @brothers
-cpx #$10
+cpx #$11
 bcc @store
 reject:
 lda #$02
@@ -216,7 +216,7 @@ ldy $7309
 beq @brother
 cpx #$02
 beq @second
-cpy #$10
+cpy #$11
 bcc @available
 bcs @locked
 second:
