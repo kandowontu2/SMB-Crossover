@@ -11,21 +11,55 @@ def run():
     import compose_deferred_music_1226 as C
     roster_base=C.source_parent(parent)
     from coop_mario_kernel import probe
-    image=probe(parent)
+    from coop_pair_menu import compose
+    image=compose(probe(parent))
     original=native.Lives.controller
     def controller(*args,**kwargs):
         text=original(*args,**kwargs)
+        p2=8 if args[1]['raw']==0 else 0
         text=text.replace('#qm.stage_Main_costs>=4','#qm.stage_Main_costs>=186')
         text=text.replace("if ticks>=64 then","if ticks>=64 and not qm.lives_captured then")
+        marker='lifeArmed=true\n press(16);menuDone=true'
+        assert marker in text
+        text=text.replace(marker,"""pairPad=16
+ press(16)
+ for n=1,6 do coroutine.yield() end
+ assert(r(0x076a)==2 and r(0x7307)==2,'Held P2 start must not confirm')
+ pairPad=0
+ press(1)
+ assert(r(0x7309)==0,'P1 input during P2 selection')
+ for cycle=1,12 do
+  pairPad=32
+  for n=1,4 do coroutine.yield() end
+  pairPad=0
+  for n=1,12 do coroutine.yield() end
+  if r(0x6002)==P2_RAW and r(0x730a)==P2_RAW//8 then break end
+ end
+ assert(r(0x6002)==P2_RAW,'P2 alternate selection')
+ qm.pair_selection={p1=r(0x0767),p2=r(0x6002),variant=r(0x730a)}
+ lifeArmed=true
+ pairPad=16
+ for n=1,4 do coroutine.yield() end
+ pairPad=0
+ menuDone=true""".replace("P2_RAW",str(p2)))
         return text+"""
+emu.addMemoryCallback(guarded(function(a,v)
+ qm.phaseWrites=qm.phaseWrites or {}
+ if (v~=0 or #qm.phaseWrites>0) and #qm.phaseWrites<16 then table.insert(qm.phaseWrites,{frame,v,emu.getState()["cpu.pc"]}) end
+end),emu.callbackType.write,0x076a)
 emu.addEventCallback(guarded(function()
- if not qm.stage_Main_costs then return end
+ if not qm.stage_Main_costs then
+  local p=pairPad or (r(0x7307)==0 and pad or 0)
+  emu.setInput({start=p==16,select=p==32},1,1)
+  return
+ end
  local n=#qm.stage_Main_costs
  emu.setInput({right=(n>=50 and n<64) or (n>=120 and n<161),a=n==55 or (n>=142 and n<158)},0,0)
- emu.setInput({select=n>=12 and n<20,right=n>=70 and n<103,a=n>=80 and n<93,left=n>=121 and n<140},1,1)
+ emu.setInput({right=n>=70 and n<103,a=n>=80 and n<93,left=n>=121 and n<140},1,1)
  if n%10==0 then
   local s=''
   for _,i in ipairs({15,0x75,0xbd,0xdc,0xdd,0x71f,0x5c00,0x5c01,0x5c02,0x5c03,0x5c04,0x5c05}) do s=s..string.format('%02x ',r(i)) end
+  qm.phaseNow={r(0x767),r(0x768),r(0x6002),r(0x730a)}
   for i=16,23 do s=s..string.format('%02x',r(512+i)) end
   qm.dual=qm.dual or {};qm.dual[tostring(n)]=s
  end
@@ -38,25 +72,30 @@ end),emu.eventType.inputPolled)
             cmd=cmd[:2]+["--nes.autoConfigureInput=false","--nes.port2.type=NesController"]+cmd[2:]
         return launch(cmd,*a,**kw)
     with patch.object(subprocess,"Popen",dual),patch.object(native.Lives,'controller',controller):
-        result=native.verify_game(image,names=('MARIO',),roster_source=roster_base,
+        result=native.verify_game(image,names=('MARIO','LUIGI'),roster_source=roster_base,
             receipt_name='coop-private-probe.json')
+    for name,p1,p2 in [('MARIO',0,8),('LUIGI',8,0)]:
+        q=result['rows'][name]['receipt']['qm']
+        assert q['pair_selection']==dict(p1=p1,p2=p2,variant=p2//8),q['pair_selection']
+        assert q['phaseNow']==[194,p2,p1,p1//8],q['phaseNow']
+        assert bytes.fromhex(q['dual']['130'])[3:5]==bytes([1,2])
     samples=result['rows']['MARIO']['receipt']['qm']['dual']
     def at(n):
         return bytes.fromhex(samples[str(n)])
-    assert at(10)[6]!=0xc2 and at(20)[6]==0xc2
+    assert at(10)[6]==0xc2 and at(20)[6]==0xc2
     assert at(60)[2]<0xb0 and at(60)[8]==0xc0
     assert at(100)[2]==0xb0 and at(100)[8]<0xc0
     assert at(130)[3:5]==bytes([1,2])
     assert at(120)[1]<at(130)[1]<at(140)[1]
     assert at(120)[7]>at(130)[7]>at(140)[7]
-    assert at(140)[1]>at(140)[7] and at(140)[8]==0xc0
+    assert at(140)[1]>at(140)[7] and at(150)[8]==0xc0
     assert at(180)[5]>0 and at(180)[5]+at(180)[7]==at(140)[7]
     for n in range(20,181,10):
         row=at(n)
         assert row[12]==row[16]==row[8]
         assert sorted([row[15],row[19]])==[row[7],row[7]+8]
         assert row[14]==row[18] and row[14]&3==1
-    result['scope']='Private Mario pair opening only. P2 Select joins, separate jumps, opposite directions, crossing, landing and camera offset. OAM checked, no visual or full-stage certification.'
+    result['scope']='Private Mario pair opening only. P2 Start at title, both Mario/Luigi orders, separate jumps, opposite directions, crossing, landing and camera offset. OAM checked, no visual or full-stage certification.'
     result['sample_format']='hex engine p1x p1y pad1 pad2 scroll join p2screenX p2top p2vy p2previous lastScroll OAM16..23'
     result['synthetic_goomba_checks']=check_contacts()
     result['dual_checks_passed']=True

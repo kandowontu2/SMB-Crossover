@@ -38,7 +38,10 @@ def probe(parent):
 SOURCE="""
 jsr $a7b4
 lda $6002
+beq @eligible
+cmp #$08
 bne @leave
+eligible:
 lda $0f
 cmp #$08
 beq @active
@@ -50,9 +53,9 @@ active:
 lda $5c00
 cmp #$c2
 beq @step
-lda $dd
-and #$20
-beq @leave
+lda $0767
+cmp #$c2
+bne @leave
 lda #$c2
 sta $5c00
 lda $0571
@@ -124,6 +127,11 @@ adc #$10
 jsr @pair
 beq @edge
 lda #$f9
+ldx $0768
+beq @launch
+; Slightly higher takeoff for Luigi, same shared gravity.
+lda #$f8
+launch:
 sta $5c03
 edge:
 lda $dd
