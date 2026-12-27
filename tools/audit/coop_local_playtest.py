@@ -15,7 +15,26 @@ def run():
     image=audit.M.compose(audit.K.probe(base))
     digest=audit.N.H(image)
     assert digest==proof['candidate']
-    from coop_camera import check_scroll
+    from coop_camera import check_scroll,check_ships
+    from coop_guests import VEHICLES
+    assert check_ships(image)==1200
+    from coop_private_probe import starting_form
+    fire_digest=audit.N.H(starting_form(base))
+    assert fire_digest!=digest
+    for mode in ('camera-ships','vehicles-fire'):
+        test=read(mode)
+        assert test['passed'] and test['candidate_SHA256']==(fire_digest if mode=='vehicles-fire' else digest)
+        assert set(test['rows'])==set(VEHICLES)
+        for row in test['rows'].values():
+            q=row['receipt']['qm']
+            assert q['restored']>=240 and q['firing']>0
+            if mode=='vehicles-fire':
+                assert q['jointShots'] and q['fire']['shots']==2
+            else:
+                route=q['route']
+                assert all(p[5]==8 and p[3]<=2 for p in route if 100<=p[0]<=150)
+                assert route[3][2]==route[5][2] and route[9][2]>route[5][2]+45
+                assert len(route)>=12 and route[9][2]==route[10][2]==route[11][2] and route[11][3]==1
     assert check_scroll(image)==6048
     for mode in ('camera','camera-reverse'):
         test=read(mode)

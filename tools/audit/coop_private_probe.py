@@ -153,6 +153,9 @@ def run(fire=False,both=False,impact=False,natural=False,guests=False,luigi=Fals
         receipt="coop-contra-pair.json"
     if mega=='helmet':receipt="coop-p2-helmet.json"
     if camera:receipt="coop-camera-reverse.json" if camera=="reverse" else "coop-camera.json"
+    if camera=='ships':
+        assert guests==VEHICLES
+        receipt='coop-camera-ships.json'
     if alt:receipt=f"coop-p2-{alt}.json"
     if stage:receipt="coop-stage-powered.json" if stage=='powered' else "coop-stage.json"
     if stage and mega:
@@ -211,13 +214,7 @@ bpl @fixture
         with patch.object(kernel,'SOURCE',ranged_fixture(alt,mega,altered)):
             image=compose(probe(parent))
     if fire or mega=='helmet':
-        # Test-only starting form. Keep the actual shot worker and all inputs.
-        import coop_mario_kernel as kernel
-        seed='ldx #$02\nstx $5daa\n'
-        if both:seed='sta $0759\n'+seed+'stx $075b\n'
-        altered=kernel.SOURCE.replace('bne @clear\n','bne @clear\n'+seed,1)
-        with patch.object(kernel,'SOURCE',ranged_fixture(alt,mega,altered)):
-            image=compose(probe(parent))
+        image=starting_form(parent,alt,mega,both)
     original=native.Lives.controller
     def controller(*args,**kwargs):
         text=original(*args,**kwargs)
@@ -570,6 +567,17 @@ end),emu.eventType.endFrame)
     if mirror:result['scope']='Matching Mario and Luigi pairs, no alternate cycling, separate jumps, opposite directions and crossing.'
     Path('docs/qa',receipt).write_text(json.dumps(result,separators=(',',':'))+'\n')
     print('Co-op opening checks passed')
+
+def starting_form(parent,alt=False,mega=False,both=False):
+    from coop_mario_kernel import probe
+    from coop_pair_menu import compose
+    # Test-only starting form. Keep the actual shot worker and all inputs.
+    import coop_mario_kernel as kernel
+    seed='ldx #$02\nstx $5daa\n'
+    if both:seed='sta $0759\n'+seed+'stx $075b\n'
+    altered=kernel.SOURCE.replace('bne @clear\n','bne @clear\n'+seed,1)
+    with patch.object(kernel,'SOURCE',ranged_fixture(alt,mega,altered)):
+        return compose(probe(parent))
 
 def ranged_fixture(alt,mega,source):
     """Recover space for seeded forms only in tests without melee partners."""

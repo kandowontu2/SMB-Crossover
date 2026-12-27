@@ -161,7 +161,85 @@ eor $0779
 sta $0779
 jsr $8a1e
 """)
+    # The ship bypasses ScrollHandler. Its P2 position lives in $6D9D
+    # outside the draw exchange. Title clears $0767 and pair commit sets
+    # it to $C2 before gameplay. Keep the native exit and legacy calls.
+    put(77,0x286,'2000A09064A50FC905F03EC908D05AAD0760D01FAD2607D01AA0018D6A01A9088D6C01A9AA8D6D01A981205A01E675D002E65CA9008D65058D0107AD2607F0088D7607A9008D760760',"""
+jsr $a000
+bcc $a2ef
+lda $0f
+cmp #$05
+beq $a2cf
+cmp #$08
+bne $a2ef
+lda #$00
+sta $0776
+lda $6007
+ora $0726
+bne @clear
+ldy #$01
+cpy $6d9d
+bcc @advance
+lda $0767
+bne @clear
+advance:
+sta $016a
+lda #$08
+sta $016c
+lda #$aa
+sta $016d
+lda #$81
+jsr $015a
+inc $75
+bne @clear
+inc $5c
+clear:
+lda #$00
+sta $0565
+sta $0701
+rts
+""")
     return spans
+
+def check_ships(image):
+    """Exercise the physical gate, trapping only its far call and continuations."""
+    from itertools import product
+    from py65.devices.mpu6502 import MPU
+    cpu=MPU()
+    m=cpu.memory
+    start=16+77*8192
+    m[0xa000:0xc000]=image[start:start+8192]
+    m[0x015a]=0x60
+    count=0
+    for hero,state,paired,lock,death,x,low in product(
+            (0,18,19),(4,5,7,8,11),(0,194),(0,1),(0,1),(0,1,2,64,240),(0,255)):
+        m[0x6002],m[15],m[0x767]=hero,state,paired
+        m[0x726],m[0x6007],m[0x6d9d]=lock,death,x
+        m[0x5d9d]=255-x
+        m[0x75],m[0x5c]=low,3
+        m[0x776],m[0x565],m[0x701]=7,5,4
+        cpu.pc=0xa286
+        cpu.stPushWord(0x7fff)
+        calls=0
+        for _ in range(64):
+            if cpu.pc in (0xa2cf,0xa2ef,0x8000):break
+            if cpu.pc==0x15a:
+                assert (cpu.a,cpu.y,m[0x16c],m[0x16d])==(129,1,8,170)
+                calls+=1
+                m[0x776]=1
+            cpu.step()
+        if hero!=18 or state!=8:
+            assert cpu.pc==(0xa2cf if hero==18 and state==5 else 0xa2ef)
+            assert cpu.stPopWord()==0x7fff and calls==0
+            assert (m[0x776],m[0x565],m[0x701])==(7,5,4)
+        else:
+            advance=int(not (lock or death) and (not paired or x>1))
+            assert cpu.pc==0x8000 and calls==m[0x776]==advance
+            assert not m[0x565] and not m[0x701]
+            assert 256*m[0x5c]+m[0x75]==768+low+advance
+        assert cpu.sp==255 and m[0x5d9d]==255-x and m[0x6d9d]==x
+        count+=1
+    return count
 
 def check_scroll(image):
     """Compare the assembled scroll decision to the original speed rules."""
@@ -225,6 +303,17 @@ def route(text,mode=True):
  end
 """+text[b:]
 
+    if mode=='ships':
+        script=script.replace("#qm.stage_Main_costs>=260","#qm.stage_Main_costs>=310")
+        script=script.replace("right=n>14 and x<285,a=gap<55","a=n%12<5").replace("right=n>=190,a=n>=312","right=n>=165 and n<235")
+        script=script.replace("local pos=r(0x5d9d)","local pos=r(0x6d9d)").replace("r(0x5d9e)","r(0x6d9e)")
+        # A lag IRQ can poll while the ship and partner buffers are exchanged.
+        # Sample after the complete restore instead.
+        a=script.index(' if n>=25 then\n  local pos=')
+        b=script.index('end),emu.eventType.inputPolled)',a)
+        obs=script[a:b]
+        script=script[:a]+script[b:]
+        script=script.replace(' local n=qm.restored',' local n=qm.restored\n local cam=r(0x71d)*256+r(0x71f)\n local x=r(0x75)+256*r(0x5c)\n'+obs)
     if mode=='reverse':
         script=script.replace('right=n>14 and x<285,a=gap<55','right=n>=245,a=gap<55').replace('right=n>=190,a=n>=312','right=n>14 and n<245')
     return script
@@ -233,6 +322,14 @@ def check(result,mode=True):
     for name,v in result['rows'].items():
         q=v['receipt']['qm']
         print(name,q['route'])
+        if mode=='ships':
+            rows=q['route']
+            assert q['restored']>=250
+            assert all(p[5]==8 and p[3]<=2 for p in rows if 100<=p[0]<=150)
+            assert rows[3][2]==rows[5][2] and rows[9][2]>rows[5][2]+45
+            assert len(rows)>=12 and rows[9][2]==rows[10][2]==rows[11][2] and rows[11][3]==1
+            assert q['firing']>0
+            continue
         if mode=='reverse':
             assert all(p[2]==0 and p[1]==40 for p in q['route'] if p[0]<=225)
             assert q['route'][8][3]>=235 and q['route'][-1][2]>0
@@ -245,7 +342,12 @@ def check(result,mode=True):
         assert all(row[-1]==8 for row in q['route'])
     result['scope']='Idle partner stops scrolling. Walking together releases the camera in both brother orders.'
     if mode=='reverse':result['scope']='P2 reaches right boundary. Camera waits for P1 in both brother orders.'
-    Path('docs/qa/coop-camera-reverse.json' if mode=='reverse' else 'docs/qa/coop-camera.json').write_text(json.dumps(result,separators=(',',':'))+'\n')
+    if mode=='ships':
+        from coop_guests import VEHICLES
+        assert set(result['rows'])==set(VEHICLES)
+        result['scope']='Ship auto-scroll stops for idle P2, resumes on movement, then stops again.'
+    suffix={True:'','reverse':'-reverse','ships':'-ships'}[mode]
+    Path(f'docs/qa/coop-camera{suffix}.json').write_text(json.dumps(result,separators=(',',':'))+'\n')
 
 if __name__=='__main__':
     from coop_private_probe import run

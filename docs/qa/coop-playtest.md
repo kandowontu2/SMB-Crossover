@@ -14,6 +14,8 @@ If P1 chose an alternate like Rogue Dawn and the same slot says **LOCK** for P2,
 
 To play as two Marios or two Luigis, confirm the same choice on controller 2 without pressing Select. P2 uses a separate sprite palette. The opening and stage checks are in `coop-mirror.json` and `coop-mirror-stage.json`.
 
+Vic Viper, Octopus, TwinBee and Pentarou have automatic scrolling as P1. Their camera waits at the left edge for P2. Hold Right on controller 2 to let it advance. See `coop-camera-ships.json` for the stop and restart checks. The simultaneous weapons test in `coop-vehicles-fire.json` gives P2 fire power at the start of the test.
+
 ## Partner controls
 
 The shared-camera build passed 62 controller runs from 1-1 into 1-2. Fifty finished on the first life. Twelve needed a checkpoint retry, including Luigi with Leonardo. All four Turtles reached 1-2 with both leads. See `coop-camera.json` and `coop-camera-reverse.json` for the separate tests with one player standing still.
