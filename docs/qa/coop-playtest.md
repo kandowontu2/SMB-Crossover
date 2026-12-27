@@ -1,0 +1,29 @@
+# Simultaneous co-op playtest
+
+These controls apply to the private MMC5 co-op candidate. The Downloads nightly still uses the solo menu.
+
+## Starting a game
+
+1. Connect standard NES controllers to ports 1 and 2. Press Start on **controller 2** at the title.
+2. When the prompt says **P1**, use controller 1 to choose the lead. Press A or Start to confirm.
+3. When the prompt says **P2**, release Start and use controller 2 to choose a partner. Select cycles supported alternates. Confirm an **OK** entry with A or Start. **LOCK** means that partner is unavailable.
+
+P1 controls scrolling and the soundtrack. P2 can pass through P1. If the camera overtakes P2, the partner rejoins the lead.
+
+## Partner controls
+
+Use Left and Right to move and A to jump. Tap B for each shot. P2 can have two shots in flight. Changing aim leaves shots already in flight on their original paths.
+
+| Partner | What to try |
+| --- | --- |
+| Mario, Luigi | Collect a mushroom and a flower, then tap B to throw fireballs. Luigi jumps higher. |
+| Toad, Peach | Try the same jump with both partners. Hold A through the apex as Peach to hover for up to 60 gameplay updates. |
+| Mega Man, Proto Man | Fire forward on the ground or while jumping. |
+| Samus | Hold Up and tap B to shoot vertically, including while moving. |
+| Bill, Lance | Aim with the D-pad and tap B. Hold Up to shoot vertically. Combine Left or Right with Up or Down for a diagonal shot. Shoot straight down while airborne. |
+
+## Remaining checks
+
+Partner support is partial. The roster, special moves, weapon upgrades, palettes, collision coverage and campaign tests are unfinished. The aiming tests cover two active shots, camera motion and independent P1 fire. They do not establish full visual parity. Bill and Lance still use a shared airborne pose for different firing angles.
+
+The 1-1 controller test records each life change and checkpoint restart in `coop-stage.json`. Check both fields before calling a run deathless. The shell and Spiny tests change the opening enemy in a test ROM. Their results are separate from normal level play.

@@ -73,4 +73,38 @@ def check(image):
                         expected=(-6<=pos-target<14) if horizontal else (-11<=pos-target<9)
                         assert m[2]==(cpu.p&1)==expected and cpu.x==lane,(slot,lane,horizontal,target,pos)
                         shots+=1
-    return dict(contacts=contacts,shot_bounds=shots)
+    # Run launch and two subsequent updates in an empty room. Reverse facing
+    # and release B on the second update. Cross a camera page on the third.
+    trajectories=0
+    for hero in (1,129,3,131,133):
+        for facing in (1,-1):
+            for airborne in (False,True):
+                for horizontal in (False,True):
+                    for vertical in (-1,0,1):
+                        m[:0x800]=[0]*0x800
+                        m[0x200:0x300:4]=[248]*64
+                        m[0x5d9c:0x5dbd]=[0]*33
+                        m[0x768]=hero
+                        m[0x5d9d],m[0x5d9e]=96,128
+                        m[0x5d9f]=254 if airborne else 0
+                        m[0x5da2]=64 if facing<0 else 0
+                        m[0x5db7]=254
+                        m[0xdd]=64 | ((1 if facing>0 else 2) if horizontal else 0) | {-1:8,0:0,1:4}[vertical]
+                        dx,dy=4*facing,0
+                        if hero==3 and vertical<0:
+                            dx,dy=0,-4
+                        if hero in (131,133) and vertical:
+                            if horizontal:
+                                dx,dy=3*facing,3*vertical
+                            elif airborne or vertical<0:
+                                dx,dy=0,4*vertical
+                        for tick in (1,2,3):
+                            m[0x71f]=(253+tick)%256
+                            m[0x71d]=int(tick==3)
+                            run(0xa880)
+                            assert m[0x5dad] and not m[0x5dac]
+                            assert (m[0x5daf],m[0x5db1])==(100+tick*dx-(tick-1),120+tick*dy)
+                            m[0xdd]=0
+                            m[0x5da2]^=64
+                        trajectories+=1
+    return dict(contacts=contacts,shot_bounds=shots,trajectories=trajectories)

@@ -53,8 +53,8 @@ def mount(image,bank,source):
         assert len(code)<=256
         code=code.ljust(256,b"\xea")+records()
         from coop_second_guest import POINTER,samus_records
-        extension=samus_records(assemble(POINTER,0xab50))
-        assert len(extension)<=0x130,len(extension)
+        extension=samus_records(assemble(POINTER,0xab52))
+        assert len(extension)<=0x150,len(extension)
         assert image[start+706:start+706+len(extension)]==image[reference+706:reference+706+len(extension)]
         image[start+706:start+706+len(extension)]=extension
     if bank==120:
@@ -71,11 +71,13 @@ def mount(image,bank,source):
         worker=assemble(UPPER_POINTER,0xab50)
         assert len(worker)<=80
         extra=worker.ljust(80,b'\xea')+contra_records()
-        assert len(extra)<=0xdc8-0xb50
+        assert len(extra)<=0xe34-0xb50
         at,ref=start+0x2d0,reference+0x2d0
-        assert image[at:at+len(extra)]==image[ref:ref+len(extra)]
-        image[at:at+len(extra)]=extra
-    limit={43:0xcf0,110:0xb70}.get(bank,0xb42)
+        # Skip the original bank-specific code at $ADC8..$ADD3.
+        for lo,hi in ((0,0xdc8-0xb50),(0xdd4-0xb50,len(extra))):
+            assert image[at+lo:at+hi]==image[ref+lo:ref+hi]
+            image[at+lo:at+hi]=extra[lo:hi]
+    limit={43:0xcf0,110:0xbf0}.get(bank,0xb42)
     assert len(code)<=limit-0x880,len(code)
     assert image[start:start+len(code)]==image[reference:reference+len(code)]
     image[start:start+len(code)]=code

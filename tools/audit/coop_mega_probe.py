@@ -82,6 +82,33 @@ emu.addMemoryCallback(guarded(function(a,v)
 end),emu.callbackType.read,0xa980,0xab3f)
 """
     text=text.replace('right=n>=70','b=n==35 or n==43 or (n>=92 and n<97),right=n>=70')
+    if mode in ('samus','bill','lance','contra'):
+        text=text.replace('>=186','>=250').replace('#audio.frames<=192','#audio.frames<=400')
+        text=text.replace('b=n==35','up=n>=160 and n<180,down=n>=223 and n<235,b=n>=163 and n<166 or n>=172 and n<175 or n>=225 and n<228 or n==35')
+        text=text.replace('right=n>=70','right=n>=171 and n<200 or n>=70').replace('left=n>=121','left=n>=223 and n<235 or n>=121')
+        if mode=='contra':
+            text=text.replace('right=(n>=50 and n<64) or (n>=120 and n<161),a=n==55 or (n>=142 and n<158)','b=n>=163 and n<166 or n>=172 and n<175,right=n>=160 and n<178')
+        marker="qm.stage_Main_costs[#qm.stage_Main_costs+1]=emu.getState()['cpu.cycleCount']-stageStart"
+        assert marker in text
+        text=text.replace(marker,marker+"""
+ local n=#qm.stage_Main_costs
+ if n==168 or n==170 or n==176 or n==178 or n==228 or n==230 then
+  qm.aim=qm.aim or {}
+  local s={r(0x14e),r(0x71f),r(0xdc),r(0xdd)}
+  for j=0,1 do
+   for _,addr in ipairs({0x5dac,0x5db4,0x5dae,0x5db0}) do s[#s+1]=r(addr+j) end
+  end
+  qm.aim[tostring(n)]=s
+  if r(0x6002)==3 then
+   for i=0,9 do
+    if r(0x6c6b+i)~=0 and (s[5]~=0 or s[9]~=0) then
+     qm.leadShot=qm.leadShot or {}
+     table.insert(qm.leadShot,{n,i,r(0x6c75+i)+256*r(0x6c7f+i),r(0x6c89+i),r(0x6cd9+i)})
+    end
+   end
+  end
+ end
+ """)
     a=text.index('  if n>=30 then assert(qm.bank7')
     b=text.index('  qm.phaseNow=',a)
     return text[:a]+"""
@@ -113,6 +140,31 @@ def check(result,requested,receipt):
             mode='bill' if q['leadVariant'] else 'lance'
         poses=q['poses']
         print(name,poses['30'],poses['50'],poses['90'],poses['130'])
+        if mode in ('samus','bill','lance'):
+            aim=q['aim']
+            expected={'bill':(32,32,33),'lance':(124,126,127),'samus':(155,155,None)}[mode]
+            for n in (168,176,228):
+                first,last=aim[str(n)],aim[str(n+2)]
+                page=expected[(168,176,228).index(n)]
+                if page is not None:assert first[0]==last[0]==page,(name,n,aim)
+                if n==168:
+                    speeds=[(128,252)]
+                elif n==176:
+                    speeds=[(128,252),(128,252) if mode=='samus' else (3,253)]
+                else:
+                    speeds=[(252,0) if mode=='samus' else (253,3)]
+                active=[]
+                for j in (4,8):
+                    if not first[j]:continue
+                    vx,vy=first[j:j+2]
+                    active.append((vx,vy))
+                    assert (last[j+2]-first[j+2]+last[1]-first[1])%256==2*vx%256,(name,n,aim)
+                    assert (last[j+3]-first[j+3])%256==2*vy%256,(name,n,aim)
+                assert sorted(active)==sorted(speeds),(name,n,aim)
+            if requested=='contra':
+                shots=q['leadShot']
+                assert any(a[1]==b[1] and a[2]!=b[2] and a[0]<b[0] and a[4]<b[4]
+                           for a in shots for b in shots),shots
         for row in poses.values():
             assert row[8:]==[3 if requested=='contra' else 0 if name=='MARIO' else 8,{'proto':129,'samus':3,'bill':131,'lance':133}.get(mode,1)],row
             assert row[2]>0,row
@@ -144,6 +196,8 @@ def check(result,requested,receipt):
     if mode in ('bill','lance'):result['scope']=result['scope'].replace('Mega Man',mode.title())
     if mode=='helmet':result['scope']+=' Helmet form seeded at spawn.'
     if requested=='contra':result['scope']='Bill and Lance in both orders, P1 identity and music owner, P2 jump and two shots. Opening only.'
+    if requested in ('samus','contra','bill','lance'):
+        result['scope']+=' Directional shots sampled on Main completion, including camera compensation and two concurrently active lanes.'
     Path('docs/qa',receipt).write_text(json.dumps(result,separators=(',',':'))+'\n')
 
 if __name__=='__main__':

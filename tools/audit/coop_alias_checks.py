@@ -30,10 +30,11 @@ def run():
             (109,0x970,len(K.assemble(K.DRAW,0xa970))),(126,0x41a,45),(66,0x10c0,20)]
     ranges.append((120,0xa9c,len(K.assemble(M.STATUS,0xaa9c))))
     from coop_second_guest import contra_records
-    ranges.append((120,0xb50,80+len(contra_records())))
+    ranges.append((120,0xb50,0xdc8-0xb50))
+    ranges.append((120,0xdd4,0xba0+len(contra_records())-0xdd4))
     ranges.append((109,0xb42,len(K.assemble(M.COMMIT,0xab42))))
     from coop_second_guest import POINTER,samus_records
-    ranges.append((119,0xb42,len(samus_records(K.assemble(POINTER,0xab50)))))
+    ranges.append((119,0xb42,len(samus_records(K.assemble(POINTER,0xab52)))))
     ranges.append((14,0x42e,44))
     ranges.extend([(66,0xdae,1),(66,0xdcf,18)])
     for bank,start,size in ranges:
@@ -80,17 +81,17 @@ local function guardSamus(a)
   assert(p.address//8192~=119,'Audio entered P2 Samus records '..a)
  end
 end
-emu.addMemoryCallback(guarded(guardSamus),emu.callbackType.exec,0xeb42,0xec71)
-emu.addMemoryCallback(guarded(guardSamus),emu.callbackType.read,0xeb42,0xec71)
+emu.addMemoryCallback(guarded(guardSamus),emu.callbackType.exec,0xeb42,0xec91)
+emu.addMemoryCallback(guarded(guardSamus),emu.callbackType.read,0xeb42,0xec91)
 local function guardContra(a)
  local p=emu.convertAddress(a)
  if p and p.memType==emu.memType.nesPrgRom then
   local bank=p.address//8192
-  assert(bank~=120 and (bank~=109 or a>=0xeb92) and (bank~=43 or a>=0xecf0) and (bank~=110 or a>=0xeb70),'Audio entered co-op extension '..a)
+  assert((bank~=120 or a>=0xedc8 and a<0xedd4) and (bank~=109 or a>=0xeb92) and (bank~=43 or a>=0xecf0) and (bank~=110 or a>=0xebf0),'Audio entered co-op extension '..a)
  end
 end
-emu.addMemoryCallback(guarded(guardContra),emu.callbackType.exec,0xeb42,0xed29)
-emu.addMemoryCallback(guarded(guardContra),emu.callbackType.read,0xeb42,0xed29)
+emu.addMemoryCallback(guarded(guardContra),emu.callbackType.exec,0xeb42,0xee33)
+emu.addMemoryCallback(guarded(guardContra),emu.callbackType.read,0xeb42,0xee33)
 """
     cases=[dict(route="Down from initial row through first wrap",kind=0,cue=0)]
     with patch.object(O,'controller',observer):

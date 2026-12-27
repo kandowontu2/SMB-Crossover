@@ -65,13 +65,18 @@ form:
 ldy $0768
 cpy #$03
 bne @buster
+lda $dd
+and #$08
+beq @samus
+ldx #$07
+samus:
 lda $ab42,x
 sta $09
-lda $ab49,x
+lda $ab4a,x
 sta $0a
 jmp @header
 buster:
-jsr $ab50
+jsr $ab52
 header:
 ldy #$00
 lda ($09),y
@@ -212,6 +217,18 @@ def proto_records():
 # The high bit dispatch in the shared movement bank selects this renderer.
 PROTO='lda $013c\nbne @next\njsr @mega\nnext:'+GUEST.split('next:',1)[1].split('form:',1)[0]+"""
 form:
+lda $0768
+cmp #$83
+bcc @normal
+lda $5d9f
+bne @normal
+lda $dd
+and #$0f
+tay
+lda $ae24,y
+beq @normal
+tax
+normal:
 jsr $ab50
 start:
 """+GUEST.split('start:',1)[1].replace('sbc #$20','sbc #$28',1)
@@ -223,12 +240,12 @@ beq @proto
 cmp #$85
 bne @bill
 txa
-adc #$06
+adc #$09
 tax
 bill:
 lda $aba0,x
 sta $09
-lda $abae,x
+lda $abb4,x
 sta $0a
 ldy #$00
 lda ($09),y
@@ -260,37 +277,40 @@ rts
 
 def contra_records():
     """Shared air and air-fire pose, distinct standing fire and walk cycles."""
-    out=bytearray(28)
-    for base,hero,prefix in ((0,'BILL','RgBILL0'),(7,'LANCE','RgLANCE')):
+    out=bytearray(40)
+    for base,hero,prefix in ((0,'BILL','RgBILL0'),(10,'LANCE','RgLANCE')):
         source=Path(f'src/{hero.lower()}_metasprites.inc').read_text()
         banks=source.split(f'Rg{hero}Banks:')[1].splitlines()[1].split('.byte')[1]
         pages=[int(v.strip().replace('$','0x'),0) for v in banks.split(',')]
         labels=re.findall(r'<(\w+)Right',source.split(f'Rg{hero}RightLo:')[1].splitlines()[1])
         seen={}
-        for i,index in enumerate((0,1,2,3,4,9,4)):
+        for i,index in enumerate((0,1,2,3,4,9,4,17,18,19)):
             if index not in seen:
-                seen[index]=0xaba0+len(out)
                 name=labels[index]
                 assert name.startswith(prefix+'_')
                 body=source.split(name+'Right:\n')[1].split('Rg')[0]
                 parts=re.findall(r'MetaspriteVramOffset\{\$(..)\}, \{SPRITE_BANK_0\}, \$(..), (-?\d+), (-?\d+)',body)
                 assert 0<len(parts)*4==int(body.splitlines()[0].split()[1])
+                if len(out)<=552 and len(out)+2+3*len(parts)>552:
+                    out=out.ljust(0xadd4-0xaba0,b'\x00')
+                seen[index]=0xaba0+len(out)
                 out.extend((pages[index],len(parts)))
                 for t,a,y,x in parts:
                     tile,attr=int(t,16),int(a,16)
                     assert tile<64 and attr&56==0 and 0<=int(y)+24<64,(name,tile,attr,y)
                     out.extend((tile|(attr&192),(int(y)+24)|((attr&3)<<6),int(x)&255))
-            out[base+i],out[14+base+i]=seen[index]&255,seen[index]>>8
-    return out
+            out[base+i],out[20+base+i]=seen[index]&255,seen[index]>>8
+    assert len(out)<=0xae24-0xaba0
+    return out.ljust(0xae24-0xaba0,b'\x00')+bytes((0,0,0,0,0,9,9,9,7,8,8,8,7,8,8,8))
 
 def samus_records(pointer):
     source=Path('src/samus_metasprites.inc').read_text()
     labels=re.findall(r'<SmP0_(\w+)Right',source.split('SamusPoseRightLo:')[1].splitlines()[1])
     banks=re.findall(r'\$(..)',source.split('SamusPoseBanks:')[1].splitlines()[1])
-    out=bytearray(14)+pointer
-    for i,name in enumerate(('STAND','WALK1','WALK2','WALK3','JUMP','SHOOT','JUMPSHOOT')):
+    out=bytearray(16)+pointer
+    for i,name in enumerate(('STAND','WALK1','WALK2','WALK3','JUMP','SHOOT','JUMPSHOOT','UPSHOOT')):
         addr=0xab42+len(out)
-        out[i],out[i+7]=addr&255,addr>>8
+        out[i],out[i+8]=addr&255,addr>>8
         body=source.split(f'SmP0_{name}Right:\n')[1].split('SmP')[0]
         pieces=re.findall(r'MetaspriteVramOffset\{\$(..)\}, \{SPRITE_BANK_0\}, \$(..), (-?\d+), (-?\d+)',body)
         assert 0<len(pieces)*4==int(body.splitlines()[0].split()[1])

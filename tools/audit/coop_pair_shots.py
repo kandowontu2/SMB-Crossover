@@ -45,6 +45,7 @@ lda #$03
 sta $5db2,x
 lda #$00
 sta $5db4,x
+jsr @aim
 lda $0105
 ora #$20
 sta $0105
@@ -60,7 +61,13 @@ sta $5db7
 rts
 tick:
 lda $5dac,x
-beq @return
+bne @active
+rts
+active:
+cmp #$80
+bne @horizontal
+lda #$00
+horizontal:
 clc
 adc $5dae,x
 clc
@@ -70,6 +77,18 @@ sbc $071f
 cmp #$f8
 bcs @gone
 sta $5dae,x
+lda $0768
+lsr a
+bcc @terrain
+lda $5db0,x
+clc
+adc $5db4,x
+cmp #$18
+bcc @gone
+cmp #$e8
+bcs @gone
+sta $5db0,x
+terrain:
 lda $5db0,x
 clc
 adc #$08
@@ -390,5 +409,58 @@ pla
 sta $5c
 pla
 sta $75
+rts
+; Straight shots use the fireball fraction byte as a signed Y step.
+; $80 marks an active vertical lane with zero horizontal displacement.
+aim:
+lda $0768
+cmp #$03
+beq @beam
+cmp #$83
+bcc @flat
+lda $dd
+and #$0c
+beq @flat
+and #$08
+bne @up
+lda $dd
+and #$03
+bne @down
+lda $5d9f
+beq @flat
+down:
+lda #$04
+bne @direction
+up:
+lda #$fc
+direction:
+sta $5db4,x
+lda $dd
+and #$03
+beq @vertical
+lda $5dac,x
+bmi @diagLeft
+dec $5dac,x
+bne @diagonal
+diagLeft:
+inc $5dac,x
+diagonal:
+lda $5db4,x
+bmi @diagUp
+dec $5db4,x
+rts
+diagUp:
+inc $5db4,x
+rts
+beam:
+lda $dd
+and #$08
+beq @flat
+lda #$fc
+sta $5db4,x
+vertical:
+lda #$80
+sta $5dac,x
+flat:
 rts
 """
