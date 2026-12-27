@@ -56,11 +56,10 @@ lda $7307
 cmp #$02
 bne @return
 lda $7308
-and #$60
+cmp #$80
+beq @confirm
+cmp #$10
 bne @return
-lda $7308
-and #$90
-beq @return
 confirm:
 lda $076a
 cmp #$01
@@ -77,8 +76,8 @@ bcs @reject
 cpx #$02
 bne @store
 lda $5fee
-beq @store
 bne @reject
+beq @store
 brothers:
 lda $730a
 lsr a
@@ -86,7 +85,6 @@ bne @reject
 store:
 lda $6002
 sta $0767
-stx $0768
 lda $730a
 sta $0769
 lda $73dd
@@ -98,11 +96,18 @@ lda $dd
 sta $6003
 jmp @consume
 second:
-lda $7309
+ldx $7309
+beq @plain
+dex
 bne @reject
+lda $73dd
+beq @accept
+bne @reject
+plain:
 lda $730a
 lsr a
 bne @reject
+accept:
 sta $5fee
 ldx $6002
 lda $076b
@@ -111,12 +116,11 @@ lda $076c
 sta $6c05
 lda $0767
 sta $6002
-lda $0768
+and #$07
 sta $7309
 lda $0769
 sta $730a
 stx $0768
-inc $076a
 lda #$c2
 sta $0767
 rts

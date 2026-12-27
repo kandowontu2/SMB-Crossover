@@ -1,5 +1,6 @@
 """Private 6502 prototype. E-window audio alias use still requires qualification."""
 from coop_pair_shots import SHOTS
+from coop_second_guest import GUEST,records
 from py65.assembler import Assembler
 from py65.devices.mpu6502 import MPU
 
@@ -38,13 +39,17 @@ def probe(parent):
     image[hook+11]=0xab
     mount(image,43,SOURCE)
     mount(image,110,SHOTS)
+    mount(image,119,GUEST)
     return bytes(image)
 
 def mount(image,bank,source):
-    assert bank in (43,109,110)
+    assert bank in (43,109,110,119)
     start=16+bank*8192+0x880
     reference=16+127*8192+0x880
     code=assemble(source,0xa880)
+    if bank==119:
+        assert len(code)<=256
+        code=code.ljust(256,b"\xea")+records()
     assert len(code)<=0xb42-0x880,len(code)
     assert image[start:start+len(code)]==image[reference:reference+len(code)]
     image[start:start+len(code)]=code
@@ -207,11 +212,11 @@ lda #$00
 sta $5c0f
 jsr @contact
 sta $016a
-lda #$60
+lda #$80
 sta $016c
-lda #$a9
+lda #$a8
 sta $016d
-lda #$ed
+lda #$f7
 jmp $015a
 head:
 lda $5c02
@@ -423,6 +428,11 @@ beq @render
 dex
 jsr @collect
 render:
+lda $0768
+cmp #$01
+bne @brother
+rts
+brother:
 ; Index one of five poses in the lower or upper half of the pair table.
 lda #$04
 ldy $5c03
@@ -447,15 +457,11 @@ beq @mario
 clc
 adc #$0a
 mario:
+tax
 asl a
 asl a
 asl a
 tay
-tya
-lsr a
-lsr a
-lsr a
-tax
 lda @banks,x
 bank:
 cmp $014c

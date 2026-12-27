@@ -12,11 +12,14 @@ tax
 eor $5c1a
 and $dd
 stx $5c1a
-and #$40
 beq @run
+lda $0768
+lsr a
+bcs @allowed
 lda $5c0e
 cmp #$02
 bne @run
+allowed:
 ldx #$01
 lda $5c11
 beq @free
@@ -62,7 +65,7 @@ inc $0146
 published:
 ldx #$01
 jsr @tick
-ldx #$00
+dex
 jsr @tick
 end:
 lda $071f
@@ -85,6 +88,9 @@ clc
 adc #$08
 jsr @tile
 bne @gone
+lda $0768
+lsr a
+bcs @check
 lda $5c18,x
 clc
 adc #$50
@@ -144,6 +150,14 @@ lda $5c14,x
 sta $0200,y
 lda $5c12,x
 sta $0203,y
+lda $0768
+lsr a
+bcc @ball
+lda #$43
+sta $0201,y
+lda #$03
+bne @attr
+ball:
 lda $0e
 and #$02
 ora #$bd
@@ -155,6 +169,7 @@ asl a
 asl a
 asl a
 ora #$02
+attr:
 sta $0202,y
 rts
 tile:
@@ -163,13 +178,11 @@ bcc @air
 cmp #$f0
 bcs @air
 and #$f0
-sec
-sbc #$20
+adc #$e0
 sta $5c1c
 lda $5c12,x
 clc
 adc #$04
-clc
 adc $071f
 tay
 lda $071d
@@ -230,12 +243,9 @@ bne @skip
 lda $5c12,x
 sec
 sbc $5c1c
-bcs @ahead
-cmp #$fa
-bcc @skip
-bcs @height
-ahead:
-cmp #$0e
+clc
+adc #$06
+cmp #$14
 bcs @skip
 height:
 lda $5c14,x
@@ -336,18 +346,17 @@ sta $0717
 lda $5c0e
 sta $075b
 cmp #$01
-lda #$01
-sbc #$00
+lda #$00
+rol a
 eor #$01
 sta $0759
+lsr a
+lda #$10
+bcs @small
 asl a
-asl a
-asl a
-asl a
-eor #$10
+small:
 clc
 adc $05
-adc #$10
 sta $bd
 lda $5c1e
 jsr $9ef5

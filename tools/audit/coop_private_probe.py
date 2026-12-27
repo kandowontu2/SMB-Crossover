@@ -5,13 +5,14 @@ import json
 from pathlib import Path
 import qualify_deferred_music_native_1226 as native
 
-def run(fire=False,both=False,impact=False,natural=False,guests=False,luigi=False):
+def run(fire=False,both=False,impact=False,natural=False,guests=False,luigi=False,mega=False):
     fire=fire or impact
     fire=fire or both
     receipt="coop-four-shots.json" if both else "coop-fire-fixture.json" if fire else "coop-private-probe.json"
     if impact:receipt="coop-shot-impact.json"
     if natural:receipt="coop-natural.json"
     if guests:receipt="coop-guests-luigi.json" if luigi else "coop-guests.json"
+    if mega:receipt="coop-p2-mega.json"
     parent=native.Lives.T.B.ROM.read_bytes()
     assert sha256(parent).hexdigest()=='0293b56c55700e0ae3627921847c9475acbc3deae64cdbdc04ea0e28336dbb39'
     import compose_deferred_music_1226 as C
@@ -128,6 +129,9 @@ emu.addEventCallback(guarded(function()
  if qm.p2hit and not qm.defeated and r(0x1f+qm.p2hit.slot)&32~=0 then qm.defeated=true end
 end),emu.eventType.endFrame)
 """
+        if mega:
+            from coop_mega_probe import route
+            text=route(text,args[1])
         if guests:
             from coop_guests import route
             text=route(text,args[1],luigi)
@@ -144,6 +148,10 @@ end),emu.eventType.endFrame)
     with patch.object(subprocess,"Popen",dual),patch.object(native.Lives,'controller',controller):
         result=native.verify_game(image,names=guests or ('MARIO','LUIGI'),roster_source=roster_base,
             receipt_name=receipt)
+    if mega:
+        from coop_mega_probe import check
+        check(result)
+        return
     if guests:
         from coop_guests import check
         check(result,luigi,receipt)
