@@ -49,6 +49,8 @@ def run():
             else:assert route[8][3]==240 and route[8][2]==0
     import coop_turtles as turtles
     assert turtles.check(image)==432
+    from coop_ice_checks import check as ice_poses
+    assert ice_poses(base,image)==(60,288)
     for i,mode in enumerate(turtles.TURTLES):
         opening,stage=read('p2-'+mode),read('stage-'+mode)
         assert opening['candidate_SHA256']==stage['candidate_SHA256']==digest
@@ -62,6 +64,15 @@ def run():
             assert q['route'][-1][5:10]==[8,1,194,turtles.IDS[i],194]
             assert q['reentryWrites']>5 and q['classReturn']
             assert all(int(p) in (604,608,618,620) and v==255 for p,v in q['classReturn'].items())
+    from coop_ice import ICE
+    from coop_ice_native import check_opening as check_ice_opening,check_stage as check_ice_stage
+    for mode in ICE:
+        opening,stage=read('p2-'+mode),read('stage-'+mode)
+        assert opening['candidate_SHA256']==stage['candidate_SHA256']==digest
+        check_ice_opening(opening,mode,None)
+        assert stage['passed'] and set(stage['rows'])=={'MARIO','LUIGI'}
+        for name,row in stage['rows'].items():
+            check_ice_stage(row['receipt']['qm'],mode,0 if name=='MARIO' else 8)
     import coop_smb2 as s2
     assert s2.check(image)==144
     assert s2.check_jumps(image)==128
@@ -121,7 +132,7 @@ def run():
     motion=compare(image)
     assert sum(row[0] for row in motion.values())==12960
     contacts=check(image)
-    assert contacts['trajectories']==216 and contacts['sword_bounds']==6336
+    assert contacts['trajectories']==216 and contacts['sword_bounds']==7920
     partners={'bass':139,'ryu':141,'sophia':143,'scrooge':21,'chip':3,'dale':11,'mike':17,'jay':49,'steve':81}
     for name in ('private-probe','stage','stage-gbpit','stage-rygar','pit-pair','row2','roll',
                  'p2-link','p2-simon','p2-z2','p2-cane','p2-mega','cd-pair','js-pair','p2-chip','p2-dale','stage-chip','stage-dale',
@@ -166,9 +177,9 @@ def run():
             assert result['mega_checks_passed'] and set(result['rows'])=={'PIT','GB PIT'}
         if name=='private-probe':
             assert result['dual_checks_passed'] and result['synthetic_rejoin_checks']==768
-            assert result['synthetic_swim_checks']==468
+            assert result['synthetic_swim_checks']==492
         if name=='solo-native':
-            assert len(result['rows'])==12
+            assert len(result['rows'])==14
         if name=='alias-sound':
             assert result['receipt']['deferred_music']['wrap']==73
     destination=Path('build/coop-local/SMB-Crossover-2P-MMC5.nes')

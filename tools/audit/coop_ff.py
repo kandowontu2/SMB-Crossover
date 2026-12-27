@@ -54,15 +54,15 @@ def mount_partner(image):
     from coop_smb2 import records
     # Reuse the original selector and its backward branches in the new bank.
     selector=PROTO.split('first:\nrts\n',1)[1].split('.org a900')[0]
-    selector+='\n.org a9c0\n'+PROTO.split('.org a920')[1].split('.org a95d')[0]
+    selector+='\niceSlot:\nlda $5fec\nasl a\nora #$1d\nrts\n.org a9c0\n'+PROTO.split('.org a920')[1].split('.org a95d')[0]
     selector=selector.replace('jmp $ac1a','lda $73df\nbne @none\nlda #$15\nrts')
-    selector=selector.replace('lda $6002','lda $6002\ncmp #$13\nbne @otherSlot\njmp $ac0b\notherSlot:\ncmp #$19\nbeq @eight')
+    selector=selector.replace('lda $6002','lda $6002\ncmp #$13\nbne @otherSlot\njmp $ac0b\notherSlot:\ncmp #$14\nbeq @iceSlot\ncmp #$19\nbeq @eight')
     selector+='.org aa10\n.hex '+records(image)[0].hex()
     code=assemble("""
 lda $0768
 and #$06
 lsr a
-jsr $ac18
+jsr $ac16
 sta $016a
 lda #$70
 sta $016c
@@ -87,7 +87,7 @@ sta $076c
 leave:
 rts
 .org a9b0
-"""+selector+'\n.org aa80\n.hex 24241418140c181523240219233904\n.org aa9a\n'+STATUS.replace('$a98','$aa8').replace('done','statusDone'),0xa880)
+"""+selector+'\n.org aa80\n.hex 24241418140c181523240219233904\n.org aa8f\nlda #$c6\nsta $7da1\nsta $5116\njmp $c3e6\n.org aa9a\n'+STATUS.replace('$a98','$aa8').replace('done','statusDone'),0xa880)
     assert len(code)<=0xb68-0x880,len(code)
     start=16+125*8192+0x880
     ref=16+127*8192+0x880

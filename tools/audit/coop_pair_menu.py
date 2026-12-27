@@ -95,6 +95,8 @@ def compose(parent):
     mount_partner(image)
     from coop_turtles import mount as turtles
     turtles(image)
+    from coop_ice import mount as ice
+    ice(image)
     from coop_camera import install as camera
     camera(image)
     at=16+120*8192+0xa9a
@@ -233,11 +235,9 @@ cpx #$15
 beq @edges
 cpx #$12
 beq @edges
-cpx #$0f
+cpx #$13
 beq @edges
-cpx #$0d
-beq @edges
-cpx #$0c
+cpx #$10
 bcc @edges
 mask:
 and #$df

@@ -13,14 +13,14 @@ def route(text,row,mode):
             .replace("if n==50 then assert(pellets==2,'missing Buster graphics') end",
                      "assert(pellets==0,'Unexpected turtle projectile')"))
 
-def mount(image):
+def renderer():
     code=assemble("""
 ldx $5fe6
 lda @ids,x
 rts
 ids:
 .hex 35373d3f
-.org ac18
+.org ac16
 ldx $0768
 bpl @turtle
 jmp $a89b
@@ -33,12 +33,18 @@ walk:
 render:
 lda $7da1
 pha
+cpx #$20
+bcs @shell
+jmp $aa8f
+shell:
+lda #$01
+sta $06
 lda #$d8
 sta $7da1
 sta $5116
 lda $5dac
 beq @normal
-lda $0768
+txa
 and #$0a
 lsr a
 cmp #$04
@@ -95,8 +101,19 @@ sta $73ee
 inc $0146
 ldy #$00
 lda ($09),y
-sta $05"""+READER.split('sta $05',1)[1].replace('sbc #$18','sbc #$10'),0xac0b)
+sta $05"""+READER.split('sta $05',1)[1].replace('sbc #$18','sbc #$10').replace('ora #$01','ora $06'),0xac0b)
     assert len(code)<=255,len(code)
+    return code
+
+def publication_address():
+    """Return the shared native-list publication tail in the mounted worker."""
+    code=renderer()
+    marker=bytes.fromhex('8d4e01 a982 8de773 a901 8dee73 ee4601')
+    assert code.count(marker)==1
+    return 0xac0b+code.index(marker)
+
+def mount(image):
+    code=renderer()
     start=16+125*8192+0xc0b
     ref=start+16384
     assert image[start:start+len(code)]==image[ref:ref+len(code)]

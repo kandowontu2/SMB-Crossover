@@ -81,6 +81,8 @@ def run():
     ranges.extend([(30,0x1dbb,3),(30,0x1e2b,28)])
     ranges.extend([(66,0xdae,1),(66,0xdcf,18)])
     from coop_camera import install as camera
+    from coop_ice import mount as ice
+    ranges.extend(ice(bytearray(base)))
     ranges.extend(camera(bytearray(base)))
     ranges.extend(nmi_spans)
     for bank,start,size in ranges:
@@ -88,7 +90,7 @@ def run():
         changed.difference_update(range(at,at+size))
     assert not changed
     single=N.verify_game(trial,names=('GOKU','SAMUS ARAN','MARIO','LUIGI','ROLL',
-        'MEGA GIANT MARIO','MADELINE','MR GIMMICK','DONKEY KONG','DONKEY KONG JR','SUNNY','ZELDA II LINK'),
+        'MEGA GIANT MARIO','MADELINE','MR GIMMICK','DONKEY KONG','DONKEY KONG JR','SUNNY','ZELDA II LINK','POPO','NANA'),
         roster_source=C.source_parent(base),receipt_name='coop-solo-native.json')
     original=O.controller
     def observer(*a,**kw):

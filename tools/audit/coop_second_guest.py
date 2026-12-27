@@ -389,7 +389,7 @@ rts
 # when the game retains OAM, so its range is independent of draw cadence.
 PROTO="""
 lda $0768
-cmp #$35
+cmp #$1d
 bcc @action
 jmp $aa9a
 .org a88a

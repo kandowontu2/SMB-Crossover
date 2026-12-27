@@ -18,7 +18,7 @@ Vic Viper, Octopus, TwinBee and Pentarou have automatic scrolling as P1. Their c
 
 ## Partner controls
 
-The shared-camera build passed 62 controller runs from 1-1 into 1-2. Fifty finished on the first life. Twelve needed a checkpoint retry, including Luigi with Leonardo. All four Turtles reached 1-2 with both leads. See `coop-camera.json` and `coop-camera-reverse.json` for the separate tests with one player standing still.
+The shared-camera build passed 66 controller runs from 1-1 into 1-2. Fifty-four finished on the first life. Twelve needed a retry. Mario and Luigi each finished on the first life with both Ice Climbers. See `coop-camera.json` and `coop-camera-reverse.json` for the separate tests with one player standing still.
 
 Use Left and Right to move and A to jump. Tap B for each shot. P2 can have two shots in flight. Changing aim leaves shots already in flight on their original paths.
 
@@ -26,6 +26,7 @@ Use Left and Right to move and A to jump. Tap B for each shot. P2 can have two s
 | --- | --- |
 | Mario, Luigi | Collect a mushroom and a flower, then tap B to throw fireballs. Luigi jumps higher. |
 | Leonardo, Raphael, Michelangelo, Donatello | Use Select on the Turtle slot to switch partners. Face an enemy and tap B to strike. The four weapon poses share a melee hitbox. |
+| Popo, Nana | Press Select on the Ice Climber slot to switch between them. Jump with A and tap B to swing the hammer toward an enemy. |
 | Toad, Peach | Try the same jump with both partners. Hold A through the apex as Peach to hover for up to 60 gameplay updates. |
 | Mega Man, Proto Man | Fire forward on the ground or while jumping. |
 | Samus | Hold Up and tap B to shoot vertically, including while moving. |

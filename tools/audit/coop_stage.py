@@ -3,6 +3,8 @@ import json
 from pathlib import Path
 from coop_mega_probe import ROW_TWO
 from coop_turtles import TURTLES,IDS
+from coop_ice import ICE,IDS as ICE_IDS
+from coop_ice_native import check_stage as check_ice_stage
 from coop_ff import CLASSES,PAGES
 from coop_smb2 import MODES,check_stage
 GUNNERS={'samus':135,'bill':131,'lance':133}
@@ -83,12 +85,12 @@ def route(text,powered,partner=False):
   table.insert(qm.route,{n,x,y,u,v,r(15),r(0x761),r(0x767),r(0x768),r(0x5d9c),r(0x5daa)})
  end
 """+text[b:]
-    if (not partner or partner=='mike' or partner in TURTLES) and not powered:
+    if (not partner or partner=='mike' or partner in TURTLES+ICE) and not powered:
         script=script.replace('if x<1780 then','if x<1745 then')
-    if partner in TURTLES+('rygar','samus','black','s2luigi') or partner in ROW_TWO:
+    if partner in TURTLES+ICE+('rygar','samus','black','s2luigi') or partner in ROW_TWO:
         # Release run sooner so Luigi can land before the next Goomba.
         script=script.replace('x>=1480','x>=1400')
-    if partner in TURTLES+MODES+('fighter','white','thief'):
+    if partner in TURTLES+ICE+MODES+('fighter','white','thief'):
         # The second pit starts at 1376. Jump before the camera-relative
         # terrain probe can be skipped on a repeated controller poll.
         script=script.replace(' local slow=', '''
@@ -96,7 +98,7 @@ def route(text,powered,partner=False):
   if x<1340 then qm.hold=-10 else qm.hold=n+18 end
  end
  local slow=''')
-    if partner in ROW_TWO or partner in CLASSES+MODES+TURTLES:
+    if partner in ROW_TWO or partner in CLASSES+MODES+TURTLES+ICE:
         script=script.replace('b=not slow','b=not slow and not (x>=1800 and x<1980 or x>=2270 and x<2390)')
         # Stage shots fire every 24 updates and may hit terrain or enemies.
         # The stationary opening probe checks two simultaneous shots at 50.
@@ -104,7 +106,7 @@ def route(text,powered,partner=False):
                               "if n==150 then assert((qm.ringChecks or 0)>0,'No visible stage shots') end")
     if partner in ('scrooge','mike'):
         script=script.replace('or x>=2270','or r(0x6002)==0 and x>=2270')
-    if partner in GUNNERS or partner in CLASSES+MODES+TURTLES+('pit','sophia','bass','jay','steve','chip','dale','gbpit'):
+    if partner in GUNNERS or partner in CLASSES+MODES+TURTLES+ICE+('pit','sophia','bass','jay','steve','chip','dale','gbpit'):
         # Luigi's long jump from the last pipe otherwise lands inside the
         # first gap. Release run on the descent to land before the lip.
         script=script.replace('b=not slow','b=not slow and not (r(0x6002)==8 and x>=915 and x<1070)')
@@ -117,7 +119,7 @@ def route(text,powered,partner=False):
   if x<1960 then qm.hold=-10 else qm.hold=n+10 end
  end
  emu.setInput({right=true,b=not slow''')
-    if partner in ('leo','mike_turtle'):
+    if partner in ICE+('leo','mike_turtle'):
         script=script.replace(' local slow=', '''
  if r(0x6002)==0 and x>=1690 and x<1810 then
   if x<1760 then qm.hold=-10 else qm.hold=n+14 end
@@ -137,11 +139,11 @@ def route(text,powered,partner=False):
     if partner=='gbpit' or partner in GUNNERS:
         script=script.replace('x>=1960 and x<2030 then qm.hold=n+10','x>=1820 and x<2030 then qm.hold=x<1970 and -10 or n+10')
         script=script.replace('b=not slow','b=not slow and not (r(0x6002)==8 and x>=1800 and x<1980)')
-    if partner in GUNNERS or partner in CLASSES+MODES+TURTLES+('gbpit','scrooge'):
+    if partner in GUNNERS or partner in CLASSES+MODES+TURTLES+ICE+('gbpit','scrooge'):
         script=script.replace(' emu.setInput({right=true,b=not slow', '''
  if r(0x6002)==8 and x>=2210 and x<2650 and r(0x1e)~=0 and y<124 then qm.hold=-10 end
  emu.setInput({right=true,b=not slow''')
-    if partner in GUNNERS or partner in CLASSES+MODES+TURTLES+('bass','jay','steve','chip','dale','gbpit'):
+    if partner in GUNNERS or partner in CLASSES+MODES+TURTLES+ICE+('bass','jay','steve','chip','dale','gbpit'):
         # Land between the first two pits before pressing A again.
         script=script.replace('x<1070','x<1150')
     if partner:
@@ -164,7 +166,7 @@ emu.addMemoryCallback(guarded(function(a,v)
  if not qm.arrived then return end
  local page=qm.upper*256+v
  local gb=r(0x76b)==1
- if r(0x768)>=145 or (r(0x768)&0xf5)==53 then
+ if r(0x768)>=145 or (r(0x768)&0xf5)==53 or (r(0x768)&0xfd)==29 then
   qm.classReturn=qm.classReturn or {}
   qm.classReturn[tostring(page)]=r(0x72da)
  elseif r(0x768)==135 or r(0x768)==131 or r(0x768)==133 then
@@ -199,11 +201,11 @@ end),emu.callbackType.write,0x5127)
   elseif y<150 then qm.hold=-10 end
  end
  emu.setInput({right=true,b=not slow''')
-    if partner in ('raph','mike_turtle'):
+    if partner in ('raph','mike_turtle','nana'):
         script=script.replace('x>=1880 and (x<1900','x>=1908 and (x<1940')
     if partner=='raph':
         script=script.replace('x>=1908 and (x<1940','x>=1904 and (x<1924')
-    if partner and partner not in TURTLES:
+    if partner and partner not in TURTLES+ICE:
         script=script.replace(' emu.setInput({right=true,b=not slow', '''
  if x>=720 and x<730 and r(0x1e)==0 then qm.hold=n%20<6 and -10 or n+12 end
  if x>=2300 and x<2450 and x-u>50 and r(0x1e)==0 then
@@ -261,6 +263,9 @@ def check(result,powered,receipt,mirror=False,partner=False):
         if partner in TURTLES:
             second=IDS[TURTLES.index(partner)]
             assert q['classReturn'] and all(int(p) in (604,608,618,620) and v==255 for p,v in q['classReturn'].items())
+        if partner in ICE:
+            second=ICE_IDS[ICE.index(partner)]
+            check_ice_stage(q,partner,lead)
         if partner in CLASSES:
             i=CLASSES.index(partner)
             second=145+2*i
