@@ -1,4 +1,4 @@
-"""Mario-only 6502 prototype. Replaces guest code in a disposable test image."""
+"""Private 6502 prototype. E-window audio alias use still requires qualification."""
 from py65.assembler import Assembler
 from py65.devices.mpu6502 import MPU
 
@@ -27,16 +27,31 @@ def probe(parent):
     image=bytearray(parent)
     hook=16+126*8192+0x429
     assert image[hook:hook+12]==bytes.fromhex('a9b48d6c01a9a78d6d01a9d6')
-    image[hook+1]=0
+    # Enter the worker through A, leaving the hardware E selection alone.
+    image[hook+1]=0x80
     image[hook+6]=0xa8
-    start=16+86*8192+0x800
-    code=assemble(SOURCE,0xa800)
-    assert len(code)<1024
-    image[start:start+len(code)]=code
+    image[hook+11]=0xab
+    mount(image,43,SOURCE)
     return bytes(image)
 
+def mount(image,bank,source):
+    assert bank in (43,109)
+    start=16+bank*8192+0x880
+    reference=16+127*8192+0x880
+    code=assemble(source,0xa880)
+    assert len(code)<=0xb42-0x880,len(code)
+    assert image[start:start+len(code)]==image[reference:reference+len(code)]
+    image[start:start+len(code)]=code
+
 SOURCE="""
-jsr $a7b4
+; Forward the original argument through the standard draw FarCall.
+sta $016a
+lda #$b4
+sta $016c
+lda #$a7
+sta $016d
+lda #$d6
+jsr $015a
 lda $6002
 beq @eligible
 cmp #$08
@@ -50,13 +65,11 @@ sta $5c00
 leave:
 rts
 active:
-lda $5c00
-cmp #$c2
-beq @step
 lda $0767
 cmp #$c2
 bne @leave
-lda #$c2
+cmp $5c00
+beq @step
 sta $5c00
 lda $0571
 clc
@@ -75,13 +88,11 @@ sta $5c0c
 lda $071f
 sta $5c05
 step:
-lda $071f
-sec
-sbc $5c05
-sta $5c08
 lda $5c01
+clc
+adc $5c05
 sec
-sbc $5c08
+sbc $071f
 cmp #$f1
 bcc @keep
 lda #$00

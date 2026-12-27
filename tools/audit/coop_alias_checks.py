@@ -1,0 +1,69 @@
+"""Private co-op storage checks, including unmodified one-player launches."""
+from pathlib import Path
+from unittest.mock import patch
+import json
+import coop_mario_kernel as K
+import coop_pair_menu as M
+import compose_deferred_music_1226 as C
+import qualify_deferred_music_native_1226 as N
+import qualify_deferred_observed_native_1226 as O
+
+def run():
+    base=N.Lives.T.B.ROM.read_bytes()
+    assert N.H(base)=='0293b56c55700e0ae3627921847c9475acbc3deae64cdbdc04ea0e28336dbb39'
+    trial=M.compose(K.probe(base))
+    offset=16+86*8192
+    assert trial[offset:offset+8192]==base[offset:offset+8192]
+    assert len(trial)==len(base)
+    changed={i for i,(a,b) in enumerate(zip(base,trial)) if a!=b}
+    ranges=[(43,0x880,len(K.assemble(K.SOURCE,0xa880))),
+            (109,0x880,len(K.assemble(M.MENU,0xa880))),
+            (126,0x429,12),(66,0x10c0,20)]
+    for bank,start,size in ranges:
+        at=16+bank*8192+start
+        changed.difference_update(range(at,at+size))
+    assert not changed
+    single=N.verify_game(trial,names=('GOKU','SAMUS ARAN','MARIO','LUIGI'),
+        roster_source=C.source_parent(base),receipt_name='coop-solo-native.json')
+    original=O.controller
+    def observer(*a,**kw):
+        text=original(*a,**kw)
+        start=text.index(' for _,case in ipairs(')
+        end=text.index('  if rd(0x73ca)',start)
+        text=text[:start]+"""
+ local seen={}
+ for index=1,77 do
+  if index>1 then press('down') end
+  local hero=rd(0x73c9)
+  if seen[hero] then
+   assert(hero==lazy.loads[1].hero and index>65,'Unexpected early wrap')
+   lazy.wrap=index-1
+   break
+  end
+  seen[hero]=true
+  local case={hero=hero,kind=0,cue=0}
+"""+text[end:]
+        return text+"""
+lazy.tags={}
+emu.addMemoryCallback(guarded(function(a,v)
+ local k=tostring(v&127)
+ lazy.tags[k]=(lazy.tags[k] or 0)+1
+end),emu.callbackType.write,0x5117)
+emu.addMemoryCallback(guarded(function(a)
+ local p=emu.convertAddress(a)
+ if p and p.memType==emu.memType.nesPrgRom then
+  local bank=p.address//8192
+  assert(bank~=43 and bank~=109,'Audio execution entered co-op alias')
+ end
+end),emu.callbackType.exec,0xe880,0xeb41)
+"""
+    cases=[dict(route="Down from initial row through first wrap",kind=0,cue=0)]
+    with patch.object(O,'controller',observer):
+        report=O.verify(trial,cases,receipt_name='coop-alias-sound.json')
+    assert report["receipt"]["deferred_music"]["wrap"]==len(report["receipt"]["deferred_music"]["loads"])
+    print(report['receipt']['deferred_music']['tags'])
+    result=dict(candidate=N.H(trial),parent=N.H(base),spans=ranges,
+        DragonPowerBank86=N.H(trial[offset:offset+8192]),single=list(single['rows']),
+        scope='Private alias investigation. No installation or exhaustive DMC safety claim.')
+    Path('docs/qa/coop-alias-scope.json').write_text(json.dumps(result,indent=2)+'\n')
+if __name__=='__main__':run()

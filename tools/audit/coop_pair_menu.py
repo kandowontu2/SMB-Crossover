@@ -3,7 +3,7 @@
 Temporary offscreen player state $0767..$076A is scoped to the Mario pair only.
 Phase zero keeps the ordinary menu. Port two Start at title arms phase one.
 """
-from coop_mario_kernel import assemble
+from coop_mario_kernel import mount
 
 def compose(parent):
     image=bytearray(parent)
@@ -13,11 +13,8 @@ def compose(parent):
     # The parent has saved Y and P. The continuation reads only the edge
     # latch and restores X from the held mask before dispatch.
     image[entry:entry+20]=bytes.fromhex(
-        '8d 6a 01 a9 00 8d 6c 01 a9 ac 8d 6d 01 a9 d6 20 5a 01 ea ea')
-    start=16+86*8192+0xc00
-    code=assemble(MENU,0xac00)
-    assert len(code)<512
-    image[start:start+len(code)]=code
+        '8d 6a 01 a9 80 8d 6c 01 a9 a8 8d 6d 01 a9 ed 20 5a 01 ea ea')
+    mount(image,109,MENU)
     return bytes(image)
 
 MENU="""
