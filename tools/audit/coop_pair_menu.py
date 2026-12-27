@@ -47,9 +47,9 @@ bcs @normal
 lda $dc,x
 edges:
 tax
-sta $7308
+; Rising bits = (held OR previous) XOR previous.
+ora $6003
 eor $6003
-and $7308
 sta $7308
 stx $6003
 lda $7307
@@ -61,10 +61,10 @@ beq @confirm
 cmp #$10
 bne @return
 confirm:
-lda $076a
-cmp #$01
+ldx $076a
+dex
 beq @save
-cmp #$02
+dex
 beq @second
 return:
 rts
@@ -109,6 +109,7 @@ lsr a
 bne @reject
 accept:
 sta $5fee
+sta $5c0e
 ldx $6002
 lda $076b
 sta $73dd

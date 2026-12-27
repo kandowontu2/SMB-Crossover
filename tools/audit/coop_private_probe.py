@@ -28,9 +28,19 @@ def check_transitions(image):
                 assert cpu.pc==step and m[0x5c00:0x5c03]==[194,96,112] and m[0x5c0e]==form
             else:
                 assert cpu.pc==0x8000 and m[0x5c00]==0
+                m[15]=8
+                m[0x571],m[0xbd]=40,48
+                m[0x5c10]=4
+                cpu.pc=0xa880
+                cpu.stPushWord(0x7fff)
+                for _ in range(300):
+                    if cpu.pc==step:break
+                    cpu.step()
+                assert cpu.pc==step and m[0x5c00:0x5c03]==[194,64,64]
+                assert m[0x5c0e]==form and m[0x5c10]==0
     return 39
 
-def run(fire=False,both=False,impact=False,natural=False,guests=False,luigi=False,mega=False,camera=False):
+def run(fire=False,both=False,impact=False,natural=False,guests=False,luigi=False,mega=False,camera=False,stage=False):
     fire=fire or impact
     fire=fire or both
     receipt="coop-four-shots.json" if both else "coop-fire-fixture.json" if fire else "coop-private-probe.json"
@@ -39,6 +49,7 @@ def run(fire=False,both=False,impact=False,natural=False,guests=False,luigi=Fals
     if guests:receipt="coop-guests-luigi.json" if luigi else "coop-guests.json"
     if mega:receipt="coop-p2-mega.json"
     if camera:receipt="coop-camera.json"
+    if stage:receipt="coop-stage-powered.json" if stage=='powered' else "coop-stage.json"
     parent=native.Lives.T.B.ROM.read_bytes()
     assert sha256(parent).hexdigest()=='0293b56c55700e0ae3627921847c9475acbc3deae64cdbdc04ea0e28336dbb39'
     import compose_deferred_music_1226 as C
@@ -47,6 +58,11 @@ def run(fire=False,both=False,impact=False,natural=False,guests=False,luigi=Fals
     from coop_pair_menu import compose
     image=compose(probe(parent))
     assert check_transitions(image)==39
+    if stage=='powered':
+        import coop_mario_kernel as kernel
+        altered=kernel.SOURCE.replace('reset:\n','reset:\ncmp #$04\nbne @ordinary\nlsr a\nsta $5c0e\nordinary:\n',1)
+        with patch.object(kernel,'SOURCE',altered):
+            image=compose(probe(parent))
     if fire:
         # Test-only starting form. Keep the actual shot worker and all inputs.
         import coop_mario_kernel as kernel
@@ -165,6 +181,9 @@ end),emu.eventType.endFrame)
         if camera:
             from coop_camera import route
             text=route(text)
+        if stage:
+            from coop_stage import route
+            text=route(text,stage=='powered')
         if natural:
             from coop_natural import route
             text=route(text)
@@ -178,6 +197,10 @@ end),emu.eventType.endFrame)
     with patch.object(subprocess,"Popen",dual),patch.object(native.Lives,'controller',controller):
         result=native.verify_game(image,names=guests or ('MARIO','LUIGI'),roster_source=roster_base,
             receipt_name=receipt)
+    if stage:
+        from coop_stage import check
+        check(result,stage=='powered',receipt)
+        return
     if camera:
         from coop_camera import check
         check(result)

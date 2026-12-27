@@ -83,19 +83,20 @@ lda #$c2
 cmp $5c00
 beq @step
 sta $5c00
-lda $0571
+jsr @respawn
+lda $5c01
 clc
 adc #$18
 sta $5c01
-lda $bd
-clc
-adc #$10
-sta $5c02
 lda #$00
 ldx #$1f
 clear:
 sta $5c00,x
 dex
+cpx #$0e
+bne @next
+dex
+next:
 cpx #$02
 bne @clear
 lda $071f
