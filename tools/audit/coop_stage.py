@@ -28,7 +28,7 @@ def route(text,powered):
  local function solid(x,y)
   if y<32 or y>=240 then return false end
   local t=r(0x300+((x>>8)&1)*208+((y-32)//16)*16+((x>>4)&15))
-  return t~=0 and t~=0xc2
+  return t~=0 and t~=0xc2 and t~=0xc3
  end
  local function jump(x,foot,d)
   for i=0,5 do
@@ -37,15 +37,18 @@ def route(text,powered):
   end
   return solid(x+17,foot-1) or solid(x+d,foot-1) or not solid(x+24,foot+1)
  end
- if r(0x761)==1 and r(15)==8 and r(0x5d9c)==194 then qm.finished=n end
+ if r(0x761)==1 and r(15)==8 and r(0x5d9c)==194 then
+  qm.finished=n
+  qm.reentry={r(0x6002),r(0x768),r(0x730a)}
+ end
  if r(15)==4 and x>3000 then qm.pole=n end
  if r(15)==11 then qm.finished=n end
  if r(0x1e)==0 then
   if n>(qm.hold or -10)+4 and (jump(x,y+32,42) or x>=1740 and x<1780) then qm.hold=n+22 else qm.hold=-10 end
  end
- local slow=r(0x768)==0 and x>=1480 and x<1730
+ local slow=r(0x6002)==8 and x>=1480 and x<1730
  -- Clear the low brick shelf before jumping over the next enemy group.
- if r(0x768)==0 and x>=1690 and x<1810 then
+ if r(0x6002)==8 and x>=1690 and x<1810 then
   if x<1780 then qm.hold=-10 else qm.hold=n+12 end
  end
  emu.setInput({right=true,b=not slow,a=n<=(qm.hold or -10)},0,0)
@@ -57,15 +60,20 @@ def route(text,powered):
 """+text[b:]
     return script
 
-def check(result,powered,receipt):
+def check(result,powered,receipt,mirror=False):
     for name,v in result['rows'].items():
         q=v['receipt']['qm']
         print(name,q.get('pole'),q['route'][-4:])
         print('Lives',q['lifeChanges'],'restarts',q.get('restarts',[]))
         assert q.get('pole') and q.get('finished') and q['route'][-1][5:8]==[8,1,194]
-        assert q['route'][-1][8:10]==[8 if name=='MARIO' else 0,194]
+        lead=0 if name=='MARIO' else 8
+        assert q['reentry']==[lead,lead if mirror else 8-lead,lead//8]
+        assert q['route'][-1][8:10]==[lead if mirror else 8-lead,194]
+        if mirror:
+            assert len(q['lifeChanges'])==1 and not q.get('restarts')
         if powered:assert q['route'][-1][-1]==2
     result['scope']='Controller-only 1-1 flagpole and 1-2 two-player reentry.'
+    if mirror:result['scope']+=' Mario/Mario and Luigi/Luigi, no life changes or checkpoint retries.'
     if powered:result['scope']='Fixture ROM grants P2 fire form during flagpole slide to verify 1-2 persistence.'
     Path('docs/qa',receipt).write_text(json.dumps(result,separators=(',',':'))+'\n')
 

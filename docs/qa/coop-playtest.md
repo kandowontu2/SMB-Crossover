@@ -10,6 +10,8 @@ These controls apply to the private MMC5 co-op candidate. The Downloads nightly 
 
 P1 controls scrolling and the soundtrack. P2 can pass through P1. If the camera overtakes P2, the partner rejoins the lead.
 
+To play as two Marios or two Luigis, confirm the same choice on controller 2 without pressing Select. P2 uses a separate sprite palette. The opening and stage checks are in `coop-mirror.json` and `coop-mirror-stage.json`.
+
 ## Partner controls
 
 Use Left and Right to move and A to jump. Tap B for each shot. P2 can have two shots in flight. Changing aim leaves shots already in flight on their original paths.

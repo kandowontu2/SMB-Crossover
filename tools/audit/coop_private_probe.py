@@ -77,7 +77,7 @@ def check_swimming(image):
                 cases+=1
     return cases
 
-def run(fire=False,both=False,impact=False,natural=False,guests=False,luigi=False,mega=False,camera=False,stage=False,alt=None,delay=0,shell=False):
+def run(fire=False,both=False,impact=False,natural=False,guests=False,luigi=False,mega=False,camera=False,stage=False,alt=None,delay=0,shell=False,mirror=False):
     fire=fire or impact
     fire=fire or both
     receipt="coop-four-shots.json" if both else "coop-fire-fixture.json" if fire else "coop-private-probe.json"
@@ -113,6 +113,9 @@ def run(fire=False,both=False,impact=False,natural=False,guests=False,luigi=Fals
     if camera:receipt="coop-camera.json"
     if alt:receipt=f"coop-p2-{alt}.json"
     if stage:receipt="coop-stage-powered.json" if stage=='powered' else "coop-stage.json"
+    if mirror:
+        assert not any((fire,natural,guests,luigi,mega,camera,alt,delay,shell)) and stage in (False,True)
+        receipt='coop-mirror-stage.json' if stage else 'coop-mirror.json'
     if delay:
         assert guests==('SUNNY',) and luigi and delay in (1,7,19)
         receipt=f'coop-sunny-wait-{delay}.json'
@@ -173,6 +176,7 @@ bpl @fixture
     def controller(*args,**kwargs):
         text=original(*args,**kwargs)
         p2=8 if args[1]['raw']==0 else 0
+        if mirror:p2=args[1]['raw']
         text=text.replace('#qm.stage_Main_costs>=4','#qm.stage_Main_costs>=186')
         # The inherited solo profile ends at 32, 64 or 96 depending on the lead.
         # Only the joint stage observer may finish after capturing the lives card.
@@ -228,6 +232,24 @@ emu.addEventCallback(guarded(function()
  end
 end),emu.eventType.inputPolled)
 """
+        if mirror:
+            a=text.index(' for cycle=1,12 do')
+            b=text.index(" assert(r(0x6002)==",a)
+            text=text[:a]+text[b:]
+            text=text.replace("  local s=''\n  for _,i", """  if n==40 or n==130 then
+   local pieces={}
+   for i=0x200,0x2fc,4 do
+    if r(i)>=32 and r(i)<224 then
+     table.insert(pieces,{r(i),r(i+1),r(i+2)&3,r(i+3)})
+    end
+   end
+   local colors={}
+   for i=0x3f11,0x3f17 do table.insert(colors,emu.read(i,emu.memType.nesPpuDebug)) end
+   qm.mirror=qm.mirror or {}
+   qm.mirror[tostring(n)]={pieces,colors}
+  end
+  local s=''
+  for _,i""")
         if fire:
             text=text.replace('right=n>=70','b=(n>=31 and n<42) or n==46 or n==49,right=n>=70')
 
@@ -411,7 +433,7 @@ end),emu.eventType.endFrame)
         return
     if stage:
         from coop_stage import check
-        check(result,stage=='powered',receipt)
+        check(result,stage=='powered',receipt,mirror)
         return
     if alt:
         if alt in ('link','z2','simon'):
@@ -438,7 +460,16 @@ end),emu.eventType.endFrame)
         check(result)
         return
     for name,p1,p2 in [('MARIO',0,8),('LUIGI',8,0)]:
+        if mirror:p2=p1
         q=result['rows'][name]['receipt']['qm']
+        if mirror:
+            for n in ('40','130'):
+                pieces,colors=q['mirror'][n]
+                assert colors[:3]!=colors[4:] and len(pieces)==4
+                assert sorted((tile&1,palette) for y,tile,palette,x in pieces)==[(0,0)]*2+[(1,1)]*2
+            early,late,before,after=(bytes.fromhex(q['dual'][n]) for n in ('60','100','120','140'))
+            assert early[2]<176 and early[8]==192 and late[2]==176 and late[8]<192
+            assert before[1]<before[7] and after[1]>after[7]+after[5]
         assert q['pair_selection']==dict(p1=p1,p2=p2,variant=p2//8),q['pair_selection']
         assert q['phaseNow']==[194,p2,p1,p1//8],q['phaseNow']
         assert bytes.fromhex(q['dual']['130'])[3:5]==bytes([1,2])
@@ -474,7 +505,8 @@ end),emu.eventType.endFrame)
     result['synthetic_hazards']=check_hazards(image)
     result['form_checks']=check_forms(image)
     result['dual_checks_passed']=True
-    Path('docs/qa/coop-private-probe.json').write_text(json.dumps(result,separators=(',',':'))+'\n')
+    if mirror:result['scope']='Matching Mario and Luigi pairs, no alternate cycling, separate jumps, opposite directions and crossing.'
+    Path('docs/qa',receipt).write_text(json.dumps(result,separators=(',',':'))+'\n')
     print('Co-op opening checks passed')
 
 def check_shells(image):
