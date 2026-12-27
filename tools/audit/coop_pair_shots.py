@@ -358,7 +358,8 @@ sta $09
 lda #$03
 sta $0a
 lda $5d9d
-clc
+; The shared collision probe stores its X offset one low.
+sec
 adc $5da5
 ; Screen X <= $f0 plus probe offset <= $0c leaves carry clear.
 adc $071f

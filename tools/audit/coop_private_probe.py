@@ -206,7 +206,7 @@ bpl @fixture
     if fire or mega=='helmet':
         # Test-only starting form. Keep the actual shot worker and all inputs.
         import coop_mario_kernel as kernel
-        seed='stx $5daa\n'
+        seed='ldx #$02\nstx $5daa\n'
         if both:seed='sta $0759\n'+seed+'stx $075b\n'
         altered=kernel.SOURCE.replace('bne @clear\n','bne @clear\n'+seed,1)
         with patch.object(kernel,'SOURCE',ranged_fixture(alt,mega,altered)):

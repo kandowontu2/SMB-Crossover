@@ -200,15 +200,13 @@ clc
 adc #$18
 sta $5d9d
 lda #$00
-ldx #$1f
+ldx #$1d
 clear:
-sta $5d9c,x
-dex
-cpx #$0e
-bne @next
-dex
+cpx #$0c
+beq @next
+sta $5d9e,x
 next:
-cpx #$02
+dex
 bne @clear
 lda $071f
 sta $5db7
@@ -237,7 +235,7 @@ sta $5da2
 lda $5d9d
 cmp #$f0
 bcs @vertical
-lda #$0e
+lda #$0d
 jsr @side
 bne @vertical
 inc $5d9d
@@ -247,7 +245,7 @@ lda #$40
 sta $5da2
 lda $5d9d
 beq @vertical
-lda #$01
+lda #$00
 jsr @side
 bne @vertical
 dec $5d9d
@@ -314,6 +312,7 @@ sta $09
 fall:
 jsr @feet
 bne @floor
+dropPixel:
 inc $5d9e
 lda $5d9e
 cmp #$e0
@@ -321,8 +320,11 @@ bcc @more
 jmp @reset
 more:
 dec $09
-bne @fall
 beq @draw
+; Feet are Y+16. Probe again only at the next row.
+and #$0f
+beq @fall
+bne @dropPixel
 rise:
 sta $09
 up:
@@ -337,8 +339,12 @@ bne @stop
 freeHead:
 dec $5d9e
 inc $09
-bne @up
 beq @draw
+; The next head probe is Y-1 or Y-17.
+lda $5d9e
+and #$0f
+bne @freeHead
+beq @up
 floor:
 inc $5da4
 stop:
@@ -375,18 +381,17 @@ rts
 side:
 sta $5da5
 jsr @head
-clc
-adc #$02
-jsr @tile
+jsr @tile2
+bne @done
+lda $5d9e
+jsr @tile2
 bne @done
 lda $5d9e
 clc
-adc #$02
-jsr @tile
-bne @done
-lda $5d9e
+adc #$0c
+tile2:
 clc
-adc #$0e
+adc #$02
 jmp @tile
 feet:
 lda $5d9e
@@ -394,11 +399,11 @@ clc
 adc #$10
 pair:
 sta $5da6
-ldx #$03
+ldx #$02
 stx $5da5
 jsr @tile
 bne @done
-lda #$0c
+lda #$0b
 sta $5da5
 lda $5da6
 tile:
@@ -410,25 +415,22 @@ and #$f0
 adc #$e0
 sta $5da7
 lda $5d9d
-; The addition above always sets carry, so clear before adding X.
-clc
+; All four X offsets are stored one low. Row addition sets carry.
 adc $5da5
 adc $071f
+ldy $071d
+bcc @column
+iny
+column:
+lsr a
+lsr a
+lsr a
+lsr a
+ora $5da7
 tax
-lda $071d
-adc #$00
-and #$01
-tay
-txa
+tya
 lsr a
-lsr a
-lsr a
-lsr a
-clc
-adc $5da7
-tax
-cpy #$00
-beq @even
+bcc @even
 lda $03d0,x
 jmp @filter
 even:

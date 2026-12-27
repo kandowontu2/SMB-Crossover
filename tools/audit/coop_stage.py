@@ -72,15 +72,29 @@ def route(text,powered,partner=False):
                               "if n==150 then assert((qm.ringChecks or 0)>0,'No visible stage shots') end")
     if partner in ('scrooge','mike'):
         script=script.replace('or x>=2270','or r(0x6002)==0 and x>=2270')
-    if partner in ('pit','gbpit','sophia','bass','jay','steve'):
+    if partner in ('pit','sophia','bass','jay','steve','chip','dale','gbpit'):
         # Luigi's long jump from the last pipe otherwise lands inside the
         # first gap. Release run on the descent to land before the lip.
         script=script.replace('b=not slow','b=not slow and not (r(0x6002)==8 and x>=915 and x<1070)')
         script=script.replace('if r(0x761)==1 and', '''if r(0x6002)==8 and x>=1960 and x<2030 then qm.hold=n+10 end
  if r(0x761)==1 and''')
+    if partner in ('scrooge','sophia'):
+        # Release A under the ledge, then take a fresh jump from the floor.
+        script=script.replace(' emu.setInput({right=true,b=not slow', '''
+ if r(0x6002)==8 and x>=1880 and x<2040 then
+  if x<1960 then qm.hold=-10 else qm.hold=n+10 end
+ end
+ emu.setInput({right=true,b=not slow''')
+    if partner=='scrooge':
+        script=script.replace('if x<1960 then','if x<1905 then').replace('x>=1800 and x<1980','r(0x6002)==0 and x>=1800 and x<1980')
     if partner=='gbpit':
-        script=script.replace('x>=1960 and x<2030 then qm.hold=n+10','x>=1900 and x<2030 then qm.hold=x<1990 and -10 or n+10')
-    if partner in ('bass','jay','steve'):
+        script=script.replace('x>=1960 and x<2030 then qm.hold=n+10','x>=1820 and x<2030 then qm.hold=x<1970 and -10 or n+10')
+        script=script.replace('b=not slow','b=not slow and not (r(0x6002)==8 and x>=1800 and x<1980)')
+    if partner in ('gbpit','scrooge'):
+        script=script.replace(' emu.setInput({right=true,b=not slow', '''
+ if r(0x6002)==8 and x>=2210 and x<2650 and r(0x1e)~=0 and y<124 then qm.hold=-10 end
+ emu.setInput({right=true,b=not slow''')
+    if partner in ('bass','jay','steve','chip','dale','gbpit'):
         # Land between the first two pits before pressing A again.
         script=script.replace('x<1070','x<1150')
     if partner:

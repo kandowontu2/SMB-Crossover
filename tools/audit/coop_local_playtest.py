@@ -22,6 +22,9 @@ def run():
     from coop_contact_checks import check_disc,check,check_pogo,check_direct
     assert check_direct(image)==336
     assert check_disc(image)==check_disc(image,17)==396 and check_pogo(image)==96
+    from coop_motion_checks import compare
+    motion=compare(image)
+    assert sum(row[0] for row in motion.values())==12960
     contacts=check(image)
     assert contacts['trajectories']==216 and contacts['sword_bounds']==3168
     partners={'bass':139,'ryu':141,'sophia':143,'scrooge':21,'chip':3,'dale':11,'mike':17,'jay':49,'steve':81}
