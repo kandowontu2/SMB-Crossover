@@ -119,6 +119,8 @@ def compose(parent):
         ref=16+127*8192+offset
         assert image[at:at+len(code)]==image[ref:ref+len(code)]
         image[at:at+len(code)]=code
+    from coop_nmi import install
+    install(image)
     return bytes(image)
 
 def visible_start(image):

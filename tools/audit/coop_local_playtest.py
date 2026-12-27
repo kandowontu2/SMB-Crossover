@@ -17,7 +17,17 @@ def run():
     assert digest==proof['candidate']
     from coop_menu_matrix import check as check_menu
     from roster_madeline_1226 import roster
-    matrix=check_menu(image,roster(audit.C.source_parent(base)))
+    rows=roster(audit.C.source_parent(base))
+    matrix=check_menu(image,rows)
+    from coop_nmi import verify
+    matrix['interrupt_checks']=verify(base,image)
+    cursor=read('cursor')
+    assert cursor['candidate_SHA256']==digest and cursor['passed'] and cursor['cursor_passed']
+    assert {rows[n]['slot'] for n in cursor['rows']}==set(range(32))
+    for row in cursor['rows'].values():
+        qm=row['receipt']['qm']
+        assert set(qm['visited'])==set(matrix['partners']) and qm['lastSample']>=250
+    matrix['controller_start_slots']=32
     assert proof['native_pose_checks']==420
     from coop_contact_checks import check_disc,check,check_pogo,check_direct
     assert check_direct(image)==336

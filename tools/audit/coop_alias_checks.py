@@ -59,6 +59,10 @@ def run():
     ranges.append((14,0x42e,44))
     ranges.extend([(30,0x1dbb,3),(30,0x1e2b,28)])
     ranges.extend([(66,0xdae,1),(66,0xdcf,18)])
+    from coop_nmi import install
+    guard=bytearray(base)
+    guard[16+126*8192+0x41a:16+126*8192+0x447]=K.assemble(K.DISPATCH,0x841a).ljust(45,b'\xea')
+    ranges.extend(install(guard))
     for bank,start,size in ranges:
         at=16+bank*8192+start
         changed.difference_update(range(at,at+size))

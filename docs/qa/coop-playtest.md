@@ -10,6 +10,8 @@ These controls apply to the private MMC5 co-op candidate. The Downloads nightly 
 
 P1 controls scrolling and the soundtrack. P2 can pass through P1. If the camera overtakes P2, the partner rejoins the lead.
 
+If P1 chose an alternate like Rogue Dawn and the same slot says **LOCK** for P2, press Select on controller 2 to cycle back to Samus. The same works for Simon, Rygar, Scrooge, Bass, Ryu and Sophia. P1 keeps their original choice.
+
 To play as two Marios or two Luigis, confirm the same choice on controller 2 without pressing Select. P2 uses a separate sprite palette. The opening and stage checks are in `coop-mirror.json` and `coop-mirror-stage.json`.
 
 ## Partner controls
@@ -39,7 +41,7 @@ P2 can collect coins by passing through their centers. Both players share the co
 
 ## Remaining checks
 
-The private build checks each named lead against every named partner with both Start and A. The results in `coop-menu-matrix.json` cover the OK and LOCK text, controller ownership, Select availability and restoration of the saved lead fields. This simulation sets the cursor directly. It does not establish that every alternate can be reached from every starting position, or that a particular pairing has cleared a stage.
+The private build checks each named lead against every named partner with both Start and A. The results in `coop-menu-matrix.json` cover the OK and LOCK text, controller ownership, Select availability and restoration of the saved lead fields. This simulation sets the cursor directly. The separate Mesen test in `coop-cursor.json` starts from one lead per slot and uses controller two to visit every supported partner before starting with Mario. It does not establish a stage clear for each pairing.
 
 Mesen verified independent and simultaneous strokes in both Mario/Luigi orders. The test ROM redirects the opening area to the 2-2 water room, so the entry pipe and full crossing remain untested. See `coop-swim.json`. Separate simulated checks cover 23 movement IDs, three form values and four gravity phases. Pit and GB Pit share a movement ID.
 
