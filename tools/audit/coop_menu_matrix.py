@@ -22,7 +22,7 @@ def check(image, rows):
     cpu=MPU(memory=bytearray(65536))
     m=cpu.memory
     # Slot, raw identity and the alternates that P2 can change with Select.
-    saved=(0x7309,0x730b,0x6002,0x730a,0x73dd,0x6c05,0x73f8,0x5fe0,0x5fe1,0x7ffc)
+    saved=(0x7309,0x730b,0x6002,0x730a,0x73dd,0x6c05,0x73f8,0x5eaf,0x73df,*range(0x5fe0,0x5fef),0x7ffc)
     # Preserve other slots' dormant flags. Only clear the target slot's
     # selector fields and the values we explicitly exercise restoring.
     selectors={slot:set(saved) for slot in range(32)}
@@ -60,7 +60,7 @@ def check(image, rows):
         raise AssertionError(hex(cpu.pc))
 
     accepted=locked=0
-    selectable={0,1,3,4,6,13,15}
+    selectable={*range(12),13,15}
     for name,lead in rows.items():
         m[:0x8000]=bytes(0x8000)
         select(lead)

@@ -161,14 +161,18 @@ sta $0146
     image[at:at+len(before)]=after
 
 SAVE_LEAD="""
-lda $5fe1
-sta $5dac
-lda $5fe0
-sta $0768
+ldx #$0e
+variants:
+lda $5fe0,x
+sta $5dad,x
+dex
+bpl @variants
 ldx #$02
 stash:
 lda $7309,x
-sta $5dad,x
+sta $5da4,x
+lda $73dd,x
+sta $5da7,x
 dex
 bpl @stash
 ; The partner form is uninitialized until both selections commit.
@@ -179,8 +183,6 @@ lda $6002
 sta $0767
 lda $73f8
 sta $0769
-lda $73dd
-sta $076b
 lda $6c05
 sta $5dab
 lda $dd
@@ -220,12 +222,8 @@ cpx #$0f
 beq @edges
 cpx #$0d
 beq @edges
-cpx #$06
-beq @edges
-cpx #$05
-bcs @mask
-cpx #$02
-bne @edges
+cpx #$0c
+bcc @edges
 mask:
 and #$df
 edges:
@@ -248,6 +246,8 @@ beq @second
 return:
 rts
 save:
+lda $5eaf
+sta $076c
 lda #$50
 sta $016c
 lda #$ab
@@ -314,19 +314,22 @@ ldx $6002
 chosen:
 jmp $ab42
 .org a95a
-lda $5dac
-sta $5fe1
-ldy $0768
 stx $0768
 lda $5fe0
-sty $5fe0
 sta $076b
+ldy #$0e
+variants:
+lda $5dad,y
+sta $5fe0,y
+dey
+bpl @variants
 rts
 """
 
 COMMIT="""
 ; Clear the parked partner state only when starting with a vehicle.
 lda $0767
+sta $6002
 cmp #$12
 bne @ready
 sbc #$12
@@ -339,18 +342,18 @@ lda $7ffc
 and #$7f
 ora $5daa
 sta $7ffc
-lda #$00
-sta $5daa
-lda $076b
-sta $73dd
-lda $0767
-sta $6002
+lda $076c
+sta $5eaf
 ldy #$02
 restore:
-lda $5dad,y
+lda $5da4,y
 sta $7309,y
+lda $5da7,y
+sta $73dd,y
 dey
 bpl @restore
+iny
+sty $5daa
 lda $0769
 sta $73f8
 jsr $a95a

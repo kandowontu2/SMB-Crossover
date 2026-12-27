@@ -100,7 +100,7 @@ def check_swimming(image):
                 cases+=1
     return cases
 
-def run(fire=False,both=False,impact=False,natural=False,guests=False,luigi=False,mega=False,camera=False,stage=False,alt=None,delay=0,shell=False,mirror=False):
+def run(fire=False,both=False,impact=False,natural=False,guests=False,luigi=False,mega=False,camera=False,stage=False,alt=None,delay=0,shell=False,mirror=False,tour=False):
     fire=fire or impact
     fire=fire or both
     receipt="coop-four-shots.json" if both else "coop-fire-fixture.json" if fire else "coop-private-probe.json"
@@ -124,6 +124,9 @@ def run(fire=False,both=False,impact=False,natural=False,guests=False,luigi=Fals
         if guests[0] in ROW2:receipt='coop-row2-luigi.json' if luigi else 'coop-row2.json'
         if guests[0]=='ROLL':receipt='coop-roll-luigi.json' if luigi else 'coop-roll.json'
         if guests[0] in ('TOAD','PEACH'):receipt='coop-mushroom-luigi.json' if luigi else 'coop-mushroom.json'
+    if tour:
+        assert guests and not (luigi or mega or stage or alt or fire)
+        receipt='coop-cursor.json'
     if mega:receipt="coop-p2-mega.json"
     if fire and guests:receipt='coop-vehicles-fire.json' if guests==VEHICLES else 'coop-dkjr-fire.json'
     if mega=='proto':receipt="coop-p2-proto.json"
@@ -346,6 +349,9 @@ end),emu.eventType.endFrame)
         if guests and mega not in ('contra','pitpair','cdpair','jspair'):
             from coop_guests import route
             text=route(text,args[1],luigi)
+            if tour:
+                from coop_cursor import visit
+                text=visit(text)
             if fire and guests!=VEHICLES:
                 assert guests==('DONKEY KONG JR',) and not luigi
                 text=text.replace('r(0x768)==8 and 132 or 14','r(0x768)==8 and 132 or 12')
@@ -496,6 +502,9 @@ end),emu.eventType.endFrame)
         from coop_guests import check
         if fire and guests!=VEHICLES:assert result['rows']['DONKEY KONG JR']['receipt']['qm'].get('twoVisible')
         check(result,luigi,receipt)
+        if tour:
+            from coop_cursor import verify
+            verify(result,receipt)
         return
     if natural:
         from coop_natural import check

@@ -46,11 +46,22 @@ def route(text,row,luigi):
   assert(r(0x7307)==2 and r(0x76a)==2,'Locked start escaped')
   checkTurn('P2','LOCK')
  end
- edge(32)
+ if SLOT>=2 and SLOT<=11 and SLOT~=3 and SLOT~=4 and SLOT~=6 then
+  -- Cycle out of a locked alternate and verify the base is reachable.
+  local want={[2]=2,[5]=5,[7]=7,[8]=12,[9]=9,[10]=10,[11]=11}
+  for step=1,6 do
+   edge(32)
+   if r(0x6002)==want[SLOT] and r(0x766)==2 then break end
+  end
+  assert(r(0x6002)==want[SLOT] and r(0x766)==2,'Base partner unreachable '..r(0x6002))
+  checkTurn('P2','OK  ')
+ else
+  edge(32)
+ end
  if SLOT==15 then assert(r(0x730b)&96~=qm.mikeLead,'Mike alternate') end
  if SLOT==13 then assert(r(0x5fe1)~=qm.cdLead,'Chip alternate') end
  if SLOT==3 then assert(r(0x6c05)~=qm.expectedP1[4],'P2 alternate did not change')
- elseif SLOT>=2 then assert(r(0x6002)==qm.expectedP1[1] and r(0x5fee)==qm.expectedP1[3] and r(0x6c05)==qm.expectedP1[4],'P2 changed P1 alternate') end
+ elseif SLOT>=2 and (SLOT<7 or SLOT>11) and SLOT~=2 then assert(r(0x6002)==qm.expectedP1[1] and r(0x5fee)==qm.expectedP1[3] and r(0x6c05)==qm.expectedP1[4],'P2 changed P1 alternate') end
  qm.browse={r(0x73dd),r(0x5fee),r(0x6c05)}
  if SLOT==0 then
   for n=1,12 do
