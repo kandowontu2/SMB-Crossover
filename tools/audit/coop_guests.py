@@ -22,6 +22,12 @@ def route(text,row,luigi):
   pairPad=0
   for n=1,12 do coroutine.yield()end
  end
+ if SLOT>=2 then
+  checkTurn('P2','LOCK')
+  edge(16)
+  assert(r(0x7307)==2 and r(0x76a)==2,'Locked start escaped')
+  checkTurn('P2','LOCK')
+ end
  edge(32)
  if SLOT>=2 then assert(r(0x6002)==qm.expectedP1[1] and r(0x5fee)==qm.expectedP1[3] and r(0x6c05)==qm.expectedP1[4],'P2 changed P1 alternate') end
  qm.browse={r(0x73dd),r(0x5fee),r(0x6c05)}
@@ -72,6 +78,9 @@ def route(text,row,luigi):
  """)
     text=text.replace(' if n%10==0 then',' if n>=125 and n<139 and r(0xdc)==1 and r(0xdd)==2 then qm.opposed=n end\n if n%10==0 then')
     checks=[f"assert(r({c['address']})=={c['value']},'P1 variant {key} lost')" for key,c in zip(row['variants'],row['checks'])]
+    if row['name']=='GETSU FUMA':
+        # Menu alias 5/4 is converted into independent gameplay identity 42.
+        checks=["assert(r(0x6002)==42,'Getsu gameplay identity')"]
     text=text.replace('CHECK_VARIANTS','\n  '.join(checks))
     if row['name']=='GETSU FUMA':
         text=text.replace('local owner=qm.expectedP1[1]','local owner=42')

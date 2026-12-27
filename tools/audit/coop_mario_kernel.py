@@ -53,7 +53,9 @@ def mount(image,bank,source):
         code=code.ljust(256,b"\xea")+records()
     if bank==120:
         assert len(code)<=320
-        code=code.ljust(320,b"\xea")+proto_records()
+        poses=proto_records()
+        assert len(poses)==220  # Status worker starts immediately after these records.
+        code=code.ljust(320,b"\xea")+poses
     assert len(code)<=0xb42-0x880,len(code)
     assert image[start:start+len(code)]==image[reference:reference+len(code)]
     image[start:start+len(code)]=code

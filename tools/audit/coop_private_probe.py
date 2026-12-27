@@ -194,6 +194,28 @@ end),emu.eventType.endFrame)
         if natural:
             from coop_natural import route
             text=route(text)
+        text=text.replace(' pairPad=16\n press(16)',""" qm.turns={}
+ local function checkTurn(owner,label)
+  local s=''
+  for i=0x2320,0x233f do
+   local v=emu.read(i,emu.memType.nesPpuDebug)
+   s=s..(v==36 and ' ' or v<10 and tostring(v) or v<36 and string.char(55+v) or '*')
+  end
+  table.insert(qm.turns,s)
+  assert(s:sub(5,6)==owner and s:sub(26,29)==label,'Turn prompt '..s)
+ end
+ checkTurn('P1','OK  ')
+ pairPad=16
+ press(16)""")
+        text=text.replace(' qm.pair_selection='," checkTurn('P2','OK  ')\n qm.pair_selection=")
+        text=text.replace(' press(16);ready(function()return r(0x7307)==2',""" qm.titleHint=''
+ for i=0x2248,0x2256 do
+  local v=emu.read(i,emu.memType.nesPpuDebug)
+  qm.titleHint=qm.titleHint..(v==36 and ' ' or v==40 and '-' or v<10 and tostring(v) or v<36 and string.char(55+v) or '*')
+ end
+ assert(qm.titleHint=='START  P2 CO-OP','Co-op title hint '..qm.titleHint)
+ press(16);ready(function()return r(0x7307)==2""")
+        assert 'qm.titleHint=' in text
         return text
     import subprocess
     launch=subprocess.Popen

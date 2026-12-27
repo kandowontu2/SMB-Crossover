@@ -32,13 +32,24 @@ def roll_windows(image):
 def compose(parent):
     image=bytearray(parent)
     roll_windows(image)
+    title=16+66*8192
+    assert image[title+0xdae:title+0xdb0]==bytes.fromhex('4a 8a')
+    assert image[title+0xdcf:title+0xde1]==bytes.fromhex('24 24 24 24 24 24 1c 1d 0a 1b 1d 24 24 24 24 24 24 24')
+    image[title+0xdae]=0x46
+    image[title+0xdcf:title+0xde1]=bytes(40 if c=='-' else '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ '.index(c) for c in '  START  P2 CO-OP ')
     entry=16+66*8192+0x10c0
     original=bytes.fromhex('a5 dc 05 dd aa 8e 08 73 4d 03 60 2d 08 73 8d 08 73 8e 03 60')
     assert image[entry:entry+20]==original
     # The parent has saved Y and P. The continuation reads only the edge
     # latch and restores X from the held mask before dispatch.
     image[entry:entry+20]=bytes.fromhex(
-        '8d 6a 01 a9 80 8d 6c 01 a9 a8 8d 6d 01 a9 ed 20 5a 01 ea ea')
+        '8d 6a 01 a9 9c 8d 6c 01 a9 aa 8d 6d 01 a9 f8 20 5a 01 ea ea')
+    at=16+120*8192+0xa9c
+    code=assemble(STATUS,0xaa9c)
+    assert len(code)<=166,len(code)
+    ref=16+127*8192+0xa9c
+    assert image[at:at+len(code)]==image[ref:ref+len(code)]
+    image[at:at+len(code)]=code
     mount(image,109,MENU)
     assert len(assemble(MENU,0xa880))<=0xe0
     at=16+109*8192+0x960
@@ -54,6 +65,7 @@ lda $7307
 bne @route
 sta $076a
 sta $0767
+sta $0766
 lda $dd
 and #$10
 beq @normal
@@ -162,4 +174,89 @@ consume:
 lda #$00
 sta $7308
 rts
+"""
+
+# Expose the owner and availability on the same row as the canonical name.
+# The first and last eight cells are outside the full 16-tile name field.
+STATUS="""
+jsr @status
+sta $016a
+lda #$80
+sta $016c
+lda #$a8
+sta $016d
+lda #$ed
+jmp $015a
+status:
+lda $7307
+cmp #$02
+bne @done
+ldx $076a
+beq @done
+cpx #$03
+bcs @done
+lda $dc
+ora $dd
+ora $04ae
+ora $0774
+bne @done
+ldy $7309
+beq @brother
+cpx #$02
+beq @second
+cpy #$10
+bcc @available
+bcs @locked
+second:
+cpy #$02
+bcc @available
+bcs @locked
+brother:
+lda $730a
+cmp #$02
+bcc @available
+locked:
+txa
+ora #$80
+ldy #$04
+bne @check
+available:
+txa
+ldy #$00
+check:
+cmp $0766
+beq @done
+sta $0766
+stx $04b3
+ldx #$03
+copy:
+lda @label,y
+sta $04b7,x
+iny
+dex
+bpl @copy
+ldx #$03
+header:
+lda @first,x
+sta $04af,x
+dex
+bpl @header
+ldx #$02
+other:
+lda @secondHeader,x
+sta $04b4,x
+dex
+bpl @other
+lda #$00
+sta $04bb
+lda #$0c
+sta $04ae
+done:
+rts
+first:
+.hex 23240219
+secondHeader:
+.hex 233904
+label:
+.hex 24241418140c1815
 """
