@@ -263,6 +263,7 @@ def check_pogo(image):
     """Execute movement and the real retained-frame hook, including water."""
     cpu=MPU()
     m=cpu.memory
+    m[0xc000:0xe000]=image[16+78*8192:16+79*8192]
     banks={n:image[16+n*8192:16+(n+1)*8192] for n in (43,120)}
     cases=0
     for water,pad,terrain,phase in product((0,1),(0,4,64,68),('air','floor','roof'),range(4)):

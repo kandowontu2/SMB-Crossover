@@ -227,6 +227,8 @@ def check_jumps(image):
             m[0x13c]=frame%3
             m[0x200:0x300]=bytes([248])*256
             for n in (43,120):
+                physical=78 if n==43 else bank
+                m[0xc000:0xe000]=image[16+physical*8192:16+(physical+1)*8192]
                 m[0xa000:0xc000]=banks[n]
                 cpu.pc=0xa880
                 for _ in range(1800):

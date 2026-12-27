@@ -330,9 +330,7 @@ lda $0781
 bne @ignore
 lda $0753
 beq @ignore
-lda $5da6
-cmp #$20
-bcc @ignore
+; Roof and air are already excluded by the metatile admission above.
 lda $75
 pha
 lda $5c
@@ -349,11 +347,8 @@ lda $0717
 pha
 lda $0d
 pha
-lda $5da7
-sta $05
 lda $5dbb
-sec
-sbc $05
+and #$0f
 sta $09
 lda #$03
 sta $0a

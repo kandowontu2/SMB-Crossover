@@ -83,6 +83,8 @@ def run():
     from coop_camera import install as camera
     from coop_ice import mount as ice
     ranges.extend(ice(bytearray(base)))
+    from coop_land import mount as land
+    ranges.extend(land(bytearray(base)))
     ranges.extend(camera(bytearray(base)))
     ranges.extend(nmi_spans)
     for bank,start,size in ranges:

@@ -68,11 +68,12 @@ def check_swimming(image):
     from py65.devices.mpu6502 import MPU
     base=16+43*8192
     cases=0
-    for partner in (0,8,10,12,1,129,135,131,133,137,139,141,143,21,3,11,17,49,81,5,7,13,9,145,147,149,151,53,55,61,63,29,31,*range(209,224,2)):
+    for partner in (0,8,10,12,1,129,135,131,133,137,139,141,143,21,3,11,17,49,81,5,7,13,9,145,147,149,151,53,55,61,63,29,31,16,*range(209,224,2)):
         for form in range(3):
             for phase in range(4):
                 cpu=MPU()
                 m=cpu.memory
+                m[0xc000:0xe000]=image[16+78*8192:16+79*8192]
                 m[0xa880:0xae36]=image[base+0x880:base+0xe36]
                 m[15],m[0x768],m[0x706]=8,partner,1
                 m[0x5d9c:0x5da0]=[194,96,144,1]
@@ -100,7 +101,7 @@ def check_swimming(image):
                 cases+=1
     return cases
 
-def run(fire=False,both=False,impact=False,natural=False,guests=False,luigi=False,mega=False,camera=False,stage=False,alt=None,delay=0,shell=False,mirror=False,tour=False):
+def run(fire=False,both=False,impact=False,natural=False,guests=False,luigi=False,mega=False,camera=False,stage=False,alt=None,delay=0,shell=False,mirror=False,tour=False,physics=False):
     fire=fire or impact
     fire=fire or both
     receipt="coop-four-shots.json" if both else "coop-fire-fixture.json" if fire else "coop-private-probe.json"
@@ -167,7 +168,7 @@ def run(fire=False,both=False,impact=False,natural=False,guests=False,luigi=Fals
     if extra_stage:
         receipt=f'coop-stage-{alt or mega}.json'
     elif stage and alt:
-        assert stage is True and alt in ('toad','peach')
+        assert stage is True and alt in ('toad','peach','sunny')
         receipt=f'coop-stage-{alt}.json'
     elif stage and mega:
         assert stage is True and mega in CLASSES+MODES+TURTLES+ICE+('pit','gbpit','rygar','bass','ryu','sophia','scrooge','chip','dale','mike','jay','steve','samus','bill','lance')
@@ -226,6 +227,9 @@ bpl @fixture
             image=compose(probe(parent))
     if fire or mega=='helmet':
         image=starting_form(parent,alt,mega,both)
+    if physics:
+        import coop_land_native
+        receipt='coop-physics-walk.json' if physics=='walk' else 'coop-physics-native.json'
     original=native.Lives.controller
     def controller(*args,**kwargs):
         text=original(*args,**kwargs)
@@ -286,6 +290,9 @@ emu.addEventCallback(guarded(function()
  end
 end),emu.eventType.inputPolled)
 """
+        if not any((physics,guests,stage,camera,alt,mega,natural,shell,fire)):
+            text=text.replace('right=n>=70 and n<103','right=n>=70 and n<84').replace('left=n>=121 and n<140','left=n>=99 and n<139')
+        if physics:text=coop_land_native.route(text,args[1]['name'],physics)
         if mirror:
             a=text.index(' for cycle=1,12 do')
             b=text.index(" assert(r(0x6002)==",a)
@@ -470,8 +477,9 @@ end),emu.eventType.endFrame)
             cmd=cmd[:2]+["--nes.autoConfigureInput=false","--nes.port2.type=NesController"]+cmd[2:]
         return launch(cmd,*a,**kw)
     with patch.object(subprocess,"Popen",dual),patch.object(native.Lives,'controller',controller):
-        result=native.verify_game(image,names=guests or ('MARIO','LUIGI'),roster_source=roster_base,
+        result=native.verify_game(image,names=coop_land_native.LEADS if physics else guests or ('MARIO','LUIGI'),roster_source=roster_base,
             receipt_name=receipt)
+    if physics:return coop_land_native.check(result,receipt,physics)
     if shell:
         from coop_shell_probe import check
         check(result,receipt,shell)
@@ -546,7 +554,7 @@ end),emu.eventType.endFrame)
                 pieces,colors=q['mirror'][n]
                 assert colors[:3]!=colors[4:] and len(pieces)==4
                 assert sorted((tile&1,palette) for y,tile,palette,x in pieces)==[(0,0)]*2+[(1,1)]*2
-            early,late,before,after=(bytes.fromhex(q['dual'][n]) for n in ('60','100','120','140'))
+            early,late,before,after=(bytes.fromhex(q['dual'][n]) for n in ('60','100','120','150'))
             assert early[2]<176 and early[8]==192 and late[2]==176 and late[8]<192
             assert before[1]<before[7] and after[1]>after[7]+after[5]
         assert q['pair_selection']==dict(p1=p1,p2=p2,variant=p2//8),q['pair_selection']
@@ -567,8 +575,8 @@ end),emu.eventType.endFrame)
     assert at(130)[3:5]==bytes([1,2])
     assert at(120)[1]<at(130)[1]<at(140)[1]
     assert at(120)[7]>at(130)[7]>at(140)[7]
-    assert at(140)[1]>at(140)[7] and at(150)[8]==0xc0
-    assert at(180)[5]>0 and at(180)[5]+at(180)[7]==at(140)[7]
+    assert at(150)[1]>at(150)[7] and at(150)[8]==0xc0
+    assert at(180)[5]>0 and at(180)[5]+at(180)[7]==at(170)[5]+at(170)[7]
     for n in range(20,181,10):
         row=at(n)
         assert row[13]&0xc1==0xc1 and row[17]==row[13]+2

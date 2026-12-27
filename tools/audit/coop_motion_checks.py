@@ -51,6 +51,7 @@ def compare(candidate):
     base=16+43*8192
     for cpu,image in zip(cpus,(reference,candidate)):
         cpu.memory[0xa000:0xc000]=image[base:base+8192]
+        cpu.memory[0xc000:0xe000]=image[16+78*8192:16+79*8192]
     def tick(cpu):
         m=cpu.memory
         m[15],m[0xdd],m[0x768]=8,pad,49
@@ -85,8 +86,8 @@ def compare(candidate):
             row[0]+=1
             row[1]+=a
             row[2]+=b
-    assert all(new<old for _,old,new in stats.values())
     print(stats)
+    assert all(new<old for _,old,new in stats.values()),stats
     return stats
 
 

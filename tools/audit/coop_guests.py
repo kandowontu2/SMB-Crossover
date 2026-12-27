@@ -43,7 +43,7 @@ def route(text,row,luigi):
  qm.iceLead=r(0x5fec)
  qm.ffLead=r(0x5fef)
  qm.s2Lead=r(0x5fe3)
- local playable=raw==20 or raw==19 or raw==25 or raw==22 or raw==7 or raw==16 or raw==11 or raw==14 or (raw==12 and r(0x73df)==0) or (raw==9 and r(0x5feb)==0 and r(0x5fe5)&32==0) or (raw==10 and r(0x5fe5)&64==0)
+ local playable=raw==23 or raw==20 or raw==19 or raw==25 or raw==22 or raw==7 or raw==16 or raw==11 or raw==14 or (raw==12 and r(0x73df)==0) or (raw==9 and r(0x5feb)==0 and r(0x5fe5)&32==0) or (raw==10 and r(0x5fe5)&64==0)
  if SLOT>6 and not playable or SLOT==5 and r(0x5fe7)~=0 or SLOT==2 and r(0x5fee)~=0 then
   checkTurn('P2','LOCK')
   edge(16)

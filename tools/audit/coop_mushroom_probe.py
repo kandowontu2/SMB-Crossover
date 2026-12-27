@@ -3,6 +3,20 @@ import json
 from pathlib import Path
 
 def route(text,alt):
+    if alt=='sunny':
+        text=route(text,'toad')
+        a=text.index(' for cycle=1,12 do')
+        b=text.index(' qm.pair_selection=',a)
+        text=text[:a]+"""
+ for _,p in ipairs({4,4,1,1,1,1,1,1}) do
+  pairPad=p
+  for j=1,4 do coroutine.yield() end
+  pairPad=0
+  for j=1,15 do coroutine.yield() end
+ end
+ assert(r(0x7309)==22 and r(0x6002)==23 and r(0x766)==2,'Sunny P2')
+"""+text[b:]
+        return text.replace('if n%10==0 then\n  local s=', 'if n>=30 and n<=150 then\n  local s=').replace('select=p==32','select=p==32,right=p==1,down=p==4')
     variant={'toad':5,'peach':6}[alt]
     a=text.index('  if r(0x6002)==',text.index(' for cycle=1,12 do'))
     text=text[:a]+f"  if r(0x730a)=={variant} then break end\n end\n assert(r(0x730a)=={variant},'P2 alternate')\n"+text[text.index(' qm.pair_selection=',a):]
@@ -37,6 +51,20 @@ end),emu.callbackType.write,0x5127,0x5130)
 """
 
 def check(result,alt,receipt):
+    if alt=='sunny':
+        for name,v in result['rows'].items():
+            q=v['receipt']['qm']
+            assert q['pages']=={'724':True},q['pages']
+            poses=q['pose']
+            assert len(poses)==121 and poses['90'][3]<poses['30'][3]
+            for p in poses.values():
+                assert p[:3]==[16,8 if name=='LUIGI' else 0,int(name=='LUIGI')]
+                assert p[4:6]==[130,212] and len(p[6])==2,p
+                assert p[6][0][0] in (0,12,16,20) and p[6][1][0]==p[6][0][0]+2,p
+            assert poses['30'][6][0][0]==0 and poses['90'][6][0][0]==20
+        result['scope']='Sunny P2 opening, identity, small pose tiles, jump and physical page.'
+        Path('docs/qa',receipt).write_text(json.dumps(result,separators=(',',':'))+'\n')
+        return
     base=902 if alt=='toad' else 909
     for name,v in result['rows'].items():
         q=v['receipt']['qm']
@@ -54,7 +82,9 @@ def check(result,alt,receipt):
         print(name,alt,hover)
         assert poses['90'][3]<poses['30'][3]==hover['220'][0]
         if alt=='peach':
-            assert len({hover[str(i)][0] for i in range(120,161,10)})==1
+            levels=[hover[str(i)][0] for i in range(120,171,10)]
+            assert 1<=max(levels)-min(levels)<=2
+            assert hover['110'][1]==60 and hover['170'][1]==0
             assert hover['120'][0]<poses['30'][3]
             assert hover['100'][1]==60 and hover['120'][1]-hover['160'][1]==40
             assert hover['180'][1]==0 and hover['180'][0]>hover['160'][0]

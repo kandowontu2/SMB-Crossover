@@ -17,7 +17,7 @@ def stage_coverage(digest,partners):
             'stage-'+mode for mode in (
                 'bass bill black chip dale don fighter gbpit imajin jay lance leo lina link '
                 'mama mega mike mike_turtle nana papa peach pit popo proto raph rygar ryu '
-                's2luigi s2mario s2peach s2toad samus scrooge simon sophia steve thief toad white z2'
+                's2luigi s2mario s2peach s2toad samus scrooge simon sophia steve sunny thief toad white z2'
             ).split()]:
         data=read(route)
         assert data['passed'] and data['candidate_SHA256']==digest,route
@@ -216,7 +216,7 @@ def run():
             assert result['mega_checks_passed'] and set(result['rows'])=={'PIT','GB PIT'}
         if name=='private-probe':
             assert result['dual_checks_passed'] and result['synthetic_rejoin_checks']==768
-            assert result['synthetic_swim_checks']==492
+            assert result['synthetic_swim_checks']==504
         if name=='solo-native':
             assert len(result['rows'])==14
         if name=='alias-sound':

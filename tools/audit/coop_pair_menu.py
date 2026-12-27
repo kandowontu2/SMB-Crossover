@@ -99,6 +99,8 @@ def compose(parent):
     ice(image)
     from coop_camera import install as camera
     camera(image)
+    from coop_land import mount as land
+    land(image)
     at=16+120*8192+0xa9a
     from coop_smb2 import reader
     code=assemble(DISPATCH,0xaa9a)+reader(image)
@@ -407,6 +409,11 @@ asl a
 ora #$91
 bne @selected
 mike:
+cmp #$17
+bne @notSunny
+lda #$10
+bne @selected
+notSunny:
 cmp #$10
 bne @ordinary
 lda $730b

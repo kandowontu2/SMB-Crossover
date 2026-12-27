@@ -1,0 +1,537 @@
+"""Native SMB land movement in the retired Luigi dry movement profile."""
+from hashlib import sha256
+
+# $5da4 and $5db8 hold signed horizontal speed and its shared force.
+# $5da6/7 hold fractional vertical velocity and position on native land.
+# The row and column for a bump are retained in $5dbb.
+LAND="""
+lda $0768
+lsr a
+bcs @classicGuest
+lda $0706
+beq @native
+classicGuest:
+lda $dd
+and #$03
+beq @vertical
+lsr a
+bne @left
+sta $5da2
+lda $5d9d
+cmp #$f0
+bcs @vertical
+lda #$0d
+jsr @side
+bne @vertical
+inc $5d9d
+bne @vertical
+left:
+lda #$40
+sta $5da2
+lda $5d9d
+beq @vertical
+lda #$00
+jsr @side
+bne @vertical
+dec $5d9d
+vertical:
+clc
+rts
+native:
+inc $5da3
+lda #$00
+sta $08
+lda $5d9f
+ora $5da6
+bne @airborne
+jsr @feet
+beq @airborne
+inc $08
+airborne:
+lda $5da4
+bpl @speed
+eor #$ff
+clc
+adc #$01
+speed:
+sta $0a
+; The host computes skid friction before updating the facing direction.
+lda $5da4
+asl a
+lda #$00
+ror a
+lsr a
+eor $5da2
+sta $05
+lda $5da0
+and #$07
+cmp #$05
+bcc @indexOk
+lda #$00
+indexOk:
+sta $0b
+bit $dd
+bpl @release
+bit $5da0
+bmi @horizontal
+lda $08
+beq @horizontal
+ldx #$00
+lda $0a
+cmp #$09
+bcc @launch
+inx
+cmp #$10
+bcc @launch
+inx
+cmp #$19
+bcc @launch
+inx
+cmp #$1c
+bcc @launch
+inx
+launch:
+stx $0b
+lda @initial,x
+sta $5d9f
+lda #$00
+sta $5da6
+sta $5da7
+sta $08
+lda $0768
+cmp #$0c
+bne @horizontal
+lda #$3c
+sta $5db9
+bne @horizontal
+release:
+lda $5db9
+cmp #$3c
+beq @horizontal
+lda #$00
+sta $5db9
+horizontal:
+lda $5da0
+and #$78
+ora $0b
+sta $5da0
+lda $dd
+and #$80
+ora $5da0
+sta $5da0
+lda $5da5
+beq @timer
+dec $5da5
+timer:
+lda $dd
+and #$03
+sta $04
+lda $08
+beq @airX
+lda $04
+beq @walk
+lsr a
+lda #$00
+bcs @face
+lda #$40
+face:
+sta $5da2
+lda $5da4
+bne @moving
+lda $5db8
+bne @runInput
+; The first ground input starts with neutral moving direction. The host
+; applies doubled walking friction before B can arm its run timer.
+ldx #$18
+stx $09
+lda #$30
+sta $06
+lda #$01
+sta $07
+jmp @drive
+moving:
+lda $04
+cmp #$02
+bcs @leftInput
+bit $5da4
+bmi @reverse
+bpl @runInput
+leftInput:
+bit $5da4
+bpl @reverse
+runInput:
+bit $dd
+bvc @coast
+lda #$0a
+sta $5da5
+coast:
+lda $5da5
+bne @running
+beq @walk
+reverse:
+lda $0a
+cmp #$0b
+bcs @walk
+lda #$00
+sta $5db8
+sta $5da4
+beq @walk
+airX:
+lda $04
+bne @airDrive
+jmp @integrateX
+airDrive:
+lda $0a
+cmp #$19
+bcc @walk
+running:
+ldx #$28
+lda #$e4
+bne @traction
+walk:
+ldx #$18
+lda $0a
+cmp #$21
+lda #$98
+bcc @traction
+lda #$d0
+traction:
+stx $09
+sta $06
+lda #$00
+sta $07
+lda $05
+beq @drive
+asl $06
+rol $07
+drive:
+lda $04
+bne @direction
+lda $5da4
+beq @integrateX
+bmi @plus
+bpl @minus
+direction:
+lsr a
+bcc @minus
+plus:
+lda $5db8
+clc
+adc $06
+sta $5db8
+lda $5da4
+adc $07
+cmp $09
+bmi @set
+lda $09
+bne @set
+minus:
+lda $09
+eor #$ff
+clc
+adc #$01
+sta $09
+lda $5db8
+sec
+sbc $06
+sta $5db8
+lda $5da4
+sbc $07
+cmp $09
+bpl @set
+lda $09
+set:
+sta $5da4
+integrateX:
+; Position remainder and acceleration are separate in SMB. Bits 3..6
+; of the previous-A byte hold the horizontal sixteenths.
+lda $5da0
+and #$78
+asl a
+sta $06
+lda $5da4
+asl a
+asl a
+asl a
+asl a
+clc
+adc $06
+php
+lsr a
+sta $06
+lda $5da0
+and #$87
+ora $06
+sta $5da0
+lda $5da4
+lsr a
+lsr a
+lsr a
+lsr a
+cmp #$08
+bcc @dx
+ora #$f0
+dx:
+plp
+adc #$00
+beq @verticalStep
+sta $09
+bmi @back
+forward:
+lda $5d9d
+cmp #$f0
+bcs @halt
+lda #$0d
+jsr @side
+bne @halt
+inc $5d9d
+dec $09
+bne @forward
+beq @verticalStep
+back:
+lda $5d9d
+beq @halt
+lda #$00
+jsr @side
+bne @halt
+dec $5d9d
+inc $09
+bne @back
+beq @verticalStep
+halt:
+lda #$00
+sta $5da4
+sta $5db8
+verticalStep:
+lda $08
+beq @verticalAir
+jsr @feet
+beq @verticalAir
+jmp @land
+verticalAir:
+ldx $0b
+lda $5db9
+beq @rising
+lda $5da6
+clc
+adc #$40
+lda $5d9f
+adc #$00
+bmi @rising
+bit $dd
+bpl @fall
+dec $5db9
+lda $0e
+lsr a
+lsr a
+lsr a
+and #$03
+tax
+lda @floatInt,x
+sta $5d9f
+lda @floatFrac,x
+sta $5da6
+lda #$00
+beq @integrate
+rising:
+lda $5d9f
+bpl @fall
+bit $dd
+bpl @fall
+lda @rise,x
+bne @integrate
+fall:
+lda @down,x
+integrate:
+sta $06
+lda $5da7
+clc
+adc $5da6
+sta $5da7
+lda $5d9f
+adc #$00
+sta $09
+lda $5da6
+clc
+adc $06
+sta $5da6
+lda $5d9f
+adc #$00
+bmi @store
+cmp #$04
+bcc @store
+bit $5da6
+bpl @store
+lda #$04
+ldx #$00
+stx $5da6
+store:
+sta $5d9f
+lda $09
+beq @complete
+bmi @up
+downward:
+jsr @feet
+bne @land
+inc $5d9e
+lda $5d9e
+cmp #$e0
+bcs @land
+dec $09
+bne @downward
+jsr @feet
+beq @complete
+land:
+lda #$00
+sta $5db9
+sta $5d9f
+sta $5da6
+sta $5da7
+lda $5da0
+and #$f8
+sta $5da0
+complete:
+sec
+rts
+up:
+jsr @head
+sec
+sbc #$01
+jsr @pair
+beq @free
+sta $5dba
+stx $5dbb
+lda $05
+sta $5da5
+jmp @land
+free:
+dec $5d9e
+inc $09
+bne @up
+beq @complete
+initial:
+.hex fcfcfcfbfb
+rise:
+.hex 20201e2828
+down:
+.hex 7070609090
+floatInt:
+.hex ff000000
+floatFrac:
+.hex c0004000
+head:
+lda $5d9e
+ldy $5daa
+beq @short
+sec
+sbc #$10
+short:
+rts
+side:
+sta $05
+jsr @head
+jsr @tile2
+bne @done
+lda $5d9e
+jsr @tile2
+bne @done
+lda $5d9e
+clc
+adc #$0c
+tile2:
+clc
+adc #$02
+jmp @tile
+feet:
+lda $5d9e
+clc
+adc #$10
+pair:
+sta $06
+ldx #$02
+stx $05
+jsr @tile
+bne @done
+lda #$0b
+sta $05
+lda $06
+tile:
+cmp #$20
+bcc @roof
+cmp #$f0
+bcs @air
+and #$f0
+adc #$e0
+sta $07
+lda $5d9d
+; All four X offsets are stored one low. Row addition sets carry.
+adc $05
+adc $071f
+ldy $071d
+bcc @column
+iny
+column:
+lsr a
+lsr a
+lsr a
+lsr a
+ora $07
+tax
+tya
+lsr a
+bcc @even
+lda $03d0,x
+bcs @filter
+even:
+lda $0300,x
+filter:
+beq @done
+cmp #$c2
+beq @done
+cmp #$c3
+done:
+rts
+roof:
+lda #$01
+rts
+air:
+lda #$00
+rts
+
+
+"""
+
+def mount(image):
+    from coop_mario_kernel import assemble
+    spans=[]
+    def patch(off,original,source):
+        p=16+8192+off
+        old=bytes.fromhex(original)
+        assert image[p:p+len(old)]==old,hex(off)
+        data=assemble(source,0xa000+off)
+        assert len(data)<=len(old)
+        image[p:p+len(old)]=data.ljust(len(old),b'\xea')
+        spans.append((1,off,len(old)))
+    # Preserve variant routing, including the conditional tank mount.
+    patch(0x5d7,'ad0260','jmp $b957')
+    patch(0x1957,'8d6a01a96e8d6c01a9a48d6d01a9ce4c5a01',"""
+lda $6002
+bne @old
+lda $730a
+beq @native
+lda #$00
+old:
+jmp $a5da
+native:
+jmp $a6c1
+""")
+    patch(0x5f2,'4c57b9eaeaea','jsr $edf9\njmp $a6c1')
+    patch(0x1923,'ad0607','rts')
+    patch(0x193e,'ad0260','rts')
+    start=16+78*8192+0x4b9
+    old=image[start:start+0x652]
+    assert sha256(old).hexdigest()=='fc7d4e44993bc4ba50d26d9165bce7c31c8394bcf4f4c51084bf59321e725481'
+    data=assemble(LAND,0xc4b9)
+    assert len(data)<=len(old)
+    image[start:start+len(data)]=data
+    return spans+[(78,0x4b9,len(data))]

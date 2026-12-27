@@ -230,29 +230,22 @@ keep:
 sta $5d9d
 lda $071f
 sta $5da1
-lda $dd
-and #$03
-beq @vertical
-lsr a
-bne @left
-sta $5da2
-lda $5d9d
-cmp #$f0
-bcs @vertical
-lda #$0d
-jsr @side
-bne @vertical
-inc $5d9d
-bne @vertical
-left:
-lda #$40
-sta $5da2
-lda $5d9d
-beq @vertical
-lda #$00
-jsr @side
-bne @vertical
-dec $5d9d
+lda $7da1
+pha
+lda #$ce
+sta $7da1
+sta $5116
+jsr $c4b9
+pla
+sta $7da1
+sta $5116
+bcc @vertical
+lda $5d9e
+cmp #$e0
+bcc @nativeDone
+jsr @respawn
+nativeDone:
+jmp @draw
 vertical:
 bit $dd
 bpl @edge
@@ -269,17 +262,8 @@ bne @edge
 jsr @feet
 beq @edge
 lda #$f9
-ldx $0768
-cpx #$08
-bne @launch
-; Slightly higher takeoff for Luigi, same shared gravity.
-lda #$f8
 launch:
 sta $5d9f
-cpx #$0c
-bne @edge
-lda #$3c
-sta $5db9
 edge:
 inc $5da3
 lda $dd
@@ -461,6 +445,15 @@ beq @check
 dec $5da8
 rts
 check:
+lda $10
+ora $11
+ora $12
+ora $13
+ora $14
+ora $15
+bne @actors
+rts
+actors:
 ldx #$05
 enemy:
 lda $10,x
@@ -834,15 +827,21 @@ index:
 ldy $0768
 cpy #$0a
 bcc @stock
-adc #$13
 tax
-lda #$83
-sta $73e7
-lda #$01
-sta $73ee
 tya
 and #$04
 sta $5dbc
+lda #$01
+sta $73ee
+cpy #$10
+bne @mushroom
+ldy #$82
+lda #$d4
+bne @direct
+mushroom:
+txa
+adc #$14
+tax
 lda #$86
 cpy #$0c
 bcc @first
@@ -850,20 +849,25 @@ lda #$8d
 first:
 cpx #$18
 adc #$00
+ldy #$83
+direct:
+sty $73e7
 sta $014e
 inc $0146
-jmp @offset
+; CPY left carry set for Sunny. Mushroom page ADC always clears it.
+txa
+rol a
+asl a
+jmp @cursor
 stock:
+cpy #$08
+bcc @firstPlayer
+adc #$09
+firstPlayer:
 ldy $5daa
 sty $5dbc
-beq @small
-clc
-adc #$05
-small:
-ldy $0768
 beq @mario
-clc
-adc #$0a
+adc #$05
 mario:
 tax
 lda @banks,x
@@ -881,14 +885,13 @@ offset:
 txa
 asl a
 asl a
+cursor:
 tay
 ready:
 ldx #$10
 scan:
 lda $0200,x
-cmp #$f0
-bcc @next
-lda $0204,x
+and $0204,x
 cmp #$f0
 bcc @next
 lda $5dbc
@@ -896,17 +899,15 @@ beq @found
 cpx #$f4
 bcs @next
 lda $0208,x
-cmp #$f0
-bcc @next
-lda $020c,x
+and $020c,x
 cmp #$f0
 bcs @found
 next:
-txa
-clc
-adc #$04
-tax
-cmp #$fc
+inx
+inx
+inx
+inx
+cpx #$fc
 bcc @scan
 rts
 found:
@@ -939,18 +940,19 @@ pieces:
 jsr @piece
 piece:
 lda @poses,y
+pha
 ora #$c1
 sta $0201,x
-lda @poses,y
+pla
 and #$c0
 ora #$01
 eor $5da2
 sta $0202,x
 iny
-txa
-clc
-adc #$04
-tax
+inx
+inx
+inx
+inx
 finish:
 rts
 collect:
@@ -1001,6 +1003,13 @@ def pair_tables():
                     assert tile<64 and tile%2==0 and flags&3==0
                     poses.append(tile|flags)
                 if not large:poses.extend(bytes(2))
+    # Sunny's five small poses occupy the unused upper cells of small Mario.
+    sunny=Path('src/sunny_art.inc').read_text()
+    for i,frame in enumerate((0,3,4,3,5)):
+        body=sunny.split(f'SunnyFrame{frame}R:',1)[1].split('SunnyFrame',1)[0]
+        tiles=bytes(int(t,16) for t in re.findall(r'MetaspriteVramOffset\{\$(..)\}',body))
+        assert len(tiles)==2 and tiles[1]==tiles[0]+2
+        poses[4*i+2:4*i+4]=tiles
     for t in (36,44,52,60,4):
         poses.extend((t,t+2,t-4,t-2))
     return '\nbanks:\n.hex '+banks.hex()+'\nposes:\n.hex '+poses.hex()
