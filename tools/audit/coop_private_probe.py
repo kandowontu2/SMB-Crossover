@@ -9,13 +9,13 @@ def check_transitions(image):
     """Stop just before P2 physics or at the return to the native renderer."""
     from py65.devices.mpu6502 import MPU
     base=16+43*8192
-    code=image[base+0x880:base+0xc20]
+    code=image[base+0x880:base+0xcf0]
     step=0xa880+code.index(bytes.fromhex('ad 9d 5d 18 6d a1 5d'))
     for state in range(13):
         for form in range(3):
             cpu=MPU()
             m=cpu.memory
-            m[0xa880:0xac20]=code
+            m[0xa880:0xacf0]=code
             m[0x15a]=0x60
             m[0x767]=m[0x5d9c]=0xc2
             m[15],m[0x5d9d],m[0x5d9e],m[0x5daa]=state,96,112,form
@@ -47,6 +47,7 @@ def run(fire=False,both=False,impact=False,natural=False,guests=False,luigi=Fals
     if impact:receipt="coop-shot-impact.json"
     if natural:receipt="coop-natural.json"
     if shell:receipt="coop-shell-native.json"
+    if shell=='spiny':receipt="coop-spiny-native.json"
     if guests:receipt="coop-guests-luigi.json" if luigi else "coop-guests.json"
     if guests and guests[0]!='MEGA MAN':receipt='coop-expanded-luigi.json' if luigi else 'coop-expanded.json'
     if guests:
@@ -103,6 +104,8 @@ advance:
 dex
 bpl @fixture
 """
+        if shell=='spiny':
+            seed=seed.replace('lda #$00','lda #$12')
         with patch.object(kernel,'SOURCE',kernel.SOURCE.replace('jsr @contact',seed+'jsr @contact')):
             image=compose(probe(parent))
     if stage=='powered':
@@ -270,7 +273,7 @@ end),emu.eventType.endFrame)
             text=route(text)
         if shell:
             from coop_shell_probe import route
-            text=route(text)
+            text=route(text,shell)
         text=text.replace(' pairPad=16\n press(16)',""" qm.turns={}
  local function checkTurn(owner,label)
   local s=''
@@ -305,7 +308,7 @@ end),emu.eventType.endFrame)
             receipt_name=receipt)
     if shell:
         from coop_shell_probe import check
-        check(result,receipt)
+        check(result,receipt,shell)
         return
     if stage:
         from coop_stage import check
@@ -364,6 +367,8 @@ end),emu.eventType.endFrame)
     result['sample_format']='hex engine p1x p1y pad1 pad2 scroll join p2screenX p2top p2vy p2previous lastScroll OAM16..23'
     result['synthetic_goomba_checks']=check_contacts()
     result['synthetic_shell_checks']=check_shells(image)
+    from coop_contact_checks import check as check_hazards
+    result['synthetic_hazards']=check_hazards(image)
     result['form_checks']=check_forms(image)
     result['dual_checks_passed']=True
     Path('docs/qa/coop-private-probe.json').write_text(json.dumps(result,separators=(',',':'))+'\n')
@@ -443,7 +448,7 @@ def check_contacts():
             m[0x0571],m[0xbd]=24,176
             m[0x071f]=224
             m[0x10+slot]=1
-            m[0x17+slot]=5 if mode=='foreign' else 6
+            m[0x17+slot]=9 if mode=='foreign' else 6
             m[0x1f+slot]=4 if mode=='old' else 0
             m[0x5d+slot]=2 if mode=='next_page' else 1
             m[0x76+slot]=32

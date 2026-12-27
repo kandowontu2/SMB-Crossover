@@ -86,7 +86,7 @@ local function guardContra(a)
  local p=emu.convertAddress(a)
  if p and p.memType==emu.memType.nesPrgRom then
   local bank=p.address//8192
-  assert(bank~=120 and (bank~=109 or a>=0xeb92) and (bank~=43 or a>=0xec20),'Audio entered co-op extension '..a)
+  assert(bank~=120 and (bank~=109 or a>=0xeb92) and (bank~=43 or a>=0xecf0) and (bank~=110 or a>=0xeb70),'Audio entered co-op extension '..a)
  end
 end
 emu.addMemoryCallback(guarded(guardContra),emu.callbackType.exec,0xeb42,0xed29)

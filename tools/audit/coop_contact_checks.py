@@ -1,0 +1,76 @@
+"""Exercise assembled P2 contacts and the handoff to the native shot handler."""
+from py65.devices.mpu6502 import MPU
+
+
+def check(image):
+    cpu=MPU()
+    m=cpu.memory
+    def load(bank,signature):
+        base=16+8192*bank
+        page=image[base:base+8192]
+        m[0xa000:0xc000]=page
+        return 0xa000+page.index(bytes.fromhex(signature))
+    def run(entry):
+        cpu.pc=entry
+        cpu.stPushWord(0x7fff)
+        for _ in range(512):
+            if cpu.pc==0x8000:
+                assert cpu.sp==255
+                return
+            cpu.step()
+        raise AssertionError(hex(cpu.pc))
+    entry=load(43,'ad a8 5d f0 04 ce a8 5d 60')
+    points={5:6,7:6,8:2,17:5,20:2,51:2}
+    hazards=(10,11,12,13,18,21)
+    contacts=0
+    for slot in range(6):
+        for actor in (*points,*hazards,4,9,19,36):
+            for mode in ('above','side','defeated','below','wrap','far'):
+                m[0x10:0x16]=[0]*6
+                m[0x10+slot],m[0x17+slot]=1,actor
+                m[0x1f+slot]=32 if mode=='defeated' else 0
+                m[0xa5+slot],m[0x76+slot]=1,64
+                m[0xbe+slot]=255 if mode=='wrap' else 168
+                m[0x5da8],m[0x5daa]=0,2
+                m[0x5d9d]=235 if mode=='far' else 64
+                m[0x5d9e]={'wrap':1,'side':168,'below':201}.get(mode,157)
+                m[0x5d9f]=4
+                m[0x105]=m[0x10d+slot]=0
+                m[0x47+slot],m[0x8f+slot],m[0x603+slot]=8,3,128
+                m[0x53f+slot]=2
+                m[0x75b],m[0x8e],m[0x753]=1,249,1
+                run(entry)
+                assert (m[0x75b],m[0x8e],m[0x53f+slot])==(1,249,2)
+                if actor in points and mode=='above':
+                    assert m[0x1f+slot]==32 and m[0x5d9f]==253
+                    assert m[0x47+slot]==m[0x8f+slot]==m[0x603+slot]==0
+                    assert m[0x10d+slot]==points[actor] and m[0x105]==4
+                    assert (m[0x114+slot],m[0x11b+slot])==(64,166)
+                elif mode in ('above','side') and (actor in points or actor in hazards):
+                    assert m[0x5daa]==1 and m[0x5da8]==64 and not m[0x105],(actor,mode)
+                else:
+                    assert m[0x5daa]==2 and not m[0x5da8] and not m[0x105],(actor,mode)
+                contacts+=1
+    entry=load(110,'a0 05 b9 10 00')
+    # Count the native collision ingress, without invoking its unrelated
+    # reward code. Mesen's impact route exercises that continuation.
+    m[0x9a8f:0x9a92]=[0xe6,0x02,0x60]
+    shots=0
+    for slot in range(6):
+        m[0x10:0x16]=[0]*6
+        m[0x10+slot],m[0x17+slot],m[0x1f+slot]=1,6,0
+        for lane in range(2):
+            for horizontal in (True,False):
+                for target in (0,5,127,249,255):
+                    for pos in (0,1,5,13,244,247,254,255,target-12,target-11,target-7,
+                                target-6,target,target+8,target+9,target+13,target+14):
+                        if not 0<=pos<=255:continue
+                        cpu.x=lane
+                        m[2]=0
+                        m[0x76+slot],m[0xbe+slot]=(target,120) if horizontal else (120,target)
+                        m[0x5dae+lane],m[0x5db0+lane]=(pos,120) if horizontal else (120,pos)
+                        run(entry)
+                        expected=(-6<=pos-target<14) if horizontal else (-11<=pos-target<9)
+                        assert m[2]==(cpu.p&1)==expected and cpu.x==lane,(slot,lane,horizontal,target,pos)
+                        shots+=1
+    return dict(contacts=contacts,shot_bounds=shots)

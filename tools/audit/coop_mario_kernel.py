@@ -75,7 +75,7 @@ def mount(image,bank,source):
         at,ref=start+0x2d0,reference+0x2d0
         assert image[at:at+len(extra)]==image[ref:ref+len(extra)]
         image[at:at+len(extra)]=extra
-    limit=0xc20 if bank==43 else 0xb42
+    limit={43:0xcf0,110:0xb70}.get(bank,0xb42)
     assert len(code)<=limit-0x880,len(code)
     assert image[start:start+len(code)]==image[reference:reference+len(code)]
     image[start:start+len(code)]=code
@@ -417,20 +417,21 @@ bne @skip
 lda $17,x
 cmp #$2e
 beq @item
-cmp #$04
-bcc @shell
-cmp #$0e
-bcc @walker
-cmp #$11
+cmp #$33
+beq @shell
+cmp #$16
 bcs @skip
+cmp #$06
+beq @walker
+tay
+lda @policy,y
+beq @skip
 shell:
 lda $1f,x
 and #$20
 bne @skip
 beq @common
 walker:
-cmp #$06
-bne @skip
 lda $1f,x
 cmp #$02
 bcs @skip
@@ -464,6 +465,14 @@ bcs @skip
 lda $5d9e
 sec
 sbc $be,x
+bcs @below
+cmp #$f1
+bcc @skip
+bcs @height
+below:
+cmp #$1f
+bcs @skip
+height:
 clc
 adc #$0f
 cmp #$1e
@@ -474,7 +483,9 @@ cmp #$2e
 bcc @overlap
 skip:
 dex
-bpl @enemy
+bmi @finished
+jmp @enemy
+finished:
 rts
 overlap:
 ldy $17,x
@@ -484,6 +495,19 @@ inx
 stx $5dab
 rts
 actor:
+; Y becomes a contact category. Cannon and frenzy Bills share a rule.
+pha
+cpy #$33
+bne @class
+ldy #$08
+class:
+lda @policy,y
+tay
+pla
+cpy #$03
+bne @stompable
+jmp @hurt
+stompable:
 ; A stomp can leave the feet inside the top pixels for another update.
 ; Let the upward bounce separate before testing the shell or demoted walker.
 cmp #$08
@@ -491,8 +515,8 @@ bcs @bodyHit
 bit $5d9f
 bmi @skip
 bodyHit:
-cpy #$04
-bcs @testStomp
+cpy #$01
+bne @testStomp
 ldy $1f,x
 bmi @movingShell
 cpy #$02
@@ -519,8 +543,18 @@ cmp #$08
 bcs @sideHit
 lda $5d9f
 beq @sideHit
-bmi @sideHit
+bpl @eligible
+sideHit:
+jmp @hurt
+eligible:
 lda $17,x
+cmp #$33
+beq @defeat
+tay
+lda @policy,y
+cmp #$04
+bcs @defeat
+tya
 cmp #$0e
 bcs @demote
 lda #$04
@@ -571,7 +605,28 @@ sta $011b,x
 lda #$30
 sta $0129,x
 rts
-sideHit:
+defeat:
+lda #$20
+sta $1f,x
+dec $be,x
+dec $be,x
+lda #$00
+sta $8f,x
+sta $0603,x
+sta $47,x
+lda #$fd
+sta $5d9f
+lda $17,x
+cmp #$33
+bne @points
+lda #$08
+points:
+tay
+lda @policy,y
+sec
+sbc #$04
+ldy #$04
+jmp @score
 hurt:
 lda #$40
 sta $5da8
@@ -605,6 +660,10 @@ sta $47,x
 tya
 sta $053f,x
 rts
+; $00 ignores non-actors, 1 shell, 2 walker/wing, 3 contact damage,
+; 4 + native popup index for airborne foes defeated by a stomp.
+policy:
+.hex 01010101000a020a0600030303030202020903000603
 
 """
 

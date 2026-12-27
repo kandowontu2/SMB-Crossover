@@ -251,17 +251,23 @@ bne @skip
 lda $5dae,x
 sec
 sbc $5db8
-clc
-adc #$06
-cmp #$14
+bcs @rightOf
+cmp #$fa
+bcc @skip
+bcs @height
+rightOf:
+cmp #$0e
 bcs @skip
 height:
 lda $5db0,x
 sec
 sbc $00be,y
-clc
-adc #$0b
-cmp #$14
+bcs @below
+cmp #$f5
+bcs @impact
+bcc @skip
+below:
+cmp #$09
 bcc @impact
 skip:
 dey

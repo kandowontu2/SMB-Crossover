@@ -13,6 +13,18 @@ def route(text,powered):
  local y=r(0xbd)
  local u=cam+r(0x5d9d)
  local v=r(0x5d9e)
+ if qm.lastLives~=r(0x75f) then
+  qm.lifeChanges=qm.lifeChanges or {}
+  table.insert(qm.lifeChanges,{n,x,r(0x75f)})
+  qm.lastLives=r(0x75f)
+ end
+ if r(15)==8 and r(0x761)==0 then
+  if qm.lastX and x+512<qm.lastX then
+   qm.restarts=qm.restarts or {}
+   table.insert(qm.restarts,{n,qm.lastX,x,r(0x75f)})
+  end
+  qm.lastX=x
+ end
  local function solid(x,y)
   if y<32 or y>=240 then return false end
   local t=r(0x300+((x>>8)&1)*208+((y-32)//16)*16+((x>>4)&15))
@@ -49,6 +61,7 @@ def check(result,powered,receipt):
     for name,v in result['rows'].items():
         q=v['receipt']['qm']
         print(name,q.get('pole'),q['route'][-4:])
+        print('Lives',q['lifeChanges'],'restarts',q.get('restarts',[]))
         assert q.get('pole') and q.get('finished') and q['route'][-1][5:8]==[8,1,194]
         assert q['route'][-1][8:10]==[8 if name=='MARIO' else 0,194]
         if powered:assert q['route'][-1][-1]==2
