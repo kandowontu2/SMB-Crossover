@@ -52,7 +52,8 @@ def mount(image,bank,source):
         assert len(code)<=256
         code=code.ljust(256,b"\xea")+records()
     if bank==120:
-        assert len(code)<=320
+        assert len(code)<=256
+        code=code.ljust(256,b"\xea")+bytes.fromhex('24241418140c1815 23240219 233904')
         poses=proto_records()
         assert len(poses)==220  # Status worker starts immediately after these records.
         code=code.ljust(320,b"\xea")+poses
@@ -463,7 +464,31 @@ and #$03
 bne @index
 lda #$02
 index:
+ldy $0768
+cpy #$0a
+bcc @stock
+adc #$13
+tax
+lda #$83
+sta $73e7
+lda #$01
+sta $73ee
+tya
+and #$04
+sta $5dbc
+lda #$86
+cpy #$0c
+bcc @first
+lda #$8d
+first:
+cpx #$18
+adc #$00
+sta $014e
+inc $0146
+jmp @offset
+stock:
 ldy $5daa
+sty $5dbc
 beq @small
 clc
 adc #$05
@@ -474,21 +499,22 @@ clc
 adc #$0a
 mario:
 tax
-asl a
-asl a
-asl a
-tay
 lda @banks,x
 bank:
 cmp $014e
 bne @publish
 bit $73e7
-bpl @ready
+bpl @offset
 publish:
 sta $014e
 lda #$00
 sta $73e7
 inc $0146
+offset:
+txa
+asl a
+asl a
+tay
 ready:
 ldx #$10
 scan:
@@ -498,7 +524,7 @@ bcc @next
 lda $0204,x
 cmp #$f0
 bcc @next
-lda $5daa
+lda $5dbc
 beq @found
 cpx #$f4
 bcs @next
@@ -521,32 +547,14 @@ lda $5d9e
 sta $0200,x
 sta $0204,x
 jsr @row
-lda $5daa
+lda $5dbc
 beq @finish
-txa
-clc
-adc #$08
-tax
 lda $5d9e
 sec
 sbc #$10
 sta $0200,x
 sta $0204,x
 row:
-lda @poses,y
-sta $0201,x
-iny
-lda @poses,y
-eor $5da2
-sta $0202,x
-iny
-lda @poses,y
-sta $0205,x
-iny
-lda @poses,y
-eor $5da2
-sta $0206,x
-iny
 lda $5d9d
 bit $5da2
 bvs @flip
@@ -554,12 +562,28 @@ sta $0203,x
 clc
 adc #$08
 sta $0207,x
-rts
+bne @pieces
 flip:
 sta $0207,x
 clc
 adc #$08
 sta $0203,x
+pieces:
+jsr @piece
+piece:
+lda @poses,y
+ora #$c1
+sta $0201,x
+lda @poses,y
+and #$c0
+ora #$01
+eor $5da2
+sta $0202,x
+iny
+txa
+clc
+adc #$04
+tax
 finish:
 rts
 collect:
@@ -586,7 +610,7 @@ rts
 """
 
 def pair_tables():
-    """Translate existing right-facing descriptors to slot 5, lower row first."""
+    """Pack flip bits above the six-bit tile offset. Slot 7, feet first."""
     from pathlib import Path
     import re
     luigi=Path('src/luigi_metasprites.inc').read_text()
@@ -608,8 +632,10 @@ def pair_tables():
                 assert len(parts)==2+2*large
                 for tile,flags in parts[2:]+parts[:2]:
                     assert tile<64 and tile%2==0 and flags&3==0
-                    poses.extend([tile|0xc1,flags|1])
-                if not large:poses.extend(bytes(4))
+                    poses.append(tile|flags)
+                if not large:poses.extend(bytes(2))
+    for t in (36,44,52,60,4):
+        poses.extend((t,t+2,t-4,t-2))
     return '\nbanks:\n.hex '+banks.hex()+'\nposes:\n.hex '+poses.hex()
 
 DRAW+=pair_tables()

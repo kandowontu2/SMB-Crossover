@@ -27,7 +27,7 @@ bne @next
 jsr @mega
 next:
 sta $016a
-lda #$60
+lda #$70
 sta $016c
 lda #$a9
 sta $016d

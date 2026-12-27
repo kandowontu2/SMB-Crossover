@@ -51,11 +51,11 @@ def compose(parent):
     assert image[at:at+len(code)]==image[ref:ref+len(code)]
     image[at:at+len(code)]=code
     mount(image,109,MENU)
-    assert len(assemble(MENU,0xa880))<=0xe0
-    at=16+109*8192+0x960
-    ref=16+127*8192+0x960
-    code=assemble(DRAW,0xa960)
-    assert len(code)<=0xb42-0x960
+    assert len(assemble(MENU,0xa880))<=0xf0
+    at=16+109*8192+0x970
+    ref=16+127*8192+0x970
+    code=assemble(DRAW,0xa970)
+    assert len(code)<=0xb42-0x970
     assert image[at:at+len(code)]==image[ref:ref+len(code)]
     image[at:at+len(code)]=code
     return bytes(image)
@@ -84,7 +84,7 @@ bcs @normal
 pad:
 lda $dc,x
 ; P2 may only cycle variants whose P1 state we snapshot.
-cpx #$01
+dex
 bne @edges
 ldx $7309
 cpx #$02
@@ -115,12 +115,18 @@ save:
 ldx $7309
 beq @brothers
 cpx #$10
-bcs @reject
 bcc @store
+reject:
+lda #$02
+sta $0105
+bne @consume
 brothers:
 lda $730a
-lsr a
-bne @reject
+cmp #$02
+bcc @store
+sbc #$05
+cmp #$02
+bcs @reject
 store:
 lda $6002
 sta $0767
@@ -132,7 +138,10 @@ stx $076c
 inc $076a
 lda $dd
 sta $6003
-jmp @consume
+consume:
+lda #$00
+sta $7308
+rts
 second:
 ldx $7309
 beq @plain
@@ -146,8 +155,18 @@ lda #$00
 beq @chosen
 plain:
 lda $730a
+cmp #$02
+bcc @normalAlt
+sbc #$05
+cmp #$02
+bcs @reject
+asl a
+adc #$0a
+tax
+lda #$00
+beq @chosen
+normalAlt:
 lsr a
-bne @reject
 accept:
 ldx $6002
 chosen:
@@ -166,13 +185,6 @@ sta $0767
 ; A deferred music start may return to the selector before launch.
 ; The committed pair must not be interpreted as a fresh P2 choice.
 inc $076a
-rts
-reject:
-lda #$02
-sta $0105
-consume:
-lda #$00
-sta $7308
 rts
 """
 
@@ -215,6 +227,9 @@ brother:
 lda $730a
 cmp #$02
 bcc @available
+sbc #$05
+cmp #$02
+bcc @available
 locked:
 txa
 ora #$80
@@ -230,20 +245,20 @@ sta $0766
 stx $04b3
 ldx #$03
 copy:
-lda @label,y
+lda $a980,y
 sta $04b7,x
 iny
 dex
 bpl @copy
 ldx #$03
 header:
-lda @first,x
+lda $a988,x
 sta $04af,x
 dex
 bpl @header
 ldx #$02
 other:
-lda @secondHeader,x
+lda $a98c,x
 sta $04b4,x
 dex
 bpl @other
@@ -253,10 +268,4 @@ lda #$0c
 sta $04ae
 done:
 rts
-first:
-.hex 23240219
-secondHeader:
-.hex 233904
-label:
-.hex 24241418140c1815
 """

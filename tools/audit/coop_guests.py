@@ -31,6 +31,12 @@ def route(text,row,luigi):
  edge(32)
  if SLOT>=2 then assert(r(0x6002)==qm.expectedP1[1] and r(0x5fee)==qm.expectedP1[3] and r(0x6c05)==qm.expectedP1[4],'P2 changed P1 alternate') end
  qm.browse={r(0x73dd),r(0x5fee),r(0x6c05)}
+ if SLOT==0 then
+  for n=1,12 do
+   if r(0x730a)==0 then break end
+   edge(32)
+  end
+ end
  if SLOT>=8 then
   local reverse={[1]=2,[2]=1,[4]=8,[8]=4}
   for n=#C.directions,1,-1 do edge(reverse[C.directions[n]]) end
@@ -82,6 +88,19 @@ def route(text,row,luigi):
         # Menu alias 5/4 is converted into independent gameplay identity 42.
         checks=["assert(r(0x6002)==42,'Getsu gameplay identity')"]
     text=text.replace('CHECK_VARIANTS','\n  '.join(checks))
+    if row['slot']==0:
+        text=text.replace('local owner=qm.expectedP1[1]','local owner=255')
+        text=text.replace('qm.present=(qm.present or 0)+1',"""qm.present=(qm.present or 0)+1
+  local pieces={}
+  for i=0x200,0x2fc,4 do
+   if r(i)<240 and math.abs(r(i+3)-r(0x571))<18 then
+    table.insert(pieces,table.concat({r(i+1),r(i+2),r(i+3)-r(0x571),r(i)-r(0xbd)},'/'))
+   end
+  end
+  qm.art=qm.art or {}
+  local key=table.concat({r(0x730a),r(0x147),r(0x73e0),r(0x1e),table.concat(pieces,',')},':')
+  qm.art[key]=(qm.art[key] or 0)+1
+  """)
     if row['name']=='GETSU FUMA':
         text=text.replace('local owner=qm.expectedP1[1]','local owner=42')
     if row['name']=='ROLL':
@@ -133,7 +152,7 @@ def check(result,luigi,receipt):
         if name=='GETSU FUMA':
             assert raw==5 and slot==5
             raw=42
-        owner=0x82 if name=='ROGUE DAWN' else raw
+        owner=255 if slot==0 else 0x82 if name=='ROGUE DAWN' else raw
         assert q['guest']==[raw,proto,rogue,lance,owner,8 if luigi else 0,194]
         assert q["present"]>=150
         if slot==1:assert q['browse'][0]!=proto

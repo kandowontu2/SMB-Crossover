@@ -40,7 +40,7 @@ def check_transitions(image):
                 assert m[0x5daa]==form and m[0x5dac]==0
     return 39
 
-def run(fire=False,both=False,impact=False,natural=False,guests=False,luigi=False,mega=False,camera=False,stage=False):
+def run(fire=False,both=False,impact=False,natural=False,guests=False,luigi=False,mega=False,camera=False,stage=False,alt=None):
     fire=fire or impact
     fire=fire or both
     receipt="coop-four-shots.json" if both else "coop-fire-fixture.json" if fire else "coop-private-probe.json"
@@ -52,10 +52,12 @@ def run(fire=False,both=False,impact=False,natural=False,guests=False,luigi=Fals
         from coop_guests import ROW2
         if guests[0] in ROW2:receipt='coop-row2-luigi.json' if luigi else 'coop-row2.json'
         if guests[0]=='ROLL':receipt='coop-roll-luigi.json' if luigi else 'coop-roll.json'
+        if guests[0] in ('TOAD','PEACH'):receipt='coop-mushroom-luigi.json' if luigi else 'coop-mushroom.json'
     if mega:receipt="coop-p2-mega.json"
     if mega=='proto':receipt="coop-p2-proto.json"
     if mega=='helmet':receipt="coop-p2-helmet.json"
     if camera:receipt="coop-camera.json"
+    if alt:receipt=f"coop-p2-{alt}.json"
     if stage:receipt="coop-stage-powered.json" if stage=='powered' else "coop-stage.json"
     parent=native.Lives.T.B.ROM.read_bytes()
     assert sha256(parent).hexdigest()=='0293b56c55700e0ae3627921847c9475acbc3deae64cdbdc04ea0e28336dbb39'
@@ -182,6 +184,9 @@ end),emu.eventType.endFrame)
         if mega:
             from coop_mega_probe import route
             text=route(text,args[1],mega)
+        if alt:
+            from coop_mushroom_probe import route
+            text=route(text,alt)
         if guests:
             from coop_guests import route
             text=route(text,args[1],luigi)
@@ -202,7 +207,7 @@ end),emu.eventType.endFrame)
    s=s..(v==36 and ' ' or v<10 and tostring(v) or v<36 and string.char(55+v) or '*')
   end
   table.insert(qm.turns,s)
-  assert(s:sub(5,6)==owner and s:sub(26,29)==label,'Turn prompt '..s)
+  assert(s:sub(5,6)==owner and s:sub(26,29)==label,'Turn prompt '..s..' variant '..r(0x730a)..' cache '..r(0x766))
  end
  checkTurn('P1','OK  ')
  pairPad=16
@@ -229,6 +234,10 @@ end),emu.eventType.endFrame)
     if stage:
         from coop_stage import check
         check(result,stage=='powered',receipt)
+        return
+    if alt:
+        from coop_mushroom_probe import check
+        check(result,alt,receipt)
         return
     if camera:
         from coop_camera import check
@@ -353,7 +362,7 @@ def check_forms(image):
                             raise AssertionError(hex(cpu.pc))
                         invoke(0xb800)
                         assert m[0x5dab]==slot+1
-                        invoke(0xa960+21)
+                        invoke(0xa970+21)
                         assert m[0x5daa]==item+1 and m[0x75b]==p1 and m[0x147]==17+p1
                         assert m[0x14e]==(221 if guest else 16)
                         assert m[0x210:0x220:4]==[192,192,176,176]
