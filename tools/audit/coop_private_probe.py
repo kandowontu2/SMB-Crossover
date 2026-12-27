@@ -66,6 +66,10 @@ def run(fire=False,both=False,impact=False,natural=False,guests=False,luigi=Fals
     if fire and guests:receipt='coop-vehicles-fire.json' if guests==VEHICLES else 'coop-dkjr-fire.json'
     if mega=='proto':receipt="coop-p2-proto.json"
     if mega=='samus':receipt="coop-p2-samus.json"
+    if mega in ('bill','lance'):receipt=f"coop-p2-{mega}.json"
+    if mega=='contra':
+        guests=('BILL RIZER','LANCE BEAN')
+        receipt="coop-contra-pair.json"
     if mega=='helmet':receipt="coop-p2-helmet.json"
     if camera:receipt="coop-camera.json"
     if alt:receipt=f"coop-p2-{alt}.json"
@@ -204,7 +208,7 @@ end),emu.eventType.endFrame)
         if alt:
             from coop_mushroom_probe import route
             text=route(text,alt)
-        if guests:
+        if guests and mega!='contra':
             from coop_guests import route
             text=route(text,args[1],luigi)
             if fire and guests!=VEHICLES:

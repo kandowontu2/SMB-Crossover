@@ -205,13 +205,44 @@ def proto_records():
         for t,a,y,x in parts:
             tile,attr=int(t,16),int(a,16)
             assert tile<64 and attr&60==0 and 0<=int(y)<64
-            assert int(y)+8<64
-            out.extend([tile|(attr&192),(int(y)+8)|((attr&3)<<6),int(x)&255])
+            assert int(y)+16<64
+            out.extend([tile|(attr&192),(int(y)+16)|((attr&3)<<6),int(x)&255])
     return out
 
 # The high bit dispatch in the shared movement bank selects this renderer.
 PROTO='lda $013c\nbne @next\njsr @mega\nnext:'+GUEST.split('next:',1)[1].split('form:',1)[0]+"""
 form:
+jsr $ab50
+start:
+"""+GUEST.split('start:',1)[1].replace('sbc #$20','sbc #$28',1)
+
+UPPER_POINTER="""
+lda $0768
+cmp #$81
+beq @proto
+cmp #$85
+bne @bill
+txa
+adc #$06
+tax
+bill:
+lda $aba0,x
+sta $09
+lda $abae,x
+sta $0a
+ldy #$00
+lda ($09),y
+cmp $014e
+bne @publish
+bit $73e7
+bpl @ready
+publish:
+sta $014e
+sty $73e7
+inc $0146
+ready:
+rts
+proto:
 lda $a9c0,x
 sta $09
 lda $a9c7,x
@@ -224,8 +255,33 @@ sta $73e7
 lda #$01
 sta $73ee
 sta $0146
-start:
-"""+GUEST.split('start:',1)[1]
+rts
+"""
+
+def contra_records():
+    """Shared air and air-fire pose, distinct standing fire and walk cycles."""
+    out=bytearray(28)
+    for base,hero,prefix in ((0,'BILL','RgBILL0'),(7,'LANCE','RgLANCE')):
+        source=Path(f'src/{hero.lower()}_metasprites.inc').read_text()
+        banks=source.split(f'Rg{hero}Banks:')[1].splitlines()[1].split('.byte')[1]
+        pages=[int(v.strip().replace('$','0x'),0) for v in banks.split(',')]
+        labels=re.findall(r'<(\w+)Right',source.split(f'Rg{hero}RightLo:')[1].splitlines()[1])
+        seen={}
+        for i,index in enumerate((0,1,2,3,4,9,4)):
+            if index not in seen:
+                seen[index]=0xaba0+len(out)
+                name=labels[index]
+                assert name.startswith(prefix+'_')
+                body=source.split(name+'Right:\n')[1].split('Rg')[0]
+                parts=re.findall(r'MetaspriteVramOffset\{\$(..)\}, \{SPRITE_BANK_0\}, \$(..), (-?\d+), (-?\d+)',body)
+                assert 0<len(parts)*4==int(body.splitlines()[0].split()[1])
+                out.extend((pages[index],len(parts)))
+                for t,a,y,x in parts:
+                    tile,attr=int(t,16),int(a,16)
+                    assert tile<64 and attr&56==0 and 0<=int(y)+24<64,(name,tile,attr,y)
+                    out.extend((tile|(attr&192),(int(y)+24)|((attr&3)<<6),int(x)&255))
+            out[base+i],out[14+base+i]=seen[index]&255,seen[index]>>8
+    return out
 
 def samus_records(pointer):
     source=Path('src/samus_metasprites.inc').read_text()

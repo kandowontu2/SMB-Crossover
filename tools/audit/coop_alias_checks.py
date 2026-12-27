@@ -29,6 +29,9 @@ def run():
             (109,0x880,len(K.assemble(M.MENU,0xa880))),
             (109,0x970,len(K.assemble(K.DRAW,0xa970))),(126,0x41a,45),(66,0x10c0,20)]
     ranges.append((120,0xa9c,len(K.assemble(M.STATUS,0xaa9c))))
+    from coop_second_guest import contra_records
+    ranges.append((120,0xb50,80+len(contra_records())))
+    ranges.append((109,0xb42,len(K.assemble(M.COMMIT,0xab42))))
     from coop_second_guest import POINTER,samus_records
     ranges.append((119,0xb42,len(samus_records(K.assemble(POINTER,0xab50)))))
     ranges.append((14,0x42e,44))
@@ -79,6 +82,15 @@ local function guardSamus(a)
 end
 emu.addMemoryCallback(guarded(guardSamus),emu.callbackType.exec,0xeb42,0xec71)
 emu.addMemoryCallback(guarded(guardSamus),emu.callbackType.read,0xeb42,0xec71)
+local function guardContra(a)
+ local p=emu.convertAddress(a)
+ if p and p.memType==emu.memType.nesPrgRom then
+  local bank=p.address//8192
+  assert(bank~=120 and (bank~=109 or a>=0xeb92),'Audio entered co-op extension '..a)
+ end
+end
+emu.addMemoryCallback(guarded(guardContra),emu.callbackType.exec,0xeb42,0xed29)
+emu.addMemoryCallback(guarded(guardContra),emu.callbackType.read,0xeb42,0xed29)
 """
     cases=[dict(route="Down from initial row through first wrap",kind=0,cue=0)]
     with patch.object(O,'controller',observer):

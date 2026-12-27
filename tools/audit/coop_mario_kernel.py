@@ -67,6 +67,14 @@ def mount(image,bank,source):
         poses=proto_records()
         assert len(poses)==220  # Status worker starts immediately after these records.
         code=code.ljust(320,b"\xea")+poses
+        from coop_second_guest import UPPER_POINTER,contra_records
+        worker=assemble(UPPER_POINTER,0xab50)
+        assert len(worker)<=80
+        extra=worker.ljust(80,b'\xea')+contra_records()
+        assert len(extra)<=0xdc8-0xb50
+        at,ref=start+0x2d0,reference+0x2d0
+        assert image[at:at+len(extra)]==image[ref:ref+len(extra)]
+        image[at:at+len(extra)]=extra
     assert len(code)<=0xb42-0x880,len(code)
     assert image[start:start+len(code)]==image[reference:reference+len(code)]
     image[start:start+len(code)]=code

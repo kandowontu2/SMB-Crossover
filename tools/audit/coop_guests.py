@@ -36,14 +36,15 @@ def route(text,row,luigi):
   pairPad=0
   for n=1,12 do coroutine.yield()end
  end
- if SLOT>2 or SLOT==2 and r(0x5fee)~=0 then
+ if SLOT>3 or SLOT==2 and r(0x5fee)~=0 then
   checkTurn('P2','LOCK')
   edge(16)
   assert(r(0x7307)==2 and r(0x76a)==2,'Locked start escaped')
   checkTurn('P2','LOCK')
  end
  edge(32)
- if SLOT>=2 then assert(r(0x6002)==qm.expectedP1[1] and r(0x5fee)==qm.expectedP1[3] and r(0x6c05)==qm.expectedP1[4],'P2 changed P1 alternate') end
+ if SLOT==3 then assert(r(0x6c05)~=qm.expectedP1[4],'P2 alternate did not change')
+ elseif SLOT>=2 then assert(r(0x6002)==qm.expectedP1[1] and r(0x5fee)==qm.expectedP1[3] and r(0x6c05)==qm.expectedP1[4],'P2 changed P1 alternate') end
  qm.browse={r(0x73dd),r(0x5fee),r(0x6c05)}
  if SLOT==0 then
   for n=1,12 do

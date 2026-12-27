@@ -14,13 +14,44 @@ def route(text,row,mode):
  assert(r(0x7309)==1 and r(0x6002)==1,'P2 Mega Man')
 """+text[b:]
     text=text.replace('start=p==16,select=p==32','start=p==16,select=p==32,right=p==1')
-    if mode=='samus':
+    if mode in ('samus','bill','lance'):
         text=text.replace(' qm.pair_selection=',""" pairPad=1
  for n=1,4 do coroutine.yield() end
  pairPad=0
  for n=1,15 do coroutine.yield() end
  assert(r(0x7309)==2 and r(0x6002)==2,'P2 Samus')
  qm.pair_selection=""")
+    if mode in ('bill','lance'):
+        text=text.replace(' qm.pair_selection=',""" pairPad=1
+ for n=1,4 do coroutine.yield() end
+ pairPad=0
+ for n=1,15 do coroutine.yield() end
+ assert(r(0x7309)==3 and r(0x6002)==3,'P2 Contra')
+ for n=1,SWITCHES do
+  pairPad=32
+  for j=1,4 do coroutine.yield() end
+  pairPad=0
+  for j=1,15 do coroutine.yield() end
+  assert(r(0x6c05)==n%2,'Contra alternate')
+ end
+ qm.pair_selection=""".replace('SWITCHES','1' if mode=='lance' else '2'))
+    if mode=='contra':
+        text=text.replace('#audio.frames<=192','#audio.frames<=400')
+        a=text.index(" assert(r(0x7309)==0,'P1 input during P2 selection')")
+        b=text.index(' qm.pair_selection=',a)
+        text=text[:a]+"""
+ assert(r(0x7309)==3,'P1 input during P2 selection')
+ qm.leadVariant=r(0x6c05)
+ pairPad=32
+ for j=1,4 do coroutine.yield() end
+ pairPad=0
+ for j=1,15 do coroutine.yield() end
+ assert(r(0x6c05)==1-qm.leadVariant,'Alternate did not change')
+"""+text[b:]
+        text=text.replace("  qm.phaseNow=", """  if n>=30 then
+   assert(r(0x6c05)==qm.leadVariant and r(0x72da)==3,'P1 identity or music changed')
+  end
+  qm.phaseNow=""")
     if mode=='proto':
         text=text.replace(' qm.pair_selection=',""" pairPad=32
  for n=1,4 do coroutine.yield() end
@@ -40,7 +71,7 @@ emu.addMemoryCallback(guarded(function(a,v)
  end
 end),emu.callbackType.write,0x5127,0x5130)
 """
-    elif mode!='samus':
+    elif mode not in ('samus','bill','lance','contra'):
         text+="""
 emu.addMemoryCallback(guarded(function(a,v)
  if not qm.stage_Main_costs or emu.convertAddress(a).address//8192~=119 then return end
@@ -73,15 +104,22 @@ end),emu.callbackType.read,0xa980,0xab3f)
   end
 """+text[b:]
 
-def check(result,mode,receipt):
+def check(result,requested,receipt):
+    mode=requested
     for name,v in result['rows'].items():
         q=v['receipt']['qm']
+        if requested=='contra':
+            assert q['leadVariant']==int(name=='LANCE BEAN')
+            mode='bill' if q['leadVariant'] else 'lance'
         poses=q['poses']
         print(name,poses['30'],poses['50'],poses['90'],poses['130'])
         for row in poses.values():
-            assert row[8:]==[0 if name=='MARIO' else 8,129 if mode=='proto' else 3 if mode=='samus' else 1],row
+            assert row[8:]==[3 if requested=='contra' else 0 if name=='MARIO' else 8,{'proto':129,'samus':3,'bill':131,'lance':133}.get(mode,1)],row
             assert row[2]>0,row
-        if mode=='samus':
+        if mode in ('bill','lance'):
+            stand,jump=(([34,27,10],[37,30,5]) if mode=='bill' else ([117,81,12],[124,86,6]))
+            assert poses['30'][:3]==stand and poses['90'][:3]==jump
+        elif mode=='samus':
             assert poses['30'][:3]==[154,101,11] and poses['90'][:3]==[159,106,10]
         elif mode=='proto':
             assert {'256','260','264','265'}<=set(q['pages']),q['pages']
@@ -103,7 +141,9 @@ def check(result,mode,receipt):
     result['mega_checks_passed']=True
     if mode=='proto':result['scope']=result['scope'].replace('Mega Man','Proto Man')
     if mode=='samus':result['scope']=result['scope'].replace('Mega Man','Samus')
+    if mode in ('bill','lance'):result['scope']=result['scope'].replace('Mega Man',mode.title())
     if mode=='helmet':result['scope']+=' Helmet form seeded at spawn.'
+    if requested=='contra':result['scope']='Bill and Lance in both orders, P1 identity and music owner, P2 jump and two shots. Opening only.'
     Path('docs/qa',receipt).write_text(json.dumps(result,separators=(',',':'))+'\n')
 
 if __name__=='__main__':

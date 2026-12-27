@@ -93,7 +93,7 @@ def compose(parent):
         '8d 6a 01 a9 9c 8d 6c 01 a9 aa 8d 6d 01 a9 f8 20 5a 01 ea ea')
     at=16+120*8192+0xa9c
     code=assemble(STATUS,0xaa9c)
-    assert len(code)<=166,len(code)
+    assert len(code)<=0xb50-0xa9c,len(code)
     ref=16+127*8192+0xa9c
     assert image[at:at+len(code)]==image[ref:ref+len(code)]
     image[at:at+len(code)]=code
@@ -103,6 +103,12 @@ def compose(parent):
     ref=16+127*8192+0x970
     code=assemble(DRAW,0xa970)
     assert len(code)<=0xb42-0x970
+    assert image[at:at+len(code)]==image[ref:ref+len(code)]
+    image[at:at+len(code)]=code
+    at=16+109*8192+0xb42
+    ref=16+127*8192+0xb42
+    code=assemble(COMMIT,0xab42)
+    assert len(code)<=80
     assert image[at:at+len(code)]==image[ref:ref+len(code)]
     image[at:at+len(code)]=code
     return bytes(image)
@@ -173,6 +179,8 @@ lda $dc,x
 dex
 bne @edges
 ldx $7309
+cpx #$03
+beq @edges
 cpx #$02
 bcc @edges
 and #$df
@@ -211,6 +219,8 @@ lda $730a
 sta $0769
 lda $73dd
 sta $076b
+lda $6c05
+sta $5dab
 stx $076c
 inc $076a
 lda $dd
@@ -230,10 +240,19 @@ ldx #$81
 bne @chosen
 samus:
 dex
+bne @contra
 txa
 ora $5fee
 bne @reject
 ldx #$03
+bne @chosen
+contra:
+dex
+bne @reject
+ldx #$83
+lda $6c05
+beq @chosen
+ldx #$85
 bne @chosen
 plain:
 lda $730a
@@ -249,6 +268,12 @@ bne @chosen
 accept:
 ldx $6002
 chosen:
+jmp $ab42
+"""
+
+COMMIT="""
+lda $5dab
+sta $6c05
 lda $7ffc
 and #$7f
 ora $5daa
@@ -311,6 +336,8 @@ bne @available
 second:
 ldy $7309
 beq @brother
+cpy #$03
+beq @available
 cpy #$02
 bcc @available
 bne @locked
