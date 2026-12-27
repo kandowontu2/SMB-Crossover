@@ -1,56 +1,56 @@
-"""Private Mario pair shots. $5C10..1B are two independent projectile lanes."""
+"""Private Mario pair shots. $5DAC..$5DB7 are two independent projectile lanes."""
 SHOTS="""
-lda $5c1e
+lda $5dba
 beq @nohit
 jsr @bump
 lda #$00
-sta $5c1e
+sta $5dba
 nohit:
 lda $dd
 and #$40
 tax
-eor $5c1a
+eor $5db6
 and $dd
-stx $5c1a
+stx $5db6
 beq @run
 lda $0768
 lsr a
 bcs @allowed
-lda $5c0e
+lda $5daa
 cmp #$02
 bne @run
 allowed:
 ldx #$01
-lda $5c11
+lda $5dad
 beq @free
 dex
-lda $5c10
+lda $5dac
 bne @run
 free:
 lda #$04
-bit $5c06
+bit $5da2
 bvc @right
 lda #$fc
 right:
-sta $5c10,x
-lda $5c01
+sta $5dac,x
+lda $5d9d
 clc
 adc #$04
-sta $5c12,x
-lda $5c02
+sta $5dae,x
+lda $5d9e
 sec
 sbc #$08
-sta $5c14,x
+sta $5db0,x
 lda #$03
-sta $5c16,x
+sta $5db2,x
 lda #$00
-sta $5c18,x
+sta $5db4,x
 lda $0105
 ora #$20
 sta $0105
 run:
-lda $5c10
-ora $5c11
+lda $5dac
+ora $5dad
 beq @end
 lda #$12
 cmp $014d
@@ -69,21 +69,21 @@ dex
 jsr @tick
 end:
 lda $071f
-sta $5c1b
+sta $5db7
 rts
 tick:
-lda $5c10,x
+lda $5dac,x
 beq @return
 clc
-adc $5c12,x
+adc $5dae,x
 clc
-adc $5c1b
+adc $5db7
 sec
 sbc $071f
 cmp #$f8
 bcs @gone
-sta $5c12,x
-lda $5c14,x
+sta $5dae,x
+lda $5db0,x
 clc
 adc #$08
 jsr @tile
@@ -91,45 +91,45 @@ bne @gone
 lda $0768
 lsr a
 bcs @check
-lda $5c18,x
+lda $5db4,x
 clc
 adc #$50
-sta $5c18,x
+sta $5db4,x
 bcc @move
-lda $5c16,x
+lda $5db2,x
 cmp #$03
 beq @move
-inc $5c16,x
+inc $5db2,x
 move:
-lda $5c14,x
+lda $5db0,x
 clc
-adc $5c16,x
+adc $5db2,x
 cmp #$e8
 bcs @gone
-sta $5c14,x
+sta $5db0,x
 clc
 adc #$0b
 jsr @tile
 beq @check
-lda $5c16,x
+lda $5db2,x
 bmi @gone
-lda $5c14,x
+lda $5db0,x
 clc
 adc #$0b
 and #$f0
 sec
 sbc #$0c
-sta $5c14,x
+sta $5db0,x
 lda #$fd
-sta $5c16,x
+sta $5db2,x
 lda #$00
-sta $5c18,x
+sta $5db4,x
 check:
 jsr @hit
 bcc @draw
 gone:
 lda #$00
-sta $5c10,x
+sta $5dac,x
 return:
 rts
 draw:
@@ -146,14 +146,14 @@ cpy #$10
 bcs @find
 rts
 slot:
-lda $5c14,x
+lda $5db0,x
 sta $0200,y
-lda $5c12,x
+lda $5dae,x
 sta $0203,y
 lda $0768
 lsr a
 bcc @ball
-lda #$43
+lda #$c3
 sta $0201,y
 lda #$03
 bne @attr
@@ -179,8 +179,8 @@ cmp #$f0
 bcs @air
 and #$f0
 adc #$e0
-sta $5c1c
-lda $5c12,x
+sta $5db8
+lda $5dae,x
 clc
 adc #$04
 adc $071f
@@ -188,16 +188,16 @@ tay
 lda $071d
 adc #$00
 and #$01
-sta $5c1d
+sta $5db9
 tya
 lsr a
 lsr a
 lsr a
 lsr a
 clc
-adc $5c1c
+adc $5db8
 tay
-lda $5c1d
+lda $5db9
 beq @even
 lda $03d0,y
 jmp @filter
@@ -236,19 +236,19 @@ bne @skip
 lda $0076,y
 sec
 sbc $071f
-sta $5c1c
+sta $5db8
 lda $005d,y
 sbc $071d
 bne @skip
-lda $5c12,x
+lda $5dae,x
 sec
-sbc $5c1c
+sbc $5db8
 clc
 adc #$06
 cmp #$14
 bcs @skip
 height:
-lda $5c14,x
+lda $5db0,x
 sec
 sbc $00be,y
 clc
@@ -279,7 +279,7 @@ pla
 tax
 sec
 rts
-; $5C1F is the probed block index within either 208-byte half.
+; $5dbb is the probed block index within either 208-byte half.
 ; Rebuild the original R2/R6/R7 arguments and exact struck column.
 bump:
 cmp #$c0
@@ -297,7 +297,7 @@ lda $0781
 bne @ignore
 lda $0753
 beq @ignore
-lda $5c0a
+lda $5da6
 cmp #$20
 bcc @ignore
 lda $75
@@ -316,17 +316,17 @@ lda $0717
 pha
 lda $0d
 pha
-lda $5c0b
+lda $5da7
 sta $05
-lda $5c1f
+lda $5dbb
 sec
 sbc $05
 sta $09
 lda #$03
 sta $0a
-lda $5c01
+lda $5d9d
 clc
-adc $5c09
+adc $5da5
 clc
 adc $071f
 and #$f0
@@ -343,7 +343,7 @@ sta $09
 column:
 lda #$00
 sta $0717
-lda $5c0e
+lda $5daa
 sta $075b
 cmp #$01
 lda #$00
@@ -358,7 +358,7 @@ small:
 clc
 adc $05
 sta $bd
-lda $5c1e
+lda $5dba
 jsr $9ef5
 pla
 sta $0d

@@ -43,8 +43,20 @@ bne @normal
 ldx $076a
 dex
 cpx #$02
-bcs @normal
+bcc @pad
+bne @normal
+inc $076a
+lda #$90
+bne @edges
+pad:
 lda $dc,x
+; P2 may only cycle variants whose P1 state we snapshot.
+cpx #$01
+bne @edges
+ldx $7309
+cpx #$02
+bcc @edges
+and #$df
 edges:
 tax
 ; Rising bits = (held OR previous) XOR previous.
@@ -56,10 +68,8 @@ lda $7307
 cmp #$02
 bne @return
 lda $7308
-cmp #$80
-beq @confirm
-cmp #$10
-bne @return
+and #$90
+beq @return
 confirm:
 ldx $076a
 dex
@@ -71,13 +81,9 @@ rts
 save:
 ldx $7309
 beq @brothers
-cpx #$04
+cpx #$08
 bcs @reject
-cpx #$02
-bne @store
-lda $5fee
-bne @reject
-beq @store
+bcc @store
 brothers:
 lda $730a
 lsr a
@@ -89,8 +95,7 @@ lda $730a
 sta $0769
 lda $73dd
 sta $076b
-lda $6c05
-sta $076c
+stx $076c
 inc $076a
 lda $dd
 sta $6003
@@ -108,22 +113,22 @@ lda $730a
 lsr a
 bne @reject
 accept:
-sta $5fee
-sta $5c0e
+sta $5daa
 ldx $6002
 lda $076b
 sta $73dd
-lda $076c
-sta $6c05
 lda $0767
 sta $6002
-and #$07
+lda $076c
 sta $7309
 lda $0769
 sta $730a
 stx $0768
 lda #$c2
 sta $0767
+; A deferred music start may return to the selector before launch.
+; The committed pair must not be interpreted as a fresh P2 choice.
+inc $076a
 rts
 reject:
 lda #$02

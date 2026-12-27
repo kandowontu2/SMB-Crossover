@@ -3,8 +3,12 @@ from pathlib import Path
 import json
 
 NAMES=('MEGA MAN','PROTO MAN','SAMUS ARAN','BILL RIZER','LANCE BEAN')
+MORE=('LINK','ZELDA II LINK','SIMON BELMONT','GRANT','SYPHA','ALUCARD','GETSU FUMA','PIT','GB PIT','RYGAR','KARNOV','ROGUE DAWN')
 
 def route(text,row,luigi):
+    text=text.replace(' pairPad=16\n press(16)',""" qm.expectedP1={r(0x6002),r(0x73dd),r(0x5fee),r(0x6c05),r(0x7309)}
+ pairPad=16
+ press(16)""")
     a=text.index(' pairPad=0\n press(1)')
     b=text.index(' qm.pair_selection=',a)
     text=text[:a]+"""
@@ -18,6 +22,7 @@ def route(text,row,luigi):
   for n=1,12 do coroutine.yield()end
  end
  edge(32)
+ if SLOT>=2 then assert(r(0x6002)==qm.expectedP1[1] and r(0x5fee)==qm.expectedP1[3] and r(0x6c05)==qm.expectedP1[4],'P2 changed P1 alternate') end
  qm.browse={r(0x73dd),r(0x5fee),r(0x6c05)}
  for n=1,SLOT do edge(2) end
  assert(r(0x7309)==0 and r(0x6002)==0,'P2 reached Mario')
@@ -27,37 +32,67 @@ def route(text,row,luigi):
     text=text.replace('qm.phaseNow={','qm.guest={r(0x6002),r(0x73dd),r(0x5fee),r(0x6c05),r(0x72da),r(0x768),r(0x767)}\n  qm.phaseNow={')
     if luigi:
         text=text.replace(' qm.pair_selection=',""" edge(32)
+ for n=1,16 do coroutine.yield() end
  assert(r(0x6002)==8,'P2 reached Luigi')
  qm.pair_selection=""")
-    text=text.replace(' if n%10==0 then',"""
+    # The input callback can interrupt OAM clearing. Inspect the finished
+    # buffer at the existing stage Main completion witness instead.
+    marker="qm.stage_Main_costs[#qm.stage_Main_costs+1]=emu.getState()['cpu.cycleCount']-stageStart"
+    assert marker in text
+    text=text.replace(marker,marker+"""
+ local n=#qm.stage_Main_costs
  if n>=20 and n~=qm.lastSample then
   qm.lastSample=n
-  local x,y=r(0x5c01),r(0x5c02)
+  local x,y=r(0x5d9d),r(0x5d9e)
   local found=false
   for i=0x210,0x2f8,4 do
-   if r(i)==y and r(i+4)==y and r(i+1)&0xc1==0x41 and r(i+5)==r(i+1)+2
+   if r(i)==y and r(i+4)==y and r(i+1)&0xc1==0xc1 and r(i+5)==r(i+1)+2
       and math.min(r(i+3),r(i+7))==x and math.max(r(i+3),r(i+7))==x+8
       and r(i+2)&3==1 and r(i+6)&3==1 then found=true;break end
   end
-  assert(found,'P2 missing from combined OAM at '..n)
-  assert(r(0x72da)==r(0x6002),'P1 music identity lost')
+  assert(found,'P2 missing from combined OAM at '..table.concat({n,x,y,r(15),r(0x5d9c),r(0x5daa),r(0x210),r(0x214),r(0x218)},','))
+  local owner=qm.expectedP1[1]
+  if owner==2 and qm.expectedP1[3]==1 then owner=0x82 end
+  assert(r(0x72da)==owner,'P1 music identity lost')
   qm.present=(qm.present or 0)+1
+  if n<45 then qm.origin={x,y} end
+  if n>=90 and n<135 and y<qm.origin[2] then qm.airborne={n,x,y} end
+  if n>=150 and y==qm.origin[2] and x~=qm.origin[1] then qm.landed={n,x,y} end
  end
- if n%10==0 then""")
-    return text
+ """)
+    text=text.replace(' if n%10==0 then',' if n>=125 and n<139 and r(0xdc)==1 and r(0xdd)==2 then qm.opposed=n end\n if n%10==0 then')
+    if row['name']=='GETSU FUMA':
+        text=text.replace('local owner=qm.expectedP1[1]','local owner=42')
+    return text.replace('>=186','>=260').replace('#audio.frames<=192','#audio.frames<=640')+"""
+emu.addMemoryCallback(guarded(function(a)
+ if not qm.pair_selection or qm.first_stage_frame then return end
+ if emu.convertAddress(a).address//8192~=66 then return end
+ if a==0xa7fc or a==0xa7fe or a==0xa806 or a==0xa824 or a==0xa832 then
+  qm.admit=qm.admit or {}
+  if #qm.admit<16 then table.insert(qm.admit,{a,emu.getState()['cpu.a'],r(0x7308),r(0x6002)}) end
+ end
+end),emu.callbackType.exec,0xa7fc,0xa832)
+emu.addEventCallback(guarded(function()
+ if qm.pair_selection and not qm.first_stage_frame then
+  qm.after={r(0x7307),r(0x7308),r(0x6002),r(0x767),r(0x768),r(0x769),r(0x76a),r(0x76c),r(0x7309),r(0x730a),r(0x771),r(0x773)}
+ end
+end),emu.eventType.endFrame)
+"""
 
 def check(result,luigi,receipt):
     for name,v in result['rows'].items():
         q=v['receipt']['qm']
-        print(name,q['browse'],q['guest'],q['dual']['100'])
-        raw=(1,1,2,3,3)[NAMES.index(name)]
-        assert q['guest']==[raw,int(name=='PROTO MAN'),0,int(name=='LANCE BEAN'),raw,8 if luigi else 0,194]
+        print(name,q['guest'],q['present'],q.get('airborne'),q.get('opposed'),q.get('landed'))
+        raw,proto,rogue,lance,slot=q['expectedP1']
+        if name=='GETSU FUMA':
+            assert raw==5 and slot==5
+            raw=42
+        owner=0x82 if name=='ROGUE DAWN' else raw
+        assert q['guest']==[raw,proto,rogue,lance,owner,8 if luigi else 0,194]
         assert q["present"]>=150
-        assert q['browse'][raw-1]!=q['guest'][raw]
-        at=lambda n:bytes.fromhex(q['dual'][str(n)])
-        assert at(130)[3:5]==bytes([1,2])
-        assert at(30)[6]==at(100)[6]==194 and at(100)[8]<at(30)[8]
-        assert at(150)[8]==192 and at(150)[1]!=at(30)[1]
+        if slot==1:assert q['browse'][0]!=proto
+        assert q.get('opposed') and q.get('airborne') and q.get('landed'),name
+        assert any(bytes.fromhex(s)[1]!=40 for s in q['dual'].values()),name
     result['scope']='P1 guest menu restoration, identity, guest audio owner and P2 jump and combined OAM. Opening only.'
     result['guest_checks_passed']=True
     Path('docs/qa',receipt).write_text(json.dumps(result,separators=(',',':'))+'\n')

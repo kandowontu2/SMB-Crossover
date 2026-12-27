@@ -11,8 +11,8 @@ def route(text,powered):
  local cam=r(0x71d)*256+r(0x71f)
  local x=r(0x75)+256*r(0x5c)
  local y=r(0xbd)
- local u=cam+r(0x5c01)
- local v=r(0x5c02)
+ local u=cam+r(0x5d9d)
+ local v=r(0x5d9e)
  local function solid(x,y)
   if y<32 or y>=240 then return false end
   local t=r(0x300+((x>>8)&1)*208+((y-32)//16)*16+((x>>4)&15))
@@ -25,7 +25,7 @@ def route(text,powered):
   end
   return solid(x+17,foot-1) or solid(x+d,foot-1) or not solid(x+24,foot+1)
  end
- if r(0x761)==1 and r(15)==8 and r(0x5c00)==194 then qm.finished=n end
+ if r(0x761)==1 and r(15)==8 and r(0x5d9c)==194 then qm.finished=n end
  if r(15)==4 and x>3000 then qm.pole=n end
  if r(15)==11 then qm.finished=n end
  if r(0x1e)==0 then
@@ -33,10 +33,10 @@ def route(text,powered):
  end
  local slow=r(0x768)==0 and x>=1480 and x<1730
  emu.setInput({right=true,b=not slow,a=n<=(qm.hold or -10)},0,0)
- emu.setInput({right=true,a=r(0x5c03)==0 and jump(u,v+16,25)},1,1)
+ emu.setInput({right=true,a=r(0x5d9f)==0 and jump(u,v+16,25)},1,1)
  if n%40==0 or qm.finished then
   qm.route=qm.route or {}
-  table.insert(qm.route,{n,x,y,u,v,r(15),r(0x761),r(0x767),r(0x768),r(0x5c00),r(0x5c0e)})
+  table.insert(qm.route,{n,x,y,u,v,r(15),r(0x761),r(0x767),r(0x768),r(0x5d9c),r(0x5daa)})
  end
 """+text[b:]
     return script

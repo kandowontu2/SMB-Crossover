@@ -14,19 +14,19 @@ def route(text,row):
 """+text[b:]
     text=text.replace('start=p==16,select=p==32','start=p==16,select=p==32,right=p==1')
     text=text.replace('right=n>=70','b=n==35 or n==43 or (n>=92 and n<97),right=n>=70')
-    a=text.index('  if n>=30 then assert(qm.bank5')
+    a=text.index('  if n>=30 then assert(qm.bank7')
     b=text.index('  qm.phaseNow=',a)
     return text[:a]+"""
   if n>=30 and n<=150 then
    local count=0
    local pellets=0
    for i=0x210,0x2fc,4 do
-    if r(i)<240 and r(i+1)&0xc1==65 then count=count+1 end
-    if r(i)==r(0x5c14) and r(i+1)==0x43 and r(i+2)==3 and (r(i+3)==r(0x5c12) or r(i+3)==r(0x5c13)) then pellets=pellets+1 end
+    if r(i)<240 and r(i+1)&0xc1==193 then count=count+1 end
+    if r(i)==r(0x5db0) and r(i+1)==0xc3 and r(i+2)==3 and (r(i+3)==r(0x5dae) or r(i+3)==r(0x5daf)) then pellets=pellets+1 end
    end
    if n==50 then assert(pellets==2,'missing Buster graphics') end
    qm.poses=qm.poses or {}
-   qm.poses[tostring(n)]={r(0x14c),qm.bank5,count,r(0x5c10),r(0x5c11),r(0x5c14),r(0x5c15),r(0x5c02),r(0x6002),r(0x768)}
+   qm.poses[tostring(n)]={r(0x14e),qm.bank7,count,r(0x5dac),r(0x5dad),r(0x5db0),r(0x5db1),r(0x5d9e),r(0x6002),r(0x768)}
   end
 """+text[b:]
 

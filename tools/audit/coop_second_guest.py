@@ -35,7 +35,7 @@ lda #$ed
 jmp $015a
 mega:
 ldx #$00
-lda $5c03
+lda $5d9f
 beq @ground
 ldx #$04
 bne @attack
@@ -43,7 +43,7 @@ ground:
 lda $dd
 and #$03
 beq @attack
-lda $5c07
+lda $5da3
 lsr a
 lsr a
 and #$03
@@ -55,12 +55,12 @@ attack:
 bit $dd
 bvc @form
 ldx #$05
-lda $5c03
+lda $5d9f
 beq @form
 inx
 form:
 txa
-ldx $5c0e
+ldx $5daa
 beq @pointer
 clc
 adc #$07
@@ -81,16 +81,16 @@ asl a
 sta $09
 ldy #$00
 lda ($09),y
-cmp $014c
+cmp $014e
 beq @start
 publish:
-sta $014c
-sty $73e5
+sta $014e
+sty $73e7
 inc $0146
 start:
 iny
 lda ($09),y
-sta $5c20
+sta $5dbc
 iny
 ldx #$10
 scan:
@@ -106,17 +106,17 @@ rts
 part:
 lda ($09),y
 and #$3f
-ora #$41
+ora #$c1
 sta $0201,x
 lda ($09),y
 and #$c0
-eor $5c06
+eor $5da2
 sta $0202,x
 iny
 lda ($09),y
 and #$3f
 clc
-adc $5c02
+adc $5d9e
 sec
 sbc #$18
 sta $0200,x
@@ -132,24 +132,24 @@ ora $0202,x
 sta $0202,x
 iny
 lda ($09),y
-bit $5c06
+bit $5da2
 bvc @right
 eor #$ff
 clc
 adc #$09
 right:
 clc
-adc $5c01
+adc $5d9d
 sta $0203,x
-cmp $5c01
+cmp $5d9d
 bcc @minus
-sbc $5c01
+sbc $5d9d
 cmp #$20
 bcc @advance
 bcs @hide
 minus:
 sec
-sbc $5c01
+sbc $5d9d
 cmp #$e0
 bcs @advance
 hide:
@@ -157,7 +157,7 @@ lda #$f8
 sta $0200,x
 advance:
 iny
-dec $5c20
+dec $5dbc
 beq @done
 txa
 clc

@@ -19,15 +19,15 @@ def route(text):
  emu.setInput({right=n>14 and x<302,a=gap<55},0,0)
  emu.setInput({},1,1)
  if n>=25 then
-  local pos=r(0x5c01)
+  local pos=r(0x5d9d)
   if qm.lastPos and pos>qm.lastPos+32 then
    qm.rejoins=qm.rejoins or {}
-   table.insert(qm.rejoins,{n,cam,qm.lastPos,pos,r(0x571),r(0x5c02),r(0xbd),r(0x5c0e)})
+   table.insert(qm.rejoins,{n,cam,qm.lastPos,pos,r(0x571),r(0x5d9e),r(0xbd),r(0x5daa)})
   end
   qm.lastPos=pos
   if n%25==0 then
    qm.route=qm.route or {}
-   table.insert(qm.route,{n,x,cam,pos,r(0x5c02),r(15)})
+   table.insert(qm.route,{n,x,cam,pos,r(0x5d9e),r(15)})
   end
  end
 """+text[b:]

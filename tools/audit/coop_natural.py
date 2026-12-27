@@ -5,7 +5,7 @@ def route(text):
     end=text.index('end),emu.eventType.inputPolled)',begin)
     return text[:begin]+"""
  local cam=r(0x71d)*256+r(0x71f)
- local x=r(0x5c01)+cam
+ local x=r(0x5d9d)+cam
  local px=r(0x75)+r(0x5c)*256
  local jump=false
  for i=0,5 do
@@ -18,11 +18,11 @@ def route(text):
  emu.setInput({right=n>106 and (x<336 or n>=435 and n<595 and x<421),left=n>=595 and x>384,a=jump or n==405 or n==650},1,1)
  if n==600 or n==735 then
   qm.tiles=qm.tiles or {}
-  table.insert(qm.tiles,{r(0x445),r(0x448),r(0x5c0e),r(0x75b),qm.bank5})
+  table.insert(qm.tiles,{r(0x445),r(0x448),r(0x5daa),r(0x75b),qm.bank7})
  end
  if n%25==0 then
   qm.pos=qm.pos or {}
-  local s={n,px,cam,x,r(0x5c02),r(0x5c0e),r(0x75b),r(15)}
+  local s={n,px,cam,x,r(0x5d9e),r(0x5daa),r(0x75b),r(15)}
   for i=0,5 do if r(16+i)==1 then
     table.insert(s,{r(23+i),r(31+i),r(0x76+i)+256*r(0x5d+i),r(0xbe+i)})
   end end
@@ -40,11 +40,11 @@ emu.addMemoryCallback(guarded(function(_,v)
   savedP1=nil
   qm.restores=(qm.restores or 0)+1
  end
-end),emu.callbackType.write,0x5c1e)
+end),emu.callbackType.write,0x5dba)
 emu.addMemoryCallback(guarded(function()
- if r(0x5c1e)==0 then return end
+ if r(0x5dba)==0 then return end
  qm.bumps=qm.bumps or {}
- table.insert(qm.bumps,{#qm.stage_Main_costs,r(0x5c1e),r(0x75),r(0x5c),r(0xbd),r(5),r(9),r(10)})
+ table.insert(qm.bumps,{#qm.stage_Main_costs,r(0x5dba),r(0x75),r(0x5c),r(0xbd),r(5),r(9),r(10)})
 end),emu.callbackType.exec,0x9ef5)
 """
 

@@ -10,34 +10,34 @@ def check_transitions(image):
     from py65.devices.mpu6502 import MPU
     base=16+43*8192
     code=image[base+0x880:base+0xb42]
-    step=0xa880+code.index(bytes.fromhex('ad 01 5c 18 6d 05 5c'))
+    step=0xa880+code.index(bytes.fromhex('ad 9d 5d 18 6d a1 5d'))
     for state in range(13):
         for form in range(3):
             cpu=MPU()
             m=cpu.memory
             m[0xa880:0xab42]=code
             m[0x15a]=0x60
-            m[0x767]=m[0x5c00]=0xc2
-            m[15],m[0x5c01],m[0x5c02],m[0x5c0e]=state,96,112,form
+            m[0x767]=m[0x5d9c]=0xc2
+            m[15],m[0x5d9d],m[0x5d9e],m[0x5daa]=state,96,112,form
             cpu.pc=0xa880
             cpu.stPushWord(0x7fff)
             for _ in range(256):
                 if cpu.pc in (step,0x8000):break
                 cpu.step()
             if state in (8,9,10,12):
-                assert cpu.pc==step and m[0x5c00:0x5c03]==[194,96,112] and m[0x5c0e]==form
+                assert cpu.pc==step and m[0x5d9c:0x5d9f]==[194,96,112] and m[0x5daa]==form
             else:
-                assert cpu.pc==0x8000 and m[0x5c00]==0
+                assert cpu.pc==0x8000 and m[0x5d9c]==0
                 m[15]=8
                 m[0x571],m[0xbd]=40,48
-                m[0x5c10]=4
+                m[0x5dac]=4
                 cpu.pc=0xa880
                 cpu.stPushWord(0x7fff)
                 for _ in range(300):
                     if cpu.pc==step:break
                     cpu.step()
-                assert cpu.pc==step and m[0x5c00:0x5c03]==[194,64,64]
-                assert m[0x5c0e]==form and m[0x5c10]==0
+                assert cpu.pc==step and m[0x5d9c:0x5d9f]==[194,64,64]
+                assert m[0x5daa]==form and m[0x5dac]==0
     return 39
 
 def run(fire=False,both=False,impact=False,natural=False,guests=False,luigi=False,mega=False,camera=False,stage=False):
@@ -47,6 +47,7 @@ def run(fire=False,both=False,impact=False,natural=False,guests=False,luigi=Fals
     if impact:receipt="coop-shot-impact.json"
     if natural:receipt="coop-natural.json"
     if guests:receipt="coop-guests-luigi.json" if luigi else "coop-guests.json"
+    if guests and guests[0]!='MEGA MAN':receipt='coop-expanded-luigi.json' if luigi else 'coop-expanded.json'
     if mega:receipt="coop-p2-mega.json"
     if camera:receipt="coop-camera.json"
     if stage:receipt="coop-stage-powered.json" if stage=='powered' else "coop-stage.json"
@@ -60,13 +61,13 @@ def run(fire=False,both=False,impact=False,natural=False,guests=False,luigi=Fals
     assert check_transitions(image)==39
     if stage=='powered':
         import coop_mario_kernel as kernel
-        altered=kernel.SOURCE.replace('reset:\n','reset:\ncmp #$04\nbne @ordinary\nlsr a\nsta $5c0e\nordinary:\n',1)
+        altered=kernel.SOURCE.replace('reset:\n','reset:\ncmp #$04\nbne @ordinary\nlsr a\nsta $5daa\nordinary:\n',1)
         with patch.object(kernel,'SOURCE',altered):
             image=compose(probe(parent))
     if fire:
         # Test-only starting form. Keep the actual shot worker and all inputs.
         import coop_mario_kernel as kernel
-        seed='stx $5c0e\n'
+        seed='stx $5daa\n'
         if both:seed='sta $0759\n'+seed+'stx $075b\n'
         altered=kernel.SOURCE.replace('bne @clear\n','bne @clear\n'+seed,1)
         with patch.object(kernel,'SOURCE',altered):
@@ -106,8 +107,8 @@ emu.addMemoryCallback(guarded(function(a,v)
  if (v~=0 or #qm.phaseWrites>0) and #qm.phaseWrites<16 then table.insert(qm.phaseWrites,{frame,v,emu.getState()["cpu.pc"]}) end
 end),emu.callbackType.write,0x076a)
 emu.addMemoryCallback(guarded(function(a,v)
- if a==0x5120 then qm.bank0=v elseif a==0x5125 then qm.bank5=v end
-end),emu.callbackType.write,0x5120,0x5125)
+ if a==0x5120 then qm.bank0=v elseif a==0x5127 then qm.bank7=v end
+end),emu.callbackType.write,0x5120,0x5127)
 emu.addEventCallback(guarded(function()
  if not qm.stage_Main_costs then
   local p=pairPad or (r(0x7307)==0 and pad or 0)
@@ -119,8 +120,8 @@ emu.addEventCallback(guarded(function()
  emu.setInput({right=n>=70 and n<103,a=n>=80 and n<93,left=n>=121 and n<140},1,1)
  if n%10==0 then
   local s=''
-  for _,i in ipairs({15,0x75,0xbd,0xdc,0xdd,0x71f,0x5c00,0x5c01,0x5c02,0x5c03,0x5c04,0x5c05}) do s=s..string.format('%02x ',r(i)) end
-  if n>=30 then assert(qm.bank5==(r(0x768)==8 and 132 or 14) and qm.bank0==(r(0x6002)==8 and 132 or 14),"Independent small atlas") end
+  for _,i in ipairs({15,0x75,0xbd,0xdc,0xdd,0x71f,0x5d9c,0x5d9d,0x5d9e,0x5d9f,0x5da0,0x5da1}) do s=s..string.format('%02x ',r(i)) end
+  if n>=30 then assert(qm.bank7==(r(0x768)==8 and 132 or 14) and qm.bank0==(r(0x6002)==8 and 132 or 14),"Independent small atlas") end
   qm.phaseNow={r(0x767),r(0x768),r(0x6002),r(0x730a)}
   for i=16,23 do s=s..string.format('%02x',r(512+i)) end
   qm.dual=qm.dual or {};qm.dual[tostring(n)]=s
@@ -131,18 +132,18 @@ end),emu.eventType.inputPolled)
             text=text.replace('right=n>=70','b=(n>=31 and n<42) or n==46 or n==49,right=n>=70')
 
             text=text.replace('r(0x768)==8 and 132 or 14','r(0x768)==8 and 132 or 12')
-            text=text.replace('if n>=30 then assert(qm.bank5==','if n>=30 and n<=60 then assert(qm.bank5==')
+            text=text.replace('if n>=30 then assert(qm.bank7==','if n>=30 and n<=60 then assert(qm.bank7==')
             text=text.replace('if n%10==0 then',"""
  if n>=30 and n<=70 then
   assert(r(0x25)==0 and r(0x26)==0 and r(0x75b)==0,'P1 shot pool or form touched')
-  assert(r(0x5c0e)==2,'Fire fixture active')
+  assert(r(0x5daa)==2,'Fire fixture active')
   local shots=0
-  for i=0,1 do if r(0x5c10+i)~=0 then shots=shots+1 end end
+  for i=0,1 do if r(0x5dac+i)~=0 then shots=shots+1 end end
   if n==40 then assert(shots==1,'B held spawned duplicate') end
   if n==55 then
    assert(shots==2,'Two independent shots')
-   assert(r(0x5c12)~=r(0x5c13),'Separate positions')
-   qm.fire={shots=shots,x1=r(0x5c12),x2=r(0x5c13),y1=r(0x5c14),y2=r(0x5c15)}
+   assert(r(0x5dae)~=r(0x5daf),'Separate positions')
+   qm.fire={shots=shots,x1=r(0x5dae),x2=r(0x5daf),y1=r(0x5db0),y2=r(0x5db1)}
   end
  end
  if n%10==0 then""")
@@ -241,7 +242,7 @@ end),emu.eventType.endFrame)
     assert at(180)[5]>0 and at(180)[5]+at(180)[7]==at(140)[7]
     for n in range(20,181,10):
         row=at(n)
-        assert row[13]&0xc1==0x41 and row[17]==row[13]+2
+        assert row[13]&0xc1==0xc1 and row[17]==row[13]+2
         assert row[12]==row[16]==row[8]
         assert sorted([row[15],row[19]])==[row[7],row[7]+8]
         assert row[14]&3==row[18]&3==1
@@ -263,7 +264,7 @@ def check_contacts():
             m=cpu.memory
             cpu.pc=0xa800
             m[cpu.pc:cpu.pc+len(code)]=code
-            m[0x5c01:0x5c04]=[64,192 if mode=='side' else 160 if mode=='above' else 181,4]
+            m[0x5d9d:0x5da0]=[64,192 if mode=='side' else 160 if mode=='above' else 181,4]
             m[0x0571],m[0xbd]=24,176
             m[0x071f]=224
             m[0x10+slot]=1
@@ -274,7 +275,7 @@ def check_contacts():
             m[0xa5+slot]=1
             m[0xbe+slot]=192
             if mode in ("far_right","far_left"):
-                m[0x5c01],m[0x76+slot]=(0,255) if mode=="far_right" else (240,0)
+                m[0x5d9d],m[0x76+slot]=(0,255) if mode=="far_right" else (240,0)
                 m[0x71f]=m[0x5d+slot]=0
             for _ in range(512):
                 if m[cpu.pc]==0x60:break
@@ -283,12 +284,12 @@ def check_contacts():
             assert (m[0x0571],m[0xbd])==(24,176)
             if mode=='stomp':
                 assert m[0x1f+slot]==4 and m[0x793+slot]==16
-                assert m[0x5c03]==252 and m[0x105]==4
+                assert m[0x5d9f]==252 and m[0x105]==4
                 assert m[0x114+slot]==64 and m[0x11b+slot]==192
             elif mode=='side':
-                assert m[0x5c01]==24 and m[0x5c0c]==64 and not m[0x1f+slot]
+                assert m[0x5d9d]==24 and m[0x5da8]==64 and not m[0x1f+slot]
             else:
-                assert not m[0x105] and not m[0x5c0c] and m[0x5c03]==4
+                assert not m[0x105] and not m[0x5da8] and m[0x5d9f]==4
     return 48
 
 def check_forms(image):
@@ -309,8 +310,8 @@ def check_forms(image):
                             m[addr:addr+8192]=image[start:start+8192]
                         m[0x9fdd]=0x60
                         m[0xb800:0xb800+len(contact)]=contact
-                        m[0x75b],m[0x768],m[0x5c06]=p1,guest,face
-                        m[0x5c01:0x5c03]=[64,192]
+                        m[0x75b],m[0x768],m[0x5da2]=p1,guest,face
+                        m[0x5d9d:0x5d9f]=[64,192]
                         m[0x147]=17+p1
                         m[0x10+slot],m[0x17+slot],m[0x1f+slot]=1,46,128
                         m[0x34+slot],m[0x76+slot],m[0xa5+slot],m[0xbe+slot]=item,64,1,192
@@ -323,16 +324,16 @@ def check_forms(image):
                                 cpu.step()
                             raise AssertionError(hex(cpu.pc))
                         invoke(0xb800)
-                        assert m[0x5c0f]==slot+1
+                        assert m[0x5dab]==slot+1
                         invoke(0xa960+21)
-                        assert m[0x5c0e]==item+1 and m[0x75b]==p1 and m[0x147]==17+p1
-                        assert m[0x14c]==(221 if guest else 16)
+                        assert m[0x5daa]==item+1 and m[0x75b]==p1 and m[0x147]==17+p1
+                        assert m[0x14e]==(221 if guest else 16)
                         assert m[0x210:0x220:4]==[192,192,176,176]
-                        assert m[0x211:0x221:4]==([125,125,121,123] if guest else [97,99,65,67])
+                        assert m[0x211:0x221:4]==([253,253,249,251] if guest else [225,227,193,195])
                         assert m[0x10+slot]==0 and m[0x104]&32 and m[0x10d+slot]==6
                         m[0x10+slot],m[0x17+slot],m[0x1f+slot]=1,6,0
                         invoke(0xb800)
-                        assert m[0x5c0e]==item and m[0x75b]==p1
+                        assert m[0x5daa]==item and m[0x75b]==p1
                         count+=1
     return count
 

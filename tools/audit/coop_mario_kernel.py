@@ -75,23 +75,23 @@ cmp #$08
 bcs @active
 reset:
 lda #$00
-sta $5c00
+sta $5d9c
 leave:
 rts
 active:
 lda #$c2
-cmp $5c00
+cmp $5d9c
 beq @step
-sta $5c00
+sta $5d9c
 jsr @respawn
-lda $5c01
+lda $5d9d
 clc
 adc #$18
-sta $5c01
+sta $5d9d
 lda #$00
 ldx #$1f
 clear:
-sta $5c00,x
+sta $5d9c,x
 dex
 cpx #$0e
 bne @next
@@ -100,15 +100,15 @@ next:
 cpx #$02
 bne @clear
 lda $071f
-sta $5c1b
-sta $5c05
+sta $5db7
+sta $5da1
 step:
-lda $5c01
+lda $5d9d
 clc
-adc $5c05
+adc $5da1
 sec
 sbc $071f
-sta $5c01
+sta $5d9d
 cmp #$f1
 bcc @keep
 ; The camera overtook P2. Rejoin at P1's feet instead of pushing
@@ -116,40 +116,40 @@ bcc @keep
 jsr @respawn
 keep:
 lda $071f
-sta $5c05
+sta $5da1
 lda $dd
 and #$03
 beq @vertical
 cmp #$01
 bne @left
 lda #$00
-sta $5c06
-lda $5c01
+sta $5da2
+lda $5d9d
 cmp #$f0
 bcs @vertical
 lda #$0e
 jsr @side
 bne @vertical
-inc $5c01
+inc $5d9d
 jmp @vertical
 left:
 lda #$40
-sta $5c06
-lda $5c01
+sta $5da2
+lda $5d9d
 beq @vertical
 lda #$01
 jsr @side
 bne @vertical
-dec $5c01
+dec $5d9d
 vertical:
 lda $dd
 and #$80
 beq @edge
-bit $5c04
+bit $5da0
 bmi @edge
-lda $5c03
+lda $5d9f
 bne @edge
-lda $5c02
+lda $5d9e
 clc
 adc #$10
 jsr @pair
@@ -160,64 +160,64 @@ beq @launch
 ; Slightly higher takeoff for Luigi, same shared gravity.
 lda #$f8
 launch:
-sta $5c03
+sta $5d9f
 edge:
 lda $dd
-sta $5c04
-inc $5c07
-lda $5c07
+sta $5da0
+inc $5da3
+lda $5da3
 and #$03
 bne @move
-lda $5c03
+lda $5d9f
 cmp #$06
 beq @move
-inc $5c03
+inc $5d9f
 move:
-lda $5c03
+lda $5d9f
 bmi @rise
 bne @count
 lda #$01
 count:
-sta $5c08
+sta $5da4
 fall:
-lda $5c02
+lda $5d9e
 clc
 adc #$10
 jsr @pair
 bne @stop
-inc $5c02
-lda $5c02
+inc $5d9e
+lda $5d9e
 cmp #$e0
 bcc @more
 lda #$00
-sta $5c00
+sta $5d9c
 rts
 more:
-dec $5c08
+dec $5da4
 bne @fall
 jmp @draw
 rise:
-sta $5c08
+sta $5da4
 up:
 jsr @head
 sec
 sbc #$01
 jsr @pair
 beq @freeHead
-sta $5c1e
-stx $5c1f
+sta $5dba
+stx $5dbb
 jmp @stop
 freeHead:
-dec $5c02
-inc $5c08
+dec $5d9e
+inc $5da4
 bne @up
 jmp @draw
 stop:
 lda #$00
-sta $5c03
+sta $5d9f
 draw:
 lda #$00
-sta $5c0f
+sta $5dab
 jsr @contact
 sta $016a
 lda #$80
@@ -227,39 +227,39 @@ sta $016d
 lda #$f7
 jmp $015a
 head:
-lda $5c02
-ldy $5c0e
+lda $5d9e
+ldy $5daa
 beq @short
 sec
 sbc #$10
 short:
 rts
 side:
-sta $5c09
+sta $5da5
 jsr @head
 clc
 adc #$02
 jsr @tile
 bne @done
-lda $5c02
+lda $5d9e
 clc
 adc #$02
 jsr @tile
 bne @done
-lda $5c02
+lda $5d9e
 clc
 adc #$0e
 jmp @tile
 pair:
-sta $5c0a
+sta $5da6
 lda #$03
-sta $5c09
-lda $5c0a
+sta $5da5
+lda $5da6
 jsr @tile
 bne @done
 lda #$0c
-sta $5c09
-lda $5c0a
+sta $5da5
+lda $5da6
 tile:
 cmp #$20
 bcc @roof
@@ -268,10 +268,10 @@ bcs @air
 and #$f0
 sec
 sbc #$20
-sta $5c0b
-lda $5c01
+sta $5da7
+lda $5d9d
 clc
-adc $5c09
+adc $5da5
 clc
 adc $071f
 tax
@@ -285,7 +285,7 @@ lsr a
 lsr a
 lsr a
 clc
-adc $5c0b
+adc $5da7
 tax
 cpy #$00
 beq @even
@@ -308,9 +308,9 @@ rts
 
 ; P2 contact after the shared enemy step. Only walking Goombas here.
 contact:
-lda $5c0c
+lda $5da8
 beq @check
-dec $5c0c
+dec $5da8
 rts
 check:
 ldx #$05
@@ -340,27 +340,27 @@ bne @skip
 lda $76,x
 sec
 sbc $071f
-sta $5c0d
+sta $5da9
 lda $5d,x
 sbc $071d
 bne @skip
-lda $5c0d
+lda $5da9
 sec
-sbc $5c01
+sbc $5d9d
 bcs @positive
 eor #$ff
 adc #$01
 positive:
 cmp #$0d
 bcs @skip
-lda $5c02
+lda $5d9e
 sec
 sbc $be,x
 clc
 adc #$0f
 cmp #$1e
 bcc @overlap
-ldy $5c0e
+ldy $5daa
 beq @skip
 cmp #$2e
 bcc @overlap
@@ -374,7 +374,7 @@ cpy #$2e
 beq @collect
 cmp #$08
 bcs @hurt
-lda $5c03
+lda $5d9f
 beq @hurt
 bmi @hurt
 lda #$04
@@ -385,41 +385,43 @@ lda #$10
 sta $0793,x
 lda #$01
 sta $010d,x
-lda $5c0d
+lda $5da9
 sta $0114,x
 lda $be,x
 sta $011b,x
 lda #$30
 sta $0129,x
 lda #$fc
-sta $5c03
+sta $5d9f
 rts
 hurt:
 lda #$40
-sta $5c0c
-lda $5c0e
+sta $5da8
+lda $5daa
 beq @respawn
-dec $5c0e
+dec $5daa
 rts
 respawn:
 lda $0571
-sta $5c01
+sta $5d9d
 lda $bd
 clc
 adc #$10
-sta $5c02
+sta $5d9e
 lda #$00
-sta $5c03
+sta $5d9f
 rts
 
 collect:
 ; Pass the winning enemy slot to the draw worker, consumed once.
 inx
-stx $5c0f
+stx $5dab
 rts
 """
 
-# Slot 5 is only borrowed for Mario/Luigi. Keep $5c02 at the lower
+# Slot 7 avoids CV3 projectiles in slot 5. The active P2 record at
+# $5D9C..$5DBC excludes Vic/Parodius and fits between Zelda II caches.
+# Keep $5d9e at the lower
 # row so growth and shrinking never change the feet or floor probes.
 DRAW="""
 jsr @body
@@ -431,7 +433,7 @@ sta $016d
 lda #$ee
 jmp $015a
 body:
-ldx $5c0f
+ldx $5dab
 beq @render
 dex
 jsr @collect
@@ -443,19 +445,19 @@ rts
 brother:
 ; Index one of five poses in the lower or upper half of the pair table.
 lda #$04
-ldy $5c03
+ldy $5d9f
 bne @index
 lda $dd
 and #$03
 beq @index
-lda $5c07
+lda $5da3
 lsr a
 lsr a
 and #$03
 bne @index
 lda #$02
 index:
-ldy $5c0e
+ldy $5daa
 beq @small
 clc
 adc #$05
@@ -472,14 +474,14 @@ asl a
 tay
 lda @banks,x
 bank:
-cmp $014c
+cmp $014e
 bne @publish
-bit $73e5
+bit $73e7
 bpl @ready
 publish:
-sta $014c
+sta $014e
 lda #$00
-sta $73e5
+sta $73e7
 inc $0146
 ready:
 ldx #$10
@@ -490,7 +492,7 @@ bcc @next
 lda $0204,x
 cmp #$f0
 bcc @next
-lda $5c0e
+lda $5daa
 beq @found
 cpx #$f4
 bcs @next
@@ -509,17 +511,17 @@ cmp #$fc
 bcc @scan
 rts
 found:
-lda $5c02
+lda $5d9e
 sta $0200,x
 sta $0204,x
 jsr @row
-lda $5c0e
+lda $5daa
 beq @finish
 txa
 clc
 adc #$08
 tax
-lda $5c02
+lda $5d9e
 sec
 sbc #$10
 sta $0200,x
@@ -529,18 +531,18 @@ lda @poses,y
 sta $0201,x
 iny
 lda @poses,y
-eor $5c06
+eor $5da2
 sta $0202,x
 iny
 lda @poses,y
 sta $0205,x
 iny
 lda @poses,y
-eor $5c06
+eor $5da2
 sta $0206,x
 iny
-lda $5c01
-bit $5c06
+lda $5d9d
+bit $5da2
 bvs @flip
 sta $0203,x
 clc
@@ -558,9 +560,9 @@ collect:
 lda $34,x
 clc
 adc #$01
-cmp $5c0e
+cmp $5daa
 bcc @reward
-sta $5c0e
+sta $5daa
 reward:
 jsr $8d2f
 lda #$20
@@ -568,7 +570,7 @@ ora $0104
 sta $0104
 lda #$06
 sta $010d,x
-lda $5c0d
+lda $5da9
 sta $0114,x
 lda $be,x
 sta $011b,x
@@ -600,7 +602,7 @@ def pair_tables():
                 assert len(parts)==2+2*large
                 for tile,flags in parts[2:]+parts[:2]:
                     assert tile<64 and tile%2==0 and flags&3==0
-                    poses.extend([tile|0x41,flags|1])
+                    poses.extend([tile|0xc1,flags|1])
                 if not large:poses.extend(bytes(4))
     return '\nbanks:\n.hex '+banks.hex()+'\nposes:\n.hex '+poses.hex()
 
