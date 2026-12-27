@@ -43,11 +43,7 @@ bne @normal
 ldx $076a
 dex
 cpx #$02
-bcc @pad
-bne @normal
-inc $076a
-lda #$90
-bne @edges
+bcs @normal
 pad:
 lda $dc,x
 ; P2 may only cycle variants whose P1 state we snapshot.
@@ -81,9 +77,14 @@ rts
 save:
 ldx $7309
 beq @brothers
-cpx #$08
+cpx #$10
 bcs @reject
-bcc @store
+cpx #$09
+bne @store
+; Roll owns sprite windows 6 and 7 for her weapon pool.
+lda $5feb
+bne @reject
+beq @store
 brothers:
 lda $730a
 lsr a

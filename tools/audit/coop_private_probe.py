@@ -48,6 +48,9 @@ def run(fire=False,both=False,impact=False,natural=False,guests=False,luigi=Fals
     if natural:receipt="coop-natural.json"
     if guests:receipt="coop-guests-luigi.json" if luigi else "coop-guests.json"
     if guests and guests[0]!='MEGA MAN':receipt='coop-expanded-luigi.json' if luigi else 'coop-expanded.json'
+    if guests:
+        from coop_guests import ROW2
+        if guests[0] in ROW2:receipt='coop-row2-luigi.json' if luigi else 'coop-row2.json'
     if mega:receipt="coop-p2-mega.json"
     if camera:receipt="coop-camera.json"
     if stage:receipt="coop-stage-powered.json" if stage=='powered' else "coop-stage.json"

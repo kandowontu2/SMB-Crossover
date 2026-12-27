@@ -3,6 +3,7 @@ from pathlib import Path
 import json
 
 NAMES=('MEGA MAN','PROTO MAN','SAMUS ARAN','BILL RIZER','LANCE BEAN')
+ROW2=('SCROOGE MCDUCK','DARKWING DUCK','BASS','QUICK MAN','RYU HAYABUSA','SHINOBI','THOMAS','SOPHIA III','METAL STORM','KIRBY','META KNIGHT','CHIP','DALE','LITTLE MAC','DOC LOUIS','MIKE TYSON','MIKE JONES','JAY MCCRAY','STEVE HERMANN')
 MORE=('LINK','ZELDA II LINK','SIMON BELMONT','GRANT','SYPHA','ALUCARD','GETSU FUMA','PIT','GB PIT','RYGAR','KARNOV','ROGUE DAWN')
 
 def route(text,row,luigi):
@@ -24,10 +25,15 @@ def route(text,row,luigi):
  edge(32)
  if SLOT>=2 then assert(r(0x6002)==qm.expectedP1[1] and r(0x5fee)==qm.expectedP1[3] and r(0x6c05)==qm.expectedP1[4],'P2 changed P1 alternate') end
  qm.browse={r(0x73dd),r(0x5fee),r(0x6c05)}
- for n=1,SLOT do edge(2) end
+ if SLOT>=8 then
+  local reverse={[1]=2,[2]=1,[4]=8,[8]=4}
+  for n=#C.directions,1,-1 do edge(reverse[C.directions[n]]) end
+ else
+  for n=1,SLOT do edge(2) end
+ end
  assert(r(0x7309)==0 and r(0x6002)==0,'P2 reached Mario')
 """.replace('SLOT',str(row['slot']))+text[b:]
-    text=text.replace('start=p==16,select=p==32','start=p==16,select=p==32,left=p==2')
+    text=text.replace('start=p==16,select=p==32','start=p==16,select=p==32,left=p==2,right=p==1,up=p==8,down=p==4')
     text=text.replace('and qm.bank0==(r(0x6002)==8 and 132 or 14)','')
     text=text.replace('qm.phaseNow={','qm.guest={r(0x6002),r(0x73dd),r(0x5fee),r(0x6c05),r(0x72da),r(0x768),r(0x767)}\n  qm.phaseNow={')
     if luigi:
@@ -55,12 +61,18 @@ def route(text,row,luigi):
   if owner==2 and qm.expectedP1[3]==1 then owner=0x82 end
   assert(r(0x72da)==owner,'P1 music identity lost')
   qm.present=(qm.present or 0)+1
+  local px=r(0x75)+256*r(0x5c)
+  qm.p1start=qm.p1start or px
+  if n>=50 and px>qm.p1start then qm.p1moved={n,px} end
+  CHECK_VARIANTS
   if n<45 then qm.origin={x,y} end
   if n>=90 and n<135 and y<qm.origin[2] then qm.airborne={n,x,y} end
   if n>=150 and y==qm.origin[2] and x~=qm.origin[1] then qm.landed={n,x,y} end
  end
  """)
     text=text.replace(' if n%10==0 then',' if n>=125 and n<139 and r(0xdc)==1 and r(0xdd)==2 then qm.opposed=n end\n if n%10==0 then')
+    checks=[f"assert(r({c['address']})=={c['value']},'P1 variant {key} lost')" for key,c in zip(row['variants'],row['checks'])]
+    text=text.replace('CHECK_VARIANTS','\n  '.join(checks))
     if row['name']=='GETSU FUMA':
         text=text.replace('local owner=qm.expectedP1[1]','local owner=42')
     return text.replace('>=186','>=260').replace('#audio.frames<=192','#audio.frames<=640')+"""
@@ -92,7 +104,7 @@ def check(result,luigi,receipt):
         assert q["present"]>=150
         if slot==1:assert q['browse'][0]!=proto
         assert q.get('opposed') and q.get('airborne') and q.get('landed'),name
-        assert any(bytes.fromhex(s)[1]!=40 for s in q['dual'].values()),name
+        assert q.get('p1moved'),name
     result['scope']='P1 guest menu restoration, identity, guest audio owner and P2 jump and combined OAM. Opening only.'
     result['guest_checks_passed']=True
     Path('docs/qa',receipt).write_text(json.dumps(result,separators=(',',':'))+'\n')
