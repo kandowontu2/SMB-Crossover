@@ -15,6 +15,9 @@ def run():
     image=audit.M.compose(audit.K.probe(base))
     digest=audit.N.H(image)
     assert digest==proof['candidate']
+    from coop_menu_matrix import check as check_menu
+    from roster_madeline_1226 import roster
+    matrix=check_menu(image,roster(audit.C.source_parent(base)))
     assert proof['native_pose_checks']==420
     from coop_contact_checks import check_disc,check,check_pogo,check_direct
     assert check_direct(image)==210
@@ -73,6 +76,7 @@ def run():
     assert not destination.is_symlink() and destination.resolve().parent==Path.cwd()/'build'/'coop-local'
     destination.write_bytes(image)
     assert destination.read_bytes()==image
+    Path('docs/qa/coop-menu-matrix.json').write_text(json.dumps(matrix,indent=2)+'\n')
     print(destination.resolve(),digest)
 
 

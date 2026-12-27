@@ -37,6 +37,8 @@ P2 can collect coins by passing through their centers. Both players share the co
 
 ## Remaining checks
 
+The private build checks each named lead against every named partner with both Start and A. The results in `coop-menu-matrix.json` cover the OK and LOCK text, controller ownership, Select availability and restoration of the saved lead fields. This simulation sets the cursor directly. It does not establish that every alternate can be reached from every starting position, or that a particular pairing has cleared a stage.
+
 Mesen verified independent and simultaneous strokes in both Mario/Luigi orders. The test ROM redirects the opening area to the 2-2 water room, so the entry pipe and full crossing remain untested. See `coop-swim.json`. Separate simulated checks cover twenty movement IDs, three form values and four gravity phases. Pit and GB Pit share a movement ID.
 
 The Chip and Dale opening test in `coop-cd-pair.json` switches P2 to the other character and checks P1's variant and music owner in both orders. The stage tests in `coop-stage-chip.json` and `coop-stage-dale.json` use Mario and Luigi as leads.

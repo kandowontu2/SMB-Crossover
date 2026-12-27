@@ -1,0 +1,114 @@
+"""Run the private menu's assembled input, status and commit routines.
+
+Inject named roster tuples at the cursor boundary. Simulate only the FarCall
+transport, not the menu decisions. Controller and music tests stay separate.
+"""
+from hashlib import sha256
+from pathlib import Path
+import json
+from py65.devices.mpu6502 import MPU
+
+PARTNERS = {
+    'MARIO':0, 'LUIGI':8, 'TOAD':10, 'PEACH':12, 'MEGA MAN':1,
+    'PROTO MAN':129, 'SAMUS ARAN':135, 'BILL RIZER':131, 'LANCE BEAN':133,
+    'LINK':5, 'ZELDA II LINK':7, 'SIMON BELMONT':13, 'PIT':9, 'GB PIT':9,
+    'RYGAR':137, 'SCROOGE MCDUCK':21, 'BASS':139, 'RYU HAYABUSA':141,
+    'SOPHIA III':143, 'CHIP':3, 'DALE':11,
+}
+
+def check(image, rows):
+    assert len(rows)==102 and PARTNERS.keys()<=rows.keys()
+    pages={i:image[16+i*8192:16+(i+1)*8192] for i in (109,120)}
+    cpu=MPU(memory=bytearray(65536))
+    m=cpu.memory
+    # Slot, raw identity and the alternates that P2 can change with Select.
+    saved=(0x7309,0x6002,0x730a,0x73dd,0x6c05,0x73f8,0x5fe0,0x5fe1,0x7ffc)
+    # Preserve other slots' dormant flags. Only clear the target slot's
+    # selector fields and the values we explicitly exercise restoring.
+    selectors={slot:set(saved) for slot in range(32)}
+    for row in rows.values():
+        selectors[row['slot']].update(v['address'] for v in row['checks'])
+    def select(row):
+        for a in selectors[row['slot']]:m[a]=0
+        m[0x7309],m[0x6002]=row['slot'],row['raw']
+        for v in row['checks']:m[v['address']]=v['value']
+    def tick(first,second):
+        m[0xdc],m[0xdd]=first,second
+        m[0xa000:0xc000]=pages[120]
+        cpu.pc=0xaa9c
+        cpu.stPushWord(0x7fff)
+        for _ in range(420):
+            if cpu.pc==0x8000:
+                assert cpu.sp==255
+                return
+            if cpu.pc==0x15a:
+                tag=cpu.a&127
+                target=m[0x16c]+256*m[0x16d]
+                assert (tag,target) in ((109,0xa880),(120,0xab50))
+                m[0xa000:0xc000]=pages[tag]
+                cpu.a=m[0x16a]
+                cpu.pc=target
+                if tag==120:
+                    # SAVE_LEAD returns via the resident trampoline.
+                    ret=cpu.stPopWord()+1
+                    cpu.stPushWord(0x7ffe)
+            elif cpu.pc==0x7fff:
+                m[0xa000:0xc000]=pages[109]
+                cpu.pc=ret
+            else:cpu.step()
+        raise AssertionError(hex(cpu.pc))
+
+    accepted=locked=0
+    selectable={0,1,3,4,6,13}
+    for name,lead in rows.items():
+        m[:0x8000]=bytes(0x8000)
+        select(lead)
+        m[0x7307],m[0x76a]=2,1
+        identity=bytes(m[a] for a in saved)
+        tick(0,0x90)
+        assert m[0x76a]==1 and not m[0x7308],name
+        tick(0x80,0x10)
+        assert m[0x76a]==2 and not m[0x7308],name
+        tick(0,0x10)
+        assert m[0x76a]==2 and not m[0x7308],name
+        snapshot=m[:0x8000]
+        for other,partner in rows.items():
+            m[:0x8000]=snapshot
+            select(partner)
+            m[0x4ae]=0
+            tick(0,0)
+            ok=other in PARTNERS
+            assert m[0x766]==(2 if ok else 130) and m[0x4ae]==12,(name,other,m[0x766])
+            assert m[0x4b3]==2 and m[0x4b7:0x4bb]==bytes.fromhex('18142424' if ok else '15180c14')
+            tick(0x90,0)
+            assert m[0x76a]==2 and not m[0x7308],(name,other)
+            tick(0,0x20)
+            assert m[0x7308]==(32 if partner['slot'] in selectable else 0),(name,other)
+            tick(0,0)
+            ready=m[:0x8000]
+            for button in (0x10,0x80):
+                m[:0x8000]=ready
+                tick(0,button)
+                if not ok:
+                    assert m[0x76a]==2 and not m[0x7308],(name,other)
+                    continue
+                assert m[0x76a]==3 and m[0x767]==194 and m[0x768]==PARTNERS[other],(name,other,m[0x768])
+                assert m[0x7308]==button and bytes(m[a] for a in saved)==identity,(name,other)
+                if other in ('PIT','GB PIT'):assert m[0x76b]==int(other=='GB PIT')
+            accepted+=int(ok)
+            locked+=int(not ok)
+    assert accepted==len(rows)*len(PARTNERS) and locked+accepted==len(rows)**2
+    return dict(candidate_SHA256=sha256(image).hexdigest(),leads=len(rows),
+                partners=PARTNERS,accepted=accepted,locked=locked,confirmation_inputs=['Start','A'],
+                select_enabled_slots=sorted(selectable),
+                scope='Injected roster tuples. Assembled menu including controller ownership and P1 identity restore. FarCall transport simulated. No gameplay or audio playback.')
+
+if __name__=='__main__':
+    import coop_alias_checks as audit
+    import roster_madeline_1226 as roster
+    original=audit.N.Lives.T.B.ROM.read_bytes()
+    image=Path('build/coop-local/SMB-Crossover-2P-MMC5.nes').read_bytes()
+    assert image==audit.M.compose(audit.K.probe(original))
+    result=check(image,roster.roster(audit.C.source_parent(original)))
+    print(result)
+    Path('docs/qa/coop-menu-matrix.json').write_text(json.dumps(result,indent=2)+'\n')
