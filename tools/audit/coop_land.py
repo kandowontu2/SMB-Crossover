@@ -5,6 +5,19 @@ from hashlib import sha256
 # $5da6/7 hold fractional vertical velocity and position on native land.
 # The row and column for a bump are retained in $5dbb.
 LAND="""
+lda $10
+ora $11
+ora $12
+ora $13
+ora $14
+ora $15
+bne @occupied
+lda #$ff
+sta $5dab
+bne @begin
+occupied:
+jsr @lift
+begin:
 lda $0768
 lsr a
 bcs @classicGuest
@@ -395,8 +408,7 @@ sec
 rts
 up:
 lda $5d9e
-cmp #$11
-bcc @land
+beq @land
 jsr @head
 sec
 sbc #$01
@@ -447,6 +459,11 @@ adc #$02
 jmp @tile
 feet:
 lda $5d9e
+cmp $5dab
+bne @terrainFeet
+lda #$01
+rts
+terrainFeet:
 clc
 adc #$10
 pair:
@@ -497,6 +514,101 @@ rts
 air:
 lda #$00
 rts
+; Reuse the contact slot only until Draw clears it. Neither the native
+; actor nor its P1 contact flag is changed by P2.
+lift:
+lda #$fe
+sta $5dab
+lda $5d9f
+bpl @scanStart
+rts
+scanStart:
+ldx #$06
+nextLift:
+dex
+bpl @scan
+rts
+scan:
+lda $10,x
+cmp #$01
+bne @nextLift
+lda $17,x
+cmp #$24
+bcc @nextLift
+cmp #$2b
+bcs @nextLift
+lda $a5,x
+cmp #$01
+bne @nextLift
+lda $be,x
+cmp #$20
+bcc @nextLift
+cmp #$f0
+bcs @nextLift
+sec
+sbc #$10
+sta $06
+sec
+sbc $5d9e
+clc
+adc #$02
+cmp #$09
+bcs @nextLift
+; Player right edge relative to the platform, in world coordinates.
+lda $5d9d
+clc
+adc #$0c
+adc $071f
+sta $07
+lda $071d
+adc #$00
+tay
+lda $07
+sec
+sbc $76,x
+sta $07
+tya
+sbc $5d,x
+bne @nextLift
+lda $1f,x
+and #$e0
+cmp #$60
+beq @tiny
+lda $0646,x
+cmp #$06
+beq @wide
+lda #$2a
+bne @width
+wide:
+lda #$3a
+bne @width
+tiny:
+lda #$1a
+width:
+cmp $07
+bcc @nextLift
+lda $06
+sta $5dab
+cmp $5d9e
+bcc @snap
+beq @snap
+ldx $5d9f
+bne @noLift
+sec
+sbc $5d9e
+cmp #$03
+bcs @noLift
+snap:
+lda $06
+sta $5d9e
+lda #$00
+sta $5d9f
+sta $5da6
+sta $5da7
+noLift:
+rts
+
+
 
 
 """

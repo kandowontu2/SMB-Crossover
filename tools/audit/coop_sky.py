@@ -116,9 +116,21 @@ def warp(text):
   if not qm.launch and u>=2410 and r(base+2)==0 then qm.launch=n end
   jump=qm.launch and n<qm.launch+35 or false
  end
- local wait=x>=2460 and x<2568
- emu.setInput({right=not wait and u<x+45,left=wait and u>2490,a=jump},1,1)
- if (u>=2330 and u<2590 and n%10==0) or (x>=2900 and n%10==0) or n%80==0 or qm.warped or n<5 then
+ if u>=2250 and u<2600 and n%5==0 then
+  qm.lifts=qm.lifts or {}
+  for i=0,5 do
+   local id=r(23+i)
+   if r(16+i)==1 and id>=36 and id<=44 then
+    table.insert(qm.lifts,{n,x,u,v,id,r(0x76+i)+256*r(0x5d+i),r(0xbe+i),r(0xa5+i),r(0x646+i)})
+   end
+  end
+ end
+ local lift=u>=2464 and u<2524
+ if not qm.push and lift and v>=31 and v<=(ship and (r(0x5fea)==0 and 70 or 80) or 55) and r(base+2)==0 and n>(qm.launch or -40)+36 then qm.push=n end
+ local push=qm.push and n-qm.push<50
+ local wait=lift and not push and u>=2486
+ emu.setInput({right=not wait and (push or u<x+45),left=wait and u>2493,a=(push and u>=2520) or jump,b=push},1,1)
+ if (u>=2330 and u<2590 and n%5==0) or (x>=2900 and n%10==0) or n%80==0 or qm.warped or n<5 then
   qm.route=qm.route or {}
   table.insert(qm.route,{n,x,y,cam,u,v,r(15),r(0x764),r(0x300+((x>>8)&1)*208+((x>>4)&15))})
  end

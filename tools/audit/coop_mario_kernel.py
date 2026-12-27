@@ -307,6 +307,8 @@ cmp #$e0
 bcc @more
 jmp @respawn
 more:
+cmp $5dab
+beq @floor
 dec $09
 beq @draw
 ; Feet are Y+16. Probe again only at the next row.
@@ -317,8 +319,7 @@ rise:
 sta $09
 up:
 lda $5d9e
-cmp #$11
-bcc @stop
+beq @stop
 jsr @head
 sec
 sbc #$01
@@ -341,8 +342,6 @@ inc $5da4
 stop:
 jsr @resetV
 draw:
-lda #$00
-sta $5dab
 lda $0768
 and #$c5
 cmp #$05
@@ -371,6 +370,11 @@ short:
 rts
 feet:
 lda $5d9e
+cmp $5dab
+bne @terrainFeet
+lda #$01
+rts
+terrainFeet:
 clc
 adc #$10
 pair:
@@ -425,17 +429,15 @@ rts
 ; P2 contact after the shared enemy step. Use native shell states and
 ; speeds without calling EnemyFacePlayer, which always targets P1.
 contact:
+ldx $5dab
+lda #$00
+sta $5dab
 lda $5da8
 beq @check
 dec $5da8
 rts
 check:
-lda $10
-ora $11
-ora $12
-ora $13
-ora $14
-ora $15
+inx
 bne @actors
 rts
 actors:

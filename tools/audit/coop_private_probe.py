@@ -93,7 +93,7 @@ def check_swimming(image):
                 y=tick(0)
                 assert tick(128)<y
                 for i in range(80):tick((i%2)*128)
-                assert m[0x5d9e]==16
+                assert m[0x5d9e]==0
                 m[0x706]=0
                 m[0x5d9e]=144
                 m[0x5d9f]=1
@@ -623,7 +623,7 @@ def check_shells(image):
     """Run the actual bank at the shared camera seam, with P1 on the opposite side."""
     from py65.devices.mpu6502 import MPU
     page=image[16+43*8192:16+44*8192]
-    entry=0xa000+page.index(bytes.fromhex('ad a8 5d f0 04 ce a8 5d 60'))
+    entry=0xa000+page.index(bytes.fromhex('ae ab 5d a9 00 8d ab 5d ad a8 5d f0 04 ce a8 5d 60'))
     count=0
     for slot in range(6):
         for enemy in (0,1,2,3,14,15,16):

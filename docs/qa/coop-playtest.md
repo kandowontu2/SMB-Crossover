@@ -10,6 +10,8 @@ The physics checks compare 211 updates per input sequence for walking, reversing
 
 ## Taking the high route in 1-2
 
+P2 can ride the rising elevator near the end of 1-2. Let go of A after landing, then run right and jump again near the edge to reach the roof. All five warp checks require Mario on controller 2 to ride the lift at world X 2476 and land on the roof. The lift checks cover vertical motion. Horizontal carry and the paired small lifts still need work.
+
 Hold Up with Kirby or a ship to fly above the ceiling bricks. Follow the roof to its end, descend through the opening, then steer left over the rightmost pipe and hold Down. With a ship, start steering left as you descend to counter auto-scroll. You can still crash into the far wall.
 
 In Mesen, Kirby and all four ships entered the World 2 warp pipe with Mario as P2. The test changes the opening area byte to start directly in the 1-2 underground room. It checks the pipe transition and destination selection. P2 can fall and rejoin during the crossing. See `coop-warp.json` and `coop-warp-ships.json`. The playable build starts normally in 1-1.

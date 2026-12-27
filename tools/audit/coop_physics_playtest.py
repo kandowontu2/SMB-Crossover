@@ -21,6 +21,8 @@ def run():
     from coop_sky import check_partners
     from coop_nmi import verify
     from coop_guests import VEHICLES
+    from coop_lift_checks import check as lifts
+    assert lifts(image)==756
     assert check_partners(image)==252
     print(verify(base,image))
     sky=verified('sky')
@@ -37,6 +39,10 @@ def run():
         assert warp['passed'] and warp['candidate_SHA256']==fixture and set(warp['rows'])==set(names)
         for row in warp['rows'].values():
             q=row['receipt']['qm']
+            riding=[p for p in q['lifts'] if p[4]==38 and p[5]==2476
+                    and p[5]-12<=p[2]<p[5]+46 and abs(p[3]+16-p[6])<=1]
+            assert any(b[0]-a[0]>=10 and a[3]>b[3] for a in riding for b in riding)
+            assert any(2576<=p[4]<2700 and p[5]==16 for p in q['route'])
             assert q['crossed']<q['warped'][0] and q['warped'][1]==1
             assert q['route'][-1][6:8]==[3,1]
             assert any(p[1]>2500 and p[2]==0 and p[8]==82 for p in q['route'])

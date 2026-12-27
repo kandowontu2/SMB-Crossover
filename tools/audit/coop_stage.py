@@ -86,6 +86,8 @@ def route(text,powered,partner=False):
  end
 """+text[b:]
     native_pair=partner in ('toad','peach','sunny')
+    if partner=='peach':
+        script=script.replace('x>=1480 and x<1730','x>=1400 and x<1730')
     if native_pair:partner=False
     if not partner:
         script=script.replace(' local slow=', '''
