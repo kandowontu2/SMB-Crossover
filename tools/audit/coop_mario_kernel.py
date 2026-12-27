@@ -1,0 +1,298 @@
+"""Mario-only 6502 prototype. Replaces guest code in a disposable test image."""
+from py65.assembler import Assembler
+from py65.devices.mpu6502 import MPU
+
+def assemble(source,base):
+    # Absolute labels only. Check branch reach before py65 can truncate it.
+    asm=Assembler(MPU())
+    labels={}
+    for final in (False,True):
+        out=bytearray()
+        for line in source.strip().splitlines():
+            line=line.partition(';')[0].strip()
+            if not line:continue
+            pc=base+len(out)
+            if line.endswith(':'):
+                labels[line[:-1]]=pc
+                continue
+            if '@' in line:
+                op,key=line.split('@')
+                addr=labels[key] if final else pc
+                if op.startswith('b'):assert -128<=addr-pc-2<=127,line
+                line=op+f'${addr:04x}'
+            out.extend(asm.assemble(line,pc))
+    return out
+
+def probe(parent):
+    image=bytearray(parent)
+    hook=16+126*8192+0x429
+    assert image[hook:hook+12]==bytes.fromhex('a9b48d6c01a9a78d6d01a9d6')
+    image[hook+1]=0
+    image[hook+6]=0xa8
+    start=16+86*8192+0x800
+    code=assemble(SOURCE,0xa800)
+    assert len(code)<1024
+    image[start:start+len(code)]=code
+    return bytes(image)
+
+SOURCE="""
+jsr $a7b4
+lda $6002
+bne @leave
+lda $0f
+cmp #$08
+beq @active
+lda #$00
+sta $5c00
+leave:
+rts
+active:
+lda $5c00
+cmp #$c2
+beq @step
+lda $dd
+and #$20
+beq @leave
+lda #$c2
+sta $5c00
+lda $0571
+clc
+adc #$18
+sta $5c01
+lda $bd
+clc
+adc #$10
+sta $5c02
+lda #$00
+sta $5c03
+sta $5c04
+sta $5c06
+sta $5c07
+lda $071f
+sta $5c05
+step:
+lda $071f
+sec
+sbc $5c05
+sta $5c08
+lda $5c01
+sec
+sbc $5c08
+cmp #$f1
+bcc @keep
+lda #$00
+keep:
+sta $5c01
+lda $071f
+sta $5c05
+lda $dd
+and #$03
+beq @vertical
+cmp #$01
+bne @left
+lda #$00
+sta $5c06
+lda $5c01
+cmp #$f0
+bcs @vertical
+lda #$0e
+jsr @side
+bne @vertical
+inc $5c01
+jmp @vertical
+left:
+lda #$40
+sta $5c06
+lda $5c01
+beq @vertical
+lda #$01
+jsr @side
+bne @vertical
+dec $5c01
+vertical:
+lda $dd
+and #$80
+beq @edge
+bit $5c04
+bmi @edge
+lda $5c03
+bne @edge
+lda $5c02
+clc
+adc #$10
+jsr @pair
+beq @edge
+lda #$f9
+sta $5c03
+edge:
+lda $dd
+sta $5c04
+inc $5c07
+lda $5c07
+and #$03
+bne @move
+lda $5c03
+cmp #$06
+beq @move
+inc $5c03
+move:
+lda $5c03
+bmi @rise
+bne @count
+lda #$01
+count:
+sta $5c08
+fall:
+lda $5c02
+clc
+adc #$10
+jsr @pair
+bne @stop
+inc $5c02
+lda $5c02
+cmp #$e0
+bcc @more
+lda #$00
+sta $5c00
+rts
+more:
+dec $5c08
+bne @fall
+jmp @draw
+rise:
+sta $5c08
+up:
+lda $5c02
+sec
+sbc #$01
+jsr @pair
+bne @stop
+dec $5c02
+inc $5c08
+bne @up
+jmp @draw
+stop:
+lda #$00
+sta $5c03
+draw:
+ldx #$10
+scan:
+lda $0200,x
+cmp #$f0
+bcc @next
+lda $0204,x
+cmp #$f0
+bcs @found
+next:
+txa
+clc
+adc #$04
+tax
+cmp #$fc
+bcc @scan
+rts
+found:
+lda $5c02
+sta $0200,x
+sta $0204,x
+lda $5c03
+beq @walk
+lda #$14
+bne @pose
+walk:
+lda $dd
+and #$03
+beq @pose
+lda $5c07
+and #$0c
+bne @pose
+lda #$08
+pose:
+sta $0201,x
+ora #$02
+sta $0205,x
+lda $5c06
+ora #$01
+sta $0202,x
+sta $0206,x
+lda $5c01
+bit $5c06
+bvs @flip
+sta $0203,x
+clc
+adc #$08
+sta $0207,x
+rts
+flip:
+sta $0207,x
+clc
+adc #$08
+sta $0203,x
+rts
+side:
+sta $5c09
+lda $5c02
+clc
+adc #$02
+jsr @tile
+bne @done
+lda $5c02
+clc
+adc #$0e
+jmp @tile
+pair:
+sta $5c0a
+lda #$03
+sta $5c09
+lda $5c0a
+jsr @tile
+bne @done
+lda #$0c
+sta $5c09
+lda $5c0a
+tile:
+cmp #$20
+bcc @roof
+cmp #$f0
+bcs @air
+and #$f0
+sec
+sbc #$20
+sta $5c0b
+lda $5c01
+clc
+adc $5c09
+clc
+adc $071f
+tax
+lda $071d
+adc #$00
+and #$01
+tay
+txa
+lsr a
+lsr a
+lsr a
+lsr a
+clc
+adc $5c0b
+tax
+cpy #$00
+beq @even
+lda $03d0,x
+jmp @filter
+even:
+lda $0300,x
+filter:
+cmp #$c2
+beq @air
+cmp #$00
+done:
+rts
+roof:
+lda #$01
+rts
+air:
+lda #$00
+rts
+"""
