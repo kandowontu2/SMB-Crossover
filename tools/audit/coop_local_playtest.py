@@ -15,6 +15,13 @@ def run():
     image=audit.M.compose(audit.K.probe(base))
     digest=audit.N.H(image)
     assert digest==proof['candidate']
+    from coop_stage import GUNNERS,check_gunner
+    for partner in GUNNERS:
+        stage=read('stage-'+partner)
+        assert stage['candidate_SHA256']==digest and stage['passed']
+        assert set(stage['rows'])=={'MARIO','LUIGI'}
+        for name,row in stage['rows'].items():
+            check_gunner(row['receipt']['qm'],partner,0 if name=='MARIO' else 8)
     from coop_menu_matrix import check as check_menu
     from roster_madeline_1226 import roster
     rows=roster(audit.C.source_parent(base))

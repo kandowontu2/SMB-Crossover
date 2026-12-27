@@ -152,7 +152,7 @@ def run(fire=False,both=False,impact=False,natural=False,guests=False,luigi=Fals
     if alt:receipt=f"coop-p2-{alt}.json"
     if stage:receipt="coop-stage-powered.json" if stage=='powered' else "coop-stage.json"
     if stage and mega:
-        assert stage is True and mega in ('pit','gbpit','rygar','bass','ryu','sophia','scrooge','chip','dale','mike','jay','steve')
+        assert stage is True and mega in ('pit','gbpit','rygar','bass','ryu','sophia','scrooge','chip','dale','mike','jay','steve','samus','bill','lance')
         receipt=f'coop-stage-{mega}.json'
     if mirror:
         assert not any((fire,natural,guests,luigi,mega,camera,alt,delay,shell)) and stage in (False,True)

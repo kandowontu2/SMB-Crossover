@@ -2,8 +2,20 @@
 import json
 from pathlib import Path
 from coop_mega_probe import ROW_TWO
+GUNNERS={'samus':135,'bill':131,'lance':133}
+
+def check_gunner(q,partner,lead):
+    pages={'samus':{'106':159,'94':147,'97':150},
+           'bill':{'22':29,'30':37},'lance':{'82':118,'86':124}}
+    assert q['gunPages']==pages[partner]
+    assert q['reentry']==[lead,GUNNERS[partner],lead//8]
+    assert q['reentryWrites']>5 and q['finished']>=q['arrived']+32
+    assert q['pole']<q['arrived'] and q['route'][-1][5:10]==[8,1,194,GUNNERS[partner],194]
+    assert q['restores']>120
 
 def route(text,powered,partner=False):
+    if partner in GUNNERS:
+        text=text.replace('#qm.stage_Main_costs>=250','#qm.stage_Main_costs>=186').replace('#audio.frames<=400','#audio.frames<=192')
     text=text.replace('frame<=2000','frame<=9000').replace('#audio.frames<=192','#audio.frames<=9000')
     text=text.replace('#qm.stage_Main_costs>=186','(qm.finished or #qm.stage_Main_costs>=4000)')
     a=text.index(' emu.setInput({right=(n>=50')
@@ -61,7 +73,7 @@ def route(text,powered,partner=False):
 """+text[b:]
     if (not partner or partner=='mike') and not powered:
         script=script.replace('if x<1780 then','if x<1745 then')
-    if partner=='rygar' or partner in ROW_TWO:
+    if partner in ('rygar','samus') or partner in ROW_TWO:
         # Release run sooner so Luigi can land before the next Goomba.
         script=script.replace('x>=1480','x>=1400')
     if partner in ROW_TWO:
@@ -72,7 +84,7 @@ def route(text,powered,partner=False):
                               "if n==150 then assert((qm.ringChecks or 0)>0,'No visible stage shots') end")
     if partner in ('scrooge','mike'):
         script=script.replace('or x>=2270','or r(0x6002)==0 and x>=2270')
-    if partner in ('pit','sophia','bass','jay','steve','chip','dale','gbpit'):
+    if partner in GUNNERS or partner in ('pit','sophia','bass','jay','steve','chip','dale','gbpit'):
         # Luigi's long jump from the last pipe otherwise lands inside the
         # first gap. Release run on the descent to land before the lip.
         script=script.replace('b=not slow','b=not slow and not (r(0x6002)==8 and x>=915 and x<1070)')
@@ -87,14 +99,14 @@ def route(text,powered,partner=False):
  emu.setInput({right=true,b=not slow''')
     if partner=='scrooge':
         script=script.replace('if x<1960 then','if x<1905 then').replace('x>=1800 and x<1980','r(0x6002)==0 and x>=1800 and x<1980')
-    if partner=='gbpit':
+    if partner=='gbpit' or partner in GUNNERS:
         script=script.replace('x>=1960 and x<2030 then qm.hold=n+10','x>=1820 and x<2030 then qm.hold=x<1970 and -10 or n+10')
         script=script.replace('b=not slow','b=not slow and not (r(0x6002)==8 and x>=1800 and x<1980)')
-    if partner in ('gbpit','scrooge'):
+    if partner in GUNNERS or partner in ('gbpit','scrooge'):
         script=script.replace(' emu.setInput({right=true,b=not slow', '''
  if r(0x6002)==8 and x>=2210 and x<2650 and r(0x1e)~=0 and y<124 then qm.hold=-10 end
  emu.setInput({right=true,b=not slow''')
-    if partner in ('bass','jay','steve','chip','dale','gbpit'):
+    if partner in GUNNERS or partner in ('bass','jay','steve','chip','dale','gbpit'):
         # Land between the first two pits before pressing A again.
         script=script.replace('x<1070','x<1150')
     if partner:
@@ -117,7 +129,10 @@ emu.addMemoryCallback(guarded(function(a,v)
  if not qm.arrived then return end
  local page=qm.upper*256+v
  local gb=r(0x76b)==1
- if r(0x768)==17 then assert(page==708,'Reentry Mike graphics '..page)
+ if r(0x768)==135 or r(0x768)==131 or r(0x768)==133 then
+  qm.gunPages=qm.gunPages or {}
+  qm.gunPages[tostring(page)]=r(0x14e)
+ elseif r(0x768)==17 then assert(page==708,'Reentry Mike graphics '..page)
  elseif r(0x768)==49 then assert(r(0x14e)==216 and page==216,'Reentry Jay graphics '..page)
  elseif r(0x768)==81 then assert(r(0x14e)==220 and page==220,'Reentry Steve graphics '..page)
  elseif r(0x768)==3 or r(0x768)==11 then assert(page>=412 and page<=421,'Reentry Chip/Dale graphics '..page)
@@ -148,6 +163,9 @@ def check(result,powered,receipt,mirror=False,partner=False):
         lead=0 if name=='MARIO' else 8
         second=137 if partner=='rygar' else 9 if partner else lead if mirror else 8-lead
         if partner in ROW_TWO:second=ROW_TWO[partner][1]
+        if partner in GUNNERS:
+            second=GUNNERS[partner]
+            check_gunner(q,partner,lead)
         if partner in ROW_TWO and partner!='scrooge':assert q['ringChecks']>0
         assert q['reentry']==[lead,second,lead//8]
         assert q['route'][-1][8:10]==[second,194]

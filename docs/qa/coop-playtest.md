@@ -41,6 +41,8 @@ P2 can collect coins by passing through their centers. Both players share the co
 
 ## Remaining checks
 
+Mesen reached 1-2 with Mario and Luigi each leading Samus, Bill and Lance. Luigi with Samus lost one life in 1-1. The other five runs had no life changes. The stage checks verify the lead, music owner, P2 identity and graphics page mappings during reentry. They do not test a full 1-2 crossing. See `coop-stage-samus.json`, `coop-stage-bill.json` and `coop-stage-lance.json`.
+
 The private build checks each named lead against every named partner with both Start and A. The results in `coop-menu-matrix.json` cover the OK and LOCK text, controller ownership, Select availability and restoration of the saved lead fields. This simulation sets the cursor directly. The separate Mesen test in `coop-cursor.json` starts from one lead per slot and uses controller two to visit every supported partner before starting with Mario. It does not establish a stage clear for each pairing.
 
 Mesen verified independent and simultaneous strokes in both Mario/Luigi orders. The test ROM redirects the opening area to the 2-2 water room, so the entry pipe and full crossing remain untested. See `coop-swim.json`. Separate simulated checks cover 23 movement IDs, three form values and four gravity phases. Pit and GB Pit share a movement ID.
