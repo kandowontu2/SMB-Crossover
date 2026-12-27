@@ -15,11 +15,15 @@ def assemble(source,base):
             if line.endswith(':'):
                 labels[line[:-1]]=pc
                 continue
+            if line.startswith('.hex '):
+                out.extend(bytes.fromhex(line[5:]))
+                continue
             if '@' in line:
                 op,key=line.split('@')
+                key,_,suffix=key.partition(',')
                 addr=labels[key] if final else pc
                 if op.startswith('b'):assert -128<=addr-pc-2<=127,line
-                line=op+f'${addr:04x}'
+                line=op+f'${addr:04x}'+(','+suffix if suffix else '')
             out.extend(asm.assemble(line,pc))
     return out
 
@@ -85,6 +89,7 @@ sta $5c04
 sta $5c06
 sta $5c07
 sta $5c0c
+sta $5c0e
 lda $071f
 sta $5c05
 step:
@@ -182,7 +187,7 @@ jmp @draw
 rise:
 sta $5c08
 up:
-lda $5c02
+jsr @head
 sec
 sbc #$01
 jsr @pair
@@ -195,63 +200,31 @@ stop:
 lda #$00
 sta $5c03
 draw:
+lda #$00
+sta $5c0f
 jsr @contact
-ldx #$10
-scan:
-lda $0200,x
-cmp #$f0
-bcc @next
-lda $0204,x
-cmp #$f0
-bcs @found
-next:
-txa
-clc
-adc #$04
-tax
-cmp #$fc
-bcc @scan
-rts
-found:
+sta $016a
+lda #$60
+sta $016c
+lda #$a9
+sta $016d
+lda #$ed
+jmp $015a
+head:
 lda $5c02
-sta $0200,x
-sta $0204,x
-lda $5c03
-beq @walk
-lda #$14
-bne @pose
-walk:
-lda $dd
-and #$03
-beq @pose
-lda $5c07
-and #$0c
-bne @pose
-lda #$08
-pose:
-sta $0201,x
-ora #$02
-sta $0205,x
-lda $5c06
-ora #$01
-sta $0202,x
-sta $0206,x
-lda $5c01
-bit $5c06
-bvs @flip
-sta $0203,x
-clc
-adc #$08
-sta $0207,x
-rts
-flip:
-sta $0207,x
-clc
-adc #$08
-sta $0203,x
+ldy $5c0e
+beq @short
+sec
+sbc #$10
+short:
 rts
 side:
 sta $5c09
+jsr @head
+clc
+adc #$02
+jsr @tile
+bne @done
 lda $5c02
 clc
 adc #$02
@@ -330,11 +303,21 @@ lda $10,x
 cmp #$01
 bne @skip
 lda $17,x
+cmp #$2e
+beq @item
 cmp #$06
 bne @skip
 lda $1f,x
 cmp #$02
 bcs @skip
+bcc @common
+item:
+lda $1f,x
+bpl @skip
+lda $34,x
+cmp #$02
+bcs @skip
+common:
 lda $a5,x
 cmp #$01
 bne @skip
@@ -359,11 +342,18 @@ clc
 adc #$0f
 cmp #$1e
 bcc @overlap
+ldy $5c0e
+beq @skip
+cmp #$2e
+bcc @overlap
 skip:
 dex
 bpl @enemy
 rts
 overlap:
+ldy $17,x
+cpy #$2e
+beq @collect
 cmp #$08
 bcs @hurt
 lda $5c03
@@ -389,6 +379,11 @@ rts
 hurt:
 lda #$40
 sta $5c0c
+lda $5c0e
+beq @respawn
+dec $5c0e
+rts
+respawn:
 lda $0571
 sta $5c01
 lda $bd
@@ -399,4 +394,186 @@ lda #$00
 sta $5c03
 rts
 
+collect:
+; Pass the winning enemy slot to the draw worker, consumed once.
+inx
+stx $5c0f
+rts
 """
+
+# Slot 5 is only borrowed for Mario/Luigi. Keep $5c02 at the lower
+# row so growth and shrinking never change the feet or floor probes.
+DRAW="""
+ldx $5c0f
+beq @render
+dex
+jsr @collect
+render:
+; Index one of five poses in the lower or upper half of the pair table.
+lda #$04
+ldy $5c03
+bne @index
+lda $dd
+and #$03
+beq @index
+lda $5c07
+lsr a
+lsr a
+and #$03
+bne @index
+lda #$02
+index:
+ldy $5c0e
+beq @small
+clc
+adc #$05
+small:
+ldy $0768
+beq @mario
+clc
+adc #$0a
+mario:
+asl a
+asl a
+asl a
+tay
+tya
+lsr a
+lsr a
+lsr a
+tax
+lda @banks,x
+bank:
+cmp $014c
+bne @publish
+bit $73e5
+bpl @ready
+publish:
+sta $014c
+lda #$00
+sta $73e5
+inc $0146
+ready:
+ldx #$10
+scan:
+lda $0200,x
+cmp #$f0
+bcc @next
+lda $0204,x
+cmp #$f0
+bcc @next
+lda $5c0e
+beq @found
+cpx #$f4
+bcs @next
+lda $0208,x
+cmp #$f0
+bcc @next
+lda $020c,x
+cmp #$f0
+bcs @found
+next:
+txa
+clc
+adc #$04
+tax
+cmp #$fc
+bcc @scan
+rts
+found:
+lda $5c02
+sta $0200,x
+sta $0204,x
+jsr @row
+lda $5c0e
+beq @finish
+txa
+clc
+adc #$08
+tax
+lda $5c02
+sec
+sbc #$10
+sta $0200,x
+sta $0204,x
+row:
+lda @poses,y
+sta $0201,x
+iny
+lda @poses,y
+eor $5c06
+sta $0202,x
+iny
+lda @poses,y
+sta $0205,x
+iny
+lda @poses,y
+eor $5c06
+sta $0206,x
+iny
+lda $5c01
+bit $5c06
+bvs @flip
+sta $0203,x
+clc
+adc #$08
+sta $0207,x
+rts
+flip:
+sta $0207,x
+clc
+adc #$08
+sta $0203,x
+finish:
+rts
+collect:
+lda $34,x
+clc
+adc #$01
+cmp $5c0e
+bcc @reward
+sta $5c0e
+reward:
+jsr $8d2f
+lda #$20
+ora $0104
+sta $0104
+lda #$06
+sta $010d,x
+lda $5c0d
+sta $0114,x
+lda $be,x
+sta $011b,x
+lda #$30
+sta $0129,x
+rts
+"""
+
+def pair_tables():
+    """Translate existing right-facing descriptors to slot 5, lower row first."""
+    from pathlib import Path
+    import re
+    luigi=Path('src/luigi_metasprites.inc').read_text()
+    banks=bytearray()
+    poses=bytearray()
+    for guest in (False,True):
+        for large in (0,1):
+            for i,name in enumerate(('STAND','WALK1','WALK2','WALK3','JUMP')):
+                if guest:
+                    body=luigi.split(f'XgLUIGI{large}_{name}Right:',1)[1].split('XgLUIGI',1)[0]
+                    parts=[(int(t,16),int(a,16)) for t,a in re.findall(
+                        r'MetaspriteVramOffset\{\$(..)\}, \{SPRITE_BANK_0\}, \$(..)',body)]
+                    banks.append(0xde if large and i else 0xdd)
+                else:
+                    t=(0,4,8,12,20)[i]
+                    parts=[(t,0),(t+2,0)]
+                    if large:parts.extend([(t+32,0),(t+34,0)])
+                    banks.append(16 if large else 18)
+                assert len(parts)==2+2*large
+                for tile,flags in parts[2:]+parts[:2]:
+                    assert tile<64 and tile%2==0 and flags&3==0
+                    poses.extend([tile|0x41,flags|1])
+                if not large:poses.extend(bytes(4))
+    return '\nbanks:\n.hex '+banks.hex()+'\nposes:\n.hex '+poses.hex()
+
+DRAW+=pair_tables()

@@ -47,6 +47,9 @@ emu.addMemoryCallback(guarded(function(a,v)
  qm.phaseWrites=qm.phaseWrites or {}
  if (v~=0 or #qm.phaseWrites>0) and #qm.phaseWrites<16 then table.insert(qm.phaseWrites,{frame,v,emu.getState()["cpu.pc"]}) end
 end),emu.callbackType.write,0x076a)
+emu.addMemoryCallback(guarded(function(a,v)
+ if a==0x5120 then qm.bank0=v elseif a==0x5125 then qm.bank5=v end
+end),emu.callbackType.write,0x5120,0x5125)
 emu.addEventCallback(guarded(function()
  if not qm.stage_Main_costs then
   local p=pairPad or (r(0x7307)==0 and pad or 0)
@@ -59,6 +62,7 @@ emu.addEventCallback(guarded(function()
  if n%10==0 then
   local s=''
   for _,i in ipairs({15,0x75,0xbd,0xdc,0xdd,0x71f,0x5c00,0x5c01,0x5c02,0x5c03,0x5c04,0x5c05}) do s=s..string.format('%02x ',r(i)) end
+  if n>=30 then assert(qm.bank5==(r(0x768)==8 and 132 or 14) and qm.bank0==(r(0x6002)==8 and 132 or 14),"Independent small atlas") end
   qm.phaseNow={r(0x767),r(0x768),r(0x6002),r(0x730a)}
   for i=16,23 do s=s..string.format('%02x',r(512+i)) end
   qm.dual=qm.dual or {};qm.dual[tostring(n)]=s
@@ -92,12 +96,14 @@ end),emu.eventType.inputPolled)
     assert at(180)[5]>0 and at(180)[5]+at(180)[7]==at(140)[7]
     for n in range(20,181,10):
         row=at(n)
+        assert row[13]&0xc1==0x41 and row[17]==row[13]+2
         assert row[12]==row[16]==row[8]
         assert sorted([row[15],row[19]])==[row[7],row[7]+8]
-        assert row[14]==row[18] and row[14]&3==1
+        assert row[14]&3==row[18]&3==1
     result['scope']='Private Mario pair opening only. P2 Start at title, both Mario/Luigi orders, separate jumps, opposite directions, crossing, landing and camera offset. OAM checked, no visual or full-stage certification.'
     result['sample_format']='hex engine p1x p1y pad1 pad2 scroll join p2screenX p2top p2vy p2previous lastScroll OAM16..23'
     result['synthetic_goomba_checks']=check_contacts()
+    result['form_checks']=check_forms(image)
     result['dual_checks_passed']=True
     Path('docs/qa/coop-private-probe.json').write_text(json.dumps(result,separators=(',',':'))+'\n')
     print('Co-op opening checks passed')
@@ -136,5 +142,50 @@ def check_contacts():
             else:
                 assert not m[0x105] and not m[0x5c0c] and m[0x5c03]==4
     return 36
+
+def check_forms(image):
+    """Run assembled contact and rendering. Stub only the Ryu-specific erase extension."""
+    from coop_mario_kernel import SOURCE,assemble
+    from py65.devices.mpu6502 import MPU
+    contact=assemble('contact:'+SOURCE.split('contact:')[1],0xb800)
+    count=0
+    for p1 in (0,1,2):
+        for guest in (0,8):
+            for face in (0,64):
+                for item in (0,1):
+                    for slot in range(6):
+                        cpu=MPU()
+                        m=cpu.memory
+                        for bank,addr in [(126,0x8000),(109,0xa000)]:
+                            start=16+8192*bank
+                            m[addr:addr+8192]=image[start:start+8192]
+                        m[0x9fdd]=0x60
+                        m[0xb800:0xb800+len(contact)]=contact
+                        m[0x75b],m[0x768],m[0x5c06]=p1,guest,face
+                        m[0x5c01:0x5c03]=[64,192]
+                        m[0x147]=17+p1
+                        m[0x10+slot],m[0x17+slot],m[0x1f+slot]=1,46,128
+                        m[0x34+slot],m[0x76+slot],m[0xa5+slot],m[0xbe+slot]=item,64,1,192
+                        m[0x210:0x300]=[248]*240
+                        def invoke(pc):
+                            cpu.pc=pc
+                            cpu.stPushWord(0x7fff)
+                            for _ in range(512):
+                                if cpu.pc==0x8000:return
+                                cpu.step()
+                            raise AssertionError(hex(cpu.pc))
+                        invoke(0xb800)
+                        assert m[0x5c0f]==slot+1
+                        invoke(0xa960)
+                        assert m[0x5c0e]==item+1 and m[0x75b]==p1 and m[0x147]==17+p1
+                        assert m[0x14c]==(221 if guest else 16)
+                        assert m[0x210:0x220:4]==[192,192,176,176]
+                        assert m[0x211:0x221:4]==([125,125,121,123] if guest else [97,99,65,67])
+                        assert m[0x10+slot]==0 and m[0x104]&32 and m[0x10d+slot]==6
+                        m[0x10+slot],m[0x17+slot],m[0x1f+slot]=1,6,0
+                        invoke(0xb800)
+                        assert m[0x5c0e]==item and m[0x75b]==p1
+                        count+=1
+    return count
 
 if __name__=='__main__':run()
