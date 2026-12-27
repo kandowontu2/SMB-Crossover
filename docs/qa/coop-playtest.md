@@ -16,6 +16,8 @@ To play as two Marios or two Luigis, confirm the same choice on controller 2 wit
 
 ## Partner controls
 
+The shared-camera build passed 62 controller runs from 1-1 into 1-2. Fifty finished on the first life. Twelve needed a checkpoint retry, including Luigi with Leonardo. All four Turtles reached 1-2 with both leads. See `coop-camera.json` and `coop-camera-reverse.json` for the separate tests with one player standing still.
+
 Use Left and Right to move and A to jump. Tap B for each shot. P2 can have two shots in flight. Changing aim leaves shots already in flight on their original paths.
 
 | Partner | What to try |
@@ -48,15 +50,15 @@ Mesen started all 102 leads with Mario and again with Luigi as the partner, incl
 
 ## Remaining checks
 
-Mario and Luigi each reached 1-2 with all four Final Fantasy partners in Mesen. Luigi with Black Mage lost one life. The other seven final routes kept all lives. These controller tests verify the partner's graphics pages and lead music owner on reentry. They do not verify every class pairing or hardware playback.
+Mario and Luigi each reached 1-2 with all four Final Fantasy partners in Mesen. Luigi with White Mage lost one life. The other seven final routes kept all lives. These controller tests verify the partner's graphics pages and lead music owner on reentry. They do not verify every class pairing or hardware playback.
 
-All 16 final SMB2 and Doki Doki Panic partner routes with Mario and Luigi reached 1-2 without losing a life. The checks cover reentry, not a full 1-2 crossing.
+All 16 final SMB2 and Doki Doki Panic partner routes with Mario and Luigi reached 1-2. Mario needed a checkpoint retry with Toad, Imajin and Papa. The checks cover reentry, not a full 1-2 crossing.
 
-Mesen reached 1-2 with Mario and Luigi each leading Samus, Bill and Lance. Luigi with Samus and Luigi with Lance each lost one life. The stage checks verify the lead, music owner, P2 identity and graphics page mappings during reentry. See `coop-stage-samus.json`, `coop-stage-bill.json` and `coop-stage-lance.json`.
+Mesen reached 1-2 with Mario and Luigi each leading Samus, Bill and Lance. Luigi with Lance lost one life. The stage checks verify the lead, music owner, P2 identity and graphics page mappings during reentry. See `coop-stage-samus.json`, `coop-stage-bill.json` and `coop-stage-lance.json`.
 
 The private build checks each named lead against every named partner with both Start and A. The results in `coop-menu-matrix.json` cover the OK and LOCK text, controller ownership, Select availability and restoration of the saved lead fields. This simulation sets the cursor directly. The separate Mesen test in `coop-cursor.json` starts from one lead per slot and uses controller two to visit every supported partner before starting with Mario. It does not establish a stage clear for each pairing.
 
-Mesen verified independent and simultaneous strokes in both Mario/Luigi orders on an earlier build. The test ROM redirects the opening area to the 2-2 water room, so the entry pipe and full crossing remain untested. See `coop-swim.json`. Separate simulated checks cover 35 movement IDs, three form values and four gravity phases. Pit and GB Pit share a movement ID.
+Mesen verified independent and simultaneous strokes in both Mario/Luigi orders on an earlier build. The test ROM redirects the opening area to the 2-2 water room, so the entry pipe and full crossing remain untested. See `coop-swim.json`. Separate simulated checks cover 39 movement IDs, three form values and four gravity phases. Pit and GB Pit share a movement ID.
 
 The Chip and Dale opening test in `coop-cd-pair.json` switches P2 to the other character and checks P1's variant and music owner in both orders. The stage tests in `coop-stage-chip.json` and `coop-stage-dale.json` use Mario and Luigi as leads.
 

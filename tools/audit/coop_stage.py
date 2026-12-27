@@ -10,7 +10,16 @@ GUNNERS={'samus':135,'bill':131,'lance':133}
 def check_gunner(q,partner,lead):
     pages={'samus':{'106':159,'94':147,'97':150},
            'bill':{'22':29,'30':37},'lance':{'82':118,'86':124}}
-    assert q['gunPages']==pages[partner]
+    # The reentry walk can land on a firing frame instead of WALK1.
+    # Both use the native pose map checked in check_native_poses.
+    expected=[pages[partner]]
+    if partner=='bill':
+        expected.extend([{'24':31,'30':37},{'22':29,'24':31,'30':37}])
+    if partner=='lance':
+        expected.append({'84':122,'86':124})
+    if partner=='samus':
+        expected.extend([{'101':154,'106':159,'97':150},{'101':154,**pages['samus']}])
+    assert q['gunPages'] in expected,q['gunPages']
     assert q['reentry']==[lead,GUNNERS[partner],lead//8]
     assert q['reentryWrites']>5 and q['finished']>=q['arrived']+32
     assert q['pole']<q['arrived'] and q['route'][-1][5:10]==[8,1,194,GUNNERS[partner],194]
@@ -192,8 +201,46 @@ end),emu.callbackType.write,0x5127)
  emu.setInput({right=true,b=not slow''')
     if partner in ('raph','mike_turtle'):
         script=script.replace('x>=1880 and (x<1900','x>=1908 and (x<1940')
+    if partner=='raph':
+        script=script.replace('x>=1908 and (x<1940','x>=1904 and (x<1924')
+    if partner and partner not in TURTLES:
+        script=script.replace(' emu.setInput({right=true,b=not slow', '''
+ if x>=720 and x<730 and r(0x1e)==0 then qm.hold=n%20<6 and -10 or n+12 end
+ if x>=2300 and x<2450 and x-u>50 and r(0x1e)==0 then
+  qm.waitForPartner=true
+ elseif x-u<35 or x>=2450 or x<2300 then qm.waitForPartner=false end
+ emu.setInput({right=true,b=not slow''')
+        script=script.replace('local cam=r(0x71d)', 'qm.startHold=n<32\n local cam=r(0x71d)')
+    # Start together on routes where P2 needs no head start. For the
+    # long gap wait before climbing the steps, even while airborne.
+    if partner in ('rygar','s2luigi','scrooge'):
+        script=script.replace('qm.startHold=n<32','qm.startHold=false')
+    if partner in ('lina','s2peach','mike'):
+        script=script.replace('qm.startHold=n<32','qm.startHold=n<(r(0x6002)==0 and 52 or 32)')
+    if partner in ('bill','gbpit','samus','mama','steve','imajin','s2toad','papa','lance','mike'):
+        lead=0 if partner in ('imajin','papa','s2toad') else 8
+        script=script.replace('if x>=2300 and x<2450 and x-u>50 and r(0x1e)==0 then',
+            f'if r(0x6002)=={lead} and x>=2290 and x<2440 and x-u>50 or x>=2300 and x<2450 and x-u>50 and r(0x1e)==0 then')
+        script=script.replace('right=true,b=not slow',f'left=r(0x6002)=={lead} and qm.waitForPartner and r(0x46)>0 and r(0x46)<128 or false,right=true,b=not slow')
+    if partner in ('s2luigi','rygar'):
+        script=script.replace('qm.startHold=false','qm.startHold=n<45').replace('and 52 or 32','and 65 or 48')
+    if partner=='lance':
+        script=script.replace('qm.startHold=n<32','qm.startHold=n<(r(0x6002)==8 and 40 or 32)')
+    if partner=='gbpit':
+        script=script.replace('stage_Main_costs>=5400','stage_Main_costs>=7000')
+    if partner=='rygar':
+        script=script.replace('qm.startHold=n<45','qm.startHold=n<(r(0x6002)==0 and 52 or 32)')
+    if partner=='mike':
+        script=script.replace('and 52 or 32','and 65 or 48').replace('x>=1600 and x<1780','x>=1690 and x<1780')
+    if partner=='s2luigi':
+        script=script.replace('x>=1690 and x<1810 and r(0x6002)==0','x>=1580 and x<1810 and r(0x6002)==0').replace('x<1760 and -10','x<1774 and -10')
+    if partner=='steve':
+        script=script.replace('qm.startHold=n<32','qm.startHold=n<(r(0x6002)==0 and 32 or 0)')
+        script=script.replace('if r(0x6002)==8 and x>=2290','if false and x>=2290').replace('x>=2300 and x<2450','r(0x6002)==0 and x>=2300 and x<2450')
+    if partner=='rygar':
+        script=script.replace('and 52 or 32','and 52 or 60')
     # Give the trailing partner room to catch up before the next running jump.
-    return script.replace("not solid(x+24,foot+1)", "not solid(x+(d==25 and 10 or 24),foot+1)").replace("right=true,b=not slow", "right=(x>=1440 or x-u<88 or r(0x1e)~=0 or jump(x,y+32,50)),b=not slow")
+    return script.replace("not solid(x+24,foot+1)", "not solid(x+(d==25 and 10 or 24),foot+1)").replace("right=true,b=not slow", "right=not qm.startHold and not qm.waitForPartner and (x>=1440 or x-u<88 or r(0x1e)~=0 or jump(x,y+32,50)),b=not slow")
 
 def check(result,powered,receipt,mirror=False,partner=False):
     for name,v in result['rows'].items():
