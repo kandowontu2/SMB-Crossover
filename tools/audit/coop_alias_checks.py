@@ -19,6 +19,8 @@ def run():
     remapped=bytearray(base)
     roll=M.roll_windows(remapped)
     fourth=M.fourth_windows(remapped)
+    from coop_giant import compose as giant
+    fourth.update(giant(remapped))
     assert all(trial[i]==remapped[i] for i in fourth)
     changed.difference_update(fourth)
     assert all(trial[i]==remapped[i] for i in roll)
@@ -33,7 +35,8 @@ def run():
         at=16+bank*8192+start
         changed.difference_update(range(at,at+size))
     assert not changed
-    single=N.verify_game(trial,names=('GOKU','SAMUS ARAN','MARIO','LUIGI','ROLL'),
+    single=N.verify_game(trial,names=('GOKU','SAMUS ARAN','MARIO','LUIGI','ROLL',
+        'MEGA GIANT MARIO','MADELINE','MR GIMMICK','DONKEY KONG','DONKEY KONG JR','SUNNY','ZELDA II LINK'),
         roster_source=C.source_parent(base),receipt_name='coop-solo-native.json')
     original=O.controller
     def observer(*a,**kw):

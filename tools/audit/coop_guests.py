@@ -2,6 +2,8 @@
 from pathlib import Path
 import json
 
+SPECIAL=('SUPERMAAA MARIO','KAMIKAZE MARIO','CELESTE MARIO','MADELINE','MARIO THE TANK','MINI MARIO','MEGA GIANT MARIO')
+
 FOURTH=(
     ('SMB2 MARIO','SMB2 LUIGI','SMB2 TOAD','SMB2 PEACH','IMAJIN','LINA','PAPA','MAMA'),
     ('MR GIMMICK','BUB','BOB','SONIC','SUPER SONIC'),
@@ -108,6 +110,7 @@ def route(text,row,luigi):
  """)
     text=text.replace(' if n%10==0 then',' if n>=125 and n<139 and r(0xdc)==1 and r(0xdd)==2 then qm.opposed=n end\n if n%10==0 then')
     checks=[f"assert(r({c['address']})=={c['value']},'P1 variant {key} lost')" for key,c in zip(row['variants'],row['checks'])]
+    checks.append(f"assert(r(0x7ffc)&128=={row['checks'][-1]['value']},'Madeline flag lost')")
     if row['name']=='GETSU FUMA':
         # Menu alias 5/4 is converted into independent gameplay identity 42.
         checks=["assert(r(0x6002)==42,'Getsu gameplay identity')"]
@@ -131,7 +134,20 @@ end),emu.callbackType.write,0x5125,0x5130)
         # The native SMB music route uses the same sentinel as Mario.
         text=text.replace('local owner=qm.expectedP1[1]','local owner=255')
     if row['slot']==0:
-        text=text.replace('local owner=qm.expectedP1[1]','local owner=255')
+        if row['name']=='MINI MARIO':
+            text+="""
+for _,addr in ipairs({0xf06f,0xa690}) do
+emu.addMemoryCallback(guarded(function(a)
+ if qm.stage_Main_costs and #qm.stage_Main_costs>=20 then
+  local key=string.format('%d:%04x',emu.convertAddress(a).address//8192,a)
+  qm.audioRoute=qm.audioRoute or {}
+  qm.audioRoute[key]=(qm.audioRoute[key] or 0)+1
+ end
+end),emu.callbackType.exec,addr)
+end
+"""
+        else:
+            text=text.replace('local owner=qm.expectedP1[1]','local owner=255')
         text=text.replace('qm.present=(qm.present or 0)+1',"""qm.present=(qm.present or 0)+1
   local pieces={}
   for i=0x200,0x2fc,4 do
@@ -145,6 +161,28 @@ end),emu.callbackType.write,0x5125,0x5130)
   """)
     if row['name']=='GETSU FUMA':
         text=text.replace('local owner=qm.expectedP1[1]','local owner=42')
+    if row['name']=='MEGA GIANT MARIO':
+        text+="""
+emu.addMemoryCallback(guarded(function(a)
+ if not qm.stage_Main_costs or #qm.stage_Main_costs<20 or r(0xa11c)~=128 or r(0xa11d)~=162 then return end
+ qm.masks=qm.masks or {}
+ qm.masks[tostring(r(0xa38b))]=true
+end),emu.callbackType.exec,0xa11e)
+"""
+        text=text.replace("  assert(found,", """  if n>=25 and n<50 and r(0x13c)==0 then
+   local top,bottom=0,0
+   for i=0x210,0x2fc,4 do
+    if r(i)<240 then
+     local bank=r(i+1)&0xc1
+     if bank==1 then top=top+1 end
+     if bank==65 then bottom=bottom+1 end
+    end
+   end
+   qm.giant=qm.giant or {}
+   qm.giant[tostring(n)]={top,bottom,r(0x14b),r(0x14c)}
+   assert(top>12 and bottom>12,'Giant body missing '..top..'/'..bottom)
+  end
+  assert(found,""")
     if row['name']=='ROLL':
         text+="""
 local upper=0
@@ -201,6 +239,12 @@ def check(result,luigi,receipt):
             assert raw==5 and slot==5
             raw=42
         owner=255 if slot==0 or name=='SMB1 BOWSER' else 0x82 if name=='ROGUE DAWN' else raw
+        if name=='MINI MARIO':
+            owner=41
+            assert q['audioRoute']['14:a690']>100,q['audioRoute']
+        if name=='MEGA GIANT MARIO':
+            assert {str(255^(1<<i)) for i in range(8)}<=set(q['masks'])
+            assert all(v[2:]==[168,170] for v in q['giant'].values())
         assert q['guest']==[raw,proto,rogue,lance,owner,8 if luigi else 0,194]
         assert q["present"]>=150
         if name in PRIVATE_PAGES:assert q.get('privateWrites') and q.get('partnerWrites'),name

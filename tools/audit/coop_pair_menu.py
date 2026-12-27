@@ -76,6 +76,8 @@ def compose(parent):
     image=bytearray(parent)
     roll_windows(image)
     fourth_windows(image)
+    from coop_giant import compose as giant
+    giant(image)
     visible_start(image)
     title=16+66*8192
     assert image[title+0xdae:title+0xdb0]==bytes.fromhex('4a 8a')
@@ -196,24 +198,18 @@ return:
 rts
 save:
 ldx $7309
-beq @brothers
 cpx #$11
 ; Vic and Parodius use P2's ExRAM for their option history and timers.
-beq @reject
-cpx #$20
-bcc @store
+bne @store
 reject:
 lda #$02
 sta $0105
 bne @consume
-brothers:
-lda $730a
-cmp #$02
-bcc @store
-sbc #$05
-cmp #$02
-bcs @reject
 store:
+; The partner form is uninitialized until both selections commit.
+lda $7ffc
+and #$80
+sta $5daa
 lda $6002
 sta $0767
 lda $730a
@@ -252,6 +248,10 @@ bne @chosen
 accept:
 ldx $6002
 chosen:
+lda $7ffc
+and #$7f
+ora $5daa
+sta $7ffc
 lda #$00
 sta $5daa
 lda $076b
@@ -295,7 +295,6 @@ ora $04ae
 ora $0774
 bne @done
 ldy $7309
-beq @brother
 cpx #$02
 beq @second
 cpy #$11
@@ -304,6 +303,8 @@ cpy #$20
 bcc @available
 bcs @locked
 second:
+cpy #$00
+beq @brother
 cpy #$02
 bcc @available
 bcs @locked

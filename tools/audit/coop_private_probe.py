@@ -49,7 +49,8 @@ def run(fire=False,both=False,impact=False,natural=False,guests=False,luigi=Fals
     if guests:receipt="coop-guests-luigi.json" if luigi else "coop-guests.json"
     if guests and guests[0]!='MEGA MAN':receipt='coop-expanded-luigi.json' if luigi else 'coop-expanded.json'
     if guests:
-        from coop_guests import ROW2,LAND,FOURTH
+        from coop_guests import ROW2,LAND,FOURTH,SPECIAL
+        if guests[0] in SPECIAL:receipt='coop-special-luigi.json' if luigi else 'coop-special.json'
         for i,group in enumerate(FOURTH):
             if guests[0] in group:
                 receipt=f"coop-fourth-{i}-{'luigi' if luigi else 'mario'}.json"
