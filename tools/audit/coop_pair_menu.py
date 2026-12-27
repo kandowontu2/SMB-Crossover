@@ -32,6 +32,7 @@ def roll_windows(image):
 def compose(parent):
     image=bytearray(parent)
     roll_windows(image)
+    visible_start(image)
     title=16+66*8192
     assert image[title+0xdae:title+0xdb0]==bytes.fromhex('4a 8a')
     assert image[title+0xdcf:title+0xde1]==bytes.fromhex('24 24 24 24 24 24 1c 1d 0a 1b 1d 24 24 24 24 24 24 24')
@@ -59,6 +60,45 @@ def compose(parent):
     assert image[at:at+len(code)]==image[ref:ref+len(code)]
     image[at:at+len(code)]=code
     return bytes(image)
+
+def visible_start(image):
+    # Keep PPUMASK consistent with its mirror during foreground selector loads.
+    # Enter the same forced CHR publish after its nonzero flag test, preserving
+    # the original reload flag around the publisher's unconditional clear.
+    fixed=16+126*8192
+    assert image[fixed+0x92:fixed+0xae]==bytes.fromhex('ad4601d0034c2781ad450148a9be8d1551203da0aa688d15518a4c22')
+    assert image[fixed+0x122:fixed+0x128]==bytes.fromhex('a2008e460160')
+    at=16+14*8192+0x42e
+    before=bytes.fromhex('ad077349080d71078500f0038e0120982098a4aa689500e8e008d0f8ad460148a9018d4601209280688d4601')
+    assert image[at:at+len(before)]==before
+    after=assemble("""
+lda $7307
+cmp #$02
+bne @other
+lda #$08
+other:
+eor #$08
+ora $0771
+sta $00
+beq @visible
+stx $2001
+visible:
+tya
+jsr $a498
+ldx #$f8
+pop:
+pla
+sta $08,x
+inx
+bne @pop
+lda $0146
+pha
+jsr $809a
+pla
+sta $0146
+""",0xa42e)
+    assert len(after)==len(before)
+    image[at:at+len(before)]=after
 
 MENU="""
 lda $7307
@@ -97,10 +137,9 @@ ora $6003
 eor $6003
 sta $7308
 stx $6003
-lda $7307
-cmp #$02
+ldy $7307
+cpy #$02
 bne @return
-lda $7308
 and #$90
 beq @return
 confirm:
@@ -115,6 +154,9 @@ save:
 ldx $7309
 beq @brothers
 cpx #$11
+; Vic and Parodius use P2's ExRAM for their option history and timers.
+beq @reject
+cpx #$18
 bcc @store
 reject:
 lda #$02
@@ -151,25 +193,22 @@ lda $73dd
 beq @accept
 ; P2 Proto Man uses the high bit, with the low bit retaining Buster behavior.
 ldx #$81
-lda #$00
-beq @chosen
+bne @chosen
 plain:
 lda $730a
 cmp #$02
-bcc @normalAlt
+bcc @accept
 sbc #$05
 cmp #$02
 bcs @reject
 asl a
 adc #$0a
 tax
-lda #$00
-beq @chosen
-normalAlt:
-lsr a
+bne @chosen
 accept:
 ldx $6002
 chosen:
+lda #$00
 sta $5daa
 lda $076b
 sta $73dd
@@ -182,8 +221,7 @@ sta $730a
 stx $0768
 lda #$c2
 sta $0767
-; A deferred music start may return to the selector before launch.
-; The committed pair must not be interpreted as a fresh P2 choice.
+; Publish the restored lead before running the foreground loader.
 inc $076a
 rts
 """
@@ -217,6 +255,8 @@ beq @brother
 cpx #$02
 beq @second
 cpy #$11
+beq @locked
+cpy #$18
 bcc @available
 bcs @locked
 second:

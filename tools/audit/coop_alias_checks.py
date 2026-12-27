@@ -24,6 +24,7 @@ def run():
             (109,0x880,len(K.assemble(M.MENU,0xa880))),
             (109,0x970,len(K.assemble(K.DRAW,0xa970))),(126,0x41a,45),(66,0x10c0,20)]
     ranges.append((120,0xa9c,len(K.assemble(M.STATUS,0xaa9c))))
+    ranges.append((14,0x42e,44))
     ranges.extend([(66,0xdae,1),(66,0xdcf,18)])
     for bank,start,size in ranges:
         at=16+bank*8192+start

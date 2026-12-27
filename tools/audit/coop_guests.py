@@ -2,6 +2,8 @@
 from pathlib import Path
 import json
 
+LAND=('LEONARDO','RAPHAEL','MICHELANGELO','DONATELLO','POPO','NANA','ALEX','RYAN','FF FIGHTER','FF WHITE MAGE','FF BLACK MAGE','FF THIEF','SUNNY','RASH','ZITZ')
+
 NAMES=('MEGA MAN','PROTO MAN','SAMUS ARAN','BILL RIZER','LANCE BEAN')
 ROW2=('SCROOGE MCDUCK','DARKWING DUCK','BASS','QUICK MAN','RYU HAYABUSA','SHINOBI','THOMAS','SOPHIA III','METAL STORM','KIRBY','META KNIGHT','CHIP','DALE','LITTLE MAC','DOC LOUIS','MIKE TYSON','MIKE JONES','JAY MCCRAY','STEVE HERMANN')
 MORE=('LINK','ZELDA II LINK','SIMON BELMONT','GRANT','SYPHA','ALUCARD','GETSU FUMA','PIT','GB PIT','RYGAR','KARNOV','ROGUE DAWN')
@@ -144,6 +146,12 @@ end),emu.callbackType.write,0x5124,0x5130)
     return text.replace('>=186','>=260').replace('#audio.frames<=192','#audio.frames<=640')+"""
 emu.addMemoryCallback(guarded(function(a)
  if not qm.pair_selection or qm.first_stage_frame then return end
+ if emu.convertAddress(a).address//8192~=62 then return end
+ assert(r(0x7b00)==0xa9 and r(0x7b80)==0x3f,'Wrong CHR source for loader')
+ qm.verifiedMount=(qm.verifiedMount or 0)+1
+end),emu.callbackType.exec,0xa22d)
+emu.addMemoryCallback(guarded(function(a)
+ if not qm.pair_selection or qm.first_stage_frame then return end
  if emu.convertAddress(a).address//8192~=66 then return end
  if a==0xa7fc or a==0xa7fe or a==0xa806 or a==0xa824 or a==0xa832 then
   qm.admit=qm.admit or {}
@@ -168,6 +176,7 @@ def check(result,luigi,receipt):
         owner=255 if slot==0 else 0x82 if name=='ROGUE DAWN' else raw
         assert q['guest']==[raw,proto,rogue,lance,owner,8 if luigi else 0,194]
         assert q["present"]>=150
+        if name in ('SUNNY','ZELDA II LINK'):assert q.get('verifiedMount')==1,name
         if slot==1:assert q['browse'][0]!=proto
         assert q.get('opposed') and q.get('airborne') and q.get('landed'),name
         assert q.get('p1moved'),name

@@ -40,7 +40,7 @@ def check_transitions(image):
                 assert m[0x5daa]==form and m[0x5dac]==0
     return 39
 
-def run(fire=False,both=False,impact=False,natural=False,guests=False,luigi=False,mega=False,camera=False,stage=False,alt=None):
+def run(fire=False,both=False,impact=False,natural=False,guests=False,luigi=False,mega=False,camera=False,stage=False,alt=None,delay=0):
     fire=fire or impact
     fire=fire or both
     receipt="coop-four-shots.json" if both else "coop-fire-fixture.json" if fire else "coop-private-probe.json"
@@ -49,8 +49,10 @@ def run(fire=False,both=False,impact=False,natural=False,guests=False,luigi=Fals
     if guests:receipt="coop-guests-luigi.json" if luigi else "coop-guests.json"
     if guests and guests[0]!='MEGA MAN':receipt='coop-expanded-luigi.json' if luigi else 'coop-expanded.json'
     if guests:
-        from coop_guests import ROW2
+        from coop_guests import ROW2,LAND
+        if guests[0] in LAND:receipt='coop-land-luigi.json' if luigi else 'coop-land.json'
         if guests[0]=='GRANT':receipt='coop-cadence.json'
+        if guests[0]=='ZELDA II LINK':receipt='coop-mount-luigi.json' if luigi else 'coop-mount.json'
         if guests[0]=='SMB3 MARIO':receipt='coop-smb3-luigi.json' if luigi else 'coop-smb3.json'
         if guests[0] in ROW2:receipt='coop-row2-luigi.json' if luigi else 'coop-row2.json'
         if guests[0]=='ROLL':receipt='coop-roll-luigi.json' if luigi else 'coop-roll.json'
@@ -61,6 +63,9 @@ def run(fire=False,both=False,impact=False,natural=False,guests=False,luigi=Fals
     if camera:receipt="coop-camera.json"
     if alt:receipt=f"coop-p2-{alt}.json"
     if stage:receipt="coop-stage-powered.json" if stage=='powered' else "coop-stage.json"
+    if delay:
+        assert guests==('SUNNY',) and luigi and delay in (1,7,19)
+        receipt=f'coop-sunny-wait-{delay}.json'
     parent=native.Lives.T.B.ROM.read_bytes()
     assert sha256(parent).hexdigest()=='0293b56c55700e0ae3627921847c9475acbc3deae64cdbdc04ea0e28336dbb39'
     import compose_deferred_music_1226 as C
@@ -192,6 +197,15 @@ end),emu.eventType.endFrame)
         if guests:
             from coop_guests import route
             text=route(text,args[1],luigi)
+            if delay:
+                at=16+1048576+743*1024+768
+                expected=','.join(map(str,image[at:at+256]))
+                text=text.replace(' qm.pair_selection=',f' qm.delay={delay}\n for n=1,qm.delay do coroutine.yield() end\n qm.pair_selection=')
+                text=text.replace(' qm.verifiedMount=',f'''
+ local expected={{{expected}}}
+ for i=1,256 do assert(r(0x7aff+i)==expected[i],'Loader mismatch at '..i) end
+ qm.validatedBytes=256
+ qm.verifiedMount=''')
         if camera:
             from coop_camera import route
             text=route(text)
