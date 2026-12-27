@@ -72,7 +72,7 @@ def route(text,powered,partner=False):
                               "if n==150 then assert((qm.ringChecks or 0)>0,'No visible stage shots') end")
     if partner in ('scrooge','mike'):
         script=script.replace('or x>=2270','or r(0x6002)==0 and x>=2270')
-    if partner in ('pit','gbpit','sophia','bass'):
+    if partner in ('pit','gbpit','sophia','bass','jay','steve'):
         # Luigi's long jump from the last pipe otherwise lands inside the
         # first gap. Release run on the descent to land before the lip.
         script=script.replace('b=not slow','b=not slow and not (r(0x6002)==8 and x>=915 and x<1070)')
@@ -80,7 +80,7 @@ def route(text,powered,partner=False):
  if r(0x761)==1 and''')
     if partner=='gbpit':
         script=script.replace('x>=1960 and x<2030 then qm.hold=n+10','x>=1900 and x<2030 then qm.hold=x<1990 and -10 or n+10')
-    if partner=='bass':
+    if partner in ('bass','jay','steve'):
         # Land between the first two pits before pressing A again.
         script=script.replace('x<1070','x<1150')
     if partner:
@@ -104,6 +104,8 @@ emu.addMemoryCallback(guarded(function(a,v)
  local page=qm.upper*256+v
  local gb=r(0x76b)==1
  if r(0x768)==17 then assert(page==708,'Reentry Mike graphics '..page)
+ elseif r(0x768)==49 then assert(r(0x14e)==216 and page==216,'Reentry Jay graphics '..page)
+ elseif r(0x768)==81 then assert(r(0x14e)==220 and page==220,'Reentry Steve graphics '..page)
  elseif r(0x768)==3 or r(0x768)==11 then assert(page>=412 and page<=421,'Reentry Chip/Dale graphics '..page)
  elseif r(0x768)==21 then assert(page>=114 and page<=116,'Reentry Scrooge graphics '..page)
  elseif r(0x768)==139 then assert(page>=135 and page<=139,'Reentry Bass graphics '..page)

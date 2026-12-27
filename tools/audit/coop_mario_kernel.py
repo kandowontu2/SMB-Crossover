@@ -359,6 +359,7 @@ sta $016c
 lda #$a8
 sta $016d
 lda $0768
+and #$9f
 cmp #$15
 lda #$f7
 adc #$00
@@ -484,6 +485,7 @@ bcc @common
 skip:
 dex
 bpl @enemy
+returnTouch:
 rts
 item:
 lda $1f,x
@@ -507,8 +509,7 @@ and #$e5
 cmp #$05
 bne @touch
 jsr @swordHit
-bcc @touch
-rts
+bcs @returnTouch
 touch:
 lda $5da9
 sec

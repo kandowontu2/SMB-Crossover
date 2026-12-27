@@ -72,19 +72,21 @@ def records(image):
     for offset in mike[50:64]:
         start=256+offset
         assert mike[start]==16 and max(mike[start+1:start+17:4])<64
-    out=assemble(DIRECT+scan+'\n.org aa90\n'+YOYO,0xa980)
+    out=assemble(DIRECT+scan+'\n.org aa98\n'+YOYO,0xa980)
     assert len(out)<=314,len(out)
     out=out.ljust(314,b'\xea')
     out+=bytes(p&255 for p,_ in rows)+bytes(192+(p>>8) for p,_ in rows)+bytes(b for _,b in rows)
     assert len(out)==398
     for name,index in (('STAND',0),('WALK1',1)):
         out+=simon_frame(name,index)
-    return out
+    assert len(out)==426
+    # Direct CHR selectors, page, Jay/Steve poses, Mike poses.
+    return out+bytes.fromhex('828080 c4d8dc 00010201040004 00010201030504')
 
 DIRECT="""
 ldy $0768
 cpy #$11
-beq @mike
+bcs @mike
 cpy #$01
 beq @mega
 cpy #$03
@@ -99,14 +101,26 @@ pha
 lda #$e1
 sta $7da1
 sta $5116
-lda #$82
+tya
+lsr a
+lsr a
+lsr a
+lsr a
+lsr a
+tay
+lda $ab2a,y
 sta $73e7
-lda #$02
+; Physical pages below 256 still need the direct publisher enabled.
+lda #$01
 sta $73ee
-lda #$c4
+lda $ab2d,y
 sta $014e
 inc $0146
-lda @mikePose,x
+lda $ab30,x
+cpy #$00
+bne @direction
+lda $ab37,x
+direction:
 bit $5da2
 bvc @rightMike
 clc
@@ -119,8 +133,6 @@ lda #$c1
 sta $0a
 ldy #$00
 jmp @read
-mikePose:
-.hex 00010201030504
 dale:
 txa
 clc
@@ -292,7 +304,7 @@ POINTER="""
 lda $0768
 cmp #$11
 bne @draw
-jsr $aa90
+jsr $aa98
 draw:
 lda $013c
 rts

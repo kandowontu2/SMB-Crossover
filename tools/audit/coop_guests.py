@@ -36,9 +36,10 @@ def route(text,row,luigi):
   pairPad=0
   for n=1,12 do coroutine.yield()end
  end
+ qm.mikeLead=r(0x730b)&96
  qm.cdLead=r(0x5fe1)
  local raw=r(0x6002)
- local playable=raw==7 or (raw==16 and r(0x730b)&96==0) or raw==11 or raw==14 or (raw==12 and r(0x73df)==0) or (raw==9 and r(0x5feb)==0 and r(0x5fe5)&32==0) or (raw==10 and r(0x5fe5)&64==0)
+ local playable=raw==7 or raw==16 or raw==11 or raw==14 or (raw==12 and r(0x73df)==0) or (raw==9 and r(0x5feb)==0 and r(0x5fe5)&32==0) or (raw==10 and r(0x5fe5)&64==0)
  if SLOT>6 and not playable or SLOT==5 and r(0x5fe7)~=0 or SLOT==2 and r(0x5fee)~=0 then
   checkTurn('P2','LOCK')
   edge(16)
@@ -46,6 +47,7 @@ def route(text,row,luigi):
   checkTurn('P2','LOCK')
  end
  edge(32)
+ if SLOT==15 then assert(r(0x730b)&96~=qm.mikeLead,'Mike alternate') end
  if SLOT==13 then assert(r(0x5fe1)~=qm.cdLead,'Chip alternate') end
  if SLOT==3 then assert(r(0x6c05)~=qm.expectedP1[4],'P2 alternate did not change')
  elseif SLOT>=2 then assert(r(0x6002)==qm.expectedP1[1] and r(0x5fee)==qm.expectedP1[3] and r(0x6c05)==qm.expectedP1[4],'P2 changed P1 alternate') end
@@ -66,6 +68,7 @@ def route(text,row,luigi):
 """.replace('SLOT',str(row['slot']))+text[b:]
     text=text.replace('start=p==16,select=p==32','start=p==16,select=p==32,left=p==2,right=p==1,up=p==8,down=p==4')
     text=text.replace('and qm.bank0==(r(0x6002)==8 and 132 or 14)','')
+    if row['slot']==15:text=text.replace('qm.phaseNow={',"if n>=30 then assert(r(0x730b)&96==qm.mikeLead,'Mike group lead changed') end\n  qm.phaseNow={")
     if row['slot']==13:text=text.replace('qm.phaseNow={',"if n>=30 then assert(r(0x5fe1)==qm.cdLead,'Chip lead changed') end\n  qm.phaseNow={")
     text=text.replace('qm.phaseNow={','qm.guest={r(0x6002),r(0x73dd),r(0x5fee),r(0x6c05),r(0x72da),r(0x768),r(0x767)}\n  qm.phaseNow={')
     if luigi:

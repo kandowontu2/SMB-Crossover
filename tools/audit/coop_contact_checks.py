@@ -216,8 +216,8 @@ def check_direct(image):
         return image[16+n*8192:16+(n+1)*8192]
     m[0xa000:0xc000]=bank(119)
     cases=0
-    for hero,form in ((1,0),(1,1),(1,2),(3,0),(11,0),(17,0)):
-        data=bank(12 if hero==1 else 97 if hero==17 else 80)
+    for hero,form in ((1,0),(1,1),(1,2),(3,0),(11,0),(17,0),(49,0),(81,0)):
+        data=bank(12 if hero==1 else 97 if hero>=17 else 80)
         for pose,left,free in product(range(7),(0,1),(0,2,60)):
             if hero==1:
                 i=(0,1,2,3,10,5,11)[pose]+16*bool(form)
@@ -225,10 +225,10 @@ def check_direct(image):
                 for _ in range(2*i+1-left):
                     p+=1+data[p]
                 page=bank(127)[239+i]
-            elif hero==17:
-                i=(0,1,2,1,3,5,4)[pose]+7*left
+            elif hero>=17:
+                i=((0,1,2,1,3,5,4) if hero==17 else (0,1,2,1,4,0,4))[pose]+7*left
                 p=256+data[50+i]
-                page=708&255
+                page={17:196,49:216,81:220}[hero]
                 assert data[p]==16
             else:
                 i=(1,4,5,6,14,16,17)[pose]+25*(hero==11)
@@ -252,7 +252,8 @@ def check_direct(image):
                 cpu.step()
                 if m[0x5116]!=old:m[0xc000:0xe000]=bank(m[0x5116]&127)
             assert cpu.pc==0x8000 and cpu.sp==255 and m[0x7da1]==m[0x5116]==190
-            assert m[0x14e]==page and m[0x73e7]==(0 if hero==1 else 130 if hero==17 else 129)
+            if hero>=17:assert m[0x73ee]==1
+            assert m[0x14e]==page and m[0x73e7]==(0 if hero==1 else 130 if hero==17 else 128 if hero>17 else 129)
             assert m[0x200:0x300]==expected,(hero,form,pose,left,free)
             cases+=1
     return cases

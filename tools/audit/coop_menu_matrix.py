@@ -13,7 +13,7 @@ PARTNERS = {
     'PROTO MAN':129, 'SAMUS ARAN':135, 'BILL RIZER':131, 'LANCE BEAN':133,
     'LINK':5, 'ZELDA II LINK':7, 'SIMON BELMONT':13, 'PIT':9, 'GB PIT':9,
     'RYGAR':137, 'SCROOGE MCDUCK':21, 'BASS':139, 'RYU HAYABUSA':141,
-    'SOPHIA III':143, 'CHIP':3, 'DALE':11,'MIKE JONES':17,
+    'SOPHIA III':143, 'CHIP':3, 'DALE':11,'MIKE JONES':17,'JAY MCCRAY':49,'STEVE HERMANN':81,
 }
 
 def check(image, rows):
@@ -22,7 +22,7 @@ def check(image, rows):
     cpu=MPU(memory=bytearray(65536))
     m=cpu.memory
     # Slot, raw identity and the alternates that P2 can change with Select.
-    saved=(0x7309,0x6002,0x730a,0x73dd,0x6c05,0x73f8,0x5fe0,0x5fe1,0x7ffc)
+    saved=(0x7309,0x730b,0x6002,0x730a,0x73dd,0x6c05,0x73f8,0x5fe0,0x5fe1,0x7ffc)
     # Preserve other slots' dormant flags. Only clear the target slot's
     # selector fields and the values we explicitly exercise restoring.
     selectors={slot:set(saved) for slot in range(32)}
@@ -60,7 +60,7 @@ def check(image, rows):
         raise AssertionError(hex(cpu.pc))
 
     accepted=locked=0
-    selectable={0,1,3,4,6,13}
+    selectable={0,1,3,4,6,13,15}
     for name,lead in rows.items():
         m[:0x8000]=bytes(0x8000)
         select(lead)
@@ -76,8 +76,6 @@ def check(image, rows):
         for other,partner in rows.items():
             m[:0x8000]=snapshot
             select(partner)
-            if name in ('JAY MCCRAY','STEVE HERMANN') and partner['slot']!=15:
-                assert m[0x730b]==snapshot[0x730b]
             m[0x4ae]=0
             tick(0,0)
             ok=other in PARTNERS

@@ -20,14 +20,14 @@ def run():
     matrix=check_menu(image,roster(audit.C.source_parent(base)))
     assert proof['native_pose_checks']==420
     from coop_contact_checks import check_disc,check,check_pogo,check_direct
-    assert check_direct(image)==252
+    assert check_direct(image)==336
     assert check_disc(image)==check_disc(image,17)==396 and check_pogo(image)==96
     contacts=check(image)
     assert contacts['trajectories']==216 and contacts['sword_bounds']==3168
-    partners={'bass':139,'ryu':141,'sophia':143,'scrooge':21,'chip':3,'dale':11,'mike':17}
+    partners={'bass':139,'ryu':141,'sophia':143,'scrooge':21,'chip':3,'dale':11,'mike':17,'jay':49,'steve':81}
     for name in ('private-probe','stage','stage-gbpit','stage-rygar','pit-pair','row2','roll',
-                 'p2-link','p2-simon','p2-z2','p2-cane','p2-mega','cd-pair','p2-chip','p2-dale','stage-chip','stage-dale',
-                 'p2-mike','stage-mike','p2-scrooge','stage-scrooge','p2-bass','p2-ryu','p2-sophia','stage-bass','stage-ryu','stage-sophia',
+                 'p2-link','p2-simon','p2-z2','p2-cane','p2-mega','cd-pair','js-pair','p2-chip','p2-dale','stage-chip','stage-dale',
+                 'p2-jay','p2-steve','stage-jay','stage-steve','p2-mike','stage-mike','p2-scrooge','stage-scrooge','p2-bass','p2-ryu','p2-sophia','stage-bass','stage-ryu','stage-sophia',
                  'p2-rygar','p2-proto','p2-samus','contra-pair','solo-native','alias-sound'):
         result=read(name)
         assert result['passed'] and result['candidate_SHA256']==digest,name
@@ -56,6 +56,8 @@ def run():
             continue
         if name.startswith('p2-') or name=='contra-pair':
             assert result['mega_checks_passed'] and len(result['rows'])==2
+        if name=='js-pair':
+            assert result['mega_checks_passed'] and set(result['rows'])=={'JAY MCCRAY','STEVE HERMANN'}
         if name=='cd-pair':
             assert result['mega_checks_passed'] and set(result['rows'])=={'CHIP','DALE'}
             for lead,partner in (('CHIP',11),('DALE',3)):
@@ -66,7 +68,7 @@ def run():
             assert result['mega_checks_passed'] and set(result['rows'])=={'PIT','GB PIT'}
         if name=='private-probe':
             assert result['dual_checks_passed'] and result['synthetic_rejoin_checks']==768
-            assert result['synthetic_swim_checks']==252
+            assert result['synthetic_swim_checks']==276
         if name=='solo-native':
             assert len(result['rows'])==12
         if name=='alias-sound':

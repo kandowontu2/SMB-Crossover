@@ -3,7 +3,7 @@ from pathlib import Path
 import json
 
 DUO=('chip','dale')
-ROW_TWO={'mike':(15,17,196,196,4,4),'chip':(13,3,163,157,5,6),'dale':(13,11,163,159,5,6),'scrooge':(8,21,167,168,9,9),'bass':(9,139,224,225,12,12),'ryu':(10,141,231,231,5,5),'sophia':(11,143,239,240,6,7)}
+ROW_TWO={'jay':(15,49,216,216,4,4),'steve':(15,81,220,220,4,4),'mike':(15,17,196,196,4,4),'chip':(13,3,163,157,5,6),'dale':(13,11,163,159,5,6),'scrooge':(8,21,167,168,9,9),'bass':(9,139,224,225,12,12),'ryu':(10,141,231,231,5,5),'sophia':(11,143,239,240,6,7)}
 
 def route(text,row,mode):
     text=text.replace('if a==0x5120 then qm.bank0=v','if a==0x5130 then qm.upper=v&3 elseif a==0x5121 then qm.shared=(qm.upper or 0)*256+v elseif a==0x5120 then qm.bank0=v').replace('write,0x5120,0x5127)','write,0x5120,0x5130)')
@@ -68,7 +68,17 @@ def route(text,row,mode):
   for j=1,15 do coroutine.yield() end
  end
  assert(r(0x7309)==SLOT and r(0x6002)==RAW,'P2 row 2 '..r(0x7309)..'/'..r(0x6002))
- qm.pair_selection=""".replace('SLOT',str(slot)).replace('RAW',str(14 if mode in DUO else 16 if mode=="mike" else slot)))
+ qm.pair_selection=""".replace('SLOT',str(slot)).replace('RAW',str(14 if mode in DUO else 16 if slot==15 else slot)))
+        if slot==15:
+            text=text.replace(' qm.pair_selection=',""" for j=1,3 do
+  if r(0x730b)&96==TARGET then break end
+  pairPad=32
+  for k=1,4 do coroutine.yield() end
+  pairPad=0
+  for k=1,15 do coroutine.yield() end
+ end
+ assert(r(0x730b)&96==TARGET,'P2 Mike group variant')
+ qm.pair_selection=""".replace('TARGET',str(ROW_TWO[mode][1]-17)))
         if mode in DUO:
             text=text.replace(' qm.pair_selection=',""" if r(0x5fe1)~=VARIANT then
   pairPad=32
@@ -78,6 +88,27 @@ def route(text,row,mode):
  end
  assert(r(0x5fe1)==VARIANT,'P2 variant')
  qm.pair_selection=""".replace('VARIANT',str(DUO.index(mode))))
+    same_slot=mode=='jspair'
+    if same_slot:
+        mode='steve' if row['name']=='JAY MCCRAY' else 'jay'
+        a=text.index(" assert(r(0x7309)==0,'P1 input during P2 selection')")
+        b=text.index(' qm.pair_selection=',a)
+        text=text[:a]+"""
+ assert(r(0x7309)==15,'P2 Mike group')
+ qm.leadVariant=r(0x730b)&96
+ for step=1,2 do
+  pairPad=32
+  for j=1,4 do coroutine.yield() end
+  pairPad=0
+  for j=1,15 do coroutine.yield() end
+  if r(0x730b)&96==96-qm.leadVariant then break end
+ end
+ assert(r(0x730b)&96==96-qm.leadVariant,'Jay/Steve switch')
+"""+text[b:]
+        text=text.replace("  qm.phaseNow=", """  if n>=30 then
+   assert(r(0x730b)&96==qm.leadVariant and r(0x72da)==16,'Jay/Steve lead or music changed '..r(0x72da))
+  end
+  qm.phaseNow=""")
     if mode=='cdpair':
         text=text.replace('>=186','>=260').replace('#audio.frames<=192','#audio.frames<=360')
         mode='dale' if row['name']=='CHIP' else 'chip'
@@ -187,6 +218,8 @@ end),emu.callbackType.write,0x5127,0x5130)
     text=text.replace('right=n>=70','b=n==35 or n==43 or (n>=92 and n<97),right=n>=70')
     if mode in ('pit','gbpit'):
         text=text.replace('n==35 or n==43','(n>=35 and n<=40) or n==43')
+    if same_slot:
+        text=text.replace('n==35 or n==43','(n>=34 and n<=37) or (n>=42 and n<=45)').replace('>=186','>=280').replace('#audio.frames<=192','#audio.frames<=640')
     if mode in ROW_TWO or mode in ('mega',True,'helmet','samus','bill','lance','contra','rygar','proto'):
         text+="""
 local previousC
@@ -202,7 +235,7 @@ emu.addMemoryCallback(guarded(function(a)
  qm.restores=(qm.restores or 0)+1
 end),emu.callbackType.exec,0xa892)
 """
-    if mode in DUO or mode in ('mike','mega',True,'helmet'):
+    if mode in DUO or mode in ('jay','steve','mike','mega',True,'helmet'):
         text=text.replace('address//8192~=120','address//8192~=119').replace('exec,0xac37','exec,0xa980').replace('exec,0xa892','exec,0xa970').replace('if not previousC or emu.convertAddress(a).address//8192~=119','if not previousC or emu.convertAddress(a).address//8192~=109')
     if mode in ('samus','bill','lance','contra'):
         text=text.replace('>=186','>=250').replace('#audio.frames<=192','#audio.frames<=400')
@@ -252,6 +285,11 @@ end),emu.callbackType.exec,0xa892)
    qm.poses[tostring(n)]={r(0x14e),qm.bank7,count,r(0x5dac),r(0x5dad),r(0x5db0),r(0x5db1),r(0x5d9e),r(0x6002),r(0x768)}
   end
 """
+    if same_slot:
+        # The input poll may see the last completed OAM while logic advances.
+        observe=observe.replace('r(i+3)==r(0x5dae) or r(i+3)==r(0x5daf)',
+            'r(i+3)==r(0x5dae) or r(i+3)==r(0x5daf) or r(i+3)==qm.lastA or r(i+3)==qm.lastB').replace(
+            '   if n==50 then','   qm.lastA,qm.lastB=r(0x5dae),r(0x5daf)\n   if n==50 then')
     if mode=='scrooge':
         text=text.replace('b=n==35 or n==43 or (n>=92 and n<97)', 'b=(n>=35 and n<40) or n>=96,down=n>=96')
         observe=observe.replace("if n==50 then assert(pellets==2,'missing Buster graphics') end","assert(pellets==0,'Unexpected cane shot')")
@@ -284,7 +322,10 @@ def check(result,requested,receipt):
         if requested=='cdpair':
             assert q['leadVariant']==int(name=='DALE')
             mode='dale' if name=='CHIP' else 'chip'
-        lead=14 if requested=='cdpair' else 6 if requested=='pitpair' else 3 if requested=='contra' else 0 if name=='MARIO' else 8
+        if requested=='jspair':
+            assert q['leadVariant']==(32 if name=='JAY MCCRAY' else 64)
+            mode='steve' if name=='JAY MCCRAY' else 'jay'
+        lead=16 if requested=='jspair' else 14 if requested=='cdpair' else 6 if requested=='pitpair' else 3 if requested=='contra' else 0 if name=='MARIO' else 8
         poses=q['poses']
         print(name,poses['30'],poses['50'],poses['90'],poses['130'])
         if mode in ('pit','gbpit'):
@@ -338,6 +379,7 @@ def check(result,requested,receipt):
             assert any(poses[str(n)][7]==192 and poses[str(n+1)][7]<192 for n in range(100,150))
         elif mode in ROW_TWO and mode!='mike':
             _,_,idle,jump,count,air=ROW_TWO[mode]
+            if mode in ('jay','steve'):assert all(p[0]==p[1]==idle for p in poses.values())
             assert q['restores']>120 and q['ringChecks']>0
             assert poses['30'][::2][:2]==[idle,count] and poses['90'][::2][:2]==[jump,air]
         elif mode in ('rygar','mike'):
@@ -375,6 +417,7 @@ def check(result,requested,receipt):
     if mode=='gbpit':result['scope']=result['scope'].replace('P2 Pit','P2 GB Pit')
     if requested=='pitpair':result['scope']='Pit and GB Pit in both orders, independent variants, P1 music owner, P2 jump and two shots.'
     if mode in ROW_TWO:result['scope']='P2 '+mode+' selection, native sprites, jumps and two shared shots. Basic movement and weapons only.'
+    if requested=='jspair':result['scope']='Jay and Steve in both orders, P1 variant and music owner, P2 movement and shots.'
     if requested=='cdpair':result['scope']='Chip and Dale in both orders, P1 music owner, separate P2 jump and shots.'
     if mode=='scrooge':result['scope']='P2 Scrooge cane swing, jump and Down+B floor bounce with both leads.'
     if mode=='mike':result['scope']='Mike P2, one returning yo-yo, both facings, Mario and Luigi leads.'

@@ -68,7 +68,7 @@ def check_swimming(image):
     from py65.devices.mpu6502 import MPU
     base=16+43*8192
     cases=0
-    for partner in (0,8,10,12,1,129,135,131,133,137,139,141,143,21,3,11,17,5,7,13,9):
+    for partner in (0,8,10,12,1,129,135,131,133,137,139,141,143,21,3,11,17,49,81,5,7,13,9):
         for form in range(3):
             for phase in range(4):
                 cpu=MPU()
@@ -130,6 +130,9 @@ def run(fire=False,both=False,impact=False,natural=False,guests=False,luigi=Fals
     if mega=='pit':receipt="coop-p2-pit.json"
     if mega=='rygar':receipt='coop-p2-rygar.json'
     if mega=='gbpit':receipt="coop-p2-gbpit.json"
+    if mega=='jspair':
+        guests=('JAY MCCRAY','STEVE HERMANN')
+        receipt='coop-js-pair.json'
     if mega=='cdpair':
         guests=('CHIP','DALE')
         receipt='coop-cd-pair.json'
@@ -137,7 +140,7 @@ def run(fire=False,both=False,impact=False,natural=False,guests=False,luigi=Fals
         guests=('PIT','GB PIT')
         receipt='coop-pit-pair.json'
     if mega=='samus':receipt="coop-p2-samus.json"
-    if mega in ('bill','lance','bass','ryu','sophia','scrooge','chip','dale','mike'):receipt=f"coop-p2-{mega}.json"
+    if mega in ('bill','lance','bass','ryu','sophia','scrooge','chip','dale','mike','jay','steve'):receipt=f"coop-p2-{mega}.json"
     if mega=='contra':
         guests=('BILL RIZER','LANCE BEAN')
         receipt="coop-contra-pair.json"
@@ -146,7 +149,7 @@ def run(fire=False,both=False,impact=False,natural=False,guests=False,luigi=Fals
     if alt:receipt=f"coop-p2-{alt}.json"
     if stage:receipt="coop-stage-powered.json" if stage=='powered' else "coop-stage.json"
     if stage and mega:
-        assert stage is True and mega in ('pit','gbpit','rygar','bass','ryu','sophia','scrooge','chip','dale','mike')
+        assert stage is True and mega in ('pit','gbpit','rygar','bass','ryu','sophia','scrooge','chip','dale','mike','jay','steve')
         receipt=f'coop-stage-{mega}.json'
     if mirror:
         assert not any((fire,natural,guests,luigi,mega,camera,alt,delay,shell)) and stage in (False,True)
@@ -340,7 +343,7 @@ end),emu.eventType.endFrame)
             else:
                 from coop_mushroom_probe import route
             text=route(text,alt)
-        if guests and mega not in ('contra','pitpair','cdpair'):
+        if guests and mega not in ('contra','pitpair','cdpair','jspair'):
             from coop_guests import route
             text=route(text,args[1],luigi)
             if fire and guests!=VEHICLES:

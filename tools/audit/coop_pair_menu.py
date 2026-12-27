@@ -165,22 +165,24 @@ lda $5fe1
 sta $5dac
 lda $5fe0
 sta $0768
-ldx $7309
+ldx #$02
+stash:
+lda $7309,x
+sta $5dad,x
+dex
+bpl @stash
 ; The partner form is uninitialized until both selections commit.
 lda $7ffc
 and #$80
 sta $5daa
 lda $6002
 sta $0767
-lda $730a
-asl a
-ora $73f8
+lda $73f8
 sta $0769
 lda $73dd
 sta $076b
 lda $6c05
 sta $5dab
-stx $076c
 lda $dd
 sta $6003
 inc $076a
@@ -214,6 +216,8 @@ lda $dc,x
 dex
 bne @edges
 ldx $7309
+cpx #$0f
+beq @edges
 cpx #$0d
 beq @edges
 cpx #$06
@@ -245,7 +249,6 @@ return:
 rts
 save:
 lda #$50
-sta $016a
 sta $016c
 lda #$ab
 sta $016d
@@ -342,13 +345,13 @@ lda $076b
 sta $73dd
 lda $0767
 sta $6002
-lda $076c
-sta $7309
+ldy #$02
+restore:
+lda $5dad,y
+sta $7309,y
+dey
+bpl @restore
 lda $0769
-lsr a
-sta $730a
-lda #$00
-rol a
 sta $73f8
 jsr $a95a
 lda #$c2
@@ -361,12 +364,12 @@ rts
 # Expose the owner and availability on the same row as the canonical name.
 # The first and last eight cells are outside the full 16-tile name field.
 STATUS="""
-lda $730b
-and #$60
-ora $6002
+lda $6002
 cmp #$10
 bne @ordinary
-lda #$11
+lda $730b
+and #$60
+ora #$11
 bne @selected
 ordinary:
 jsr $a920
