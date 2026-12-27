@@ -123,6 +123,11 @@ def run(fire=False,both=False,impact=False,natural=False,guests=False,luigi=Fals
     from coop_mario_kernel import probe
     from coop_pair_menu import compose
     image=compose(probe(parent))
+    if stage=='swim':
+        receipt='coop-swim.json'
+        areas=bytes.fromhex('25 29 c0 26 60 28 29 01 27 62')
+        assert image.count(areas)==1,image.count(areas)
+        image=image.replace(areas,areas[7:8]+areas[1:])
     assert check_transitions(image)==39
     if shell:
         import coop_mario_kernel as kernel
@@ -305,7 +310,19 @@ end),emu.eventType.endFrame)
         if camera:
             from coop_camera import route
             text=route(text)
-        if stage:
+        if stage=='swim':
+            text=text.replace('r(0x754)==5','r(0x754)==1 and r(0x753)==0').replace('Ordinary 1-1','2-2 water fixture')
+            a=text.index(' emu.setInput({right=(n>=50')
+            b=text.index('end),emu.eventType.inputPolled)',a)
+            text=text[:a]+"""
+ emu.setInput({a=n==35 or n==48 or n==61 or n==161},0,0)
+ emu.setInput({a=n==95 or n==108 or n==121 or n==161},1,1)
+ qm.swim=qm.swim or {}
+ if n%10==0 then
+  qm.swim[tostring(n)]={r(0x706),r(0xbd),r(0x5d9e),r(0x5d9f),r(0x5d9c)}
+ end
+"""+text[b:]
+        elif stage:
             from coop_stage import route
             text=route(text,stage=='powered')
         if natural:
@@ -349,6 +366,19 @@ end),emu.eventType.endFrame)
     if shell:
         from coop_shell_probe import check
         check(result,receipt,shell)
+        return
+    if stage=='swim':
+        for row in result['rows'].values():
+            s=row['receipt']['qm']['swim']
+            for n in range(40,181,10):
+                sample=s[str(n)]
+                assert sample[0]==1 and sample[4]==194,sample
+            for start,end,d1,d2 in ((40,70,-1,1),(90,130,1,-1),(130,160,1,1),(160,170,-1,-1)):
+                before,after=s[str(start)],s[str(end)]
+                assert (after[1]-before[1])*d1>0 and (after[2]-before[2])*d2>0,(before,after)
+        result['scope']='Test ROM starts in 2-2 water room via one area byte. P1 alone, P2 alone, sinking and simultaneous strokes. No pipe or full clear claim.'
+        result['swim_fields']='SwimmingFlag, P1 Y, P2 Y, P2 vertical speed byte, P2 active marker'
+        Path('docs/qa',receipt).write_text(json.dumps(result,separators=(',',':'))+'\n')
         return
     if stage:
         from coop_stage import check

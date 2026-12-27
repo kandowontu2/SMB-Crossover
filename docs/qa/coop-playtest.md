@@ -23,9 +23,11 @@ Use Left and Right to move and A to jump. Tap B for each shot. P2 can have two s
 | Bill, Lance | Aim with the D-pad and tap B. Hold Up to shoot vertically. Combine Left or Right with Up or Down for a diagonal shot. Shoot straight down while airborne. |
 | Link | Tap B to thrust the sword in the direction Link faces. The first part of the swing reaches farthest. Release and press B again for the next attack. Zelda II Link is still locked on P2. |
 
+Underwater, tap A on controller 2 for each stroke. Holding A lets P2 sink again.
+
 ## Remaining checks
 
-Underwater, tap A on controller 2 for each stroke. Holding A lets P2 sink again. The 120 simulated checks cover all ten partners, three form values and four gravity phases. A live underwater level still needs verification.
+Mesen verified independent and simultaneous strokes in both Mario/Luigi orders. The test ROM redirects the opening area to the 2-2 water room, so the entry pipe and full crossing remain untested. See `coop-swim.json`. Separate simulated checks cover all ten partners, three form values and four gravity phases.
 
 Partner support is partial. The roster, special moves, weapon upgrades, palettes, collision coverage and campaign tests are unfinished. The aiming tests cover two active shots, camera motion and independent P1 fire. They do not establish full visual parity. Bill and Lance still use a shared airborne pose for different firing angles.
 
