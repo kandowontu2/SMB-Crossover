@@ -49,20 +49,6 @@ lda $0105
 ora #$20
 sta $0105
 run:
-lda $5dac
-ora $5dad
-beq @end
-lda #$12
-cmp $014d
-bne @publish
-bit $73e6
-bpl @published
-publish:
-sta $014d
-lda #$00
-sta $73e6
-inc $0146
-published:
 ldx #$01
 jsr @tick
 dex
@@ -133,6 +119,19 @@ sta $5dac,x
 return:
 rts
 draw:
+lda $013c
+bne @return
+lda #$12
+cmp $014d
+bne @publish
+bit $73e6
+bpl @published
+publish:
+sta $014d
+lda #$00
+sta $73e6
+inc $0146
+published:
 ldy #$fc
 find:
 lda $0200,y

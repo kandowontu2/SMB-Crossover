@@ -22,7 +22,7 @@ def run():
     changed.difference_update(roll)
     ranges=[(120,0x880,320+len(K.proto_records())),(119,0x880,256+len(K.records())),(110,0x880,len(K.assemble(K.SHOTS,0xa880))),(43,0x880,len(K.assemble(K.SOURCE,0xa880))),
             (109,0x880,len(K.assemble(M.MENU,0xa880))),
-            (109,0x970,len(K.assemble(K.DRAW,0xa970))),(126,0x429,12),(66,0x10c0,20)]
+            (109,0x970,len(K.assemble(K.DRAW,0xa970))),(126,0x41a,45),(66,0x10c0,20)]
     ranges.append((120,0xa9c,len(K.assemble(M.STATUS,0xaa9c))))
     ranges.extend([(66,0xdae,1),(66,0xdcf,18)])
     for bank,start,size in ranges:

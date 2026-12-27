@@ -31,12 +31,13 @@ def assemble(source,base):
 
 def probe(parent):
     image=bytearray(parent)
-    hook=16+126*8192+0x429
-    assert image[hook:hook+12]==bytes.fromhex('a9b48d6c01a9a78d6d01a9d6')
-    # Enter the worker through A, leaving the hardware E selection alone.
-    image[hook+1]=0x80
-    image[hook+6]=0xa8
-    image[hook+11]=0xab
+    hook=16+126*8192+0x41a
+    old=bytes.fromhex('ad3b01 f007 ad3c01 c90d 9019 8d6a01 a9b4 8d6c01 a9a7 8d6d01 a9d6 205a01 a900 8d3c01 f003 ee3c01 a900 8d3b01')
+    assert image[hook:hook+len(old)]==old
+    dispatch=assemble(DISPATCH,0x841a)
+    assert len(dispatch)<=len(old)
+    assert len(assemble(SOURCE.split('simulate:')[0],0xa880))==0x17
+    image[hook:hook+len(old)]=dispatch.ljust(len(old),b'\xea')
     mount(image,43,SOURCE)
     mount(image,110,SHOTS)
     mount(image,119,GUEST)
@@ -61,6 +62,29 @@ def mount(image,bank,source):
     assert image[start:start+len(code)]==image[reference:reference+len(code)]
     image[start:start+len(code)]=code
 
+# The draw throttle retains OAM, but both controllers still get an update.
+DISPATCH="""
+lda $013b
+beq @render
+lda $013c
+cmp #$0d
+bcs @render
+inc $013c
+lda #$97
+bne @target
+render:
+sta $016a
+lda #$80
+target:
+sta $016c
+lda #$a8
+sta $016d
+lda #$ab
+jsr $015a
+lda #$00
+sta $013b
+"""
+
 SOURCE="""
 ; Forward the original argument through the standard draw FarCall.
 sta $016a
@@ -70,6 +94,9 @@ lda #$a7
 sta $016d
 lda #$d6
 jsr $015a
+lda #$00
+sta $013c
+simulate:
 lda $0767
 cmp #$c2
 bne @leave
@@ -138,7 +165,7 @@ lda #$0e
 jsr @side
 bne @vertical
 inc $5d9d
-jmp @vertical
+bne @vertical
 left:
 lda #$40
 sta $5da2
@@ -195,9 +222,7 @@ inc $5d9e
 lda $5d9e
 cmp #$e0
 bcc @more
-lda #$00
-sta $5d9c
-rts
+jmp @reset
 more:
 dec $5da4
 bne @fall
@@ -212,7 +237,7 @@ jsr @pair
 beq @freeHead
 sta $5dba
 stx $5dbb
-jmp @stop
+bne @stop
 freeHead:
 dec $5d9e
 inc $5da4
@@ -445,9 +470,12 @@ beq @render
 dex
 jsr @collect
 render:
+lda $013c
+bne @retained
 lda $0768
 lsr a
 bcc @brother
+retained:
 rts
 brother:
 ; Index one of five poses in the lower or upper half of the pair table.

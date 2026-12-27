@@ -59,13 +59,26 @@ def route(text,row,luigi):
     assert marker in text
     text=text.replace(marker,marker+"""
  local n=#qm.stage_Main_costs
- if n>=20 and n~=qm.lastSample then
+ if n>=20 and n~=qm.lastSample and (qm.lastSample or r(0x13c)==0) then
+  local tick=r(0x5da3)
+  if qm.lastSample then
+   assert(tick==(qm.tick+1)%256,'P2 missed update at '..n)
+  end
+  qm.tick=tick
   qm.lastSample=n
   local x,y=r(0x5d9d),r(0x5d9e)
+  local sx,sy=x,y
+  if r(0x13c)>0 then
+   sx,sy=qm.renderX,qm.renderY
+   qm.skipped=(qm.skipped or 0)+1
+   if x~=sx or y~=sy then qm.movingSkipped=(qm.movingSkipped or 0)+1 end
+  else
+   qm.renderX,qm.renderY=x,y
+  end
   local found=false
   for i=0x210,0x2f8,4 do
-   if r(i)==y and r(i+4)==y and r(i+1)&0xc1==0xc1 and r(i+5)==r(i+1)+2
-      and math.min(r(i+3),r(i+7))==x and math.max(r(i+3),r(i+7))==x+8
+   if r(i)==sy and r(i+4)==sy and r(i+1)&0xc1==0xc1 and r(i+5)==r(i+1)+2
+      and math.min(r(i+3),r(i+7))==sx and math.max(r(i+3),r(i+7))==sx+8
       and r(i+2)&3==1 and r(i+6)&3==1 then found=true;break end
   end
   assert(found,'P2 missing from combined OAM at '..table.concat({n,x,y,r(15),r(0x5d9c),r(0x5daa),r(0x210),r(0x214),r(0x218)},','))

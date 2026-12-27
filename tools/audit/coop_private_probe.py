@@ -50,6 +50,7 @@ def run(fire=False,both=False,impact=False,natural=False,guests=False,luigi=Fals
     if guests and guests[0]!='MEGA MAN':receipt='coop-expanded-luigi.json' if luigi else 'coop-expanded.json'
     if guests:
         from coop_guests import ROW2
+        if guests[0]=='GRANT':receipt='coop-cadence.json'
         if guests[0] in ROW2:receipt='coop-row2-luigi.json' if luigi else 'coop-row2.json'
         if guests[0]=='ROLL':receipt='coop-roll-luigi.json' if luigi else 'coop-roll.json'
         if guests[0] in ('TOAD','PEACH'):receipt='coop-mushroom-luigi.json' if luigi else 'coop-mushroom.json'

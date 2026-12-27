@@ -21,9 +21,11 @@ def records():
     return result
 
 GUEST="""
-lda $0768
-cmp #$01
+lda $013c
 bne @next
+lda $0768
+lsr a
+bcc @next
 jsr @mega
 next:
 sta $016a
@@ -100,6 +102,7 @@ scan:
 lda $0200,x
 cmp #$f0
 bcs @part
+seek:
 txa
 clc
 adc #$04
@@ -162,11 +165,7 @@ advance:
 iny
 dec $5dbc
 beq @done
-txa
-clc
-adc #$04
-tax
-bne @scan
+jmp @seek
 done:
 rts
 """
@@ -191,7 +190,7 @@ def proto_records():
     return out
 
 # The high bit dispatch in the shared movement bank selects this renderer.
-PROTO='jsr @mega\nnext:'+GUEST.split('next:',1)[1].split('form:',1)[0]+"""
+PROTO='lda $013c\nbne @next\njsr @mega\nnext:'+GUEST.split('next:',1)[1].split('form:',1)[0]+"""
 form:
 lda $a9c0,x
 sta $09
