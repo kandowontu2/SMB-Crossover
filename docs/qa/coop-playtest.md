@@ -8,7 +8,7 @@ These controls apply to the private MMC5 co-op candidate. The Downloads nightly 
 2. When the prompt says **P1**, use controller 1 to choose the lead. Press A or Start to confirm.
 3. When the prompt says **P2**, release Start and use controller 2 to choose a partner. Select cycles supported alternates. Confirm an **OK** entry with A or Start. **LOCK** means that partner is unavailable.
 
-P1 controls scrolling and the soundtrack. P2 can pass through P1. If the camera overtakes P2, the partner rejoins the lead.
+P1 sets the soundtrack. The players can pass through each other. When P2 trails at the left edge, the camera stops and P1 waits near mid-screen. When P2 leads, they can walk to the right edge while P1 catches up. Falling into a pit or taking damage can still bring P2 back to P1.
 
 If P1 chose an alternate like Rogue Dawn and the same slot says **LOCK** for P2, press Select on controller 2 to cycle back to Samus. The same works for Simon, Rygar, Scrooge, Bass, Ryu and Sophia. P1 keeps their original choice.
 
@@ -21,6 +21,7 @@ Use Left and Right to move and A to jump. Tap B for each shot. P2 can have two s
 | Partner | What to try |
 | --- | --- |
 | Mario, Luigi | Collect a mushroom and a flower, then tap B to throw fireballs. Luigi jumps higher. |
+| Leonardo, Raphael, Michelangelo, Donatello | Use Select on the Turtle slot to switch partners. Face an enemy and tap B to strike. The four weapon poses share a melee hitbox. |
 | Toad, Peach | Try the same jump with both partners. Hold A through the apex as Peach to hover for up to 60 gameplay updates. |
 | Mega Man, Proto Man | Fire forward on the ground or while jumping. |
 | Samus | Hold Up and tap B to shoot vertically, including while moving. |

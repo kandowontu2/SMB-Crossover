@@ -15,6 +15,34 @@ def run():
     image=audit.M.compose(audit.K.probe(base))
     digest=audit.N.H(image)
     assert digest==proof['candidate']
+    from coop_camera import check_scroll
+    assert check_scroll(image)==6048
+    for mode in ('camera','camera-reverse'):
+        test=read(mode)
+        assert test['passed'] and test['candidate_SHA256']==digest
+        assert set(test['rows'])=={'MARIO','LUIGI'}
+        for row in test['rows'].values():
+            route=row['receipt']['qm']['route']
+            hold=[p for p in route if 125<=p[0]<190]
+            assert len(hold)>=2 and len({p[2] for p in hold})==1
+            assert route[-1][2]>hold[-1][2]
+            if mode=='camera':assert all(p[3]<6 for p in hold)
+            else:assert route[8][3]==240 and route[8][2]==0
+    import coop_turtles as turtles
+    assert turtles.check(image)==432
+    for i,mode in enumerate(turtles.TURTLES):
+        opening,stage=read('p2-'+mode),read('stage-'+mode)
+        assert opening['candidate_SHA256']==stage['candidate_SHA256']==digest
+        turtles.check_opening(opening,mode,None)
+        assert stage['passed'] and set(stage['rows'])=={'MARIO','LUIGI'}
+        for name,row in stage['rows'].items():
+            q=row['receipt']['qm']
+            lead=int(name=='LUIGI')
+            assert q['pole']<q['arrived']<=q['finished']-32
+            assert q['reentry']==[8*lead,turtles.IDS[i],lead]
+            assert q['route'][-1][5:10]==[8,1,194,turtles.IDS[i],194]
+            assert q['reentryWrites']>5 and q['classReturn']
+            assert all(int(p) in (604,608,618,620) and v==255 for p,v in q['classReturn'].items())
     import coop_smb2 as s2
     assert s2.check(image)==144
     assert s2.check_jumps(image)==128
@@ -74,7 +102,7 @@ def run():
     motion=compare(image)
     assert sum(row[0] for row in motion.values())==12960
     contacts=check(image)
-    assert contacts['trajectories']==216 and contacts['sword_bounds']==3168
+    assert contacts['trajectories']==216 and contacts['sword_bounds']==6336
     partners={'bass':139,'ryu':141,'sophia':143,'scrooge':21,'chip':3,'dale':11,'mike':17,'jay':49,'steve':81}
     for name in ('private-probe','stage','stage-gbpit','stage-rygar','pit-pair','row2','roll',
                  'p2-link','p2-simon','p2-z2','p2-cane','p2-mega','cd-pair','js-pair','p2-chip','p2-dale','stage-chip','stage-dale',
@@ -119,7 +147,7 @@ def run():
             assert result['mega_checks_passed'] and set(result['rows'])=={'PIT','GB PIT'}
         if name=='private-probe':
             assert result['dual_checks_passed'] and result['synthetic_rejoin_checks']==768
-            assert result['synthetic_swim_checks']==420
+            assert result['synthetic_swim_checks']==468
         if name=='solo-native':
             assert len(result['rows'])==12
         if name=='alias-sound':

@@ -61,7 +61,7 @@ def check(image):
     for slot in range(6):
         for sign in (-1,1):
             for timer in (0,1,4,7,8,12):
-                for hero,gap in product((5,7,13,21),(-20,3,4,16,21,22,29,30,39,43,44)):
+                for hero,gap in product((5,7,13,21,53,55,61,63),(-20,3,4,16,21,22,29,30,39,43,44)):
                     m[0x10:0x16]=[0]*6
                     m[0x10+slot],m[0x17+slot],m[0x1f+slot]=1,6,0
                     m[0xa5+slot],m[0x76+slot],m[0xbe+slot]=1,112+sign*gap,184

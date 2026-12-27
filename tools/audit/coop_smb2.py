@@ -159,8 +159,8 @@ lda #$10
 sta $04
 ldy #$00
 jmp $ac8e
-""",0xaab2)
-    assert len(code)<=0xab50-0xaab2,len(code)
+""",0xaab3)
+    assert len(code)<=0xab50-0xaab3,len(code)
     return code
 
 def check(image):

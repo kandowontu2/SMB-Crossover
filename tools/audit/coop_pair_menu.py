@@ -93,6 +93,10 @@ def compose(parent):
         '8d 6a 01 a9 9a 8d 6c 01 a9 aa 8d 6d 01 a9 fd 20 5a 01 ea ea')
     from coop_ff import mount_partner
     mount_partner(image)
+    from coop_turtles import mount as turtles
+    turtles(image)
+    from coop_camera import install as camera
+    camera(image)
     at=16+120*8192+0xa9a
     from coop_smb2 import reader
     code=assemble(DISPATCH,0xaa9a)+reader(image)
@@ -227,6 +231,8 @@ cpx #$18
 beq @edges
 cpx #$15
 beq @edges
+cpx #$12
+beq @edges
 cpx #$0f
 beq @edges
 cpx #$0d
@@ -320,7 +326,7 @@ accept:
 ldx $6002
 chosen:
 jmp $ab42
-.org a95a
+.org a95b
 stx $0768
 lda $5fe0
 sta $076b
@@ -363,7 +369,7 @@ iny
 sty $5daa
 lda $0769
 sta $73f8
-jsr $a95a
+jsr $a95b
 lda #$c2
 sta $0767
 ; Publish the restored lead before running the foreground loader.
@@ -376,17 +382,18 @@ rts
 DISPATCH="""
 cmp #$d1
 bcs @eight
-cmp #$91
+eor #$80
+cmp #$11
 bcc @old
 lda #$fd
 jmp $015a
 old:
-cmp #$89
+cmp #$09
 bne @action
 jsr $ab90
 action:
 jmp $a88a
-.org aab2
+.org aab3
 eight:
 """
 

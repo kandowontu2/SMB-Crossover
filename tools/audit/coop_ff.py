@@ -56,13 +56,13 @@ def mount_partner(image):
     selector=PROTO.split('first:\nrts\n',1)[1].split('.org a900')[0]
     selector+='\n.org a9c0\n'+PROTO.split('.org a920')[1].split('.org a95d')[0]
     selector=selector.replace('jmp $ac1a','lda $73df\nbne @none\nlda #$15\nrts')
-    selector=selector.replace('lda $6002','lda $6002\ncmp #$19\nbeq @eight')
+    selector=selector.replace('lda $6002','lda $6002\ncmp #$13\nbne @otherSlot\njmp $ac0b\notherSlot:\ncmp #$19\nbeq @eight')
     selector+='.org aa10\n.hex '+records(image)[0].hex()
     code=assemble("""
 lda $0768
 and #$06
 lsr a
-jsr @body
+jsr $ac18
 sta $016a
 lda #$70
 sta $016c

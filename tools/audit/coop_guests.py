@@ -39,9 +39,10 @@ def route(text,row,luigi):
  qm.mikeLead=r(0x730b)&96
  qm.cdLead=r(0x5fe1)
  local raw=r(0x6002)
+ qm.turtleLead=r(0x5fe6)
  qm.ffLead=r(0x5fef)
  qm.s2Lead=r(0x5fe3)
- local playable=raw==25 or raw==22 or raw==7 or raw==16 or raw==11 or raw==14 or (raw==12 and r(0x73df)==0) or (raw==9 and r(0x5feb)==0 and r(0x5fe5)&32==0) or (raw==10 and r(0x5fe5)&64==0)
+ local playable=raw==19 or raw==25 or raw==22 or raw==7 or raw==16 or raw==11 or raw==14 or (raw==12 and r(0x73df)==0) or (raw==9 and r(0x5feb)==0 and r(0x5fe5)&32==0) or (raw==10 and r(0x5fe5)&64==0)
  if SLOT>6 and not playable or SLOT==5 and r(0x5fe7)~=0 or SLOT==2 and r(0x5fee)~=0 then
   checkTurn('P2','LOCK')
   edge(16)
@@ -60,6 +61,7 @@ def route(text,row,luigi):
  else
   edge(32)
  end
+ if SLOT==18 then assert(r(0x5fe6)~=qm.turtleLead,'Turtle alternate') end
  if SLOT==21 then assert(r(0x5fef)~=qm.ffLead,'Class alternate') end
  if SLOT==24 then assert(r(0x5fe3)~=qm.s2Lead,'SMB2 alternate') end
  if SLOT==15 then assert(r(0x730b)&96~=qm.mikeLead,'Mike alternate') end
@@ -84,6 +86,7 @@ def route(text,row,luigi):
     text=text.replace('start=p==16,select=p==32','start=p==16,select=p==32,left=p==2,right=p==1,up=p==8,down=p==4')
     text=text.replace('and qm.bank0==(r(0x6002)==8 and 132 or 14)','')
     if row['slot']==15:text=text.replace('qm.phaseNow={',"if n>=30 then assert(r(0x730b)&96==qm.mikeLead,'Mike group lead changed') end\n  qm.phaseNow={")
+    if row['slot']==18:text=text.replace('qm.phaseNow={',"if n>=30 then assert(r(0x5fe6)==qm.turtleLead and r(0x72da)==19,'Turtle lead changed') end\n  qm.phaseNow={")
     if row['slot']==21:text=text.replace('qm.phaseNow={',"if n>=30 then assert(r(0x5fef)==qm.ffLead and r(0x72da)==22,'Class lead changed') end\n  qm.phaseNow={")
     if row['slot']==24:text=text.replace('qm.phaseNow={',"if n>=30 then assert(r(0x5fe3)==qm.s2Lead and r(0x72da)==25,'SMB2 lead changed') end\n  qm.phaseNow={")
     if row['slot']==13:text=text.replace('qm.phaseNow={',"if n>=30 then assert(r(0x5fe1)==qm.cdLead,'Chip lead changed') end\n  qm.phaseNow={")

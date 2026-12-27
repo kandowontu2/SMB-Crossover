@@ -188,6 +188,8 @@ beq @reset
 cmp #$08
 bcs @active
 reset:
+; The partner is hidden during scripted movement. Release the camera.
+sta $5d9d
 lda #$00
 sta $5d9c
 leave:
@@ -220,13 +222,12 @@ clc
 adc $5da1
 sec
 sbc $071f
-sta $5d9d
 cmp #$f1
 bcc @keep
-; The camera overtook P2. Rejoin at P1's feet instead of pushing
-; the trailing player through solid tiles along the screen boundary.
-jsr @respawn
+; Never move a live partner to the leader on a camera boundary.
+lda #$00
 keep:
+sta $5d9d
 lda $071f
 sta $5da1
 lda $dd
@@ -320,7 +321,7 @@ inc $5d9e
 lda $5d9e
 cmp #$e0
 bcc @more
-jmp @reset
+jmp @respawn
 more:
 dec $09
 beq @draw
@@ -356,7 +357,7 @@ draw:
 lda #$00
 sta $5dab
 lda $0768
-and #$e5
+and #$c5
 cmp #$05
 bne @normalContact
 jsr @swordTick
@@ -435,7 +436,7 @@ tya
 lsr a
 bcc @even
 lda $03d0,x
-jmp @filter
+bcs @filter
 even:
 lda $0300,x
 filter:
@@ -503,14 +504,14 @@ lda $a5,x
 cmp #$01
 bne @skip
 lda $76,x
-sec
+; Successful page comparison already set carry.
 sbc $071f
 sta $5da9
 lda $5d,x
 sbc $071d
 bne @skip
 lda $0768
-and #$e5
+and #$c5
 cmp #$05
 bne @touch
 jsr @swordHit

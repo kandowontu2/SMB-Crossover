@@ -7,7 +7,7 @@ lda #$00
 sta $5dba
 nohit:
 lda $0768
-and #$e5
+and #$c5
 cmp #$05
 beq @end
 ranged:

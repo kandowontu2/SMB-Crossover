@@ -42,6 +42,8 @@ def run():
     nmi_spans=install(protected)
     from coop_ff import mount_partner
     ff_span=mount_partner(protected)
+    from coop_turtles import mount
+    turtle_span=mount(protected)
     start=16+125*8192
     assert trial[start:start+8192]==protected[start:start+8192]
     offset=16+86*8192
@@ -61,7 +63,7 @@ def run():
             (109,0x880,len(K.assemble(M.MENU,0xa880))),
             (109,0x970,len(K.assemble(K.DRAW,0xa970))),(126,0x41a,45),(66,0x10c0,20)]
     from coop_smb2 import reader
-    ranges.extend([ff_span,(120,0xa9a,len(K.assemble(M.DISPATCH,0xaa9a))+len(reader(trial)))])
+    ranges.extend([turtle_span,ff_span,(120,0xa9a,len(K.assemble(M.DISPATCH,0xaa9a))+len(reader(trial)))])
     from coop_second_guest import guest_extensions
     for bank in (119,120):
         ranges.extend((bank,i,len(data)) for i,data in guest_extensions(trial,bank))
@@ -78,6 +80,8 @@ def run():
     ranges.append((14,0x42e,44))
     ranges.extend([(30,0x1dbb,3),(30,0x1e2b,28)])
     ranges.extend([(66,0xdae,1),(66,0xdcf,18)])
+    from coop_camera import install as camera
+    ranges.extend(camera(bytearray(base)))
     ranges.extend(nmi_spans)
     for bank,start,size in ranges:
         at=16+bank*8192+start
