@@ -159,7 +159,17 @@ def run(fire=False,both=False,impact=False,natural=False,guests=False,luigi=Fals
         receipt='coop-camera-ships.json'
     if alt:receipt=f"coop-p2-{alt}.json"
     if stage:receipt="coop-stage-powered.json" if stage=='powered' else "coop-stage.json"
-    if stage and mega:
+    extra_stage=None
+    if stage is True and alt in ('link','z2','simon'):
+        import coop_blade_stage as extra_stage
+    if stage is True and mega in ('mega','proto'):
+        import coop_buster_stage as extra_stage
+    if extra_stage:
+        receipt=f'coop-stage-{alt or mega}.json'
+    elif stage and alt:
+        assert stage is True and alt in ('toad','peach')
+        receipt=f'coop-stage-{alt}.json'
+    elif stage and mega:
         assert stage is True and mega in CLASSES+MODES+TURTLES+ICE+('pit','gbpit','rygar','bass','ryu','sophia','scrooge','chip','dale','mike','jay','steve','samus','bill','lance')
         receipt=f'coop-stage-{mega}.json'
     if mirror:
@@ -339,14 +349,14 @@ emu.addEventCallback(guarded(function()
  if qm.p2hit and not qm.defeated and r(0x1f+qm.p2hit.slot)&32~=0 then qm.defeated=true end
 end),emu.eventType.endFrame)
 """
-        if mega:
+        if mega and not extra_stage:
             from coop_mega_probe import route
             if mega in CLASSES:from coop_ff import route
             if mega in TURTLES:from coop_turtles import route
             if mega in ICE:from coop_ice_native import route
             if mega in MODES:from coop_smb2 import route
             text=route(text,args[1],mega)
-        if alt:
+        if alt and not extra_stage:
             if alt in ('link','z2','simon','cane'):
                 from coop_link_probe import route
             else:
@@ -412,9 +422,15 @@ end),emu.eventType.endFrame)
   qm.swim[tostring(n)]={r(0x706),r(0xbd),r(0x5d9e),r(0x5d9f),r(0x5d9c)}
  end
 """+text[b:]
+        elif extra_stage:
+            text=extra_stage.route(text,alt) if alt else extra_stage.route(text,args[1],mega)
         elif stage:
             from coop_stage import route
-            text=route(text,stage=='powered',mega)
+            if alt:
+                text=text.replace('#qm.stage_Main_costs>=225','#qm.stage_Main_costs>=186').replace('#audio.frames<=290','#audio.frames<=192')
+            text=route(text,stage=='powered',alt or mega)
+            if alt:text=text.replace('local page=qm.upper','local page=upper')
+            if mirror:text=text.replace('x>=1880 and (x<1900','x>=1914 and (x<1950')
         if natural:
             from coop_natural import route
             text=route(text)
@@ -485,9 +501,11 @@ end),emu.eventType.endFrame)
         result['swim_fields']='SwimmingFlag, P1 Y, P2 Y, P2 vertical speed byte, P2 active marker'
         Path('docs/qa',receipt).write_text(json.dumps(result,separators=(',',':'))+'\n')
         return
+    if extra_stage:
+        return extra_stage.check(result,receipt,alt or mega)
     if stage:
         from coop_stage import check
-        check(result,stage=='powered',receipt,mirror,mega)
+        check(result,stage=='powered',receipt,mirror,alt or mega)
         return
     if alt:
         if alt in ('link','z2','simon','cane'):

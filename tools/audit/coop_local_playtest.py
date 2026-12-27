@@ -8,6 +8,44 @@ def read(name):
     return json.loads(Path('docs/qa',f'coop-{name}.json').read_text())
 
 
+def stage_coverage(digest,partners):
+    """Require one completed route per supported partner with each lead."""
+    names={v:k for k,v in partners.items() if k!='GB PIT'}
+    seen=set()
+    retries=0
+    for route in ['stage','mirror-stage']+[
+            'stage-'+mode for mode in (
+                'bass bill black chip dale don fighter gbpit imajin jay lance leo lina link '
+                'mama mega mike mike_turtle nana papa peach pit popo proto raph rygar ryu '
+                's2luigi s2mario s2peach s2toad samus scrooge simon sophia steve thief toad white z2'
+            ).split()]:
+        data=read(route)
+        assert data['passed'] and data['candidate_SHA256']==digest,route
+        assert set(data['rows'])=={'MARIO','LUIGI'}
+        assert data['scope'].startswith('Controller-only'),route
+        for lead,row in data['rows'].items():
+            q=row['receipt']['qm']
+            owner=8 if lead=='LUIGI' else 0
+            second=q['reentry'][1]
+            assert q['reentry']==[owner,second,owner//8]
+            assert q['route'][-1][5:10]==[8,1,194,second,194]
+            assert q['pole']<q['finished']
+            if route not in ('stage','mirror-stage'):
+                assert q['pole']<q['arrived']<=q['finished']-32
+                assert q['reentryWrites']>5 and q['reentryVariant']==int(route=='stage-gbpit')
+            if route in ('stage-mega','stage-proto'):
+                assert data['buster_stage_checks_passed'] and q['busterReentry']['updates']>=32
+            if route in ('stage-link','stage-simon','stage-z2'):
+                assert q['bladeUpdates']>=32 and q['bladePages']
+            partner='GB PIT' if route=='stage-gbpit' else names[second]
+            assert partners[partner]==second and (lead,partner) not in seen
+            seen.add((lead,partner))
+            retries+=int(len(q['lifeChanges'])>1)
+    required={(lead,partner) for lead in ('MARIO','LUIGI') for partner in partners}
+    assert seen==required,seen^required
+    return dict(runs=len(seen),first_life=len(seen)-retries,retried=retries)
+
+
 def run():
     base=audit.N.Lives.T.B.ROM.read_bytes()
     proof=read('alias-scope')
@@ -113,6 +151,7 @@ def run():
     from roster_madeline_1226 import roster
     rows=roster(audit.C.source_parent(base))
     matrix=check_menu(image,rows)
+    matrix['stage_coverage']=stage_coverage(digest,matrix['partners'])
     from coop_leads import verify as verify_leads
     matrix['native_openings_with_mario_or_luigi']=verify_leads(digest,rows)
     from coop_nmi import verify

@@ -18,7 +18,7 @@ Vic Viper, Octopus, TwinBee and Pentarou have automatic scrolling as P1. Their c
 
 ## Partner controls
 
-The shared-camera build passed 66 controller runs from 1-1 into 1-2. Fifty-four finished on the first life. Twelve needed a retry. Mario and Luigi each finished on the first life with both Ice Climbers. See `coop-camera.json` and `coop-camera-reverse.json` for the separate tests with one player standing still.
+All 42 supported partners reached 1-2 with Mario and Luigi leading, including Mario/Mario and Luigi/Luigi. Of the 84 final controller runs, 70 finished on the first life and 14 used a retry. These tests check that both players are active again in 1-2. P2 can respawn during a run. The totals in `coop-menu-matrix.json` count P1 life changes and exclude earlier attempts used to adjust the controller inputs. See `coop-camera.json` and `coop-camera-reverse.json` for the separate tests with one player standing still.
 
 Use Left and Right to move and A to jump. Tap B for each shot. P2 can have two shots in flight. Changing aim leaves shots already in flight on their original paths.
 
@@ -61,7 +61,7 @@ Mesen reached 1-2 with Mario and Luigi each leading Samus, Bill and Lance. Luigi
 
 The private build checks each named lead against every named partner with both Start and A. The results in `coop-menu-matrix.json` cover the OK and LOCK text, controller ownership, Select availability and restoration of the saved lead fields. This simulation sets the cursor directly. The separate Mesen test in `coop-cursor.json` starts from one lead per slot and uses controller two to visit every supported partner before starting with Mario. It does not establish a stage clear for each pairing.
 
-Mesen verified independent and simultaneous strokes in both Mario/Luigi orders on an earlier build. The test ROM redirects the opening area to the 2-2 water room, so the entry pipe and full crossing remain untested. See `coop-swim.json`. Separate simulated checks cover 39 movement IDs, three form values and four gravity phases. Pit and GB Pit share a movement ID.
+Mesen verified independent and simultaneous strokes in both Mario/Luigi orders on an earlier build. The test ROM redirects the opening area to the 2-2 water room, so the entry pipe and full crossing remain untested. See `coop-swim.json`. Separate simulated checks cover 41 movement IDs, three form values and four gravity phases. Pit and GB Pit share a movement ID.
 
 The Chip and Dale opening test in `coop-cd-pair.json` switches P2 to the other character and checks P1's variant and music owner in both orders. The stage tests in `coop-stage-chip.json` and `coop-stage-dale.json` use Mario and Luigi as leads.
 

@@ -166,7 +166,12 @@ emu.addMemoryCallback(guarded(function(a,v)
  if not qm.arrived then return end
  local page=qm.upper*256+v
  local gb=r(0x76b)==1
- if r(0x768)>=145 or (r(0x768)&0xf5)==53 or (r(0x768)&0xfd)==29 then
+ if r(0x768)==10 or r(0x768)==12 then
+  local base=r(0x768)==10 and 902 or 909
+  assert(page==base or page==base+1,'Partner page '..page)
+  qm.returnPages=qm.returnPages or {}
+  qm.returnPages[tostring(page)]=true
+ elseif r(0x768)>=145 or (r(0x768)&0xf5)==53 or (r(0x768)&0xfd)==29 then
   qm.classReturn=qm.classReturn or {}
   qm.classReturn[tostring(page)]=r(0x72da)
  elseif r(0x768)==135 or r(0x768)==131 or r(0x768)==133 then
@@ -213,8 +218,27 @@ end),emu.callbackType.write,0x5127)
  elseif x-u<35 or x>=2450 or x<2300 then qm.waitForPartner=false end
  emu.setInput({right=true,b=not slow''')
         script=script.replace('local cam=r(0x71d)', 'qm.startHold=n<32\n local cam=r(0x71d)')
+    if partner in ('peach','toad'):
+        script=script.replace(' local slow=', '''
+ if r(0x6002)==8 and x>=1590 and x<1790 then
+  qm.hold=x<1630 and -10 or n+16
+ end
+ local slow=''')
+    if partner in ('link','z2','simon'):
+        # Legacy CHR writes occur only when the pose changes.
+        script=script.replace('qm.arrived+32','qm.arrived+80')
+        script=script.replace('if x<1780 then','if x<1745 then')
+    if partner=='simon':
+        script=script.replace('x>=1880 and (x<1900','x>=1906 and (x<1940')
+    if partner=='peach':
+        script=script.replace('x>=1880 and (x<1900','x>=1922 and (x<1960')
+        script=script.replace('qm.startHold=n<32','qm.startHold=n<65')
     # Start together on routes where P2 needs no head start. For the
     # long gap wait before climbing the steps, even while airborne.
+    if partner in ('peach','toad','link','z2','simon','mega','proto'):
+        script=script.replace('x>=1480','x>=1400').replace('b=not slow','b=not slow and not (r(0x6002)==8 and x>=915 and x<1150) and not (x>=1800 and x<1980 or x>=2270 and x<2390)')
+    if partner in ('peach','toad'):
+        script=script.replace('qm.startHold=n<32','qm.startHold=n<(r(0x6002)==0 and 52 or 32)')
     if partner in ('rygar','s2luigi','scrooge'):
         script=script.replace('qm.startHold=n<32','qm.startHold=false')
     if partner in ('lina','s2peach','mike'):
@@ -228,7 +252,7 @@ end),emu.callbackType.write,0x5127)
         script=script.replace('qm.startHold=false','qm.startHold=n<45').replace('and 52 or 32','and 65 or 48')
     if partner=='lance':
         script=script.replace('qm.startHold=n<32','qm.startHold=n<(r(0x6002)==8 and 40 or 32)')
-    if partner=='gbpit':
+    if partner in ('gbpit','mega','link','simon','z2'):
         script=script.replace('stage_Main_costs>=5400','stage_Main_costs>=7000')
     if partner=='rygar':
         script=script.replace('qm.startHold=n<45','qm.startHold=n<(r(0x6002)==0 and 52 or 32)')
@@ -256,6 +280,9 @@ def check(result,powered,receipt,mirror=False,partner=False):
         assert q.get('pole') and q.get('finished') and q['route'][-1][5:8]==[8,1,194]
         lead=0 if name=='MARIO' else 8
         second=137 if partner=='rygar' else 9 if partner else lead if mirror else 8-lead
+        if partner in ('toad','peach'):
+            second=10 if partner=='toad' else 12
+            assert q['returnPages'] and q['pole']<q['arrived']
         if partner in ROW_TWO:second=ROW_TWO[partner][1]
         if partner in MODES:
             second=209+2*MODES.index(partner)
