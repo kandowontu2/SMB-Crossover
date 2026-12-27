@@ -5,6 +5,31 @@ import json
 from pathlib import Path
 import qualify_deferred_music_native_1226 as native
 
+def check_transitions(image):
+    """Stop just before P2 physics or at the return to the native renderer."""
+    from py65.devices.mpu6502 import MPU
+    base=16+43*8192
+    code=image[base+0x880:base+0xb42]
+    step=0xa880+code.index(bytes.fromhex('ad 01 5c 18 6d 05 5c'))
+    for state in range(13):
+        for form in range(3):
+            cpu=MPU()
+            m=cpu.memory
+            m[0xa880:0xab42]=code
+            m[0x15a]=0x60
+            m[0x767]=m[0x5c00]=0xc2
+            m[15],m[0x5c01],m[0x5c02],m[0x5c0e]=state,96,112,form
+            cpu.pc=0xa880
+            cpu.stPushWord(0x7fff)
+            for _ in range(256):
+                if cpu.pc in (step,0x8000):break
+                cpu.step()
+            if state in (8,9,10,12):
+                assert cpu.pc==step and m[0x5c00:0x5c03]==[194,96,112] and m[0x5c0e]==form
+            else:
+                assert cpu.pc==0x8000 and m[0x5c00]==0
+    return 39
+
 def run(fire=False,both=False,impact=False,natural=False,guests=False,luigi=False,mega=False):
     fire=fire or impact
     fire=fire or both
@@ -20,6 +45,7 @@ def run(fire=False,both=False,impact=False,natural=False,guests=False,luigi=Fals
     from coop_mario_kernel import probe
     from coop_pair_menu import compose
     image=compose(probe(parent))
+    assert check_transitions(image)==39
     if fire:
         # Test-only starting form. Keep the actual shot worker and all inputs.
         import coop_mario_kernel as kernel

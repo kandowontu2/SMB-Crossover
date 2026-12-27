@@ -67,8 +67,13 @@ lda $0767
 cmp #$c2
 bne @leave
 lda $0f
+; Growth, injury blink and flower belong to P1. Only reset on
+; death or the lower numbered transition/entrance states.
+cmp #$0b
+beq @reset
 cmp #$08
-beq @active
+bcs @active
+reset:
 lda #$00
 sta $5c00
 leave:
