@@ -75,7 +75,8 @@ def mount(image,bank,source):
         at,ref=start+0x2d0,reference+0x2d0
         assert image[at:at+len(extra)]==image[ref:ref+len(extra)]
         image[at:at+len(extra)]=extra
-    assert len(code)<=0xb42-0x880,len(code)
+    limit=0xc20 if bank==43 else 0xb42
+    assert len(code)<=limit-0x880,len(code)
     assert image[start:start+len(code)]==image[reference:reference+len(code)]
     image[start:start+len(code)]=code
 
@@ -400,7 +401,8 @@ air:
 lda #$00
 rts
 
-; P2 contact after the shared enemy step. Only walking Goombas here.
+; P2 contact after the shared enemy step. Use native shell states and
+; speeds without calling EnemyFacePlayer, which always targets P1.
 contact:
 lda $5da8
 beq @check
@@ -415,6 +417,18 @@ bne @skip
 lda $17,x
 cmp #$2e
 beq @item
+cmp #$04
+bcc @shell
+cmp #$0e
+bcc @walker
+cmp #$11
+bcs @skip
+shell:
+lda $1f,x
+and #$20
+bne @skip
+beq @common
+walker:
 cmp #$06
 bne @skip
 lda $1f,x
@@ -465,29 +479,99 @@ rts
 overlap:
 ldy $17,x
 cpy #$2e
-beq @collect
+bne @actor
+inx
+stx $5dab
+rts
+actor:
+; A stomp can leave the feet inside the top pixels for another update.
+; Let the upward bounce separate before testing the shell or demoted walker.
 cmp #$08
-bcs @hurt
+bcs @bodyHit
+bit $5d9f
+bmi @skip
+bodyHit:
+cpy #$04
+bcs @testStomp
+ldy $1f,x
+bmi @movingShell
+cpy #$02
+bcs @kick
+bcc @testStomp
+movingShell:
+; Ignore the trailing edge after a kick, even while falling onto it.
+pha
+lda $5da9
+cmp $5d9d
+lda $47,x
+bcc @leftSide
+bmi @approach
+bpl @depart
+leftSide:
+bpl @approach
+depart:
+pla
+rts
+approach:
+pla
+testStomp:
+cmp #$08
+bcs @sideHit
 lda $5d9f
-beq @hurt
-bmi @hurt
+beq @sideHit
+bmi @sideHit
+lda $17,x
+cmp #$0e
+bcs @demote
 lda #$04
 sta $1f,x
-ora $0105
-sta $0105
 lda #$10
+ldy $076f
+beq @timer
+lda #$0b
+timer:
 sta $0793,x
 lda #$01
+bne @bounce
+demote:
+and #$01
+sta $17,x
+lda #$00
+sta $1f,x
+sta $8f,x
+sta $0603,x
+lda #$08
+jsr @face
+lda #$03
+bne @bounce
+kick:
+tya
+ora #$80
+sta $1f,x
+lda #$30
+jsr @face
+lda #$03
+ldy #$08
+bne @score
+bounce:
+pha
+lda #$fc
+sta $5d9f
+pla
+ldy #$04
+score:
 sta $010d,x
+tya
+ora $0105
+sta $0105
 lda $5da9
 sta $0114,x
 lda $be,x
 sta $011b,x
 lda #$30
 sta $0129,x
-lda #$fc
-sta $5d9f
 rts
+sideHit:
 hurt:
 lda #$40
 sta $5da8
@@ -506,12 +590,22 @@ lda #$00
 sta $5d9f
 sta $5db9
 rts
-
-collect:
-; Pass the winning enemy slot to the draw worker, consumed once.
-inx
-stx $5dab
+face:
+ldy #$01
+pha
+lda $5da9
+cmp $5d9d
+pla
+bcs @speed
+iny
+eor #$ff
+adc #$01
+speed:
+sta $47,x
+tya
+sta $053f,x
 rts
+
 """
 
 # Slot 7 avoids CV3 projectiles in slot 5. The active P2 record at

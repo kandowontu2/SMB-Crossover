@@ -9,13 +9,13 @@ def check_transitions(image):
     """Stop just before P2 physics or at the return to the native renderer."""
     from py65.devices.mpu6502 import MPU
     base=16+43*8192
-    code=image[base+0x880:base+0xb42]
+    code=image[base+0x880:base+0xc20]
     step=0xa880+code.index(bytes.fromhex('ad 9d 5d 18 6d a1 5d'))
     for state in range(13):
         for form in range(3):
             cpu=MPU()
             m=cpu.memory
-            m[0xa880:0xab42]=code
+            m[0xa880:0xac20]=code
             m[0x15a]=0x60
             m[0x767]=m[0x5d9c]=0xc2
             m[15],m[0x5d9d],m[0x5d9e],m[0x5daa]=state,96,112,form
@@ -40,12 +40,13 @@ def check_transitions(image):
                 assert m[0x5daa]==form and m[0x5dac]==0
     return 39
 
-def run(fire=False,both=False,impact=False,natural=False,guests=False,luigi=False,mega=False,camera=False,stage=False,alt=None,delay=0):
+def run(fire=False,both=False,impact=False,natural=False,guests=False,luigi=False,mega=False,camera=False,stage=False,alt=None,delay=0,shell=False):
     fire=fire or impact
     fire=fire or both
     receipt="coop-four-shots.json" if both else "coop-fire-fixture.json" if fire else "coop-private-probe.json"
     if impact:receipt="coop-shot-impact.json"
     if natural:receipt="coop-natural.json"
+    if shell:receipt="coop-shell-native.json"
     if guests:receipt="coop-guests-luigi.json" if luigi else "coop-guests.json"
     if guests and guests[0]!='MEGA MAN':receipt='coop-expanded-luigi.json' if luigi else 'coop-expanded.json'
     if guests:
@@ -85,6 +86,25 @@ def run(fire=False,both=False,impact=False,natural=False,guests=False,luigi=Fals
     from coop_pair_menu import compose
     image=compose(probe(parent))
     assert check_transitions(image)==39
+    if shell:
+        import coop_mario_kernel as kernel
+        # Change only the opening walker ID. Preserve the entire contact
+        # routine and let the engine own movement, kick and revival.
+        seed="""ldx #$04
+fixture:
+lda $10,x
+beq @advance
+lda $17,x
+cmp #$06
+bne @advance
+lda #$00
+sta $17,x
+advance:
+dex
+bpl @fixture
+"""
+        with patch.object(kernel,'SOURCE',kernel.SOURCE.replace('jsr @contact',seed+'jsr @contact')):
+            image=compose(probe(parent))
     if stage=='powered':
         import coop_mario_kernel as kernel
         altered=kernel.SOURCE.replace('reset:\n','reset:\ncmp #$04\nbne @ordinary\nlsr a\nsta $5daa\nordinary:\n',1)
@@ -248,6 +268,9 @@ end),emu.eventType.endFrame)
         if natural:
             from coop_natural import route
             text=route(text)
+        if shell:
+            from coop_shell_probe import route
+            text=route(text)
         text=text.replace(' pairPad=16\n press(16)',""" qm.turns={}
  local function checkTurn(owner,label)
   local s=''
@@ -280,6 +303,10 @@ end),emu.eventType.endFrame)
     with patch.object(subprocess,"Popen",dual),patch.object(native.Lives,'controller',controller):
         result=native.verify_game(image,names=guests or ('MARIO','LUIGI'),roster_source=roster_base,
             receipt_name=receipt)
+    if shell:
+        from coop_shell_probe import check
+        check(result,receipt)
+        return
     if stage:
         from coop_stage import check
         check(result,stage=='powered',receipt)
@@ -336,10 +363,71 @@ end),emu.eventType.endFrame)
     result['scope']='Private Mario pair opening only. P2 Start at title, both Mario/Luigi orders, separate jumps, opposite directions, crossing, landing and camera offset. OAM checked, no visual or full-stage certification.'
     result['sample_format']='hex engine p1x p1y pad1 pad2 scroll join p2screenX p2top p2vy p2previous lastScroll OAM16..23'
     result['synthetic_goomba_checks']=check_contacts()
+    result['synthetic_shell_checks']=check_shells(image)
     result['form_checks']=check_forms(image)
     result['dual_checks_passed']=True
     Path('docs/qa/coop-private-probe.json').write_text(json.dumps(result,separators=(',',':'))+'\n')
     print('Co-op opening checks passed')
+
+def check_shells(image):
+    """Run the actual bank at the shared camera seam, with P1 on the opposite side."""
+    from py65.devices.mpu6502 import MPU
+    page=image[16+43*8192:16+44*8192]
+    entry=0xa000+page.index(bytes.fromhex('ad a8 5d f0 04 ce a8 5d 60'))
+    count=0
+    for slot in range(6):
+        for enemy in (0,1,2,3,14,15,16):
+            for left in (False,True):
+                for hard in (0,1):
+                    cpu=MPU()
+                    m=cpu.memory
+                    m[0xa000:0xc000]=page
+                    m[0x76f]=hard
+                    m[0x71f]=192
+                    m[0x5d9d:0x5da0]=[64,181,4]
+                    m[0x571]=32 if left else 96
+                    m[0x10+slot],m[0x17+slot]=1,enemy
+                    m[0xa5+slot],m[0xbe+slot]=1,192
+                    m[0x5d+slot],m[0x76+slot]=(0,248) if left else (1,8)
+                    m[0x8f+slot],m[0x603+slot]=2,128
+                    def touch():
+                        nonlocal count
+                        cpu.pc=entry
+                        cpu.stPushWord(0x7fff)
+                        for _ in range(512):
+                            if cpu.pc==0x8000:break
+                            cpu.step()
+                        else:raise AssertionError('P2 shell contact did not return')
+                        assert m[0x571]==(32 if left else 96)
+                        count+=1
+                    touch()
+                    assert m[0x5d9f]==252 and m[0x105]==4
+                    assert m[0x114+slot]==(56 if left else 72)
+                    if enemy>=14:
+                        assert m[0x17+slot]==enemy&1 and m[0x1f+slot]==0
+                        assert m[0x8f+slot]==m[0x603+slot]==0
+                        assert m[0x47+slot]==(248 if left else 8)
+                        assert m[0x53f+slot]==1+left
+                        continue
+                    assert m[0x1f+slot]==4 and m[0x793+slot]==(11 if hard else 16)
+                    m[0x5d9e],m[0x5d9f],m[0x105]=192,0,0
+                    touch()
+                    assert m[0x1f+slot]==132 and m[0x105]==8
+                    assert m[0x47+slot]==(208 if left else 48)
+                    assert m[0x53f+slot]==1+left
+                    touch()
+                    assert not m[0x5da8]
+                    m[0x47+slot]=48 if left else 208
+                    m[0x5daa]=2
+                    touch()
+                    assert m[0x5da8]==64 and m[0x5daa]==1
+                    m[0x5da8],m[0x5d9e],m[0x5d9f]=0,181,4
+                    touch()
+                    assert m[0x1f+slot]==4 and m[0x5d9f]==252
+                    m[0x1f+slot],m[0x5d9e]=32,192
+                    touch()
+                    assert m[0x5daa]==1 and not m[0x5da8]
+    return count
 
 def check_contacts():
     from py65.devices.mpu6502 import MPU
