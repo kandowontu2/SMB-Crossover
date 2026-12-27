@@ -86,15 +86,12 @@ clc
 adc #$10
 sta $5c02
 lda #$00
-sta $5c03
-sta $5c04
-sta $5c06
-sta $5c07
-sta $5c0c
-sta $5c0e
-sta $5c10
-sta $5c11
-sta $5c1a
+ldx #$1f
+clear:
+sta $5c00,x
+dex
+cpx #$02
+bne @clear
 lda $071f
 sta $5c1b
 sta $5c05
@@ -197,7 +194,11 @@ jsr @head
 sec
 sbc #$01
 jsr @pair
-bne @stop
+beq @freeHead
+sta $5c1e
+stx $5c1f
+jmp @stop
+freeHead:
 dec $5c02
 inc $5c08
 bne @up

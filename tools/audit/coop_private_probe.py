@@ -5,11 +5,12 @@ import json
 from pathlib import Path
 import qualify_deferred_music_native_1226 as native
 
-def run(fire=False,both=False,impact=False):
+def run(fire=False,both=False,impact=False,natural=False):
     fire=fire or impact
     fire=fire or both
     receipt="coop-four-shots.json" if both else "coop-fire-fixture.json" if fire else "coop-private-probe.json"
     if impact:receipt="coop-shot-impact.json"
+    if natural:receipt="coop-natural.json"
     parent=native.Lives.T.B.ROM.read_bytes()
     assert sha256(parent).hexdigest()=='0293b56c55700e0ae3627921847c9475acbc3deae64cdbdc04ea0e28336dbb39'
     import compose_deferred_music_1226 as C
@@ -20,21 +21,9 @@ def run(fire=False,both=False,impact=False):
     if fire:
         # Test-only starting form. Keep the actual shot worker and all inputs.
         import coop_mario_kernel as kernel
-        altered=kernel.SOURCE.replace('sta $5c0e\nsta $5c10','sta $5c10').replace(
-            'sta $5c1a\nlda $071f','sta $5c1a\nlda #$02\nsta $5c0e\nlda $071f')
-        if both:
-            begin=altered.index('sta $5c03')
-            end=altered.index('lda #$02',begin)
-            altered=altered[:begin]+"""ldx #$1a
-clearFixture:
-sta $5c00,x
-dex
-cpx #$02
-bne @clearFixture
-sta $0759
-lda #$02
-sta $075b
-"""+altered[end:]
+        seed='stx $5c0e\n'
+        if both:seed='sta $0759\n'+seed+'stx $075b\n'
+        altered=kernel.SOURCE.replace('bne @clear\n','bne @clear\n'+seed,1)
         with patch.object(kernel,'SOURCE',altered):
             image=compose(probe(parent))
     original=native.Lives.controller
@@ -138,6 +127,9 @@ emu.addEventCallback(guarded(function()
  if qm.p2hit and not qm.defeated and r(0x1f+qm.p2hit.slot)&32~=0 then qm.defeated=true end
 end),emu.eventType.endFrame)
 """
+        if natural:
+            from coop_natural import route
+            text=route(text)
         return text
     import subprocess
     launch=subprocess.Popen
@@ -148,6 +140,10 @@ end),emu.eventType.endFrame)
     with patch.object(subprocess,"Popen",dual),patch.object(native.Lives,'controller',controller):
         result=native.verify_game(image,names=('MARIO','LUIGI'),roster_source=roster_base,
             receipt_name=receipt)
+    if natural:
+        from coop_natural import check
+        check(result)
+        return
     for name,p1,p2 in [('MARIO',0,8),('LUIGI',8,0)]:
         q=result['rows'][name]['receipt']['qm']
         assert q['pair_selection']==dict(p1=p1,p2=p2,variant=p2//8),q['pair_selection']
@@ -266,4 +262,4 @@ def check_forms(image):
 
 if __name__=='__main__':
     import sys
-    run('--fire' in sys.argv,'--both' in sys.argv,'--impact' in sys.argv)
+    run('--fire' in sys.argv,'--both' in sys.argv,'--impact' in sys.argv,'--natural' in sys.argv)

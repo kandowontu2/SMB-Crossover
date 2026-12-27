@@ -1,5 +1,11 @@
 """Private Mario pair shots. $5C10..1B are two independent projectile lanes."""
 SHOTS="""
+lda $5c1e
+beq @nohit
+jsr @bump
+lda #$00
+sta $5c1e
+nohit:
 lda $dd
 and #$40
 tax
@@ -258,5 +264,104 @@ sta $04
 pla
 tax
 sec
+rts
+; $5C1F is the probed block index within either 208-byte half.
+; Rebuild the original R2/R6/R7 arguments and exact struck column.
+bump:
+cmp #$c0
+beq @admit
+cmp #$c1
+beq @admit
+cmp #$51
+bcc @ignore
+cmp #$61
+bcc @admit
+ignore:
+rts
+admit:
+lda $0781
+bne @ignore
+lda $0753
+beq @ignore
+lda $5c0a
+cmp #$20
+bcc @ignore
+lda $75
+pha
+lda $5c
+pha
+lda $bd
+pha
+lda $8e
+pha
+lda $0759
+pha
+lda $075b
+pha
+lda $0717
+pha
+lda $0d
+pha
+lda $5c0b
+sta $05
+lda $5c1f
+sec
+sbc $05
+sta $09
+lda #$03
+sta $0a
+lda $5c01
+clc
+adc $5c09
+clc
+adc $071f
+and #$f0
+sta $75
+lda $071d
+adc #$00
+sta $5c
+and #$01
+beq @column
+lda $09
+clc
+adc #$d0
+sta $09
+column:
+lda #$00
+sta $0717
+lda $5c0e
+sta $075b
+cmp #$01
+lda #$01
+sbc #$00
+eor #$01
+sta $0759
+asl a
+asl a
+asl a
+asl a
+eor #$10
+clc
+adc $05
+adc #$10
+sta $bd
+lda $5c1e
+jsr $9ef5
+pla
+sta $0d
+pla
+sta $0717
+pla
+sta $075b
+pla
+sta $0759
+pla
+sta $8e
+pla
+sta $bd
+pla
+sta $5c
+pla
+sta $75
 rts
 """
