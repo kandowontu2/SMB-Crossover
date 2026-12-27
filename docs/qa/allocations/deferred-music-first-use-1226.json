@@ -1,0 +1,78 @@
+{
+  "schema": "deferred-music-first-use-source-grant/v1",
+  "parent_sha256": "e27b1ed23e2a059a0908c4555956f0c675deb3a89d1094d5154c8065c9718f65",
+  "source_only": true,
+  "runtime_installation_granted": false,
+  "new_ROM_or_RAM_allocation": false,
+  "purpose": "Study on-demand owner loading without the eager reset decode or Mode8 blackouts.",
+  "generic_preproducer_scope": {
+    "admitted_tags": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+    "required_before_execution": [
+      "Complete original 1KiB prefix copy and independent readback.",
+      "No D900 owner producer is active.",
+      "All generic source bytes are mounted before their first execution.",
+      "No Sunny or Zelda consumer is admitted through a prefix-only header."
+    ],
+    "existing_RAM4_half_open": {
+      "AUX": ["D767", "D780"],
+      "EXT": ["DA2C", "DBFE"],
+      "SPLIT": ["D943", "D959"]
+    },
+    "retirement_condition": "Cold tables may be replaced for a generic client. Every later owner producer must freshly remount and verify the original complete prefix before using those tables. Preserve its live DA26..DA2C reader state.",
+    "evidence": "Poisoned WRAM read-before-write ledger in qualify_deferred_music_boot_1226.py; all15 generic clients need none of the11 decoded owner outputs."
+  },
+  "visible_owner_source_scope": {
+    "existing_RAM4_half_open": {
+      "persistent_reader": ["DA65", "DB00"],
+      "initializer": ["DB00", "DC00"],
+      "cache": ["DF68", "DFE8"]
+    },
+    "existing_saved_X_byte": "DFE8",
+    "conditions": [
+      "Preserve all still-live D900 tables and state, including DA26..DA65 while used.",
+      "Reuse initializer bytes only after their actual final reader retires.",
+      "Trusted PRG transport completes prefix copy/readback before executing newly mounted WRAM.",
+      "A bounded DB00..DC00 remount worker may execute after trustedPRG independently verifies its256 bytes. It must finish independent readback of the complete1024-byte revised prefix, including its last two live reader cells, before D900/D9C2 or group execution. No unverified/self-overwritten code may execute. The remount worker retires before group-commit or secondary code overwrites it.",
+      "Retain reset and ordinary blank-screen behavior.",
+      "Mode8 preserves the existing picture and PPU scroll/address state.",
+      "Zelda DC00 upward and DFE9..DFF0 are not granted by this document."
+    ]
+  },
+  "header_experiment": {
+    "address": "RAM4 DFF0..DFF3",
+    "active_5_6_tag": "DFF0",
+    "archive_signature": ["59", "0B"],
+    "new_format_marker": "DFF3 bit7",
+    "Sunny_base_ready": "DFF3 bit0",
+    "Zelda_ready": "DFF3 bit1",
+    "conditions": [
+      "Flags represent complete verified output groups, never merely attempted production.",
+      "Legacy03 is accepted only as the original complete producer state.",
+      "Generic loads preserve owner flags and the resident RAM7 owner data.",
+      "DFF0=53 additionally requires complete current Sunny score banks5/6; the base-ready bit alone does not make them current.",
+      "Full Sunny RAM7 decoding invalidates Zelda readiness before overwriting its tail code.",
+      "Zelda-only completion preserves the active5/6 tag and Sunny's live RAM7 prefix.",
+      "Foreground ensures finish before any corresponding unguarded NMI bridge or other consumer can execute."
+    ]
+  },
+  "request_leaf_source_scope": {
+    "existing_RAM4_half_open": ["D9E4", "DA18"],
+    "bytes": 52,
+    "conditions": [
+      "Retire only after complete current reader and self-modifying-writer closure. A D9E1 JMP alone is insufficient evidence.",
+      "Bind all generic cold/warm mount writes and group-commit/secondary paths. None may restore old D9E1 fallthrough or patch retired operands.",
+      "Every new D9E1 ingress routes the cached reader. Preserve DA18 tail and DA26 reader state.",
+      "The complete revised prefix, including this leaf, must be independently verified before first execution.",
+      "Bind actual C4 mapping. Tail FarCall leaves no live leaf-return continuation across a prefix remount.",
+      "Record exact 52-byte preimage, revised prefix and inverse. Invalid headers fail closed.",
+      "No adjacent range or runtime installation is granted."
+    ]
+  },
+  "remaining_qualification": [
+    "Exact placement and preimages within existing code envelopes; no inferred neighboring space.",
+    "Complete normal gameplay, BGM, SFX, selection, life, area and reset consumer closure.",
+    "Failure and retry controls, cache validity and every reached interrupt lifetime.",
+    "Native first-use/warm-use playback, picture stability and timing on the exact composed candidate.",
+    "Root review and Downloads launch-context checks before any installation."
+  ]
+}

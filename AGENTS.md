@@ -340,3 +340,35 @@ Before resuming after the October 31 storage incident, read
 `docs/qa/workspace-cleanup-2026-10-31/result.json` and the current continuation
 note. Older receipts describe historical runs; cleanup may have removed their
 disposable expanded outputs. Do not silently claim those paths are still live.
+
+## December26 installed Madeline and jukebox layout
+
+- Downloads76CEA6C8 is qualified by `docs/qa/madeline-jukebox-delivery-1226.json`.
+  Its exact E27 inverse is in `docs/qa/madeline-composition-1226.json`; use
+  `compose_madeline_jukebox_1226.source_parent` in memory. Do not make a ROM
+  backup or replay older whole-host composers over these children.
+- PRG98's former big Celeste records are live jukebox/actor code:
+  BAA2..<BB6E, BBDA..<BBFC, BC30..<BCFC, BD68..<BD8A. Its selector prefix
+  B913..<B9D5 also contains live actor leaves. Primary art usesCHR742;
+  Madeline uses740. Page741 stays reserved.
+- PRG81 B840..<BB10 contains46 packed names/gateways and the171-byte actor
+  worker atBA53..<BAFE. The remaining18 bytes stay reserved. Raw NamePage
+  B803 stays live. PRG99 A4CD..<A4D8 is the packed-name gateway; runtime bank
+  tags are atAB94. Use `compact_madeline_names_1226` representation-aware
+  readers; the historical Python `bank_tags()` atA4CD is obsolete.
+- Existing CheatStartLevel7FFC bit7 retains Madeline. Preserve its original
+  level semantics and the128-byte PRG63 A000..<A080 input rewrite. FmAlts,
+  FmGroups and5FE0 have live owners and are not spare alternate carriers.
+- BGM row1 is Madeline;99:A391 isFF. PRG14 A2EC..<A34B is the95-byte route
+  including row1→tag6, retaining its argument store and Game/Load entries.
+- Jukebox borrows7383..<738B only inMode8 withHpValid0. FooterDone clears
+  Delta/HpSupport on every return. Portrait pointers73BA upward remain live.
+  Playback waits for both empty queue fields and nonnegative02FB after the
+  stopped hero change; skipping this reproduces the E109 detail-gate jam.
+- Celeste music has14 source tracks. Former instrument arenaD079..<D709
+  contains score data; unused tail stays reserved. DCCA..<DCFF is the53-byte
+  selector. Retain the hardware-qualified pulse transport/current packet.
+- On-demand boot is held source work. Its precise preproducer/remount scope
+  is `docs/qa/allocations/deferred-music-first-use-1226.json`. Prefix-only
+  reset is not installable before Sunny/Zelda foreground ensures, accurate
+  group validity, fault/interrupt closure and native no-blink first-use tests.

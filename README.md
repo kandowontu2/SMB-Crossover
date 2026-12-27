@@ -14,7 +14,7 @@ A native NES adaptation of [Super Mario Bros. Crossover](https://www.smbgames.be
 
 [Player's guide](<Player Guide/SMB-Crossover-Players-Guide-NU.pdf>) · [Full roster image](docs/images/SMB-Crossover-Full-Roster.png) · [Build from source](#build-from-source) · [Credits](CREDITS.md) · [Report a bug](https://github.com/kandowontu2/SMB-Crossover/issues)
 
-> **In development:** the expanded MMC5 nightly uses a **32-slot, four-row menu** with **101 named entries**, including Select alternates. Sonic and Super Sonic have new sprites and have cleared 1-1 in Mesen. Jay McCray, Steve Hermann, Prince of Persia and Donkey Kong Jr. remain playable work in progress. The prepared source build contains 37 identities. GitHub releases are intentionally empty while development continues. [Sonic and Super Sonic verification](docs/qa/sonic-vol2-delivery-1111.md)
+> **In development:** the expanded MMC5 nightly uses a **32-slot, four-row menu** with **102 named entries**, including Select alternates. Madeline is an alternate for Celeste Mario. Sonic and Super Sonic have new sprites and have cleared 1-1 in Mesen. Jay McCray, Steve Hermann, Prince of Persia and Donkey Kong Jr. remain playable work in progress. The prepared source build contains 37 identities. GitHub releases are intentionally empty while development continues. [Sonic and Super Sonic verification](docs/qa/sonic-vol2-delivery-1111.md)
 
 <p align="center">
   <img src="docs/images/character-select.png" width="512" alt="Actual NES character-select screen with four rows of heroes and highlighted Imajin">
@@ -30,9 +30,9 @@ A native NES adaptation of [Super Mario Bros. Crossover](https://www.smbgames.be
 - **More than a reskin.** Zelda II Link has an upgrade/spell menu, SMB3 Mario has multiple forms and a P meter, and the Gradius/Parodius ships have graphical powerup bars.
 - **Options for testing and play.** Player outlines, level selection, invincibility, mid-air jumps, screen wrapping, a frozen timer and full power.
 - **Music that changes with the area.** Each [Final Fantasy class](docs/qa/music-integration-1211.md#final-fantasy-class-playlists) gets five area themes, an intro and a Star theme. The [six wrestlers](docs/qa/music-integration-1211.md#wwf-wrestlemania) each start with their own entrance music and rotate through four other songs. Some characters still [borrow music from another game](docs/qa/character-music-gaps-1211.md#original-music-still-missing).
-- **Audio Test.** The expanded MMC5 build has 42 entries. Open Options → Audio Test. Up and Down pick a character, Left and Right choose a song, A plays it and Start stops it.
+- **Audio Test.** Open Options → Audio Test. Up and Down pick a character, Left and Right choose a track, A plays it and Start stops it. Select switches between music and effects. **A + Select** toggles the jukebox, which chooses a random character and song about every two minutes. B returns to Options.
 
-The title opens a separate character-select screen. Use the D-pad to highlight a slot and **Select** to cycle its alternates. The [complete access list](docs/character-select-access.md) gives the row, column and Select presses for all 101 names, with the unfinished prototypes clearly marked.
+The title opens a separate character-select screen. Use the D-pad to highlight a slot and **Select** to cycle its alternates. The [complete access list](docs/character-select-access.md) gives the row, column and Select presses for all 102 names, with the unfinished prototypes clearly marked.
 
 ## Current roster
 
@@ -40,7 +40,7 @@ This table records the core roster and verified recent additions, including work
 
 | Slot | Can start | Coming soon |
 | --- | --- | --- |
-| Mario | Mario / Luigi / Toad / Peach / Super Maaa / Kamikaze Mario / Celeste Mario / Mario the Tank / Mini Mario / Mega Giant Mario | — |
+| Mario | Mario / Luigi / Toad / Peach / Super Maaa / Kamikaze Mario / Celeste Mario / Madeline / Mario the Tank / Mini Mario / Mega Giant Mario | — |
 | Mega Man | Mega Man / Proto Man | — |
 | Metroid | Samus / Rogue Dawn | — |
 | Contra | Bill Rizer / Lance Bean | — |

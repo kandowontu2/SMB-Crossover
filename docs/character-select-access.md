@@ -1,6 +1,6 @@
 # Character Select access
 
-All **101 names** below can start a new game in the current nightly. Some playable characters still use prototype moves.
+All **102 names** below can start a new game in the current nightly. Some playable characters still use prototype moves.
 
 Open Character Select, move with the direction pad, press **Select** to cycle the highlighted portrait's characters, then press **Start** or **A** to begin. The menu has **four rows of eight portraits**. Rows count from the top and columns from the left.
 
@@ -8,7 +8,7 @@ Numbers before names are Select presses from that portrait's first name: **0** m
 
 | Menu row | Column | Select presses: displayed name |
 |---:|---:|---|
-| 1 | 1 | **0:** MARIO; **1:** LUIGI; **2:** TOAD; **3:** PEACH; **4:** SUPERMAAA MARIO; **5:** KAMIKAZE MARIO; **6:** CELESTE MARIO; **7:** MARIO THE TANK; **8:** MINI MARIO; **9:** MEGA GIANT MARIO |
+| 1 | 1 | **0:** MARIO; **1:** LUIGI; **2:** TOAD; **3:** PEACH; **4:** SUPERMAAA MARIO; **5:** KAMIKAZE MARIO; **6:** CELESTE MARIO; **7:** MADELINE; **8:** MARIO THE TANK; **9:** MINI MARIO; **10:** MEGA GIANT MARIO |
 | 1 | 2 | **0:** MEGA MAN; **1:** PROTO MAN |
 | 1 | 3 | **0:** SAMUS ARAN; **1:** ROGUE DAWN |
 | 1 | 4 | **0:** BILL RIZER; **1:** LANCE BEAN |
@@ -54,4 +54,4 @@ Numbers before names are Select presses from that portrait's first name: **0** m
 | GETSU FUMA | Row 1, column 6: SIMON BELMONT, Select 4 times | Startable through the existing Simon-family cycle. |
 | MEGA GIANT MARIO | Row 1, column 1: MARIO, Select 9 times | Startable through the Mario-family cycle. |
 
-Each of the 101 menu names has a recorded 1-1 clear. A pass still counts after unrelated changes. [Roster checklist](qa/expanded-roster-next-native-checklist-1114.md) · [Sonic playtests](qa/sonic-ceiling-native-root-1116.md) · [Jay powerups](qa/jay-status-size-native-root-1116.md) · [Steve powerups](qa/steve-four-pickups-current-1113.md) · [Prince's 1-1 route](qa/prince-full-native-current-1115.md) · [DK Jr.'s route](qa/dkjr-entry-native-root-1116.md)
+The established 101 menu names have recorded 1-1 clears. A pass still counts after unrelated changes. Madeline uses Celeste Mario's unchanged movement and has passed native menu, lives-screen and gameplay-entry checks. [Roster checklist](qa/expanded-roster-next-native-checklist-1114.md) · [Sonic playtests](qa/sonic-ceiling-native-root-1116.md) · [Jay powerups](qa/jay-status-size-native-root-1116.md) · [Steve powerups](qa/steve-four-pickups-current-1113.md) · [Prince's 1-1 route](qa/prince-full-native-current-1115.md) · [DK Jr.'s route](qa/dkjr-entry-native-root-1116.md)
