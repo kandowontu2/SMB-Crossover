@@ -41,6 +41,10 @@ Underwater, tap A on controller 2 for each stroke. Holding A lets P2 sink again.
 
 P2 can collect coins by passing through their centers. Both players share the coin counter. The controller test in `coop-coins.json` puts three coins at ground level in 1-1 and checks the return trip for duplicate credit. Underwater coins and the second block-buffer page have separate simulated checks.
 
+## Opening coverage
+
+Mesen started all 102 leads with Mario and again with Luigi as the partner, including both matching pairs. These 204 opening tests used controller input to check independent movement and P2 jumps and landings. The 100 guest leads also have checks for the selected music owner and P2 sprite presence. The two brothers have separate crossing and matching-pair checks. This covers the opening of 1-1, not every stage or every combination of two guests.
+
 ## Remaining checks
 
 Mario and Luigi each reached 1-2 with all four Final Fantasy partners in Mesen. Luigi with Black Mage lost one life. The other seven final routes kept all lives. These controller tests verify the partner's graphics pages and lead music owner on reentry. They do not verify every class pairing or hardware playback.

@@ -55,6 +55,8 @@ def run():
     from roster_madeline_1226 import roster
     rows=roster(audit.C.source_parent(base))
     matrix=check_menu(image,rows)
+    from coop_leads import verify as verify_leads
+    matrix['native_openings_with_mario_or_luigi']=verify_leads(digest,rows)
     from coop_nmi import verify
     matrix['interrupt_checks']=verify(base,image)
     cursor=read('cursor')
