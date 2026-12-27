@@ -142,7 +142,8 @@ sta $0203,y
 lda $0768
 lsr a
 bcc @ball
-lda #$c3
+; Slot 1 holds the shared ring. Slot 7 changes with every partner pose.
+lda #$58
 sta $0201,y
 lda #$03
 bne @attr

@@ -65,6 +65,7 @@ def run(fire=False,both=False,impact=False,natural=False,guests=False,luigi=Fals
     if mega:receipt="coop-p2-mega.json"
     if fire and guests:receipt='coop-vehicles-fire.json' if guests==VEHICLES else 'coop-dkjr-fire.json'
     if mega=='proto':receipt="coop-p2-proto.json"
+    if mega=='samus':receipt="coop-p2-samus.json"
     if mega=='helmet':receipt="coop-p2-helmet.json"
     if camera:receipt="coop-camera.json"
     if alt:receipt=f"coop-p2-{alt}.json"

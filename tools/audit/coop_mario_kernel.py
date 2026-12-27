@@ -52,6 +52,11 @@ def mount(image,bank,source):
     if bank==119:
         assert len(code)<=256
         code=code.ljust(256,b"\xea")+records()
+        from coop_second_guest import POINTER,samus_records
+        extension=samus_records(assemble(POINTER,0xab50))
+        assert len(extension)<=0x130,len(extension)
+        assert image[start+706:start+706+len(extension)]==image[reference+706:reference+706+len(extension)]
+        image[start+706:start+706+len(extension)]=extension
     if bank==120:
         assert len(code)<=229
         code=code.ljust(229,b"\xea")+assemble(EXCHANGE,0xa965)

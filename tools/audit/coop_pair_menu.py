@@ -147,11 +147,11 @@ sta $0146
     image[at:at+len(before)]=after
 
 MENU="""
-lda $7307
+ldy $7307
 bne @route
-sta $076a
-sta $0767
-sta $0766
+sty $076a
+sty $0767
+sty $0766
 lda $dd
 and #$10
 beq @normal
@@ -161,7 +161,7 @@ lda $dc
 ora $dd
 jmp @edges
 route:
-cmp #$02
+cpy #$02
 bne @normal
 ldx $076a
 dex
@@ -183,7 +183,6 @@ ora $6003
 eor $6003
 sta $7308
 stx $6003
-ldy $7307
 cpy #$02
 bne @return
 and #$90
@@ -196,15 +195,12 @@ dex
 beq @second
 return:
 rts
+reject:
+; Carry from CPY #2 or the alternate range comparison, Y = menu mode.
+sty $0105
+bcs @consume
 save:
 ldx $7309
-cpx #$20
-bcc @store
-reject:
-lda #$02
-sta $0105
-bne @consume
-store:
 ; The partner form is uninitialized until both selections commit.
 lda $7ffc
 and #$80
@@ -227,11 +223,17 @@ second:
 ldx $7309
 beq @plain
 dex
-bne @reject
+bne @samus
 lda $73dd
 beq @accept
-; P2 Proto Man uses the high bit, with the low bit retaining Buster behavior.
 ldx #$81
+bne @chosen
+samus:
+dex
+txa
+ora $5fee
+bne @reject
+ldx #$03
 bne @chosen
 plain:
 lda $730a
@@ -304,16 +306,17 @@ ora $dd
 ora $04ae
 ora $0774
 bne @done
-ldy $7309
 cpx #$02
-beq @second
 bne @available
 second:
-cpy #$00
+ldy $7309
 beq @brother
 cpy #$02
 bcc @available
-bcs @locked
+bne @locked
+lda $5fee
+beq @available
+bne @locked
 brother:
 lda $730a
 cmp #$02

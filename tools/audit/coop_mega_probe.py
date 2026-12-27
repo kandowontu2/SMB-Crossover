@@ -3,6 +3,7 @@ from pathlib import Path
 import json
 
 def route(text,row,mode):
+    text=text.replace('if a==0x5120 then qm.bank0=v','if a==0x5130 then qm.upper=v&3 elseif a==0x5121 then qm.shared=(qm.upper or 0)*256+v elseif a==0x5120 then qm.bank0=v').replace('write,0x5120,0x5127)','write,0x5120,0x5130)')
     a=text.index(' for cycle=1,12 do')
     b=text.index(' qm.pair_selection=',a)
     text=text[:a]+"""
@@ -13,6 +14,13 @@ def route(text,row,mode):
  assert(r(0x7309)==1 and r(0x6002)==1,'P2 Mega Man')
 """+text[b:]
     text=text.replace('start=p==16,select=p==32','start=p==16,select=p==32,right=p==1')
+    if mode=='samus':
+        text=text.replace(' qm.pair_selection=',""" pairPad=1
+ for n=1,4 do coroutine.yield() end
+ pairPad=0
+ for n=1,15 do coroutine.yield() end
+ assert(r(0x7309)==2 and r(0x6002)==2,'P2 Samus')
+ qm.pair_selection=""")
     if mode=='proto':
         text=text.replace(' qm.pair_selection=',""" pairPad=32
  for n=1,4 do coroutine.yield() end
@@ -32,7 +40,7 @@ emu.addMemoryCallback(guarded(function(a,v)
  end
 end),emu.callbackType.write,0x5127,0x5130)
 """
-    else:
+    elif mode!='samus':
         text+="""
 emu.addMemoryCallback(guarded(function(a,v)
  if not qm.stage_Main_costs or emu.convertAddress(a).address//8192~=119 then return end
@@ -51,9 +59,15 @@ end),emu.callbackType.read,0xa980,0xab3f)
    local pellets=0
    for i=0x210,0x2fc,4 do
     if r(i)<240 and r(i+1)&0xc1==193 then count=count+1 end
-    if r(i)==r(0x5db0) and r(i+1)==0xc3 and r(i+2)==3 and (r(i+3)==r(0x5dae) or r(i+3)==r(0x5daf)) then pellets=pellets+1 end
+    if r(i)==r(0x5db0) and r(i+1)==0x58 and r(i+2)==3 and (r(i+3)==r(0x5dae) or r(i+3)==r(0x5daf)) then pellets=pellets+1 end
    end
    if n==50 then assert(pellets==2,'missing Buster graphics') end
+   if pellets>0 then
+    local data=''
+    for j=0x180,0x19f do data=data..string.format('%02x',emu.read(qm.shared*1024+j,emu.memType.nesChrRom)) end
+    assert(data=='0000000000000000000000000000182400000000000000002418000000000000','Unexpected shot pixels '..data)
+    qm.ringChecks=(qm.ringChecks or 0)+1
+   end
    qm.poses=qm.poses or {}
    qm.poses[tostring(n)]={r(0x14e),qm.bank7,count,r(0x5dac),r(0x5dad),r(0x5db0),r(0x5db1),r(0x5d9e),r(0x6002),r(0x768)}
   end
@@ -65,9 +79,11 @@ def check(result,mode,receipt):
         poses=q['poses']
         print(name,poses['30'],poses['50'],poses['90'],poses['130'])
         for row in poses.values():
-            assert row[8:]==[0 if name=='MARIO' else 8,129 if mode=='proto' else 1],row
+            assert row[8:]==[0 if name=='MARIO' else 8,129 if mode=='proto' else 3 if mode=='samus' else 1],row
             assert row[2]>0,row
-        if mode=='proto':
+        if mode=='samus':
+            assert poses['30'][:3]==[154,101,11] and poses['90'][:3]==[159,106,10]
+        elif mode=='proto':
             assert {'256','260','264','265'}<=set(q['pages']),q['pages']
             assert poses['30'][2]==9 and poses['90'][2]==8
         else:
@@ -86,6 +102,7 @@ def check(result,mode,receipt):
     result['scope']='Private opening only. Controller two chooses Mega Man, runs, jumps, fires two level shots, P1 Mario/Luigi retained. No palette or full moveset certification.'
     result['mega_checks_passed']=True
     if mode=='proto':result['scope']=result['scope'].replace('Mega Man','Proto Man')
+    if mode=='samus':result['scope']=result['scope'].replace('Mega Man','Samus')
     if mode=='helmet':result['scope']+=' Helmet form seeded at spawn.'
     Path('docs/qa',receipt).write_text(json.dumps(result,separators=(',',':'))+'\n')
 

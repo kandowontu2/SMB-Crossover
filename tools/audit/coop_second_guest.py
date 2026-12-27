@@ -15,7 +15,8 @@ def records():
             for t,a,y,x in pieces:
                 tile,attr=int(t,16),int(a,16)
                 assert attr&0x3c==0 and tile<64 and 0<=int(y)<64
-                record.extend((tile|(attr&192),int(y)|((attr&3)<<6),int(x)&255))
+                assert int(y)+8<64
+                record.extend((tile|(attr&192),(int(y)+8)|((attr&3)<<6),int(x)&255))
             assert len(record)<=32
             result.extend(record.ljust(32,b'\0'))
     return result
@@ -61,6 +62,29 @@ lda $5d9f
 beq @form
 inx
 form:
+ldy $0768
+cpy #$03
+bne @buster
+lda $ab42,x
+sta $09
+lda $ab49,x
+sta $0a
+jmp @header
+buster:
+jsr $ab50
+header:
+ldy #$00
+lda ($09),y
+cmp $014e
+beq @start
+publish:
+sta $014e
+sty $73e7
+inc $0146
+start:
+"""
+
+POINTER="""
 txa
 ldx $5daa
 beq @pointer
@@ -84,15 +108,10 @@ asl a
 asl a
 asl a
 sta $09
-ldy #$00
-lda ($09),y
-cmp $014e
-beq @start
-publish:
-sta $014e
-sty $73e7
-inc $0146
-start:
+rts
+"""
+
+GUEST+="""
 iny
 lda ($09),y
 sta $5dbc
@@ -124,7 +143,7 @@ and #$3f
 clc
 adc $5d9e
 sec
-sbc #$18
+sbc #$20
 sta $0200,x
 lda ($09),y
 and #$c0
@@ -186,7 +205,8 @@ def proto_records():
         for t,a,y,x in parts:
             tile,attr=int(t,16),int(a,16)
             assert tile<64 and attr&60==0 and 0<=int(y)<64
-            out.extend([tile|(attr&192),int(y)|((attr&3)<<6),int(x)&255])
+            assert int(y)+8<64
+            out.extend([tile|(attr&192),(int(y)+8)|((attr&3)<<6),int(x)&255])
     return out
 
 # The high bit dispatch in the shared movement bank selects this renderer.
@@ -206,3 +226,21 @@ sta $73ee
 sta $0146
 start:
 """+GUEST.split('start:',1)[1]
+
+def samus_records(pointer):
+    source=Path('src/samus_metasprites.inc').read_text()
+    labels=re.findall(r'<SmP0_(\w+)Right',source.split('SamusPoseRightLo:')[1].splitlines()[1])
+    banks=re.findall(r'\$(..)',source.split('SamusPoseBanks:')[1].splitlines()[1])
+    out=bytearray(14)+pointer
+    for i,name in enumerate(('STAND','WALK1','WALK2','WALK3','JUMP','SHOOT','JUMPSHOOT')):
+        addr=0xab42+len(out)
+        out[i],out[i+7]=addr&255,addr>>8
+        body=source.split(f'SmP0_{name}Right:\n')[1].split('SmP')[0]
+        pieces=re.findall(r'MetaspriteVramOffset\{\$(..)\}, \{SPRITE_BANK_0\}, \$(..), (-?\d+), (-?\d+)',body)
+        assert 0<len(pieces)*4==int(body.splitlines()[0].split()[1])
+        out.extend([int(banks[labels.index(name)],16),len(pieces)])
+        for t,a,y,x in pieces:
+            tile,attr=int(t,16),int(a,16)
+            assert tile<64 and attr&56==0 and 0<=int(y)+16<64
+            out.extend((tile|(attr&192),(int(y)+16)|((attr&3)<<6),int(x)&255))
+    return out

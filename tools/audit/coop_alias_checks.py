@@ -29,6 +29,8 @@ def run():
             (109,0x880,len(K.assemble(M.MENU,0xa880))),
             (109,0x970,len(K.assemble(K.DRAW,0xa970))),(126,0x41a,45),(66,0x10c0,20)]
     ranges.append((120,0xa9c,len(K.assemble(M.STATUS,0xaa9c))))
+    from coop_second_guest import POINTER,samus_records
+    ranges.append((119,0xb42,len(samus_records(K.assemble(POINTER,0xab50)))))
     ranges.append((14,0x42e,44))
     ranges.extend([(66,0xdae,1),(66,0xdcf,18)])
     for bank,start,size in ranges:
@@ -69,6 +71,14 @@ emu.addMemoryCallback(guarded(function(a)
   assert(bank~=43 and bank~=109 and bank~=110 and bank~=119 and bank~=120,'Audio execution entered co-op alias')
  end
 end),emu.callbackType.exec,0xe880,0xeb41)
+local function guardSamus(a)
+ local p=emu.convertAddress(a)
+ if p and p.memType==emu.memType.nesPrgRom then
+  assert(p.address//8192~=119,'Audio entered P2 Samus records '..a)
+ end
+end
+emu.addMemoryCallback(guarded(guardSamus),emu.callbackType.exec,0xeb42,0xec71)
+emu.addMemoryCallback(guarded(guardSamus),emu.callbackType.read,0xeb42,0xec71)
 """
     cases=[dict(route="Down from initial row through first wrap",kind=0,cue=0)]
     with patch.object(O,'controller',observer):
