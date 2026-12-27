@@ -75,6 +75,31 @@ def route(text,row,luigi):
     text=text.replace('CHECK_VARIANTS','\n  '.join(checks))
     if row['name']=='GETSU FUMA':
         text=text.replace('local owner=qm.expectedP1[1]','local owner=42')
+    if row['name']=='ROLL':
+        text+="""
+local upper=0
+emu.addMemoryCallback(guarded(function(a,v)
+ if a==0x5130 then upper=v&3;return end
+ if not qm.stage_Main_costs or #qm.stage_Main_costs<20 then return end
+ local page=upper*256+v
+ if a==0x5124 then
+  assert(page==366 or page==370 or page==374 or page==378,'Roll body '..page)
+  qm.rollBodyWrites=(qm.rollBodyWrites or 0)+1
+ elseif a==0x5125 then
+  assert(page==367,'Roll shot '..page)
+  qm.rollShotWrites=(qm.rollShotWrites or 0)+1
+ end
+end),emu.callbackType.write,0x5124,0x5130)
+"""
+        text=text.replace('right=(n>=50','b=n==32 or n==72 or n==106,right=(n>=50')
+        text=text.replace('qm.present=(qm.present or 0)+1',"""qm.present=(qm.present or 0)+1
+  for i=0x210,0x2fc,4 do
+   if r(i)<240 then
+    local bank=r(i+1)&0xc1
+    if bank==1 then qm.body4=n end
+    if bank==65 then qm.shot5=n end
+   end
+  end""")
     return text.replace('>=186','>=260').replace('#audio.frames<=192','#audio.frames<=640')+"""
 emu.addMemoryCallback(guarded(function(a)
  if not qm.pair_selection or qm.first_stage_frame then return end
@@ -105,6 +130,9 @@ def check(result,luigi,receipt):
         if slot==1:assert q['browse'][0]!=proto
         assert q.get('opposed') and q.get('airborne') and q.get('landed'),name
         assert q.get('p1moved'),name
+        if name=='ROLL':
+            assert q.get('body4') and q.get('shot5'),(q.get('body4'),q.get('shot5'))
+            assert q['rollBodyWrites']>0 and q['rollShotWrites']>0
     result['scope']='P1 guest menu restoration, identity, guest audio owner and P2 jump and combined OAM. Opening only.'
     result['guest_checks_passed']=True
     Path('docs/qa',receipt).write_text(json.dumps(result,separators=(',',':'))+'\n')

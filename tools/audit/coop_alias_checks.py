@@ -16,6 +16,10 @@ def run():
     assert trial[offset:offset+8192]==base[offset:offset+8192]
     assert len(trial)==len(base)
     changed={i for i,(a,b) in enumerate(zip(base,trial)) if a!=b}
+    remapped=bytearray(base)
+    roll=M.roll_windows(remapped)
+    assert all(trial[i]==remapped[i] for i in roll)
+    changed.difference_update(roll)
     ranges=[(119,0x880,256+len(K.records())),(110,0x880,len(K.assemble(K.SHOTS,0xa880))),(43,0x880,len(K.assemble(K.SOURCE,0xa880))),
             (109,0x880,len(K.assemble(M.MENU,0xa880))),
             (109,0x960,len(K.assemble(K.DRAW,0xa960))),(126,0x429,12),(66,0x10c0,20)]
@@ -23,7 +27,7 @@ def run():
         at=16+bank*8192+start
         changed.difference_update(range(at,at+size))
     assert not changed
-    single=N.verify_game(trial,names=('GOKU','SAMUS ARAN','MARIO','LUIGI'),
+    single=N.verify_game(trial,names=('GOKU','SAMUS ARAN','MARIO','LUIGI','ROLL'),
         roster_source=C.source_parent(base),receipt_name='coop-solo-native.json')
     original=O.controller
     def observer(*a,**kw):
@@ -62,7 +66,7 @@ end),emu.callbackType.exec,0xe880,0xeb41)
         report=O.verify(trial,cases,receipt_name='coop-alias-sound.json')
     assert report["receipt"]["deferred_music"]["wrap"]==len(report["receipt"]["deferred_music"]["loads"])
     print(report['receipt']['deferred_music']['tags'])
-    result=dict(candidate=N.H(trial),parent=N.H(base),spans=ranges,
+    result=dict(candidate=N.H(trial),parent=N.H(base),spans=ranges,roll_window_bytes=len(roll),
         DragonPowerBank86=N.H(trial[offset:offset+8192]),single=list(single['rows']),
         scope='Private alias investigation. No installation or exhaustive DMC safety claim.')
     Path('docs/qa/coop-alias-scope.json').write_text(json.dumps(result,indent=2)+'\n')

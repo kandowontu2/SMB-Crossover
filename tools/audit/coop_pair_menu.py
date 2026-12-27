@@ -5,8 +5,33 @@ Phase zero keeps the ordinary menu. Port two Start at title arms phase one.
 """
 from coop_mario_kernel import mount,assemble,DRAW
 
+def roll_windows(image):
+    """Rebase Roll's physical body and weapon publications and matching 8x16 references."""
+    touched=set()
+    for offset,slot in ((0x1061,6),(0x106e,7)):
+        at=16+79*8192+offset
+        assert image[at-1:at+4]==bytes([0xa0,slot,0x20,0x75,0xb0])
+        image[at]=slot-2
+        touched.add(at)
+    base=16+121*8192
+    for begin,end,count,allowed in ((0,3028,740,{0,129}),(3193,3391,46,{193})):
+        pos=base+begin
+        while pos<base+end:
+            length=image[pos]
+            assert 0<length<96 and length%4==0
+            for i in range(pos+1,pos+length+1,4):
+                assert image[i]&0xc1 in allowed
+                if image[i]&1:
+                    image[i]^=0x80
+                    touched.add(i)
+                count-=1
+            pos+=length+1
+        assert pos==base+end and count==0
+    return touched
+
 def compose(parent):
     image=bytearray(parent)
+    roll_windows(image)
     entry=16+66*8192+0x10c0
     original=bytes.fromhex('a5 dc 05 dd aa 8e 08 73 4d 03 60 2d 08 73 8d 08 73 8e 03 60')
     assert image[entry:entry+20]==original
@@ -79,12 +104,7 @@ ldx $7309
 beq @brothers
 cpx #$10
 bcs @reject
-cpx #$09
-bne @store
-; Roll owns sprite windows 6 and 7 for her weapon pool.
-lda $5feb
-bne @reject
-beq @store
+bcc @store
 brothers:
 lda $730a
 lsr a
