@@ -189,9 +189,8 @@ sta $5da1
 lda $dd
 and #$03
 beq @vertical
-cmp #$01
+lsr a
 bne @left
-lda #$00
 sta $5da2
 lda $5d9d
 cmp #$f0
@@ -229,10 +228,24 @@ beq @launch
 lda #$f8
 launch:
 sta $5d9f
+cpx #$0c
+bne @edge
+lda #$3c
+sta $5db9
 edge:
+inc $5da3
 lda $dd
 sta $5da0
-inc $5da3
+; Only Peach arms this countdown. Keep horizontal motion and contact
+; checks active while A is held at the apex, before gravity resumes.
+bpl @gravity
+lda $5db9
+beq @gravity
+lda $5d9f
+bne @gravity
+dec $5db9
+jmp @draw
+gravity:
 lda $5da3
 and #$03
 bne @move
@@ -261,7 +274,7 @@ jmp @reset
 more:
 dec $5da4
 bne @fall
-jmp @draw
+beq @draw
 rise:
 sta $5da4
 up:
@@ -277,10 +290,11 @@ freeHead:
 dec $5d9e
 inc $5da4
 bne @up
-jmp @draw
+beq @draw
 stop:
 lda #$00
 sta $5d9f
+sta $5db9
 draw:
 lda #$00
 sta $5dab
@@ -477,6 +491,7 @@ adc #$10
 sta $5d9e
 lda #$00
 sta $5d9f
+sta $5db9
 rts
 
 collect:

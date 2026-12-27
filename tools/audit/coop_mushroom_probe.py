@@ -6,9 +6,15 @@ def route(text,alt):
     variant={'toad':5,'peach':6}[alt]
     a=text.index('  if r(0x6002)==',text.index(' for cycle=1,12 do'))
     text=text[:a]+f"  if r(0x730a)=={variant} then break end\n end\n assert(r(0x730a)=={variant},'P2 alternate')\n"+text[text.index(' qm.pair_selection=',a):]
+    text=text.replace('a=n>=80 and n<93','a=n>=80 and n<199')
+    text=text.replace('>=186','>=225').replace('#audio.frames<=192','#audio.frames<=290')
     a=text.index('  if n>=30 then assert(qm.bank7')
     b=text.index('  qm.phaseNow=',a)
     return text[:a]+"""
+  if n>=100 and n<=220 then
+   qm.hover=qm.hover or {}
+   qm.hover[tostring(n)]={r(0x5d9e),r(0x5db9),r(0x5d9f)}
+  end
   if n>=30 and n<=150 then
    local tiles={}
    for i=0x210,0x2fc,4 do
@@ -44,7 +50,17 @@ def check(result,alt,receipt):
             assert t in (36,44,52,60,4)
             assert [row[0] for row in tiles]==[t,t+2,t-4,t-2][:len(tiles)]
             assert [row[2] for row in tiles]==[0,0,-16,-16][:len(tiles)]
-        assert poses['90'][3]<poses['30'][3]==poses['150'][3]
+        hover=q['hover']
+        print(name,alt,hover)
+        assert poses['90'][3]<poses['30'][3]==hover['220'][0]
+        if alt=='peach':
+            assert len({hover[str(i)][0] for i in range(120,161,10)})==1
+            assert hover['120'][0]<poses['30'][3]
+            assert hover['100'][1]==60 and hover['120'][1]-hover['160'][1]==40
+            assert hover['180'][1]==0 and hover['180'][0]>hover['160'][0]
+        else:
+            assert all(v[1]==0 for v in hover.values())
+            assert poses['150'][3]==poses['30'][3]
         assert poses['30'][6][0][0]==36 and poses['90'][6][0][0]==4
     result['scope']='P2 alternate identity, sprite pages, tile layout and jump in the 1-1 opening. No full moveset or palette claim.'
     Path('docs/qa',receipt).write_text(json.dumps(result,separators=(',',':'))+'\n')
