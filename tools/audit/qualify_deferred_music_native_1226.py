@@ -99,9 +99,9 @@ local task=coroutine.create(function()
  assert(rd(0x7307)==8,'Actual Audio Test opens')
  observed=true
  for _,case in ipairs(CASES)do
-  choose(case.hero)
   if rd(0x73ca)~=case.kind then press('select')end
   assert(rd(0x73ca)==case.kind,'Actual BGM/SFX kind')
+  choose(case.hero)
   -- Hero/Kind changes reset the index. Each case moves from the real current index.
   for i=1,32 do if rd(0x73cb)==case.cue then break end;press('right')end
   assert(rd(0x73cb)==case.cue,'Actual cue index')

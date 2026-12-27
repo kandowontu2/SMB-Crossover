@@ -212,7 +212,7 @@ def reset_only_fixture(raw):
 
 
 def run(raw, *, only='all', image=None, ready_banks=None, sound_targets=None,
-        fault_reads=()):
+        fault_reads=(), browse_kind=0):
     source_before = C.H(Path(__file__).read_bytes())
     assert C.H(raw) == C.PIN
     image = reset_only_fixture(raw) if image is None else bytes(image)
@@ -291,6 +291,13 @@ def run(raw, *, only='all', image=None, ready_banks=None, sound_targets=None,
                 nmi(m)
                 UI.key(m, 0)
                 nmi(m)
+                if browse_kind:
+                    assert browse_kind == 1
+                    UI.key(m, 32)
+                    nmi(m)
+                    UI.key(m, 0)
+                    nmi(m)
+                assert m[0x73ca] == browse_kind
                 visited = []
                 for _ in range(75):
                     visited.append(m[0x73c9])
@@ -312,8 +319,8 @@ def run(raw, *, only='all', image=None, ready_banks=None, sound_targets=None,
                 rows[-1]['actual_label'] = label
                 for kind in (0, 1):
                     x = N.fork(m)
-                    if kind:
-                        rows.append(action(x, 'row%d change Kind toSFX' % target, lambda: UI.key(x, 32)))
+                    if x[0x73ca] != kind:
+                        rows.append(action(x, 'row%d change Kind to%d' % (target, kind), lambda: UI.key(x, 32)))
                         rows.append(action(x, 'row%d Kind stopped NMI' % target, lambda: nmi(x)))
                         UI.key(x, 0)
                         nmi(x)
@@ -326,10 +333,10 @@ def run(raw, *, only='all', image=None, ready_banks=None, sound_targets=None,
                             rows.append(action(y, 'row%d kind%d %s before firstNMI' % (target, kind, name), lambda: UI.key(y, button)))
                             rows.append(action(y, 'row%d kind%d NMI after%s' % (target, kind, name), lambda: nmi(y)))
                         rows.append(action(x, 'row%d kind%d first playing NMI' % (target, kind), lambda: nmi(x)))
-                    if target == 8 or target == 42 and kind == 0:
+                    if target in (8, 47) or target == 42 and kind == 0:
                         for fault in fault_reads:
                             y = N.fork(m)
-                            if kind:
+                            if y[0x73ca] != kind:
                                 UI.key(y, 32)
                                 nmi(y)
                                 UI.key(y, 0)

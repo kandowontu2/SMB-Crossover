@@ -22,6 +22,13 @@ def inverse(image, records):
 
 def source_parent(installed):
     """Recover only the exact pinned parent from this component's journal."""
+    deferred=Path(__file__).resolve().parents[2]/'docs/qa/deferred-music-composition-1226.json'
+    if deferred.exists():
+        outer=json.loads(deferred.read_bytes())
+        if H(installed)==outer['candidate_SHA256']:
+            assert outer['qualified_for_delivery'] and outer['native_qualified']
+            from compose_deferred_music_1226 import source_parent as undo_deferred
+            installed=undo_deferred(installed)
     if H(installed)=='2800d2c9f80ed4e35681590a88b6c36359a73886bc1f68dfa128aadf1501e947':
         from component_madeline_wall_facing_1226 import source_parent as undo_wall
         installed=undo_wall(installed)

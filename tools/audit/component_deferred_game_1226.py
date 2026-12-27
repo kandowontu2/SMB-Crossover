@@ -5,6 +5,7 @@ generic0..15 retain their loader ABI. Input A and
 transport016A are dead at both old callbacks; Game caller X/Y are dead before
 semantic use at its sole normal66:A818 continuation. Browser X/Y likewise
 are not input parameters to99:A13E; real continuation qualification is needed.
+Sunny BGM loading belongs to the composed A99 typed17 guard after QuietReset.
 """
 from hashlib import sha256
 from pathlib import Path
@@ -113,6 +114,10 @@ def program():
     # This stub occupies the unreachable fallthrough after raw4's always
     # taken BCS. Both relative branches fit their real assembled distances.
     browser = browser.replace('Madeline:\n lda #6\n bne Prep\n', '')
+    # CMP42/BEQ reaches Sunny with Z1. The A99 guard owns its one typed17
+    # load after stopping audio; no legacy0 attempt may consume a read fault.
+    browser = browser.replace('Sunny:\n txa\nPrep:\n',
+                              'Sunny:\n beq ButtonDone\nPrep:\n')
     tail = ''' pla
  sta $016a
  lda #$3e
@@ -156,7 +161,7 @@ def plan(raw):
         source=source, source_SHA256=H(source.encode()), candidate_SHA256=H(image),
         sizes={name: len(data) for name, data in obj['images'].items()}, symbols=obj['symbols'],
         literal_public_Load=0xa3e5, no_new_allocation=True,
-        contracts='Typed Load16=Zelda/17=Sunny status; all generic0..15 paths unchanged except dead caller C/X/Y. Old20:BE58 killsA and returns0; failure1 returns before cheat/publication. Browser99:A13E killsA. Shared016A is a dead transport temporary, not an argument read by either callback.',
+        contracts='Typed Load16=Zelda/17=Sunny status; all generic1..15 paths unchanged except dead caller C/X/Y. Old20:BE58 killsA and returns0; failure1 returns before cheat/publication. Browser Sunny bypasses legacy0 and requires the composed99 typed17 guard after QuietReset. Browser99:A13E killsA. Shared016A is a dead transport temporary, not an argument read by either callback.',
         remaining=['Full typed routing, continuation, liveSMC, IRQ/NMI and first-use/fault qualification before integration.'])
 
 
@@ -213,7 +218,8 @@ def qualify_routes(raw):
                 values = {0x7308: pressed, 0x73c9: hero, 0x73ca: kind}
                 before = _route(raw, 0xa2ec, values)
                 after = _route(image, 0xa2ec, values)
-                assert before['loads'] == after['loads'], (hero, kind, pressed, before, after)
+                expected = [] if (hero, kind, pressed) == (42, 0, 128) else before['loads']
+                assert expected == after['loads'], (hero, kind, pressed, before, after)
                 assert after['terminal'] == 0x15a and after['target'] == [0xa13e, 0xe3] and after['SP'] == before['SP']
                 browser_cases += 1
     return dict(passed=True, source_only=True, files_written=0, sizes=info['sizes'],
@@ -246,7 +252,14 @@ def qualify_browser_callbacks(raw):
         assert (before.maps,before.low,before.chr,before.upper,before.address,before.toggle,before.buffer,
                 before.vram,before.ppuctrl,before.ppumask) == (after.maps,after.low,after.chr,after.upper,
                 after.address,after.toggle,after.buffer,after.vram,after.ppuctrl,after.ppumask)
-        assert before.IO == after.IO
+        if (hero, kind, pressed) == (42, 0, 128):
+            # Retiring the old warm legacy0 preloader removes only its C4
+            # header-read mapping pair. Actual guarded17 cold/fault behavior
+            # is qualified in the complete composition, not this old99 run.
+            assert before.IO[:2] == [(0x5116, 4), (0x5116, before.maps[2])]
+            assert before.IO[2:] == after.IO
+        else:
+            assert before.IO == after.IO
         rows.append(dict(hero=hero,kind=kind,pressed=pressed,regs_before=regs(a),regs_after=regs(b),
                          dead_SMC_differences=differences, cycles=[ar['cycles'],br['cycles']]))
     return dict(passed=True, cases=len(rows), rows=rows, actual_A14_A99=True,
