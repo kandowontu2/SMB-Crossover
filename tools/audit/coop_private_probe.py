@@ -49,7 +49,10 @@ def run(fire=False,both=False,impact=False,natural=False,guests=False,luigi=Fals
     if guests:receipt="coop-guests-luigi.json" if luigi else "coop-guests.json"
     if guests and guests[0]!='MEGA MAN':receipt='coop-expanded-luigi.json' if luigi else 'coop-expanded.json'
     if guests:
-        from coop_guests import ROW2,LAND
+        from coop_guests import ROW2,LAND,FOURTH
+        for i,group in enumerate(FOURTH):
+            if guests[0] in group:
+                receipt=f"coop-fourth-{i}-{'luigi' if luigi else 'mario'}.json"
         if guests[0] in LAND:receipt='coop-land-luigi.json' if luigi else 'coop-land.json'
         if guests[0]=='GRANT':receipt='coop-cadence.json'
         if guests[0]=='ZELDA II LINK':receipt='coop-mount-luigi.json' if luigi else 'coop-mount.json'
@@ -92,7 +95,10 @@ def run(fire=False,both=False,impact=False,natural=False,guests=False,luigi=Fals
         text=original(*args,**kwargs)
         p2=8 if args[1]['raw']==0 else 0
         text=text.replace('#qm.stage_Main_costs>=4','#qm.stage_Main_costs>=186')
-        text=text.replace("if ticks>=64 then","if ticks>=64 and not qm.lives_captured then")
+        # The inherited solo profile ends at 32, 64 or 96 depending on the lead.
+        # Only the joint stage observer may finish after capturing the lives card.
+        for ticks in (32,64,96):
+            text=text.replace(f"if ticks>={ticks} then",f"if ticks>={ticks} and not qm.lives_captured then")
         marker='lifeArmed=true\n press(16);menuDone=true'
         assert marker in text
         text=text.replace(marker,"""pairPad=16

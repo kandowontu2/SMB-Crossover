@@ -18,6 +18,9 @@ def run():
     changed={i for i,(a,b) in enumerate(zip(base,trial)) if a!=b}
     remapped=bytearray(base)
     roll=M.roll_windows(remapped)
+    fourth=M.fourth_windows(remapped)
+    assert all(trial[i]==remapped[i] for i in fourth)
+    changed.difference_update(fourth)
     assert all(trial[i]==remapped[i] for i in roll)
     changed.difference_update(roll)
     ranges=[(120,0x880,320+len(K.proto_records())),(119,0x880,256+len(K.records())),(110,0x880,len(K.assemble(K.SHOTS,0xa880))),(43,0x880,len(K.assemble(K.SOURCE,0xa880))),

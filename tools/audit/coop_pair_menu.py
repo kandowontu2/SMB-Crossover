@@ -4,6 +4,49 @@ Temporary selection state uses $0767..$076C before new-game initialization.
 Phase zero keeps the ordinary menu. Port two Start at title arms phase one.
 """
 from coop_mario_kernel import mount,assemble,DRAW
+from hashlib import sha256
+import json
+
+def fourth_windows(image):
+    """Give slot 7 to the partner without changing the art or world slots."""
+    changed=set()
+    def replace(at,old,new):
+        assert image[at]==old and at not in changed,(at,image[at],old)
+        image[at]=new
+        changed.add(at)
+    for at,page in ((622194,50),(622413,50),(105706,55)):
+        assert image[at-5:at]==bytes((0xa9,page,0xa2,3,0xa0))
+        replace(at,7,5)
+    for at in (105772,105780):
+        assert image[at-1]==9
+        replace(at,193,65)
+    tiles={}
+    for table,count in ((604465,22),(604509,66),(606114,4)):
+        for entry in range(table,table+count*2,2):
+            offset=16+73*8192+(int.from_bytes(image[entry:entry+2],'little')&8191)
+            for i in range(offset,offset+64,4):
+                if not image[i]:break
+                tile=image[i+1]
+                if tile&1:
+                    assert tile>=193
+                    tiles[i+1]=(tile&62|64,tile)
+                else:assert tile<64
+            else:raise AssertionError('Unterminated Gimmick pose')
+    # Bind all operands against the historical private-window census.
+    assert len(tiles)==190
+    assert sha256(json.dumps(sorted(tiles.items())).encode()).hexdigest()=='305c78d232b84d18186a912f3549d0946ba5f23d89ef47804758605866290376'
+    for at,(_,tile) in tiles.items():replace(at,tile,tile^128)
+    # DK Jr publishes 959,960,961,961. Stop at the first copy of 961.
+    pages=(817,833,847,856,867,881,882,883,959,960,961)
+    def cookie():
+        data=b''.join(image[1048592+i*1024:1049616+i*1024] for i in pages)
+        return sha256(data).digest()[:13]
+    assert image[534485:534501]==bytes((167,40,1))+cookie()
+    at=1048592+961*1024+11022-10240-22
+    assert image[at-5:at+3]==bytes.fromhex('2012d7c8c00890ee')
+    replace(at,8,7)
+    for i,v in enumerate(cookie(),534488):replace(i,image[i],v)
+    return changed
 
 def roll_windows(image):
     """Rebase Roll's physical body and weapon publications and matching 8x16 references."""
@@ -32,6 +75,7 @@ def roll_windows(image):
 def compose(parent):
     image=bytearray(parent)
     roll_windows(image)
+    fourth_windows(image)
     visible_start(image)
     title=16+66*8192
     assert image[title+0xdae:title+0xdb0]==bytes.fromhex('4a 8a')
@@ -156,7 +200,7 @@ beq @brothers
 cpx #$11
 ; Vic and Parodius use P2's ExRAM for their option history and timers.
 beq @reject
-cpx #$18
+cpx #$20
 bcc @store
 reject:
 lda #$02
@@ -256,7 +300,7 @@ cpx #$02
 beq @second
 cpy #$11
 beq @locked
-cpy #$18
+cpy #$20
 bcc @available
 bcs @locked
 second:

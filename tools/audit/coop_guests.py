@@ -2,6 +2,15 @@
 from pathlib import Path
 import json
 
+FOURTH=(
+    ('SMB2 MARIO','SMB2 LUIGI','SMB2 TOAD','SMB2 PEACH','IMAJIN','LINA','PAPA','MAMA'),
+    ('MR GIMMICK','BUB','BOB','SONIC','SUPER SONIC'),
+    ('SMB3 BOWSER','SMB1 BOWSER','DONKEY KONG','DONKEY KONG JR'),
+    ('HULK HOGAN','TED DIBIASE','BAM BAM BIGELOW','HONKY TONK MAN','RANDY SAVAGE','ANDRE THE GIANT'),
+    ('EXCITEBIKE','PRINCE PERSIA','BURNS','SMITH','IRON','BEANS','ARTHUR','GOKU'),
+)
+PRIVATE_PAGES={'MR GIMMICK':(5,818),'DONKEY KONG':(5,823),'DONKEY KONG JR':(6,961)}
+
 LAND=('LEONARDO','RAPHAEL','MICHELANGELO','DONATELLO','POPO','NANA','ALEX','RYAN','FF FIGHTER','FF WHITE MAGE','FF BLACK MAGE','FF THIEF','SUNNY','RASH','ZITZ')
 
 NAMES=('MEGA MAN','PROTO MAN','SAMUS ARAN','BILL RIZER','LANCE BEAN')
@@ -103,6 +112,24 @@ def route(text,row,luigi):
         # Menu alias 5/4 is converted into independent gameplay identity 42.
         checks=["assert(r(0x6002)==42,'Getsu gameplay identity')"]
     text=text.replace('CHECK_VARIANTS','\n  '.join(checks))
+    if row['name'] in PRIVATE_PAGES:
+        slot,page=PRIVATE_PAGES[row['name']]
+        text+="""
+local hi=0
+emu.addMemoryCallback(guarded(function(a,v)
+ if a==0x5130 then hi=v&3;return end
+ if not qm.stage_Main_costs or #qm.stage_Main_costs<20 then return end
+ local page=hi*256+v
+ if a==0x5120+SLOT and page==PAGE then qm.privateWrites=(qm.privateWrites or 0)+1 end
+ if a==0x5127 then
+  assert(page==(r(0x768)==8 and 132 or 14),'P2 slot overwritten '..page)
+  qm.partnerWrites=(qm.partnerWrites or 0)+1
+ end
+end),emu.callbackType.write,0x5125,0x5130)
+""".replace('SLOT',str(slot)).replace('PAGE',str(page))
+    if row['name']=='SMB1 BOWSER':
+        # The native SMB music route uses the same sentinel as Mario.
+        text=text.replace('local owner=qm.expectedP1[1]','local owner=255')
     if row['slot']==0:
         text=text.replace('local owner=qm.expectedP1[1]','local owner=255')
         text=text.replace('qm.present=(qm.present or 0)+1',"""qm.present=(qm.present or 0)+1
@@ -173,9 +200,10 @@ def check(result,luigi,receipt):
         if name=='GETSU FUMA':
             assert raw==5 and slot==5
             raw=42
-        owner=255 if slot==0 else 0x82 if name=='ROGUE DAWN' else raw
+        owner=255 if slot==0 or name=='SMB1 BOWSER' else 0x82 if name=='ROGUE DAWN' else raw
         assert q['guest']==[raw,proto,rogue,lance,owner,8 if luigi else 0,194]
         assert q["present"]>=150
+        if name in PRIVATE_PAGES:assert q.get('privateWrites') and q.get('partnerWrites'),name
         if name in ('SUNNY','ZELDA II LINK'):assert q.get('verifiedMount')==1,name
         if slot==1:assert q['browse'][0]!=proto
         assert q.get('opposed') and q.get('airborne') and q.get('landed'),name
