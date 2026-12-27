@@ -255,10 +255,7 @@ lda #$00
 sta $7308
 rts
 second:
-lda $6002
-cmp #$07
-bne @legacy
-ldx #$89
+ldx $016a
 bne @chosen
 legacy:
 ldx $7309
@@ -358,8 +355,9 @@ rts
 # Expose the owner and availability on the same row as the canonical name.
 # The first and last eight cells are outside the full 16-tile name field.
 STATUS="""
-jsr @status
+jsr $a920
 sta $016a
+jsr @status
 lda #$80
 sta $016c
 lda #$a8
@@ -388,9 +386,8 @@ second:
 ldy $7309
 beq @brother
 regular:
-lda $6002
-cmp #$07
-beq @available
+lda $016a
+bne @available
 cpy #$06
 beq @available
 bcs @locked

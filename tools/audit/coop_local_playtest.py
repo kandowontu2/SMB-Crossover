@@ -15,13 +15,20 @@ def run():
     image=audit.M.compose(audit.K.probe(base))
     digest=audit.N.H(image)
     assert digest==proof['candidate']
-    assert proof['native_pose_checks']==252
+    assert proof['native_pose_checks']==378
     from coop_contact_checks import check_disc,check
-    assert check_disc(image)==396 and check(image)['trajectories']==144
-    for name in ('private-probe','stage','stage-gbpit','stage-rygar','pit-pair',
+    assert check_disc(image)==396 and check(image)['trajectories']==216
+    partners={'bass':139,'ryu':141,'sophia':143}
+    for name in ('private-probe','stage','stage-gbpit','stage-rygar','pit-pair','row2','roll',
+                 'p2-bass','p2-ryu','p2-sophia','stage-bass','stage-ryu','stage-sophia',
                  'p2-rygar','p2-proto','p2-samus','contra-pair','solo-native','alias-sound'):
         result=read(name)
         assert result['passed'] and result['candidate_SHA256']==digest,name
+        if name=='row2':
+            from coop_guests import ROW2
+            assert set(result['rows'])==set(ROW2)
+        if name=='roll':
+            assert set(result['rows'])=={'ROLL'}
         if name.startswith('stage'):
             assert set(result['rows'])=={'MARIO','LUIGI'}
             for row in result['rows'].values():
@@ -31,6 +38,10 @@ def run():
                     assert q['reentryVariant']==1 and q['reentryWrites']>5
                 if name=='stage-rygar':
                     assert q['reentry'][1]==137 and q['reentryWrites']>5
+                partner=name.removeprefix('stage-')
+                if partner in partners:
+                    assert q['reentry'][1]==partners[partner] and q['reentryWrites']>5
+                    assert q['ringChecks']>0 and q['finished']>=q['arrived']+32
         if name.startswith('p2-') or name=='contra-pair':
             assert result['mega_checks_passed'] and len(result['rows'])==2
         if name=='pit-pair':

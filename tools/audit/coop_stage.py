@@ -1,6 +1,7 @@
 """Drive both controllers across 1-1 using the live terrain and actor positions."""
 import json
 from pathlib import Path
+from coop_mega_probe import ROW_TWO
 
 def route(text,powered,partner=False):
     text=text.replace('frame<=2000','frame<=9000').replace('#audio.frames<=192','#audio.frames<=9000')
@@ -58,10 +59,16 @@ def route(text,powered,partner=False):
   table.insert(qm.route,{n,x,y,u,v,r(15),r(0x761),r(0x767),r(0x768),r(0x5d9c),r(0x5daa)})
  end
 """+text[b:]
-    if partner=='rygar':
+    if partner=='rygar' or partner in ROW_TWO:
         # Release run sooner so Luigi can land before the next Goomba.
         script=script.replace('x>=1480','x>=1400')
-    if partner in ('pit','gbpit'):
+    if partner in ROW_TWO:
+        script=script.replace('b=not slow','b=not slow and not (x>=1800 and x<1980 or x>=2270 and x<2390)')
+        # Stage shots fire every 24 updates and may hit terrain or enemies.
+        # The stationary opening probe checks two simultaneous shots at 50.
+        script=script.replace("if n==50 then assert(pellets==2,'missing Buster graphics') end",
+                              "if n==150 then assert((qm.ringChecks or 0)>0,'No visible stage shots') end")
+    if partner in ('pit','gbpit','sophia'):
         # Luigi's long jump from the last pipe otherwise lands inside the
         # first gap. Release run on the descent to land before the lip.
         script=script.replace('b=not slow','b=not slow and not (r(0x6002)==8 and x>=915 and x<1070)')
@@ -77,7 +84,10 @@ emu.addMemoryCallback(guarded(function(a,v)
  if not qm.arrived then return end
  local page=qm.upper*256+v
  local gb=r(0x76b)==1
- if r(0x768)==137 then assert(page==130 or page==131,'Reentry Rygar graphics '..page)
+ if r(0x768)==139 then assert(page>=135 and page<=139,'Reentry Bass graphics '..page)
+ elseif r(0x768)==141 then assert(page==142 or page==143,'Reentry Ryu graphics '..page)
+ elseif r(0x768)==143 then assert(page==150 or page==151,'Reentry Sophia graphics '..page)
+ elseif r(0x768)==137 then assert(page==130 or page==131,'Reentry Rygar graphics '..page)
  elseif gb then assert(page==808 or page==809 or page==812,'Reentry GB graphics '..page)
  else assert(page==124 or page==125,'Reentry Pit graphics '..page) end
  assert(r(0x5fe0)==0,'Lead variant changed')
@@ -89,12 +99,18 @@ end),emu.callbackType.write,0x5127)
 
 def check(result,powered,receipt,mirror=False,partner=False):
     for name,v in result['rows'].items():
+        state=v['receipt']['qm']
+        if not state.get('pole'):
+            print(name,'first attempt',[p[:3] for p in state['route'] if p[0]<1450][-12:])
+    for name,v in result['rows'].items():
         q=v['receipt']['qm']
         print(name,q.get('pole'),q['route'][-4:])
         print('Lives',q['lifeChanges'],'restarts',q.get('restarts',[]))
         assert q.get('pole') and q.get('finished') and q['route'][-1][5:8]==[8,1,194]
         lead=0 if name=='MARIO' else 8
         second=137 if partner=='rygar' else 9 if partner else lead if mirror else 8-lead
+        if partner in ROW_TWO:second=ROW_TWO[partner][1]
+        if partner in ROW_TWO:assert q['ringChecks']>0
         assert q['reentry']==[lead,second,lead//8]
         assert q['route'][-1][8:10]==[second,194]
         if partner:

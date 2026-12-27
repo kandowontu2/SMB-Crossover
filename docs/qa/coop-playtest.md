@@ -27,6 +27,7 @@ Use Left and Right to move and A to jump. Tap B for each shot. P2 can have two s
 | Simon Belmont | Tap B to whip. Face the target before attacking. The tip reaches farther than Link's sword at the start of the swing. P2 uses the basic whip without subweapons or upgrades. |
 | Pit, GB Pit | Highlight Pit and press Select to switch versions. Tap B to fire forward. Two shots can travel together. Each version has its own standing, walking, jumping and shooting graphics. Both use the shared ring projectile. Flight and upgrades are pending. |
 | Rygar | Tap B to throw the Diskarmor. Move as it returns and it will follow you. Only one disc can be out at a time. It uses the shared ring graphic. The chain and upgrades are pending. |
+| Bass, Ryu, Sophia III | Move down to the second row. Tap B to fire forward, including during jumps. All three use their own character graphics and share the two-shot ring attack. Their solo weapons and special moves are pending. |
 
 Underwater, tap A on controller 2 for each stroke. Holding A lets P2 sink again.
 
@@ -34,7 +35,7 @@ P2 can collect coins by passing through their centers. Both players share the co
 
 ## Remaining checks
 
-Mesen verified independent and simultaneous strokes in both Mario/Luigi orders. The test ROM redirects the opening area to the 2-2 water room, so the entry pipe and full crossing remain untested. See `coop-swim.json`. Separate simulated checks cover fourteen movement IDs, three form values and four gravity phases. Pit and GB Pit share a movement ID.
+Mesen verified independent and simultaneous strokes in both Mario/Luigi orders. The test ROM redirects the opening area to the 2-2 water room, so the entry pipe and full crossing remain untested. See `coop-swim.json`. Separate simulated checks cover seventeen movement IDs, three form values and four gravity phases. Pit and GB Pit share a movement ID.
 
 The paired Pit test in `coop-pit-pair.json` checks both selection orders. It verifies that switching P2 leaves the lead's variant and music owner intact. The GB Pit checks include graphics pages 808, 809 and 812, covering the distinct third walking frame.
 

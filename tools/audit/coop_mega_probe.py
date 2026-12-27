@@ -2,6 +2,8 @@
 from pathlib import Path
 import json
 
+ROW_TWO={'bass':(9,139,224,225,12,12),'ryu':(10,141,231,231,5,5),'sophia':(11,143,239,240,6,7)}
+
 def route(text,row,mode):
     text=text.replace('if a==0x5120 then qm.bank0=v','if a==0x5130 then qm.upper=v&3 elseif a==0x5121 then qm.shared=(qm.upper or 0)*256+v elseif a==0x5120 then qm.bank0=v').replace('write,0x5120,0x5127)','write,0x5120,0x5130)')
     a=text.index(' for cycle=1,12 do')
@@ -52,6 +54,17 @@ def route(text,row,mode):
    assert(r(0x6c05)==qm.leadVariant and r(0x72da)==3,'P1 identity or music changed')
   end
   qm.phaseNow=""")
+    if mode in ROW_TWO:
+        slot=ROW_TWO[mode][0]
+        text=text.replace('right=p==1','right=p==1,down=p==4')
+        text=text.replace(' qm.pair_selection=',""" for step=9,SLOT do
+  pairPad=step==9 and 4 or 1
+  for j=1,4 do coroutine.yield() end
+  pairPad=0
+  for j=1,15 do coroutine.yield() end
+ end
+ assert(r(0x7309)==SLOT and r(0x6002)==SLOT,'P2 row 2 '..r(0x7309)..'/'..r(0x6002))
+ qm.pair_selection=""".replace('SLOT',str(slot)))
     pair=mode=='pitpair'
     if pair:
         mode='pit' if row['name']=='GB PIT' else 'gbpit'
@@ -140,7 +153,7 @@ emu.addMemoryCallback(guarded(function(a,v)
  end
 end),emu.callbackType.write,0x5127,0x5130)
 """
-    elif mode not in ('rygar','samus','bill','lance','contra'):
+    elif mode not in ROW_TWO and mode not in ('rygar','samus','bill','lance','contra'):
         text+="""
 emu.addMemoryCallback(guarded(function(a,v)
  if not qm.stage_Main_costs or emu.convertAddress(a).address//8192~=119 then return end
@@ -154,7 +167,7 @@ end),emu.callbackType.read,0xa980,0xab3f)
     text=text.replace('right=n>=70','b=n==35 or n==43 or (n>=92 and n<97),right=n>=70')
     if mode in ('pit','gbpit'):
         text=text.replace('n==35 or n==43','(n>=35 and n<=40) or n==43')
-    if mode in ('samus','bill','lance','contra','rygar','proto'):
+    if mode in ROW_TWO or mode in ('samus','bill','lance','contra','rygar','proto'):
         text+="""
 local previousC
 emu.addMemoryCallback(guarded(function(a)
@@ -223,7 +236,7 @@ end),emu.callbackType.exec,0xa892)
         observe=observe.replace("if n==50 then assert(pellets==2,'missing Buster graphics') end","""assert(r(0x5dac)==0,'Duplicate disc')
    qm.disc=qm.disc or {}
    qm.disc[tostring(n)]={r(0x5dad),r(0x5daf),r(0x5d9d),pellets}""")
-    if pair or mode=='rygar':
+    if pair or mode=='rygar' or mode in ROW_TWO:
         # Input callbacks can skip Main boundaries. Inspect the completed OAM.
         marker="qm.stage_Main_costs[#qm.stage_Main_costs+1]=emu.getState()['cpu.cycleCount']-stageStart"
         assert marker in text
@@ -281,7 +294,7 @@ def check(result,requested,receipt):
                 assert any(a[1]==b[1] and a[2]!=b[2] and a[0]<b[0] and a[4]<b[4]
                            for a in shots for b in shots),shots
         for row in poses.values():
-            assert row[8:]==[lead,{'proto':129,'samus':135,'bill':131,'lance':133,'pit':9,'gbpit':9,'rygar':137}.get(mode,1)],row
+            assert row[8:]==[lead,{'proto':129,'samus':135,'bill':131,'lance':133,'pit':9,'gbpit':9,'rygar':137}.get(mode,ROW_TWO.get(mode,(0,1))[1])],row
             assert row[2]>0,row
         if mode in ('bill','lance'):
             stand,jump=(([34,27,10],[37,30,5]) if mode=='bill' else ([117,81,12],[124,86,6]))
@@ -290,6 +303,10 @@ def check(result,requested,receipt):
             assert poses['40'][::2][:2]==[base+1,6],poses['40']
         elif mode=='samus':
             assert poses['30'][:3]==[154,101,11] and poses['90'][:3]==[159,106,10]
+        elif mode in ROW_TWO:
+            _,_,idle,jump,count,air=ROW_TWO[mode]
+            assert q['restores']>120 and q['ringChecks']>0
+            assert poses['30'][::2][:2]==[idle,count] and poses['90'][::2][:2]==[jump,air]
         elif mode=='rygar':
             disc=[q['disc'][str(i)] for i in range(30,151)]
             assert any(r[2]!=disc[0][2] for r in disc[:25])
@@ -322,6 +339,7 @@ def check(result,requested,receipt):
     if mode in ('pit','gbpit'):result['scope']='P2 Pit native sprite tables, C window restoration, jump and two shared ranged shots. Opening only.'
     if mode=='gbpit':result['scope']=result['scope'].replace('P2 Pit','P2 GB Pit')
     if requested=='pitpair':result['scope']='Pit and GB Pit in both orders, independent variants, P1 music owner, P2 jump and two shots.'
+    if mode in ROW_TWO:result['scope']='P2 '+mode+' selection, native sprites, jumps and two shared shots. Basic movement and weapons only.'
     if mode=='rygar':result['scope']='Rygar P2 movement, one returning disc, moving catch, both directions, Mario and Luigi leads.'
     if mode=='proto':result['scope']=result['scope'].replace('Mega Man','Proto Man')
     if mode=='samus':result['scope']=result['scope'].replace('Mega Man','Samus')
