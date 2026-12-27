@@ -1,6 +1,28 @@
-Downloads is now2800D2C9, a64CHR-byte wall-facing child of76CEA6C8, verified through two actual Downloads launches and clean patch guards. It includes Madeline and the jukebox. The user confirmed parentE27B's Celeste audio on NES/N8 Pro; that pulse transport is retained. Releases stay empty. The Drive plugin is not connected; the tester remains on the user's manual-update path. No usage floor applies.
+## Current delivered build
 
-The latest priority is loading music on demand instead of eagerly at reset. Madeline, the jukebox and simultaneous two-player play remain active requests.
+Downloads now contains `0293b56c55700e0ae3627921847c9475acbc3deae64cdbdc04ea0e28336dbb39` at the usual `SMB-Crossover-Latest-WIP-MMC5.nes` filename. It retains Madeline, her corrected wall-grab facing, her alternate playlist and the two-minute jukebox. On-demand music, the stable-menu IRQ guard and the three CV3 SFX preload repairs are delivered. All three same-name patch guards passed; actual Downloads sound and Sunny/Zelda II/Madeline game-entry checks passed. See `deferred-music-delivery-1226.json` and its final qualification manifest.
+
+The title and first visible picture now arrive at frame39 instead of426. Reset verifies the complete1KiB prefix but does not unpack Sunny/Zelda scores. This short startup has no separate loading splash. Music loading occurs on first use: measured Sunny298, Zelda128 and Celeste90 request frames; other drivers and warm caches vary. Do not claim that the first-use cost or all gameplay lag is gone.
+
+The complete private final suite passed all15 compressed music families, nine owner/cache switches, four CV3 SFX plays, six menu/lives/game entries and three jukebox transitions7202 frames apart. Source qualification includes158 first-consumer actions and nine failed-read controls, genuine public ancestor frames with44 NMI and4884 nested IRQ returns, and the lag-NMI funding/return-reader proofs. The isolated IRQ fix matches menu/lives images and full initial gameplay pictures after36 Main updates for Mario, Celeste Mario, SMB3 Mario, Mr Gimmick and Arthur. These are entry/timing tests, not new full-level or physical-console audio claims. The previously confirmed Celeste NES/N8 Pro pulse transport remains literal.
+
+Use `compose_deferred_music_1226.build()` for this full composition. Its journal is `deferred-music-composition-1226.json`; the inverse chain is0293→2800→76→E27 in memory. Normalize through `compose_deferred_music_1226.source_parent()` before applying old components. Individual Core/Madeline-only builders are not the complete current nightly. Never replay a whole old host over the current children. Releases remain empty; no ROM backups or patch assets were created.
+
+The cache format and exact allocations are recorded at the end of AGENTS.md. Tags16/17 require C1 and return C0 only after complete Zelda/Sunny readiness. Generic tags0..15 retain their old public ABI. Foreign Sunny refresh invalidates Zelda before replacing RAM7. Preserve persistent D922 and D9C2..D9D2; the old partial tag0 restore was unsafe. Browser is93/95 bytes, Game154, Input355/356, AD09 8/11. CV3 rows10/11/12 now preload tags3/4/5 for both categories; otherwise cold SFX executes unprepared BF50.
+
+The fixed IRQ predicate uses menu7307, not OperMode: Gimmick borrows OperMode1 inside its driver. All seven NMI replicas are bound, IRQ8000 remains literal, and the six current63/82 return-authenticator operands now admit E400/E37B. The earlier68-byte IRQ-body experiment is rejected because it changed gameplay pixels. Do not use the historical direct-private-request interrupt pass; current public tests use genuine complete page1/SMC/native ancestor shapes.
+
+The stable Drive tester still downloads A146, confirmed anonymously after0293 installation. `shared-nightly-current.json` correctly reports the mismatch. The user deferred manual replacement; no connected Drive uploader is available. Keep the same file ID/link, and do not claim it was updated.
+
+Next authorized work is simultaneous two-player play: sequential P1/P2 selection, one stage/camera, P1 music and no player-to-player collision. It remains unimplemented. Read `two-player-engine-plan-1226.md`: both pads exist, but the original2P code only alternates lives. Even Mario has a97-byte identified context worklist before lifecycle/projectiles; this is not a minimal or allocated block. Arbitrary pairs conflict in actor WRAM, ExRAM, CHR/OAM and audio state. No kernel or new allocation has been granted. Begin with a properly funded, clearly labelled Mario/Mario milestone and prove shared-world updates occur once; do not just swap SelectedCharacter.
+
+Root owns the single Mesen queue. It is idle with candidate bytes equal to the installed0293 ROM. The task output directory is empty; build remains3,056,625,709 bytes and19,998 files, below the5GB/20,000 caps. All new producers ran bounded with python-B and a one-file reservation. No PNGs or videos remain from this task. All helper agents completed their assigned work; no usage floor applies.
+
+## Historical investigation notes
+
+The following notes describe predecessor images and rejected/intermediate experiments. Their private-candidate and pending-work labels do not override the current delivered status above.
+
+Predecessor2800D2C9 was the64-byte wall-facing child of76CEA6C8, verified through two actual Downloads launches and clean patch guards.
 
 Madeline source is implemented with the user's exact Deluxe costume page, unchanged physics, ten poses and four walk frames. The flag is bit7 of existing CheatStartLevel at7FFC. The128-byte cheat-input rewrite preserves all original low-bit behavior and passes4882 CPU cases. Packed names leave189 bytes in A81; the actor uses171. Real SMC/mapper continuation and554 IRQ/NMI cuts pass, including270 actual Celeste playback entries.
 

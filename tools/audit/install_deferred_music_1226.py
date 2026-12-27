@@ -32,7 +32,7 @@ def install():
     assert target.read_bytes()==old and script.read_bytes().startswith(b'-- Shared Mesen queue idle.')
     composition=C.receipt(meta,records)
     composition.update(source_only=False,native_qualified=True,qualified_for_delivery=True,
-        installed=False,evidence=evidence,scope=qualified['scope'])
+        installed=False,evidence=evidence,scope=qualified['scope'],pending=None)
     C.JOURNAL.write_text(json.dumps(composition,separators=(',',':'))+'\n')
     report=dict(passed=False,candidate_SHA256=candidate,parent_SHA256=C.PARENT,
         before_patch_guard=Guard.check(B.ROM),evidence=evidence,

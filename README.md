@@ -31,6 +31,7 @@ A native NES adaptation of [Super Mario Bros. Crossover](https://www.smbgames.be
 - **Options for testing and play.** Player outlines, level selection, invincibility, mid-air jumps, screen wrapping, a frozen timer and full power.
 - **Music that changes with the area.** Each [Final Fantasy class](docs/qa/music-integration-1211.md#final-fantasy-class-playlists) gets five area themes, an intro and a Star theme. The [six wrestlers](docs/qa/music-integration-1211.md#wwf-wrestlemania) each start with their own entrance music and rotate through four other songs. Some characters still [borrow music from another game](docs/qa/character-music-gaps-1211.md#original-music-still-missing).
 - **Audio Test.** Open Options → Audio Test. Up and Down pick a character, Left and Right choose a track, A plays it and Start stops it. Select switches between music and effects. **A + Select** toggles the jukebox, which chooses a random character and song about every two minutes. B returns to Options.
+- **Faster startup in the expanded nightly.** The title appears in about 0.65 seconds. Music data loads when first needed; some soundtracks take a few seconds on first use.
 
 The title opens a separate character-select screen. Use the D-pad to highlight a slot and **Select** to cycle its alternates. The [complete access list](docs/character-select-access.md) gives the row, column and Select presses for all 102 names, with the unfinished prototypes clearly marked.
 

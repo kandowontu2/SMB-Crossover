@@ -343,11 +343,11 @@ disposable expanded outputs. Do not silently claim those paths are still live.
 
 ## December26 installed Madeline and jukebox layout
 
-- CurrentDownloads2800D2C9 is a64-byte wall-art child of76 below. Its receipt
+- Predecessor2800D2C9 is a64-byte wall-art child of76 below. Its receipt
   is `docs/qa/madeline-wall-delivery-1226.json`. OnlyCHR740 cells40/42 are
   mirrored; allPRG and primary742 remainliteral. Exact2800→76 in-memory
   inverse is supported by `compose_madeline_jukebox_1226.source_parent`.
-  Do not make a backup. On-demand boot remains private source work.
+  Do not make a backup. The current on-demand child is described below.
 - Downloads76CEA6C8 is qualified by `docs/qa/madeline-jukebox-delivery-1226.json`.
   Its exact E27 inverse is in `docs/qa/madeline-composition-1226.json`; use
   `compose_madeline_jukebox_1226.source_parent` in memory. Do not make a ROM
@@ -373,7 +373,52 @@ disposable expanded outputs. Do not silently claim those paths are still live.
 - Celeste music has14 source tracks. Former instrument arenaD079..<D709
   contains score data; unused tail stays reserved. DCCA..<DCFF is the53-byte
   selector. Retain the hardware-qualified pulse transport/current packet.
-- On-demand boot is held source work. Its precise preproducer/remount scope
+- The original on-demand study's precise preproducer/remount scope
   is `docs/qa/allocations/deferred-music-first-use-1226.json`. Prefix-only
-  reset is not installable before Sunny/Zelda foreground ensures, accurate
-  group validity, fault/interrupt closure and native no-blink first-use tests.
+  reset required Sunny/Zelda foreground ensures, accurate group validity,
+  fault/interrupt closure and native no-blink first-use tests. These gates
+  are closed by the final composition below; isolated studies remain unsafe.
+
+## December26 installed on-demand music and menu IRQ layout
+
+- Downloads is now `0293B56C`, qualified by
+  `docs/qa/deferred-music-final-qualification-1226.json` and delivered by
+  `docs/qa/deferred-music-delivery-1226.json`. Its exact sparse inverse is
+  `docs/qa/deferred-music-composition-1226.json`. Recover2800 in memory with
+  `compose_deferred_music_1226.source_parent`, then use the older inverse
+  chain if needed. Do not replay an older whole-host composer or create a
+  ROM backup. Madeline's wall-art correction and the jukebox are retained.
+- Reset still copies and independently verifies the complete1KiB music
+  prefix. It now publishes prefix-only header `00/59/0B/80`, not ready
+  Sunny/Zelda outputs. Title and first visible picture arrive at39 frames;
+  this short boot has no separate loading splash. PRG62 `A154..<A275` is
+  fully occupied; its historical45-byte child is not spare space.
+- Current header `DFF3` is `80 | SunnyBaseBit | ZeldaBit`; `DFF0` identifies
+  current music banks5/6. Public tags16/17 are typed Zelda/Sunny ensures:
+  callers enter withC1, and only complete readiness returnsC0. Preserve
+  all legacy0..15 ABI behavior. Sunny additionally requires tag53. Foreign
+  Sunny refresh0/17 rebuilds all its outputs and invalidates Zelda before
+  replacing RAM7. The retired partial tag0 restore must not return.
+- Preserve persistent validator `D922` and native FarCall helper
+  `D9C2..<D9D2`; generic EXT must not overwrite them. Existing archive,
+  WRAM, remount, Zelda-score and reader boundaries remain owned. No new
+  ROM/RAM range follows from this composition.
+- PRG14 Browser remains within `A2EC..<A34B` (93/95 bytes), and Game uses
+  its existing154-byte envelope. CV3 rows10/11/12 require tags3/4/5 for
+  both Music and SFX; skipping Kind1 preload executes unprepared BF50.
+  Sunny Music is loaded only by the stopped A99 typed17 guard. A99 Input
+  uses355/356 bytes, AD09 uses8/11, and the B56F veneer uses6/6. All
+  argument stores, RestoreVariant and the B-exit LDA1 remain literal.
+- The seven212-byte NMI replicas in physical43/109/110/119/120/125/127 use
+  stable menu7307, not borrowed OperMode, to suppress the menu8 lag IRQ.
+  Gimmick temporarily sets OperMode1 inside its audio driver. Actual IRQ
+  `126:8000..<8044` stays literal. Regular saved AudioUpdate return is now
+  E400, lag E37B; only the existing six CMP operands in63:B600 and82:DDBE
+  were retargeted. Do not restore E3FC/E377 authentication. The held68-byte
+  IRQ-body experiment changed gameplay pixels and is never installed.
+- Public-loader interrupt proof uses genuine native D4/C8 outer frames,
+  complete page1/SMC state and real mapper tuples. The obsolete standalone
+  direct-private-request qualifier is not delivery evidence. The current
+  public, lag-NMI, CV3, consumer and native receipts are listed by the
+  final qualification manifest. Simultaneous2P is not implemented; see
+  `docs/qa/two-player-engine-plan-1226.md` before attempting a context switch.

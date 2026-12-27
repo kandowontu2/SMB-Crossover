@@ -75,6 +75,9 @@ end),emu.callbackType.write,0x2005,0x2007)
 emu.addMemoryCallback(guarded(function()if observed then writes=writes+1 end end),emu.callbackType.write,0x4000,0x4013)
 emu.addMemoryCallback(guarded(function()if observed then writes=writes+1 end end),emu.callbackType.write,0x5000,0x5007)
 emu.addEventCallback(guarded(function()
+ if not lazy.first_visible_frame and mask&24~=0 then
+  lazy.first_visible_frame=frame
+ end
  if not lazy.title_ready_frame and rd(0x6004)==1 and rd(0x775)==0 and rd(0x7307)==0 then
   lazy.title_ready_frame=frame;lazy.title_header=header();lazy.boot_D900_entries=lazy.D900_entries
  end

@@ -11,6 +11,7 @@ import component_deferred_game_1226 as Game
 import component_deferred_confirm_1226 as Confirm
 import component_deferred_bgm_guard_1226 as Browser
 import component_music_owner_groups_1226 as Groups
+import component_lag_menu_irq_1226 as LagNmi
 
 H=lambda b:sha256(b).hexdigest()
 PARENT='2800d2c9f80ed4e35681590a88b6c36359a73886bc1f68dfa128aadf1501e947'
@@ -39,7 +40,7 @@ def build(raw):
     core_hash=H(image)
     records=[dict(row,role=row.get('role','On-demand music core'))for row in core['records']]
     proofs={}
-    for mod in (Game,Confirm,Browser):
+    for mod in (Game,Confirm,Browser,LagNmi):
         rows,proof=mod.plan(parent)
         image=Game.Old.apply(image,rows)
         records.extend(rows);proofs[Path(mod.__file__).stem]=proof
@@ -47,7 +48,7 @@ def build(raw):
     assert len(image)==len(parent) and image[:16]==parent[:16]
     changed={i for row in records for i in range(row['offset'],row['offset']+len(row['after']))}
     assert all(a==b or i in changed for i,(a,b)in enumerate(zip(parent,image)))
-    modules=(Core,Groups,Game,Confirm,Browser)
+    modules=(Core,Groups,Game,Confirm,Browser,LagNmi)
     source_files={Path(mod.__file__).name:H(Path(mod.__file__).read_bytes())for mod in modules}
     source_files[Path(__file__).name]=H(Path(__file__).read_bytes())
     meta=dict(parent_SHA256=PARENT,candidate_SHA256=H(image),source_only=True,
@@ -55,7 +56,8 @@ def build(raw):
         core_candidate_SHA256=core_hash,core_envelope=core['envelope'],
         core_bytes=core['used'],component_proofs=proofs,exact_inverse=True,
         records=len(records),changed_bytes=sum(a!=b for a,b in zip(parent,image)),
-        IRQ_body_experiment_included=False,simultaneous_two_players_included=False,
+        IRQ_body_experiment_included=False,lag_menu_IRQ_gate_included=True,
+        simultaneous_two_players_included=False,
         pending='Root final consumer/fault/interrupt/native checks and delivery. No installation is authorized by this private builder alone.')
     return image,meta,records
 
