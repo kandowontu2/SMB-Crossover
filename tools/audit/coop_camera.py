@@ -303,9 +303,19 @@ def route(text,mode=True):
  end
 """+text[b:]
 
+    if mode=='warp':
+        from coop_sky import warp
+        return warp(text)
+    if mode=='sky':
+        return script.replace('#qm.stage_Main_costs>=260','#qm.stage_Main_costs>=460').replace(
+            'right=n>14 and x<285,a=gap<55','up=n<340,down=n>=340,b=n==342').replace(
+            'right=n>=190,a=n>=312','right=false').replace(
+            'local pos=r(0x5d9d)','local pos=r(0xbd)').replace(
+            'math.abs(pos-qm.lastPos)<=6','math.abs(pos-qm.lastPos)<=10').replace(
+            'pos,r(0x5d9e),r(15)','pos,r(0xa4),r(15)')
     if mode=='ships':
         script=script.replace("#qm.stage_Main_costs>=260","#qm.stage_Main_costs>=310")
-        script=script.replace("right=n>14 and x<285,a=gap<55","a=n%12<5").replace("right=n>=190,a=n>=312","right=n>=165 and n<235")
+        script=script.replace("right=n>14 and x<285,a=gap<55","a=n%12<5").replace("right=n>=190,a=n>=312","right=n>=165 and n<205")
         script=script.replace("local pos=r(0x5d9d)","local pos=r(0x6d9d)").replace("r(0x5d9e)","r(0x6d9e)")
         # A lag IRQ can poll while the ship and partner buffers are exchanged.
         # Sample after the complete restore instead.
@@ -319,6 +329,29 @@ def route(text,mode=True):
     return script
 
 def check(result,mode=True):
+    if mode=='warp':
+        for name,v in result['rows'].items():
+            q=v['receipt']['qm']
+            print(name,q['route'][-12:],flush=True)
+            assert q.get('warped') and q.get('crossed'),name
+            assert q['warped'][1]==1 and q['route'][-1][6:8]==[3,1]
+            assert any(x>2500 and y==0 and tile==82
+                       for n,x,y,cam,u,v,state,world,tile in q['route']),name
+        result['scope']='First area byte changed to underground 1-2. Controller-driven roof traversal to a warp pipe.'
+        key='warp' if set(result['rows'])=={'KIRBY'} else 'warp-ships'
+        Path(f'docs/qa/coop-{key}.json').write_text(json.dumps(result,separators=(',',':'))+'\n')
+        return
+    if mode=='sky':
+        from coop_guests import VEHICLES
+        assert result['passed'] and set(result['rows'])==set(VEHICLES+('KIRBY',))
+        for name,v in result['rows'].items():
+            route=v['receipt']['qm']['route']
+            print(name,route,flush=True)
+            assert all(p[4:]==[1,8] for p in route)
+            assert min(p[3] for p in route)<=8 and route[-1][3]>=40
+        result['scope']='Hold Up above the first terrain row and descend without screen wrap in 1-1.'
+        Path('docs/qa/coop-sky.json').write_text(json.dumps(result,separators=(',',':'))+'\n')
+        return
     for name,v in result['rows'].items():
         q=v['receipt']['qm']
         print(name,q['route'])

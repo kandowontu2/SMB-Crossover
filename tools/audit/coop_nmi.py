@@ -72,6 +72,27 @@ bne @page
     after=after+bytes.fromhex('d007ee39014c03e4ea')
     put(126,0x8a53,before,after)
     for bank in BANKS:
+        # Normal NMI also runs audio with an unshadowed A window. Hold FE
+        # through that call, or a second NMI can replace A29 under the driver.
+        # Buffer 6 uses offset $55 and all others use 0. Keep the CMP carry
+        # and share the lag path's audio call and marker restore.
+        assert image[16+126*8192+0x150:16+126*8192+0x152]==bytes([0,0x55])
+        put(bank,0xe3e6,bytes.fromhex('a000ae7407e006d001c8be5081a9009dae049daf048d7407205df04868'),
+            assemble("""
+ldx #$55
+lda $0774
+cmp #$06
+beq @reset
+ldx #$00
+reset:
+lda #$00
+sta $04ae,x
+sta $04af,x
+sta $0774
+dec $0139
+jmp $e379
+nop
+""",0xe3e6))
         put(bank,0xe345,bytes.fromhex('ad3901'),bytes.fromhex('ae3901'))
         put(bank,0xe371,bytes.fromhex('20a585b003'),bytes.fromhex('4ca585d003'))
         put(bank,0xe37c,bytes.fromhex('4c03e4'),bytes.fromhex('4c798a'))

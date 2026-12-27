@@ -394,6 +394,9 @@ complete:
 sec
 rts
 up:
+lda $5d9e
+cmp #$11
+bcc @land
 jsr @head
 sec
 sbc #$01
@@ -457,7 +460,7 @@ sta $05
 lda $06
 tile:
 cmp #$20
-bcc @roof
+bcc @air
 cmp #$f0
 bcs @air
 and #$f0
@@ -490,9 +493,6 @@ cmp #$c2
 beq @done
 cmp #$c3
 done:
-rts
-roof:
-lda #$01
 rts
 air:
 lda #$00
@@ -534,4 +534,5 @@ jmp $a6c1
     data=assemble(LAND,0xc4b9)
     assert len(data)<=len(old)
     image[start:start+len(data)]=data
-    return spans+[(78,0x4b9,len(data))]
+    from coop_sky import mount as sky
+    return spans+sky(image)+[(78,0x4b9,len(data))]

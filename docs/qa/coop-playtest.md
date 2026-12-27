@@ -8,6 +8,14 @@ Open `build/coop-physics/SMB-Crossover-2P-Physics-MMC5.nes` for the movement rev
 
 The physics checks compare 211 updates per input sequence for walking, reversing, running, tapped jumps and held jumps. Mario the Tank is paired with Mario. The other four use matching partners. Both brothers cleared 1-1 as leads with Mario, Luigi, Toad, Peach and Sunny as partners. Luigi with Sunny needed a checkpoint restart. The older full-roster results apply to the earlier playtest only.
 
+## Taking the high route in 1-2
+
+Hold Up with Kirby or a ship to fly above the ceiling bricks. Follow the roof to its end, descend through the opening, then steer left over the rightmost pipe and hold Down. With a ship, start steering left as you descend to counter auto-scroll. You can still crash into the far wall.
+
+In Mesen, Kirby and all four ships entered the World 2 warp pipe with Mario as P2. The test changes the opening area byte to start directly in the 1-2 underground room. It checks the pipe transition and destination selection. P2 can fall and rejoin during the crossing. See `coop-warp.json` and `coop-warp-ships.json`. The playable build starts normally in 1-1.
+
+The shared P2 collision routine allows movement above the top brick row and still blocks jumps into it from below. Mike, the Ice Climbers and the River City characters also have more headroom as P1. Their warp routes remain untested.
+
 ## Starting a game
 
 1. Connect standard NES controllers to ports 1 and 2. Press Start on **controller 2** at the title.
@@ -22,7 +30,7 @@ To play as two Marios or two Luigis, confirm the same choice on controller 2 wit
 
 Vic Viper, Octopus, TwinBee and Pentarou have automatic scrolling as P1. Their camera waits at the left edge for P2. Hold Right on controller 2 to let it advance. See `coop-camera-ships.json` for the stop and restart checks. The simultaneous weapons test in `coop-vehicles-fire.json` gives P2 fire power at the start of the test.
 
-## Partner controls
+## Earlier full-roster playtest
 
 All 42 supported partners reached 1-2 with Mario and Luigi leading, including Mario/Mario and Luigi/Luigi. Of the 84 final controller runs, 70 finished on the first life and 14 used a retry. These tests check that both players are active again in 1-2. P2 can respawn during a run. The totals in `coop-menu-matrix.json` count P1 life changes and exclude earlier attempts used to adjust the controller inputs. See `coop-camera.json` and `coop-camera-reverse.json` for the separate tests with one player standing still.
 

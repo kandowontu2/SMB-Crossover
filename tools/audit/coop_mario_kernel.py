@@ -316,6 +316,9 @@ bne @dropPixel
 rise:
 sta $09
 up:
+lda $5d9e
+cmp #$11
+bcc @stop
 jsr @head
 sec
 sbc #$01
@@ -366,21 +369,6 @@ sec
 sbc #$10
 short:
 rts
-side:
-sta $5da5
-jsr @head
-jsr @tile2
-bne @done
-lda $5d9e
-jsr @tile2
-bne @done
-lda $5d9e
-clc
-adc #$0c
-tile2:
-clc
-adc #$02
-jmp @tile
 feet:
 lda $5d9e
 clc
@@ -396,7 +384,7 @@ sta $5da5
 lda $5da6
 tile:
 cmp #$20
-bcc @roof
+bcc @air
 cmp #$f0
 bcs @air
 and #$f0
@@ -429,9 +417,6 @@ cmp #$c2
 beq @done
 cmp #$c3
 done:
-rts
-roof:
-lda #$01
 rts
 air:
 lda #$00
@@ -733,10 +718,10 @@ stx $5d9d
 lda $bd
 clc
 adc #$10
-; Never rejoin inside the synthetic HUD roof, even with a tall body.
-cmp #$30
+; Keep feet at or above the first solid row when rejoining on a roof.
+cmp #$10
 bcs @inside
-lda #$30
+lda #$10
 inside:
 sta $5d9e
 resetV:

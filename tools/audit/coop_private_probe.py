@@ -59,7 +59,7 @@ def check_rejoin(image):
                 cpu.step()
                 if cpu.pc==0x8000:break
             assert cpu.pc==0x8000 and cpu.sp==255
-            assert m[0x5d9d:0x5da0]==[96,max(48,(y+16)&255),0]
+            assert m[0x5d9d:0x5da0]==[96,max(16,(y+16)&255),0]
             assert m[0x5daa]==form and m[0x5db9]==0
     return 768
 
@@ -93,7 +93,7 @@ def check_swimming(image):
                 y=tick(0)
                 assert tick(128)<y
                 for i in range(80):tick((i%2)*128)
-                assert m[0x5d9e]==32+16*bool(form)
+                assert m[0x5d9e]==16
                 m[0x706]=0
                 m[0x5d9e]=144
                 m[0x5d9f]=1
@@ -155,6 +155,7 @@ def run(fire=False,both=False,impact=False,natural=False,guests=False,luigi=Fals
         receipt="coop-contra-pair.json"
     if mega=='helmet':receipt="coop-p2-helmet.json"
     if camera:receipt="coop-camera-reverse.json" if camera=="reverse" else "coop-camera.json"
+    if camera=='sky':receipt='coop-sky.json'
     if camera=='ships':
         assert guests==VEHICLES
         receipt='coop-camera-ships.json'
@@ -191,6 +192,11 @@ def run(fire=False,both=False,impact=False,natural=False,guests=False,luigi=Fals
         start=bytes.fromhex('50 21 07 81 47 24 57 00 63 01')
         assert image.count(start)==1
         image=image.replace(start,bytes.fromhex('50 21 5a 42 47 a4')+start[6:])
+    if camera=='warp':
+        receipt='coop-warp.json' if guests==('KIRBY',) else 'coop-warp-ships.json'
+        areas=bytes.fromhex('25 29 c0 26 60 28 29 01 27 62')
+        assert image.count(areas)==1
+        image=image.replace(areas,areas[2:3]+areas[1:])
     if stage=='swim':
         receipt='coop-swim.json'
         areas=bytes.fromhex('25 29 c0 26 60 28 29 01 27 62')

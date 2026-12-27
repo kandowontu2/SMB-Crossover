@@ -18,6 +18,14 @@ def original_walker(candidate):
     for lo,hi in ((0x880,0xbcc),(0xc0b,0xd0a)):
         result[start+lo:start+hi]=code[lo-0x880:hi-0x880]
     assert sha256(result[start+0x880:start+0xd0a]).hexdigest()=='4f7f291dee8e9f0914ab2d4ef5e163e85ee4a018852ca9edd17c659cc1264cc8'
+    # Match the new air rule above row zero. These trajectories begin
+    # at Y >= 48 with a maximum eight-pixel rise, so the new top stop
+    # at Y=16 cannot be reached. Check that boundary independently.
+    source=ast.literal_eval(node.value)
+    assert source.count('bcc @roof')==1
+    sky=audit.K.assemble(source.replace('bcc @roof','bcc @air'),0xa880)
+    assert len(code)==len(sky) and sum(a!=b for a,b in zip(code,sky))==1
+    result[start+0x880:start+0xbcc]=sky[:0x34c]
     return result
 
 

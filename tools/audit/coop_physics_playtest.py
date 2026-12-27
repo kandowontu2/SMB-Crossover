@@ -18,6 +18,31 @@ def run():
         data=read(key)
         assert data['passed'] and data['candidate_SHA256']==digest,key
         return data
+    from coop_sky import check_partners
+    from coop_nmi import verify
+    from coop_guests import VEHICLES
+    assert check_partners(image)==252
+    print(verify(base,image))
+    sky=verified('sky')
+    assert set(sky['rows'])==set(VEHICLES+('KIRBY',))
+    for row in sky['rows'].values():
+        route=row['receipt']['qm']['route']
+        assert min(p[3] for p in route)==0 and route[-1][3]>=40
+        assert all(p[4:]==[1,8] for p in route)
+    areas=bytes.fromhex('25 29 c0 26 60 28 29 01 27 62')
+    assert image.count(areas)==1
+    fixture=audit.N.H(image.replace(areas,areas[2:3]+areas[1:]))
+    for key,names in [('warp',('KIRBY',)),('warp-ships',VEHICLES)]:
+        warp=read(key)
+        assert warp['passed'] and warp['candidate_SHA256']==fixture and set(warp['rows'])==set(names)
+        for row in warp['rows'].values():
+            q=row['receipt']['qm']
+            assert q['crossed']<q['warped'][0] and q['warped'][1]==1
+            assert q['route'][-1][6:8]==[3,1]
+            assert any(p[1]>2500 and p[2]==0 and p[8]==82 for p in q['route'])
+    assert set(verified('camera-ships')['rows'])==set(VEHICLES)
+    cursor=verified('cursor')
+    assert cursor['cursor_passed'] and 'MR GIMMICK' in cursor['rows']
     for mode in ('native','walk'):
         check(verified('physics-'+mode),None,mode)
     assert len(verified('solo-native')['rows'])==14
