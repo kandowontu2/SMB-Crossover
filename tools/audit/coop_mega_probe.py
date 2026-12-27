@@ -2,7 +2,8 @@
 from pathlib import Path
 import json
 
-ROW_TWO={'scrooge':(8,21,167,168,9,9),'bass':(9,139,224,225,12,12),'ryu':(10,141,231,231,5,5),'sophia':(11,143,239,240,6,7)}
+DUO=('chip','dale')
+ROW_TWO={'chip':(13,3,163,157,5,6),'dale':(13,11,163,159,5,6),'scrooge':(8,21,167,168,9,9),'bass':(9,139,224,225,12,12),'ryu':(10,141,231,231,5,5),'sophia':(11,143,239,240,6,7)}
 
 def route(text,row,mode):
     text=text.replace('if a==0x5120 then qm.bank0=v','if a==0x5130 then qm.upper=v&3 elseif a==0x5121 then qm.shared=(qm.upper or 0)*256+v elseif a==0x5120 then qm.bank0=v').replace('write,0x5120,0x5127)','write,0x5120,0x5130)')
@@ -66,8 +67,35 @@ def route(text,row,mode):
   pairPad=0
   for j=1,15 do coroutine.yield() end
  end
- assert(r(0x7309)==SLOT and r(0x6002)==SLOT,'P2 row 2 '..r(0x7309)..'/'..r(0x6002))
- qm.pair_selection=""".replace('SLOT',str(slot)))
+ assert(r(0x7309)==SLOT and r(0x6002)==RAW,'P2 row 2 '..r(0x7309)..'/'..r(0x6002))
+ qm.pair_selection=""".replace('SLOT',str(slot)).replace('RAW',str(14 if mode in DUO else slot)))
+        if mode in DUO:
+            text=text.replace(' qm.pair_selection=',""" if r(0x5fe1)~=VARIANT then
+  pairPad=32
+  for j=1,4 do coroutine.yield() end
+  pairPad=0
+  for j=1,15 do coroutine.yield() end
+ end
+ assert(r(0x5fe1)==VARIANT,'P2 variant')
+ qm.pair_selection=""".replace('VARIANT',str(DUO.index(mode))))
+    if mode=='cdpair':
+        text=text.replace('>=186','>=260').replace('#audio.frames<=192','#audio.frames<=360')
+        mode='dale' if row['name']=='CHIP' else 'chip'
+        a=text.index(" assert(r(0x7309)==0,'P1 input during P2 selection')")
+        b=text.index(' qm.pair_selection=',a)
+        text=text[:a]+"""
+ assert(r(0x7309)==13,'P2 Chip slot')
+ qm.leadVariant=r(0x5fe1)
+ pairPad=32
+ for j=1,4 do coroutine.yield() end
+ pairPad=0
+ for j=1,15 do coroutine.yield() end
+ assert(r(0x5fe1)==1-qm.leadVariant,'Chip alternate did not change')
+"""+text[b:]
+        text=text.replace("  qm.phaseNow=", """  if n>=30 then
+   assert(r(0x5fe1)==qm.leadVariant and r(0x72da)==14,'Chip lead or music changed')
+  end
+  qm.phaseNow=""")
     pair=mode=='pitpair'
     if pair:
         mode='pit' if row['name']=='GB PIT' else 'gbpit'
@@ -156,21 +184,10 @@ emu.addMemoryCallback(guarded(function(a,v)
  end
 end),emu.callbackType.write,0x5127,0x5130)
 """
-    elif mode not in ROW_TWO and mode not in ('rygar','samus','bill','lance','contra'):
-        text+="""
-emu.addMemoryCallback(guarded(function(a,v)
- if not qm.stage_Main_costs or emu.convertAddress(a).address//8192~=119 then return end
- if r(9)+r(10)*256~=a then return end
- qm.poseHeaders=qm.poseHeaders or {}
- for i=0,13 do
-  if r(0xa980+i)+256*r(0xa98e+i)==a then qm.poseHeaders[tostring(i)]={v,r(a+1)} end
- end
-end),emu.callbackType.read,0xa980,0xab3f)
-"""
     text=text.replace('right=n>=70','b=n==35 or n==43 or (n>=92 and n<97),right=n>=70')
     if mode in ('pit','gbpit'):
         text=text.replace('n==35 or n==43','(n>=35 and n<=40) or n==43')
-    if mode in ROW_TWO or mode in ('samus','bill','lance','contra','rygar','proto'):
+    if mode in ROW_TWO or mode in ('mega',True,'helmet','samus','bill','lance','contra','rygar','proto'):
         text+="""
 local previousC
 emu.addMemoryCallback(guarded(function(a)
@@ -185,6 +202,8 @@ emu.addMemoryCallback(guarded(function(a)
  qm.restores=(qm.restores or 0)+1
 end),emu.callbackType.exec,0xa892)
 """
+    if mode in DUO or mode in ('mega',True,'helmet'):
+        text=text.replace('address//8192~=120','address//8192~=119').replace('exec,0xac37','exec,0xa980').replace('exec,0xa892','exec,0xa970').replace('if not previousC or emu.convertAddress(a).address//8192~=119','if not previousC or emu.convertAddress(a).address//8192~=109')
     if mode in ('samus','bill','lance','contra'):
         text=text.replace('>=186','>=250').replace('#audio.frames<=192','#audio.frames<=400')
         text=text.replace('b=n==35','up=n>=160 and n<180,down=n>=223 and n<235,b=n>=163 and n<166 or n>=172 and n<175 or n>=225 and n<228 or n==35')
@@ -242,7 +261,7 @@ end),emu.callbackType.exec,0xa892)
         observe=observe.replace("if n==50 then assert(pellets==2,'missing Buster graphics') end","""assert(r(0x5dac)==0,'Duplicate disc')
    qm.disc=qm.disc or {}
    qm.disc[tostring(n)]={r(0x5dad),r(0x5daf),r(0x5d9d),pellets}""")
-    if pair or mode=='rygar' or mode in ROW_TWO:
+    if mode in (True,"mega","helmet") or pair or mode=='rygar' or mode in ROW_TWO:
         # Input callbacks can skip Main boundaries. Inspect the completed OAM.
         marker="qm.stage_Main_costs[#qm.stage_Main_costs+1]=emu.getState()['cpu.cycleCount']-stageStart"
         assert marker in text
@@ -262,7 +281,10 @@ def check(result,requested,receipt):
         if requested=='pitpair':
             assert q['leadVariant']==int(name=='GB PIT')
             mode='pit' if q['leadVariant'] else 'gbpit'
-        lead=6 if requested=='pitpair' else 3 if requested=='contra' else 0 if name=='MARIO' else 8
+        if requested=='cdpair':
+            assert q['leadVariant']==int(name=='DALE')
+            mode='dale' if name=='CHIP' else 'chip'
+        lead=14 if requested=='cdpair' else 6 if requested=='pitpair' else 3 if requested=='contra' else 0 if name=='MARIO' else 8
         poses=q['poses']
         print(name,poses['30'],poses['50'],poses['90'],poses['130'])
         if mode in ('pit','gbpit'):
@@ -335,9 +357,7 @@ def check(result,requested,receipt):
             from coop_second_guest import mega_frames
             data=mega_frames()
             base=7 if mode=='helmet' else 0
-            for pose in (0,4,5,6):
-                index=base+pose
-                assert q['poseHeaders'][str(index)]==list(data[index*32:index*32+2]),q['poseHeaders']
+            assert q['restores']>120
             for frame,pose in [('30',0),('90',4)]:
                 offset=(base+pose)*32
                 assert poses[frame][::2][:2]==list(data[offset:offset+2])
@@ -351,6 +371,7 @@ def check(result,requested,receipt):
     if mode=='gbpit':result['scope']=result['scope'].replace('P2 Pit','P2 GB Pit')
     if requested=='pitpair':result['scope']='Pit and GB Pit in both orders, independent variants, P1 music owner, P2 jump and two shots.'
     if mode in ROW_TWO:result['scope']='P2 '+mode+' selection, native sprites, jumps and two shared shots. Basic movement and weapons only.'
+    if requested=='cdpair':result['scope']='Chip and Dale in both orders, P1 music owner, separate P2 jump and shots.'
     if mode=='scrooge':result['scope']='P2 Scrooge cane swing, jump and Down+B floor bounce with both leads.'
     if mode=='rygar':result['scope']='Rygar P2 movement, one returning disc, moving catch, both directions, Mario and Luigi leads.'
     if mode=='proto':result['scope']=result['scope'].replace('Mega Man','Proto Man')

@@ -91,7 +91,8 @@ emu.addMemoryCallback(guarded(function(a,v)
  if not qm.arrived then return end
  local page=qm.upper*256+v
  local gb=r(0x76b)==1
- if r(0x768)==21 then assert(page>=114 and page<=116,'Reentry Scrooge graphics '..page)
+ if r(0x768)==3 or r(0x768)==11 then assert(page>=412 and page<=421,'Reentry Chip/Dale graphics '..page)
+ elseif r(0x768)==21 then assert(page>=114 and page<=116,'Reentry Scrooge graphics '..page)
  elseif r(0x768)==139 then assert(page>=135 and page<=139,'Reentry Bass graphics '..page)
  elseif r(0x768)==141 then assert(page==142 or page==143,'Reentry Ryu graphics '..page)
  elseif r(0x768)==143 then assert(page==150 or page==151,'Reentry Sophia graphics '..page)

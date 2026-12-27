@@ -208,6 +208,51 @@ def check_native_poses(image):
     return cases
 
 
+def check_direct(image):
+    """Compare the partner output against the original records, both facings."""
+    cpu=MPU()
+    m=cpu.memory
+    def bank(n):
+        return image[16+n*8192:16+(n+1)*8192]
+    m[0xa000:0xc000]=bank(119)
+    cases=0
+    for hero,form in ((1,0),(1,1),(1,2),(3,0),(11,0)):
+        data=bank(12 if hero==1 else 80)
+        for pose,left,free in product(range(7),(0,1),(0,2,60)):
+            if hero==1:
+                i=(0,1,2,3,10,5,11)[pose]+16*bool(form)
+                p=0
+                for _ in range(2*i+1-left):
+                    p+=1+data[p]
+                page=bank(127)[239+i]
+            else:
+                i=(1,4,5,6,14,16,17)[pose]+25*(hero==11)
+                t=0xacc+i+120*(1-left)
+                p=data[t]+256*data[t+60]-0xc000
+                page=data[0xbbc+i]
+            m[0x768],m[0x5daa],m[0x5da2]=hero,form,left*64
+            m[0x5d9d],m[0x5d9e]=96,128
+            m[0x7da1]=m[0x5116]=190
+            m[0x200:0x300]=[77]*256
+            m[0x210:0x210+4*free:4]=[248]*free
+            expected=m[0x200:0x300]
+            for i in range(0,min(data[p],4*free),4):
+                tile,attr,y,x=data[p+i+1:p+i+5]
+                expected[16+i:20+i]=[(104+y)&255,tile|193,(attr&192)|((attr&3) or 1),(96+x)&255]
+            cpu.x,cpu.pc=pose,0xa980
+            cpu.stPushWord(0x7fff)
+            for _ in range(1600):
+                if cpu.pc==0x8000:break
+                old=m[0x5116]
+                cpu.step()
+                if m[0x5116]!=old:m[0xc000:0xe000]=bank(m[0x5116]&127)
+            assert cpu.pc==0x8000 and cpu.sp==255 and m[0x7da1]==m[0x5116]==190
+            assert m[0x14e]==page and m[0x73e7]==(0 if hero==1 else 129)
+            assert m[0x200:0x300]==expected,(hero,form,pose,left,free)
+            cases+=1
+    return cases
+
+
 def check_pogo(image):
     """Execute movement and the real retained-frame hook, including water."""
     cpu=MPU()

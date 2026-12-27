@@ -34,20 +34,110 @@ def simon_frame(name,index):
         out.extend((tile|(attr&192),(int(y)+16)|((attr&3)<<6),int(x)&255))
     return out
 
-def records():
-    data=mega_frames()
-    out=bytearray(28)
-    for i in range(14):
-        addr=0xa980+len(out)
-        out[i],out[i+14]=addr&255,addr>>8
-        start=i*32
-        out.extend(data[start:start+2+3*data[start+1]])
+def records(image):
+    """Read the actual solo poses, including the repacked tile numbers."""
+    from coop_mario_kernel import assemble
+    from coop_native_pose import READER
+    mega=image[16+12*8192:16+13*8192]
+    cd=image[16+80*8192:16+81*8192]
+    banks=image[16+119*8192+239:16+119*8192+303]
+    rows=[]
+    p=0
+    poses=[]
+    for i in range(32):
+        poses.append((p,banks[i]))
+        for _ in range(2):
+            assert mega[p] and mega[p]%4==0
+            p+=1+mega[p]
+    for base in (0,16):
+        for i in (0,1,2,3,10,5,11):
+            p,page=poses[base+i]
+            rows.append((p,page))
+    for base in (0,25):
+        for i in (1,4,5,6,14,16,17):
+            t=0xacc+base+i
+            p=cd[t]+256*cd[t+60]-0xc000
+            # The solo facing correction deliberately swaps the two labels.
+            assert 0<=p<0xacc and cd[t+120]+256*cd[t+180]==0xc001+p+cd[p]
+            rows.append((p,cd[t+240]))
+    for j,(p,page) in enumerate(rows):
+        data=mega if j<14 else cd
+        for _ in range(2):
+            n=data[p]
+            assert n and n%4==0 and max(data[p+1:p+1+n:4])<64
+            p+=1+n
+    scan=READER.split('sta $05',1)[1].replace('ora #$01\nsta $0202,x','and #$c3\nsta $0202,x\nand #$03\nbne @palette\ninc $0202,x\npalette:')
+    out=assemble(DIRECT+scan,0xa980)
+    assert len(out)<=314,len(out)
+    out=out.ljust(314,b'\xea')
+    out+=bytes(p&255 for p,_ in rows)+bytes(192+(p>>8) for p,_ in rows)+bytes(b for _,b in rows)
     assert len(out)==398
     for name,index in (('STAND',0),('WALK1',1)):
-        frame=simon_frame(name,index)
-        assert len(frame)==14
-        out.extend(frame)
+        out+=simon_frame(name,index)
     return out
+
+DIRECT="""
+ldy $0768
+cpy #$01
+beq @mega
+cpy #$03
+beq @chip
+cpy #$0b
+beq @dale
+jsr $ab60
+jmp $a8d5
+dale:
+txa
+clc
+adc #$07
+tax
+chip:
+txa
+clc
+adc #$0e
+tax
+lda #$81
+sta $73e7
+lda #$01
+sta $73ee
+ldy #$d0
+bne @mount
+mega:
+lda $5daa
+beq @plain
+txa
+clc
+adc #$07
+tax
+plain:
+lda #$00
+sta $73e7
+ldy #$8c
+mount:
+lda $7da1
+pha
+sty $7da1
+sty $5116
+lda $aaf2,x
+sta $014e
+inc $0146
+lda $aaba,x
+sta $09
+lda $aad6,x
+sta $0a
+ldy #$00
+bit $5da2
+bvs @read
+lda ($09),y
+sec
+adc $09
+sta $09
+bcc @read
+inc $0a
+read:
+lda ($09),y
+sta $05
+"""
 
 GUEST="""
 lda $013c
@@ -95,7 +185,7 @@ lda $5d9f
 beq @form
 inx
 form:
-jsr $ab60
+jmp $a980
 header:
 ldy #$00
 lda ($09),y
@@ -280,9 +370,10 @@ jmp $ac37
 lda $a9c0,x
 sta $09
 lda $aa06,x
+pha
 ora #$40
 sta $0a
-lda $aa06,x
+pla
 eor $5da2
 and #$40
 beq @first
@@ -296,6 +387,12 @@ first:
 rts
 none:
 lda #$00
+rts
+tank:
+lda #$8f
+rts
+rygar:
+lda #$89
 rts
 .org a900
 lda $aa4c,x
@@ -325,16 +422,16 @@ beq @ryu
 cmp #$0b
 beq @tank
 cmp #$0c
+bne @rodent
+jmp $ac1a
+rodent:
+cmp #$0e
 bne @none
-lda $73df
-bne @none
-lda #$15
-rts
-tank:
-lda #$8f
-rts
-rygar:
-lda #$89
+lda $5fe1
+asl a
+asl a
+asl a
+ora #$03
 rts
 bass:
 lda $5fe5
@@ -504,6 +601,7 @@ def guest_extensions(image,bank):
     scan=scan.replace('sbc #$18','sbc $04').replace('ora #$01\nsta $0202,x','and #$c3\nsta $0202,x\nand #$03\nbne @palette\ninc $0202,x\npalette:')
     return ((0x9c0,tables+pages+bytes.fromhex("c100a100a0a2a3a4")),(0xb50,assemble(SAVE_LEAD,0xab50)),
             (0xb90,assemble(DISC,0xab90)),(0xc0b,assemble(EXTRA,0xac0b)),
+            (0xc1a,assemble('lda $73df\nbne @lock\nlda #$15\nrts\nlock:\nlda #$00\nrts',0xac1a)),
             (0xc27,aim),(0xc37,assemble(NATIVE+scan,0xac37)),(0xceb,assemble(POGO,0xaceb)))
 
 POGO="""

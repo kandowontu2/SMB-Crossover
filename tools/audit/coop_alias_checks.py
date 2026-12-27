@@ -39,7 +39,7 @@ def run():
     changed.difference_update(fourth)
     assert all(trial[i]==remapped[i] for i in roll)
     changed.difference_update(roll)
-    ranges=[(120,0x880,320),(119,0x880,256+len(K.records())),(110,0x880,len(K.assemble(K.SHOTS,0xa880))),(43,0x880,len(K.assemble(K.SOURCE,0xa880))),
+    ranges=[(120,0x880,320),(119,0x880,256+len(K.records(trial))),(110,0x880,len(K.assemble(K.SHOTS,0xa880))),(43,0x880,len(K.assemble(K.SOURCE,0xa880))),
             (109,0x880,len(K.assemble(M.MENU,0xa880))),
             (109,0x970,len(K.assemble(K.DRAW,0xa970))),(126,0x41a,45),(66,0x10c0,20)]
     ranges.append((120,0xa9c,len(K.assemble(M.STATUS,0xaa9c))))

@@ -67,7 +67,7 @@ def mount(image,bank,source):
     code=assemble(source,0xa880)
     if bank==119:
         assert len(code)<=256
-        code=code.ljust(256,b"\xea")+records()
+        code=code.ljust(256,b"\xea")+records(image)
     if bank==120:
         assert len(code)<=229,len(code)
         code=code.ljust(229,b"\xea")+assemble(EXCHANGE,0xa965)

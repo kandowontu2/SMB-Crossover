@@ -161,6 +161,8 @@ sta $0146
     image[at:at+len(before)]=after
 
 SAVE_LEAD="""
+lda $5fe1
+sta $5dac
 lda $5fe0
 sta $0768
 ldx $7309
@@ -212,6 +214,8 @@ lda $dc,x
 dex
 bne @edges
 ldx $7309
+cpx #$0d
+beq @edges
 cpx #$06
 beq @edges
 cpx #$05
@@ -286,10 +290,10 @@ dex
 beq @links
 jmp $ac3e
 links:
-ldx #$05
 lda $73f8
-beq @chosen
-ldx #$07
+asl a
+ora #$05
+tax
 bne @chosen
 plain:
 lda $730a
@@ -306,7 +310,9 @@ accept:
 ldx $6002
 chosen:
 jmp $ab42
-.org a960
+.org a95a
+lda $5dac
+sta $5fe1
 ldy $0768
 stx $0768
 lda $5fe0
@@ -344,7 +350,7 @@ sta $730a
 lda #$00
 rol a
 sta $73f8
-jsr $a960
+jsr $a95a
 lda #$c2
 sta $0767
 ; Publish the restored lead before running the foreground loader.
