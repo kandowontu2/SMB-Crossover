@@ -68,6 +68,7 @@ sta $5c03
 sta $5c04
 sta $5c06
 sta $5c07
+sta $5c0c
 lda $071f
 sta $5c05
 step:
@@ -175,6 +176,7 @@ stop:
 lda #$00
 sta $5c03
 draw:
+jsr @contact
 ldx #$10
 scan:
 lda $0200,x
@@ -295,4 +297,87 @@ rts
 air:
 lda #$00
 rts
+
+; P2 contact after the shared enemy step. Only walking Goombas here.
+contact:
+lda $5c0c
+beq @check
+dec $5c0c
+rts
+check:
+ldx #$05
+enemy:
+lda $10,x
+cmp #$01
+bne @skip
+lda $17,x
+cmp #$06
+bne @skip
+lda $1f,x
+cmp #$02
+bcs @skip
+lda $a5,x
+cmp #$01
+bne @skip
+lda $76,x
+sec
+sbc $071f
+sta $5c0d
+lda $5d,x
+sbc $071d
+bne @skip
+lda $5c0d
+sec
+sbc $5c01
+clc
+adc #$0c
+cmp #$19
+bcs @skip
+lda $5c02
+sec
+sbc $be,x
+clc
+adc #$0f
+cmp #$1e
+bcc @overlap
+skip:
+dex
+bpl @enemy
+rts
+overlap:
+cmp #$08
+bcs @hurt
+lda $5c03
+beq @hurt
+bmi @hurt
+lda #$04
+sta $1f,x
+ora $0105
+sta $0105
+lda #$10
+sta $0793,x
+lda #$01
+sta $010d,x
+lda $5c0d
+sta $0114,x
+lda $be,x
+sta $011b,x
+lda #$30
+sta $0129,x
+lda #$fc
+sta $5c03
+rts
+hurt:
+lda #$40
+sta $5c0c
+lda $0571
+sta $5c01
+lda $bd
+clc
+adc #$10
+sta $5c02
+lda #$00
+sta $5c03
+rts
+
 """

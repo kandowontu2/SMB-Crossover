@@ -58,7 +58,44 @@ end),emu.eventType.inputPolled)
         assert row[14]==row[18] and row[14]&3==1
     result['scope']='Private Mario pair opening only. P2 Select joins, separate jumps, opposite directions, crossing, landing and camera offset. OAM checked, no visual or full-stage certification.'
     result['sample_format']='hex engine p1x p1y pad1 pad2 scroll join p2screenX p2top p2vy p2previous lastScroll OAM16..23'
+    result['synthetic_goomba_checks']=check_contacts()
     result['dual_checks_passed']=True
     Path('docs/qa/coop-private-probe.json').write_text(json.dumps(result,separators=(',',':'))+'\n')
     print('Co-op opening checks passed')
+
+def check_contacts():
+    from py65.devices.mpu6502 import MPU
+    from coop_mario_kernel import SOURCE,assemble
+    code=assemble('contact:'+SOURCE.split('contact:')[1],0xa800)
+    for slot in range(6):
+        for mode in ('stomp','side','above','foreign','old','next_page'):
+            cpu=MPU()
+            m=cpu.memory
+            cpu.pc=0xa800
+            m[cpu.pc:cpu.pc+len(code)]=code
+            m[0x5c01:0x5c04]=[64,192 if mode=='side' else 160 if mode=='above' else 181,4]
+            m[0x0571],m[0xbd]=24,176
+            m[0x071f]=224
+            m[0x10+slot]=1
+            m[0x17+slot]=5 if mode=='foreign' else 6
+            m[0x1f+slot]=4 if mode=='old' else 0
+            m[0x5d+slot]=2 if mode=='next_page' else 1
+            m[0x76+slot]=32
+            m[0xa5+slot]=1
+            m[0xbe+slot]=192
+            for _ in range(512):
+                if m[cpu.pc]==0x60:break
+                cpu.step()
+            else:raise AssertionError('contact loop')
+            assert (m[0x0571],m[0xbd])==(24,176)
+            if mode=='stomp':
+                assert m[0x1f+slot]==4 and m[0x793+slot]==16
+                assert m[0x5c03]==252 and m[0x105]==4
+                assert m[0x114+slot]==64 and m[0x11b+slot]==192
+            elif mode=='side':
+                assert m[0x5c01]==24 and m[0x5c0c]==64 and not m[0x1f+slot]
+            else:
+                assert not m[0x105] and not m[0x5c0c] and m[0x5c03]==4
+    return 36
+
 if __name__=='__main__':run()
