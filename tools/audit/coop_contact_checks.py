@@ -103,7 +103,7 @@ def check(image):
     # Run launch and two subsequent updates in an empty room. Reverse facing
     # and release B on the second update. Cross a camera page on the third.
     trajectories=0
-    for hero in (1,129,135,131,133,137,139,141,143):
+    for hero in (1,129,135,131,133,137,139,141,143,147):
         for facing in (1,-1):
             for airborne in (False,True):
                 for horizontal in (False,True):
@@ -170,8 +170,8 @@ def check_native_poses(image):
     start=16+120*8192
     m[0xa000:0xc000]=image[start:start+8192]
     cases=0
-    for pose,left,free in product(range(63),(0,1),(0,2,60)):
-        hero=131 if pose<10 else 133 if pose<20 else 135 if pose<28 else (129,137,139,141,143)[(pose-28)//7]
+    for pose,left,free in product(range(70),(0,1),(0,2,60)):
+        hero=131 if pose<10 else 133 if pose<20 else 135 if pose<28 else (129,137,139,141,143,147)[(pose-28)//7]
         index=pose%10 if pose<28 else (pose-28)%7
         m[0x768],m[0x5da2],m[0x5d9f]=hero,left*64,0
         m[0xdd]=8 if index==7 else 9 if index==8 else 5 if index==9 else 0
@@ -192,13 +192,13 @@ def check_native_poses(image):
                 switches.append(m[0x5116])
                 at=16+(m[0x5116]&127)*8192
                 m[0xc000:0xe000]=image[at:at+8192]
-        bank={135:13,129:65,137:32,139:34,141:35,143:36}.get(hero,19)
+        bank={135:13,129:65,137:32,139:34,141:35,143:36,147:33}.get(hero,19)
         assert switches==[bank|128,0xbe] and m[0x7da1]==0xbe
-        assert cpu.pc==0x8000 and cpu.sp==255 and m[0x14e]==m[0xaa3e+pose]
+        assert cpu.pc==0x8000 and cpu.sp==255 and m[0x14e]==m[0xaa4c+pose]
         assert m[0x73e7]==(129 if hero==129 else 0)
         p=0xa9c0+pose
-        addr=16+bank*8192+m[p]+256*(m[p+63]&31)
-        if bool(m[p+63]&64)!=bool(left):
+        addr=16+bank*8192+m[p]+256*(m[p+70]&31)
+        if bool(m[p+70]&64)!=bool(left):
             addr+=1+image[addr]
         for i in range(0,min(image[addr],4*free),4):
             tile,attr,y,x=image[addr+i+1:addr+i+5]

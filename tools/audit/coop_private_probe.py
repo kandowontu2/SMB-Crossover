@@ -68,7 +68,7 @@ def check_swimming(image):
     from py65.devices.mpu6502 import MPU
     base=16+43*8192
     cases=0
-    for partner in (0,8,10,12,1,129,135,131,133,137,139,141,143,5,7,13,9):
+    for partner in (0,8,10,12,1,129,135,131,133,137,139,141,143,147,5,7,13,9):
         for form in range(3):
             for phase in range(4):
                 cpu=MPU()
@@ -134,7 +134,7 @@ def run(fire=False,both=False,impact=False,natural=False,guests=False,luigi=Fals
         guests=('PIT','GB PIT')
         receipt='coop-pit-pair.json'
     if mega=='samus':receipt="coop-p2-samus.json"
-    if mega in ('bill','lance','bass','ryu','sophia'):receipt=f"coop-p2-{mega}.json"
+    if mega in ('bill','lance','bass','ryu','sophia','scrooge'):receipt=f"coop-p2-{mega}.json"
     if mega=='contra':
         guests=('BILL RIZER','LANCE BEAN')
         receipt="coop-contra-pair.json"
@@ -143,7 +143,7 @@ def run(fire=False,both=False,impact=False,natural=False,guests=False,luigi=Fals
     if alt:receipt=f"coop-p2-{alt}.json"
     if stage:receipt="coop-stage-powered.json" if stage=='powered' else "coop-stage.json"
     if stage and mega:
-        assert stage is True and mega in ('pit','gbpit','rygar','bass','ryu','sophia')
+        assert stage is True and mega in ('pit','gbpit','rygar','bass','ryu','sophia','scrooge')
         receipt=f'coop-stage-{mega}.json'
     if mirror:
         assert not any((fire,natural,guests,luigi,mega,camera,alt,delay,shell)) and stage in (False,True)

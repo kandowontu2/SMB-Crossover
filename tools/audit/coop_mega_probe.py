@@ -2,7 +2,7 @@
 from pathlib import Path
 import json
 
-ROW_TWO={'bass':(9,139,224,225,12,12),'ryu':(10,141,231,231,5,5),'sophia':(11,143,239,240,6,7)}
+ROW_TWO={'scrooge':(8,147,167,168,9,9),'bass':(9,139,224,225,12,12),'ryu':(10,141,231,231,5,5),'sophia':(11,143,239,240,6,7)}
 
 def route(text,row,mode):
     text=text.replace('if a==0x5120 then qm.bank0=v','if a==0x5130 then qm.upper=v&3 elseif a==0x5121 then qm.shared=(qm.upper or 0)*256+v elseif a==0x5120 then qm.bank0=v').replace('write,0x5120,0x5127)','write,0x5120,0x5130)')
@@ -57,7 +57,10 @@ def route(text,row,mode):
     if mode in ROW_TWO:
         slot=ROW_TWO[mode][0]
         text=text.replace('right=p==1','right=p==1,down=p==4')
-        text=text.replace(' qm.pair_selection=',""" for step=9,SLOT do
+        if slot==8:
+            text=text.replace(' pairPad=1\n for n=1,4',' pairPad=4\n for n=1,4').replace('==1 and r(0x6002)==1,\'P2 Mega Man\'','==8 and r(0x6002)==12,\'P2 Scrooge\'')
+        else:
+            text=text.replace(' qm.pair_selection=',""" for step=9,SLOT do
   pairPad=step==9 and 4 or 1
   for j=1,4 do coroutine.yield() end
   pairPad=0

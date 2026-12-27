@@ -15,12 +15,12 @@ def run():
     image=audit.M.compose(audit.K.probe(base))
     digest=audit.N.H(image)
     assert digest==proof['candidate']
-    assert proof['native_pose_checks']==378
+    assert proof['native_pose_checks']==420
     from coop_contact_checks import check_disc,check
-    assert check_disc(image)==396 and check(image)['trajectories']==216
-    partners={'bass':139,'ryu':141,'sophia':143}
+    assert check_disc(image)==396 and check(image)['trajectories']==240
+    partners={'bass':139,'ryu':141,'sophia':143,'scrooge':147}
     for name in ('private-probe','stage','stage-gbpit','stage-rygar','pit-pair','row2','roll',
-                 'p2-bass','p2-ryu','p2-sophia','stage-bass','stage-ryu','stage-sophia',
+                 'p2-scrooge','stage-scrooge','p2-bass','p2-ryu','p2-sophia','stage-bass','stage-ryu','stage-sophia',
                  'p2-rygar','p2-proto','p2-samus','contra-pair','solo-native','alias-sound'):
         result=read(name)
         assert result['passed'] and result['candidate_SHA256']==digest,name

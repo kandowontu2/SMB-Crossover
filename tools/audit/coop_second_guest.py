@@ -277,10 +277,10 @@ jmp $ac37
 ; Bit 6 of the packed high byte records which facing comes first.
 lda $a9c0,x
 sta $09
-lda $a9ff,x
+lda $aa06,x
 ora #$40
 sta $0a
-lda $a9ff,x
+lda $aa06,x
 eor $5da2
 and #$40
 beq @first
@@ -292,8 +292,11 @@ bcc @first
 inc $0a
 first:
 rts
+none:
+lda #$00
+rts
 .org a900
-lda $aa3e,x
+lda $aa4c,x
 sta $014e
 cpy #$c1
 ldy #$00
@@ -318,17 +321,23 @@ beq @bass
 cmp #$0a
 beq @ryu
 cmp #$0b
+beq @tank
+cmp #$0c
 bne @none
+lda $73df
+bne @none
+lda #$93
+rts
+tank:
 lda #$8f
 rts
 rygar:
 lda #$89
 rts
 bass:
-lda $5feb
-bne @none
 lda $5fe5
 and #$20
+ora $5feb
 bne @none
 lda #$8b
 rts
@@ -337,9 +346,8 @@ bit $5fe5
 bvs @none
 lda #$8d
 rts
-none:
-lda #$00
-rts
+.org a95d
+.hex 1c3f0000232a3138
 """
 
 DISC="""
@@ -444,18 +452,18 @@ def guest_extensions(image,bank):
                 (0xc0b,link_extension()))
     assert bank==120
     from coop_pair_menu import SAVE_LEAD
-    tables=bytearray(126)
+    tables=bytearray(140)
     pages=bytearray()
-    for hero,physical in [('bill',19),('lance',19),('samus',13),('protoman',65),('rygar',32),('bass',34),('ryu',35),('sophia',36)]:
+    for hero,physical in [('bill',19),('lance',19),('samus',13),('protoman',65),('rygar',32),('bass',34),('ryu',35),('sophia',36),('scrooge',33)]:
         src=Path('src/protoman_art.inc' if hero=='protoman' else f'src/{hero}_metasprites.inc').read_text()
         data=image[16+physical*8192:16+(physical+1)*8192]
         if hero=='protoman':
             labels=re.findall(r'<(\w+)Right',src.split('ProtoPoseRightLo:')[1].splitlines()[1])
             banks=[int(x) for x in re.findall(r'PROTO_CHR_FIRST\+(\d+)',src.split('ProtoPoseChrLo:')[1].splitlines()[1])]
             indices=[labels.index('Proto'+p) for p in ('STAND','WALK1','WALK2','WALK3','JUMP','SHOOT','JUMPSHOOT')]
-        elif hero in ('rygar','bass','ryu','sophia'):
+        elif hero in ('rygar','bass','ryu','sophia','scrooge'):
             labels=re.findall(r'<(\w+)Right',src.split('Xg'+hero.upper()+'RightLo:')[1].splitlines()[1])
-            banks=[int(x,16) for x in re.findall(r'\$(..)',src.split('Xg'+hero.upper()+'Banks:')[1].splitlines()[1])]
+            banks=[int(x.strip().replace('$','0x'),0) for x in src.split('Xg'+hero.upper()+'Banks:')[1].splitlines()[1].split('.byte')[1].split(',')]
             indices=(0,1,2,3,4,7,4 if hero=='sophia' else 7)
         elif hero=='samus':
             labels=re.findall(r'<(\w+)Right',src.split('SamusPoseRightLo:')[1].splitlines()[1])
@@ -486,13 +494,13 @@ def guest_extensions(image,bank):
                 first=0x80
             assert addr>=0,(hero,name)
             pos=len(pages)
-            tables[pos],tables[pos+63]=addr&255,first+(addr>>8)
+            tables[pos],tables[pos+70]=addr&255,first+(addr>>8)
             pages.append(banks[i])
-    assert len(pages)==63
+    assert len(pages)==70
     aim=bytes((0,0,0,0,0,9,9,9,7,8,8,8,7,8,8,8))
     scan='jsr $a8d4\nlda ($09),y\nsta $05'+READER.split('sta $05',1)[1]
     scan=scan.replace('sbc #$18','sbc $04').replace('ora #$01\nsta $0202,x','and #$c3\nsta $0202,x\nand #$03\nbne @palette\ninc $0202,x\npalette:')
-    return ((0x9c0,tables+pages+bytes.fromhex("1c000000232a3138 c1000000a0a2a3a4")),(0xb50,assemble(SAVE_LEAD,0xab50)),
+    return ((0x9c0,tables+pages+bytes.fromhex("c1a10000a0a2a3a4")),(0xb50,assemble(SAVE_LEAD,0xab50)),
             (0xb90,assemble(DISC,0xab90)),(0xc0b,assemble(EXTRA,0xac0b)),
             (0xc27,aim),(0xc37,assemble(NATIVE+scan,0xac37)))
 
@@ -502,9 +510,9 @@ and #$07
 tay
 txa
 clc
-adc $aa7d,y
+adc $a95d,y
 tax
-lda $aa85,y
+lda $aa92,y
 tay
 rts
 """
