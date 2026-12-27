@@ -7,8 +7,8 @@ lda #$00
 sta $5dba
 nohit:
 lda $0768
-ora #$02
-cmp #$07
+ora #$0a
+cmp #$0f
 beq @end
 ranged:
 lda $dd

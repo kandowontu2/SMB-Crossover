@@ -2,7 +2,7 @@
 from pathlib import Path
 import re
 
-def records():
+def mega_frames():
     source=Path('src/megaman_metasprites.inc').read_text()
     banks=[int(x,16) for x in re.findall(r'\$(..)',source.split('MegaManSpriteBanks:')[1].splitlines()[1])]
     result=bytearray()
@@ -20,6 +20,34 @@ def records():
             assert len(record)<=32
             result.extend(record.ljust(32,b'\0'))
     return result
+
+def simon_frame(name,index):
+    source=Path('src/simon_metasprites.inc').read_text()
+    banks=re.findall(r'\$(..)',source.split('RgSIMONBanks:')[1].splitlines()[1])
+    body=source.split(f'RgSIMON0_{name}Right:\n')[1].split('Rg')[0]
+    parts=re.findall(r'MetaspriteVramOffset\{\$(..)\}, \{SPRITE_BANK_0\}, \$(..), (-?\d+), (-?\d+)',body)
+    assert 0<len(parts)*4==int(body.splitlines()[0].split()[1])
+    out=bytearray((int(banks[index],16),len(parts)))
+    for t,a,y,x in parts:
+        tile,attr=int(t,16),int(a,16)
+        assert tile<64 and attr&56==0 and 0<=int(y)+16<64
+        out.extend((tile|(attr&192),(int(y)+16)|((attr&3)<<6),int(x)&255))
+    return out
+
+def records():
+    data=mega_frames()
+    out=bytearray(28)
+    for i in range(14):
+        addr=0xa980+len(out)
+        out[i],out[i+14]=addr&255,addr>>8
+        start=i*32
+        out.extend(data[start:start+2+3*data[start+1]])
+    assert len(out)==398
+    for name,index in (('STAND',0),('WALK1',1)):
+        frame=simon_frame(name,index)
+        assert len(frame)==14
+        out.extend(frame)
+    return out
 
 GUEST="""
 lda $013c
@@ -131,14 +159,18 @@ beq @pose
 inx
 pose:
 cpy #$07
-bne @table
+bcc @table
 txa
+cpy #$0d
+bcc @zelda
 adc #$09
+zelda:
+adc #$0a
 tax
 table:
-lda $acf0,x
+lda $acf6,x
 sta $09
-lda $acf5,x
+lda $acfb,x
 sta $0a
 rts
 """
@@ -150,23 +182,11 @@ beq @pointer
 clc
 adc #$07
 pointer:
-clc
-adc #$04
-ldx #$a9
-cmp #$08
-bcc @low
-inx
-cmp #$10
-bcc @low
-inx
-low:
-stx $0a
-asl a
-asl a
-asl a
-asl a
-asl a
+tax
+lda $a980,x
 sta $09
+lda $a98e,x
+sta $0a
 rts
 """
 
@@ -228,13 +248,13 @@ sta $0203,x
 cmp $5d9d
 bcc @minus
 sbc $5d9d
-cmp #$20
+cmp #$30
 bcc @advance
 bcs @hide
 minus:
 sec
 sbc $5d9d
-cmp #$e0
+cmp #$d0
 bcs @advance
 hide:
 lda #$f8
@@ -377,12 +397,12 @@ def samus_records(pointer):
 
 def link_extension(worker):
     """Use Link's existing 8x16 body and sword tiles in sprite slot 7."""
-    assert len(worker)<=0xacf0-0xac92
+    assert len(worker)<=0xacf6-0xac92
     source=Path('src/link_metasprites.inc').read_text()
     banks=re.findall(r'\$(..)',source.split('RgLINKBanks:')[1].splitlines()[1])
-    out=bytearray(20)
+    out=bytearray(30)
     for i,(name,index) in enumerate((('STAND',0),('WALK1',1),('ATTACK1',9),('ATTACK2',10),('ATTACK3',11))):
-        addr=0xacf0+len(out)
+        addr=0xacf6+len(out)
         out[i],out[i+5]=addr&255,addr>>8
         body=source.split(f'RgLINK0_{name}Right:\n')[1].split('Rg')[0]
         parts=re.findall(r'MetaspriteVramOffset\{\$(..)\}, \{SPRITE_BANK_0\}, \$(..), (-?\d+), (-?\d+)',body)
@@ -397,7 +417,7 @@ def link_extension(worker):
         if i==3:
             out[13],out[18]=out[12],out[17]
             continue
-        addr=0xacf0+len(out)
+        addr=0xacf6+len(out)
         out[i+10],out[i+15]=addr&255,addr>>8
         body=z2.split(f'Z2Pose{pose}Right:\n')[1].split('Z2Pose')[0]
         parts=re.findall(r'MetaspriteVramOffset\{\$(..)\}, \{SPRITE_BANK_0\}, \$(..), (-?\d+), (-?\d+)',body)
@@ -406,4 +426,10 @@ def link_extension(worker):
         for t,a,y,x in parts:
             assert int(t,16)<64 and int(a,16)==64
             out.extend((int(t,16)|64,int(y)+16,int(x)&255))
-    return worker.ljust(0xacf0-0xac92,b'\xea')+out
+    whip=0xacf6+len(out)
+    out.extend(simon_frame('ATTACK3',11))
+    recovery=0xacf6+len(out)
+    out.extend(simon_frame('ATTACK2',10))
+    for i,addr in enumerate((0xa980+398,0xa980+412,whip,whip,recovery)):
+        out[20+i],out[25+i]=addr&255,addr>>8
+    return worker.ljust(0xacf6-0xac92,b'\xea')+out

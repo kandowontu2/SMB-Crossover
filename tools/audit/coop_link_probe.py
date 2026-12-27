@@ -58,6 +58,10 @@ emu.addMemoryCallback(guarded(function()
  qm.hit={slot=i,timer=r(0x5dac),gap=r(0x5da9)-r(0x5d9d),n=#qm.stage_Main_costs}
 end),emu.callbackType.exec,0x9a8f)
 """
+    if alt=='simon':
+        text=text.replace('for i=1,4 do\n  pairPad=1','for i=1,5 do\n  pairPad=1')
+        text=text.replace("r(0x7309)==4 and r(0x6002)==4 and r(0x73f8)==0,'P2 Link'","r(0x7309)==5 and r(0x6002)==5 and r(0x5fe7)==0,'P2 Simon'")
+        text=text.replace('r(0x768)==5','r(0x768)==13').replace('gap<28','gap<42')
     if alt=='z2':
         text=text.replace(' qm.pair_selection=',""" pairPad=32
  for j=1,4 do coroutine.yield() end
@@ -73,13 +77,20 @@ def check(result,alt,receipt):
     for name,v in result['rows'].items():
         q=v['receipt']['qm']
         print(name,q.get('hit'),q.get('defeated'))
-        assert q.get('defeated') and 4<=q['hit']['gap']<30
+        assert q.get('defeated') and 4<=q['hit']['gap']<44
+        assert (q['hit']['gap']>=30)==(alt=='simon')
         seen=set()
         physical=set()
         for n,(timer,page,flip,pieces,*bank) in q['sword'].items():
             if 46<=int(n)<55:assert timer==0
             if not timer:continue
             phase=1 if timer>=8 else 2 if timer>=4 else 3
+            if alt=='simon':
+                assert (page,len(pieces))==((53,11) if phase<3 else (59,8)),(page,pieces)
+                if phase<3:
+                    assert pieces[-1]==[52,-29 if flip else 37,-8],pieces
+                seen.add((phase,flip))
+                continue
             if alt=='z2':
                 physical.add(bank[1])
                 assert page==(57 if phase<3 else 56) and bank[0]==129,(page,bank)
@@ -96,4 +107,6 @@ def check(result,alt,receipt):
     result['scope']='P2 Link in 1-1. Both directions, three sword poses, held button lockout and controller-only opening Goomba defeat with Mario and Luigi leading.'
     if alt=='z2':
         result['scope']='P2 Zelda II Link. Both directions, two sword poses across three phases, hold lockout, P1 alternate restoration and opening Goomba defeat with both leads.'
+    if alt=='simon':
+        result['scope']='P2 Simon Belmont. Whip extension and recovery in both directions, hold lockout and opening Goomba defeat beyond sword range with both leads.'
     Path('docs/qa',receipt).write_text(json.dumps(result,separators=(',',':'))+'\n')

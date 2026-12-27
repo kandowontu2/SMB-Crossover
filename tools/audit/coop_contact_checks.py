@@ -1,5 +1,6 @@
 """Exercise assembled P2 contacts and the handoff to the native shot handler."""
 from py65.devices.mpu6502 import MPU
+from itertools import product
 
 
 def check(image):
@@ -60,17 +61,18 @@ def check(image):
     for slot in range(6):
         for sign in (-1,1):
             for timer in (0,1,4,7,8,12):
-                for gap in (-20,3,4,16,21,22,29,30):
+                for hero,gap in product((5,7,13),(-20,3,4,16,21,22,29,30,39,43,44)):
                     m[0x10:0x16]=[0]*6
                     m[0x10+slot],m[0x17+slot],m[0x1f+slot]=1,6,0
                     m[0xa5+slot],m[0x76+slot],m[0xbe+slot]=1,112+sign*gap,184
                     m[0x5d9d:0x5da0]=[112,192,0]
-                    m[0x768],m[0x5da2]=5,64 if sign<0 else 0
+                    m[0x768],m[0x5da2]=hero,64 if sign<0 else 0
                     m[0x5dac],m[0x5dad],m[0x5da8]=timer,0,0
                     m[2],m[4],m[13]=0,77,88
                     run(entry)
-                    expected=timer>0 and 4<=gap<(30 if timer>=8 else 22)
-                    assert m[2]==m[0x5dad]==expected,(timer,gap,slot,sign)
+                    reach=44 if hero==13 else 30
+                    expected=timer>0 and 4<=gap<(reach if timer>=8 else 22)
+                    assert m[2]==m[0x5dad]==expected,(hero,timer,gap,slot,sign)
                     if expected:
                         run(entry)
                         assert m[2]==1

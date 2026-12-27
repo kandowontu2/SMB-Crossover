@@ -108,6 +108,7 @@ def compose(parent):
     at=16+109*8192+0xb42
     ref=16+127*8192+0xb42
     code=assemble(COMMIT,0xab42)
+    assert len(assemble(COMMIT.split('belmont:')[0],0xab42))==0x41
     assert len(code)<=80
     assert image[at:at+len(code)]==image[ref:ref+len(code)]
     image[at:at+len(code)]=code
@@ -187,12 +188,11 @@ lda $dc,x
 dex
 bne @edges
 ldx $7309
-cpx #$04
-beq @edges
-cpx #$03
-beq @edges
+cpx #$05
+bcs @mask
 cpx #$02
-bcc @edges
+bne @edges
+mask:
 and #$df
 edges:
 tax
@@ -252,8 +252,7 @@ bne @chosen
 samus:
 dex
 bne @contra
-txa
-ora $5fee
+lda $5fee
 bne @reject
 ldx #$03
 bne @chosen
@@ -267,7 +266,9 @@ ldx #$85
 bne @chosen
 sword:
 dex
-bne @reject
+beq @links
+jmp $ab83
+links:
 ldx #$05
 lda $73f8
 beq @chosen
@@ -317,6 +318,15 @@ sta $0767
 ; Publish the restored lead before running the foreground loader.
 inc $076a
 rts
+belmont:
+cpx #$01
+bne @deny
+lda $5fe7
+bne @deny
+ldx #$0d
+jmp $ab42
+deny:
+rts
 """
 
 # Expose the owner and availability on the same row as the canonical name.
@@ -359,14 +369,16 @@ bne @available
 second:
 ldy $7309
 beq @brother
-cpy #$04
-beq @available
 regular:
-cpy #$03
-beq @available
-cpy #$02
-bcc @available
+cpy #$05
+bcc @early
 bne @locked
+lda $5fe7
+beq @available
+bne @locked
+early:
+cpy #$02
+bne @available
 lda $5fee
 beq @available
 bne @locked

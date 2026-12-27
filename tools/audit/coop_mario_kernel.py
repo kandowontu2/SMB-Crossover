@@ -330,8 +330,8 @@ draw:
 lda #$00
 sta $5dab
 lda $0768
-ora #$02
-cmp #$07
+ora #$0a
+cmp #$0f
 bne @normalContact
 jsr @swordTick
 normalContact:
@@ -481,8 +481,8 @@ lda $5d,x
 sbc $071d
 bne @skip
 lda $0768
-ora #$02
-cmp #$07
+ora #$0a
+cmp #$0f
 bne @touch
 jsr @swordHit
 bcc @touch
@@ -743,7 +743,13 @@ reach:
 cmp #$04
 bcc @miss
 cmp #$1e
+bcc @shortRange
+ldy $0768
+cpy #$0d
+bne @miss
+cmp #$2c
 bcs @miss
+shortRange:
 cmp #$16
 bcc @level
 ldy $5dac
@@ -753,12 +759,9 @@ level:
 lda $5d9e
 sec
 sbc $be,x
-bcs @lower
-cmp #$f5
-bcc @miss
-bcs @strike
-lower:
-cmp #$0c
+clc
+adc #$0b
+cmp #$17
 bcs @miss
 strike:
 inc $5dad

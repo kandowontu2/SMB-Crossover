@@ -77,8 +77,9 @@ emu.addMemoryCallback(guarded(function(a,v)
  if not qm.stage_Main_costs or emu.convertAddress(a).address//8192~=119 then return end
  if r(9)+r(10)*256~=a then return end
  qm.poseHeaders=qm.poseHeaders or {}
- local key=tostring((a-0xa980)//32)
- qm.poseHeaders[key]={v,r(a+1)}
+ for i=0,13 do
+  if r(0xa980+i)+256*r(0xa98e+i)==a then qm.poseHeaders[tostring(i)]={v,r(a+1)} end
+ end
 end),emu.callbackType.read,0xa980,0xab3f)
 """
     text=text.replace('right=n>=70','b=n==35 or n==43 or (n>=92 and n<97),right=n>=70')
@@ -177,8 +178,8 @@ def check(result,requested,receipt):
             assert {'256','260','264','265'}<=set(q['pages']),q['pages']
             assert poses['30'][2]==9 and poses['90'][2]==8
         else:
-            from coop_second_guest import records
-            data=records()
+            from coop_second_guest import mega_frames
+            data=mega_frames()
             base=7 if mode=='helmet' else 0
             for pose in (0,4,5,6):
                 index=base+pose
