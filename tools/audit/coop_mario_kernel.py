@@ -312,7 +312,7 @@ count:
 sta $09
 fall:
 jsr @feet
-bne @stop
+bne @floor
 inc $5d9e
 lda $5d9e
 cmp #$e0
@@ -338,16 +338,16 @@ dec $5d9e
 inc $09
 bne @up
 beq @draw
+floor:
+inc $5da4
 stop:
-lda #$00
-sta $5d9f
-sta $5db9
+jsr @resetV
 draw:
 lda #$00
 sta $5dab
 lda $0768
-ora #$0a
-cmp #$0f
+and #$e5
+cmp #$05
 bne @normalContact
 jsr @swordTick
 normalContact:
@@ -358,7 +358,7 @@ sta $016c
 lda #$a8
 sta $016d
 lda $0768
-asl a
+cmp #$0e
 lda #$f7
 adc #$00
 jmp $015a
@@ -502,8 +502,8 @@ lda $5d,x
 sbc $071d
 bne @skip
 lda $0768
-ora #$0a
-cmp #$0f
+and #$e5
+cmp #$05
 bne @touch
 jsr @swordHit
 bcc @touch
@@ -738,6 +738,7 @@ bcs @inside
 lda #$30
 inside:
 sta $5d9e
+resetV:
 lda #$00
 sta $5d9f
 sta $5db9

@@ -58,6 +58,12 @@ emu.addMemoryCallback(guarded(function()
  qm.hit={slot=i,timer=r(0x5dac),gap=r(0x5da9)-r(0x5d9d),n=#qm.stage_Main_costs}
 end),emu.callbackType.exec,0x9a8f)
 """
+    if alt=='cane':
+        text=text.replace('for i=1,4 do\n  pairPad=1','for i=1,1 do\n  pairPad=4')
+        text=text.replace('right=p==1','right=p==1,down=p==4')
+        text=text.replace("r(0x7309)==4 and r(0x6002)==4 and r(0x73f8)==0,'P2 Link'",
+                          "r(0x7309)==8 and r(0x6002)==12 and r(0x73df)==0,'P2 Scrooge'")
+        text=text.replace('r(0x768)==5','r(0x768)==21')
     if alt=='simon':
         text=text.replace('for i=1,4 do\n  pairPad=1','for i=1,5 do\n  pairPad=1')
         text=text.replace("r(0x7309)==4 and r(0x6002)==4 and r(0x73f8)==0,'P2 Link'","r(0x7309)==5 and r(0x6002)==5 and r(0x5fe7)==0,'P2 Simon'")
@@ -85,6 +91,11 @@ def check(result,alt,receipt):
             if 46<=int(n)<55:assert timer==0
             if not timer:continue
             phase=1 if timer>=8 else 2 if timer>=4 else 3
+            if alt=='cane':
+                if page==169:
+                    assert len(pieces)==12,pieces
+                    seen.add(flip)
+                continue
             if alt=='simon':
                 assert (page,len(pieces))==((53,11) if phase<3 else (59,8)),(page,pieces)
                 if phase<3:
@@ -102,11 +113,14 @@ def check(result,alt,receipt):
             assert [p[0] for p in pieces]=={1:[46,52,54,56],2:[46,48,50],3:[52,54,56]}[phase]
             assert pieces[-1][1]==(8 if flip else 0)+(-1 if flip else 1)*({1:24,2:17,3:16}[phase])
             seen.add((phase,flip))
-        assert len(seen)==6,seen
+        if alt=='cane':assert seen=={0,64},seen
+        else:assert len(seen)==6,seen
         if alt=='z2':assert {312,313}<=physical,physical
     result['scope']='P2 Link in 1-1. Both directions, three sword poses, held button lockout and controller-only opening Goomba defeat with Mario and Luigi leading.'
     if alt=='z2':
         result['scope']='P2 Zelda II Link. Both directions, two sword poses across three phases, hold lockout, P1 alternate restoration and opening Goomba defeat with both leads.'
     if alt=='simon':
         result['scope']='P2 Simon Belmont. Whip extension and recovery in both directions, hold lockout and opening Goomba defeat beyond sword range with both leads.'
+    if alt=='cane':
+        result['scope']='P2 Scrooge cane art in both directions, hold lockout and opening Goomba defeat with both leads.'
     Path('docs/qa',receipt).write_text(json.dumps(result,separators=(',',':'))+'\n')

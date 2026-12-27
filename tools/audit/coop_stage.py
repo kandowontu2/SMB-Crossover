@@ -59,6 +59,8 @@ def route(text,powered,partner=False):
   table.insert(qm.route,{n,x,y,u,v,r(15),r(0x761),r(0x767),r(0x768),r(0x5d9c),r(0x5daa)})
  end
 """+text[b:]
+    if not partner and not powered:
+        script=script.replace('if x<1780 then','if x<1745 then')
     if partner=='rygar' or partner in ROW_TWO:
         # Release run sooner so Luigi can land before the next Goomba.
         script=script.replace('x>=1480','x>=1400')
@@ -68,12 +70,17 @@ def route(text,powered,partner=False):
         # The stationary opening probe checks two simultaneous shots at 50.
         script=script.replace("if n==50 then assert(pellets==2,'missing Buster graphics') end",
                               "if n==150 then assert((qm.ringChecks or 0)>0,'No visible stage shots') end")
-    if partner in ('pit','gbpit','sophia'):
+    if partner=='scrooge':
+        script=script.replace('or x>=2270','or r(0x6002)==0 and x>=2270')
+    if partner in ('pit','gbpit','sophia','bass'):
         # Luigi's long jump from the last pipe otherwise lands inside the
         # first gap. Release run on the descent to land before the lip.
         script=script.replace('b=not slow','b=not slow and not (r(0x6002)==8 and x>=915 and x<1070)')
         script=script.replace('if r(0x761)==1 and', '''if r(0x6002)==8 and x>=1960 and x<2030 then qm.hold=n+10 end
  if r(0x761)==1 and''')
+    if partner=='bass':
+        # Land between the first two pits before pressing A again.
+        script=script.replace('x<1070','x<1150')
     if partner:
         script=script.replace('  qm.finished=n\n  qm.reentry=',"""  qm.arrived=qm.arrived or n
   if n>=qm.arrived+32 then qm.finished=n end
@@ -84,7 +91,7 @@ emu.addMemoryCallback(guarded(function(a,v)
  if not qm.arrived then return end
  local page=qm.upper*256+v
  local gb=r(0x76b)==1
- if r(0x768)==147 then assert(page>=114 and page<=116,'Reentry Scrooge graphics '..page)
+ if r(0x768)==21 then assert(page>=114 and page<=116,'Reentry Scrooge graphics '..page)
  elseif r(0x768)==139 then assert(page>=135 and page<=139,'Reentry Bass graphics '..page)
  elseif r(0x768)==141 then assert(page==142 or page==143,'Reentry Ryu graphics '..page)
  elseif r(0x768)==143 then assert(page==150 or page==151,'Reentry Sophia graphics '..page)
@@ -111,7 +118,7 @@ def check(result,powered,receipt,mirror=False,partner=False):
         lead=0 if name=='MARIO' else 8
         second=137 if partner=='rygar' else 9 if partner else lead if mirror else 8-lead
         if partner in ROW_TWO:second=ROW_TWO[partner][1]
-        if partner in ROW_TWO:assert q['ringChecks']>0
+        if partner in ROW_TWO and partner!='scrooge':assert q['ringChecks']>0
         assert q['reentry']==[lead,second,lead//8]
         assert q['route'][-1][8:10]==[second,194]
         if partner:

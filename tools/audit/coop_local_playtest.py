@@ -16,11 +16,13 @@ def run():
     digest=audit.N.H(image)
     assert digest==proof['candidate']
     assert proof['native_pose_checks']==420
-    from coop_contact_checks import check_disc,check
-    assert check_disc(image)==396 and check(image)['trajectories']==240
-    partners={'bass':139,'ryu':141,'sophia':143,'scrooge':147}
+    from coop_contact_checks import check_disc,check,check_pogo
+    assert check_disc(image)==396 and check_pogo(image)==96
+    contacts=check(image)
+    assert contacts['trajectories']==216 and contacts['sword_bounds']==3168
+    partners={'bass':139,'ryu':141,'sophia':143,'scrooge':21}
     for name in ('private-probe','stage','stage-gbpit','stage-rygar','pit-pair','row2','roll',
-                 'p2-scrooge','stage-scrooge','p2-bass','p2-ryu','p2-sophia','stage-bass','stage-ryu','stage-sophia',
+                 'p2-link','p2-simon','p2-z2','p2-cane','p2-scrooge','stage-scrooge','p2-bass','p2-ryu','p2-sophia','stage-bass','stage-ryu','stage-sophia',
                  'p2-rygar','p2-proto','p2-samus','contra-pair','solo-native','alias-sound'):
         result=read(name)
         assert result['passed'] and result['candidate_SHA256']==digest,name
@@ -41,7 +43,12 @@ def run():
                 partner=name.removeprefix('stage-')
                 if partner in partners:
                     assert q['reentry'][1]==partners[partner] and q['reentryWrites']>5
-                    assert q['ringChecks']>0 and q['finished']>=q['arrived']+32
+                    assert q['finished']>=q['arrived']+32
+                    if partner!='scrooge':assert q['ringChecks']>0
+        if name in ('p2-link','p2-simon','p2-z2','p2-cane'):
+            assert set(result['rows'])=={'MARIO','LUIGI'}
+            assert all(row['receipt']['qm']['defeated'] for row in result['rows'].values())
+            continue
         if name.startswith('p2-') or name=='contra-pair':
             assert result['mega_checks_passed'] and len(result['rows'])==2
         if name=='pit-pair':

@@ -262,8 +262,10 @@ rts
 PROTO="""
 lda $0768
 cmp #$89
-bne @render
+bne @action
 jsr $ab90
+action:
+jsr $aceb
 render:
 lda $013c
 bne @next
@@ -273,7 +275,7 @@ next:
 form:
 lda $0768
 jmp $ac37
-.org a8d4
+.org a8d6
 ; Bit 6 of the packed high byte records which facing comes first.
 lda $a9c0,x
 sta $09
@@ -326,7 +328,7 @@ cmp #$0c
 bne @none
 lda $73df
 bne @none
-lda #$93
+lda #$15
 rts
 tank:
 lda #$8f
@@ -347,7 +349,7 @@ bvs @none
 lda #$8d
 rts
 .org a95d
-.hex 1c3f0000232a3138
+.hex 1c003f00232a3138
 """
 
 DISC="""
@@ -464,7 +466,7 @@ def guest_extensions(image,bank):
         elif hero in ('rygar','bass','ryu','sophia','scrooge'):
             labels=re.findall(r'<(\w+)Right',src.split('Xg'+hero.upper()+'RightLo:')[1].splitlines()[1])
             banks=[int(x.strip().replace('$','0x'),0) for x in src.split('Xg'+hero.upper()+'Banks:')[1].splitlines()[1].split('.byte')[1].split(',')]
-            indices=(0,1,2,3,4,7,4 if hero=='sophia' else 7)
+            indices=(0,1,2,3,4,7,13) if hero=='scrooge' else (0,1,2,3,4,7,4 if hero=='sophia' else 7)
         elif hero=='samus':
             labels=re.findall(r'<(\w+)Right',src.split('SamusPoseRightLo:')[1].splitlines()[1])
             banks=[int(x,16) for x in re.findall(r'\$(..)',src.split('SamusPoseBanks:')[1].splitlines()[1])]
@@ -498,11 +500,29 @@ def guest_extensions(image,bank):
             pages.append(banks[i])
     assert len(pages)==70
     aim=bytes((0,0,0,0,0,9,9,9,7,8,8,8,7,8,8,8))
-    scan='jsr $a8d4\nlda ($09),y\nsta $05'+READER.split('sta $05',1)[1]
+    scan='jsr $a8d6\nlda ($09),y\nsta $05'+READER.split('sta $05',1)[1]
     scan=scan.replace('sbc #$18','sbc $04').replace('ora #$01\nsta $0202,x','and #$c3\nsta $0202,x\nand #$03\nbne @palette\ninc $0202,x\npalette:')
-    return ((0x9c0,tables+pages+bytes.fromhex("c1a10000a0a2a3a4")),(0xb50,assemble(SAVE_LEAD,0xab50)),
+    return ((0x9c0,tables+pages+bytes.fromhex("c100a100a0a2a3a4")),(0xb50,assemble(SAVE_LEAD,0xab50)),
             (0xb90,assemble(DISC,0xab90)),(0xc0b,assemble(EXTRA,0xac0b)),
-            (0xc27,aim),(0xc37,assemble(NATIVE+scan,0xac37)))
+            (0xc27,aim),(0xc37,assemble(NATIVE+scan,0xac37)),(0xceb,assemble(POGO,0xaceb)))
+
+POGO="""
+ldx $0768
+cpx #$15
+bne @exit
+lsr $5da4
+bcc @exit
+lda $0706
+bne @exit
+lda $dd
+and #$44
+cmp #$44
+bne @exit
+lda #$fa
+sta $5d9f
+exit:
+rts
+"""
 
 EXTRA="""
 lsr a
@@ -520,8 +540,8 @@ rts
 NATIVE="""
 ldy #$10
 sty $04
-cmp #$81
-beq @extra
+cmp #$82
+bcc @extra
 cmp #$89
 bcc @old
 extra:

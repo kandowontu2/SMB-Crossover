@@ -68,7 +68,7 @@ def check_swimming(image):
     from py65.devices.mpu6502 import MPU
     base=16+43*8192
     cases=0
-    for partner in (0,8,10,12,1,129,135,131,133,137,139,141,143,147,5,7,13,9):
+    for partner in (0,8,10,12,1,129,135,131,133,137,139,141,143,21,5,7,13,9):
         for form in range(3):
             for phase in range(4):
                 cpu=MPU()
@@ -332,7 +332,7 @@ end),emu.eventType.endFrame)
             from coop_mega_probe import route
             text=route(text,args[1],mega)
         if alt:
-            if alt in ('link','z2','simon'):
+            if alt in ('link','z2','simon','cane'):
                 from coop_link_probe import route
             else:
                 from coop_mushroom_probe import route
@@ -472,7 +472,7 @@ end),emu.eventType.endFrame)
         check(result,stage=='powered',receipt,mirror,mega)
         return
     if alt:
-        if alt in ('link','z2','simon'):
+        if alt in ('link','z2','simon','cane'):
             from coop_link_probe import check
         else:
             from coop_mushroom_probe import check

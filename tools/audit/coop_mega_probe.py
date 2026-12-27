@@ -2,7 +2,7 @@
 from pathlib import Path
 import json
 
-ROW_TWO={'scrooge':(8,147,167,168,9,9),'bass':(9,139,224,225,12,12),'ryu':(10,141,231,231,5,5),'sophia':(11,143,239,240,6,7)}
+ROW_TWO={'scrooge':(8,21,167,168,9,9),'bass':(9,139,224,225,12,12),'ryu':(10,141,231,231,5,5),'sophia':(11,143,239,240,6,7)}
 
 def route(text,row,mode):
     text=text.replace('if a==0x5120 then qm.bank0=v','if a==0x5130 then qm.upper=v&3 elseif a==0x5121 then qm.shared=(qm.upper or 0)*256+v elseif a==0x5120 then qm.bank0=v').replace('write,0x5120,0x5127)','write,0x5120,0x5130)')
@@ -233,6 +233,9 @@ end),emu.callbackType.exec,0xa892)
    qm.poses[tostring(n)]={r(0x14e),qm.bank7,count,r(0x5dac),r(0x5dad),r(0x5db0),r(0x5db1),r(0x5d9e),r(0x6002),r(0x768)}
   end
 """
+    if mode=='scrooge':
+        text=text.replace('b=n==35 or n==43 or (n>=92 and n<97)', 'b=(n>=35 and n<40) or n>=96,down=n>=96')
+        observe=observe.replace("if n==50 then assert(pellets==2,'missing Buster graphics') end","assert(pellets==0,'Unexpected cane shot')")
     if mode=='rygar':
         text=text.replace('b=n==35 or n==43 or (n>=92 and n<97),right=n>=70','b=(n>=35 and n<=38) or n==43 or (n>=125 and n<129),right=n>=40')
         observe=observe.replace('r(i)==r(0x5db0)','r(i)==r(0x5db1)').replace('r(i+3)==r(0x5dae) or ','')
@@ -306,6 +309,11 @@ def check(result,requested,receipt):
             assert poses['40'][::2][:2]==[base+1,6],poses['40']
         elif mode=='samus':
             assert poses['30'][:3]==[154,101,11] and poses['90'][:3]==[159,106,10]
+        elif mode=='scrooge':
+            assert q['restores']>120
+            assert poses['30'][::2][:2]==[167,9] and poses['90'][::2][:2]==[168,9]
+            assert any(p[0]==169 and p[3]>0 for p in poses.values())
+            assert any(poses[str(n)][7]==192 and poses[str(n+1)][7]<192 for n in range(100,150))
         elif mode in ROW_TWO:
             _,_,idle,jump,count,air=ROW_TWO[mode]
             assert q['restores']>120 and q['ringChecks']>0
@@ -333,7 +341,7 @@ def check(result,requested,receipt):
             for frame,pose in [('30',0),('90',4)]:
                 offset=(base+pose)*32
                 assert poses[frame][::2][:2]==list(data[offset:offset+2])
-        if mode!='rygar':
+        if mode not in ('rygar','scrooge'):
             assert poses['50'][3:5]==[4,4]
             assert poses['50'][5:7]==poses['60'][5:7]
         assert poses['90'][7]<poses['30'][7]
@@ -343,6 +351,7 @@ def check(result,requested,receipt):
     if mode=='gbpit':result['scope']=result['scope'].replace('P2 Pit','P2 GB Pit')
     if requested=='pitpair':result['scope']='Pit and GB Pit in both orders, independent variants, P1 music owner, P2 jump and two shots.'
     if mode in ROW_TWO:result['scope']='P2 '+mode+' selection, native sprites, jumps and two shared shots. Basic movement and weapons only.'
+    if mode=='scrooge':result['scope']='P2 Scrooge cane swing, jump and Down+B floor bounce with both leads.'
     if mode=='rygar':result['scope']='Rygar P2 movement, one returning disc, moving catch, both directions, Mario and Luigi leads.'
     if mode=='proto':result['scope']=result['scope'].replace('Mega Man','Proto Man')
     if mode=='samus':result['scope']=result['scope'].replace('Mega Man','Samus')

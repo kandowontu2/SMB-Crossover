@@ -61,7 +61,7 @@ def check(image):
     for slot in range(6):
         for sign in (-1,1):
             for timer in (0,1,4,7,8,12):
-                for hero,gap in product((5,7,13),(-20,3,4,16,21,22,29,30,39,43,44)):
+                for hero,gap in product((5,7,13,21),(-20,3,4,16,21,22,29,30,39,43,44)):
                     m[0x10:0x16]=[0]*6
                     m[0x10+slot],m[0x17+slot],m[0x1f+slot]=1,6,0
                     m[0xa5+slot],m[0x76+slot],m[0xbe+slot]=1,112+sign*gap,184
@@ -103,7 +103,7 @@ def check(image):
     # Run launch and two subsequent updates in an empty room. Reverse facing
     # and release B on the second update. Cross a camera page on the third.
     trajectories=0
-    for hero in (1,129,135,131,133,137,139,141,143,147):
+    for hero in (1,129,135,131,133,137,139,141,143):
         for facing in (1,-1):
             for airborne in (False,True):
                 for horizontal in (False,True):
@@ -171,7 +171,7 @@ def check_native_poses(image):
     m[0xa000:0xc000]=image[start:start+8192]
     cases=0
     for pose,left,free in product(range(70),(0,1),(0,2,60)):
-        hero=131 if pose<10 else 133 if pose<20 else 135 if pose<28 else (129,137,139,141,143,147)[(pose-28)//7]
+        hero=131 if pose<10 else 133 if pose<20 else 135 if pose<28 else (129,137,139,141,143,21)[(pose-28)//7]
         index=pose%10 if pose<28 else (pose-28)%7
         m[0x768],m[0x5da2],m[0x5d9f]=hero,left*64,0
         m[0xdd]=8 if index==7 else 9 if index==8 else 5 if index==9 else 0
@@ -192,7 +192,7 @@ def check_native_poses(image):
                 switches.append(m[0x5116])
                 at=16+(m[0x5116]&127)*8192
                 m[0xc000:0xe000]=image[at:at+8192]
-        bank={135:13,129:65,137:32,139:34,141:35,143:36,147:33}.get(hero,19)
+        bank={135:13,129:65,137:32,139:34,141:35,143:36,21:33}.get(hero,19)
         assert switches==[bank|128,0xbe] and m[0x7da1]==0xbe
         assert cpu.pc==0x8000 and cpu.sp==255 and m[0x14e]==m[0xaa4c+pose]
         assert m[0x73e7]==(129 if hero==129 else 0)
@@ -204,6 +204,39 @@ def check_native_poses(image):
             tile,attr,y,x=image[addr+i+1:addr+i+5]
             expected[16+i:20+i]=[((104 if pose>=28 else 112)+y)&255,tile|193,(attr&192)|((attr&3) or 1),(96+x)&255]
         assert m[0x200:0x300]==expected,(pose,left,free)
+        cases+=1
+    return cases
+
+
+def check_pogo(image):
+    """Execute movement and the real retained-frame hook, including water."""
+    cpu=MPU()
+    m=cpu.memory
+    banks={n:image[16+n*8192:16+(n+1)*8192] for n in (43,120)}
+    cases=0
+    for water,pad,terrain,phase in product((0,1),(0,4,64,68),('air','floor','roof'),range(4)):
+        m[:0x800]=[0]*0x800
+        m[0x5d9c:0x5dbd]=[194,96,144]+[0]*30
+        m[15],m[0x768],m[0x706],m[0xdd],m[0x13c]=8,21,water,pad,1
+        m[0x5da3]=phase
+        if terrain=='floor':
+            m[0x386]=1
+        if terrain=='roof':
+            m[0x366]=1
+            m[0x5d9f]=252
+        for bank in (43,120):
+            m[0xa000:0xc000]=banks[bank]
+            cpu.pc=0xa880
+            for _ in range(1024):
+                if cpu.pc==0x15a:break
+                cpu.step()
+            assert cpu.pc==0x15a and cpu.sp==255
+            if bank==43:
+                assert cpu.a==248 and m[0x5da4]==int(terrain=='floor')
+                velocity=m[0x5d9f]
+        bounce=not water and pad==68 and terrain=='floor'
+        assert m[0x5d9f]==(250 if bounce else velocity) and m[0x5da4]==0
+        assert m[0x5dac]==(12 if pad&64 else 0)
         cases+=1
     return cases
 

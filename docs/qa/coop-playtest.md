@@ -28,7 +28,7 @@ Use Left and Right to move and A to jump. Tap B for each shot. P2 can have two s
 | Pit, GB Pit | Highlight Pit and press Select to switch versions. Tap B to fire forward. Two shots can travel together. Each version has its own standing, walking, jumping and shooting graphics. Both use the shared ring projectile. Flight and upgrades are pending. |
 | Rygar | Tap B to throw the Diskarmor. Move as it returns and it will follow you. Only one disc can be out at a time. It uses the shared ring graphic. The chain and upgrades are pending. |
 | Bass, Ryu, Sophia III | Move down to the second row. Tap B to fire forward, including during jumps. All three use their own character graphics and share the two-shot ring attack. Their solo weapons and special moves are pending. |
-| Scrooge McDuck | From Mario, press Down once. Tap B for the temporary shared shot. The cane swing and pogo are pending. Darkwing Duck remains locked for P2. |
+| Scrooge McDuck | From Mario, press Down once. Tap B for a cane swing. Release and tap again for the next swing. Hold Down+B on land to bounce from the floor, then release to stop bouncing. Underwater, use A to swim. Darkwing Duck remains locked for P2. |
 
 Underwater, tap A on controller 2 for each stroke. Holding A lets P2 sink again.
 
@@ -40,6 +40,6 @@ Mesen verified independent and simultaneous strokes in both Mario/Luigi orders. 
 
 The paired Pit test in `coop-pit-pair.json` checks both selection orders. It verifies that switching P2 leaves the lead's variant and music owner intact. The GB Pit checks include graphics pages 808, 809 and 812, covering the distinct third walking frame.
 
-Partner support is partial. The roster, special moves, weapon upgrades, palettes, collision coverage and campaign tests are unfinished. The aiming tests cover two active shots, camera motion and independent P1 fire. They do not establish full visual parity. Bill and Lance still use a shared airborne pose for different firing angles.
+Partner support is partial. The roster, special moves, weapon upgrades, palettes, collision coverage and campaign tests are unfinished. The aiming tests cover two active shots, camera motion and independent P1 fire. They do not establish full visual parity. Bill and Lance still use a shared airborne pose for different firing angles. Scrooge uses the shared melee reach and stomp rules. His floor bounce does not yet include the solo cane's special enemy or block interactions.
 
 The 1-1 controller test records each life change and checkpoint restart in `coop-stage.json`. Check both fields before calling a run deathless. The shell and Spiny tests change the opening enemy in a test ROM. Their results are separate from normal level play.
