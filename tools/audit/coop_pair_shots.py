@@ -7,9 +7,9 @@ lda #$00
 sta $5dba
 nohit:
 lda $0768
-cmp #$05
-bne @ranged
-rts
+ora #$02
+cmp #$07
+beq @end
 ranged:
 lda $dd
 and #$40
@@ -375,7 +375,7 @@ sta $5c
 and #$01
 beq @column
 lda $09
-clc
+; Page+carry cannot overflow on the odd-page path.
 adc #$d0
 sta $09
 column:

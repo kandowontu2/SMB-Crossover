@@ -330,7 +330,8 @@ draw:
 lda #$00
 sta $5dab
 lda $0768
-cmp #$05
+ora #$02
+cmp #$07
 bne @normalContact
 jsr @swordTick
 normalContact:
@@ -480,7 +481,8 @@ lda $5d,x
 sbc $071d
 bne @skip
 lda $0768
-cmp #$05
+ora #$02
+cmp #$07
 bne @touch
 jsr @swordHit
 bcc @touch

@@ -36,7 +36,7 @@ def route(text,row,luigi):
   pairPad=0
   for n=1,12 do coroutine.yield()end
  end
- if SLOT>4 or SLOT==4 and r(0x73f8)~=0 or SLOT==2 and r(0x5fee)~=0 then
+ if SLOT>4 or SLOT==2 and r(0x5fee)~=0 then
   checkTurn('P2','LOCK')
   edge(16)
   assert(r(0x7307)==2 and r(0x76a)==2,'Locked start escaped')

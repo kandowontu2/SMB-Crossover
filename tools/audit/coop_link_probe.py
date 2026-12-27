@@ -33,7 +33,7 @@ def route(text,alt):
 """+text[b:]
     marker="qm.stage_Main_costs[#qm.stage_Main_costs+1]=emu.getState()['cpu.cycleCount']-stageStart"
     assert marker in text
-    return text.replace(marker,marker+"""
+    text=text.replace(marker,marker+"""
  local n=#qm.stage_Main_costs
  if n>20 then
   local lead=qm.pair_selection.p1
@@ -58,6 +58,16 @@ emu.addMemoryCallback(guarded(function()
  qm.hit={slot=i,timer=r(0x5dac),gap=r(0x5da9)-r(0x5d9d),n=#qm.stage_Main_costs}
 end),emu.callbackType.exec,0x9a8f)
 """
+    if alt=='z2':
+        text=text.replace(' qm.pair_selection=',""" pairPad=32
+ for j=1,4 do coroutine.yield() end
+ pairPad=0
+ for j=1,18 do coroutine.yield() end
+ assert(r(0x73f8)==1,'P2 Zelda II alternate')
+ qm.pair_selection=""").replace('r(0x768)==5','r(0x768)==7 and r(0x73f8)==0')
+        text=text.replace('r(0x5da2),pieces','r(0x5da2),pieces,r(0x73e7),qm.bank7')
+        text=text.replace('if a==0x5120 then qm.bank0=v','if a==0x5130 then qm.upper=v&3 elseif a==0x5120 then qm.bank0=v').replace('write,0x5120,0x5127)','write,0x5120,0x5130)').replace('qm.bank7=v','qm.bank7=(qm.upper or 0)*256+v')
+    return text
 
 def check(result,alt,receipt):
     for name,v in result['rows'].items():
@@ -65,14 +75,25 @@ def check(result,alt,receipt):
         print(name,q.get('hit'),q.get('defeated'))
         assert q.get('defeated') and 4<=q['hit']['gap']<30
         seen=set()
-        for n,(timer,page,flip,pieces) in q['sword'].items():
+        physical=set()
+        for n,(timer,page,flip,pieces,*bank) in q['sword'].items():
             if 46<=int(n)<55:assert timer==0
             if not timer:continue
             phase=1 if timer>=8 else 2 if timer>=4 else 3
+            if alt=='z2':
+                physical.add(bank[1])
+                assert page==(57 if phase<3 else 56) and bank[0]==129,(page,bank)
+                assert [p[0] for p in pieces]==list(range(0,12 if phase<3 else 10,2)),pieces
+                if phase<3:assert pieces[-1][1]==(-16 if flip else 24),pieces
+                seen.add((phase,flip))
+                continue
             assert page==(43 if phase==1 else 47)
             assert [p[0] for p in pieces]=={1:[46,52,54,56],2:[46,48,50],3:[52,54,56]}[phase]
             assert pieces[-1][1]==(8 if flip else 0)+(-1 if flip else 1)*({1:24,2:17,3:16}[phase])
             seen.add((phase,flip))
         assert len(seen)==6,seen
+        if alt=='z2':assert {312,313}<=physical,physical
     result['scope']='P2 Link in 1-1. Both directions, three sword poses, held button lockout and controller-only opening Goomba defeat with Mario and Luigi leading.'
+    if alt=='z2':
+        result['scope']='P2 Zelda II Link. Both directions, two sword poses across three phases, hold lockout, P1 alternate restoration and opening Goomba defeat with both leads.'
     Path('docs/qa',receipt).write_text(json.dumps(result,separators=(',',':'))+'\n')

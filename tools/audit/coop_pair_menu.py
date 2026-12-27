@@ -187,6 +187,8 @@ lda $dc,x
 dex
 bne @edges
 ldx $7309
+cpx #$04
+beq @edges
 cpx #$03
 beq @edges
 cpx #$02
@@ -211,10 +213,6 @@ dex
 beq @second
 return:
 rts
-reject:
-; Carry from CPY #2 or the alternate range comparison, Y = menu mode.
-sty $0105
-bcs @consume
 save:
 ldx $7309
 ; The partner form is uninitialized until both selections commit.
@@ -224,6 +222,8 @@ sta $5daa
 lda $6002
 sta $0767
 lda $730a
+asl a
+ora $73f8
 sta $0769
 lda $73dd
 sta $076b
@@ -233,6 +233,9 @@ stx $076c
 inc $076a
 lda $dd
 sta $6003
+jmp @consume
+reject:
+sty $0105
 consume:
 lda #$00
 sta $7308
@@ -264,10 +267,11 @@ ldx #$85
 bne @chosen
 sword:
 dex
-txa
-ora $73f8
 bne @reject
 ldx #$05
+lda $73f8
+beq @chosen
+ldx #$07
 bne @chosen
 plain:
 lda $730a
@@ -302,7 +306,11 @@ sta $6002
 lda $076c
 sta $7309
 lda $0769
+lsr a
 sta $730a
+lda #$00
+rol a
+sta $73f8
 stx $0768
 lda #$c2
 sta $0767
@@ -352,8 +360,6 @@ second:
 ldy $7309
 beq @brother
 cpy #$04
-bne @regular
-lda $73f8
 beq @available
 regular:
 cpy #$03

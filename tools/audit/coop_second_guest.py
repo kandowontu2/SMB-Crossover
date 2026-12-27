@@ -66,6 +66,17 @@ jsr $ac92
 header:
 ldy #$00
 lda ($09),y
+ldx $0768
+cpx #$07
+bne @mapped
+sta $014e
+lda #$81
+sta $73e7
+lda #$01
+sta $73ee
+sta $0146
+bne @start
+mapped:
 cmp $014e
 bne @publish
 bit $73e7
@@ -80,7 +91,7 @@ start:
 PARTNER_POINTER="""
 ldy $0768
 cpy #$05
-beq @link
+bcs @link
 cpy #$03
 bne @buster
 lda $dd
@@ -119,6 +130,12 @@ and #$04
 beq @pose
 inx
 pose:
+cpy #$07
+bne @table
+txa
+adc #$09
+tax
+table:
 lda $acf0,x
 sta $09
 lda $acf5,x
@@ -363,7 +380,7 @@ def link_extension(worker):
     assert len(worker)<=0xacf0-0xac92
     source=Path('src/link_metasprites.inc').read_text()
     banks=re.findall(r'\$(..)',source.split('RgLINKBanks:')[1].splitlines()[1])
-    out=bytearray(10)
+    out=bytearray(20)
     for i,(name,index) in enumerate((('STAND',0),('WALK1',1),('ATTACK1',9),('ATTACK2',10),('ATTACK3',11))):
         addr=0xacf0+len(out)
         out[i],out[i+5]=addr&255,addr>>8
@@ -375,4 +392,18 @@ def link_extension(worker):
             tile,attr=int(t,16),int(a,16)
             assert tile<64 and attr&63==0 and 0<=int(y)+16<64
             out.extend((tile|attr,int(y)+16,int(x)&255))
+    z2=Path('src/zelda2_link_art.inc').read_text()
+    for i,pose in enumerate((3,1,5,5,4)):
+        if i==3:
+            out[13],out[18]=out[12],out[17]
+            continue
+        addr=0xacf0+len(out)
+        out[i+10],out[i+15]=addr&255,addr>>8
+        body=z2.split(f'Z2Pose{pose}Right:\n')[1].split('Z2Pose')[0]
+        parts=re.findall(r'MetaspriteVramOffset\{\$(..)\}, \{SPRITE_BANK_0\}, \$(..), (-?\d+), (-?\d+)',body)
+        assert 0<len(parts)*4==int(body.splitlines()[0].split()[1])
+        out.extend((52+pose,len(parts)))
+        for t,a,y,x in parts:
+            assert int(t,16)<64 and int(a,16)==64
+            out.extend((int(t,16)|64,int(y)+16,int(x)&255))
     return worker.ljust(0xacf0-0xac92,b'\xea')+out
