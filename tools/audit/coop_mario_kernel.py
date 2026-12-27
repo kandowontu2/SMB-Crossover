@@ -20,6 +20,7 @@ def assemble(source,base):
                 out.extend(bytes([0xea])*(target-pc))
                 continue
             if line.endswith(':'):
+                if not final:assert line[:-1] not in labels,('duplicate label',line)
                 labels[line[:-1]]=pc
                 continue
             if line.startswith('.hex '):
@@ -358,7 +359,7 @@ sta $016c
 lda #$a8
 sta $016d
 lda $0768
-cmp #$0e
+cmp #$15
 lda #$f7
 adc #$00
 jmp $015a

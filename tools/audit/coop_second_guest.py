@@ -67,7 +67,12 @@ def records(image):
             assert n and n%4==0 and max(data[p+1:p+1+n:4])<64
             p+=1+n
     scan=READER.split('sta $05',1)[1].replace('ora #$01\nsta $0202,x','and #$c3\nsta $0202,x\nand #$03\nbne @palette\ninc $0202,x\npalette:')
-    out=assemble(DIRECT+scan,0xa980)
+    mike=image[16+97*8192:16+98*8192]
+    assert mike[50:64]==bytes.fromhex('0e1f303041526374859696a7b8c9')
+    for offset in mike[50:64]:
+        start=256+offset
+        assert mike[start]==16 and max(mike[start+1:start+17:4])<64
+    out=assemble(DIRECT+scan+'\n.org aa90\n'+YOYO,0xa980)
     assert len(out)<=314,len(out)
     out=out.ljust(314,b'\xea')
     out+=bytes(p&255 for p,_ in rows)+bytes(192+(p>>8) for p,_ in rows)+bytes(b for _,b in rows)
@@ -78,6 +83,8 @@ def records(image):
 
 DIRECT="""
 ldy $0768
+cpy #$11
+beq @mike
 cpy #$01
 beq @mega
 cpy #$03
@@ -86,6 +93,34 @@ cpy #$0b
 beq @dale
 jsr $ab60
 jmp $a8d5
+mike:
+lda $7da1
+pha
+lda #$e1
+sta $7da1
+sta $5116
+lda #$82
+sta $73e7
+lda #$02
+sta $73ee
+lda #$c4
+sta $014e
+inc $0146
+lda @mikePose,x
+bit $5da2
+bvc @rightMike
+clc
+adc #$07
+rightMike:
+tax
+lda $c032,x
+sta $09
+lda #$c1
+sta $0a
+ldy #$00
+jmp @read
+mikePose:
+.hex 00010201030504
 dale:
 txa
 clc
@@ -140,7 +175,7 @@ sta $05
 """
 
 GUEST="""
-lda $013c
+jsr $ab42
 bne @next
 lda $0768
 cmp #$09
@@ -213,10 +248,6 @@ start:
 
 PARTNER_POINTER="""
 ldy $0768
-cpy #$05
-bcs @link
-jmp $ab42
-link:
 lda $5dac
 beq @stride
 ldx #$02
@@ -258,17 +289,12 @@ rts
 """
 
 POINTER="""
-txa
-ldx $5daa
-beq @pointer
-clc
-adc #$07
-pointer:
-tax
-lda $a980,x
-sta $09
-lda $a98e,x
-sta $0a
+lda $0768
+cmp #$11
+bne @draw
+jsr $aa90
+draw:
+lda $013c
 rts
 """
 
@@ -484,6 +510,8 @@ done:
 rts
 """
 
+YOYO=DISC.split('return:')[0].replace('@done','@inactive').replace('cmp #$0f','cmp #$09').replace('bcs @return','bcc @advance\njmp $acdb\nadvance:')+'inactive:\nrts\n'
+
 def link_extension():
     source=Path('src/link_metasprites.inc').read_text()
     banks=re.findall(r'\$(..)',source.split('RgLINKBanks:')[1].splitlines()[1])
@@ -548,7 +576,7 @@ def guest_extensions(image,bank):
                 (0xb57,assemble('sta $73e7\nsty $73ee\nclc\nrts',0xab57)),
                 (0xb60,assemble(PARTNER_POINTER,0xab60)),
                 (0xbac,assemble(GB_PIT,0xabac)),
-                (0xc0b,link_extension()))
+                (0xc0b,link_extension()),(0xcdb,assemble(DISC.split('return:')[1],0xacdb)))
     assert bank==120
     from coop_pair_menu import SAVE_LEAD
     tables=bytearray(140)

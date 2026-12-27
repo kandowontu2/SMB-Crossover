@@ -90,11 +90,11 @@ def compose(parent):
     # The parent has saved Y and P. The continuation reads only the edge
     # latch and restores X from the held mask before dispatch.
     image[entry:entry+20]=bytes.fromhex(
-        '8d 6a 01 a9 9c 8d 6c 01 a9 aa 8d 6d 01 a9 f8 20 5a 01 ea ea')
-    at=16+120*8192+0xa9c
-    code=assemble(STATUS,0xaa9c)
-    assert len(code)<=0xb50-0xa9c,len(code)
-    ref=16+127*8192+0xa9c
+        '8d 6a 01 a9 9a 8d 6c 01 a9 aa 8d 6d 01 a9 f8 20 5a 01 ea ea')
+    at=16+120*8192+0xa9a
+    code=assemble(STATUS,0xaa9a)
+    assert len(code)<=0xb50-0xa9a,len(code)
+    ref=16+127*8192+0xa9a
     assert image[at:at+len(code)]==image[ref:ref+len(code)]
     image[at:at+len(code)]=code
     mount(image,109,MENU)
@@ -361,7 +361,16 @@ rts
 # Expose the owner and availability on the same row as the canonical name.
 # The first and last eight cells are outside the full 16-tile name field.
 STATUS="""
+lda $730b
+and #$60
+ora $6002
+cmp #$10
+bne @ordinary
+lda #$11
+bne @selected
+ordinary:
 jsr $a920
+selected:
 sta $016a
 jsr @status
 lda #$80
@@ -394,13 +403,11 @@ beq @brother
 regular:
 lda $016a
 bne @available
-cpy #$06
-beq @available
+cpy #$07
 bcs @locked
 castle:
 cpy #$05
-bcc @early
-bne @locked
+bne @early
 lda $5fe7
 beq @available
 bne @locked
@@ -431,26 +438,22 @@ beq @done
 sta $0766
 stx $04b3
 ldx #$03
+header:
+lda $a988,x
+sta $04af,x
+lda $a98c,x
+sta $04b4,x
+dex
+bpl @header
+ldx #$03
 copy:
 lda $a980,y
 sta $04b7,x
 iny
 dex
 bpl @copy
-ldx #$03
-header:
-lda $a988,x
-sta $04af,x
-dex
-bpl @header
-ldx #$02
-other:
-lda $a98c,x
-sta $04b4,x
-dex
-bpl @other
-lda #$00
-sta $04bb
+inx
+stx $04bb
 lda #$0c
 sta $04ae
 done:

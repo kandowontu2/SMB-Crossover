@@ -59,7 +59,7 @@ def route(text,powered,partner=False):
   table.insert(qm.route,{n,x,y,u,v,r(15),r(0x761),r(0x767),r(0x768),r(0x5d9c),r(0x5daa)})
  end
 """+text[b:]
-    if not partner and not powered:
+    if (not partner or partner=='mike') and not powered:
         script=script.replace('if x<1780 then','if x<1745 then')
     if partner=='rygar' or partner in ROW_TWO:
         # Release run sooner so Luigi can land before the next Goomba.
@@ -70,7 +70,7 @@ def route(text,powered,partner=False):
         # The stationary opening probe checks two simultaneous shots at 50.
         script=script.replace("if n==50 then assert(pellets==2,'missing Buster graphics') end",
                               "if n==150 then assert((qm.ringChecks or 0)>0,'No visible stage shots') end")
-    if partner=='scrooge':
+    if partner in ('scrooge','mike'):
         script=script.replace('or x>=2270','or r(0x6002)==0 and x>=2270')
     if partner in ('pit','gbpit','sophia','bass'):
         # Luigi's long jump from the last pipe otherwise lands inside the
@@ -78,6 +78,8 @@ def route(text,powered,partner=False):
         script=script.replace('b=not slow','b=not slow and not (r(0x6002)==8 and x>=915 and x<1070)')
         script=script.replace('if r(0x761)==1 and', '''if r(0x6002)==8 and x>=1960 and x<2030 then qm.hold=n+10 end
  if r(0x761)==1 and''')
+    if partner=='gbpit':
+        script=script.replace('x>=1960 and x<2030 then qm.hold=n+10','x>=1900 and x<2030 then qm.hold=x<1990 and -10 or n+10')
     if partner=='bass':
         # Land between the first two pits before pressing A again.
         script=script.replace('x<1070','x<1150')
@@ -86,12 +88,23 @@ def route(text,powered,partner=False):
   if n>=qm.arrived+32 then qm.finished=n end
   qm.reentry=""")
         script=script.replace('right=true,a=r(0x5d9f)', 'right=true,b=n%24<5,a=r(0x5d9f)')
+        if partner=='mike':
+            script=script.replace(' emu.setInput({right=true,b=not slow', '''
+ if r(0x6002)==0 and x>=1600 and x<1780 then
+  if x<1745 then qm.hold=-10 else qm.hold=n+15 end
+ elseif r(0x6002)==8 and x>=1540 and x<1690 then
+  if x<1635 then qm.hold=-10 else qm.hold=n+15 end
+ end
+ emu.setInput({right=true,b=not slow''')
+            # Short return range lets Mike throw more frequently than Rygar.
+            script=script.replace('b=n%24<5','b=n%18<5')
         script+="""
 emu.addMemoryCallback(guarded(function(a,v)
  if not qm.arrived then return end
  local page=qm.upper*256+v
  local gb=r(0x76b)==1
- if r(0x768)==3 or r(0x768)==11 then assert(page>=412 and page<=421,'Reentry Chip/Dale graphics '..page)
+ if r(0x768)==17 then assert(page==708,'Reentry Mike graphics '..page)
+ elseif r(0x768)==3 or r(0x768)==11 then assert(page>=412 and page<=421,'Reentry Chip/Dale graphics '..page)
  elseif r(0x768)==21 then assert(page>=114 and page<=116,'Reentry Scrooge graphics '..page)
  elseif r(0x768)==139 then assert(page>=135 and page<=139,'Reentry Bass graphics '..page)
  elseif r(0x768)==141 then assert(page==142 or page==143,'Reentry Ryu graphics '..page)

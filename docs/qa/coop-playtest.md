@@ -30,6 +30,7 @@ Use Left and Right to move and A to jump. Tap B for each shot. P2 can have two s
 | Bass, Ryu, Sophia III | Move down to the second row. Tap B to fire forward, including during jumps. All three use their own character graphics and share the two-shot ring attack. Their solo weapons and special moves are pending. |
 | Scrooge McDuck | From Mario, press Down once. Tap B for a cane swing. Release and tap again for the next swing. Hold Down+B on land to bounce from the floor, then release to stop bouncing. Underwater, use A to swim. Darkwing Duck remains locked for P2. |
 | Chip, Dale | On the second row, highlight Chip and press Select to switch to Dale. Either can lead while the other joins. Tap B to fire the shared ring. Picking up and throwing boxes is pending for P2. |
+| Mike Jones | Highlight Mike at the right end of the second row. Tap B to throw one yo-yo. It follows your height and returns toward you as you move. Release B and press again after catching it. This version uses the shared ring graphic. The tether, weapon upgrades and secondary items are pending. Jay and Steve remain locked for P2. |
 
 Underwater, tap A on controller 2 for each stroke. Holding A lets P2 sink again.
 
@@ -39,7 +40,7 @@ P2 can collect coins by passing through their centers. Both players share the co
 
 The private build checks each named lead against every named partner with both Start and A. The results in `coop-menu-matrix.json` cover the OK and LOCK text, controller ownership, Select availability and restoration of the saved lead fields. This simulation sets the cursor directly. It does not establish that every alternate can be reached from every starting position, or that a particular pairing has cleared a stage.
 
-Mesen verified independent and simultaneous strokes in both Mario/Luigi orders. The test ROM redirects the opening area to the 2-2 water room, so the entry pipe and full crossing remain untested. See `coop-swim.json`. Separate simulated checks cover twenty movement IDs, three form values and four gravity phases. Pit and GB Pit share a movement ID.
+Mesen verified independent and simultaneous strokes in both Mario/Luigi orders. The test ROM redirects the opening area to the 2-2 water room, so the entry pipe and full crossing remain untested. See `coop-swim.json`. Separate simulated checks cover 21 movement IDs, three form values and four gravity phases. Pit and GB Pit share a movement ID.
 
 The Chip and Dale opening test in `coop-cd-pair.json` switches P2 to the other character and checks P1's variant and music owner in both orders. The stage tests in `coop-stage-chip.json` and `coop-stage-dale.json` use Mario and Luigi as leads.
 

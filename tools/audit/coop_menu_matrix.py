@@ -13,7 +13,7 @@ PARTNERS = {
     'PROTO MAN':129, 'SAMUS ARAN':135, 'BILL RIZER':131, 'LANCE BEAN':133,
     'LINK':5, 'ZELDA II LINK':7, 'SIMON BELMONT':13, 'PIT':9, 'GB PIT':9,
     'RYGAR':137, 'SCROOGE MCDUCK':21, 'BASS':139, 'RYU HAYABUSA':141,
-    'SOPHIA III':143, 'CHIP':3, 'DALE':11,
+    'SOPHIA III':143, 'CHIP':3, 'DALE':11,'MIKE JONES':17,
 }
 
 def check(image, rows):
@@ -30,12 +30,13 @@ def check(image, rows):
         selectors[row['slot']].update(v['address'] for v in row['checks'])
     def select(row):
         for a in selectors[row['slot']]:m[a]=0
+        if row['slot']==15:m[0x730b]={'JAY MCCRAY':32,'STEVE HERMANN':64}.get(row['name'],0)
         m[0x7309],m[0x6002]=row['slot'],row['raw']
         for v in row['checks']:m[v['address']]=v['value']
     def tick(first,second):
         m[0xdc],m[0xdd]=first,second
         m[0xa000:0xc000]=pages[120]
-        cpu.pc=0xaa9c
+        cpu.pc=0xaa9a
         cpu.stPushWord(0x7fff)
         for _ in range(420):
             if cpu.pc==0x8000:
@@ -75,6 +76,8 @@ def check(image, rows):
         for other,partner in rows.items():
             m[:0x8000]=snapshot
             select(partner)
+            if name in ('JAY MCCRAY','STEVE HERMANN') and partner['slot']!=15:
+                assert m[0x730b]==snapshot[0x730b]
             m[0x4ae]=0
             tick(0,0)
             ok=other in PARTNERS
