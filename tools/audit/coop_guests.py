@@ -1,6 +1,7 @@
 """Exercise P2 browsing across P1 variants using real controller edges."""
 from pathlib import Path
 import json
+VEHICLES=('VIC VIPER','OCTOPUS','TWINBEE','PENTAROU')
 
 SPECIAL=('SUPERMAAA MARIO','KAMIKAZE MARIO','CELESTE MARIO','MADELINE','MARIO THE TANK','MINI MARIO','MEGA GIANT MARIO')
 
@@ -208,6 +209,44 @@ end),emu.callbackType.write,0x5124,0x5130)
     if bank==65 then qm.shot5=n end
    end
   end""")
+    if row['name'] in VEHICLES:
+        # A lag-frame poll may interrupt the exchange. Sample the fixture
+        # only after the complete weapon history has been returned to P1.
+        fixture=''
+        if 'Fire fixture active' in text:
+            first=text.index(' if n>=30 and n<=70 then')
+            last=text.index(' if n%10==0 then',first)
+            fixture=text[first:last].replace('0x5da','0x6da').replace('0x5db','0x6db')
+            text=text[:first]+text[last:]
+        text=text.replace('0x5d9','0x6d9').replace('0x5da','0x6da').replace('0x5db','0x6db')
+        text=text.replace('a=n==55 or','a=(n>=32 and n<120 and n%12<4) or n==55 or')
+        text=text.replace('qm.present=(qm.present or 0)+1',"""qm.present=(qm.present or 0)+1
+  local base,limit=0x5d83,9
+  if r(0x5fea)~=0 then base,limit=0x5ec5,27 end
+  local active=0
+  for i=0,limit-1 do if r(base+i)~=0 then active=active+1 end end
+  if n>=32 and n<=119 and active>0 then
+   qm.firing=(qm.firing or 0)+1
+   if r(0x6dac)~=0 and r(0x6dad)~=0 then qm.jointShots=n end
+  end""")
+        text+="""
+local beforeSwap=nil
+emu.addMemoryCallback(guarded(function(a)
+ if emu.convertAddress(a).address//8192~=120 or r(0x6002)~=18 then return end
+ if a==0xa965 and not beforeSwap then
+  beforeSwap={}
+  for i=0,32 do beforeSwap[i]=r(0x5d9c+i) end
+ end
+end),emu.callbackType.exec,0xa965)
+emu.addMemoryCallback(guarded(function(a)
+ if not beforeSwap or emu.convertAddress(a).address//8192~=126 then return end
+ for i=0,32 do assert(beforeSwap[i]==r(0x5d9c+i),'Vehicle state leaked '..i) end
+ beforeSwap=nil
+ qm.restored=(qm.restored or 0)+1
+ local n=qm.restored
+"""+fixture+"""
+end),emu.callbackType.exec,0x8447)
+"""
     return text.replace('>=186','>=260').replace('#audio.frames<=192','#audio.frames<=640')+"""
 emu.addMemoryCallback(guarded(function(a)
  if not qm.pair_selection or qm.first_stage_frame then return end
@@ -247,6 +286,9 @@ def check(result,luigi,receipt):
             assert all(v[2:]==[168,170] for v in q['giant'].values())
         assert q['guest']==[raw,proto,rogue,lance,owner,8 if luigi else 0,194]
         assert q["present"]>=150
+        if name in VEHICLES:
+            assert q.get('restored',0)>=240 and q.get('firing',0)>0,name
+            if q.get('fire'):assert q.get('jointShots'),name
         if name in PRIVATE_PAGES:assert q.get('privateWrites') and q.get('partnerWrites'),name
         if name in ('SUNNY','ZELDA II LINK'):assert q.get('verifiedMount')==1,name
         if slot==1:assert q['browse'][0]!=proto

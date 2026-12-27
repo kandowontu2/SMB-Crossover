@@ -49,7 +49,8 @@ def run(fire=False,both=False,impact=False,natural=False,guests=False,luigi=Fals
     if guests:receipt="coop-guests-luigi.json" if luigi else "coop-guests.json"
     if guests and guests[0]!='MEGA MAN':receipt='coop-expanded-luigi.json' if luigi else 'coop-expanded.json'
     if guests:
-        from coop_guests import ROW2,LAND,FOURTH,SPECIAL
+        from coop_guests import ROW2,LAND,FOURTH,SPECIAL,VEHICLES
+        if guests[0] in VEHICLES:receipt='coop-vehicles-luigi.json' if luigi else 'coop-vehicles.json'
         if guests[0] in SPECIAL:receipt='coop-special-luigi.json' if luigi else 'coop-special.json'
         for i,group in enumerate(FOURTH):
             if guests[0] in group:
@@ -62,7 +63,7 @@ def run(fire=False,both=False,impact=False,natural=False,guests=False,luigi=Fals
         if guests[0]=='ROLL':receipt='coop-roll-luigi.json' if luigi else 'coop-roll.json'
         if guests[0] in ('TOAD','PEACH'):receipt='coop-mushroom-luigi.json' if luigi else 'coop-mushroom.json'
     if mega:receipt="coop-p2-mega.json"
-    if fire and guests:receipt='coop-dkjr-fire.json'
+    if fire and guests:receipt='coop-vehicles-fire.json' if guests==VEHICLES else 'coop-dkjr-fire.json'
     if mega=='proto':receipt="coop-p2-proto.json"
     if mega=='helmet':receipt="coop-p2-helmet.json"
     if camera:receipt="coop-camera.json"
@@ -205,7 +206,7 @@ end),emu.eventType.endFrame)
         if guests:
             from coop_guests import route
             text=route(text,args[1],luigi)
-            if fire:
+            if fire and guests!=VEHICLES:
                 assert guests==('DONKEY KONG JR',) and not luigi
                 text=text.replace('r(0x768)==8 and 132 or 14','r(0x768)==8 and 132 or 12')
                 text=text.replace('qm.present=(qm.present or 0)+1',"""
@@ -292,7 +293,7 @@ end),emu.eventType.endFrame)
         return
     if guests:
         from coop_guests import check
-        if fire:assert result['rows']['DONKEY KONG JR']['receipt']['qm'].get('twoVisible')
+        if fire and guests!=VEHICLES:assert result['rows']['DONKEY KONG JR']['receipt']['qm'].get('twoVisible')
         check(result,luigi,receipt)
         return
     if natural:

@@ -34,7 +34,7 @@ def route(text,powered):
  local slow=r(0x768)==0 and x>=1480 and x<1730
  -- Clear the low brick shelf before jumping over the next enemy group.
  if r(0x768)==0 and x>=1690 and x<1810 then
-  if x<1767 then qm.hold=-10 else qm.hold=n+12 end
+  if x<1780 then qm.hold=-10 else qm.hold=n+12 end
  end
  emu.setInput({right=true,b=not slow,a=n<=(qm.hold or -10)},0,0)
  emu.setInput({right=true,a=r(0x5d9f)==0 and jump(u,v+16,25)},1,1)

@@ -198,9 +198,8 @@ return:
 rts
 save:
 ldx $7309
-cpx #$11
-; Vic and Parodius use P2's ExRAM for their option history and timers.
-bne @store
+cpx #$20
+bcc @store
 reject:
 lda #$02
 sta $0105
@@ -284,11 +283,22 @@ jmp $015a
 status:
 lda $7307
 cmp #$02
-bne @done
+bne @exit
 ldx $076a
-beq @done
+beq @exit
 cpx #$03
-bcs @done
+bcc @valid
+exit:
+rts
+valid:
+; Vehicle leads park the partner in the otherwise inactive melee map.
+lda $0767
+cmp #$12
+bne @ready
+sbc #$12
+sta $6d9c
+sta $6daa
+ready:
 lda $dc
 ora $dd
 ora $04ae
@@ -297,11 +307,7 @@ bne @done
 ldy $7309
 cpx #$02
 beq @second
-cpy #$11
-beq @locked
-cpy #$20
-bcc @available
-bcs @locked
+bne @available
 second:
 cpy #$00
 beq @brother

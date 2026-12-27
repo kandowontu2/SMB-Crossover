@@ -36,7 +36,7 @@ def probe(parent):
     assert image[hook:hook+len(old)]==old
     dispatch=assemble(DISPATCH,0x841a)
     assert len(dispatch)<=len(old)
-    assert len(assemble(SOURCE.split('simulate:')[0],0xa880))==0x17
+    assert len(assemble(WRAPPER.split('simulate:')[0],0xa98f))==20
     image[hook:hook+len(old)]=dispatch.ljust(len(old),b'\xea')
     mount(image,43,SOURCE)
     mount(image,110,SHOTS)
@@ -53,8 +53,12 @@ def mount(image,bank,source):
         assert len(code)<=256
         code=code.ljust(256,b"\xea")+records()
     if bank==120:
+        assert len(code)<=229
+        code=code.ljust(229,b"\xea")+assemble(EXCHANGE,0xa965)
         assert len(code)<=256
         code=code.ljust(256,b"\xea")+bytes.fromhex('24241418140c1815 23240219 233904')
+        code.extend(assemble(WRAPPER,0xa98f))
+        assert len(code)<=320,len(code)
         poses=proto_records()
         assert len(poses)==220  # Status worker starts immediately after these records.
         code=code.ljust(320,b"\xea")+poses
@@ -70,24 +74,42 @@ lda $013c
 cmp #$0d
 bcs @render
 inc $013c
-lda #$97
+lda #$a3
 bne @target
 render:
 sta $016a
-lda #$80
+lda #$8f
 target:
 sta $016c
-lda #$a8
+lda #$a9
 sta $016d
-lda #$ab
+lda #$f8
 jsr $015a
 lda #$00
 sta $013b
 """
 
-SOURCE="""
-; Forward the original argument through the standard draw FarCall.
-sta $016a
+# The vehicle weapons never use the melee block map. Exchange all 33 bytes
+# twice, including when the partner falls, respawns or skips rendering.
+EXCHANGE="""
+lda $6002
+cmp #$12
+bne @done
+ldx #$20
+swap:
+lda $5d9c,x
+ldy $6d9c,x
+sta $6d9c,x
+tya
+sta $5d9c,x
+dex
+bpl @swap
+done:
+rts
+"""
+
+WRAPPER="""
+; Dispatch has already set $016a for the original draw FarCall.
 lda #$b4
 sta $016c
 lda #$a7
@@ -99,7 +121,20 @@ sta $013c
 simulate:
 lda $0767
 cmp #$c2
-bne @leave
+bne @done
+jsr $a965
+lda #$80
+sta $016c
+lda #$a8
+sta $016d
+lda #$ab
+jsr $015a
+jmp $a965
+done:
+rts
+"""
+
+SOURCE="""
 lda $0f
 ; Growth, injury blink and flower belong to P1. Only reset on
 ; death or the lower numbered transition/entrance states.
@@ -452,7 +487,7 @@ rts
 """
 
 # Slot 7 avoids CV3 projectiles in slot 5. The active P2 record at
-# $5D9C..$5DBC excludes Vic/Parodius and fits between Zelda II caches.
+# $5D9C..$5DBC fits between Zelda II caches. Vehicles exchange it above.
 # Keep $5d9e at the lower
 # row so growth and shrinking never change the feet or floor probes.
 DRAW="""
