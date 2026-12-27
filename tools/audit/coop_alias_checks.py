@@ -10,12 +10,21 @@ import qualify_deferred_observed_native_1226 as O
 
 def alias_guard(*events):
     """Catch calls through E to A-window code, including during lives loading."""
+    census = """
+ if bank==125 and a>=0xeb68 and a<0xec0b then
+  local key=string.format('%04x',a)
+  lazy.alias125[key]=(lazy.alias125[key] or 0)+1
+  return
+ end
+""" if 'read' in events else ''
     return """
 local function guardCoop(a)
  local p=emu.convertAddress(a)
  if not p or p.memType~=emu.memType.nesPrgRom then return end
  local bank=p.address//8192
- if bank~=43 and bank~=109 and bank~=110 and bank~=119 and bank~=120 then return end
+ if bank~=43 and bank~=109 and bank~=110 and bank~=119 and bank~=120 and bank~=125 then return end
+"""+census+"""
+ if bank==125 and a>=0xeb68 and a<0xec0b then return end
  if bank==110 and ((a>=0xeb68 and a<0xeb84) or a>=0xebcc) then return end
  if a>=0xebcc and a<0xec0b then return end
  error(string.format('Co-op alias %d/$%04x',bank,a))
@@ -26,6 +35,14 @@ def run():
     base=N.Lives.T.B.ROM.read_bytes()
     assert N.H(base)=='0293b56c55700e0ae3627921847c9475acbc3deae64cdbdc04ea0e28336dbb39'
     trial=M.compose(K.probe(base))
+    # E125 actively executes at EB84 during playback. Keep the entire
+    # bank intact except for the shared NMI guard, even on untested cues.
+    from coop_nmi import install
+    protected=bytearray(base)
+    protected[16+126*8192+0x41a:16+126*8192+0x447]=K.assemble(K.DISPATCH,0x841a).ljust(45,b'\xea')
+    nmi_spans=install(protected)
+    start=16+125*8192
+    assert trial[start:start+8192]==protected[start:start+8192]
     offset=16+86*8192
     assert trial[offset:offset+8192]==base[offset:offset+8192]
     assert len(trial)==len(base)
@@ -59,10 +76,7 @@ def run():
     ranges.append((14,0x42e,44))
     ranges.extend([(30,0x1dbb,3),(30,0x1e2b,28)])
     ranges.extend([(66,0xdae,1),(66,0xdcf,18)])
-    from coop_nmi import install
-    guard=bytearray(base)
-    guard[16+126*8192+0x41a:16+126*8192+0x447]=K.assemble(K.DISPATCH,0x841a).ljust(45,b'\xea')
-    ranges.extend(install(guard))
+    ranges.extend(nmi_spans)
     for bank,start,size in ranges:
         at=16+bank*8192+start
         changed.difference_update(range(at,at+size))
@@ -90,6 +104,7 @@ def run():
 """+text[end:]
         return text+"""
 lazy.tags={}
+lazy.alias125={}
 emu.addMemoryCallback(guarded(function(a,v)
  local k=tostring(v&127)
  lazy.tags[k]=(lazy.tags[k] or 0)+1
@@ -99,6 +114,7 @@ end),emu.callbackType.write,0x5117)
     with patch.object(O,'controller',observer):
         report=O.verify(trial,cases,receipt_name='coop-alias-sound.json')
     assert report["receipt"]["deferred_music"]["wrap"]==len(report["receipt"]["deferred_music"]["loads"])
+    assert report['receipt']['deferred_music']['alias125']['eb84']>0
     print(report['receipt']['deferred_music']['tags'])
     from coop_contact_checks import check_native_poses
     result=dict(native_pose_checks=check_native_poses(trial),candidate=N.H(trial),parent=N.H(base),spans=ranges,roll_window_bytes=len(roll),
