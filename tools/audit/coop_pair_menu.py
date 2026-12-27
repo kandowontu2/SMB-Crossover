@@ -1,6 +1,6 @@
 """Sequential controller ownership for the private pair harness.
 
-Temporary offscreen player state $0767..$076A is scoped to the Mario pair only.
+Temporary selection state uses $0767..$076C before new-game initialization.
 Phase zero keeps the ordinary menu. Port two Start at title arms phase one.
 """
 from coop_mario_kernel import mount,assemble,DRAW
@@ -27,7 +27,6 @@ def compose(parent):
 MENU="""
 lda $7307
 bne @route
-lda #$00
 sta $076a
 sta $0767
 lda $dd
@@ -41,15 +40,11 @@ jmp @edges
 route:
 cmp #$02
 bne @normal
-lda $076a
-cmp #$01
-beq @first
-cmp #$02
-bne @normal
-lda $dd
-jmp @edges
-first:
-lda $dc
+ldx $076a
+dex
+cpx #$02
+bcs @normal
+lda $dc,x
 edges:
 tax
 sta $7308
@@ -61,11 +56,12 @@ lda $7307
 cmp #$02
 bne @return
 lda $7308
-and #$90
-beq @return
-lda $7308
 and #$60
 bne @return
+lda $7308
+and #$90
+beq @return
+confirm:
 lda $076a
 cmp #$01
 beq @save
@@ -74,46 +70,52 @@ beq @second
 return:
 rts
 save:
-lda $730a
-cmp #$02
+ldx $7309
+beq @brothers
+cpx #$04
 bcs @reject
-lda $6002
-beq @firstReady
-cmp #$08
+cpx #$02
+bne @store
+lda $5fee
+beq @store
 bne @reject
-firstReady:
-lda $7309
+brothers:
+lda $730a
+lsr a
 bne @reject
+store:
 lda $6002
 sta $0767
-lda $7309
-sta $0768
+stx $0768
 lda $730a
 sta $0769
+lda $73dd
+sta $076b
+lda $6c05
+sta $076c
 inc $076a
 lda $dd
 sta $6003
 jmp @consume
 second:
-lda $730a
-cmp #$02
-bcs @reject
 lda $7309
 bne @reject
-lda $6002
-beq @accept
-cmp #$08
+lda $730a
+lsr a
 bne @reject
-accept:
-pha
+sta $5fee
+ldx $6002
+lda $076b
+sta $73dd
+lda $076c
+sta $6c05
 lda $0767
 sta $6002
 lda $0768
 sta $7309
 lda $0769
 sta $730a
-pla
-sta $0768
+stx $0768
 inc $076a
 lda #$c2
 sta $0767

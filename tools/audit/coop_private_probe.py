@@ -5,12 +5,13 @@ import json
 from pathlib import Path
 import qualify_deferred_music_native_1226 as native
 
-def run(fire=False,both=False,impact=False,natural=False):
+def run(fire=False,both=False,impact=False,natural=False,guests=False,luigi=False):
     fire=fire or impact
     fire=fire or both
     receipt="coop-four-shots.json" if both else "coop-fire-fixture.json" if fire else "coop-private-probe.json"
     if impact:receipt="coop-shot-impact.json"
     if natural:receipt="coop-natural.json"
+    if guests:receipt="coop-guests-luigi.json" if luigi else "coop-guests.json"
     parent=native.Lives.T.B.ROM.read_bytes()
     assert sha256(parent).hexdigest()=='0293b56c55700e0ae3627921847c9475acbc3deae64cdbdc04ea0e28336dbb39'
     import compose_deferred_music_1226 as C
@@ -127,6 +128,9 @@ emu.addEventCallback(guarded(function()
  if qm.p2hit and not qm.defeated and r(0x1f+qm.p2hit.slot)&32~=0 then qm.defeated=true end
 end),emu.eventType.endFrame)
 """
+        if guests:
+            from coop_guests import route
+            text=route(text,args[1],luigi)
         if natural:
             from coop_natural import route
             text=route(text)
@@ -138,8 +142,12 @@ end),emu.eventType.endFrame)
             cmd=cmd[:2]+["--nes.autoConfigureInput=false","--nes.port2.type=NesController"]+cmd[2:]
         return launch(cmd,*a,**kw)
     with patch.object(subprocess,"Popen",dual),patch.object(native.Lives,'controller',controller):
-        result=native.verify_game(image,names=('MARIO','LUIGI'),roster_source=roster_base,
+        result=native.verify_game(image,names=guests or ('MARIO','LUIGI'),roster_source=roster_base,
             receipt_name=receipt)
+    if guests:
+        from coop_guests import check
+        check(result,luigi,receipt)
+        return
     if natural:
         from coop_natural import check
         check(result)
@@ -185,7 +193,7 @@ def check_contacts():
     from coop_mario_kernel import SOURCE,assemble
     code=assemble('contact:'+SOURCE.split('contact:')[1],0xa800)
     for slot in range(6):
-        for mode in ('stomp','side','above','foreign','old','next_page'):
+        for mode in ('stomp','side','above','foreign','old','next_page','far_right','far_left'):
             cpu=MPU()
             m=cpu.memory
             cpu.pc=0xa800
@@ -200,6 +208,9 @@ def check_contacts():
             m[0x76+slot]=32
             m[0xa5+slot]=1
             m[0xbe+slot]=192
+            if mode in ("far_right","far_left"):
+                m[0x5c01],m[0x76+slot]=(0,255) if mode=="far_right" else (240,0)
+                m[0x71f]=m[0x5d+slot]=0
             for _ in range(512):
                 if m[cpu.pc]==0x60:break
                 cpu.step()
@@ -213,7 +224,7 @@ def check_contacts():
                 assert m[0x5c01]==24 and m[0x5c0c]==64 and not m[0x1f+slot]
             else:
                 assert not m[0x105] and not m[0x5c0c] and m[0x5c03]==4
-    return 36
+    return 48
 
 def check_forms(image):
     """Run assembled contact and rendering. Stub only the Ryu-specific erase extension."""

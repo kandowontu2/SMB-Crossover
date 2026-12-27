@@ -58,11 +58,9 @@ lda #$a7
 sta $016d
 lda #$d6
 jsr $015a
-lda $6002
-beq @eligible
-cmp #$08
+lda $0767
+cmp #$c2
 bne @leave
-eligible:
 lda $0f
 cmp #$08
 beq @active
@@ -71,9 +69,7 @@ sta $5c00
 leave:
 rts
 active:
-lda $0767
-cmp #$c2
-bne @leave
+lda #$c2
 cmp $5c00
 beq @step
 sta $5c00
@@ -338,9 +334,11 @@ bne @skip
 lda $5c0d
 sec
 sbc $5c01
-clc
-adc #$0c
-cmp #$19
+bcs @positive
+eor #$ff
+adc #$01
+positive:
+cmp #$0d
 bcs @skip
 lda $5c02
 sec

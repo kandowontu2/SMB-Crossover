@@ -230,10 +230,14 @@ bne @skip
 lda $5c12,x
 sec
 sbc $5c1c
-clc
-adc #$06
-cmp #$14
+bcs @ahead
+cmp #$fa
+bcc @skip
+bcs @height
+ahead:
+cmp #$0e
 bcs @skip
+height:
 lda $5c14,x
 sec
 sbc $00be,y
