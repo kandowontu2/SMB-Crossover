@@ -1,0 +1,184 @@
+"""Partner body records for the eight slot-24 variants."""
+from itertools import product
+from py65.devices.mpu6502 import MPU
+from coop_mario_kernel import assemble
+
+NAMES=('SMB2 MARIO','SMB2 LUIGI','SMB2 TOAD','SMB2 PEACH','IMAJIN','LINA','PAPA','MAMA')
+PAGES=(796,802,800,798,804,805,806,807)
+MODES=('s2mario','s2luigi','s2toad','s2peach','imajin','lina','papa','mama')
+
+def route(text,row,mode):
+    from coop_ff import route as original
+    i=MODES.index(mode)
+    text=original(text,row,'fighter')
+    return (text.replace('{4,4,1,1,1,1}','{4,4,4,1,1,1,1,1,1,1}')
+            .replace('==21 and r(0x6002)==22','==24 and r(0x6002)==25')
+            .replace('for j=1,4 do\n  if r(0x5fef)','for j=1,8 do\n  if r(0x5fef)')
+            .replace('r(0x5fef)==0',f'r(0x5fe3)=={i}').replace('FF slot','S2 slot')
+            .replace('FF class','S2 variant'))
+
+def check_opening(result,mode,receipt):
+    i=MODES.index(mode)
+    assert result['passed'] and set(result['rows'])=={'MARIO','LUIGI'}
+    for name,v in result['rows'].items():
+        q=v['receipt']['qm']
+        assert q['classPages']=={str(PAGES[i]):255},q['classPages']
+        assert q['ringChecks']>0 and len(q['poses'])==121
+        for n in ('30','90'):
+            assert q['poses'][n][:3]==[PAGES[i]%256,PAGES[i]%256,5 if i<4 else 4],q['poses'][n]
+        assert q['poses']['90'][7]<q['poses']['30'][7]
+        assert all(p[8:]==[0 if name=='MARIO' else 8,209+2*i] for p in q['poses'].values())
+    print(mode,'both leads passed')
+
+def check_stage(q,mode,lead):
+    i=MODES.index(mode)
+    assert q['pole']<q['arrived']<=q['finished']-32
+    assert q['reentry']==[lead,209+2*i,lead//8]
+    assert q['route'][-1][5:10]==[8,1,194,209+2*i,194]
+    assert q['ringChecks']>0 and q['reentryWrites']>5
+    assert q['classReturn']=={str(PAGES[i]):255}
+
+def records(image):
+    bank=image[16+80*8192:16+81*8192]
+    # The US profiles share two facing records per unladen pose. Luigi
+    # uses Mario's record offsets with a different physical graphics page.
+    pointers=[]
+    for profile,action,face in product((0,128,64),(0,4,12),(0,1)):
+        i=bank[0xe00+profile+action+face]
+        addr=0xec8+21*i
+        assert i<70 and bank[addr]==20 and max(bank[addr+1:addr+21:4])<64
+        pointers.append(0xc000+addr)
+    # Fold the source DdqBuildPose cell loop at build time. All four
+    # characters share the template and tile indices, but not the CHR.
+    frames=bank[0x15bd:0x15bd+44]
+    assert frames[:4]==bytes((0,2,4,6))
+    data=bytearray()
+    for action,face in product((0,2,6),(0,1)):
+        pointers.append(0xca10+len(data))
+        data.append(16)
+        for cell in range(4):
+            tile=frames[4*action+(cell^face)]+6
+            assert tile<64 and tile%2==0
+            data.extend((tile,face*64,16*(cell//2),8*(cell%2)))
+    assert len(data)==102 and len(pointers)==24
+    tables=bytes(p&255 for p in PAGES)+bytes((0,0,6,12,18))
+    tables+=bytes(p&255 for p in pointers)+bytes(p>>8 for p in pointers)
+    assert len(tables)==61
+    return data,tables
+
+def reader(image):
+    code=assemble("""
+lda $013c
+beq @active
+jmp $a895
+active:
+jsr @render
+jmp $a895
+render:
+lda $7da1
+pha
+lda $0768
+lsr a
+and #$07
+tax
+lda $a920,x
+sta $014e
+lda #$83
+sta $73e7
+lda #$01
+sta $73ee
+inc $0146
+ldy #$d0
+cpx #$04
+bcc @usa
+ldy #$fd
+ldx #$04
+usa:
+sty $7da1
+sty $5116
+lda $a928,x
+tax
+lda $5d9f
+bne @jump
+lda $dd
+and #$03
+beq @face
+lda $5da3
+and #$04
+beq @face
+bne @step
+jump:
+inx
+inx
+step:
+inx
+inx
+face:
+bit $5da2
+bvs @pointer
+inx
+pointer:
+lda $a92d,x
+sta $09
+lda $a945,x
+sta $0a
+lda #$10
+sta $04
+ldy #$00
+jmp $ac8e
+""",0xaab2)
+    assert len(code)<=0xab50-0xaab2,len(code)
+    return code
+
+def check(image):
+    cpu=MPU()
+    m=cpu.memory
+    def bank(n):
+        return image[16+n*8192:16+(n+1)*8192]
+    m[0xa000:0xc000]=bank(120)
+    src=bank(80)
+    assert bank(125)[0xa10:0xa76]==records(image)[0]
+    count=0
+    for i,left,pose,free in product(range(8),(0,1),range(3),(0,2,48)):
+        m[0x768]=209+2*i
+        m[0x5da2]=64*left
+        m[0x5d9d],m[0x5d9e]=96,192
+        m[0x5d9f],m[0xdd],m[0x5da3]=(253 if pose==2 else 0),int(pose==1),4
+        m[0x7da1]=m[0x5116]=0xbe
+        m[0x200:0x300]=[43]*256
+        slots=[0x210+4*j for j in range(60) if j%5][:free]
+        for slot in slots:m[slot]=248
+        expected=m[0x200:0x300]
+        cpu.pc=0xa880
+        switches=[]
+        for _ in range(1600):
+            if cpu.pc==0x15a:break
+            old=m[0x5116]
+            cpu.step()
+            if old!=m[0x5116]:
+                switches.append(m[0x5116])
+                m[0xc000:0xe000]=bank(m[0x5116]&127)
+        assert cpu.pc==0x15a and cpu.sp==255 and cpu.a==0xed
+        assert switches==[208 if i<4 else 253,190] and m[0x7da1]==190,(i,switches,m[0x7da1],m[0x13c])
+        assert (m[0x73ee],m[0x73e7],m[0x14e])==(1,131,PAGES[i]&255)
+        face=1-left
+        if i<4:
+            idx=(0,0,128,64)[i]+4*(0,1,3)[pose]+face
+            off=0xec9+21*src[0xe00+idx]
+            parts=[src[t:t+4] for t in range(off,off+20,4)]
+        else:
+            off=0x15bd+(0,8,24)[pose]
+            parts=[(src[off+(j^face)]+6,64*face,16*(j//2),8*(j%2)) for j in range(4)]
+        for slot,(tile,attr,y,x) in zip(slots,parts):
+            expected[slot-512:slot-508]=[(176+y)&255,193|tile,(attr&192)|(attr&3 or 1),96+x]
+        assert m[0x200:0x300]==expected,(i,left,pose,free)
+        count+=1
+    return count
+
+if __name__=='__main__':
+    import coop_alias_checks as audit
+    from coop_menu_matrix import check as menu
+    from roster_madeline_1226 import roster
+    raw=audit.N.Lives.T.B.ROM.read_bytes()
+    image=audit.M.compose(audit.K.probe(raw))
+    print(check(image),menu(image,roster(audit.C.source_parent(raw)))['accepted'])

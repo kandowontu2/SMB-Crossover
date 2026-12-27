@@ -7,8 +7,10 @@ from hashlib import sha256
 from pathlib import Path
 import json
 from py65.devices.mpu6502 import MPU
+from coop_smb2 import NAMES
 
 PARTNERS = {
+    **{name:209+2*i for i,name in enumerate(NAMES)},
     'FF FIGHTER':145,'FF WHITE MAGE':147,'FF BLACK MAGE':149,'FF THIEF':151,
     'MARIO':0, 'LUIGI':8, 'TOAD':10, 'PEACH':12, 'MEGA MAN':1,
     'PROTO MAN':129, 'SAMUS ARAN':135, 'BILL RIZER':131, 'LANCE BEAN':133,
@@ -64,7 +66,7 @@ def check(image, rows):
         raise AssertionError(hex(cpu.pc))
 
     accepted=locked=0
-    selectable={*range(12),13,15,21}
+    selectable={*range(12),13,15,21,24}
     for name,lead in rows.items():
         m[:0x8000]=bytes(0x8000)
         select(lead)

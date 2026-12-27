@@ -60,7 +60,8 @@ def run():
     ranges=[(120,0x880,320),(119,0x880,256+len(K.records(trial))),(110,0x880,len(K.assemble(K.SHOTS,0xa880))),(43,0x880,len(K.assemble(K.SOURCE,0xa880))),
             (109,0x880,len(K.assemble(M.MENU,0xa880))),
             (109,0x970,len(K.assemble(K.DRAW,0xa970))),(126,0x41a,45),(66,0x10c0,20)]
-    ranges.extend([ff_span,(120,0xa9a,len(K.assemble(M.DISPATCH,0xaa9a)))])
+    from coop_smb2 import reader
+    ranges.extend([ff_span,(120,0xa9a,len(K.assemble(M.DISPATCH,0xaa9a))+len(reader(trial)))])
     from coop_second_guest import guest_extensions
     for bank in (119,120):
         ranges.extend((bank,i,len(data)) for i,data in guest_extensions(trial,bank))

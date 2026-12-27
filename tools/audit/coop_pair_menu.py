@@ -94,7 +94,8 @@ def compose(parent):
     from coop_ff import mount_partner
     mount_partner(image)
     at=16+120*8192+0xa9a
-    code=assemble(DISPATCH,0xaa9a)
+    from coop_smb2 import reader
+    code=assemble(DISPATCH,0xaa9a)+reader(image)
     assert len(code)<=0xb50-0xa9a,len(code)
     ref=16+127*8192+0xa9a
     assert image[at:at+len(code)]==image[ref:ref+len(code)]
@@ -222,6 +223,8 @@ lda $dc,x
 dex
 bne @edges
 ldx $7309
+cpx #$18
+beq @edges
 cpx #$15
 beq @edges
 cpx #$0f
@@ -252,8 +255,6 @@ beq @second
 return:
 rts
 save:
-lda $5eaf
-sta $076c
 lda #$50
 sta $016c
 lda #$ab
@@ -373,6 +374,8 @@ rts
 # Expose the owner and availability on the same row as the canonical name.
 # The first and last eight cells are outside the full 16-tile name field.
 DISPATCH="""
+cmp #$d1
+bcs @eight
 cmp #$91
 bcc @old
 lda #$fd
@@ -383,9 +386,12 @@ bne @action
 jsr $ab90
 action:
 jmp $a88a
+.org aab2
+eight:
 """
 
 STATUS="""
+jsr $a9a1
 lda $6002
 cmp #$16
 bne @mike

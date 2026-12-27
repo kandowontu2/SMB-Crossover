@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 from coop_mega_probe import ROW_TWO
 from coop_ff import CLASSES,PAGES
+from coop_smb2 import MODES,check_stage
 GUNNERS={'samus':135,'bill':131,'lance':133}
 
 def check_gunner(q,partner,lead):
@@ -77,7 +78,7 @@ def route(text,powered,partner=False):
     if partner in ('rygar','samus','black') or partner in ROW_TWO:
         # Release run sooner so Luigi can land before the next Goomba.
         script=script.replace('x>=1480','x>=1400')
-    if partner in ('fighter','white','thief'):
+    if partner in MODES+('fighter','white','thief'):
         # The second pit starts at 1376. Jump before the camera-relative
         # terrain probe can be skipped on a repeated controller poll.
         script=script.replace(' local slow=', '''
@@ -85,7 +86,7 @@ def route(text,powered,partner=False):
   if x<1340 then qm.hold=-10 else qm.hold=n+18 end
  end
  local slow=''')
-    if partner in ROW_TWO or partner in CLASSES:
+    if partner in ROW_TWO or partner in CLASSES+MODES:
         script=script.replace('b=not slow','b=not slow and not (x>=1800 and x<1980 or x>=2270 and x<2390)')
         # Stage shots fire every 24 updates and may hit terrain or enemies.
         # The stationary opening probe checks two simultaneous shots at 50.
@@ -93,29 +94,38 @@ def route(text,powered,partner=False):
                               "if n==150 then assert((qm.ringChecks or 0)>0,'No visible stage shots') end")
     if partner in ('scrooge','mike'):
         script=script.replace('or x>=2270','or r(0x6002)==0 and x>=2270')
-    if partner in GUNNERS or partner in CLASSES+('pit','sophia','bass','jay','steve','chip','dale','gbpit'):
+    if partner in GUNNERS or partner in CLASSES+MODES+('pit','sophia','bass','jay','steve','chip','dale','gbpit'):
         # Luigi's long jump from the last pipe otherwise lands inside the
         # first gap. Release run on the descent to land before the lip.
         script=script.replace('b=not slow','b=not slow and not (r(0x6002)==8 and x>=915 and x<1070)')
         script=script.replace('if r(0x761)==1 and', '''if r(0x6002)==8 and x>=1960 and x<2030 then qm.hold=n+10 end
  if r(0x761)==1 and''')
-    if partner in ('scrooge','sophia'):
+    if partner in ('scrooge','sophia','s2mario'):
         # Release A under the ledge, then take a fresh jump from the floor.
         script=script.replace(' emu.setInput({right=true,b=not slow', '''
  if r(0x6002)==8 and x>=1880 and x<2040 then
   if x<1960 then qm.hold=-10 else qm.hold=n+10 end
  end
  emu.setInput({right=true,b=not slow''')
+    if partner in ('fighter','black','thief'):
+        # Re-arm A after landing from the high shelf, before the Goomba.
+        script=script.replace(' local slow=', '''
+ if r(0x6002)==0 and x>=1860 and x<1930 then
+  if x<1905 then qm.hold=-10 else qm.hold=n+12 end
+ end
+ local slow=''')
+    if partner=='s2mario':
+        script=script.replace('if x<1960 then','if x<1905 then')
     if partner=='scrooge':
         script=script.replace('if x<1960 then','if x<1905 then').replace('x>=1800 and x<1980','r(0x6002)==0 and x>=1800 and x<1980')
     if partner=='gbpit' or partner in GUNNERS:
         script=script.replace('x>=1960 and x<2030 then qm.hold=n+10','x>=1820 and x<2030 then qm.hold=x<1970 and -10 or n+10')
         script=script.replace('b=not slow','b=not slow and not (r(0x6002)==8 and x>=1800 and x<1980)')
-    if partner in GUNNERS or partner in CLASSES+('gbpit','scrooge'):
+    if partner in GUNNERS or partner in CLASSES+MODES+('gbpit','scrooge'):
         script=script.replace(' emu.setInput({right=true,b=not slow', '''
  if r(0x6002)==8 and x>=2210 and x<2650 and r(0x1e)~=0 and y<124 then qm.hold=-10 end
  emu.setInput({right=true,b=not slow''')
-    if partner in GUNNERS or partner in CLASSES+('bass','jay','steve','chip','dale','gbpit'):
+    if partner in GUNNERS or partner in CLASSES+MODES+('bass','jay','steve','chip','dale','gbpit'):
         # Land between the first two pits before pressing A again.
         script=script.replace('x<1070','x<1150')
     if partner:
@@ -175,6 +185,9 @@ def check(result,powered,receipt,mirror=False,partner=False):
         lead=0 if name=='MARIO' else 8
         second=137 if partner=='rygar' else 9 if partner else lead if mirror else 8-lead
         if partner in ROW_TWO:second=ROW_TWO[partner][1]
+        if partner in MODES:
+            second=209+2*MODES.index(partner)
+            check_stage(q,partner,lead)
         if partner in CLASSES:
             i=CLASSES.index(partner)
             second=145+2*i

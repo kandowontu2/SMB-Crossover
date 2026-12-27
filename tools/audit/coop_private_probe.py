@@ -68,7 +68,7 @@ def check_swimming(image):
     from py65.devices.mpu6502 import MPU
     base=16+43*8192
     cases=0
-    for partner in (0,8,10,12,1,129,135,131,133,137,139,141,143,21,3,11,17,49,81,5,7,13,9,145,147,149,151):
+    for partner in (0,8,10,12,1,129,135,131,133,137,139,141,143,21,3,11,17,49,81,5,7,13,9,145,147,149,151,*range(209,224,2)):
         for form in range(3):
             for phase in range(4):
                 cpu=MPU()
@@ -129,7 +129,8 @@ def run(fire=False,both=False,impact=False,natural=False,guests=False,luigi=Fals
         receipt='coop-cursor.json'
     if mega:receipt="coop-p2-mega.json"
     from coop_ff import CLASSES
-    if mega in CLASSES:receipt=f'coop-p2-{mega}.json'
+    from coop_smb2 import MODES
+    if mega in CLASSES+MODES:receipt=f'coop-p2-{mega}.json'
     if fire and guests:receipt='coop-vehicles-fire.json' if guests==VEHICLES else 'coop-dkjr-fire.json'
     if mega=='proto':receipt="coop-p2-proto.json"
     if mega=='pit':receipt="coop-p2-pit.json"
@@ -154,7 +155,7 @@ def run(fire=False,both=False,impact=False,natural=False,guests=False,luigi=Fals
     if alt:receipt=f"coop-p2-{alt}.json"
     if stage:receipt="coop-stage-powered.json" if stage=='powered' else "coop-stage.json"
     if stage and mega:
-        assert stage is True and mega in CLASSES+('pit','gbpit','rygar','bass','ryu','sophia','scrooge','chip','dale','mike','jay','steve','samus','bill','lance')
+        assert stage is True and mega in CLASSES+MODES+('pit','gbpit','rygar','bass','ryu','sophia','scrooge','chip','dale','mike','jay','steve','samus','bill','lance')
         receipt=f'coop-stage-{mega}.json'
     if mirror:
         assert not any((fire,natural,guests,luigi,mega,camera,alt,delay,shell)) and stage in (False,True)
@@ -342,6 +343,7 @@ end),emu.eventType.endFrame)
         if mega:
             from coop_mega_probe import route
             if mega in CLASSES:from coop_ff import route
+            if mega in MODES:from coop_smb2 import route
             text=route(text,args[1],mega)
         if alt:
             if alt in ('link','z2','simon','cane'):
@@ -500,6 +502,7 @@ end),emu.eventType.endFrame)
     if mega:
         from coop_mega_probe import check
         if mega in CLASSES:from coop_ff import check_opening as check
+        if mega in MODES:from coop_smb2 import check_opening as check
         check(result,mega,receipt)
         return
     if guests:

@@ -70,6 +70,9 @@ def mount(image,bank,source):
         assert len(code)<=256
         code=code.ljust(256,b"\xea")+records(image)
     if bank==120:
+        # A920 selector moved to A125. Its 61 bytes end before EXTRA offsets.
+        from coop_smb2 import records as smb2_records
+        code[0xa0:0xdd]=smb2_records(image)[1]
         assert len(code)<=229,len(code)
         code=code.ljust(229,b"\xea")+assemble(EXCHANGE,0xa965)
         assert len(code)<=256

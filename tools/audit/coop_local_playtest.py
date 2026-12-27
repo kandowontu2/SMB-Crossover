@@ -15,6 +15,15 @@ def run():
     image=audit.M.compose(audit.K.probe(base))
     digest=audit.N.H(image)
     assert digest==proof['candidate']
+    import coop_smb2 as s2
+    assert s2.check(image)==144
+    for mode in s2.MODES:
+        opening,stage=read('p2-'+mode),read('stage-'+mode)
+        assert opening['candidate_SHA256']==stage['candidate_SHA256']==digest
+        s2.check_opening(opening,mode,None)
+        assert stage['passed'] and set(stage['rows'])=={'MARIO','LUIGI'}
+        for name,row in stage['rows'].items():
+            s2.check_stage(row['receipt']['qm'],mode,0 if name=='MARIO' else 8)
     from coop_ff import CLASSES,check_opening,check as check_classes
     assert check_classes(image)==(504,254)
     for mode in CLASSES:
@@ -107,7 +116,7 @@ def run():
             assert result['mega_checks_passed'] and set(result['rows'])=={'PIT','GB PIT'}
         if name=='private-probe':
             assert result['dual_checks_passed'] and result['synthetic_rejoin_checks']==768
-            assert result['synthetic_swim_checks']==324
+            assert result['synthetic_swim_checks']==420
         if name=='solo-native':
             assert len(result['rows'])==12
         if name=='alias-sound':

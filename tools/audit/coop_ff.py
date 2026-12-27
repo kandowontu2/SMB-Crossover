@@ -51,10 +51,13 @@ def check_opening(result,mode,receipt):
 def mount_partner(image):
     from coop_pair_menu import STATUS
     from coop_second_guest import PROTO
+    from coop_smb2 import records
     # Reuse the original selector and its backward branches in the new bank.
     selector=PROTO.split('first:\nrts\n',1)[1].split('.org a900')[0]
     selector+='\n.org a9c0\n'+PROTO.split('.org a920')[1].split('.org a95d')[0]
     selector=selector.replace('jmp $ac1a','lda $73df\nbne @none\nlda #$15\nrts')
+    selector=selector.replace('lda $6002','lda $6002\ncmp #$19\nbeq @eight')
+    selector+='.org aa10\n.hex '+records(image)[0].hex()
     code=assemble("""
 lda $0768
 and #$06
@@ -68,7 +71,23 @@ sta $016d
 lda #$ed
 jmp $015a
 body:
-"""+SELECT+READER+'\n.org a9b0\n'+selector+'\n.org aa80\n.hex 24241418140c181523240219233904\n.org aa9a\n'+STATUS.replace('$a98','$aa8').replace('done','statusDone'),0xa880)
+"""+SELECT+READER+"""
+.org a999
+eight:
+lda $5fe3
+asl a
+ora #$d1
+rts
+.org a9a1
+ldx $076a
+dex
+bne @leave
+lda $5eaf
+sta $076c
+leave:
+rts
+.org a9b0
+"""+selector+'\n.org aa80\n.hex 24241418140c181523240219233904\n.org aa9a\n'+STATUS.replace('$a98','$aa8').replace('done','statusDone'),0xa880)
     assert len(code)<=0xb68-0x880,len(code)
     start=16+125*8192+0x880
     ref=16+127*8192+0x880

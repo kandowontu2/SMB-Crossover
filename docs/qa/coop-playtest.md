@@ -35,6 +35,7 @@ Use Left and Right to move and A to jump. Tap B for each shot. P2 can have two s
 | Mike Jones | Highlight Mike at the right end of the second row. Tap B to throw one yo-yo. It follows your height and returns toward you as you move. Release B and press again after catching it. This version uses the shared ring graphic. The tether, weapon upgrades and secondary items are pending. |
 | Jay McCray, Steve Hermann | Press Select on Mike to cycle through Jay and Steve. Tap B to fire forward on the ground or in the air. Both use their own sprites and the shared two-shot attack. Jay’s weapon selection and Steve’s punches and bots are pending for P2. |
 | FF Fighter, White Mage, Black Mage, Thief | Highlight the sixth slot in row three and press Select to cycle classes. Tap B to fire a ring on the ground or in the air. All four use their own walking, jumping and attack sprites with outlines. They share the same two-shot attack. Class-specific magic, melee attacks and upgrades are pending. |
+| SMB2 Mario, Luigi, Toad, Peach, Imajin, Lina, Papa, Mama | Highlight the first slot in row four and press Select to cycle all eight. Jump with A and tap B to shoot. They use their individual graphics but share P2 movement and ring shots. Lifting, throwing, floating and individual jump heights are pending. |
 
 Underwater, tap A on controller 2 for each stroke. Holding A lets P2 sink again.
 
@@ -44,11 +45,13 @@ P2 can collect coins by passing through their centers. Both players share the co
 
 Mario and Luigi each reached 1-2 with all four Final Fantasy partners in Mesen. Luigi with Black Mage lost one life. The other seven final routes kept all lives. These controller tests verify the partner's graphics pages and lead music owner on reentry. They do not verify every class pairing or hardware playback.
 
-Mesen reached 1-2 with Mario and Luigi each leading Samus, Bill and Lance. Luigi with Samus lost one life in 1-1. The other five runs had no life changes. The stage checks verify the lead, music owner, P2 identity and graphics page mappings during reentry. They do not test a full 1-2 crossing. See `coop-stage-samus.json`, `coop-stage-bill.json` and `coop-stage-lance.json`.
+All 16 final SMB2 and Doki Doki Panic partner routes with Mario and Luigi reached 1-2 without losing a life. The checks cover reentry, not a full 1-2 crossing.
+
+Mesen reached 1-2 with Mario and Luigi each leading Samus, Bill and Lance. Luigi with Samus and Luigi with Lance each lost one life. The stage checks verify the lead, music owner, P2 identity and graphics page mappings during reentry. See `coop-stage-samus.json`, `coop-stage-bill.json` and `coop-stage-lance.json`.
 
 The private build checks each named lead against every named partner with both Start and A. The results in `coop-menu-matrix.json` cover the OK and LOCK text, controller ownership, Select availability and restoration of the saved lead fields. This simulation sets the cursor directly. The separate Mesen test in `coop-cursor.json` starts from one lead per slot and uses controller two to visit every supported partner before starting with Mario. It does not establish a stage clear for each pairing.
 
-Mesen verified independent and simultaneous strokes in both Mario/Luigi orders on an earlier build. The test ROM redirects the opening area to the 2-2 water room, so the entry pipe and full crossing remain untested. See `coop-swim.json`. Separate simulated checks cover 27 movement IDs, three form values and four gravity phases. Pit and GB Pit share a movement ID.
+Mesen verified independent and simultaneous strokes in both Mario/Luigi orders on an earlier build. The test ROM redirects the opening area to the 2-2 water room, so the entry pipe and full crossing remain untested. See `coop-swim.json`. Separate simulated checks cover 35 movement IDs, three form values and four gravity phases. Pit and GB Pit share a movement ID.
 
 The Chip and Dale opening test in `coop-cd-pair.json` switches P2 to the other character and checks P1's variant and music owner in both orders. The stage tests in `coop-stage-chip.json` and `coop-stage-dale.json` use Mario and Luigi as leads.
 
