@@ -16,7 +16,7 @@ local function guardCoop(a)
  if not p or p.memType~=emu.memType.nesPrgRom then return end
  local bank=p.address//8192
  if bank~=43 and bank~=109 and bank~=110 and bank~=119 and bank~=120 then return end
- if bank==110 and ((a>=0xeb68 and a<0xeb84) or a>=0xebc8) then return end
+ if bank==110 and ((a>=0xeb68 and a<0xeb84) or a>=0xebcc) then return end
  if a>=0xebcc and a<0xec0b then return end
  error(string.format('Co-op alias %d/$%04x',bank,a))
 end
@@ -39,7 +39,7 @@ def run():
     changed.difference_update(fourth)
     assert all(trial[i]==remapped[i] for i in roll)
     changed.difference_update(roll)
-    ranges=[(120,0x880,320+len(K.proto_records())),(119,0x880,256+len(K.records())),(110,0x880,len(K.assemble(K.SHOTS,0xa880))),(43,0x880,len(K.assemble(K.SOURCE,0xa880))),
+    ranges=[(120,0x880,320),(119,0x880,256+len(K.records())),(110,0x880,len(K.assemble(K.SHOTS,0xa880))),(43,0x880,len(K.assemble(K.SOURCE,0xa880))),
             (109,0x880,len(K.assemble(M.MENU,0xa880))),
             (109,0x970,len(K.assemble(K.DRAW,0xa970))),(126,0x41a,45),(66,0x10c0,20)]
     ranges.append((120,0xa9c,len(K.assemble(M.STATUS,0xaa9c))))

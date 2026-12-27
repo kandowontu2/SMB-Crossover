@@ -15,7 +15,11 @@ def run():
     image=audit.M.compose(audit.K.probe(base))
     digest=audit.N.H(image)
     assert digest==proof['candidate']
-    for name in ('private-probe','stage','stage-gbpit','pit-pair','solo-native','alias-sound'):
+    assert proof['native_pose_checks']==252
+    from coop_contact_checks import check_disc,check
+    assert check_disc(image)==396 and check(image)['trajectories']==144
+    for name in ('private-probe','stage','stage-gbpit','stage-rygar','pit-pair',
+                 'p2-rygar','p2-proto','p2-samus','contra-pair','solo-native','alias-sound'):
         result=read(name)
         assert result['passed'] and result['candidate_SHA256']==digest,name
         if name.startswith('stage'):
@@ -25,6 +29,10 @@ def run():
                 assert q['pole']<q['finished'] and q['route'][-1][5:8]==[8,1,194]
                 if name=='stage-gbpit':
                     assert q['reentryVariant']==1 and q['reentryWrites']>5
+                if name=='stage-rygar':
+                    assert q['reentry'][1]==137 and q['reentryWrites']>5
+        if name.startswith('p2-') or name=='contra-pair':
+            assert result['mega_checks_passed'] and len(result['rows'])==2
         if name=='pit-pair':
             assert result['mega_checks_passed'] and set(result['rows'])=={'PIT','GB PIT'}
         if name=='private-probe':

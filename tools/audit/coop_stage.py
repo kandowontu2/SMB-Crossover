@@ -58,12 +58,16 @@ def route(text,powered,partner=False):
   table.insert(qm.route,{n,x,y,u,v,r(15),r(0x761),r(0x767),r(0x768),r(0x5d9c),r(0x5daa)})
  end
 """+text[b:]
-    if partner:
+    if partner=='rygar':
+        # Release run sooner so Luigi can land before the next Goomba.
+        script=script.replace('x>=1480','x>=1400')
+    if partner in ('pit','gbpit'):
         # Luigi's long jump from the last pipe otherwise lands inside the
         # first gap. Release run on the descent to land before the lip.
         script=script.replace('b=not slow','b=not slow and not (r(0x6002)==8 and x>=915 and x<1070)')
         script=script.replace('if r(0x761)==1 and', '''if r(0x6002)==8 and x>=1960 and x<2030 then qm.hold=n+10 end
  if r(0x761)==1 and''')
+    if partner:
         script=script.replace('  qm.finished=n\n  qm.reentry=',"""  qm.arrived=qm.arrived or n
   if n>=qm.arrived+32 then qm.finished=n end
   qm.reentry=""")
@@ -73,9 +77,10 @@ emu.addMemoryCallback(guarded(function(a,v)
  if not qm.arrived then return end
  local page=qm.upper*256+v
  local gb=r(0x76b)==1
- assert(r(0x768)==9 and r(0x5fe0)==0,'Reentry partner')
- if gb then assert(page==808 or page==809 or page==812,'Reentry GB graphics '..page)
+ if r(0x768)==137 then assert(page==130 or page==131,'Reentry Rygar graphics '..page)
+ elseif gb then assert(page==808 or page==809 or page==812,'Reentry GB graphics '..page)
  else assert(page==124 or page==125,'Reentry Pit graphics '..page) end
+ assert(r(0x5fe0)==0,'Lead variant changed')
  qm.reentryVariant=r(0x76b)
  qm.reentryWrites=(qm.reentryWrites or 0)+1
 end),emu.callbackType.write,0x5127)
@@ -89,7 +94,7 @@ def check(result,powered,receipt,mirror=False,partner=False):
         print('Lives',q['lifeChanges'],'restarts',q.get('restarts',[]))
         assert q.get('pole') and q.get('finished') and q['route'][-1][5:8]==[8,1,194]
         lead=0 if name=='MARIO' else 8
-        second=9 if partner else lead if mirror else 8-lead
+        second=137 if partner=='rygar' else 9 if partner else lead if mirror else 8-lead
         assert q['reentry']==[lead,second,lead//8]
         assert q['route'][-1][8:10]==[second,194]
         if partner:

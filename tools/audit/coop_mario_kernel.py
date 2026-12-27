@@ -1,6 +1,6 @@
 """Private 6502 prototype. E-window audio alias use still requires qualification."""
 from coop_pair_shots import SHOTS
-from coop_second_guest import GUEST,records,PROTO,proto_records
+from coop_second_guest import GUEST,records,PROTO
 from py65.assembler import Assembler
 from py65.devices.mpu6502 import MPU
 
@@ -75,14 +75,13 @@ def mount(image,bank,source):
         code=code.ljust(256,b"\xea")+bytes.fromhex('24241418140c1815 23240219 233904')
         code.extend(assemble(WRAPPER,0xa98f))
         assert len(code)<=320,len(code)
-        poses=proto_records()
-        assert len(poses)==220  # Status worker starts immediately after these records.
-        code=code.ljust(320,b"\xea")+poses
+        code=code.ljust(320,b"\xea")
     if bank in (119,120):
         from coop_second_guest import guest_extensions
-        end=0xb42 if bank==119 else 0xb50
+        end=0xb42 if bank==119 else 0x9c0
         for off,data in guest_extensions(image,bank):
-            assert off>=end
+            assert off>=end,(hex(off),hex(end))
+            if off==0x9c0:assert len(data)<=220
             end=off+len(data)
             assert end<=0xbcc or 0xc0b<=off<end<=0xd0a,hex(end)
             a,b=start+off-0x880,reference+off-0x880

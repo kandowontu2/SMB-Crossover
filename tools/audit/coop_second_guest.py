@@ -257,51 +257,72 @@ done:
 rts
 """
 
-def proto_records():
-    source=Path('src/protoman_art.inc').read_text()
-    labels=re.findall(r'<Proto(\w+)Right',source.split('ProtoPoseRightLo:')[1].splitlines()[1])
-    banks=re.findall(r'PROTO_CHR_FIRST\+(\d+)',source.split('ProtoPoseChrLo:')[1].splitlines()[1])
-    poses=('STAND','WALK1','WALK2','WALK3','JUMP','SHOOT','JUMPSHOOT')
-    out=bytearray(14)
-    for i,name in enumerate(poses):
-        addr=0xa9c0+len(out)
-        out[i],out[7+i]=addr&255,addr>>8
-        body=source.split(f'Proto{name}Right:\n')[1].split('Proto')[0]
-        parts=re.findall(r'MetaspriteVramOffset\{\$(..)\}, \{SPRITE_BANK_0\}, \$(..), (-?\d+), (-?\d+)',body)
-        assert len(parts)*4==int(body.splitlines()[0].split()[1])
-        out.extend([int(banks[labels.index(name)]),len(parts)])
-        for t,a,y,x in parts:
-            tile,attr=int(t,16),int(a,16)
-            assert tile<64 and attr&60==0 and 0<=int(y)<64
-            assert int(y)+16<64
-            out.extend([tile|(attr&192),(int(y)+16)|((attr&3)<<6),int(x)&255])
-    return out
-
-# The high bit dispatch in the shared movement bank selects this renderer.
-PROTO='lda $013c\nbne @next\njsr @mega\nnext:'+GUEST.split('next:',1)[1].split('form:',1)[0]+"""
+# High-bit partners share one native reader. The disc also ticks on frames
+# when the game retains OAM, so its range is independent of draw cadence.
+PROTO="""
+lda $0768
+cmp #$89
+bne @render
+jsr $ab90
+render:
+lda $013c
+bne @next
+jsr @mega
+next:
+"""+GUEST.split('next:',1)[1].split('form:',1)[0]+"""
 form:
 lda $0768
-cmp #$81
-beq @proto
 jmp $ac37
-proto:
-jsr $abc0
-ldy #$00
-lda ($09),y
+.org a900
+lda $aa68,x
 sta $014e
-lda #$81
-sta $73e7
+cpy #$c1
+ldy #$00
+bcc @publish
 lda #$01
 sta $73ee
-sta $0146
-start:
-"""+GUEST.split('start:',1)[1].replace('sbc #$20','sbc #$28',1)
+lda #$81
+sta $73e7
+bne @reload
+publish:
+sty $73e7
+reload:
+inc $0146
+rts
+"""
 
-PROTO_PTR="""
-lda $a9c0,x
-sta $09
-lda $a9c7,x
-sta $0a
+DISC="""
+lda $5dad
+beq @done
+; Reserve the second lane while the disc is out.
+lda #$40
+sta $5db6
+lda $5d9e
+sec
+sbc #$08
+sta $5db1
+lda $5db3
+cmp #$0f
+bcs @return
+inc $5db3
+rts
+return:
+lda $5daf
+sec
+sbc $5d9d
+bcc @right
+cmp #$09
+bcc @caught
+lda #$fc
+bne @set
+right:
+lda #$04
+bne @set
+caught:
+lda #$00
+set:
+sta $5dad
+done:
 rts
 """
 
@@ -365,19 +386,27 @@ def guest_extensions(image,bank):
     from coop_mario_kernel import assemble
     from coop_native_pose import READER
     if bank==119:
-        from coop_pair_menu import SAVE_LEAD
         return ((0xb42,assemble(POINTER,0xab42)),
                 (0xb57,assemble('sta $73e7\nsty $73ee\nclc\nrts',0xab57)),
                 (0xb60,assemble(PARTNER_POINTER,0xab60)),
                 (0xbac,assemble(GB_PIT,0xabac)),
-                (0xc0b,link_extension()),(0xcdb,assemble(SAVE_LEAD,0xacdb)))
+                (0xc0b,link_extension()))
     assert bank==120
-    tables=bytearray(112)
+    from coop_pair_menu import SAVE_LEAD
+    tables=bytearray(168)
     pages=bytearray()
-    for hero,physical in [('bill',19),('lance',19),('samus',13)]:
-        src=Path(f'src/{hero}_metasprites.inc').read_text()
+    for hero,physical in [('bill',19),('lance',19),('samus',13),('protoman',65),('rygar',32)]:
+        src=Path('src/protoman_art.inc' if hero=='protoman' else f'src/{hero}_metasprites.inc').read_text()
         data=image[16+physical*8192:16+(physical+1)*8192]
-        if hero=='samus':
+        if hero=='protoman':
+            labels=re.findall(r'<(\w+)Right',src.split('ProtoPoseRightLo:')[1].splitlines()[1])
+            banks=[int(x) for x in re.findall(r'PROTO_CHR_FIRST\+(\d+)',src.split('ProtoPoseChrLo:')[1].splitlines()[1])]
+            indices=[labels.index('Proto'+p) for p in ('STAND','WALK1','WALK2','WALK3','JUMP','SHOOT','JUMPSHOOT')]
+        elif hero=='rygar':
+            labels=re.findall(r'<(\w+)Right',src.split('XgRYGARRightLo:')[1].splitlines()[1])
+            banks=[int(x,16) for x in re.findall(r'\$(..)',src.split('XgRYGARBanks:')[1].splitlines()[1])]
+            indices=(0,1,2,3,4,7,7)
+        elif hero=='samus':
             labels=re.findall(r'<(\w+)Right',src.split('SamusPoseRightLo:')[1].splitlines()[1])
             banks=[int(x,16) for x in re.findall(r'\$(..)',src.split('SamusPoseBanks:')[1].splitlines()[1])]
             indices=[labels.index('SmP0_'+p) for p in ('STAND','WALK1','WALK2','WALK3','JUMP','SHOOT','JUMPSHOOT','UPSHOOT')]
@@ -389,6 +418,8 @@ def guest_extensions(image,bank):
         for i in indices:
             for side,face in enumerate(('Right','Left')):
                 name=labels[i]+face
+                if name+' = ' in src:
+                    name=src.split(name+' = ',1)[1].splitlines()[0].strip()
                 lines=src.split(name+':')[1].splitlines()
                 n=int(lines[1].split()[1])
                 parts=re.findall(r'MetaspriteVramOffset\{\$(..)\}, \{SPRITE_BANK_0\}, \$(..), (-?\d+), (-?\d+)','\n'.join(lines[2:2+n//4]))
@@ -396,16 +427,48 @@ def guest_extensions(image,bank):
                 raw=bytes([n])+b''.join(bytes([int(t,16),int(a,16),int(y)&255,int(x)&255]) for t,a,y,x in parts)
                 addr=data.find(raw)
                 assert addr>=0,name
-                pos=side*56+len(pages)
-                tables[pos],tables[pos+28]=addr&255,0xc0+(addr>>8)
+                pos=side*84+len(pages)
+                tables[pos],tables[pos+42]=addr&255,0xc0+(addr>>8)
             pages.append(banks[i])
-    assert len(pages)==28
-    pages.extend((0,0,0,0,0,9,9,9,7,8,8,8,7,8,8,8))
-    scan=READER.split('pointer:')[1].replace('$c6ce','$ab50').replace('$c7ca','$ab6c').replace('$c4d6','$ab88').replace('$c5d2','$aba4')
-    scan=scan.replace('sbc #$18','sbc #$10').replace('ora #$01\nsta $0202,x','and #$c3\nsta $0202,x\nand #$03\nbne @palette\ninc $0202,x\npalette:')
-    return ((0xb50,tables+assemble(PROTO_PTR,0xabc0)),(0xc0b,pages),(0xc37,assemble(NATIVE+scan,0xac37)))
+    assert len(pages)==42
+    aim=bytes((0,0,0,0,0,9,9,9,7,8,8,8,7,8,8,8))
+    scan=READER.split('pointer:')[1].replace('$c6ce','$a9c0').replace('$c7ca','$a9ea').replace('$c4d6','$aa14').replace('$c5d2','$aa3e')
+    scan=scan.replace('sbc #$18','sbc $04').replace('ora #$01\nsta $0202,x','and #$c3\nsta $0202,x\nand #$03\nbne @palette\ninc $0202,x\npalette:')
+    return ((0x9c0,tables+pages),(0xb50,assemble(SAVE_LEAD,0xab50)),
+            (0xb90,assemble(DISC,0xab90)),(0xc0b,assemble(EXTRA,0xac0b)),
+            (0xc27,aim),(0xc37,assemble(NATIVE+scan,0xac37)))
+
+EXTRA="""
+cmp #$81
+bne @rygar
+txa
+clc
+adc #$1c
+tax
+ldy #$c1
+rts
+rygar:
+txa
+clc
+adc #$23
+tax
+ldy #$a0
+rts
+"""
 
 NATIVE="""
+ldy #$10
+sty $04
+cmp #$81
+beq @extra
+cmp #$89
+bne @old
+extra:
+jsr $ac0b
+lda #$18
+sta $04
+bne @map
+old:
 cmp #$87
 bne @soldier
 lda $dd
@@ -442,9 +505,5 @@ lda $7da1
 pha
 sty $7da1
 sty $5116
-lda $ac0b,x
-sta $014e
-ldy #$00
-sty $73e7
-inc $0146
+jsr $a900
 """

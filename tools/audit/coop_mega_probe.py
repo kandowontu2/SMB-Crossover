@@ -71,6 +71,15 @@ def route(text,row,mode):
    assert(r(0x5fe0)==qm.leadVariant and r(0x76b)==1-qm.leadVariant and r(0x72da)==6,'Pit variant or music changed')
   end
   qm.phaseNow=""")
+    if mode=='rygar':
+        text=text.replace(' qm.pair_selection=',""" for step=2,7 do
+  pairPad=1
+  for j=1,4 do coroutine.yield() end
+  pairPad=0
+  for j=1,15 do coroutine.yield() end
+ end
+ assert(r(0x7309)==7 and r(0x6002)==7,'P2 Rygar')
+ qm.pair_selection=""")
     if mode in ('pit','gbpit') and not pair:
         text=text.replace(' qm.pair_selection=',""" for step=2,6 do
   pairPad=1
@@ -131,7 +140,7 @@ emu.addMemoryCallback(guarded(function(a,v)
  end
 end),emu.callbackType.write,0x5127,0x5130)
 """
-    elif mode not in ('samus','bill','lance','contra'):
+    elif mode not in ('rygar','samus','bill','lance','contra'):
         text+="""
 emu.addMemoryCallback(guarded(function(a,v)
  if not qm.stage_Main_costs or emu.convertAddress(a).address//8192~=119 then return end
@@ -145,7 +154,7 @@ end),emu.callbackType.read,0xa980,0xab3f)
     text=text.replace('right=n>=70','b=n==35 or n==43 or (n>=92 and n<97),right=n>=70')
     if mode in ('pit','gbpit'):
         text=text.replace('n==35 or n==43','(n>=35 and n<=40) or n==43')
-    if mode in ('samus','bill','lance','contra'):
+    if mode in ('samus','bill','lance','contra','rygar','proto'):
         text+="""
 local previousC
 emu.addMemoryCallback(guarded(function(a)
@@ -158,8 +167,9 @@ emu.addMemoryCallback(guarded(function(a)
  assert(previousC[1]==r(0x7da1) and previousC[2]==emu.convertAddress(0xc000).address,'P2 native bank restoration')
  previousC=nil
  qm.restores=(qm.restores or 0)+1
-end),emu.callbackType.exec,0xa888)
+end),emu.callbackType.exec,0xa892)
 """
+    if mode in ('samus','bill','lance','contra'):
         text=text.replace('>=186','>=250').replace('#audio.frames<=192','#audio.frames<=400')
         text=text.replace('b=n==35','up=n>=160 and n<180,down=n>=223 and n<235,b=n>=163 and n<166 or n>=172 and n<175 or n>=225 and n<228 or n==35')
         text=text.replace('right=n>=70','right=n>=171 and n<200 or n>=70').replace('left=n>=121','left=n>=223 and n<235 or n>=121')
@@ -207,10 +217,18 @@ end),emu.callbackType.exec,0xa888)
    qm.poses[tostring(n)]={r(0x14e),qm.bank7,count,r(0x5dac),r(0x5dad),r(0x5db0),r(0x5db1),r(0x5d9e),r(0x6002),r(0x768)}
   end
 """
-    if pair:
+    if mode=='rygar':
+        text=text.replace('b=n==35 or n==43 or (n>=92 and n<97),right=n>=70','b=(n>=35 and n<=38) or n==43 or (n>=125 and n<129),right=n>=40')
+        observe=observe.replace('r(i)==r(0x5db0)','r(i)==r(0x5db1)').replace('r(i+3)==r(0x5dae) or ','')
+        observe=observe.replace("if n==50 then assert(pellets==2,'missing Buster graphics') end","""assert(r(0x5dac)==0,'Duplicate disc')
+   qm.disc=qm.disc or {}
+   qm.disc[tostring(n)]={r(0x5dad),r(0x5daf),r(0x5d9d),pellets}""")
+    if pair or mode=='rygar':
         # Input callbacks can skip Main boundaries. Inspect the completed OAM.
         marker="qm.stage_Main_costs[#qm.stage_Main_costs+1]=emu.getState()['cpu.cycleCount']-stageStart"
         assert marker in text
+        a=text.index('  if n>=30 then assert(qm.bank7')
+        b=text.index('  qm.phaseNow=',a)
         text=text[:a]+text[b:]
         return text.replace(marker,marker+"\n do local n=#qm.stage_Main_costs\n"+observe+"\n end\n").replace('or n==43 or','or (n>=43 and n<=47) or')
     return text[:a]+observe+text[b:]
@@ -263,7 +281,7 @@ def check(result,requested,receipt):
                 assert any(a[1]==b[1] and a[2]!=b[2] and a[0]<b[0] and a[4]<b[4]
                            for a in shots for b in shots),shots
         for row in poses.values():
-            assert row[8:]==[lead,{'proto':129,'samus':135,'bill':131,'lance':133,'pit':9,'gbpit':9}.get(mode,1)],row
+            assert row[8:]==[lead,{'proto':129,'samus':135,'bill':131,'lance':133,'pit':9,'gbpit':9,'rygar':137}.get(mode,1)],row
             assert row[2]>0,row
         if mode in ('bill','lance'):
             stand,jump=(([34,27,10],[37,30,5]) if mode=='bill' else ([117,81,12],[124,86,6]))
@@ -272,6 +290,16 @@ def check(result,requested,receipt):
             assert poses['40'][::2][:2]==[base+1,6],poses['40']
         elif mode=='samus':
             assert poses['30'][:3]==[154,101,11] and poses['90'][:3]==[159,106,10]
+        elif mode=='rygar':
+            disc=[q['disc'][str(i)] for i in range(30,151)]
+            assert any(r[2]!=disc[0][2] for r in disc[:25])
+            assert q['restores']>120
+            assert poses['30'][::2][:2]==[219,4] and poses['90'][::2][:2]==[220,4]
+            assert any(r[0]==4 and r[3] for r in disc[:15])
+            assert any(r[0]==252 and r[3] for r in disc[15:30])
+            assert all(r[0]==0 for r in disc[35:80])
+            assert any(r[0]==252 and r[3] for r in disc[95:105])
+            assert any(r[0]==4 and r[3] for r in disc[107:])
         elif mode=='proto':
             assert {'256','260','264','265'}<=set(q['pages']),q['pages']
             assert poses['30'][2]==9 and poses['90'][2]==8
@@ -285,14 +313,16 @@ def check(result,requested,receipt):
             for frame,pose in [('30',0),('90',4)]:
                 offset=(base+pose)*32
                 assert poses[frame][::2][:2]==list(data[offset:offset+2])
-        assert poses['50'][3:5]==[4,4]
-        assert poses['50'][5:7]==poses['60'][5:7]
+        if mode!='rygar':
+            assert poses['50'][3:5]==[4,4]
+            assert poses['50'][5:7]==poses['60'][5:7]
         assert poses['90'][7]<poses['30'][7]
     result['scope']='Private opening only. Controller two chooses Mega Man, runs, jumps, fires two level shots, P1 Mario/Luigi retained. No palette or full moveset certification.'
     result['mega_checks_passed']=True
     if mode in ('pit','gbpit'):result['scope']='P2 Pit native sprite tables, C window restoration, jump and two shared ranged shots. Opening only.'
     if mode=='gbpit':result['scope']=result['scope'].replace('P2 Pit','P2 GB Pit')
     if requested=='pitpair':result['scope']='Pit and GB Pit in both orders, independent variants, P1 music owner, P2 jump and two shots.'
+    if mode=='rygar':result['scope']='Rygar P2 movement, one returning disc, moving catch, both directions, Mario and Luigi leads.'
     if mode=='proto':result['scope']=result['scope'].replace('Mega Man','Proto Man')
     if mode=='samus':result['scope']=result['scope'].replace('Mega Man','Samus')
     if mode in ('bill','lance'):result['scope']=result['scope'].replace('Mega Man',mode.title())

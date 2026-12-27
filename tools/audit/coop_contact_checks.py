@@ -103,7 +103,7 @@ def check(image):
     # Run launch and two subsequent updates in an empty room. Reverse facing
     # and release B on the second update. Cross a camera page on the third.
     trajectories=0
-    for hero in (1,129,135,131,133):
+    for hero in (1,129,135,131,133,137):
         for facing in (1,-1):
             for airborne in (False,True):
                 for horizontal in (False,True):
@@ -170,9 +170,9 @@ def check_native_poses(image):
     start=16+120*8192
     m[0xa000:0xc000]=image[start:start+8192]
     cases=0
-    for pose,left,free in product(range(28),(0,1),(0,2,60)):
-        hero=131 if pose<10 else 133 if pose<20 else 135
-        index=pose%10
+    for pose,left,free in product(range(42),(0,1),(0,2,60)):
+        hero=131 if pose<10 else 133 if pose<20 else 135 if pose<28 else 129 if pose<35 else 137
+        index=pose%10 if pose<28 else (pose-28)%7
         m[0x768],m[0x5da2],m[0x5d9f]=hero,left*64,0
         m[0xdd]=8 if index==7 else 9 if index==8 else 5 if index==9 else 0
         m[0x5d9d],m[0x5d9e]=96,128
@@ -192,14 +192,39 @@ def check_native_poses(image):
                 switches.append(m[0x5116])
                 at=16+(m[0x5116]&127)*8192
                 m[0xc000:0xe000]=image[at:at+8192]
-        bank=13 if hero==135 else 19
+        bank={135:13,129:65,137:32}.get(hero,19)
         assert switches==[bank|128,0xbe] and m[0x7da1]==0xbe
-        assert cpu.pc==0x8000 and cpu.sp==255 and m[0x14e]==m[0xac0b+pose]
-        p=0xab50+left*56+pose
-        addr=16+bank*8192+m[p]+256*m[p+28]-0xc000
+        assert cpu.pc==0x8000 and cpu.sp==255 and m[0x14e]==m[0xaa68+pose]
+        assert m[0x73e7]==(129 if hero==129 else 0)
+        p=0xa9c0+left*84+pose
+        addr=16+bank*8192+m[p]+256*m[p+42]-0xc000
         for i in range(0,min(image[addr],4*free),4):
             tile,attr,y,x=image[addr+i+1:addr+i+5]
-            expected[16+i:20+i]=[(112+y)&255,tile|193,(attr&192)|((attr&3) or 1),(96+x)&255]
+            expected[16+i:20+i]=[((104 if pose>=28 else 112)+y)&255,tile|193,(attr&192)|((attr&3) or 1),(96+x)&255]
         assert m[0x200:0x300]==expected,(pose,left,free)
+        cases+=1
+    return cases
+
+
+def check_disc(image):
+    """A retained OAM frame still advances the disc. Test the actual wrapper."""
+    cpu=MPU()
+    m=cpu.memory
+    base=16+120*8192
+    m[0xa000:0xc000]=image[base:base+8192]
+    cases=0
+    for owner,offset,age in product((16,96,220),range(-16,17),(3,14,15,40)):
+        m[0x768],m[0x13c]=137,1
+        m[0x5d9d],m[0x5d9e]=owner,144
+        m[0x5dad],m[0x5daf],m[0x5db3]=4,owner+offset,age
+        m[0x5db6]=0
+        cpu.pc=0xa880
+        for _ in range(80):
+            if cpu.pc==0x15a:break
+            cpu.step()
+        assert cpu.pc==0x15a and cpu.sp==255
+        assert m[0x5db1]==136 and m[0x5db6]==64
+        assert m[0x5db3]==age+(age<15)
+        assert m[0x5dad]==(4 if age<15 or offset<0 else 0 if offset<9 else 252)
         cases+=1
     return cases

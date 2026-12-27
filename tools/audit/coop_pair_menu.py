@@ -161,6 +161,8 @@ sta $0146
     image[at:at+len(before)]=after
 
 SAVE_LEAD="""
+lda $5fe0
+sta $0768
 ldx $7309
 ; The partner form is uninitialized until both selections commit.
 lda $7ffc
@@ -177,6 +179,8 @@ sta $076b
 lda $6c05
 sta $5dab
 stx $076c
+lda $dd
+sta $6003
 inc $076a
 rts
 """
@@ -236,17 +240,13 @@ beq @second
 return:
 rts
 save:
-lda $5fe0
-sta $0768
+lda #$50
 sta $016a
-lda #$db
 sta $016c
-lda #$ac
+lda #$ab
 sta $016d
-lda #$f7
+lda #$f8
 jsr $015a
-lda $dd
-sta $6003
 jmp @consume
 reject:
 sty $0105
@@ -255,6 +255,12 @@ lda #$00
 sta $7308
 rts
 second:
+lda $6002
+cmp #$07
+bne @legacy
+ldx #$89
+bne @chosen
+legacy:
 ldx $7309
 beq @plain
 dex
@@ -382,6 +388,9 @@ second:
 ldy $7309
 beq @brother
 regular:
+lda $6002
+cmp #$07
+beq @available
 cpy #$06
 beq @available
 bcs @locked

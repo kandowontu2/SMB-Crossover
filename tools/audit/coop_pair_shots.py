@@ -423,6 +423,7 @@ cpy #$83
 bcc @flat
 cpy #$87
 beq @beam
+bcs @flat
 ; Down with no horizontal input only works in midair.
 lda $dd
 and #$03
