@@ -54,7 +54,10 @@ lda $013c
 bne @next
 lda $0768
 cmp #$09
-beq @next
+bne @other
+jsr $abac
+bcc @next
+other:
 lsr a
 bcc @next
 jsr @mega
@@ -198,7 +201,6 @@ bne @scan
 rts
 part:
 lda ($09),y
-and #$3f
 ora #$c1
 sta $0201,x
 lda ($09),y
@@ -250,8 +252,7 @@ sta $0200,x
 advance:
 iny
 dec $5dbc
-beq @done
-jmp @seek
+bne @seek
 done:
 rts
 """
@@ -341,11 +342,35 @@ def link_extension():
         out[20+i],out[25+i]=addr&255,addr>>8
     return out
 
+GB_PIT="""
+; The slot-7 draw follows this hook. Prepare both base and WALK3 pages.
+ldy $076b
+bne @gb
+lda #$d5
+sta $05
+sta $04
+sty $73e7
+clc
+rts
+gb:
+lda #$28
+sta $04
+lda #$2c
+sta $05
+lda #$83
+jmp $ab57
+"""
+
 def guest_extensions(image,bank):
     from coop_mario_kernel import assemble
     from coop_native_pose import READER
     if bank==119:
-        return ((0xb42,assemble(POINTER,0xab42)),(0xb60,assemble(PARTNER_POINTER,0xab60)),(0xc0b,link_extension()))
+        from coop_pair_menu import SAVE_LEAD
+        return ((0xb42,assemble(POINTER,0xab42)),
+                (0xb57,assemble('sta $73e7\nsty $73ee\nclc\nrts',0xab57)),
+                (0xb60,assemble(PARTNER_POINTER,0xab60)),
+                (0xbac,assemble(GB_PIT,0xabac)),
+                (0xc0b,link_extension()),(0xcdb,assemble(SAVE_LEAD,0xacdb)))
     assert bank==120
     tables=bytearray(112)
     pages=bytearray()

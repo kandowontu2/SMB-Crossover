@@ -43,8 +43,8 @@ clc
 adc #$04
 sta $5dae,x
 lda $5d9e
-sec
-sbc #$08
+; P2 screen X never exceeds $f0, so the preceding ADC cleared C.
+adc #$f8
 sta $5db0,x
 lda #$03
 sta $5db2,x
@@ -84,8 +84,8 @@ bcs @gone
 sta $5dae,x
 lda $0768
 lsr a
-bcc @terrain
 lda $5db0,x
+bcc @terrain
 clc
 adc $5db4,x
 cmp #$18
@@ -94,7 +94,6 @@ cmp #$e8
 bcs @gone
 sta $5db0,x
 terrain:
-lda $5db0,x
 adc #$08
 jsr @tile
 bne @gone
@@ -102,7 +101,6 @@ lda $0768
 lsr a
 bcs @check
 lda $5db4,x
-clc
 adc #$50
 sta $5db4,x
 bcc @move
@@ -122,12 +120,10 @@ jsr @tile
 beq @check
 lda $5db2,x
 bmi @gone
-lda $5db0,x
+; The tile probe retained the aligned row minus $20.
+lda $09
 clc
-adc #$0b
-and #$f0
-sec
-sbc #$0c
+adc #$14
 sta $5db0,x
 lda #$fd
 sta $5db2,x
@@ -209,7 +205,7 @@ cmp #$f0
 bcs @air
 and #$f0
 adc #$e0
-sta $5db8
+sta $09
 lda $5dae,x
 ; Valid rows $20..$e0 plus $e0 always set carry.
 adc #$03
@@ -217,18 +213,18 @@ adc $071f
 tay
 lda $071d
 adc #$00
-and #$01
-pha
+lsr a
+php
 tya
 lsr a
 lsr a
 lsr a
 lsr a
 clc
-adc $5db8
+adc $09
 tay
-pla
-beq @even
+plp
+bcc @even
 lda $03d0,y
 jmp @filter
 even:
@@ -268,13 +264,13 @@ bne @skip
 lda $0076,y
 sec
 sbc $071f
-sta $5db8
+sta $09
 lda $005d,y
 sbc $071d
 bne @skip
 lda $5dae,x
 sec
-sbc $5db8
+sbc $09
 bcs @rightOf
 cmp #$fa
 bcc @skip
@@ -320,14 +316,13 @@ rts
 ; $5dbb is the probed block index within either 208-byte half.
 ; Rebuild the original R2/R6/R7 arguments and exact struck column.
 bump:
-cmp #$c0
-beq @admit
-cmp #$c1
-beq @admit
 cmp #$51
 bcc @ignore
 cmp #$61
 bcc @admit
+and #$fe
+cmp #$c0
+beq @admit
 ignore:
 rts
 admit:
@@ -372,11 +367,11 @@ sta $75
 lda $071d
 adc #$00
 sta $5c
-and #$01
-beq @column
+lsr a
+bcc @column
 lda $09
-; Page+carry cannot overflow on the odd-page path.
-adc #$d0
+; Odd page supplies the final +1.
+adc #$cf
 sta $09
 column:
 ldx #$00
@@ -417,61 +412,59 @@ rts
 ; Straight shots use the fireball fraction byte as a signed Y step.
 ; $80 marks an active vertical lane with zero horizontal displacement.
 aim:
-lda $0768
-cmp #$87
-beq @beam
-cmp #$83
-bcc @flat
 lda $dd
 and #$0c
-beq @flat
-and #$08
-bne @up
+bne @aiming
+rts
+.org ab84
+aiming:
+ldy $0768
+cpy #$83
+bcc @flat
+cpy #$87
+beq @beam
+; Down with no horizontal input only works in midair.
 lda $dd
 and #$03
-bne @down
-lda $5d9f
-beq @flat
-down:
-lda #$04
-bne @direction
-up:
-lda #$fc
-direction:
-sta $5db4,x
-lda $dd
-and #$03
-beq @vertical
-lda $5dac,x
-bmi @diagLeft
-dec $5dac,x
 bne @diagonal
-diagLeft:
-inc $5dac,x
-diagonal:
-lda $5db4,x
-bmi @diagUp
-dec $5db4,x
-rts
-diagUp:
-inc $5db4,x
-rts
+lda $5d9f
+bne @vertical
 beam:
 lda $dd
 and #$08
 beq @flat
-lda #$fc
-sta $5db4,x
 vertical:
 lda #$80
 sta $5dac,x
+ldy #$04
+bne @sign
+diagonal:
+lda $5dac,x
+bmi @aimLeft
+dec $5dac,x
+bne @three
+aimLeft:
+inc $5dac,x
+three:
+ldy #$03
+sign:
+lda $dd
+and #$08
+beq @save
+tya
+eor #$ff
+tay
+iny
+save:
+tya
+sta $5db4,x
 flat:
 rts
 """
 
 COINS="""
 jsr $a985
-jsr $ac5b
+jsr $ac55
 collect:
 ; RemoveCoin_Axe takes over buffer 2. Never replace a pending transfer.
 lda $0774

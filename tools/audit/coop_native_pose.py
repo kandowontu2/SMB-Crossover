@@ -12,8 +12,8 @@ def extension(image):
     from coop_pair_menu import MENU
     consume=0xa880+assemble(MENU,0xa880).index(bytes.fromhex('a9008d087360'))
     gate=assemble(GATE.replace('CONSUME',f'${consume:04x}'),0xac3e)
-    assert len(gate)==29
-    tail=gate+assemble(READER,0xac5b)
+    assert len(gate)==23
+    tail=gate+assemble(READER,0xac55)
     code=assemble(COINS,0xab92)
     assert code[58:121]==bytes([234])*63
     return ((0xb92,code[:58]),(0xc0b,code[121:]),(0xc3e,tail))
@@ -24,13 +24,12 @@ bne @pit
 lda $5fe7
 bne @deny
 ldx #$0d
-jmp $ab42
+bne @commit
 pit:
 dex
 bne @deny
-lda $5fe0
-bne @deny
 ldx #$09
+commit:
 jmp $ab42
 deny:
 jmp CONSUME
@@ -65,10 +64,15 @@ and #$03
 stride:
 tax
 pose:
-lda $c8c6,x
+lda $04
+cpx #$07
+adc #$00
+cpx #$03
+bne @publish
+lda $05
+publish:
 sta $014e
 ldy #$00
-sty $73e7
 inc $0146
 pointer:
 bit $5da2

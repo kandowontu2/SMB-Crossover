@@ -40,6 +40,29 @@ def check_transitions(image):
                 assert m[0x5daa]==form and m[0x5dac]==0
     return 39
 
+def check_rejoin(image):
+    """Cover wrapped lead heights and all partner sizes at camera catch-up."""
+    from py65.devices.mpu6502 import MPU
+    cpu=MPU()
+    m=cpu.memory
+    start=16+43*8192
+    code=image[start:start+8192]
+    m[0xa000:0xc000]=code
+    entry=0xa000+code.index(bytes.fromhex('ae71058e9d5da5bd'))
+    for form in range(3):
+        for y in range(256):
+            m[0x571],m[0xbd],m[0x5daa]=96,y,form
+            m[0x5d9f],m[0x5db9]=251,60
+            cpu.pc=entry
+            cpu.stPushWord(0x7fff)
+            for _ in range(20):
+                cpu.step()
+                if cpu.pc==0x8000:break
+            assert cpu.pc==0x8000 and cpu.sp==255
+            assert m[0x5d9d:0x5da0]==[96,max(48,(y+16)&255),0]
+            assert m[0x5daa]==form and m[0x5db9]==0
+    return 768
+
 def check_swimming(image):
     """Exercise P2 through the renderer handoff in a synthetic empty room."""
     from py65.devices.mpu6502 import MPU
@@ -105,6 +128,10 @@ def run(fire=False,both=False,impact=False,natural=False,guests=False,luigi=Fals
     if fire and guests:receipt='coop-vehicles-fire.json' if guests==VEHICLES else 'coop-dkjr-fire.json'
     if mega=='proto':receipt="coop-p2-proto.json"
     if mega=='pit':receipt="coop-p2-pit.json"
+    if mega=='gbpit':receipt="coop-p2-gbpit.json"
+    if mega=='pitpair':
+        guests=('PIT','GB PIT')
+        receipt='coop-pit-pair.json'
     if mega=='samus':receipt="coop-p2-samus.json"
     if mega in ('bill','lance'):receipt=f"coop-p2-{mega}.json"
     if mega=='contra':
@@ -114,6 +141,9 @@ def run(fire=False,both=False,impact=False,natural=False,guests=False,luigi=Fals
     if camera:receipt="coop-camera.json"
     if alt:receipt=f"coop-p2-{alt}.json"
     if stage:receipt="coop-stage-powered.json" if stage=='powered' else "coop-stage.json"
+    if stage and mega:
+        assert stage is True and mega in ('pit','gbpit')
+        receipt=f'coop-stage-{mega}.json'
     if mirror:
         assert not any((fire,natural,guests,luigi,mega,camera,alt,delay,shell)) and stage in (False,True)
         receipt='coop-mirror-stage.json' if stage else 'coop-mirror.json'
@@ -306,7 +336,7 @@ end),emu.eventType.endFrame)
             else:
                 from coop_mushroom_probe import route
             text=route(text,alt)
-        if guests and mega!='contra':
+        if guests and mega not in ('contra','pitpair'):
             from coop_guests import route
             text=route(text,args[1],luigi)
             if fire and guests!=VEHICLES:
@@ -365,7 +395,7 @@ end),emu.eventType.endFrame)
 """+text[b:]
         elif stage:
             from coop_stage import route
-            text=route(text,stage=='powered')
+            text=route(text,stage=='powered',mega)
         if natural:
             from coop_natural import route
             text=route(text)
@@ -394,6 +424,8 @@ end),emu.eventType.endFrame)
  assert(qm.titleHint=='START  P2 CO-OP','Co-op title hint '..qm.titleHint)
  press(16);ready(function()return r(0x7307)==2""")
         assert 'qm.titleHint=' in text
+        from coop_alias_checks import alias_guard
+        text+=alias_guard('exec')
         text=text.replace("'Physical bound'", "'Physical bound '..string.format('%x/%x n=%d',emu.getState()['cpu.pc'],r(0x6002),#(qm.stage_Main_costs or {}))")
         return text
     import subprocess
@@ -436,7 +468,7 @@ end),emu.eventType.endFrame)
         return
     if stage:
         from coop_stage import check
-        check(result,stage=='powered',receipt,mirror)
+        check(result,stage=='powered',receipt,mirror,mega)
         return
     if alt:
         if alt in ('link','z2','simon'):
@@ -503,6 +535,7 @@ end),emu.eventType.endFrame)
     result['sample_format']='hex engine p1x p1y pad1 pad2 scroll join p2screenX p2top p2vy p2previous lastScroll OAM16..23'
     result['synthetic_goomba_checks']=check_contacts()
     result['synthetic_swim_checks']=check_swimming(image)
+    result['synthetic_rejoin_checks']=check_rejoin(image)
     result['synthetic_shell_checks']=check_shells(image)
     from coop_contact_checks import check as check_hazards
     result['synthetic_hazards']=check_hazards(image)

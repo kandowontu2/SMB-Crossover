@@ -140,7 +140,7 @@ def check(image):
     assert m[0x9d31]==m[0x9d57]==0x8d
     m[0x9d31]=m[0x9d57]=0x60
     coins=0
-    load(109,'20 85 a9 20 5b ac ad 74 07')
+    load(109,'20 85 a9 20 55 ac ad 74 07')
     for page in (0,1):
         for scroll in (0,159,160,255):
             for tile in (1,193,194,195,196):

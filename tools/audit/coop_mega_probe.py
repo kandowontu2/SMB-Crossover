@@ -52,7 +52,26 @@ def route(text,row,mode):
    assert(r(0x6c05)==qm.leadVariant and r(0x72da)==3,'P1 identity or music changed')
   end
   qm.phaseNow=""")
-    if mode=='pit':
+    pair=mode=='pitpair'
+    if pair:
+        mode='pit' if row['name']=='GB PIT' else 'gbpit'
+        text=text.replace('#audio.frames<=192','#audio.frames<=400')
+        a=text.index(" assert(r(0x7309)==0,'P1 input during P2 selection')")
+        b=text.index(' qm.pair_selection=',a)
+        text=text[:a]+"""
+ assert(r(0x7309)==6,'P2 Pit selection')
+ qm.leadVariant=r(0x5fe0)
+ pairPad=32
+ for j=1,4 do coroutine.yield() end
+ pairPad=0
+ for j=1,15 do coroutine.yield() end
+ assert(r(0x5fe0)==1-qm.leadVariant,'Pit alternate did not change')
+"""+text[b:]
+        text=text.replace("  qm.phaseNow=", """  if n>=30 then
+   assert(r(0x5fe0)==qm.leadVariant and r(0x76b)==1-qm.leadVariant and r(0x72da)==6,'Pit variant or music changed')
+  end
+  qm.phaseNow=""")
+    if mode in ('pit','gbpit') and not pair:
         text=text.replace(' qm.pair_selection=',""" for step=2,6 do
   pairPad=1
   for j=1,4 do coroutine.yield() end
@@ -61,12 +80,31 @@ def route(text,row,mode):
  end
  assert(r(0x7309)==6 and r(0x6002)==6 and r(0x5fe0)==0,'P2 Pit')
  qm.pair_selection=""")
+    if mode in ('pit','gbpit'):
+        if mode=='gbpit':
+            if not pair:
+                text=text.replace(' qm.pair_selection=',""" pairPad=32
+ for j=1,4 do coroutine.yield() end
+ pairPad=0
+ for j=1,15 do coroutine.yield() end
+ assert(r(0x5fe0)==1,'P2 GB Pit alternate')
+ qm.pair_selection=""")
+            text+="""
+emu.addMemoryCallback(guarded(function(a,v)
+ if not qm.stage_Main_costs or #qm.stage_Main_costs<=20 or r(15)~=8 or r(0x5d9c)~=194 then return end
+ local page=qm.upper*256+v
+ assert(r(0x5fe0)==0 and r(0x76b)==1,'Pit alternate leaked')
+ assert(page==808 or page==809 or page==812,'GB Pit CHR '..page..' low '..r(0x14e)..' mode '..r(0x73e7)..' area '..r(0x761)..' n '..#qm.stage_Main_costs)
+ qm.pages=qm.pages or {}
+ qm.pages[tostring(page)]=true
+end),emu.callbackType.write,0x5127)
+"""
         text+="""
 local previousC
 emu.addMemoryCallback(guarded(function(a)
  if emu.convertAddress(a).address//8192~=109 then return end
  previousC={r(0x7da1),emu.convertAddress(0xc000).address}
-end),emu.callbackType.exec,0xac5b)
+end),emu.callbackType.exec,0xac55)
 emu.addMemoryCallback(guarded(function(a)
  if emu.convertAddress(a).address//8192~=109 then return end
  assert(previousC and previousC[1]==r(0x7da1) and previousC[2]==emu.convertAddress(0xc000).address,'P2 C window restoration')
@@ -105,7 +143,7 @@ emu.addMemoryCallback(guarded(function(a,v)
 end),emu.callbackType.read,0xa980,0xab3f)
 """
     text=text.replace('right=n>=70','b=n==35 or n==43 or (n>=92 and n<97),right=n>=70')
-    if mode=='pit':
+    if mode in ('pit','gbpit'):
         text=text.replace('n==35 or n==43','(n>=35 and n<=40) or n==43')
     if mode in ('samus','bill','lance','contra'):
         text+="""
@@ -150,7 +188,7 @@ end),emu.callbackType.exec,0xa888)
  """)
     a=text.index('  if n>=30 then assert(qm.bank7')
     b=text.index('  qm.phaseNow=',a)
-    return text[:a]+"""
+    observe="""
   if n>=30 and n<=150 then
    local count=0
    local pellets=0
@@ -168,7 +206,14 @@ end),emu.callbackType.exec,0xa888)
    qm.poses=qm.poses or {}
    qm.poses[tostring(n)]={r(0x14e),qm.bank7,count,r(0x5dac),r(0x5dad),r(0x5db0),r(0x5db1),r(0x5d9e),r(0x6002),r(0x768)}
   end
-"""+text[b:]
+"""
+    if pair:
+        # Input callbacks can skip Main boundaries. Inspect the completed OAM.
+        marker="qm.stage_Main_costs[#qm.stage_Main_costs+1]=emu.getState()['cpu.cycleCount']-stageStart"
+        assert marker in text
+        text=text[:a]+text[b:]
+        return text.replace(marker,marker+"\n do local n=#qm.stage_Main_costs\n"+observe+"\n end\n").replace('or n==43 or','or (n>=43 and n<=47) or')
+    return text[:a]+observe+text[b:]
 
 def check(result,requested,receipt):
     mode=requested
@@ -177,13 +222,20 @@ def check(result,requested,receipt):
         if requested=='contra':
             assert q['leadVariant']==int(name=='LANCE BEAN')
             mode='bill' if q['leadVariant'] else 'lance'
+        if requested=='pitpair':
+            assert q['leadVariant']==int(name=='GB PIT')
+            mode='pit' if q['leadVariant'] else 'gbpit'
+        lead=6 if requested=='pitpair' else 3 if requested=='contra' else 0 if name=='MARIO' else 8
         poses=q['poses']
         print(name,poses['30'],poses['50'],poses['90'],poses['130'])
-        if mode=='pit':
+        if mode in ('pit','gbpit'):
             assert q['restores']>120
-            assert all(s[9]==9 and s[8]==(0 if name=='MARIO' else 8) for s in poses.values())
-            assert poses['30'][::2][:2]==[213,4] and poses['90'][::2][:2]==[213,4]
-            assert any(s[0]==214 and s[2]==6 for s in poses.values()),poses
+            assert all(s[9]==9 and s[8]==lead for s in poses.values())
+            if mode=='gbpit':
+                assert set(q['pages'])=={'808','809','812'}
+            base=40 if mode=='gbpit' else 213
+            assert poses['30'][::2][:2]==[base,4] and poses['90'][::2][:2]==[base,4]
+            assert any(s[0]==base+1 and s[2]==6 for s in poses.values()),poses
         elif mode in ('samus','bill','lance'):
             assert q['restores']>120
             aim=q['aim']
@@ -211,13 +263,13 @@ def check(result,requested,receipt):
                 assert any(a[1]==b[1] and a[2]!=b[2] and a[0]<b[0] and a[4]<b[4]
                            for a in shots for b in shots),shots
         for row in poses.values():
-            assert row[8:]==[3 if requested=='contra' else 0 if name=='MARIO' else 8,{'proto':129,'samus':135,'bill':131,'lance':133,'pit':9}.get(mode,1)],row
+            assert row[8:]==[lead,{'proto':129,'samus':135,'bill':131,'lance':133,'pit':9,'gbpit':9}.get(mode,1)],row
             assert row[2]>0,row
         if mode in ('bill','lance'):
             stand,jump=(([34,27,10],[37,30,5]) if mode=='bill' else ([117,81,12],[124,86,6]))
             assert poses['30'][:3]==stand and poses['90'][:3]==jump
-        elif mode=='pit':
-            assert poses['40'][:3]==[214,125,6],poses['40']
+        elif mode in ('pit','gbpit'):
+            assert poses['40'][::2][:2]==[base+1,6],poses['40']
         elif mode=='samus':
             assert poses['30'][:3]==[154,101,11] and poses['90'][:3]==[159,106,10]
         elif mode=='proto':
@@ -238,7 +290,9 @@ def check(result,requested,receipt):
         assert poses['90'][7]<poses['30'][7]
     result['scope']='Private opening only. Controller two chooses Mega Man, runs, jumps, fires two level shots, P1 Mario/Luigi retained. No palette or full moveset certification.'
     result['mega_checks_passed']=True
-    if mode=='pit':result['scope']='P2 Pit native sprite tables, C window restoration, jump and two shared ranged shots. Opening only.'
+    if mode in ('pit','gbpit'):result['scope']='P2 Pit native sprite tables, C window restoration, jump and two shared ranged shots. Opening only.'
+    if mode=='gbpit':result['scope']=result['scope'].replace('P2 Pit','P2 GB Pit')
+    if requested=='pitpair':result['scope']='Pit and GB Pit in both orders, independent variants, P1 music owner, P2 jump and two shots.'
     if mode=='proto':result['scope']=result['scope'].replace('Mega Man','Proto Man')
     if mode=='samus':result['scope']=result['scope'].replace('Mega Man','Samus')
     if mode in ('bill','lance'):result['scope']=result['scope'].replace('Mega Man',mode.title())

@@ -36,7 +36,7 @@ def route(text,row,luigi):
   pairPad=0
   for n=1,12 do coroutine.yield()end
  end
- if SLOT>6 or SLOT==6 and r(0x5fe0)~=0 or SLOT==5 and r(0x5fe7)~=0 or SLOT==2 and r(0x5fee)~=0 then
+ if SLOT>6 or SLOT==5 and r(0x5fe7)~=0 or SLOT==2 and r(0x5fee)~=0 then
   checkTurn('P2','LOCK')
   edge(16)
   assert(r(0x7307)==2 and r(0x76a)==2,'Locked start escaped')
@@ -232,10 +232,6 @@ end),emu.callbackType.write,0x5124,0x5130)
   end""")
         text+="""
 local beforeSwap=nil
-emu.addMemoryCallback(guarded(function(a)
- local bank=emu.convertAddress(a).address//8192
- assert((bank~=43 and bank~=109 and bank~=110 and bank~=119 and bank~=120) or a>=0xebcc and (bank==110 or a<0xec0b),'Co-op alias '..bank..'/'..a)
-end),emu.callbackType.exec,0xe880,0xed09)
 emu.addMemoryCallback(guarded(function(a)
  if emu.convertAddress(a).address//8192~=120 or r(0x6002)~=18 then return end
  if a==0xa965 and not beforeSwap then

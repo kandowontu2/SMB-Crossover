@@ -8,6 +8,20 @@ import compose_deferred_music_1226 as C
 import qualify_deferred_music_native_1226 as N
 import qualify_deferred_observed_native_1226 as O
 
+def alias_guard(*events):
+    """Catch calls through E to A-window code, including during lives loading."""
+    return """
+local function guardCoop(a)
+ local p=emu.convertAddress(a)
+ if not p or p.memType~=emu.memType.nesPrgRom then return end
+ local bank=p.address//8192
+ if bank~=43 and bank~=109 and bank~=110 and bank~=119 and bank~=120 then return end
+ if bank==110 and ((a>=0xeb68 and a<0xeb84) or a>=0xebc8) then return end
+ if a>=0xebcc and a<0xec0b then return end
+ error(string.format('Co-op alias %d/$%04x',bank,a))
+end
+"""+''.join(f'emu.addMemoryCallback(guarded(guardCoop),emu.callbackType.{event},0xe880,0xed09)\n' for event in events)
+
 def run():
     base=N.Lives.T.B.ROM.read_bytes()
     assert N.H(base)=='0293b56c55700e0ae3627921847c9475acbc3deae64cdbdc04ea0e28336dbb39'
@@ -35,13 +49,15 @@ def run():
     ranges.append((109,0xb42,len(K.assemble(M.COMMIT,0xab42))))
     from coop_native_pose import extension
     ranges.extend((109,i,len(data)) for i,data in extension(trial))
-    ranges=[s for s in ranges if s[0]!=43]
+    ranges=[s for s in ranges if s[0] not in (43,110)]
+    ranges.extend((110,a,b-a) for a,b in ((0x880,0xb68),(0xb84,0x880+len(K.assemble(K.SHOTS,0xa880)))))
     ranges.extend((43,a,b-a) for a,b in ((0x880,0xbcc),(0xc0b,0xd0a)))
     for bank in (43,109,110,119,120):
         at=16+bank*8192
         for a,b in ((0xbcc,0xd0a if bank==110 else 0xc0b),(0xd0a,0xe37)):
             assert trial[at+a:at+b]==base[at+a:at+b]
     ranges.append((14,0x42e,44))
+    ranges.extend([(30,0x1dbb,3),(30,0x1e2b,28)])
     ranges.extend([(66,0xdae,1),(66,0xdcf,18)])
     for bank,start,size in ranges:
         at=16+bank*8192+start
@@ -74,16 +90,7 @@ emu.addMemoryCallback(guarded(function(a,v)
  local k=tostring(v&127)
  lazy.tags[k]=(lazy.tags[k] or 0)+1
 end),emu.callbackType.write,0x5117)
-local function guardContra(a)
- local p=emu.convertAddress(a)
- if p and p.memType==emu.memType.nesPrgRom then
-  local bank=p.address//8192
-  assert((bank~=43 and bank~=109 and bank~=110 and bank~=119 and bank~=120) or a>=0xebcc and (bank==110 or a<0xec0b),'Co-op alias '..bank..'/'..a)
- end
-end
-emu.addMemoryCallback(guarded(guardContra),emu.callbackType.exec,0xe880,0xed09)
-emu.addMemoryCallback(guarded(guardContra),emu.callbackType.read,0xe880,0xed09)
-"""
+"""+alias_guard('exec','read')
     cases=[dict(route="Down from initial row through first wrap",kind=0,cue=0)]
     with patch.object(O,'controller',observer):
         report=O.verify(trial,cases,receipt_name='coop-alias-sound.json')

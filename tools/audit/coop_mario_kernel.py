@@ -36,6 +36,17 @@ def assemble(source,base):
 
 def probe(parent):
     image=bytearray(parent)
+    # The Pit entry at BE28 jumps to its replacement at DDE6. Relocate the
+    # lead form query into its retired body, keeping the entire call in A30
+    # even when different DMC pages occupy E. All internal branches are local.
+    base=16+30*8192
+    query=bytes.fromhex('adfd6b f004 ad016c 60 8d6a01 a9cb 8d6c01 a9a6 8d6d01 a986 205a01 60')
+    at=16+127*8192+0xb68
+    assert image[at:at+28]==query
+    assert image[base+0x1dbb:base+0x1dbe]==bytes.fromhex('2068eb')
+    assert image[base+0x1e28:base+0x1e50]==bytes.fromhex('4ce6dd')+bytes([234])*37
+    image[base+0x1dbb:base+0x1dbe]=bytes.fromhex('202bbe')
+    image[base+0x1e2b:base+0x1e47]=query
     hook=16+126*8192+0x41a
     old=bytes.fromhex('ad3b01 f007 ad3c01 c90d 9019 8d6a01 a9b4 8d6c01 a9a7 8d6d01 a9d6 205a01 a900 8d3c01 f003 ee3c01 a900 8d3b01')
     assert image[hook:hook+len(old)]==old
@@ -79,6 +90,11 @@ def mount(image,bank,source):
             image[a:a+len(data)]=data
     limit={43:0xd0a,110:0xbcc}.get(bank,0xb42)
     assert len(code)<=limit-0x880,len(code)
+    if bank==110:
+        # P1's extended-guest renderer calls EB68 while DMC maps E110.
+        lo,hi=0xb68-0x880,0xb84-0x880
+        assert code[lo:hi]==bytes([234])*(hi-lo)
+        code[lo:hi]=image[reference+lo:reference+hi]
     if bank==43:
         # PRG29 calls the seven original nine-byte audio leaves through E.
         # Never let an enlarged pre-gap routine be silently truncated.
@@ -673,10 +689,8 @@ lda #$03
 ldy #$08
 bne @score
 bounce:
-pha
-lda #$fc
-sta $5d9f
-pla
+ldy #$fc
+sty $5d9f
 ldy #$04
 score:
 sta $010d,x
@@ -702,10 +716,10 @@ sta $47,x
 lda #$fd
 sta $5d9f
 tya
-sec
+; CPY at eligible supplied carry. DEC and the stores preserve it.
 sbc #$04
 ldy #$04
-jmp @score
+bne @score
 hurt:
 lda #$40
 sta $5da8
@@ -719,17 +733,20 @@ stx $5d9d
 lda $bd
 clc
 adc #$10
+; Never rejoin inside the synthetic HUD roof, even with a tall body.
+cmp #$30
+bcs @inside
+lda #$30
+inside:
 sta $5d9e
 lda #$00
 sta $5d9f
 sta $5db9
 rts
 face:
+ldy $5da9
+cpy $5d9d
 ldy #$01
-pha
-lda $5da9
-cmp $5d9d
-pla
 bcs @speed
 iny
 eor #$ff

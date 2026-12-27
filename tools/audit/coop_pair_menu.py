@@ -160,6 +160,27 @@ sta $0146
     assert len(after)==len(before)
     image[at:at+len(before)]=after
 
+SAVE_LEAD="""
+ldx $7309
+; The partner form is uninitialized until both selections commit.
+lda $7ffc
+and #$80
+sta $5daa
+lda $6002
+sta $0767
+lda $730a
+asl a
+ora $73f8
+sta $0769
+lda $73dd
+sta $076b
+lda $6c05
+sta $5dab
+stx $076c
+inc $076a
+rts
+"""
+
 MENU="""
 ldy $7307
 bne @route
@@ -187,6 +208,8 @@ lda $dc,x
 dex
 bne @edges
 ldx $7309
+cpx #$06
+beq @edges
 cpx #$05
 bcs @mask
 cpx #$02
@@ -213,23 +236,15 @@ beq @second
 return:
 rts
 save:
-ldx $7309
-; The partner form is uninitialized until both selections commit.
-lda $7ffc
-and #$80
-sta $5daa
-lda $6002
-sta $0767
-lda $730a
-asl a
-ora $73f8
-sta $0769
-lda $73dd
-sta $076b
-lda $6c05
-sta $5dab
-stx $076c
-inc $076a
+lda $5fe0
+sta $0768
+sta $016a
+lda #$db
+sta $016c
+lda #$ac
+sta $016d
+lda #$f7
+jsr $015a
 lda $dd
 sta $6003
 jmp @consume
@@ -288,6 +303,13 @@ accept:
 ldx $6002
 chosen:
 jmp $ab42
+.org a960
+ldy $0768
+stx $0768
+lda $5fe0
+sty $5fe0
+sta $076b
+rts
 """
 
 COMMIT="""
@@ -319,7 +341,7 @@ sta $730a
 lda #$00
 rol a
 sta $73f8
-stx $0768
+jsr $a960
 lda #$c2
 sta $0767
 ; Publish the restored lead before running the foreground loader.
@@ -361,11 +383,8 @@ ldy $7309
 beq @brother
 regular:
 cpy #$06
-bcc @castle
-bne @locked
-lda $5fe0
 beq @available
-bne @locked
+bcs @locked
 castle:
 cpy #$05
 bcc @early
