@@ -61,6 +61,7 @@ def run(fire=False,both=False,impact=False,natural=False,guests=False,luigi=Fals
         if guests[0]=='ROLL':receipt='coop-roll-luigi.json' if luigi else 'coop-roll.json'
         if guests[0] in ('TOAD','PEACH'):receipt='coop-mushroom-luigi.json' if luigi else 'coop-mushroom.json'
     if mega:receipt="coop-p2-mega.json"
+    if fire and guests:receipt='coop-dkjr-fire.json'
     if mega=='proto':receipt="coop-p2-proto.json"
     if mega=='helmet':receipt="coop-p2-helmet.json"
     if camera:receipt="coop-camera.json"
@@ -203,6 +204,25 @@ end),emu.eventType.endFrame)
         if guests:
             from coop_guests import route
             text=route(text,args[1],luigi)
+            if fire:
+                assert guests==('DONKEY KONG JR',) and not luigi
+                text=text.replace('r(0x768)==8 and 132 or 14','r(0x768)==8 and 132 or 12')
+                text=text.replace('qm.present=(qm.present or 0)+1',"""
+  qm.present=(qm.present or 0)+1
+  if n>=48 and n<=56 and r(0x13c)==0 then
+   assert(r(0x147)==18 and r(0x73e0)<128 and qm.bank0==14,'Fireball page')
+   assert(r(0x14d)==193 and r(0x73e6)==131,'DK Jr effects changed')
+   local seen=0
+   for i=0x210,0x2fc,4 do
+    if r(i+1)==60 or r(i+1)==62 then
+     for j=0,1 do
+      if r(i+3)==r(0x5dae+j) and r(i)==r(0x5db0+j) then seen=seen+1 end
+     end
+    end
+   end
+   assert(seen==2,'P2 fireball sprites '..seen)
+   qm.twoVisible=n
+  end""")
             if delay:
                 at=16+1048576+743*1024+768
                 expected=','.join(map(str,image[at:at+256]))
@@ -271,6 +291,7 @@ end),emu.eventType.endFrame)
         return
     if guests:
         from coop_guests import check
+        if fire:assert result['rows']['DONKEY KONG JR']['receipt']['qm'].get('twoVisible')
         check(result,luigi,receipt)
         return
     if natural:

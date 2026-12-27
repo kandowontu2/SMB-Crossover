@@ -50,9 +50,10 @@ ora #$20
 sta $0105
 run:
 ldx #$01
+lane:
 jsr @tick
 dex
-jsr @tick
+bpl @lane
 end:
 lda $071f
 sta $5db7
@@ -121,17 +122,6 @@ rts
 draw:
 lda $013c
 bne @return
-lda #$12
-cmp $014d
-bne @publish
-bit $73e6
-bpl @published
-publish:
-sta $014d
-lda #$00
-sta $73e6
-inc $0146
-published:
 ldy #$fc
 find:
 lda $0200,y
@@ -157,9 +147,27 @@ sta $0201,y
 lda #$03
 bne @attr
 ball:
+; DK Jr uses slots 4-6 for body and effects and leaves slot 0 unused.
+; The shared world pages in slots 1-3 must stay untouched.
+lda $6002
+cmp #$28
+beq @junior
+lda #$12
+sta $014d
+lda #$00
+sta $73e6
+lda #$bd
+bne @pattern
+junior:
+lda #$12
+sta $0147
+lda #$3c
+pattern:
+inc $0146
+sta $09
 lda $0e
 and #$02
-ora #$bd
+ora $09
 sta $0201,y
 lda $0e
 and #$04
@@ -180,14 +188,14 @@ and #$f0
 adc #$e0
 sta $5db8
 lda $5dae,x
-clc
-adc #$04
+; Valid rows $20..$e0 plus $e0 always set carry.
+adc #$03
 adc $071f
 tay
 lda $071d
 adc #$00
 and #$01
-sta $5db9
+pha
 tya
 lsr a
 lsr a
@@ -196,19 +204,19 @@ lsr a
 clc
 adc $5db8
 tay
-lda $5db9
+pla
 beq @even
 lda $03d0,y
 jmp @filter
 even:
 lda $0300,y
 filter:
-cmp #$c2
 beq @air
-cmp #$00
-rts
+cmp #$c2
+bne @solid
 air:
 lda #$00
+solid:
 rts
 hit:
 ldy #$05
