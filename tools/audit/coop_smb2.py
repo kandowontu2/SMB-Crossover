@@ -11,6 +11,7 @@ def route(text,row,mode):
     from coop_ff import route as original
     i=MODES.index(mode)
     text=original(text,row,'fighter')
+    text=text.replace('a=n>=80 and n<93','a=n>=80 and n<168')
     return (text.replace('{4,4,1,1,1,1}','{4,4,4,1,1,1,1,1,1,1}')
             .replace('==21 and r(0x6002)==22','==24 and r(0x6002)==25')
             .replace('for j=1,4 do\n  if r(0x5fef)','for j=1,8 do\n  if r(0x5fef)')
@@ -27,6 +28,12 @@ def check_opening(result,mode,receipt):
         for n in ('30','90'):
             assert q['poses'][n][:3]==[PAGES[i]%256,PAGES[i]%256,5 if i<4 else 4],q['poses'][n]
         assert q['poses']['90'][7]<q['poses']['30'][7]
+        heights=[q['poses'][str(n)][7] for n in range(81,151)]
+        assert min(heights)=={'s2luigi':50,'mama':81}.get(mode,108)
+        # Gravity's first zero-velocity update probes one pixel down.
+        plateau=heights[-36:]
+        print(name,mode,min(heights),plateau[0],plateau[-1])
+        assert (len(set(plateau))==1 and plateau[0]<=min(heights)+1)==(mode in ('s2peach','lina'))
         assert all(p[8:]==[0 if name=='MARIO' else 8,209+2*i] for p in q['poses'].values())
     print(mode,'both leads passed')
 
@@ -68,11 +75,37 @@ def records(image):
 
 def reader(image):
     code=assemble("""
+; Every full land jump passes -6, including launch on a gravity tick.
+; Swims and stomps start at -3 and -4. Run before retained-OAM skip.
+lda $5d9f
+cmp #$fa
+bne @ready
+lda $5db9
+bne @ready
+ldx $0768
+cpx #$d7
+beq @float
+cpx #$db
+beq @float
+cpx #$df
+beq @high
+cpx #$d3
+bne @ready
+dec $5d9f
+high:
+dec $5d9f
+; Negative until resetV. The hover path falls through to gravity for
+; a negative countdown, so holding A cannot freeze a high jumper.
+dec $5db9
+bne @ready
+float:
+lda #$3c
+sta $5db9
+ready:
 lda $013c
-beq @active
-jmp $a895
-active:
+bne @resume
 jsr @render
+resume:
 jmp $a895
 render:
 lda $7da1
@@ -175,10 +208,53 @@ def check(image):
         count+=1
     return count
 
+def check_jumps(image):
+    """Run both physical code banks through the real motion-to-guest handoff."""
+    banks={n:image[16+n*8192:16+(n+1)*8192] for n in (43,120)}
+    cpu=MPU(memory=bytearray(65536))
+    m=cpu.memory
+    def jump(i,phase,held,water):
+        bank=80 if i<4 else 125
+        m[0xc000:0xe000]=image[16+bank*8192:16+(bank+1)*8192]
+        m[:0x8000]=bytes(32768)
+        m[0x3b0:0x3c0]=bytes([0x51])*16
+        m[0x768],m[0x706],m[15]=209+2*i,water,8
+        m[0x5d9c:0x5da0]=bytes((194,96,192,0))
+        m[0x5da3]=phase
+        trace=[]
+        for frame in range(160):
+            m[0xdd]=128 if frame==0 or held else 0
+            m[0x13c]=frame%3
+            m[0x200:0x300]=bytes([248])*256
+            for n in (43,120):
+                m[0xa000:0xc000]=banks[n]
+                cpu.pc=0xa880
+                for _ in range(1800):
+                    if cpu.pc==0x15a:break
+                    cpu.step()
+                assert cpu.pc==0x15a and cpu.sp==255 and cpu.a==(248 if n==43 else 237),(i,n,frame,cpu)
+            trace.append((m[0x5d9e],m[0x5d9f],m[0x5db9]))
+            if trace[-1]==(192,0,0):break
+        assert trace[-1]==(192,0,0) and trace[0][0]<192,(i,phase,trace[-4:])
+        return trace
+    count=0
+    for phase,held,water in product(range(4),(0,1),(0,1)):
+        traces=[jump(i,phase,held,water) for i in range(8)]
+        count+=8
+        assert traces[0]==traces[2]==traces[4]==traces[6]
+        assert traces[3]==traces[5]
+        if water:
+            assert all(t==traces[0] for t in traces)
+        else:
+            assert min(traces[1])[0]<min(traces[7])[0]<min(traces[0])[0]
+            assert len(traces[3])-len(traces[0])==60*held
+            assert sum(1 for _,v,h in traces[3] if v==0 and 0<h<60)==59*held
+    return count
+
 if __name__=='__main__':
     import coop_alias_checks as audit
     from coop_menu_matrix import check as menu
     from roster_madeline_1226 import roster
     raw=audit.N.Lives.T.B.ROM.read_bytes()
     image=audit.M.compose(audit.K.probe(raw))
-    print(check(image),menu(image,roster(audit.C.source_parent(raw)))['accepted'])
+    print(check(image),check_jumps(image),menu(image,roster(audit.C.source_parent(raw)))['accepted'])

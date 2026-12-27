@@ -75,7 +75,7 @@ def route(text,powered,partner=False):
 """+text[b:]
     if (not partner or partner=='mike') and not powered:
         script=script.replace('if x<1780 then','if x<1745 then')
-    if partner in ('rygar','samus','black') or partner in ROW_TWO:
+    if partner in ('rygar','samus','black','s2luigi') or partner in ROW_TWO:
         # Release run sooner so Luigi can land before the next Goomba.
         script=script.replace('x>=1480','x>=1400')
     if partner in MODES+('fighter','white','thief'):

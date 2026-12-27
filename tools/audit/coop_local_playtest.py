@@ -17,6 +17,7 @@ def run():
     assert digest==proof['candidate']
     import coop_smb2 as s2
     assert s2.check(image)==144
+    assert s2.check_jumps(image)==128
     for mode in s2.MODES:
         opening,stage=read('p2-'+mode),read('stage-'+mode)
         assert opening['candidate_SHA256']==stage['candidate_SHA256']==digest
