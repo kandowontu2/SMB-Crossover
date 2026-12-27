@@ -25,6 +25,8 @@ Use Left and Right to move and A to jump. Tap B for each shot. P2 can have two s
 
 Underwater, tap A on controller 2 for each stroke. Holding A lets P2 sink again.
 
+P2 can collect coins by passing through their centers. Both players share the coin counter. The controller test in `coop-coins.json` puts three coins at ground level in 1-1 and checks the return trip for duplicate credit. Underwater coins and the second block-buffer page have separate simulated checks.
+
 ## Remaining checks
 
 Mesen verified independent and simultaneous strokes in both Mario/Luigi orders. The test ROM redirects the opening area to the 2-2 water room, so the entry pipe and full crossing remain untested. See `coop-swim.json`. Separate simulated checks cover all ten partners, three form values and four gravity phases.

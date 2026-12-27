@@ -80,7 +80,7 @@ def mount(image,bank,source):
         for lo,hi in ((0,0xdc8-0xb50),(0xdd4-0xb50,len(extra))):
             assert image[at+lo:at+hi]==image[ref+lo:ref+hi]
             image[at+lo:at+hi]=extra[lo:hi]
-    limit={43:0xd0c,110:0xbf0}.get(bank,0xb42)
+    limit={43:0xd0c,110:0xbd0}.get(bank,0xb42)
     assert len(code)<=limit-0x880,len(code)
     assert image[start:start+len(code)]==image[reference:reference+len(code)]
     image[start:start+len(code)]=code
@@ -412,6 +412,8 @@ even:
 lda $0300,x
 filter:
 cmp #$c2
+beq @air
+cmp #$c3
 beq @air
 cmp #$00
 done:
@@ -781,7 +783,7 @@ rts
 # Keep $5d9e at the lower
 # row so growth and shrinking never change the feet or floor probes.
 DRAW="""
-jsr @body
+jsr $ab92
 sta $016a
 lda #$80
 sta $016c

@@ -33,6 +33,8 @@ def run():
     ranges.append((120,0xb50,0xdc8-0xb50))
     ranges.append((120,0xdd4,0xba0+len(contra_records())-0xdd4))
     ranges.append((109,0xb42,len(K.assemble(M.COMMIT,0xab42))))
+    from coop_pair_shots import COINS
+    ranges.append((109,0xb92,len(K.assemble(COINS,0xab92))))
     from coop_second_guest import POINTER,samus_records
     from coop_second_guest import link_extension,PARTNER_POINTER
     ranges.append((119,0xb42,0x150+len(link_extension(K.assemble(PARTNER_POINTER,0xac92)))))
@@ -88,12 +90,12 @@ local function guardContra(a)
  local p=emu.convertAddress(a)
  if p and p.memType==emu.memType.nesPrgRom then
   local bank=p.address//8192
-  assert((bank~=120 or a>=0xedc8 and a<0xedd4) and (bank~=109 or a>=0xeb92) and (bank~=43 or a>=0xed00) and (bank~=110 or a>=0xebf0),'Audio entered co-op extension '..a)
+  assert((bank~=120 or a>=0xedc8 and a<0xedd4) and (bank~=109 or a>=COIN_END) and (bank~=43 or a>=PHYS_END) and (bank~=110 or a>=0xebd0),'Audio entered co-op extension '..bank..'/'..a)
  end
 end
 emu.addMemoryCallback(guarded(guardContra),emu.callbackType.exec,0xeb42,0xee33)
 emu.addMemoryCallback(guarded(guardContra),emu.callbackType.read,0xeb42,0xee33)
-"""
+""".replace('COIN_END',str(0xeb92+len(K.assemble(COINS,0xab92)))).replace('PHYS_END',str(0xe880+len(K.assemble(K.SOURCE,0xa880))))
     cases=[dict(route="Down from initial row through first wrap",kind=0,cue=0)]
     with patch.object(O,'controller',observer):
         report=O.verify(trial,cases,receipt_name='coop-alias-sound.json')

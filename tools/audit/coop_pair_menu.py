@@ -111,6 +111,14 @@ def compose(parent):
     assert len(code)<=80
     assert image[at:at+len(code)]==image[ref:ref+len(code)]
     image[at:at+len(code)]=code
+    from coop_pair_shots import COINS
+    assert len(assemble(DRAW.split('body:')[0],0xa970))==21
+    code=assemble(COINS,0xab92)
+    assert len(code)<=0xd0c-0xb92
+    at+=80
+    ref+=80
+    assert image[at:at+len(code)]==image[ref:ref+len(code)]
+    image[at:at+len(code)]=code
     return bytes(image)
 
 def visible_start(image):

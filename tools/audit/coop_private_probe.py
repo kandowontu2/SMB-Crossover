@@ -123,6 +123,11 @@ def run(fire=False,both=False,impact=False,natural=False,guests=False,luigi=Fals
     from coop_mario_kernel import probe
     from coop_pair_menu import compose
     image=compose(probe(parent))
+    if stage=='coins':
+        receipt='coop-coins.json'
+        start=bytes.fromhex('50 21 07 81 47 24 57 00 63 01')
+        assert image.count(start)==1
+        image=image.replace(start,bytes.fromhex('50 21 5a 42 47 a4')+start[6:])
     if stage=='swim':
         receipt='coop-swim.json'
         areas=bytes.fromhex('25 29 c0 26 60 28 29 01 27 62')
@@ -310,7 +315,18 @@ end),emu.eventType.endFrame)
         if camera:
             from coop_camera import route
             text=route(text)
-        if stage=='swim':
+        if stage=='coins':
+            a=text.index(' emu.setInput({right=(n>=50')
+            b=text.index('end),emu.eventType.inputPolled)',a)
+            text=text[:a]+"""
+ emu.setInput({right=false,left=false,a=false,b=false},0,0)
+ emu.setInput({right=n>=45 and n<116,left=n>=120 and n<180},1,1)
+ qm.coins=qm.coins or {}
+ if n%20==0 then
+  table.insert(qm.coins,{n,r(0x75),r(0x5d9d),r(0x763),r(0x74b),r(0x3a5),r(0x3a6),r(0x3a7)})
+ end
+"""+text[b:]
+        elif stage=='swim':
             text=text.replace('r(0x754)==5','r(0x754)==1 and r(0x753)==0').replace('Ordinary 1-1','2-2 water fixture')
             a=text.index(' emu.setInput({right=(n>=50')
             b=text.index('end),emu.eventType.inputPolled)',a)
@@ -366,6 +382,18 @@ end),emu.eventType.endFrame)
     if shell:
         from coop_shell_probe import check
         check(result,receipt,shell)
+        return
+    if stage=='coins':
+        for row in result['rows'].values():
+            samples=row['receipt']['qm']['coins']
+            for n,x,u,count,tally,*tiles in samples:
+                expected=max(0,min(3,(n-40)//20))
+                assert x==40 and count==tally==expected,samples
+                assert tiles==[0]*expected+[194]*(3-expected),samples
+            assert samples[-1][2]<80 and samples[-4][2]>128
+        result['scope']='1-1 fixture substitutes a three-coin row for the first question block. Only P2 walks through the coins and back. Verify both shared tallies and block-buffer removal.'
+        result['fields']='update, P1 X, P2 X, coins, bonus tally, three metatiles'
+        Path('docs/qa',receipt).write_text(json.dumps(result,separators=(',',':'))+'\n')
         return
     if stage=='swim':
         for row in result['rows'].values():

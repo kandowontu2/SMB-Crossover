@@ -5,6 +5,8 @@ from py65.devices.mpu6502 import MPU
 def check(image):
     cpu=MPU()
     m=cpu.memory
+    native=16+8192*126
+    m[0x9d83:0x9d93]=image[native+0x1d83:native+0x1d93]
     def load(bank,signature):
         base=16+8192*bank
         page=image[base:base+8192]
@@ -130,4 +132,30 @@ def check(image):
                             m[0xdd]=0
                             m[0x5da2]^=64
                         trajectories+=1
-    return dict(contacts=contacts,shot_bounds=shots,trajectories=trajectories,sword_bounds=melee)
+    # Execute the native erase and tally increment. Stop before each banked
+    # renderer/scoring call, which the controller test exercises in Mesen.
+    m[0x9d2b:0x9d58]=image[native+0x1d2b:native+0x1d58]
+    assert m[0x9d31]==m[0x9d57]==0x8d
+    m[0x9d31]=m[0x9d57]=0x60
+    coins=0
+    load(109,'20 85 a9 ad 74 07')
+    for page in (0,1):
+        for scroll in (0,159,160,255):
+            for tile in (1,193,194,195,196):
+                for form in (0,1,2):
+                    for upper in (0,1):
+                        for busy in (0,6):
+                            m[:0x800]=[0]*0x800
+                            m[0x5d9c:0x5dbd]=[0]*33
+                            m[0x768]=5
+                            m[0x5d9d],m[0x5d9e],m[0x5daa]=88,128,form
+                            m[0x71d],m[0x71f],m[0x774]=page,scroll,busy
+                            column=(256*page+scroll+96)//16%32
+                            cell=0x300+(column//16)*208+column%16+96-upper*16
+                            m[cell]=tile
+                            run(0xab95)
+                            take=tile in (194,195) and not busy and (not upper or form>0)
+                            assert m[cell]==(0 if take else tile)
+                            assert m[0x74b]==m[0x104]==int(take)
+                            coins+=1
+    return dict(contacts=contacts,shot_bounds=shots,trajectories=trajectories,sword_bounds=melee,coin_cells=coins)

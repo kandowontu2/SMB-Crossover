@@ -95,7 +95,6 @@ bcs @gone
 sta $5db0,x
 terrain:
 lda $5db0,x
-clc
 adc #$08
 jsr @tile
 bne @gone
@@ -118,7 +117,6 @@ adc $5db2,x
 cmp #$e8
 bcs @gone
 sta $5db0,x
-clc
 adc #$0b
 jsr @tile
 beq @check
@@ -236,12 +234,14 @@ jmp @filter
 even:
 lda $0300,y
 filter:
-beq @air
+beq @solid
 cmp #$c2
-bne @solid
+beq @solid
+cmp #$c3
+solid:
+rts
 air:
 lda #$00
-solid:
 rts
 hit:
 ldy #$05
@@ -365,7 +365,7 @@ sta $0a
 lda $5d9d
 clc
 adc $5da5
-clc
+; Screen X <= $f0 plus probe offset <= $0c leaves carry clear.
 adc $071f
 and #$f0
 sta $75
@@ -467,5 +467,73 @@ vertical:
 lda #$80
 sta $5dac,x
 flat:
+rts
+"""
+
+COINS="""
+jsr $a985
+collect:
+; RemoveCoin_Axe takes over buffer 2. Never replace a pending transfer.
+lda $0774
+bne @skipCoin
+lda $5d9d
+clc
+adc #$08
+clc
+adc $071f
+tax
+lda $071d
+adc #$00
+lsr a
+txa
+and #$f0
+; Preserve page parity separately from the column shifts.
+bcc @firstPage
+lsr a
+lsr a
+lsr a
+lsr a
+ora #$d0
+bne @saveColumn
+firstPage:
+lsr a
+lsr a
+lsr a
+lsr a
+saveColumn:
+sta $09
+lda #$03
+sta $0a
+lda $5d9e
+clc
+adc #$08
+cmp #$20
+bcc @skipCoin
+cmp #$f0
+bcs @skipCoin
+and #$f0
+adc #$e0
+tay
+lda ($09),y
+jsr $9d83
+bcs @credit
+lda $5daa
+beq @skipCoin
+tya
+sec
+sbc #$10
+bcc @skipCoin
+tay
+lda ($09),y
+jsr $9d83
+bcc @skipCoin
+credit:
+sty $05
+lda $0d
+pha
+jsr $9d2b
+pla
+sta $0d
+skipCoin:
 rts
 """
