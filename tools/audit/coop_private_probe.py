@@ -9,13 +9,13 @@ def check_transitions(image):
     """Stop just before P2 physics or at the return to the native renderer."""
     from py65.devices.mpu6502 import MPU
     base=16+43*8192
-    code=image[base+0x880:base+0xd00]
+    code=image[base+0x880:base+0xd0c]
     step=0xa880+code.index(bytes.fromhex('ad 9d 5d 18 6d a1 5d'))
     for state in range(13):
         for form in range(3):
             cpu=MPU()
             m=cpu.memory
-            m[0xa880:0xad00]=code
+            m[0xa880:0xad0c]=code
             m[0x15a]=0x60
             m[0x767]=m[0x5d9c]=0xc2
             m[15],m[0x5d9d],m[0x5d9e],m[0x5daa]=state,96,112,form
@@ -39,6 +39,43 @@ def check_transitions(image):
                 assert cpu.pc==step and m[0x5d9c:0x5d9f]==[194,64,64]
                 assert m[0x5daa]==form and m[0x5dac]==0
     return 39
+
+def check_swimming(image):
+    """Exercise P2 through the renderer handoff in a synthetic empty room."""
+    from py65.devices.mpu6502 import MPU
+    base=16+43*8192
+    cases=0
+    for partner in (0,8,10,12,1,129,3,131,133,5):
+        for form in range(3):
+            for phase in range(4):
+                cpu=MPU()
+                m=cpu.memory
+                m[0xa880:0xad0c]=image[base+0x880:base+0xd0c]
+                m[15],m[0x768],m[0x706]=8,partner,1
+                m[0x5d9c:0x5da0]=[194,96,144,1]
+                m[0x5daa],m[0x5da3]=form,phase
+                def tick(pad):
+                    m[0xdd],m[0xdc]=pad,pad^128
+                    cpu.pc=0xa880
+                    for _ in range(1200):
+                        if cpu.pc==0x15a:break
+                        cpu.step()
+                    assert cpu.pc==0x15a and m[0xdc]==pad^128
+                    return m[0x5d9e]
+                assert tick(0)==145
+                assert tick(128)<145
+                for _ in range(18):tick(128)
+                assert m[0x5d9f]==1
+                y=tick(0)
+                assert tick(128)<y
+                for i in range(80):tick((i%2)*128)
+                assert m[0x5d9e]==32+16*bool(form)
+                m[0x706]=0
+                m[0x5d9e]=144
+                m[0x5d9f]=1
+                assert tick(0)>144 and tick(128)>145
+                cases+=1
+    return cases
 
 def run(fire=False,both=False,impact=False,natural=False,guests=False,luigi=False,mega=False,camera=False,stage=False,alt=None,delay=0,shell=False):
     fire=fire or impact
@@ -372,6 +409,7 @@ end),emu.eventType.endFrame)
     result['scope']='Private Mario pair opening only. P2 Start at title, both Mario/Luigi orders, separate jumps, opposite directions, crossing, landing and camera offset. OAM checked, no visual or full-stage certification.'
     result['sample_format']='hex engine p1x p1y pad1 pad2 scroll join p2screenX p2top p2vy p2previous lastScroll OAM16..23'
     result['synthetic_goomba_checks']=check_contacts()
+    result['synthetic_swim_checks']=check_swimming(image)
     result['synthetic_shell_checks']=check_shells(image)
     from coop_contact_checks import check as check_hazards
     result['synthetic_hazards']=check_hazards(image)

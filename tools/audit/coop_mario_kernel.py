@@ -80,7 +80,7 @@ def mount(image,bank,source):
         for lo,hi in ((0,0xdc8-0xb50),(0xdd4-0xb50,len(extra))):
             assert image[at+lo:at+hi]==image[ref+lo:ref+hi]
             image[at+lo:at+hi]=extra[lo:hi]
-    limit={43:0xd00,110:0xbf0}.get(bank,0xb42)
+    limit={43:0xd0c,110:0xbf0}.get(bank,0xb42)
     assert len(code)<=limit-0x880,len(code)
     assert image[start:start+len(code)]==image[reference:reference+len(code)]
     image[start:start+len(code)]=code
@@ -233,6 +233,12 @@ bit $dd
 bpl @edge
 bit $5da0
 bmi @edge
+; Native swim flag selects strokes, but only pad 2 supplies the edge.
+ldx $0706
+beq @land
+lda #$fd
+bne @launch
+land:
 lda $5d9f
 bne @edge
 lda $5d9e
@@ -242,7 +248,8 @@ jsr @pair
 beq @edge
 lda #$f9
 ldx $0768
-beq @launch
+cpx #$08
+bne @launch
 ; Slightly higher takeoff for Luigi, same shared gravity.
 lda #$f8
 launch:
@@ -269,6 +276,11 @@ lda $5da3
 and #$03
 bne @move
 lda $5d9f
+ldx $0706
+beq @dry
+cmp #$01
+bpl @move
+dry:
 cmp #$06
 beq @move
 inc $5d9f

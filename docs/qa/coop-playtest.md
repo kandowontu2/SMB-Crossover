@@ -25,6 +25,8 @@ Use Left and Right to move and A to jump. Tap B for each shot. P2 can have two s
 
 ## Remaining checks
 
+Underwater, tap A on controller 2 for each stroke. Holding A lets P2 sink again. The 120 simulated checks cover all ten partners, three form values and four gravity phases. A live underwater level still needs verification.
+
 Partner support is partial. The roster, special moves, weapon upgrades, palettes, collision coverage and campaign tests are unfinished. The aiming tests cover two active shots, camera motion and independent P1 fire. They do not establish full visual parity. Bill and Lance still use a shared airborne pose for different firing angles.
 
 The 1-1 controller test records each life change and checkpoint restart in `coop-stage.json`. Check both fields before calling a run deathless. The shell and Spiny tests change the opening enemy in a test ROM. Their results are separate from normal level play.
