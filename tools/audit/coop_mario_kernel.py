@@ -14,6 +14,11 @@ def assemble(source,base):
             line=line.partition(';')[0].strip()
             if not line:continue
             pc=base+len(out)
+            if line.startswith('.org '):
+                target=int(line[5:],16)
+                assert pc<=target,(hex(pc),hex(target))
+                out.extend(bytes([0xea])*(target-pc))
+                continue
             if line.endswith(':'):
                 labels[line[:-1]]=pc
                 continue
@@ -80,8 +85,18 @@ def mount(image,bank,source):
         for lo,hi in ((0,0xdc8-0xb50),(0xdd4-0xb50,len(extra))):
             assert image[at+lo:at+hi]==image[ref+lo:ref+hi]
             image[at+lo:at+hi]=extra[lo:hi]
-    limit={43:0xd0c,110:0xbd0}.get(bank,0xb42)
+    limit={43:0xe36,110:0xbd0}.get(bank,0xb42)
     assert len(code)<=limit-0x880,len(code)
+    if bank==43:
+        # PRG29 calls the seven original nine-byte audio leaves through E.
+        # Never let an enlarged pre-gap routine be silently truncated.
+        assert code[0xbcc-0x880:0xc0b-0x880]==bytes([234])*63
+        assert len(code)<=0xd0a-0x880,len(code)
+        for lo,hi in ((0x880,0xbcc),(0xc0b,0x880+len(code))):
+            a,b=lo-0x880,hi-0x880
+            assert image[start+a:start+b]==image[reference+a:reference+b]
+            image[start+a:start+b]=code[a:b]
+        return
     assert image[start:start+len(code)]==image[reference:reference+len(code)]
     image[start:start+len(code)]=code
 
@@ -172,7 +187,7 @@ cmp $5d9c
 beq @step
 sta $5d9c
 jsr @respawn
-lda $5d9d
+txa
 clc
 adc #$18
 sta $5d9d
@@ -241,10 +256,7 @@ bne @launch
 land:
 lda $5d9f
 bne @edge
-lda $5d9e
-clc
-adc #$10
-jsr @pair
+jsr @feet
 beq @edge
 lda #$f9
 ldx $0768
@@ -270,7 +282,7 @@ beq @gravity
 lda $5d9f
 bne @gravity
 dec $5db9
-jmp @draw
+bpl @draw
 gravity:
 lda $5da3
 and #$03
@@ -290,12 +302,9 @@ bmi @rise
 bne @count
 lda #$01
 count:
-sta $5da4
+sta $09
 fall:
-lda $5d9e
-clc
-adc #$10
-jsr @pair
+jsr @feet
 bne @stop
 inc $5d9e
 lda $5d9e
@@ -303,11 +312,11 @@ cmp #$e0
 bcc @more
 jmp @reset
 more:
-dec $5da4
+dec $09
 bne @fall
 beq @draw
 rise:
-sta $5da4
+sta $09
 up:
 jsr @head
 sec
@@ -319,7 +328,7 @@ stx $5dbb
 bne @stop
 freeHead:
 dec $5d9e
-inc $5da4
+inc $09
 bne @up
 beq @draw
 stop:
@@ -336,7 +345,7 @@ bne @normalContact
 jsr @swordTick
 normalContact:
 jsr @contact
-sta $016a
+; Both destination renderers immediately load $013c and ignore FarCall A.
 lda #$80
 sta $016c
 lda #$a8
@@ -370,6 +379,10 @@ lda $5d9e
 clc
 adc #$0e
 jmp @tile
+feet:
+lda $5d9e
+clc
+adc #$10
 pair:
 sta $5da6
 ldx #$03
@@ -388,9 +401,9 @@ and #$f0
 adc #$e0
 sta $5da7
 lda $5d9d
+; The addition above always sets carry, so clear before adding X.
 clc
 adc $5da5
-clc
 adc $071f
 tax
 lda $071d
@@ -412,11 +425,10 @@ jmp @filter
 even:
 lda $0300,x
 filter:
+beq @done
 cmp #$c2
-beq @air
+beq @done
 cmp #$c3
-beq @air
-cmp #$00
 done:
 rts
 roof:
@@ -438,8 +450,7 @@ ldx #$05
 enemy:
 lda $10,x
 cmp #$01
-beq @live
-jmp @skip
+bne @skip
 live:
 lda $17,x
 cmp #$2e
@@ -461,8 +472,11 @@ beq @common
 walker:
 lda $1f,x
 cmp #$02
-bcs @skip
 bcc @common
+skip:
+dex
+bpl @enemy
+rts
 item:
 lda $1f,x
 bpl @skip
@@ -498,30 +512,17 @@ positive:
 cmp #$0d
 bcs @skip
 lda $5d9e
-sec
-sbc $be,x
-bcs @below
-cmp #$f1
-bcc @skip
-bcs @height
-below:
-cmp #$1f
-bcs @skip
-height:
 clc
 adc #$0f
+sec
+sbc $be,x
+bcc @skip
 cmp #$1e
 bcc @overlap
 ldy $5daa
 beq @skip
 cmp #$2e
-bcc @overlap
-skip:
-dex
-bmi @finished
-jmp @enemy
-finished:
-rts
+bcs @skip
 overlap:
 ldy $17,x
 cpy #$2e
@@ -540,8 +541,7 @@ lda @policy,y
 tay
 pla
 cpy #$03
-bne @stompable
-jmp @hurt
+beq @sideHit
 stompable:
 ; A stomp can leave the feet inside the top pixels for another update.
 ; Let the upward bounce separate before testing the shell or demoted walker.
@@ -555,8 +555,8 @@ bne @testStomp
 ldy $1f,x
 bmi @movingShell
 cpy #$02
-bcs @kick
 bcc @testStomp
+jmp @kick
 movingShell:
 ; Ignore the trailing edge after a kick, even while falling onto it.
 pha
@@ -573,23 +573,81 @@ pla
 rts
 approach:
 pla
+ldy #$01
 testStomp:
 cmp #$08
 bcs @sideHit
 lda $5d9f
 beq @sideHit
-bpl @eligible
+bmi @sideHit
+jmp @eligible
 sideHit:
 jmp @hurt
-eligible:
+swordHit:
+ldy $5dac
+beq @miss
+lda $5dad
+bne @miss
 lda $17,x
-cmp #$33
-beq @defeat
-tay
-lda @policy,y
+cmp #$2e
+beq @miss
+cmp #$15
+beq @miss
+lda $5da9
+sec
+sbc $5d9d
+bit $5da2
+bvs @facingLeft
+bcc @miss
+bcs @reach
+facingLeft:
+bcs @miss
+eor #$ff
+adc #$01
+reach:
 cmp #$04
+bcc @miss
+cmp #$16
+bcc @level
+cpy #$08
+bcc @miss
+cmp #$1e
+bcc @level
+ldy $0768
+cpy #$0d
+bne @miss
+cmp #$2c
+bcs @miss
+level:
+lda $5d9e
+clc
+adc #$0b
+sec
+sbc $be,x
+cmp #$17
+bcs @miss
+strike:
+inc $5dad
+lda $04
+pha
+lda $0d
+pha
+stx $04
+jsr $9a8f
+pla
+sta $0d
+pla
+sta $04
+sec
+rts
+miss:
+clc
+rts
+.org ac0b
+eligible:
+cpy #$04
 bcs @defeat
-tya
+lda $17,x
 cmp #$0e
 bcs @demote
 lda #$04
@@ -651,13 +709,7 @@ sta $0603,x
 sta $47,x
 lda #$fd
 sta $5d9f
-lda $17,x
-cmp #$33
-bne @points
-lda #$08
-points:
-tay
-lda @policy,y
+tya
 sec
 sbc #$04
 ldy #$04
@@ -670,8 +722,8 @@ beq @respawn
 dec $5daa
 rts
 respawn:
-lda $0571
-sta $5d9d
+ldx $0571
+stx $5d9d
 lda $bd
 clc
 adc #$10
@@ -717,68 +769,6 @@ sta $5dad
 lda #$0c
 sta $5dac
 idle:
-rts
-swordHit:
-lda $5dac
-beq @miss
-lda $5dad
-bne @miss
-lda $17,x
-cmp #$2e
-beq @miss
-cmp #$15
-beq @miss
-lda $5da9
-sec
-sbc $5d9d
-bit $5da2
-bvs @facingLeft
-bcc @miss
-bcs @reach
-facingLeft:
-bcs @miss
-eor #$ff
-adc #$01
-reach:
-cmp #$04
-bcc @miss
-cmp #$1e
-bcc @shortRange
-ldy $0768
-cpy #$0d
-bne @miss
-cmp #$2c
-bcs @miss
-shortRange:
-cmp #$16
-bcc @level
-ldy $5dac
-cpy #$08
-bcc @miss
-level:
-lda $5d9e
-sec
-sbc $be,x
-clc
-adc #$0b
-cmp #$17
-bcs @miss
-strike:
-inc $5dad
-lda $04
-pha
-lda $0d
-pha
-stx $04
-jsr $9a8f
-pla
-sta $0d
-pla
-sta $04
-sec
-rts
-miss:
-clc
 rts
 
 """

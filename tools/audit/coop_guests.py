@@ -36,7 +36,7 @@ def route(text,row,luigi):
   pairPad=0
   for n=1,12 do coroutine.yield()end
  end
- if SLOT>5 or SLOT==5 and r(0x5fe7)~=0 or SLOT==2 and r(0x5fee)~=0 then
+ if SLOT>6 or SLOT==6 and r(0x5fe0)~=0 or SLOT==5 and r(0x5fe7)~=0 or SLOT==2 and r(0x5fee)~=0 then
   checkTurn('P2','LOCK')
   edge(16)
   assert(r(0x7307)==2 and r(0x76a)==2,'Locked start escaped')
@@ -233,6 +233,10 @@ end),emu.callbackType.write,0x5124,0x5130)
         text+="""
 local beforeSwap=nil
 emu.addMemoryCallback(guarded(function(a)
+ local bank=emu.convertAddress(a).address//8192
+ assert((bank~=43 and bank~=109 or a>=0xebcc and a<0xec0b) and bank~=119 and bank~=120 and (bank~=110 or a>=0xebd0),'Alias execute '..string.format('%x/%x',bank,a))
+end),emu.callbackType.exec,0xe880,0xed02)
+emu.addMemoryCallback(guarded(function(a)
  if emu.convertAddress(a).address//8192~=120 or r(0x6002)~=18 then return end
  if a==0xa965 and not beforeSwap then
   beforeSwap={}
@@ -241,7 +245,7 @@ emu.addMemoryCallback(guarded(function(a)
 end),emu.callbackType.exec,0xa965)
 emu.addMemoryCallback(guarded(function(a)
  if not beforeSwap or emu.convertAddress(a).address//8192~=126 then return end
- for i=0,32 do assert(beforeSwap[i]==r(0x5d9c+i),'Vehicle state leaked '..i) end
+ for i=0,32 do assert(beforeSwap[i]==r(0x5d9c+i),'Vehicle state leaked '..i..' '..beforeSwap[i]..'->'..r(0x5d9c+i)..' n='..(qm.restored or 0)) end
  beforeSwap=nil
  qm.restored=(qm.restored or 0)+1
  local n=qm.restored

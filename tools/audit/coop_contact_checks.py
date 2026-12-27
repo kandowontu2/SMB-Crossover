@@ -140,7 +140,7 @@ def check(image):
     assert m[0x9d31]==m[0x9d57]==0x8d
     m[0x9d31]=m[0x9d57]=0x60
     coins=0
-    load(109,'20 85 a9 ad 74 07')
+    load(109,'20 85 a9 20 5b ac ad 74 07')
     for page in (0,1):
         for scroll in (0,159,160,255):
             for tile in (1,193,194,195,196):
@@ -155,7 +155,7 @@ def check(image):
                             column=(256*page+scroll+96)//16%32
                             cell=0x300+(column//16)*208+column%16+96-upper*16
                             m[cell]=tile
-                            run(0xab95)
+                            run(0xab98)
                             take=tile in (194,195) and not busy and (not upper or form>0)
                             assert m[cell]==(0 if take else tile)
                             assert m[0x74b]==m[0x104]==int(take)

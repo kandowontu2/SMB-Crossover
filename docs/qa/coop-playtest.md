@@ -25,6 +25,7 @@ Use Left and Right to move and A to jump. Tap B for each shot. P2 can have two s
 | Bill, Lance | Aim with the D-pad and tap B. Hold Up to shoot vertically. Combine Left or Right with Up or Down for a diagonal shot. Shoot straight down while airborne. |
 | Link, Zelda II Link | Press Select on Link to switch versions. Tap B to thrust in the direction Link faces. The first part of the swing reaches farthest. Release and press B again for the next attack. Zelda II Link uses his own sprites and shares the partner sword controls. His RPG progression and spells are unavailable on P2. |
 | Simon Belmont | Tap B to whip. Face the target before attacking. The tip reaches farther than Link's sword at the start of the swing. P2 uses the basic whip without subweapons or upgrades. |
+| Pit | Tap B to fire forward. Up to two shots can travel together. Pit uses his original standing, walking, jumping and shooting poses. His projectile still uses the shared ring graphic. Flight, upgrades and GB Pit are pending. |
 
 Underwater, tap A on controller 2 for each stroke. Holding A lets P2 sink again.
 
@@ -32,7 +33,7 @@ P2 can collect coins by passing through their centers. Both players share the co
 
 ## Remaining checks
 
-Mesen verified independent and simultaneous strokes in both Mario/Luigi orders. The test ROM redirects the opening area to the 2-2 water room, so the entry pipe and full crossing remain untested. See `coop-swim.json`. Separate simulated checks cover all twelve partners, three form values and four gravity phases.
+Mesen verified independent and simultaneous strokes in both Mario/Luigi orders. The test ROM redirects the opening area to the 2-2 water room, so the entry pipe and full crossing remain untested. See `coop-swim.json`. Separate simulated checks cover all thirteen partners, three form values and four gravity phases.
 
 Partner support is partial. The roster, special moves, weapon upgrades, palettes, collision coverage and campaign tests are unfinished. The aiming tests cover two active shots, camera motion and independent P1 fire. They do not establish full visual parity. Bill and Lance still use a shared airborne pose for different firing angles.
 

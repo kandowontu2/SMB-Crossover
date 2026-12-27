@@ -108,18 +108,17 @@ def compose(parent):
     at=16+109*8192+0xb42
     ref=16+127*8192+0xb42
     code=assemble(COMMIT,0xab42)
-    assert len(assemble(COMMIT.split('belmont:')[0],0xab42))==0x41
     assert len(code)<=80
     assert image[at:at+len(code)]==image[ref:ref+len(code)]
     image[at:at+len(code)]=code
-    from coop_pair_shots import COINS
+    from coop_native_pose import extension
     assert len(assemble(DRAW.split('body:')[0],0xa970))==21
-    code=assemble(COINS,0xab92)
-    assert len(code)<=0xd0c-0xb92
-    at+=80
-    ref+=80
-    assert image[at:at+len(code)]==image[ref:ref+len(code)]
-    image[at:at+len(code)]=code
+    for offset,code in extension(image):
+        assert offset+len(code)<={0xb92:0xbcc,0xc0b:0xc3e,0xc3e:0xd0a}[offset],(offset,len(code))
+        at=16+109*8192+offset
+        ref=16+127*8192+offset
+        assert image[at:at+len(code)]==image[ref:ref+len(code)]
+        image[at:at+len(code)]=code
     return bytes(image)
 
 def visible_start(image):
@@ -267,7 +266,7 @@ bne @chosen
 sword:
 dex
 beq @links
-jmp $ab83
+jmp $ac3e
 links:
 ldx #$05
 lda $73f8
@@ -292,6 +291,14 @@ jmp $ab42
 """
 
 COMMIT="""
+; Clear the parked partner state only when starting with a vehicle.
+lda $0767
+cmp #$12
+bne @ready
+sbc #$12
+sta $6d9c
+sta $6daa
+ready:
 lda $5dab
 sta $6c05
 lda $7ffc
@@ -318,15 +325,6 @@ sta $0767
 ; Publish the restored lead before running the foreground loader.
 inc $076a
 rts
-belmont:
-cpx #$01
-bne @deny
-lda $5fe7
-bne @deny
-ldx #$0d
-jmp $ab42
-deny:
-rts
 """
 
 # Expose the owner and availability on the same row as the canonical name.
@@ -351,14 +349,6 @@ bcc @valid
 exit:
 rts
 valid:
-; Vehicle leads park the partner in the otherwise inactive melee map.
-lda $0767
-cmp #$12
-bne @ready
-sbc #$12
-sta $6d9c
-sta $6daa
-ready:
 lda $dc
 ora $dd
 ora $04ae
@@ -370,6 +360,13 @@ second:
 ldy $7309
 beq @brother
 regular:
+cpy #$06
+bcc @castle
+bne @locked
+lda $5fe0
+beq @available
+bne @locked
+castle:
 cpy #$05
 bcc @early
 bne @locked

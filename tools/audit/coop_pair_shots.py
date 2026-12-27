@@ -472,41 +472,40 @@ rts
 
 COINS="""
 jsr $a985
+jsr $ac5b
 collect:
 ; RemoveCoin_Axe takes over buffer 2. Never replace a pending transfer.
 lda $0774
-bne @skipCoin
+beq @coinReady
+rts
+coinReady:
 lda $5d9d
 clc
 adc #$08
-clc
 adc $071f
 tax
 lda $071d
 adc #$00
-lsr a
-txa
-and #$f0
-; Preserve page parity separately from the column shifts.
-bcc @firstPage
-lsr a
-lsr a
-lsr a
-lsr a
-ora #$d0
-bne @saveColumn
+and #$01
+beq @firstPage
+lda #$d0
 firstPage:
+sta $09
+txa
 lsr a
 lsr a
 lsr a
 lsr a
-saveColumn:
+ora $09
 sta $09
 lda #$03
 sta $0a
 lda $5d9e
 clc
 adc #$08
+jmp @row
+.org ac0b
+row:
 cmp #$20
 bcc @skipCoin
 cmp #$f0

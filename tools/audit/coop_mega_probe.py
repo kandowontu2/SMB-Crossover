@@ -52,7 +52,29 @@ def route(text,row,mode):
    assert(r(0x6c05)==qm.leadVariant and r(0x72da)==3,'P1 identity or music changed')
   end
   qm.phaseNow=""")
-    if mode=='proto':
+    if mode=='pit':
+        text=text.replace(' qm.pair_selection=',""" for step=2,6 do
+  pairPad=1
+  for j=1,4 do coroutine.yield() end
+  pairPad=0
+  for j=1,15 do coroutine.yield() end
+ end
+ assert(r(0x7309)==6 and r(0x6002)==6 and r(0x5fe0)==0,'P2 Pit')
+ qm.pair_selection=""")
+        text+="""
+local previousC
+emu.addMemoryCallback(guarded(function(a)
+ if emu.convertAddress(a).address//8192~=109 then return end
+ previousC={r(0x7da1),emu.convertAddress(0xc000).address}
+end),emu.callbackType.exec,0xac5b)
+emu.addMemoryCallback(guarded(function(a)
+ if emu.convertAddress(a).address//8192~=109 then return end
+ assert(previousC and previousC[1]==r(0x7da1) and previousC[2]==emu.convertAddress(0xc000).address,'P2 C window restoration')
+ previousC=nil
+ qm.restores=(qm.restores or 0)+1
+end),emu.callbackType.exec,0xab98)
+"""
+    elif mode=='proto':
         text=text.replace(' qm.pair_selection=',""" pairPad=32
  for n=1,4 do coroutine.yield() end
  pairPad=0
@@ -83,6 +105,8 @@ emu.addMemoryCallback(guarded(function(a,v)
 end),emu.callbackType.read,0xa980,0xab3f)
 """
     text=text.replace('right=n>=70','b=n==35 or n==43 or (n>=92 and n<97),right=n>=70')
+    if mode=='pit':
+        text=text.replace('n==35 or n==43','(n>=35 and n<=40) or n==43')
     if mode in ('samus','bill','lance','contra'):
         text=text.replace('>=186','>=250').replace('#audio.frames<=192','#audio.frames<=400')
         text=text.replace('b=n==35','up=n>=160 and n<180,down=n>=223 and n<235,b=n>=163 and n<166 or n>=172 and n<175 or n>=225 and n<228 or n==35')
@@ -141,7 +165,12 @@ def check(result,requested,receipt):
             mode='bill' if q['leadVariant'] else 'lance'
         poses=q['poses']
         print(name,poses['30'],poses['50'],poses['90'],poses['130'])
-        if mode in ('samus','bill','lance'):
+        if mode=='pit':
+            assert q['restores']>120
+            assert all(s[9]==9 and s[8]==(0 if name=='MARIO' else 8) for s in poses.values())
+            assert poses['30'][::2][:2]==[213,4] and poses['90'][::2][:2]==[213,4]
+            assert any(s[0]==214 and s[2]==6 for s in poses.values()),poses
+        elif mode in ('samus','bill','lance'):
             aim=q['aim']
             expected={'bill':(32,32,33),'lance':(124,126,127),'samus':(155,155,None)}[mode]
             for n in (168,176,228):
@@ -167,11 +196,13 @@ def check(result,requested,receipt):
                 assert any(a[1]==b[1] and a[2]!=b[2] and a[0]<b[0] and a[4]<b[4]
                            for a in shots for b in shots),shots
         for row in poses.values():
-            assert row[8:]==[3 if requested=='contra' else 0 if name=='MARIO' else 8,{'proto':129,'samus':3,'bill':131,'lance':133}.get(mode,1)],row
+            assert row[8:]==[3 if requested=='contra' else 0 if name=='MARIO' else 8,{'proto':129,'samus':3,'bill':131,'lance':133,'pit':9}.get(mode,1)],row
             assert row[2]>0,row
         if mode in ('bill','lance'):
             stand,jump=(([34,27,10],[37,30,5]) if mode=='bill' else ([117,81,12],[124,86,6]))
             assert poses['30'][:3]==stand and poses['90'][:3]==jump
+        elif mode=='pit':
+            assert poses['40'][:3]==[214,125,6],poses['40']
         elif mode=='samus':
             assert poses['30'][:3]==[154,101,11] and poses['90'][:3]==[159,106,10]
         elif mode=='proto':
@@ -192,6 +223,7 @@ def check(result,requested,receipt):
         assert poses['90'][7]<poses['30'][7]
     result['scope']='Private opening only. Controller two chooses Mega Man, runs, jumps, fires two level shots, P1 Mario/Luigi retained. No palette or full moveset certification.'
     result['mega_checks_passed']=True
+    if mode=='pit':result['scope']='P2 Pit native sprite tables, C window restoration, jump and two shared ranged shots. Opening only.'
     if mode=='proto':result['scope']=result['scope'].replace('Mega Man','Proto Man')
     if mode=='samus':result['scope']=result['scope'].replace('Mega Man','Samus')
     if mode in ('bill','lance'):result['scope']=result['scope'].replace('Mega Man',mode.title())

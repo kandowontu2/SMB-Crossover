@@ -9,13 +9,13 @@ def check_transitions(image):
     """Stop just before P2 physics or at the return to the native renderer."""
     from py65.devices.mpu6502 import MPU
     base=16+43*8192
-    code=image[base+0x880:base+0xd0c]
+    code=image[base+0x880:base+0xe36]
     step=0xa880+code.index(bytes.fromhex('ad 9d 5d 18 6d a1 5d'))
     for state in range(13):
         for form in range(3):
             cpu=MPU()
             m=cpu.memory
-            m[0xa880:0xad0c]=code
+            m[0xa880:0xae36]=code
             m[0x15a]=0x60
             m[0x767]=m[0x5d9c]=0xc2
             m[15],m[0x5d9d],m[0x5d9e],m[0x5daa]=state,96,112,form
@@ -45,12 +45,12 @@ def check_swimming(image):
     from py65.devices.mpu6502 import MPU
     base=16+43*8192
     cases=0
-    for partner in (0,8,10,12,1,129,3,131,133,5,7,13):
+    for partner in (0,8,10,12,1,129,3,131,133,5,7,13,9):
         for form in range(3):
             for phase in range(4):
                 cpu=MPU()
                 m=cpu.memory
-                m[0xa880:0xad0c]=image[base+0x880:base+0xd0c]
+                m[0xa880:0xae36]=image[base+0x880:base+0xe36]
                 m[15],m[0x768],m[0x706]=8,partner,1
                 m[0x5d9c:0x5da0]=[194,96,144,1]
                 m[0x5daa],m[0x5da3]=form,phase
@@ -104,6 +104,7 @@ def run(fire=False,both=False,impact=False,natural=False,guests=False,luigi=Fals
     if mega:receipt="coop-p2-mega.json"
     if fire and guests:receipt='coop-vehicles-fire.json' if guests==VEHICLES else 'coop-dkjr-fire.json'
     if mega=='proto':receipt="coop-p2-proto.json"
+    if mega=='pit':receipt="coop-p2-pit.json"
     if mega=='samus':receipt="coop-p2-samus.json"
     if mega in ('bill','lance'):receipt=f"coop-p2-{mega}.json"
     if mega=='contra':
@@ -156,13 +157,14 @@ bpl @fixture
 """
         if shell=='spiny':
             seed=seed.replace('lda #$00','lda #$12')
-        import coop_pair_shots as shots
-        with patch.object(shots,'COINS',seed+shots.COINS):
+        import coop_native_pose as pose
+        # Only the two brothers run this fixture. Borrow the idle Pit reader.
+        with patch.object(pose,'READER',seed+'rts'):
             image=compose(probe(parent))
     if stage=='powered':
         import coop_mario_kernel as kernel
         altered=kernel.SOURCE.replace('reset:\n','reset:\ncmp #$04\nbne @ordinary\nlsr a\nsta $5daa\nordinary:\n',1)
-        with patch.object(kernel,'SOURCE',altered):
+        with patch.object(kernel,'SOURCE',ranged_fixture(alt,mega,altered)):
             image=compose(probe(parent))
     if fire or mega=='helmet':
         # Test-only starting form. Keep the actual shot worker and all inputs.
@@ -170,7 +172,7 @@ bpl @fixture
         seed='stx $5daa\n'
         if both:seed='sta $0759\n'+seed+'stx $075b\n'
         altered=kernel.SOURCE.replace('bne @clear\n','bne @clear\n'+seed,1)
-        with patch.object(kernel,'SOURCE',altered):
+        with patch.object(kernel,'SOURCE',ranged_fixture(alt,mega,altered)):
             image=compose(probe(parent))
     original=native.Lives.controller
     def controller(*args,**kwargs):
@@ -392,6 +394,7 @@ end),emu.eventType.endFrame)
  assert(qm.titleHint=='START  P2 CO-OP','Co-op title hint '..qm.titleHint)
  press(16);ready(function()return r(0x7307)==2""")
         assert 'qm.titleHint=' in text
+        text=text.replace("'Physical bound'", "'Physical bound '..string.format('%x/%x n=%d',emu.getState()['cpu.pc'],r(0x6002),#(qm.stage_Main_costs or {}))")
         return text
     import subprocess
     launch=subprocess.Popen
@@ -509,6 +512,11 @@ end),emu.eventType.endFrame)
     Path('docs/qa',receipt).write_text(json.dumps(result,separators=(',',':'))+'\n')
     print('Co-op opening checks passed')
 
+def ranged_fixture(alt,mega,source):
+    """Recover space for seeded forms only in tests without melee partners."""
+    assert not alt and mega in (False,'helmet')
+    return source.split('swordHit:')[0]+'swordHit:\nclc\nrts\n.org ac0b'+source.split('.org ac0b')[1]
+
 def check_shells(image):
     """Run the actual bank at the shared camera seam, with P1 on the opposite side."""
     from py65.devices.mpu6502 import MPU
@@ -611,7 +619,7 @@ def check_forms(image):
     """Run assembled contact and rendering. Stub only the Ryu-specific erase extension."""
     from coop_mario_kernel import SOURCE,assemble
     from py65.devices.mpu6502 import MPU
-    contact=assemble('contact:'+SOURCE.split('contact:')[1],0xb800)
+    contact=assemble('contact:'+SOURCE.split('contact:')[1].replace('.org ac0b',''),0xb800)
     count=0
     for p1 in (0,1,2):
         for guest in (0,8):

@@ -53,6 +53,8 @@ GUEST="""
 lda $013c
 bne @next
 lda $0768
+cmp #$09
+beq @next
 lsr a
 bcc @next
 jsr @mega
@@ -242,19 +244,18 @@ eor #$ff
 clc
 adc #$09
 right:
+; BIT above copied the facing byte's sign into N. Test the actual X delta.
+ora #$00
+bmi @negative
 clc
 adc $5d9d
 sta $0203,x
-cmp $5d9d
-bcc @minus
-sbc $5d9d
-cmp #$30
 bcc @advance
 bcs @hide
-minus:
-sec
-sbc $5d9d
-cmp #$d0
+negative:
+clc
+adc $5d9d
+sta $0203,x
 bcs @advance
 hide:
 lda #$f8
