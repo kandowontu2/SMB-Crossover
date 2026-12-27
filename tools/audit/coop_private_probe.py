@@ -5,7 +5,11 @@ import json
 from pathlib import Path
 import qualify_deferred_music_native_1226 as native
 
-def run():
+def run(fire=False,both=False,impact=False):
+    fire=fire or impact
+    fire=fire or both
+    receipt="coop-four-shots.json" if both else "coop-fire-fixture.json" if fire else "coop-private-probe.json"
+    if impact:receipt="coop-shot-impact.json"
     parent=native.Lives.T.B.ROM.read_bytes()
     assert sha256(parent).hexdigest()=='0293b56c55700e0ae3627921847c9475acbc3deae64cdbdc04ea0e28336dbb39'
     import compose_deferred_music_1226 as C
@@ -13,6 +17,26 @@ def run():
     from coop_mario_kernel import probe
     from coop_pair_menu import compose
     image=compose(probe(parent))
+    if fire:
+        # Test-only starting form. Keep the actual shot worker and all inputs.
+        import coop_mario_kernel as kernel
+        altered=kernel.SOURCE.replace('sta $5c0e\nsta $5c10','sta $5c10').replace(
+            'sta $5c1a\nlda $071f','sta $5c1a\nlda #$02\nsta $5c0e\nlda $071f')
+        if both:
+            begin=altered.index('sta $5c03')
+            end=altered.index('lda #$02',begin)
+            altered=altered[:begin]+"""ldx #$1a
+clearFixture:
+sta $5c00,x
+dex
+cpx #$02
+bne @clearFixture
+sta $0759
+lda #$02
+sta $075b
+"""+altered[end:]
+        with patch.object(kernel,'SOURCE',altered):
+            image=compose(probe(parent))
     original=native.Lives.controller
     def controller(*args,**kwargs):
         text=original(*args,**kwargs)
@@ -42,7 +66,7 @@ def run():
  for n=1,4 do coroutine.yield() end
  pairPad=0
  menuDone=true""".replace("P2_RAW",str(p2)))
-        return text+"""
+        text=text+"""
 emu.addMemoryCallback(guarded(function(a,v)
  qm.phaseWrites=qm.phaseWrites or {}
  if (v~=0 or #qm.phaseWrites>0) and #qm.phaseWrites<16 then table.insert(qm.phaseWrites,{frame,v,emu.getState()["cpu.pc"]}) end
@@ -69,6 +93,52 @@ emu.addEventCallback(guarded(function()
  end
 end),emu.eventType.inputPolled)
 """
+        if fire:
+            text=text.replace('right=n>=70','b=(n>=31 and n<42) or n==46 or n==49,right=n>=70')
+
+            text=text.replace('r(0x768)==8 and 132 or 14','r(0x768)==8 and 132 or 12')
+            text=text.replace('if n>=30 then assert(qm.bank5==','if n>=30 and n<=60 then assert(qm.bank5==')
+            text=text.replace('if n%10==0 then',"""
+ if n>=30 and n<=70 then
+  assert(r(0x25)==0 and r(0x26)==0 and r(0x75b)==0,'P1 shot pool or form touched')
+  assert(r(0x5c0e)==2,'Fire fixture active')
+  local shots=0
+  for i=0,1 do if r(0x5c10+i)~=0 then shots=shots+1 end end
+  if n==40 then assert(shots==1,'B held spawned duplicate') end
+  if n==55 then
+   assert(shots==2,'Two independent shots')
+   assert(r(0x5c12)~=r(0x5c13),'Separate positions')
+   qm.fire={shots=shots,x1=r(0x5c12),x2=r(0x5c13),y1=r(0x5c14),y2=r(0x5c15)}
+  end
+ end
+ if n%10==0 then""")
+        if both:
+            text=text.replace('right=(n>=50','b=n==32 or n==44,right=(n>=50')
+            text=text.replace("r(0x25)==0 and r(0x26)==0 and r(0x75b)==0","r(0x75b)==2")
+            text=text.replace('and qm.bank0==(r(0x6002)==8 and 132 or 14)','')
+            text=text.replace('qm.fire={shots=shots',"""local a,b,x,y=0x25,0x26,0x7c,0x7d
+   if r(0x6002)==8 then a,b,x,y=0x6c73,0x6c74,0x6c7d,0x6c7e end
+   qm.p1fire={r(a),r(b),r(x),r(y)}
+   assert(r(a)>0 and r(b)>0 and r(x)~=r(y),'Both P1 shots live')
+   qm.fire={shots=shots""")
+        if impact:
+            text=text.replace('>=186','>=380').replace('#audio.frames<=192','#audio.frames<=410')
+            text=text.replace('n<161','n<189').replace('b=(n>=31','b=(n>175 and n%13==0) or (n>=31')
+            text=text.replace('right=n>=70 and n<103','right=(n>=145 and n<255) or n>=70 and n<103')
+            text+="""
+emu.addMemoryCallback(guarded(function()
+ local p=emu.convertAddress(0xa880)
+ if p and p.address//8192==110 then
+  local x=emu.getState()['cpu.x']
+  qm.p2hit={enemy=r(0x17+x),slot=x,n=#qm.stage_Main_costs}
+ end
+end),emu.callbackType.exec,0x9a8f)
+emu.addEventCallback(guarded(function()
+ if not qm.stage_Main_costs then return end
+ if qm.p2hit and not qm.defeated and r(0x1f+qm.p2hit.slot)&32~=0 then qm.defeated=true end
+end),emu.eventType.endFrame)
+"""
+        return text
     import subprocess
     launch=subprocess.Popen
     def dual(cmd,*a,**kw):
@@ -77,12 +147,18 @@ end),emu.eventType.inputPolled)
         return launch(cmd,*a,**kw)
     with patch.object(subprocess,"Popen",dual),patch.object(native.Lives,'controller',controller):
         result=native.verify_game(image,names=('MARIO','LUIGI'),roster_source=roster_base,
-            receipt_name='coop-private-probe.json')
+            receipt_name=receipt)
     for name,p1,p2 in [('MARIO',0,8),('LUIGI',8,0)]:
         q=result['rows'][name]['receipt']['qm']
         assert q['pair_selection']==dict(p1=p1,p2=p2,variant=p2//8),q['pair_selection']
         assert q['phaseNow']==[194,p2,p1,p1//8],q['phaseNow']
         assert bytes.fromhex(q['dual']['130'])[3:5]==bytes([1,2])
+    if fire:
+        assert all(v['receipt']['qm']['fire']['shots']==2 for v in result['rows'].values())
+        if impact:assert all(v['receipt']['qm'].get('defeated') for v in result['rows'].values())
+        result['scope']=('Both players fire. ' if both else '')+'Test-only starting P2 fire form. Real controller B holds and repeated presses in both pair orders. No natural pickup claim.'
+        Path('docs/qa',receipt).write_text(json.dumps(result,separators=(',',':'))+'\n')
+        return
     samples=result['rows']['MARIO']['receipt']['qm']['dual']
     def at(n):
         return bytes.fromhex(samples[str(n)])
@@ -176,7 +252,7 @@ def check_forms(image):
                             raise AssertionError(hex(cpu.pc))
                         invoke(0xb800)
                         assert m[0x5c0f]==slot+1
-                        invoke(0xa960)
+                        invoke(0xa960+21)
                         assert m[0x5c0e]==item+1 and m[0x75b]==p1 and m[0x147]==17+p1
                         assert m[0x14c]==(221 if guest else 16)
                         assert m[0x210:0x220:4]==[192,192,176,176]
@@ -188,4 +264,6 @@ def check_forms(image):
                         count+=1
     return count
 
-if __name__=='__main__':run()
+if __name__=='__main__':
+    import sys
+    run('--fire' in sys.argv,'--both' in sys.argv,'--impact' in sys.argv)

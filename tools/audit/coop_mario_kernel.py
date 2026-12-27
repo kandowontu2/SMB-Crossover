@@ -1,4 +1,5 @@
 """Private 6502 prototype. E-window audio alias use still requires qualification."""
+from coop_pair_shots import SHOTS
 from py65.assembler import Assembler
 from py65.devices.mpu6502 import MPU
 
@@ -36,10 +37,11 @@ def probe(parent):
     image[hook+6]=0xa8
     image[hook+11]=0xab
     mount(image,43,SOURCE)
+    mount(image,110,SHOTS)
     return bytes(image)
 
 def mount(image,bank,source):
-    assert bank in (43,109)
+    assert bank in (43,109,110)
     start=16+bank*8192+0x880
     reference=16+127*8192+0x880
     code=assemble(source,0xa880)
@@ -90,7 +92,11 @@ sta $5c06
 sta $5c07
 sta $5c0c
 sta $5c0e
+sta $5c10
+sta $5c11
+sta $5c1a
 lda $071f
+sta $5c1b
 sta $5c05
 step:
 lda $5c01
@@ -404,6 +410,15 @@ rts
 # Slot 5 is only borrowed for Mario/Luigi. Keep $5c02 at the lower
 # row so growth and shrinking never change the feet or floor probes.
 DRAW="""
+jsr @body
+sta $016a
+lda #$80
+sta $016c
+lda #$a8
+sta $016d
+lda #$ee
+jmp $015a
+body:
 ldx $5c0f
 beq @render
 dex

@@ -16,7 +16,7 @@ def run():
     assert trial[offset:offset+8192]==base[offset:offset+8192]
     assert len(trial)==len(base)
     changed={i for i,(a,b) in enumerate(zip(base,trial)) if a!=b}
-    ranges=[(43,0x880,len(K.assemble(K.SOURCE,0xa880))),
+    ranges=[(110,0x880,len(K.assemble(K.SHOTS,0xa880))),(43,0x880,len(K.assemble(K.SOURCE,0xa880))),
             (109,0x880,len(K.assemble(M.MENU,0xa880))),
             (109,0x960,len(K.assemble(K.DRAW,0xa960))),(126,0x429,12),(66,0x10c0,20)]
     for bank,start,size in ranges:
@@ -53,7 +53,7 @@ emu.addMemoryCallback(guarded(function(a)
  local p=emu.convertAddress(a)
  if p and p.memType==emu.memType.nesPrgRom then
   local bank=p.address//8192
-  assert(bank~=43 and bank~=109,'Audio execution entered co-op alias')
+  assert(bank~=43 and bank~=109 and bank~=110,'Audio execution entered co-op alias')
  end
 end),emu.callbackType.exec,0xe880,0xeb41)
 """
