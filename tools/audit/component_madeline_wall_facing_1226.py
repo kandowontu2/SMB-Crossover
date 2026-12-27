@@ -4,6 +4,8 @@ from pathlib import Path
 import component_madeline_art_1226 as A
 import component_madeline_actor_1226 as Actor
 H=lambda b:sha256(b).hexdigest()
+PARENT='76cea6c832738d62a6451f1a5fe139ce46b6806fe0ea0c327ce099e9dcae7bb5'
+FIXED='2800d2c9f80ed4e35681590a88b6c36359a73886bc1f68dfa128aadf1501e947'
 
 def mirror(blob):
     assert len(blob)==64
@@ -38,6 +40,14 @@ def plan(raw):
         scope='Both source renderer faces corrected; other poses literal. Native wall contacts require a separate test.')
 
 apply=A.apply
+
+def source_parent(raw):
+    if H(raw)==PARENT:return raw
+    assert H(raw)==FIXED,'Unknown wall child; no inferred inverse'
+    out=bytearray(raw);at=A.chr_at(740,640)
+    out[at:at+64]=mirror(out[at:at+64])
+    assert H(out)==PARENT
+    return bytes(out)
 
 def qualify_renderer(raw):
     """Execute real host/SMC/Draw for valid wall profiles in both directions."""

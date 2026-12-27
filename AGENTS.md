@@ -343,6 +343,11 @@ disposable expanded outputs. Do not silently claim those paths are still live.
 
 ## December26 installed Madeline and jukebox layout
 
+- CurrentDownloads2800D2C9 is a64-byte wall-art child of76 below. Its receipt
+  is `docs/qa/madeline-wall-delivery-1226.json`. OnlyCHR740 cells40/42 are
+  mirrored; allPRG and primary742 remainliteral. Exact2800→76 in-memory
+  inverse is supported by `compose_madeline_jukebox_1226.source_parent`.
+  Do not make a backup. On-demand boot remains private source work.
 - Downloads76CEA6C8 is qualified by `docs/qa/madeline-jukebox-delivery-1226.json`.
   Its exact E27 inverse is in `docs/qa/madeline-composition-1226.json`; use
   `compose_madeline_jukebox_1226.source_parent` in memory. Do not make a ROM

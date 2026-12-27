@@ -22,6 +22,9 @@ def inverse(image, records):
 
 def source_parent(installed):
     """Recover only the exact pinned parent from this component's journal."""
+    if H(installed)=='2800d2c9f80ed4e35681590a88b6c36359a73886bc1f68dfa128aadf1501e947':
+        from component_madeline_wall_facing_1226 import source_parent as undo_wall
+        installed=undo_wall(installed)
     if H(installed)==Art.PIN:
         return installed
     path=Path(__file__).resolve().parents[2]/'docs/qa/madeline-composition-1226.json'
