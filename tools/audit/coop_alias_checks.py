@@ -67,7 +67,7 @@ def run():
     from coop_second_guest import guest_extensions
     for bank in (119,120):
         ranges.extend((bank,i,len(data)) for i,data in guest_extensions(trial,bank))
-    ranges.append((109,0xb42,len(K.assemble(M.COMMIT,0xab42))))
+    ranges.append((109,0xb3f,len(K.assemble(M.COMMIT,0xab3f))))
     from coop_native_pose import extension
     ranges.extend((109,i,len(data)) for i,data in extension(trial))
     ranges=[s for s in ranges if s[0] not in (43,110)]

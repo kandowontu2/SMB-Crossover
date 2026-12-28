@@ -30,7 +30,7 @@ dex
 bne @deny
 ldx #$09
 commit:
-jmp $ab42
+jmp $ab3f
 deny:
 jmp CONSUME
 """

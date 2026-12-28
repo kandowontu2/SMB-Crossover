@@ -6,7 +6,7 @@ def life_fixture(text):
  if not qm.changedItem then
   for i=0,5 do
    if r(16+i)==1 and r(23+i)==46 and r(31+i)>0 and r(31+i)<128 and r(52+i)==3 then
-    qm.changedItem={n,i,r(0x75f),r(0x75b),r(0x5daa)}
+    qm.changedItem={n,i,r(0x75f),r(0x75b),r(0x5daa),r(0x766),r(0x768)}
     break
    end
   end
@@ -14,10 +14,11 @@ def life_fixture(text):
   local slot=qm.changedItem[2]
   if not qm.award and r(0x10d+slot)==11 then qm.award={n,r(0x129+slot),r(16+slot)} end
   assert(r(0x75b)==qm.changedItem[4] and r(0x5daa)==qm.changedItem[5],'Form changed')
-  if qm.lastLives~=r(0x75f) then
-   qm.lastLives=r(0x75f)
+  local pair=r(0x75f)*256+r(0x766)
+  if qm.lastLives~=pair then
+   qm.lastLives=pair
    qm.lifeEvents=qm.lifeEvents or {}
-   table.insert(qm.lifeEvents,{n,qm.lastLives})
+   table.insert(qm.lifeEvents,{n,r(0x75f),r(0x766)})
   end
  end
 """+hook)
@@ -25,13 +26,14 @@ def life_fixture(text):
 def check_life(result,receipt):
     import json
     from pathlib import Path
-    for row in result['rows'].values():
+    lead='-p1' in receipt
+    for name,row in result['rows'].items():
         q=row['receipt']['qm']
-        before=q['changedItem'][2]
+        assert q['changedItem'][6]==8*(('-mirror' in receipt)==(name=='LUIGI'))
         events=q['lifeEvents']
-        assert len(events)==2 and [e[1] for e in events]==[before,before+1],events
-        assert q['award'][2]==0 and q['award'][0]<events[1][0]
-    result['scope']='Test ROM changes the mushroom block initializer to a 1-Up. P2 collects it in both brother orders. Verify native delayed award and unchanged forms.'
+        assert [e[1:] for e in events]==[[2,2],[3,2] if lead else [2,3]],events
+        assert q['award'][2]==0 and (q['award'][0]<events[1][0] if lead else q['award'][0]==events[1][0])
+    result['scope']='Test ROM replaces mushroom block contents with a 1-Up. Verify unchanged forms and exactly one life for '+('P1' if lead else 'P2')
     Path('docs/qa',receipt).write_text(json.dumps(result,separators=(',',':'))+'\n')
 
 def route(text):

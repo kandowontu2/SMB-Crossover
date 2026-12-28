@@ -11,6 +11,21 @@ def run():
     image=audit.M.compose(audit.K.probe(base))
     digest=audit.N.H(image)
     report=check(image,roster(audit.C.source_parent(base)))
+    pending=check(image,roster(audit.C.source_parent(base)),pending_status=True)
+    assert pending==report
+    report['pending_status_checks']=2*pending['accepted']
+    import coop_camera as camera
+    report['camera_decisions']=camera.check_scroll(image)
+    report['rescue_scroll']=camera.check_rescue_scroll(image)
+    for key in ('camera','camera-reverse'):
+        data=read(key)
+        assert data['candidate_SHA256']==digest and data['passed'] and data.get('scope')
+    from coop_partner_pose import compile_poses
+    poses,split=compile_poses(image)
+    assert set(poses).isdisjoint(split)
+    assert set(poses)|set(split)==set(roster(audit.C.source_parent(base)))-set(report['partners'])
+    report['uninstalled_preview_analysis']=dict(single_page=sorted(poses),multiple_pages=split,
+        packed_bytes=sum(map(len,poses.values())),scope='Recorded menu poses only. No runtime partner or palette qualification.')
     import coop_rejoin as lives
     report['reserve_accounting']=lives.check(image)
     report['rejoin_paths']=lives.check_worker(image)
@@ -30,17 +45,16 @@ def run():
     assert report['P2_form_cases']==4968 and report['swim_cases']==540
     growth=read('natural')
     assert growth['candidate_SHA256']==digest and growth['natural_checks_passed']
-    life=read('extra-life')
+    from coop_natural import check_life
     seed=bytes.fromhex('a9 00 2c a9 02 2c a9 03')
     assert image.count(seed)==1
-    assert life['candidate_SHA256']==audit.N.H(image.replace(seed,b'\xa9\x03'+seed[2:]))
-    assert life['passed'] and set(life['rows'])=={'MARIO','LUIGI'}
-    for row in life['rows'].values():
-        q=row['receipt']['qm']
-        start=q['changedItem'][2]
-        assert [x[1] for x in q['lifeEvents']]==[start,start+1]
-        assert q['award'][2]==0 and q['award'][0]<q['lifeEvents'][1][0]
-    report['pickup_scope']='Natural growth and brick break in both brother orders. 1-Up block fixture tested with the same P2 code.'
+    fixture=audit.N.H(image.replace(seed,b'\xa9\x03'+seed[2:]))
+    for suffix in ('','-p1','-mirror','-p1-mirror'):
+        life=read('extra-life'+suffix)
+        assert life['candidate_SHA256']==fixture
+        assert life['passed'] and set(life['rows'])=={'MARIO','LUIGI'}
+        check_life(life,'coop-extra-life'+suffix+'.json')
+    report['pickup_scope']='Natural growth and brick break in both brother orders. Each player collects the fixture 1-Up in all four brother pairings.'
     for key,name,ident in [('celeste','CELESTE MARIO',18),('madeline','MADELINE',20)]:
         for prefix in ('twins','p2','stage'):
             data=read(prefix+'-'+key)
@@ -59,7 +73,7 @@ def run():
     target=Path('build/coop-physics/SMB-Crossover-2P-Physics-MMC5.nes')
     assert not target.is_symlink() and target.resolve().parent==Path.cwd()/'build'/'coop-physics'
     if target.exists():
-        assert audit.N.H(target.read_bytes()) in (digest,'2cf4be6e5c3db22dabf0a01fbdfcc5c906d229c07d10f7275716012e64c5e49f')
+        assert audit.N.H(target.read_bytes()) in (digest,'c7f030d8c87a0b71cd3351511f1c00a8c3701f84d8d4b3da7581ddda4edaf18d')
     target.write_bytes(image)
     assert target.read_bytes()==image
     Path('docs/qa/coop-partner-gate.json').write_text(json.dumps(report,indent=2)+'\n')

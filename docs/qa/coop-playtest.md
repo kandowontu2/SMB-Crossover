@@ -8,7 +8,9 @@ Open `build/coop-physics/SMB-Crossover-2P-Physics-MMC5.nes`. Press Start on cont
 
 With reserve lives available, a defeated player rejoins beside the survivor with temporary protection. Losing both players restarts the stage. The two brothers passed both survivor orders and the team restart in Mesen. The assembled reserve debit was tested separately in both directions. P2 disappears during the delay and P1 uses the native death arc.
 
-Still incomplete are the out-of-lives spectator and continue paths, player-specific 1-Up credit (currently credited to the lead), and full character-specific recovery. A P1 loss with no available reserves can end the game while P2 is alive. Death timing, music recovery and respawn safety near obstacles still need testing across the roster. See `coop-partner-gate.json` for the tested image and scope.
+Each player starts with two reserves. A 1-Up goes to the player who picks it up. P2 receives the life immediately, while P1 receives it during the native points popup. The 1-Up test replaces the contents of the first mushroom block and checks both collectors with Mario/Mario, Mario/Luigi, Luigi/Mario and Luigi/Luigi.
+
+Still incomplete are the out-of-lives spectator and continue paths and full character-specific recovery. A P1 loss with no available reserves can end the game while P2 is alive. Death timing, music recovery and respawn safety near obstacles still need testing across the roster. See `coop-partner-gate.json` for the tested image and scope.
 
 ## Land physics playtest
 

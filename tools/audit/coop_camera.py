@@ -100,17 +100,23 @@ exit:
 stx $0565
 rts
 """)
+    # A still holds screen X on the full-speed branch. The half-speed
+    # fallthrough has A=0. After a rescue near the right edge, even
+    # the brothers need the extra step until the camera catches up.
+    # The normal P2 trailing-edge guard still runs after this call.
     put(1,0xa78,'AD0260F016C908F012A50FC908D00CAD5A07C9719005C005B001C860',"""
 iny
+cmp #$71
+bcc @exit
+asl a
 lda $6002
 and #$f7
-beq @exit
+bne @extra
+bcc @exit
+extra:
 lda $0f
 cmp #$08
 bne @exit
-lda $075a
-cmp #$71
-bcc @exit
 cpy #$05
 bcs @exit
 iny
@@ -262,7 +268,7 @@ def check_scroll(image):
             cpu.step()
         speed=dx if not lock and x>=80 and 1<=dx<=128 else 0
         if x<112 and speed>1:speed-=1
-        if lead==2 and state==8 and x>112 and 0<speed<5:speed+=1
+        if (lead==2 or x>=128) and state==8 and x>112 and 0<speed<5:speed+=1
         if edge is not None and speed>=edge:speed=0
         assert cpu.pc==(0xaa08 if speed else 0xaa42) and cpu.sp==255
         if speed:assert cpu.y==speed
@@ -273,6 +279,31 @@ def check_scroll(image):
                 cpu.step()
             assert cpu.pc==0xaa47 and m[0x776]==0
             assert m[0x75]+256*m[0x5c]==512-(dx if x>=128 else 0),(lead,dx,x,lock,state,edge,m[0x75],m[0x5c],m[0x701])
+        count+=1
+    return count
+
+def check_rescue_scroll(image):
+    """Replay a right-edge rescue using the linked ScrollHandler and camera writes."""
+    from py65.devices.mpu6502 import MPU
+    from itertools import product
+    cpu=MPU(memory=bytearray(65536))
+    m=cpu.memory
+    m[0xa000:0xc000]=image[8208:16400]
+    m[0x8a1e]=0x60  # screen-position calculation after the camera writes
+    count=0
+    for lead,dx,start in product((0,8),(1,2,3),(128,210,230,234)):
+        m[0x6002],m[0x767],m[15]=lead,194,8
+        m[0x71d],m[0x71f]=7,254
+        for frame in range(start-127):
+            x=start-frame
+            m[0x701],m[0x75a],m[0x5d9d]=dx,x,x-10
+            before=m[0x71d]*256+m[0x71f]
+            cpu.pc=0xa9d4
+            for _ in range(80):
+                if cpu.pc==0xaa47:break
+                cpu.step()
+            assert cpu.pc==0xaa47 and cpu.sp==255
+            assert m[0x71d]*256+m[0x71f]-before==dx+1==m[0x776]
         count+=1
     return count
 

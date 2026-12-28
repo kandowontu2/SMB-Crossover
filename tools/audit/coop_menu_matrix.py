@@ -21,7 +21,7 @@ PARTNERS = {
     'SOPHIA III':143, 'CHIP':3, 'DALE':11,'MIKE JONES':17,'JAY MCCRAY':49,'STEVE HERMANN':81,
 }
 
-def check(image, rows):
+def check(image, rows, *, pending_status=False):
     assert len(rows)==102 and PARTNERS.keys()<=rows.keys()
     pages={i:image[16+i*8192:16+(i+1)*8192] for i in (109,120,125)}
     cpu=MPU(memory=bytearray(65536))
@@ -98,11 +98,16 @@ def check(image, rows):
             ready=m[:0x8000]
             for button in (0x10,0x80):
                 m[:0x8000]=ready
+                if pending_status:
+                    # P2 confirms before the previous status packet drains.
+                    m[0x4ae]=12
+                    m[0x766]=1 if button==16 else 130
                 tick(0,button)
                 if not ok:
                     assert m[0x76a]==2 and not m[0x7308],(name,other)
                     continue
                 assert m[0x76a]==3 and m[0x767]==194 and m[0x768]==PARTNERS[other],(name,other,m[0x768])
+                assert m[0x766]==2,(name,other,'partner reserves',m[0x766])
                 assert m[0x7308]==button and bytes(m[a] for a in saved)==identity,(name,other)
                 if other in ('PIT','GB PIT'):assert m[0x76b]==int(other=='GB PIT')
             accepted+=int(ok)

@@ -489,8 +489,8 @@ lda $34,x
 ; Leave stars and lead-specific drops alone until their partner handlers exist.
 cmp #$03
 beq @common
-cmp #$02
-bcs @skip
+lsr a
+bne @skip
 common:
 lda $a5,x
 cmp #$01
@@ -534,12 +534,16 @@ overlap:
 ldy $17,x
 cpy #$2e
 bne @actor
-; Apply only ordinary growth to the partner. A 1-up uses the native
-; delayed extra-life award and must leave both power levels untouched.
+; $0766 is P2's reserve count after the menu commits. Saturate before
+; the sign bit, which marks an eliminated partner.
 lda $34,x
 cmp #$03
-beq @queueItem
-clc
+bcc @growth
+inc $0766
+bpl @queueItem
+dec $0766
+bpl @queueItem
+growth:
 adc #$01
 cmp $5daa
 bcc @queueItem
@@ -847,9 +851,10 @@ small:
 sta $5dbc
 lda #$01
 sta $73ee
+lda #$d4
 cpy #$10
 bcc @mushroom
-beq @sunny
+beq @pageTwo
 ; Celeste and Madeline use the unused upper row of small Luigi.
 txa
 adc #$09
@@ -857,11 +862,8 @@ tax
 sec
 lda #$f8
 sbc $0768
+pageTwo:
 ldy #$82
-bne @direct
-sunny:
-ldy #$82
-lda #$d4
 bne @direct
 mushroom:
 txa
@@ -973,25 +975,30 @@ inx
 finish:
 rts
 collect:
+; Erase leaves PowerUpType intact. Start P2's 1-Up popup one tick
+; below the $2b trigger, which would also award P1 a life.
+jsr $8d2f
+ldy #$30
 lda $34,x
 cmp #$03
 lda #$06
 bcc @reward
+ldy #$2a
 lda #$0b
 reward:
-pha
-jsr $8d2f
+sta $010d,x
+tya
+sta $0129,x
 lda #$20
+bcc @sound
+asl a
+sound:
 ora $0104
 sta $0104
-pla
-sta $010d,x
 lda $5da9
 sta $0114,x
 lda $be,x
 sta $011b,x
-lda #$30
-sta $0129,x
 rts
 """
 

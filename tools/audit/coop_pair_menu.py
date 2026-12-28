@@ -113,13 +113,13 @@ def compose(parent):
     at=16+109*8192+0x970
     ref=16+127*8192+0x970
     code=assemble(DRAW,0xa970)
-    assert len(code)<=0xb42-0x970
+    assert len(code)<=0xb3f-0x970
     assert image[at:at+len(code)]==image[ref:ref+len(code)]
     image[at:at+len(code)]=code
-    at=16+109*8192+0xb42
-    ref=16+127*8192+0xb42
-    code=assemble(COMMIT,0xab42)
-    assert len(code)<=80
+    at=16+109*8192+0xb3f
+    ref=16+127*8192+0xb3f
+    code=assemble(COMMIT,0xab3f)
+    assert len(code)<=83
     assert image[at:at+len(code)]==image[ref:ref+len(code)]
     image[at:at+len(code)]=code
     from coop_native_pose import extension
@@ -330,7 +330,7 @@ bpl @chosen
 inx
 inx
 chosen:
-jmp $ab42
+jmp $ab3f
 .org a95b
 stx $0768
 lda $5fe0
@@ -363,6 +363,8 @@ sta $7ffc
 lda $076c
 sta $5eaf
 ldy #$02
+; Retire the menu status cache even if the OK packet is still pending.
+sty $0766
 restore:
 lda $5da4,y
 sta $7309,y

@@ -109,6 +109,7 @@ def run(fire=False,both=False,impact=False,natural=False,guests=False,luigi=Fals
     if impact:receipt="coop-shot-impact.json"
     if natural:receipt="coop-natural.json"
     if natural=='life':receipt='coop-extra-life.json'
+    if natural=='life-p1':receipt='coop-extra-life-p1.json'
     if natural=='rejoin':receipt='coop-rejoin.json'
     if natural=='lead-loss':receipt='coop-lead-loss.json'
     if natural=='wipe':receipt='coop-wipe.json'
@@ -183,6 +184,8 @@ def run(fire=False,both=False,impact=False,natural=False,guests=False,luigi=Fals
     if twins:
         assert not stage
         receipt=f'coop-twins-{alt}.json'
+    elif mirror and natural in ('life','life-p1'):
+        receipt=receipt.replace('.json','-mirror.json')
     elif mirror:
         assert not any((fire,natural,guests,luigi,mega,camera,alt,delay,shell)) and stage in (False,True)
         receipt='coop-mirror-stage.json' if stage else 'coop-mirror.json'
@@ -195,7 +198,7 @@ def run(fire=False,both=False,impact=False,natural=False,guests=False,luigi=Fals
     from coop_mario_kernel import probe
     from coop_pair_menu import compose
     image=compose(probe(parent))
-    if natural=='life':
+    if natural in ('life','life-p1'):
         # Test-only immediate at MushFlowerBlock. Retain native actor setup.
         seed=bytes.fromhex('a9 00 2c a9 02 2c a9 03')
         assert image.count(seed)==1,image.count(seed)
@@ -477,9 +480,11 @@ end),emu.eventType.endFrame)
                 text=text.replace('right=n>14 and px<130,a=jump','right=(n>14 and px<130) or (n>245 and n<325)')
             if natural=='lead-loss':
                 text=text.replace('right=n>14 and px<130,a=jump','right=n>14 and n<250').replace('right=n>=80 and n<340','right=n>=30 and n<90')
-            if natural=='life':
+            if natural in ('life','life-p1'):
                 from coop_natural import life_fixture
                 text=life_fixture(text)
+                if natural=='life-p1':
+                    text=text.replace('px<309','px<421').replace('and x<421','and x<341')
         if shell:
             from coop_shell_probe import route
             text=route(text,shell)
@@ -596,7 +601,7 @@ end),emu.eventType.endFrame)
     if natural=='rejoin':
         from coop_rejoin import verify
         return verify(result,receipt)
-    if natural=='life':
+    if natural in ('life','life-p1'):
         from coop_natural import check_life
         return check_life(result,receipt)
     if natural:
@@ -790,7 +795,9 @@ def check_forms(image,all_partners=False):
                         m[0xb800:0xb800+len(contact)]=contact
                         m[0x75b],m[0x768],m[0x5da2]=p1,guest,face
                         m[0x76b]=int(name=='GB PIT')
-                        if item==3:m[0x5daa]=2-p1
+                        if item==3:
+                            m[0x5daa]=2-p1
+                            m[0x766],m[0x75f]=(0,2,127)[p1],6
                         m[0x5d9d:0x5d9f]=[64,192]
                         m[0x147]=17+p1
                         m[0x10+slot],m[0x17+slot],m[0x1f+slot]=1,46,128
@@ -808,7 +815,8 @@ def check_forms(image,all_partners=False):
                         invoke(0xa970+21)
                         if item==3:
                             assert m[0x5daa]==2-p1 and m[0x75b]==p1
-                            assert m[0x10+slot]==0 and m[0x10d+slot]==11 and m[0x129+slot]==48
+                            assert m[0x10+slot]==0 and m[0x10d+slot]==11 and m[0x129+slot]==42
+                            assert m[0x766]==(1,3,127)[p1] and m[0x75f]==6 and m[0x104]&64
                             assert m[0x768]==guest and m[0x76b]==int(name=='GB PIT')
                             invoke(0xb800)
                             assert not m[0x5dab]
