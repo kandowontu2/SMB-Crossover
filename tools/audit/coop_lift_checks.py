@@ -99,15 +99,18 @@ def check_carry(tick,m):
     return pairs,rides
 
 
+KINDS={'carry':40,'pairlift':43,'rightlift':42,'droplift':41}
+
+
 def fixture(image,mode):
     """Only in the test image, clear 1-1 terrain objects and spawn one native lift."""
-    assert mode in ('carry','pairlift')
+    assert mode in KINDS
     original=bytes.fromhex('1ec2006b068b8663b7')
     assert image.count(original)==1
     room=bytes.fromhex('50210781472457006301')
     assert image.count(room)==1
     image=image.replace(room,room[:2]+bytes([253])+room[3:])
-    return image.replace(original,bytes([0x39,0xa8 if mode=='carry' else 0xab,255])+original[3:])
+    return image.replace(original,bytes([0x39,0x80|KINDS[mode],255])+original[3:])
 
 
 def route(text,mode):
@@ -127,7 +130,7 @@ def route(text,mode):
    table.insert(qm.lift,{n,cam+r(0x5d9d),r(0x5d9e),r(0x76+i)+256*r(0x5d+i),r(0xbe+i),r(0x5d+i),r(0xa5+i),r(0x75),r(0x17+i)})
   end
  end
-""".replace("STOP","170" if mode=="carry" else "176")+text[b:]
+""".replace("STOP","170" if mode!="pairlift" else "176")+text[b:]
 
 
 def verify(result,mode):
@@ -135,8 +138,23 @@ def verify(result,mode):
     for name,row in result['rows'].items():
         samples=row['receipt']['qm'].get('lift',[])
         assert len(samples)>220
-        assert all(p[8]==(40 if mode=='carry' else 43) for p in samples)
-        if mode=='carry':
+        assert all(p[8]==KINDS[mode] for p in samples)
+        if mode in ('rightlift','droplift'):
+            # P1 stops before the platform. Only P2 jumps, starting at 250.
+            assert all(p[7]<260 for p in samples)
+            initial=[p for p in samples if 100<=p[0]<250]
+            assert len(initial)>80 and all(p[3:5]==[304,144] for p in initial)
+            riding=[p for p in samples if p[0]>250 and p[2]+16==p[4] and p[4]<208]
+            assert len(riding)>=20,(name,mode,len(riding))
+            if mode=='rightlift':
+                assert riding[0][3]==304 and riding[0][4]==144
+                assert all(p[1]-p[3]==riding[0][1]-304 for p in riding[:20])
+                assert riding[19][3]-304>=18
+            else:
+                assert riding[0][4]==144 and riding[-1][4]>195
+                assert all(p[3]==304 for p in riding)
+                assert any(p[2]==192 and p[4]>208 for p in samples if p[0]>300)
+        elif mode=='carry':
             riding=[p for p in samples if p[0]>=300]
             assert all(p[2]+16==p[4] for p in riding)
             assert len(riding)>100

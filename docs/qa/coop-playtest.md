@@ -10,7 +10,9 @@ To choose **Mario the Tank** as P2, highlight Mario and press Select on controll
 
 The physics checks compare 211 updates per input sequence for each of the five matching pairs. They cover walking, reversing, running, tapped jumps and held jumps. Both brothers cleared 1-1 as leads with Mario, Luigi, Toad, Peach, Mario the Tank and Sunny as partners. The full-roster results below apply only to the earlier playtest.
 
-## Current 1-1 coverage
+## Full-roster 1-1 playtest
+
+Use `build/coop-local/SMB-Crossover-2P-MMC5.nes` to play the version covered by the following results. The newer physics playtest adds independent P2 activation of two platform types.
 
 All 102 leads started in Mesen with Mario and Luigi as partners, for 204 openings. The guest checks cover P1 identity and music routing, P2 sprite data, movement in opposite directions, jumping and landing. The four brother pairings use separate input and identity checks. The menu simulation accepted 4,488 pairings and rejected 5,916 locked choices. See [the coverage summary](coop-opening-coverage.json) for the exact ROM hash and test scope.
 
@@ -22,7 +24,9 @@ The stage queue checks the digest and partner identities across the full set. Ru
 
 P2 can ride the rising elevator near the end of 1-2. Let go of A after landing, then run right and jump again near the edge to reach the roof. All five warp checks require Mario on controller 2 to ride the lift at world X 2476 and land on the roof.
 
-P2 also rides horizontal platforms and both halves of the small paired lifts. The Mesen checks in `coop-carry.json` and `coop-pairlift.json` use a cleared 1-1 room with a single native platform actor. Both brothers took turns as P2. The tests cover a reversal without horizontal drift and a transfer between the two rising platforms. The special spacing in the World 2 and 5 water rooms has only been checked in simulation. P2 does not activate a stationary right-moving or drop platform independently.
+P2 also rides horizontal platforms and both halves of the small paired lifts. The Mesen checks in `coop-carry.json` and `coop-pairlift.json` use a cleared 1-1 room with a single native platform actor. Both brothers took turns as P2. The tests cover a reversal without horizontal drift and a transfer between the two rising platforms. The special spacing in the World 2 and 5 water rooms has only been checked in simulation.
+
+In the physics playtest, P2 can start a stationary right-moving platform and trigger a drop platform. In both tests P1 waits short of the platform and P2 jumps onto it. The test room places one existing platform at world X 304 (left edge), Y 144 (initial top). The tests check that P2 rides to the right or descends to solid ground. These fixtures do not add platforms to the playable level. See `coop-rightlift.json` and `coop-droplift.json`.
 
 Hold Up with Kirby or a ship to fly above the ceiling bricks. Follow the roof to its end, descend through the opening, then steer left over the rightmost pipe and hold Down. With a ship, start steering left as you descend to counter auto-scroll. You can still crash into the far wall.
 

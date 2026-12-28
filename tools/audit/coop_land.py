@@ -514,8 +514,8 @@ rts
 air:
 lda #$00
 rts
-; Reuse the contact slot only until Draw clears it. Neither the native
-; actor nor its P1 contact flag is changed by P2.
+; Reuse the contact slot only until Draw clears it. P2 can start native
+; platforms without setting P1's contact flag or moving P1 directly.
 lift:
 lda #$fe
 sta $5dab
@@ -651,6 +651,8 @@ bne @still
 lda $17,x
 cmp #$2a
 beq @rightLift
+cmp #$29
+beq @dropLift
 cmp #$28
 bne @still
 lda $1f,x
@@ -668,8 +670,41 @@ lda $7396,y
 sec
 sbc $739f,y
 jmp @translate
+; P1 already moved a shared drop lift if its collision flag is nonnegative.
+dropLift:
+lda $0566,x
+bpl @still
+txa
+pha
+jsr $8cdb
+pla
+tax
+; If the platform sinks into solid terrain, leave P2 on its top edge.
+lda $be,x
+sec
+sbc #$01
+jsr @pair
+beq @freeDrop
+lda $06
+and #$f0
+bne @surface
+freeDrop:
+lda $06
+clc
+adc #$01
+surface:
+sec
+sbc #$10
+sta $06
+sta $5dab
+rts
 rightLift:
 lda $47,x
+bne @inMotion
+lda #$10
+sta $47,x
+rts
+inMotion:
 cmp #$10
 bne @still
 lda #$01

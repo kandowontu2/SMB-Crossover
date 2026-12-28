@@ -24,7 +24,9 @@ def run():
     from coop_lift_checks import check as lifts
     assert lifts(image)==774
     from coop_lift_checks import fixture as lift_fixture, verify as verify_lift
-    for mode in ('carry','pairlift'):
+    from coop_active_lifts import check as active_lifts
+    assert active_lifts(image)==3096
+    for mode in ('carry','pairlift','rightlift','droplift'):
         result=read(mode)
         test_image=lift_fixture(image,mode)
         assert len(test_image)==len(image) and result['candidate_SHA256']==audit.N.H(test_image)
