@@ -109,7 +109,8 @@ def route(text,row,mode):
    assert(r(0x730b)&96==qm.leadVariant and r(0x72da)==16,'Jay/Steve lead or music changed '..r(0x72da))
   end
   qm.phaseNow=""")
-    if mode=='cdpair':
+    chip_pair=mode=='cdpair'
+    if chip_pair:
         text=text.replace('>=186','>=260').replace('#audio.frames<=192','#audio.frames<=360')
         mode='dale' if row['name']=='CHIP' else 'chip'
         a=text.index(" assert(r(0x7309)==0,'P1 input during P2 selection')")
@@ -285,6 +286,18 @@ end),emu.callbackType.exec,0xa892)
    qm.poses[tostring(n)]={r(0x14e),qm.bank7,count,r(0x5dac),r(0x5dad),r(0x5db0),r(0x5db1),r(0x5d9e),r(0x6002),r(0x768)}
   end
 """
+    if chip_pair:
+        # A skipped draw retains the last OAM while projectile coordinates
+        # continue advancing. Check every published frame of the two-shot burst.
+        observe=observe.replace("if n==50 then assert(pellets==2,'missing Buster graphics') end","""
+   if n>=50 and n<=60 then
+    assert(r(0x5dac)~=0 and r(0x5dad)~=0,'inactive shot lane')
+    if r(0x13c)==0 then
+     assert(pellets==2,'missing visible shots '..n..' '..pellets)
+     qm.dualDraws=(qm.dualDraws or 0)+1
+    end
+    if n==60 then assert((qm.dualDraws or 0)>0,'No published shot pair') end
+   end""")
     if same_slot:
         # The input poll may see the last completed OAM while logic advances.
         observe=observe.replace('r(i+3)==r(0x5dae) or r(i+3)==r(0x5daf)',
