@@ -8,17 +8,19 @@ def read(name):
     return json.loads(Path('docs/qa',f'coop-{name}.json').read_text())
 
 
+STAGES=['stage','mirror-stage']+['stage-'+mode for mode in (
+    'bass bill black chip dale don fighter gbpit imajin jay lance leo lina link '
+    'mama mega mike mike_turtle nana papa peach pit popo proto raph rygar ryu '
+    's2luigi s2mario s2peach s2toad samus scrooge simon sophia steve sunny tank thief toad white z2'
+).split()]
+
+
 def stage_coverage(digest,partners):
     """Require one completed route per supported partner with each lead."""
     names={v:k for k,v in partners.items() if k!='GB PIT'}
     seen=set()
     retries=0
-    for route in ['stage','mirror-stage']+[
-            'stage-'+mode for mode in (
-                'bass bill black chip dale don fighter gbpit imajin jay lance leo lina link '
-                'mama mega mike mike_turtle nana papa peach pit popo proto raph rygar ryu '
-                's2luigi s2mario s2peach s2toad samus scrooge simon sophia steve sunny tank thief toad white z2'
-            ).split()]:
+    for route in STAGES:
         data=read(route)
         assert data['passed'] and data['candidate_SHA256']==digest,route
         assert set(data['rows'])=={'MARIO','LUIGI'}

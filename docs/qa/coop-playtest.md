@@ -10,6 +10,12 @@ To choose **Mario the Tank** as P2, highlight Mario and press Select on controll
 
 The physics checks compare 211 updates per input sequence for each of the five matching pairs. They cover walking, reversing, running, tapped jumps and held jumps. Both brothers cleared 1-1 as leads with Mario, Luigi, Toad, Peach, Mario the Tank and Sunny as partners. The full-roster results below apply only to the earlier playtest.
 
+## Current 1-1 coverage
+
+On the private physics ROM with the restored fourth row (SHA-256 `a49f260fe15dc09341d870e23f53a9e8f2ed54eb3a35e2345fbfb1d8f257a2b2`), Mario and Luigi each led all 44 selectable partners through 1-1. All 88 controller runs reached the pole and resumed with both players active in 1-2. The lead finished on the first life in 56 runs and used retries in 32. P2 can respawn independently. These counts track P1 life changes only.
+
+The stage queue checks the digest and partner identities across the full set. Run `python -B tools/audit/run_bounded_build_v1.py --output build/madeline-1226 --resume --max-files 1 --timeout 600 -- python -B tools/audit/coop_stage_queue.py` to audit the receipts with the existing unfinished runner directory. Pass a small batch size after the script name to replay missing routes. The controller adjusts jump timing around the shelf, pipes and stairs. It never writes player positions or grants lives.
+
 ## Taking the high route in 1-2
 
 P2 can ride the rising elevator near the end of 1-2. Let go of A after landing, then run right and jump again near the edge to reach the roof. All five warp checks require Mario on controller 2 to ride the lift at world X 2476 and land on the roof.

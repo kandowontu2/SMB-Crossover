@@ -31,7 +31,7 @@ def route(text,powered,partner=False):
     if partner in GUNNERS:
         text=text.replace('#qm.stage_Main_costs>=250','#qm.stage_Main_costs>=186').replace('#audio.frames<=400','#audio.frames<=192')
     text=text.replace('frame<=2000','frame<=9000').replace('#audio.frames<=192','#audio.frames<=9000')
-    text=text.replace('#qm.stage_Main_costs>=186','(qm.finished or #qm.stage_Main_costs>=5400)')
+    text=text.replace('#qm.stage_Main_costs>=186','(qm.finished or qm.failedLife or #qm.stage_Main_costs>=7000)')
     a=text.index(' emu.setInput({right=(n>=50')
     b=text.index('end),emu.eventType.inputPolled)',a)
     script=text[:a]+"""
@@ -69,7 +69,8 @@ def route(text,powered,partner=False):
   qm.reentry={r(0x6002),r(0x768),r(0x730a)}
  end
  if r(15)==4 and x>3000 then qm.pole=n end
- if r(15)==11 then qm.finished=n end
+ -- A lost life is not a completed course. Let the checkpoint restart.
+ if r(15)==11 and r(0x75f)==0 then qm.failedLife=n end
  if r(0x1e)==0 then
   if n>(qm.hold or -10)+4 and (jump(x,y+32,42) or x>=1740 and x<1780) then qm.hold=n+22 else qm.hold=-10 end
  end
@@ -100,65 +101,10 @@ def route(text,powered,partner=False):
                               'a=r(0x5d9f)>=128 or r(0x5d9f)==0 and jump(u,v+16,25)')
     if (not partner or partner=='mike' or partner in TURTLES+ICE) and not powered:
         script=script.replace('if x<1780 then','if x<1745 then')
-    if partner in TURTLES+ICE+('rygar','samus','black','s2luigi') or partner in ROW_TWO:
-        # Release run sooner so Luigi can land before the next Goomba.
-        script=script.replace('x>=1480','x>=1400')
-    if partner in TURTLES+ICE+MODES+('fighter','white','thief'):
-        # The second pit starts at 1376. Jump before the camera-relative
-        # terrain probe can be skipped on a repeated controller poll.
-        script=script.replace(' local slow=', '''
- if r(0x6002)==8 and x>=1310 and x<1376 then
-  if x<1340 then qm.hold=-10 else qm.hold=n+18 end
- end
- local slow=''')
     if partner in ROW_TWO or partner in CLASSES+MODES+TURTLES+ICE:
-        script=script.replace('b=not slow','b=not slow and not (x>=1800 and x<1980 or x>=2270 and x<2390)')
-        # Stage shots fire every 24 updates and may hit terrain or enemies.
-        # The stationary opening probe checks two simultaneous shots at 50.
+        # A shot may hit an enemy before the opening probe's fixed sample.
         script=script.replace("if n==50 then assert(pellets==2,'missing Buster graphics') end",
                               "if n==150 then assert((qm.ringChecks or 0)>0,'No visible stage shots') end")
-    if partner in ('scrooge','mike'):
-        script=script.replace('or x>=2270','or r(0x6002)==0 and x>=2270')
-    if partner in GUNNERS or partner in CLASSES+MODES+TURTLES+ICE+('pit','sophia','bass','jay','steve','chip','dale','gbpit'):
-        # Luigi's long jump from the last pipe otherwise lands inside the
-        # first gap. Release run on the descent to land before the lip.
-        script=script.replace('b=not slow','b=not slow and not (r(0x6002)==8 and x>=915 and x<1070)')
-        script=script.replace('if r(0x761)==1 and', '''if r(0x6002)==8 and x>=1960 and x<2030 then qm.hold=n+10 end
- if r(0x761)==1 and''')
-    if partner in ('scrooge','sophia','s2mario','raph','don'):
-        # Release A under the ledge, then take a fresh jump from the floor.
-        script=script.replace(' emu.setInput({right=true,b=not slow', '''
- if r(0x6002)==8 and x>=1880 and x<2040 then
-  if x<1960 then qm.hold=-10 else qm.hold=n+10 end
- end
- emu.setInput({right=true,b=not slow''')
-    if partner in ICE+('leo','mike_turtle'):
-        script=script.replace(' local slow=', '''
- if r(0x6002)==0 and x>=1690 and x<1810 then
-  if x<1760 then qm.hold=-10 else qm.hold=n+14 end
- end
- local slow=''')
-    if partner in ('fighter','black','thief'):
-        # Re-arm A after landing from the high shelf, before the Goomba.
-        script=script.replace(' local slow=', '''
- if r(0x6002)==0 and x>=1860 and x<1930 then
-  if x<1905 then qm.hold=-10 else qm.hold=n+12 end
- end
- local slow=''')
-    if partner=='s2mario':
-        script=script.replace('if x<1960 then','if x<1905 then')
-    if partner=='scrooge':
-        script=script.replace('if x<1960 then','if x<1905 then').replace('x>=1800 and x<1980','r(0x6002)==0 and x>=1800 and x<1980')
-    if partner=='gbpit' or partner in GUNNERS:
-        script=script.replace('x>=1960 and x<2030 then qm.hold=n+10','x>=1820 and x<2030 then qm.hold=x<1970 and -10 or n+10')
-        script=script.replace('b=not slow','b=not slow and not (r(0x6002)==8 and x>=1800 and x<1980)')
-    if partner in GUNNERS or partner in CLASSES+MODES+TURTLES+ICE+('gbpit','scrooge'):
-        script=script.replace(' emu.setInput({right=true,b=not slow', '''
- if r(0x6002)==8 and x>=2210 and x<2650 and r(0x1e)~=0 and y<124 then qm.hold=-10 end
- emu.setInput({right=true,b=not slow''')
-    if partner in GUNNERS or partner in CLASSES+MODES+TURTLES+ICE+('bass','jay','steve','chip','dale','gbpit'):
-        # Land between the first two pits before pressing A again.
-        script=script.replace('x<1070','x<1150')
     if partner or native_pair:
         script=script.replace('  qm.finished=n\n  qm.reentry=',"""  qm.arrived=qm.arrived or n
   if r(0x768)==14 and n>qm.arrived then
@@ -167,15 +113,11 @@ def route(text,powered,partner=False):
   end
   if n>=qm.arrived+32 then qm.finished=n end
   qm.reentry=""")
-        if partner:script=script.replace('right=true,a=r(0x5d9f)', 'right=true,b=n%24<5,a=r(0x5d9f)')
+        if partner:
+            # A zero Y speed can be an airborne apex. Always release A after
+            # a press so a failed airborne attempt can retry on solid ground.
+            script=script.replace('right=true,a=r(0x5d9f)', 'right=true,b=n%24<5,a=r(0x5da0)<128 and r(0x5d9f)')
         if partner=='mike':
-            script=script.replace(' emu.setInput({right=true,b=not slow', '''
- if r(0x6002)==0 and x>=1600 and x<1780 then
-  if x<1745 then qm.hold=-10 else qm.hold=n+15 end
- elseif r(0x6002)==8 and x>=1540 and x<1690 then
-  if x<1635 then qm.hold=-10 else qm.hold=n+15 end
- end
- emu.setInput({right=true,b=not slow''')
             # Short return range lets Mike throw more frequently than Rygar.
             script=script.replace('b=n%24<5','b=n%18<5')
         script+="""
@@ -229,56 +171,43 @@ end),emu.callbackType.write,0x5127)
   elseif y<150 then qm.hold=-10 end
  end
  emu.setInput({right=true,b=not slow''')
-    if partner in ('raph','mike_turtle','nana'):
-        script=script.replace('x>=1880 and (x<1900','x>=1908 and (x<1940')
-    if partner=='raph':
-        script=script.replace('x>=1908 and (x<1940','x>=1904 and (x<1924')
-    if partner and partner not in TURTLES+ICE:
-        script=script.replace(' emu.setInput({right=true,b=not slow', '''
- if x>=720 and x<730 and r(0x1e)==0 then qm.hold=n%20<6 and -10 or n+12 end
- if x>=2300 and x<2450 and x-u>50 and r(0x1e)==0 then
-  qm.waitForPartner=true
- elseif x-u<35 or x>=2450 or x<2300 then qm.waitForPartner=false end
- emu.setInput({right=true,b=not slow''')
-        script=script.replace('local cam=r(0x71d)', 'qm.startHold=n<32\n local cam=r(0x71d)')
     if partner in ('link','z2','simon'):
-        # Legacy CHR writes occur only when the pose changes.
         script=script.replace('qm.arrived+32','qm.arrived+80')
-        script=script.replace('if x<1780 then','if x<1745 then')
-    if partner=='simon':
-        script=script.replace('x>=1880 and (x<1900','x>=1906 and (x<1940')
-    # Start together on routes where P2 needs no head start. For the
-    # long gap wait before climbing the steps, even while airborne.
-    if partner in ('link','z2','simon','mega','proto'):
-        script=script.replace('x>=1480','x>=1400').replace('b=not slow','b=not slow and not (r(0x6002)==8 and x>=915 and x<1150) and not (x>=1800 and x<1980 or x>=2270 and x<2390)')
-    if partner in ('rygar','s2luigi','scrooge'):
-        script=script.replace('qm.startHold=n<32','qm.startHold=false')
-    if partner in ('lina','s2peach','mike'):
-        script=script.replace('qm.startHold=n<32','qm.startHold=n<(r(0x6002)==0 and 52 or 32)')
-    if partner in ('bill','gbpit','samus','mama','steve','imajin','s2toad','papa','lance','mike'):
-        lead=0 if partner in ('imajin','papa','s2toad') else 8
-        script=script.replace('if x>=2300 and x<2450 and x-u>50 and r(0x1e)==0 then',
-            f'if r(0x6002)=={lead} and x>=2290 and x<2440 and x-u>50 or x>=2300 and x<2450 and x-u>50 and r(0x1e)==0 then')
-        script=script.replace('right=true,b=not slow',f'left=r(0x6002)=={lead} and qm.waitForPartner and r(0x46)>0 and r(0x46)<128 or false,right=true,b=not slow')
-    if partner in ('s2luigi','rygar'):
-        script=script.replace('qm.startHold=false','qm.startHold=n<45').replace('and 52 or 32','and 65 or 48')
-    if partner=='lance':
-        script=script.replace('qm.startHold=n<32','qm.startHold=n<(r(0x6002)==8 and 40 or 32)')
-    if partner in ('gbpit','mega','link','simon','z2'):
-        script=script.replace('stage_Main_costs>=5400','stage_Main_costs>=7000')
-    if partner=='rygar':
-        script=script.replace('qm.startHold=n<45','qm.startHold=n<(r(0x6002)==0 and 52 or 32)')
-    if partner=='mike':
-        script=script.replace('and 52 or 32','and 65 or 48').replace('x>=1600 and x<1780','x>=1690 and x<1780')
-    if partner=='s2luigi':
-        script=script.replace('x>=1690 and x<1810 and r(0x6002)==0','x>=1580 and x<1810 and r(0x6002)==0').replace('x<1760 and -10','x<1774 and -10')
-    if partner=='steve':
-        script=script.replace('qm.startHold=n<32','qm.startHold=n<(r(0x6002)==0 and 32 or 0)')
-        script=script.replace('if r(0x6002)==8 and x>=2290','if false and x>=2290').replace('x>=2300 and x<2450','r(0x6002)==0 and x>=2300 and x<2450')
-    if partner=='rygar':
-        script=script.replace('and 52 or 32','and 52 or 60')
     if not partner:
         script=script.replace('x>=1880 and (x<1900','x>=1914 and (x<1950')
+    if partner:
+        # Both brothers now use Mario's movement tables. Share the controller
+        # policy only, leaving the identity and graphics observers untouched.
+        start=script.index(' if r(0x1e)==0 then',script.index(' local function jump'))
+        end=script.index('},0,0)',start)+6
+        script=script[:start]+"""
+ if r(0x1e)==0 then
+  if n>(qm.hold or -10)+4 and (jump(x,y+32,42) or x>=1740 and x<1780) then qm.hold=n+22 else qm.hold=-10 end
+ end
+ if x>=1690 and x<1810 then qm.hold=x<1760 and -10 or n+12 end
+ if x>=1830 and x<2060 then
+  if x<1900 then qm.hold=-10 elseif x<1930 then qm.hold=n+8 elseif r(0x1e)==0 then qm.hold=n+5 elseif y<150 then qm.hold=-10 end
+ end
+ if x>=720 and x<730 and r(0x1e)==0 then qm.hold=r(0xdc)>=128 and -10 or n+22 end
+ if x>=2300 and x<2450 and x-u>50 and r(0x1e)==0 then qm.waitForPartner=true
+ elseif x-u<35 or x>=2450 or x<2300 then qm.waitForPartner=false end
+ qm.startHold=n<32
+ local slow=(x>=1800 and x<1980 or x>=2270 and x<2390)
+ emu.setInput({right=true,b=not slow,a=n<=(qm.hold or -10)},0,0)"""+script[end:]
+        if partner in ICE+TURTLES+('link','z2','simon','scrooge'):
+            script=script.replace('if x<1900 then qm.hold=-10 elseif x<1930 then qm.hold=n+8',
+                                  'if x<1915 then qm.hold=-10 elseif x<1950 then qm.hold=n+14')
+        if partner in ('fighter','black'):
+            script=script.replace(' local slow=(x>=1800', '''
+ if x>=2600 and x<2740 and r(0x1e)==0 then
+  qm.hold=(x<2655 or r(0xdc)>=128) and -10 or n+18
+ end
+ local slow=(x>=1800''')
+        if partner=='s2peach':
+            # Reunite before the staircase so the left camera stop cannot
+            # interrupt the following jump while Peach is still hovering.
+            script=script.replace('x>=2300 and x<2450 and x-u>50 and r(0x1e)==0',
+                                  'x>=2280 and x<2450 and x-u>50').replace('or x<2300 then','or x<2280 then')
     # Give the trailing partner room to catch up before the next running jump.
     return script.replace("not solid(x+24,foot+1)", "not solid(x+(d==25 and 10 or 24),foot+1)").replace("right=true,b=not slow", "right=not qm.startHold and not qm.waitForPartner and (x>=1440 or x-u<88 or r(0x1e)~=0 or jump(x,y+32,50)),b=not slow")
 
