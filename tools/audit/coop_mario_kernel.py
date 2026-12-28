@@ -817,13 +817,27 @@ beq @firstPlayer
 cpy #$0a
 bcc @stock
 tax
+lda #$00
+cpy #$0c
+bne @small
 tya
-and #$04
+small:
 sta $5dbc
 lda #$01
 sta $73ee
 cpy #$10
-bne @mushroom
+bcc @mushroom
+beq @sunny
+; Celeste and Madeline use the unused upper row of small Luigi.
+txa
+adc #$09
+tax
+sec
+lda #$f8
+sbc $0768
+ldy #$82
+bne @direct
+sunny:
 ldy #$82
 lda #$d4
 bne @direct
@@ -863,19 +877,9 @@ mario:
 tax
 lda @banks,x
 bank:
-cmp $014e
-bne @publish
-bit $73e7
-bpl @offset
-publish:
-sta $014e
-lda #$00
-sta $73e7
-inc $0146
-offset:
-txa
-asl a
-asl a
+ldy #$00
+; firstPlayer cleared carry and adding five cannot overflow.
+bcc @direct
 cursor:
 tay
 ready:
@@ -1001,6 +1005,8 @@ def pair_tables():
         tiles=bytes(int(t,16) for t in re.findall(r'MetaspriteVramOffset\{\$(..)\}',body))
         assert len(tiles)==2 and tiles[1]==tiles[0]+2
         poses[4*i+2:4*i+4]=tiles
+    for i,t in enumerate((44,0,4,8,16)):
+        poses[42+i*4:44+i*4]=bytes((t,t+2))
     for t in (36,44,52,60,4):
         poses.extend((t,t+2,t-4,t-2))
     return '\nbanks:\n.hex '+banks.hex()+'\nposes:\n.hex '+poses.hex()

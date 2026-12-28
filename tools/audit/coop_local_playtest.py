@@ -9,7 +9,7 @@ def read(name):
 
 
 STAGES=['stage','mirror-stage']+['stage-'+mode for mode in (
-    'bass bill black chip dale don fighter gbpit imajin jay lance leo lina link '
+    'bass bill black celeste chip dale don fighter gbpit imajin jay lance leo lina link madeline '
     'mama mega mike mike_turtle nana papa peach pit popo proto raph rygar ryu '
     's2luigi s2mario s2peach s2toad samus scrooge simon sophia steve sunny tank thief toad white z2'
 ).split()]
@@ -222,7 +222,7 @@ def run():
             assert result['mega_checks_passed'] and set(result['rows'])=={'PIT','GB PIT'}
         if name=='private-probe':
             assert result['dual_checks_passed'] and result['synthetic_rejoin_checks']==768
-            assert result['synthetic_swim_checks']==516
+            assert result['synthetic_swim_checks']==540
         if name=='solo-native':
             assert len(result['rows'])==14
         if name=='alias-sound':

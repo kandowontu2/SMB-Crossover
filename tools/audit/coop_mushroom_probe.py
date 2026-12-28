@@ -3,6 +3,9 @@ import json
 from pathlib import Path
 
 def route(text,alt):
+    if alt in ('celeste','madeline'):
+        return route(text,'toad').replace('if n%10==0 then','if n>=30 then').replace('r(0x730a)==5',
+            f'(r(0x730a)==4 and (r(0x7ffc)&128)=={128 if alt=="madeline" else 0})')
     if alt=='sunny':
         text=route(text,'toad')
         a=text.index(' for cycle=1,12 do')
@@ -54,6 +57,21 @@ end),emu.callbackType.write,0x5127,0x5130)
 """
 
 def check(result,alt,receipt):
+    if alt in ('celeste','madeline'):
+        ident,page=(18,742) if alt=='celeste' else (20,740)
+        for name,v in result['rows'].items():
+            q=v['receipt']['qm']
+            assert q['pages']=={str(page):True},q['pages']
+            poses=q['pose']
+            assert len(poses)==121 and poses['90'][3]<poses['30'][3]
+            for p in poses.values():
+                assert p[:3]==[ident,8 if name=='LUIGI' else 0,4 if name in ('CELESTE MARIO','MADELINE') else int(name=='LUIGI')],p
+                assert p[4:6]==[130,page&255] and len(p[6])==2,p
+                assert p[6][0][0] in (44,0,4,8,16) and p[6][1][0]==p[6][0][0]+2,p
+            assert poses['30'][6][0][0]==44 and poses['90'][6][0][0]==16
+        result['scope']='P2 selection, lead restoration, small body, jump, tiles and live CHR page.'
+        Path('docs/qa',receipt).write_text(json.dumps(result,separators=(',',':'))+'\n')
+        return
     if alt=='sunny':
         for name,v in result['rows'].items():
             q=v['receipt']['qm']

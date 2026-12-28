@@ -231,14 +231,10 @@ lda $dc,x
 dex
 bne @edges
 ldx $7309
-cpx #$18
-beq @edges
-cpx #$15
-beq @edges
+cpx #$19
+bcs @mask
 cpx #$12
-beq @edges
-cpx #$13
-beq @edges
+bcs @edges
 cpx #$10
 bcc @edges
 mask:
@@ -310,22 +306,29 @@ links:
 lda $73f8
 asl a
 ora #$05
-partner:
-tax
-bne @chosen
+bne @partner
 plain:
 lda $730a
 cmp #$02
 bcc @accept
-sbc #$05
-cmp #$03
+sbc #$04
+beq @celeste
+cmp #$04
 bcs @reject
 asl a
-adc #$0a
+adc #$08
+partner:
 tax
 bne @chosen
 accept:
 ldx $6002
+bpl @chosen
+celeste:
+ldx #$12
+bit $7ffc
+bpl @chosen
+inx
+inx
 chosen:
 jmp $ab42
 .org a95b
@@ -473,8 +476,8 @@ brother:
 lda $730a
 cmp #$02
 bcc @available
-sbc #$05
-cmp #$03
+sbc #$04
+cmp #$04
 bcc @available
 locked:
 txa

@@ -19,7 +19,7 @@ def arguments(route):
     if route=='stage':return {}
     if route=='mirror-stage':return dict(mirror=True)
     mode=route.removeprefix('stage-')
-    if mode in ('link','z2','simon','toad','peach','tank','sunny'):
+    if mode in ('link','z2','simon','toad','peach','tank','sunny','celeste','madeline'):
         return dict(alt=mode)
     return dict(mega=mode)
 

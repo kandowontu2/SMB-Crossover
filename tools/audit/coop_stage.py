@@ -86,7 +86,7 @@ def route(text,powered,partner=False):
   table.insert(qm.route,{n,x,y,u,v,r(15),r(0x761),r(0x767),r(0x768),r(0x5d9c),r(0x5daa)})
  end
 """+text[b:]
-    native_pair=partner in ('toad','peach','tank','sunny')
+    native_pair=partner in ('toad','peach','tank','sunny','celeste','madeline')
     if partner=='peach':
         script=script.replace('x>=1480 and x<1730','x>=1400 and x<1730')
     if native_pair:partner=False
@@ -125,7 +125,10 @@ emu.addMemoryCallback(guarded(function(a,v)
  if not qm.arrived then return end
  local page=qm.upper*256+v
  local gb=r(0x76b)==1
- if r(0x768)==16 then
+ if r(0x768)==18 or r(0x768)==20 then
+  assert(page==760-r(0x768),'Celeste CHR '..page)
+  qm.returnPages={[tostring(page)]=true}
+ elseif r(0x768)==16 then
   assert(page==724,'Sunny CHR '..page)
   qm.returnPages={['724']=true}
  elseif r(0x768)==14 then
@@ -229,6 +232,9 @@ def check(result,powered,receipt,mirror=False,partner=False):
         if partner=='sunny':
             second=16
             assert q['returnPages']=={'724':True}
+        if partner in ('celeste','madeline'):
+            second=18 if partner=='celeste' else 20
+            assert q['returnPages']=={str(760-second):True}
         if partner in ('toad','peach'):
             second=10 if partner=='toad' else 12
             assert q['returnPages'] and q['pole']<q['arrived']

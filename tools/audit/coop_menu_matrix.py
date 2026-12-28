@@ -10,6 +10,7 @@ from py65.devices.mpu6502 import MPU
 from coop_smb2 import NAMES
 
 PARTNERS = {
+    'CELESTE MARIO':18,'MADELINE':20,
     'LEONARDO':53,'RAPHAEL':55,'MICHELANGELO':61,'DONATELLO':63,'SUNNY':16,'POPO':29,'NANA':31,
     **{name:209+2*i for i,name in enumerate(NAMES)},
     'FF FIGHTER':145,'FF WHITE MAGE':147,'FF BLACK MAGE':149,'FF THIEF':151,
@@ -67,7 +68,8 @@ def check(image, rows):
         raise AssertionError(hex(cpu.pc))
 
     accepted=locked=0
-    selectable={*range(16),18,19,21,24}
+    duplicates=[]
+    selectable={*range(16),*range(18,25)}
     for name,lead in rows.items():
         m[:0x8000]=bytes(0x8000)
         select(lead)
@@ -104,9 +106,11 @@ def check(image, rows):
                 assert m[0x7308]==button and bytes(m[a] for a in saved)==identity,(name,other)
                 if other in ('PIT','GB PIT'):assert m[0x76b]==int(other=='GB PIT')
             accepted+=int(ok)
+            if name==other and ok:duplicates.append(name)
             locked+=int(not ok)
     assert accepted==len(rows)*len(PARTNERS) and locked+accepted==len(rows)**2
-    return dict(candidate_SHA256=sha256(image).hexdigest(),leads=len(rows),
+    assert set(duplicates)==set(PARTNERS)
+    return dict(candidate_SHA256=sha256(image).hexdigest(),leads=len(rows),duplicate_picks=duplicates,
                 partners=PARTNERS,accepted=accepted,locked=locked,confirmation_inputs=['Start','A'],
                 select_enabled_slots=sorted(selectable),
                 scope='Injected roster tuples. Assembled menu including controller ownership and P1 identity restore. FarCall transport simulated. No gameplay or audio playback.')

@@ -13,7 +13,7 @@ def run():
     proof=read('alias-scope')
     assert audit.N.H(base)==proof['parent'] and digest==proof['candidate']
     matrix=menu(image,roster(audit.C.source_parent(base)))
-    assert len(matrix['partners'])==44
+    assert len(matrix['partners'])==46
     def verified(key):
         data=read(key)
         assert data['passed'] and data['candidate_SHA256']==digest,key
@@ -22,10 +22,10 @@ def run():
     from coop_nmi import verify
     from coop_guests import VEHICLES
     from coop_lift_checks import check as lifts
-    assert lifts(image)==774
+    assert lifts(image)==810
     from coop_lift_checks import fixture as lift_fixture, verify as verify_lift
     from coop_active_lifts import check as active_lifts
-    assert active_lifts(image)==3096
+    assert active_lifts(image)==3240
     for mode in ('carry','pairlift','rightlift','droplift'):
         result=read(mode)
         test_image=lift_fixture(image,mode)

@@ -68,7 +68,8 @@ def check_swimming(image):
     from py65.devices.mpu6502 import MPU
     base=16+43*8192
     cases=0
-    for partner in (0,8,10,12,14,1,129,135,131,133,137,139,141,143,21,3,11,17,49,81,5,7,13,9,145,147,149,151,53,55,61,63,29,31,16,*range(209,224,2)):
+    from coop_menu_matrix import PARTNERS
+    for partner in sorted(set(PARTNERS.values())):
         for form in range(3):
             for phase in range(4):
                 cpu=MPU()
@@ -101,7 +102,7 @@ def check_swimming(image):
                 cases+=1
     return cases
 
-def run(fire=False,both=False,impact=False,natural=False,guests=False,luigi=False,mega=False,camera=False,stage=False,alt=None,delay=0,shell=False,mirror=False,tour=False,physics=False):
+def run(fire=False,both=False,impact=False,natural=False,guests=False,luigi=False,mega=False,camera=False,stage=False,alt=None,delay=0,shell=False,mirror=False,tour=False,physics=False,partner_scan=False):
     fire=fire or impact
     fire=fire or both
     receipt="coop-four-shots.json" if both else "coop-fire-fixture.json" if fire else "coop-private-probe.json"
@@ -169,12 +170,16 @@ def run(fire=False,both=False,impact=False,natural=False,guests=False,luigi=Fals
     if extra_stage:
         receipt=f'coop-stage-{alt or mega}.json'
     elif stage and alt:
-        assert stage is True and alt in ('toad','peach','tank','sunny')
+        assert stage is True and alt in ('toad','peach','tank','sunny','celeste','madeline')
         receipt=f'coop-stage-{alt}.json'
     elif stage and mega:
         assert stage is True and mega in CLASSES+MODES+TURTLES+ICE+('pit','gbpit','rygar','bass','ryu','sophia','scrooge','chip','dale','mike','jay','steve','samus','bill','lance')
         receipt=f'coop-stage-{mega}.json'
-    if mirror:
+    twins=mirror and alt in ('celeste','madeline')
+    if twins:
+        assert not stage
+        receipt=f'coop-twins-{alt}.json'
+    elif mirror:
         assert not any((fire,natural,guests,luigi,mega,camera,alt,delay,shell)) and stage in (False,True)
         receipt='coop-mirror-stage.json' if stage else 'coop-mirror.json'
     if delay:
@@ -240,6 +245,9 @@ bpl @fixture
         import coop_land_native
         receipt='coop-physics-walk.json' if physics=='walk' else 'coop-physics-native.json'
     original=native.Lives.controller
+    if partner_scan:
+        assert guests and not any((fire,mega,luigi,camera,stage,alt,shell,tour,physics))
+        receipt='coop-partner-scan.json'
     def controller(*args,**kwargs):
         text=original(*args,**kwargs)
         p2=8 if args[1]['raw']==0 else 0
@@ -302,7 +310,7 @@ end),emu.eventType.inputPolled)
         if not any((physics,guests,stage,camera,alt,mega,natural,shell,fire)):
             text=text.replace('right=n>=70 and n<103','right=n>=70 and n<84').replace('left=n>=121 and n<140','left=n>=99 and n<139')
         if physics:text=coop_land_native.route(text,args[1]['name'],physics)
-        if mirror:
+        if mirror and not twins:
             a=text.index(' for cycle=1,12 do')
             b=text.index(" assert(r(0x6002)==",a)
             text=text[:a]+text[b:]
@@ -378,6 +386,10 @@ end),emu.eventType.endFrame)
             else:
                 from coop_mushroom_probe import route
             text=route(text,alt)
+            if twins:
+                a=text.index(' for cycle=1,12 do')
+                b=text.index(' qm.pair_selection=',a)
+                text=text[:a]+text[b:]
         if guests and mega not in ('contra','pitpair','cdpair','jspair'):
             from coop_guests import route
             text=route(text,args[1],luigi)
@@ -476,6 +488,9 @@ end),emu.eventType.endFrame)
  assert(qm.titleHint=='START  P2 CO-OP','Co-op title hint '..qm.titleHint)
  press(16);ready(function()return r(0x7307)==2""")
         assert 'qm.titleHint=' in text
+        if partner_scan:
+            from coop_partner_scan import observe
+            text=observe(text)
         from coop_alias_checks import alias_guard
         text+=alias_guard('exec')
         text=text.replace("'Physical bound'", "'Physical bound '..string.format('%x/%x n=%d',emu.getState()['cpu.pc'],r(0x6002),#(qm.stage_Main_costs or {}))")
@@ -487,8 +502,10 @@ end),emu.eventType.endFrame)
             cmd=cmd[:2]+["--nes.autoConfigureInput=false","--nes.port2.type=NesController"]+cmd[2:]
         return launch(cmd,*a,**kw)
     with patch.object(subprocess,"Popen",dual),patch.object(native.Lives,'controller',controller):
-        result=native.verify_game(image,names=coop_land_native.LEADS if physics else guests or ('MARIO','LUIGI'),roster_source=roster_base,
+        names=(('MADELINE' if alt=='madeline' else 'CELESTE MARIO'),) if twins else coop_land_native.LEADS if physics else guests or ('MARIO','LUIGI')
+        result=native.verify_game(image,names=names,roster_source=roster_base,
             receipt_name=receipt)
+    if partner_scan:return result
     if physics:return coop_land_native.check(result,receipt,physics)
     if shell:
         from coop_shell_probe import check
@@ -722,14 +739,16 @@ def check_contacts():
                 assert not m[0x105] and not m[0x5da8] and m[0x5d9f]==4
     return 48
 
-def check_forms(image):
+def check_forms(image,all_partners=False):
     """Run assembled contact and rendering. Stub only the Ryu-specific erase extension."""
     from coop_mario_kernel import SOURCE,assemble
     from py65.devices.mpu6502 import MPU
     contact=assemble('contact:'+SOURCE.split('contact:')[1].replace('.org ac0b',''),0xb800)
+    from coop_menu_matrix import PARTNERS
     count=0
     for p1 in (0,1,2):
-        for guest in (0,8):
+        for name in (PARTNERS if all_partners else ('MARIO','LUIGI')):
+            guest=PARTNERS[name]
             for face in (0,64):
                 for item in (0,1):
                     for slot in range(6):
@@ -741,6 +760,7 @@ def check_forms(image):
                         m[0x9fdd]=0x60
                         m[0xb800:0xb800+len(contact)]=contact
                         m[0x75b],m[0x768],m[0x5da2]=p1,guest,face
+                        m[0x76b]=int(name=='GB PIT')
                         m[0x5d9d:0x5d9f]=[64,192]
                         m[0x147]=17+p1
                         m[0x10+slot],m[0x17+slot],m[0x1f+slot]=1,46,128
@@ -757,13 +777,15 @@ def check_forms(image):
                         assert m[0x5dab]==slot+1
                         invoke(0xa970+21)
                         assert m[0x5daa]==item+1 and m[0x75b]==p1 and m[0x147]==17+p1
-                        assert m[0x14e]==(221 if guest else 16)
-                        assert m[0x210:0x220:4]==[192,192,176,176]
-                        assert m[0x211:0x221:4]==([253,253,249,251] if guest else [225,227,193,195])
+                        if guest in (0,8):
+                            assert m[0x14e]==(221 if guest else 16)
+                            assert m[0x210:0x220:4]==[192,192,176,176]
+                            assert m[0x211:0x221:4]==([253,253,249,251] if guest else [225,227,193,195])
                         assert m[0x10+slot]==0 and m[0x104]&32 and m[0x10d+slot]==6
                         m[0x10+slot],m[0x17+slot],m[0x1f+slot]=1,6,0
                         invoke(0xb800)
                         assert m[0x5daa]==item and m[0x75b]==p1
+                        assert m[0x768]==guest and m[0x76b]==int(name=='GB PIT')
                         count+=1
     return count
 

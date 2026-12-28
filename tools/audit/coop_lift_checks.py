@@ -48,7 +48,7 @@ def check(image):
                         m[0x5d9d],m[0x5d9e],m[0x5d9f]=28+delta,114,4
                         assert (tick()==114)==(-12<=delta<=width-2),(kind,width,delta)
                 count+=1
-    assert check_carry(tick,m)==(516,774)
+    assert check_carry(tick,m)==(540,810)
     return count
 
 
