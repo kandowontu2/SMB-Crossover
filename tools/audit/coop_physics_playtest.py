@@ -23,6 +23,12 @@ def run():
     from coop_guests import VEHICLES
     from coop_lift_checks import check as lifts
     assert lifts(image)==756
+    from coop_lift_checks import fixture as lift_fixture, verify as verify_lift
+    for mode in ('carry','pairlift'):
+        result=read(mode)
+        test_image=lift_fixture(image,mode)
+        assert len(test_image)==len(image) and result['candidate_SHA256']==audit.N.H(test_image)
+        verify_lift(result,mode)
     assert check_partners(image)==252
     print(verify(base,image))
     sky=verified('sky')

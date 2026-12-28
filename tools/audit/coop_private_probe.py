@@ -187,6 +187,10 @@ def run(fire=False,both=False,impact=False,natural=False,guests=False,luigi=Fals
     from coop_mario_kernel import probe
     from coop_pair_menu import compose
     image=compose(probe(parent))
+    if camera in ('carry','pairlift'):
+        from coop_lift_checks import fixture
+        image=fixture(image,camera)
+        receipt='coop-'+camera+'.json'
     if stage=='coins':
         receipt='coop-coins.json'
         start=bytes.fromhex('50 21 07 81 47 24 57 00 63 01')
@@ -411,6 +415,7 @@ end),emu.eventType.endFrame)
  qm.verifiedMount=''')
         if camera:
             from coop_camera import route
+            if camera in ("carry","pairlift"):from coop_lift_checks import route
             text=route(text,camera)
         if stage=='coins':
             a=text.index(' emu.setInput({right=(n>=50')
@@ -530,6 +535,7 @@ end),emu.eventType.endFrame)
         return
     if camera:
         from coop_camera import check
+        if camera in ("carry","pairlift"):from coop_lift_checks import verify as check
         check(result,camera)
         return
     if mega:

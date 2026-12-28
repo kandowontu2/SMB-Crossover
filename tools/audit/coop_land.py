@@ -535,25 +535,36 @@ bne @nextLift
 lda $17,x
 cmp #$24
 bcc @nextLift
-cmp #$2b
+cmp #$2d
 bcs @nextLift
 lda $a5,x
 cmp #$01
 bne @nextLift
 lda $be,x
-cmp #$20
+jsr @close
+bcc @sameRow
+lda $17,x
+cmp #$2b
 bcc @nextLift
-cmp #$f0
+; The two converted water rooms track the second lift independently.
+lda $0755
+cmp #$62
+bne @paired
+lda $0764
+cmp #$01
+beq @custom
+cmp #$04
+bne @paired
+custom:
+lda $1f,x
+jmp @second
+paired:
+lda $be,x
+eor #$80
+second:
+jsr @close
 bcs @nextLift
-sec
-sbc #$10
-sta $06
-sec
-sbc $5d9e
-clc
-adc #$02
-cmp #$09
-bcs @nextLift
+sameRow:
 ; Player right edge relative to the platform, in world coordinates.
 lda $5d9d
 clc
@@ -570,6 +581,12 @@ sta $07
 tya
 sbc $5d,x
 bne @nextLift
+lda $17,x
+cmp #$2b
+bcc @largeLift
+lda #$22
+bne @width
+largeLift:
 lda $1f,x
 and #$e0
 cmp #$60
@@ -586,19 +603,22 @@ tiny:
 lda #$1a
 width:
 cmp $07
-bcc @nextLift
+bcs @onLift
+jmp @nextLift
+onLift:
 lda $06
 sta $5dab
 cmp $5d9e
 bcc @snap
 beq @snap
-ldx $5d9f
+ldy $5d9f
 bne @noLift
 sec
 sbc $5d9e
 cmp #$03
 bcs @noLift
 snap:
+jsr @carry
 lda $06
 sta $5d9e
 lda #$00
@@ -606,6 +626,109 @@ sta $5d9f
 sta $5da6
 sta $5da7
 noLift:
+rts
+close:
+cmp #$20
+bcc @outside
+cmp #$f0
+bcs @outside
+sec
+sbc #$10
+sta $06
+sec
+sbc $5d9e
+clc
+adc #$02
+cmp #$09
+rts
+outside:
+sec
+rts
+carry:
+lda $074a
+ora $5d9f
+bne @still
+lda $17,x
+cmp #$2a
+beq @rightLift
+cmp #$28
+bne @still
+lda $1f,x
+and #$c0
+cmp #$40
+bne @oscillate
+ldy $73ae,x
+beq @still
+cpy #$04
+bcs @still
+dey
+lda $73b7,y
+bne @still
+lda $7396,y
+sec
+sbc $739f,y
+jmp @translate
+rightLift:
+lda $47,x
+cmp #$10
+bne @still
+lda #$01
+bne @translate
+still:
+rts
+oscillate:
+; Native fractional speed is unsigned magnitude in sixteenths.
+; Reverse the last fractional add to recover the whole pixel step.
+lda $47,x
+asl a
+asl a
+asl a
+asl a
+sta $09
+lda $8f,x
+and #$02
+beq @west
+lda $05d0,x
+cmp $09
+bcs @stationary
+lda #$01
+bne @translate
+west:
+lda $05d0,x
+clc
+adc $09
+bcc @stationary
+lda #$ff
+translate:
+beq @stationary
+cmp #$05
+bcc @moveRight
+cmp #$fc
+bcc @stationary
+sta $09
+moveLeft:
+lda $5d9d
+beq @stationary
+lda #$00
+jsr @side
+bne @stationary
+dec $5d9d
+inc $09
+bne @moveLeft
+rts
+moveRight:
+sta $09
+carryRight:
+lda $5d9d
+cmp #$f0
+bcs @stationary
+lda #$0d
+jsr @side
+bne @stationary
+inc $5d9d
+dec $09
+bne @carryRight
+stationary:
 rts
 
 

@@ -10,7 +10,9 @@ The physics checks compare 211 updates per input sequence for walking, reversing
 
 ## Taking the high route in 1-2
 
-P2 can ride the rising elevator near the end of 1-2. Let go of A after landing, then run right and jump again near the edge to reach the roof. All five warp checks require Mario on controller 2 to ride the lift at world X 2476 and land on the roof. The lift checks cover vertical motion. Horizontal carry and the paired small lifts still need work.
+P2 can ride the rising elevator near the end of 1-2. Let go of A after landing, then run right and jump again near the edge to reach the roof. All five warp checks require Mario on controller 2 to ride the lift at world X 2476 and land on the roof.
+
+P2 also rides horizontal platforms and both halves of the small paired lifts. The Mesen checks in `coop-carry.json` and `coop-pairlift.json` use a cleared 1-1 room with a single native platform actor. Both brothers took turns as P2. The tests cover a reversal without horizontal drift and a transfer between the two rising platforms. The special spacing in the World 2 and 5 water rooms has only been checked in simulation. P2 does not activate a stationary right-moving or drop platform independently.
 
 Hold Up with Kirby or a ship to fly above the ceiling bricks. Follow the roof to its end, descend through the opening, then steer left over the rightmost pipe and hold Down. With a ship, start steering left as you descend to counter auto-scroll. You can still crash into the far wall.
 
