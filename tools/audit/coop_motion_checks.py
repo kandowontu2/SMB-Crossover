@@ -40,12 +40,16 @@ def check_bump(candidate):
         world=page*256+x+offset+scroll
         m[0x71d],m[0x71f],m[0x753]=page,scroll,1
         m[0x5d9d],m[0x5da5],m[0x5da6],m[0x5da7]=x,offset-1,95,48
-        m[0x5dba],m[0x5dbb]=0x51,48+(world//16)%16
+        row=(scroll%13)*16
+        m[0x5daa]=scroll%3
+        m[5]=offset-1
+        m[0x5dba],m[0x5dbb]=0x51,row+(world//16)%16
         cpu.pc,cpu.sp=0xa880,255
         for _ in range(100):
             if cpu.pc==0x9ef5:break
             cpu.step()
         assert cpu.pc==0x9ef5
+        assert m[5]==row and m[0xbd]==row+(32 if m[0x5daa] else 16)
         assert m[0x5c]*256+m[0x75]==world&0xfff0
         assert m[9]+256*m[10]==0x300+208*((world//256)%2)+(world//16)%16
         count+=1

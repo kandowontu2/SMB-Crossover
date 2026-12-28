@@ -17,7 +17,7 @@ tax
 ldy $0768
 cpy #$0e
 bne @edge
-and #$40
+txa
 bne @allowed
 beq @run
 edge:
@@ -25,7 +25,7 @@ eor $5db6
 and $dd
 stx $5db6
 beq @run
-lda $0768
+tya
 lsr a
 bcs @allowed
 lda $5daa
@@ -354,9 +354,13 @@ lda $0717
 pha
 lda $0d
 pha
+; Both motion paths save the packed collision index. R2 is volatile
+; after a native land probe and may still hold the horizontal offset.
 lda $5dbb
 and #$0f
 sta $09
+eor $5dbb
+sta $05
 lda #$03
 sta $0a
 lda $5d9d

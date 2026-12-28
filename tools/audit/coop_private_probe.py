@@ -108,6 +108,7 @@ def run(fire=False,both=False,impact=False,natural=False,guests=False,luigi=Fals
     receipt="coop-four-shots.json" if both else "coop-fire-fixture.json" if fire else "coop-private-probe.json"
     if impact:receipt="coop-shot-impact.json"
     if natural:receipt="coop-natural.json"
+    if natural=='life':receipt='coop-extra-life.json'
     if shell:receipt="coop-shell-native.json"
     if shell=='spiny':receipt="coop-spiny-native.json"
     if guests:receipt="coop-guests-luigi.json" if luigi else "coop-guests.json"
@@ -191,6 +192,11 @@ def run(fire=False,both=False,impact=False,natural=False,guests=False,luigi=Fals
     from coop_mario_kernel import probe
     from coop_pair_menu import compose
     image=compose(probe(parent))
+    if natural=='life':
+        # Test-only immediate at MushFlowerBlock. Retain native actor setup.
+        seed=bytes.fromhex('a9 00 2c a9 02 2c a9 03')
+        assert image.count(seed)==1,image.count(seed)
+        image=image.replace(seed,b'\xa9\x03'+seed[2:])
     if camera in ('carry','pairlift','rightlift','droplift'):
         from coop_lift_checks import fixture
         image=fixture(image,camera)
@@ -463,6 +469,9 @@ end),emu.eventType.endFrame)
         if natural:
             from coop_natural import route
             text=route(text)
+            if natural=='life':
+                from coop_natural import life_fixture
+                text=life_fixture(text)
         if shell:
             from coop_shell_probe import route
             text=route(text,shell)
@@ -570,6 +579,9 @@ end),emu.eventType.endFrame)
             from coop_cursor import verify
             verify(result,receipt)
         return
+    if natural=='life':
+        from coop_natural import check_life
+        return check_life(result,receipt)
     if natural:
         from coop_natural import check
         check(result)
@@ -750,7 +762,7 @@ def check_forms(image,all_partners=False):
         for name in (PARTNERS if all_partners else ('MARIO','LUIGI')):
             guest=PARTNERS[name]
             for face in (0,64):
-                for item in (0,1):
+                for item in ((0,1,3) if all_partners else (0,1)):
                     for slot in range(6):
                         cpu=MPU()
                         m=cpu.memory
@@ -761,6 +773,7 @@ def check_forms(image,all_partners=False):
                         m[0xb800:0xb800+len(contact)]=contact
                         m[0x75b],m[0x768],m[0x5da2]=p1,guest,face
                         m[0x76b]=int(name=='GB PIT')
+                        if item==3:m[0x5daa]=2-p1
                         m[0x5d9d:0x5d9f]=[64,192]
                         m[0x147]=17+p1
                         m[0x10+slot],m[0x17+slot],m[0x1f+slot]=1,46,128
@@ -776,6 +789,14 @@ def check_forms(image,all_partners=False):
                         invoke(0xb800)
                         assert m[0x5dab]==slot+1
                         invoke(0xa970+21)
+                        if item==3:
+                            assert m[0x5daa]==2-p1 and m[0x75b]==p1
+                            assert m[0x10+slot]==0 and m[0x10d+slot]==11 and m[0x129+slot]==48
+                            assert m[0x768]==guest and m[0x76b]==int(name=='GB PIT')
+                            invoke(0xb800)
+                            assert not m[0x5dab]
+                            count+=1
+                            continue
                         assert m[0x5daa]==item+1 and m[0x75b]==p1 and m[0x147]==17+p1
                         if guest in (0,8):
                             assert m[0x14e]==(221 if guest else 16)

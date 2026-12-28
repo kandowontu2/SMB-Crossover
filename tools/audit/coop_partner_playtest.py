@@ -11,10 +11,26 @@ def run():
     image=audit.M.compose(audit.K.probe(base))
     digest=audit.N.H(image)
     report=check(image,roster(audit.C.source_parent(base)))
+    from coop_motion_checks import check_bump
+    report['block_arguments']=check_bump(image)
+    assert report['block_arguments']==4096
     assert len(report['duplicate_picks'])==46 and report['accepted']==4692
     report['P2_form_cases']=check_forms(image,True)
     report['swim_cases']=check_swimming(image)
-    assert report['P2_form_cases']==3312 and report['swim_cases']==540
+    assert report['P2_form_cases']==4968 and report['swim_cases']==540
+    growth=read('natural')
+    assert growth['candidate_SHA256']==digest and growth['natural_checks_passed']
+    life=read('extra-life')
+    seed=bytes.fromhex('a9 00 2c a9 02 2c a9 03')
+    assert image.count(seed)==1
+    assert life['candidate_SHA256']==audit.N.H(image.replace(seed,b'\xa9\x03'+seed[2:]))
+    assert life['passed'] and set(life['rows'])=={'MARIO','LUIGI'}
+    for row in life['rows'].values():
+        q=row['receipt']['qm']
+        start=q['changedItem'][2]
+        assert [x[1] for x in q['lifeEvents']]==[start,start+1]
+        assert q['award'][2]==0 and q['award'][0]<q['lifeEvents'][1][0]
+    report['pickup_scope']='Natural growth and brick break in both brother orders. 1-Up block fixture tested with the same P2 code.'
     for key,name,ident in [('celeste','CELESTE MARIO',18),('madeline','MADELINE',20)]:
         for prefix in ('twins','p2','stage'):
             data=read(prefix+'-'+key)
@@ -33,7 +49,7 @@ def run():
     target=Path('build/coop-physics/SMB-Crossover-2P-Physics-MMC5.nes')
     assert not target.is_symlink() and target.resolve().parent==Path.cwd()/'build'/'coop-physics'
     if target.exists():
-        assert audit.N.H(target.read_bytes()) in (digest,'899f7ff5b7bcfd43ad4daf6b7dc91191ba53c82265b8e511dac13d74714a3f59')
+        assert audit.N.H(target.read_bytes()) in (digest,'578e6b05185a154e2d1d93a56868e853d66de14e7593087e212092290f749a9d')
     target.write_bytes(image)
     assert target.read_bytes()==image
     Path('docs/qa/coop-partner-gate.json').write_text(json.dumps(report,indent=2)+'\n')

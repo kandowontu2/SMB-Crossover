@@ -1,4 +1,39 @@
 """Controller-only 1-1 co-op route, with no starting form changes."""
+def life_fixture(text):
+    hook=' local jump=false'
+    assert text.count(hook)==1
+    return text.replace(hook,"""
+ if not qm.changedItem then
+  for i=0,5 do
+   if r(16+i)==1 and r(23+i)==46 and r(31+i)>0 and r(31+i)<128 and r(52+i)==3 then
+    qm.changedItem={n,i,r(0x75f),r(0x75b),r(0x5daa)}
+    break
+   end
+  end
+ else
+  local slot=qm.changedItem[2]
+  if not qm.award and r(0x10d+slot)==11 then qm.award={n,r(0x129+slot),r(16+slot)} end
+  assert(r(0x75b)==qm.changedItem[4] and r(0x5daa)==qm.changedItem[5],'Form changed')
+  if qm.lastLives~=r(0x75f) then
+   qm.lastLives=r(0x75f)
+   qm.lifeEvents=qm.lifeEvents or {}
+   table.insert(qm.lifeEvents,{n,qm.lastLives})
+  end
+ end
+"""+hook)
+
+def check_life(result,receipt):
+    import json
+    from pathlib import Path
+    for row in result['rows'].values():
+        q=row['receipt']['qm']
+        before=q['changedItem'][2]
+        events=q['lifeEvents']
+        assert len(events)==2 and [e[1] for e in events]==[before,before+1],events
+        assert q['award'][2]==0 and q['award'][0]<events[1][0]
+    result['scope']='Test ROM changes the mushroom block initializer to a 1-Up. P2 collects it in both brother orders. Verify native delayed award and unchanged forms.'
+    Path('docs/qa',receipt).write_text(json.dumps(result,separators=(',',':'))+'\n')
+
 def route(text):
     text=text.replace('>=186','>=750').replace('#audio.frames<=192','#audio.frames<=800')
     begin=text.index(' emu.setInput({right=(n>=50')
@@ -15,7 +50,7 @@ def route(text):
   end
  end
  emu.setInput({right=n>14 and (px<130 or n>310 and px<309),a=n==363},0,0)
- emu.setInput({right=n>106 and (x<336 or n>=435 and n<595 and x<421),left=n>=595 and x>384,a=jump or n==405 or n==650},1,1)
+ emu.setInput({right=n>106 and (x<336 or n>=435 and n<595 and x<421),left=n>=595 and x>415,a=jump or (n>=405 and n<425) or (n>=650 and n<670)},1,1)
  if n==600 or n==735 then
   qm.tiles=qm.tiles or {}
   table.insert(qm.tiles,{r(0x445),r(0x448),r(0x5daa),r(0x75b),qm.bank7})
@@ -60,7 +95,8 @@ def check(result):
         items=[entry for row in q['pos'] for entry in row[8:] if entry[0]==46]
         assert any(0<state<128 and x==336 for _,state,x,y in items)
         assert any(state>=128 and x>384 for _,state,x,y in items)
-        assert q['pos'][-1][3:6]==[384,192,1]
+        # Native land deceleration carries P2 past the release position.
+        assert q['pos'][-1][3:6]==[393,192,1]
         print('Natural growth and brick break passed',first,second)
     import json
     from pathlib import Path

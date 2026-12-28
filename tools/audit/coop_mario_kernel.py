@@ -477,6 +477,9 @@ item:
 lda $1f,x
 bpl @skip
 lda $34,x
+; Leave stars and lead-specific drops alone until their partner handlers exist.
+cmp #$03
+beq @common
 cmp #$02
 bcs @skip
 common:
@@ -522,6 +525,17 @@ overlap:
 ldy $17,x
 cpy #$2e
 bne @actor
+; Apply only ordinary growth to the partner. A 1-up uses the native
+; delayed extra-life award and must leave both power levels untouched.
+lda $34,x
+cmp #$03
+beq @queueItem
+clc
+adc #$01
+cmp $5daa
+bcc @queueItem
+sta $5daa
+queueItem:
 inx
 stx $5dab
 rts
@@ -543,7 +557,8 @@ stompable:
 cmp #$08
 bcs @bodyHit
 bit $5d9f
-bmi @skip
+bpl @bodyHit
+jmp @skip
 bodyHit:
 cpy #$01
 bne @testStomp
@@ -952,17 +967,17 @@ finish:
 rts
 collect:
 lda $34,x
-clc
-adc #$01
-cmp $5daa
+cmp #$03
+lda #$06
 bcc @reward
-sta $5daa
+lda #$0b
 reward:
+pha
 jsr $8d2f
 lda #$20
 ora $0104
 sta $0104
-lda #$06
+pla
 sta $010d,x
 lda $5da9
 sta $0114,x
