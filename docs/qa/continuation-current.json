@@ -3,7 +3,15 @@
     "handoff": "docs/qa/madeline-coop-jukebox-progress-1226.md",
     "usage_floor": "Cancelled explicitly by user",
     "nightly": "0293B56C",
-    "next": "On-demand music, stable-menu lag IRQ and CV3 SFX preload repairs are delivered and actual Downloads-verified. Title/first picture39 frames; all15 generic music families, owner switching, six game entries and jukebox pass. Madeline wall-facing is retained. Simultaneous2P remains unimplemented; the current handoff and two-player-engine-plan-1226.md describe the remaining context/cache/CHR/allocation work. Tester Drive remains on the user-deferred manual update path."
+    "next": "Continue simultaneous 2P toward all 102x102 combinations and independent character mechanics, powerups, inventories and cooldowns. The private build accepts 102 leads and 46 partners. Benj-style reserve borrowing works in both directions; P2 Start-to-continue, separate 1-Up credit, protected rejoin and team wipe are tested with both brother orders and identical pairs. P1 spectator/continue and character-specific recovery remain incomplete. Celeste Mario and Madeline P2 still share generic land movement. Preserve the stable solo Downloads nightly and keep GitHub releases empty. Tester Drive remains on the user-deferred manual update path.",
+    "private_coop": {
+      "path": "build/coop-physics/SMB-Crossover-2P-Physics-MMC5.nes",
+      "SHA256": "8e658df4703798e7e8da65054909fa94998c96b2aa96d43c855f7a2c7e42f720",
+      "scope": "docs/qa/coop-partner-gate.json",
+      "controls": "docs/qa/coop-playtest.md",
+      "source": "tools/audit/coop_partner_playtest.py",
+      "roster_missing_P2": 56
+    }
   },
   "SESSION_CHECKPOINT_1226": {
     "nightly": "380ABE94",

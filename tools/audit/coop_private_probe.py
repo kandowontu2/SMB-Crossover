@@ -113,6 +113,7 @@ def run(fire=False,both=False,impact=False,natural=False,guests=False,luigi=Fals
     if natural=='rejoin':receipt='coop-rejoin.json'
     if natural=='lead-loss':receipt='coop-lead-loss.json'
     if natural=='wipe':receipt='coop-wipe.json'
+    if natural in ('borrow','lead-borrow','continue'):receipt='coop-'+natural+'.json'
     if shell:receipt="coop-shell-native.json"
     if shell=='spiny':receipt="coop-spiny-native.json"
     if guests:receipt="coop-guests-luigi.json" if luigi else "coop-guests.json"
@@ -184,7 +185,7 @@ def run(fire=False,both=False,impact=False,natural=False,guests=False,luigi=Fals
     if twins:
         assert not stage
         receipt=f'coop-twins-{alt}.json'
-    elif mirror and natural in ('life','life-p1'):
+    elif mirror and natural:
         receipt=receipt.replace('.json','-mirror.json')
     elif mirror:
         assert not any((fire,natural,guests,luigi,mega,camera,alt,delay,shell)) and stage in (False,True)
@@ -198,6 +199,9 @@ def run(fire=False,both=False,impact=False,natural=False,guests=False,luigi=Fals
     from coop_mario_kernel import probe
     from coop_pair_menu import compose
     image=compose(probe(parent))
+    if natural in ('borrow','lead-borrow','continue'):
+        from coop_rejoin import fixture
+        image=fixture(image,natural)
     if natural in ('life','life-p1'):
         # Test-only immediate at MushFlowerBlock. Retain native actor setup.
         seed=bytes.fromhex('a9 00 2c a9 02 2c a9 03')
@@ -262,6 +266,10 @@ bpl @fixture
         receipt='coop-partner-scan.json'
     def controller(*args,**kwargs):
         text=original(*args,**kwargs)
+        if natural in ('lead-borrow','continue'):
+            seed="r(0x75f)==2 and r(0x754)==5"
+            assert text.count(seed)==1
+            text=text.replace(seed,"r(0x75f)==0 and r(0x754)==5")
         p2=8 if args[1]['raw']==0 else 0
         if mirror:p2=args[1]['raw']
         text=text.replace('#qm.stage_Main_costs>=4','#qm.stage_Main_costs>=186')
@@ -474,11 +482,13 @@ end),emu.eventType.endFrame)
             if mirror:text=text.replace('x>=1880 and (x<1900','x>=1914 and (x<1950')
         if natural:
             from coop_natural import route
-            if natural in ('rejoin','lead-loss','wipe'):from coop_rejoin import route
+            if natural in ('rejoin','lead-loss','wipe','borrow','lead-borrow','continue'):from coop_rejoin import route
             text=route(text)
+            if natural=='continue':
+                text=text.replace('right=n>=80 and n<340','start=n>=500 and n<504,right=n>=80 and n<340')
             if natural=='wipe':
                 text=text.replace('right=n>14 and px<130,a=jump','right=(n>14 and px<130) or (n>245 and n<325)')
-            if natural=='lead-loss':
+            if natural in ('lead-loss','lead-borrow'):
                 text=text.replace('right=n>14 and px<130,a=jump','right=n>14 and n<250').replace('right=n>=80 and n<340','right=n>=30 and n<90')
             if natural in ('life','life-p1'):
                 from coop_natural import life_fixture
@@ -595,6 +605,12 @@ end),emu.eventType.endFrame)
     if natural=='wipe':
         from coop_rejoin import verify_wipe
         return verify_wipe(result,receipt)
+    if natural=='continue':
+        from coop_rejoin import verify_continue
+        return verify_continue(result,receipt)
+    if natural in ('borrow','lead-borrow'):
+        from coop_rejoin import verify_borrow
+        return verify_borrow(result,receipt,lead=natural=='lead-borrow')
     if natural=='lead-loss':
         from coop_rejoin import verify
         return verify(result,receipt,lead=True)

@@ -1,0 +1,20 @@
+{
+  "original_bytes": 1392,
+  "compact_bytes": 1325,
+  "saved_bytes": 67,
+  "original_sha256": "74c2024ba7b50acc47d636d0277fbf3a4d44a7d91e68ca7d8c7ab0f8d3795e44",
+  "compact_end": "0xc9e6",
+  "compact_sha256": "64894f853cf156a24858b953fefc8c932a7c3d6d67baefec59bad2e3fb7ccd08",
+  "cases": 12000,
+  "terrain_cases": 6932,
+  "native_drop_calls": 0,
+  "cycles": [
+    27726798,
+    27815604
+  ],
+  "compare": "AXYP/SP, all RAM except page1, ordered terrain reads and native-call entries",
+  "extreme_inputs": "X=0/1/13/127/239/240; Y=0/15/16/31/32/48/127/192/223/224/239/240/255; signed VY includes -128/-4/-1/0/1/4/127; native and classic routing; all forms; random entry registers/flags/scratch",
+  "drop_call_qualification": false,
+  "native_emulator_qualification": false,
+  "source_only": true
+}

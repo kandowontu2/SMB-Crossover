@@ -38,7 +38,7 @@ bne @partner
 jsr @lead
 partner:
 lda $0766
-bmi @absent
+bmi $c9e6
 lda $5d9e
 cmp #$e0
 bcs @lost
@@ -170,6 +170,68 @@ clc
 rts
 """,0xca29)
 
+def continue_partner():
+    """Use only the partner's existing reserves and delay fields."""
+    from coop_mario_kernel import assemble
+    return assemble("""
+lda $dd
+and #$10
+beq @hide
+lda #$02
+sta $0766
+lda #$5a
+sta $5da8
+lda #$01
+sta $5db9
+hide:
+lda #$ff
+sta $5d9d
+sta $5d9e
+sec
+rts
+""",0xc9e6)
+
+def fixture(image,kind):
+    assert kind in ('borrow','lead-borrow','continue')
+    if kind in ('borrow','continue'):
+        from coop_mario_kernel import assemble
+        from coop_pair_menu import COMMIT
+        seed=assemble(COMMIT,0xab3f)
+        assert image.count(seed)==1 and seed.count(bytes.fromhex('8c6607'))==1
+        # A is the zero CV3 alternate for Mario/Luigi. Keep Y=2 to
+        # restore all three fields of the parked P1 menu snapshot.
+        image=image.replace(seed,seed.replace(bytes.fromhex('8c6607'),bytes.fromhex('8d6607')))
+    if kind in ('lead-borrow','continue'):
+        seed=bytes.fromhex('a9028d5f07')
+        assert image.count(seed)==1
+        image=image.replace(seed,b'\xa9\x00'+seed[2:])
+    return image
+
+def allocation(parent,image):
+    from hashlib import sha256
+    from coop_land_compact import compact
+    from coop_land import LAND
+    from coop_mario_kernel import assemble
+    start=16+78*8192
+    old=parent[start:start+8192]
+    new=image[start:start+8192]
+    assert new[:0x4b9]==old[:0x4b9] and new[0xb58:]==old[0xb58:]
+    movement=assemble(compact(LAND),0xc4b9)
+    assert new[0x4b9:0x9e6]==movement
+    entry=continue_partner()
+    assert new[0x9e6:0x9e6+len(entry)]==entry
+    assert new[0x9e6+len(entry):0xa29]==bytes([234])*(67-len(entry))
+    assert new[0xa29:0xa29+len(worker())]==worker()
+    assert new[0xa29+len(worker()):0xb58]==old[0xa29+len(worker()):0xb58]
+    return dict(physical_PRG=78,container='C4B9..<CB58',new_RAM_bytes=0,
+        retired_container_SHA256=sha256(old[0x4b9:0xb58]).hexdigest(),
+        movement=dict(start='C4B9',end='C9E6',bytes=len(movement)),
+        continue_helper=dict(start='C9E6',end=f'{0xc9e6+len(entry):04X}',bytes=len(entry)),
+        reserved_padding_bytes=67-len(entry),
+        rejoin_helper=dict(start='CA29',end=f'{0xca29+len(worker()):04X}',bytes=len(worker())),
+        protected='C000..<C4B9 and CB58..<E000 literal. Tail byte CB57 remains literal.',
+        scope='Nested child of the already retired Luigi movement and traction routines.')
+
 def route(text):
     a=text.index(' emu.setInput({right=(n>=50')
     b=text.index('end),emu.eventType.inputPolled)',a)
@@ -228,6 +290,33 @@ def verify_wipe(result,receipt):
         assert retry[2:4]==[1,1] and s[-1][1:4]==[8,1,1]
         assert s[-1][6]==192
     result['scope']='P2 falls first, then P1. One stage restart and one reserve spent per player.'
+    Path('docs/qa',receipt).write_text(json.dumps(result,separators=(',',':'))+'\n')
+
+def verify_borrow(result,receipt,lead=False):
+    for row in result['rows'].values():
+        s=row['receipt']['qm']['loss']
+        assert s[0][2:4]==([0,2] if lead else [2,0])
+        spent=next(v for v in s if v[3 if lead else 2]==1)
+        assert spent[2:4]==([0,1] if lead else [1,0])
+        back=next(v for v in s if v[0]>spent[0] and v[1]==8 and v[6]<224)
+        assert back[7 if not lead else 14]>0
+        assert all(v[1] in (8,11) for v in s)
+        assert s[-1][2:4]==([0,1] if lead else [1,0])
+    result['scope']='Starting reserve fixture. '+('P1' if lead else 'P2')+' loses its last life, borrows one reserve from the survivor and rejoins without a stage restart.'
+    Path('docs/qa',receipt).write_text(json.dumps(result,separators=(',',':'))+'\n')
+
+def verify_continue(result,receipt):
+    for row in result['rows'].values():
+        s=row['receipt']['qm']['loss']
+        assert s[0][2:4]==[0,0]
+        out=next(v for v in s if v[3]==255)
+        waiting=[v for v in s if out[0]<=v[0]<=500]
+        assert waiting and all(v[3]==255 and v[6]==255 for v in waiting)
+        armed=next(v for v in s if v[3]==2)
+        back=next(v for v in s if v[0]>armed[0] and v[6]<224)
+        assert armed[0]>=500 and back[0]-armed[0]==90
+        assert s[-1][2:4]==[0,2] and all(v[1]==8 and v[2]==0 for v in s)
+    result['scope']='Both reserve counts start at zero. P2 loses its last life, waits offscreen and presses Start to continue, then rejoins. P1 stays active.'
     Path('docs/qa',receipt).write_text(json.dumps(result,separators=(',',':'))+'\n')
 
 def check(image=None):
@@ -298,6 +387,21 @@ def check_worker(image):
             assert m[0x75]+256*m[0x5c]==768+scroll+target
         assert m[0x75f+owner]==max(0,reserve-1)
         assert m[0x766-owner]==spare-int(reserve==0)
+        count+=1
+    for pad in (0,1,2,16,17,32,128,255):
+        m[0x5d9c:0x5dbd]=bytes(33)
+        m[0x5d9c],m[0x766],m[15]=194,255,8
+        m[0xdd],m[0x571],m[0xbd],m[0xa4]=pad,96,176,1
+        m[0x75f]=1
+        assert not tick()
+        assert m[0x75f]==1
+        if not pad&16:
+            assert m[0x766]==255 and list(m[0x5d9d:0x5d9f])==[255,255]
+        else:
+            assert m[0x766]==2 and m[0x5da8]==90 and m[0x5db9]==1
+            m[0xdd]=0
+            for i in range(90):assert tick()==(i==89)
+            assert m[0x766]==2 and m[0x5d9d]==106
         count+=1
     return count
 

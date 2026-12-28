@@ -10,7 +10,9 @@ With reserve lives available, a defeated player rejoins beside the survivor with
 
 Each player starts with two reserves. A 1-Up goes to the player who picks it up. P2 receives the life immediately, while P1 receives it during the native points popup. The 1-Up test replaces the contents of the first mushroom block and checks both collectors with Mario/Mario, Mario/Luigi, Luigi/Mario and Luigi/Luigi.
 
-Still incomplete are the out-of-lives spectator and continue paths and full character-specific recovery. A P1 loss with no available reserves can end the game while P2 is alive. Death timing, music recovery and respawn safety near obstacles still need testing across the roster. See `coop-partner-gate.json` for the tested image and scope.
+P2 can press Start to continue after running out of lives, then rejoin P1 with two fresh reserves. The starting-reserve fixtures check borrowing in both directions and P2 continuing with mixed and identical brother pairs. The movement compactor saves 67 bytes, which supplies this continue helper within the existing movement allocation.
+
+Still incomplete are P1's out-of-lives spectator and continue paths and full character-specific recovery. A P1 loss with no available reserves can end the game while P2 is alive. Death timing, music recovery and respawn safety near obstacles still need testing across the roster. See `coop-partner-gate.json` for the tested image and scope.
 
 ## Land physics playtest
 

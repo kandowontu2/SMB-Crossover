@@ -27,9 +27,27 @@ def run():
     report['uninstalled_preview_analysis']=dict(single_page=sorted(poses),multiple_pages=split,
         packed_bytes=sum(map(len,poses.values())),scope='Recorded menu poses only. No runtime partner or palette qualification.')
     import coop_rejoin as lives
+    report['movement_allocation']=lives.allocation(base,image)
     report['reserve_accounting']=lives.check(image)
     report['rejoin_paths']=lives.check_worker(image)
-    assert report['rejoin_paths']==180
+    assert report['rejoin_paths']==188
+    from coop_land_compact import measure
+    report['movement_compaction']=measure()
+    assert report['movement_compaction']['saved_bytes']==67
+    compact=read('land-compact')
+    assert compact['cases']==12000 and compact['compact_sha256']==report['movement_compaction']['compact_sha256']
+    lift=read('droplift')
+    from coop_lift_checks import fixture as lift_fixture
+    assert lift['passed'] and lift['candidate_SHA256']==audit.N.H(lift_fixture(image,'droplift'))
+    from coop_lift_checks import verify as verify_lift
+    verify_lift(lift,'droplift')
+    for key in ('borrow','lead-borrow','continue'):
+        for suffix in ('','-mirror'):
+            data=read(key+suffix)
+            assert data['candidate_SHA256']==audit.N.H(lives.fixture(image,key)) and data['passed']
+            assert set(data['rows'])=={'MARIO','LUIGI'}
+            if key=='continue':lives.verify_continue(data,'coop-'+key+suffix+'.json')
+            else:lives.verify_borrow(data,'coop-'+key+suffix+'.json',lead=key=='lead-borrow')
     for key in ('lead-loss','rejoin','wipe'):
         proof=read(key)
         assert proof['candidate_SHA256']==digest and proof['passed']
@@ -73,7 +91,7 @@ def run():
     target=Path('build/coop-physics/SMB-Crossover-2P-Physics-MMC5.nes')
     assert not target.is_symlink() and target.resolve().parent==Path.cwd()/'build'/'coop-physics'
     if target.exists():
-        assert audit.N.H(target.read_bytes()) in (digest,'c7f030d8c87a0b71cd3351511f1c00a8c3701f84d8d4b3da7581ddda4edaf18d')
+        assert audit.N.H(target.read_bytes()) in (digest,'bef9f3878fd941b178f9bd6f78f7d79a0b1811409ee45d7dcc45bf8f39afa373')
     target.write_bytes(image)
     assert target.read_bytes()==image
     Path('docs/qa/coop-partner-gate.json').write_text(json.dumps(report,indent=2)+'\n')

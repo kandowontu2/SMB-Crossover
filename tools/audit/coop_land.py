@@ -801,8 +801,13 @@ jmp $a6c1
     start=16+78*8192+0x4b9
     old=image[start:start+0x652]
     assert sha256(old).hexdigest()=='fc7d4e44993bc4ba50d26d9165bce7c31c8394bcf4f4c51084bf59321e725481'
-    data=assemble(LAND,0xc4b9)
-    from coop_rejoin import worker
+    from coop_land_compact import compact
+    data=assemble(compact(LAND),0xc4b9)
+    from coop_rejoin import worker,continue_partner
+    assert 0xc4b9+len(data)==0xc9e6
+    continuation=continue_partner()
+    assert len(continuation)<=67
+    data+=continuation.ljust(67,b'\xea')
     assert 0xc4b9+len(data)==0xca29
     # The sole farcall to LuigiSourceNativeTractionBody follows the
     # retired B93E entry above. Leave the next CB58 function intact.

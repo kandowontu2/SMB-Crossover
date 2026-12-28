@@ -1,5 +1,5 @@
 {
-  "candidate_SHA256": "bef9f3878fd941b178f9bd6f78f7d79a0b1811409ee45d7dcc45bf8f39afa373",
+  "candidate_SHA256": "8e658df4703798e7e8da65054909fa94998c96b2aa96d43c855f7a2c7e42f720",
   "leads": 102,
   "duplicate_picks": [
     "MARIO",
@@ -217,12 +217,44 @@
     "packed_bytes": 800,
     "scope": "Recorded menu poses only. No runtime partner or palette qualification."
   },
+  "movement_allocation": {
+    "physical_PRG": 78,
+    "container": "C4B9..<CB58",
+    "new_RAM_bytes": 0,
+    "retired_container_SHA256": "35bcc2a0ea331e7b232442104ae1e24a9b955466a367e795b9683170a620b8f9",
+    "movement": {
+      "start": "C4B9",
+      "end": "C9E6",
+      "bytes": 1325
+    },
+    "continue_helper": {
+      "start": "C9E6",
+      "end": "CA05",
+      "bytes": 31
+    },
+    "reserved_padding_bytes": 36,
+    "rejoin_helper": {
+      "start": "CA29",
+      "end": "CB57",
+      "bytes": 302
+    },
+    "protected": "C000..<C4B9 and CB58..<E000 literal. Tail byte CB57 remains literal.",
+    "scope": "Nested child of the already retired Luigi movement and traction routines."
+  },
   "reserve_accounting": {
     "cases": 33282,
     "bytes": 34,
     "source_only": false
   },
-  "rejoin_paths": 180,
+  "rejoin_paths": 188,
+  "movement_compaction": {
+    "original_bytes": 1392,
+    "compact_bytes": 1325,
+    "saved_bytes": 67,
+    "original_sha256": "74c2024ba7b50acc47d636d0277fbf3a4d44a7d91e68ca7d8c7ab0f8d3795e44",
+    "compact_end": "0xc9e6",
+    "compact_sha256": "64894f853cf156a24858b953fefc8c932a7c3d6d67baefec59bad2e3fb7ccd08"
+  },
   "block_arguments": 4096,
   "P2_form_cases": 4968,
   "swim_cases": 540,
