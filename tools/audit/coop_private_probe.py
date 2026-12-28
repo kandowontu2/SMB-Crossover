@@ -24,7 +24,7 @@ def check_transitions(image):
             for _ in range(256):
                 if cpu.pc in (step,0x8000):break
                 cpu.step()
-            if state in (8,9,10,12):
+            if state in (6,8,9,10,11,12):
                 assert cpu.pc==step and m[0x5d9c:0x5d9f]==[194,96,112] and m[0x5daa]==form
             else:
                 assert cpu.pc==0x8000 and m[0x5d9c]==0
@@ -109,6 +109,9 @@ def run(fire=False,both=False,impact=False,natural=False,guests=False,luigi=Fals
     if impact:receipt="coop-shot-impact.json"
     if natural:receipt="coop-natural.json"
     if natural=='life':receipt='coop-extra-life.json'
+    if natural=='rejoin':receipt='coop-rejoin.json'
+    if natural=='lead-loss':receipt='coop-lead-loss.json'
+    if natural=='wipe':receipt='coop-wipe.json'
     if shell:receipt="coop-shell-native.json"
     if shell=='spiny':receipt="coop-spiny-native.json"
     if guests:receipt="coop-guests-luigi.json" if luigi else "coop-guests.json"
@@ -468,7 +471,12 @@ end),emu.eventType.endFrame)
             if mirror:text=text.replace('x>=1880 and (x<1900','x>=1914 and (x<1950')
         if natural:
             from coop_natural import route
+            if natural in ('rejoin','lead-loss','wipe'):from coop_rejoin import route
             text=route(text)
+            if natural=='wipe':
+                text=text.replace('right=n>14 and px<130,a=jump','right=(n>14 and px<130) or (n>245 and n<325)')
+            if natural=='lead-loss':
+                text=text.replace('right=n>14 and px<130,a=jump','right=n>14 and n<250').replace('right=n>=80 and n<340','right=n>=30 and n<90')
             if natural=='life':
                 from coop_natural import life_fixture
                 text=life_fixture(text)
@@ -579,6 +587,15 @@ end),emu.eventType.endFrame)
             from coop_cursor import verify
             verify(result,receipt)
         return
+    if natural=='wipe':
+        from coop_rejoin import verify_wipe
+        return verify_wipe(result,receipt)
+    if natural=='lead-loss':
+        from coop_rejoin import verify
+        return verify(result,receipt,lead=True)
+    if natural=='rejoin':
+        from coop_rejoin import verify
+        return verify(result,receipt)
     if natural=='life':
         from coop_natural import check_life
         return check_life(result,receipt)
@@ -746,7 +763,7 @@ def check_contacts():
                 assert m[0x5d9f]==252 and m[0x105]==4
                 assert m[0x114+slot]==64 and m[0x11b+slot]==192
             elif mode=='side':
-                assert m[0x5d9d]==24 and m[0x5da8]==64 and not m[0x1f+slot]
+                assert m[0x5d9d]==64 and m[0x5daa]==255 and m[0x5da8]==64 and not m[0x1f+slot]
             else:
                 assert not m[0x105] and not m[0x5da8] and m[0x5d9f]==4
     return 48

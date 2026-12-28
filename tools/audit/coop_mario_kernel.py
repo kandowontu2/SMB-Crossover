@@ -181,10 +181,10 @@ rts
 
 SOURCE="""
 lda $0f
-; Growth, injury blink and flower belong to P1. Only reset on
-; death or the lower numbered transition/entrance states.
-cmp #$0b
-beq @reset
+; Keep the partner active through P1's death arc. State six is
+; the final update before PlayerLoseLife disables the screen.
+cmp #$06
+beq @step
 cmp #$08
 bcs @active
 reset:
@@ -235,7 +235,7 @@ pha
 lda #$ce
 sta $7da1
 sta $5116
-jsr $c4b9
+jsr $ca29
 pla
 sta $7da1
 sta $5116
@@ -243,7 +243,7 @@ bcc @vertical
 lda $5d9e
 cmp #$e0
 bcc @nativeDone
-jsr @respawn
+rts
 nativeDone:
 jmp @draw
 vertical:
@@ -305,7 +305,7 @@ inc $5d9e
 lda $5d9e
 cmp #$e0
 bcc @more
-jmp @respawn
+rts
 more:
 cmp $5dab
 beq @floor
@@ -349,6 +349,15 @@ bne @normalContact
 jsr @swordTick
 normalContact:
 jsr @contact
+; A hit at minimum power underflows once. Both lethal paths leave
+; feet at $e0 for the C78 lifecycle worker on the next update.
+bit $5daa
+bpl @alive
+inc $5daa
+lda #$e0
+sta $5d9e
+rts
+alive:
 ; Both destination renderers immediately load $013c and ignore FarCall A.
 lda #$80
 sta $016c
@@ -725,8 +734,6 @@ bne @score
 hurt:
 lda #$40
 sta $5da8
-lda $5daa
-beq @respawn
 dec $5daa
 rts
 respawn:

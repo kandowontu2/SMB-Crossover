@@ -11,6 +11,16 @@ def run():
     image=audit.M.compose(audit.K.probe(base))
     digest=audit.N.H(image)
     report=check(image,roster(audit.C.source_parent(base)))
+    import coop_rejoin as lives
+    report['reserve_accounting']=lives.check(image)
+    report['rejoin_paths']=lives.check_worker(image)
+    assert report['rejoin_paths']==180
+    for key in ('lead-loss','rejoin','wipe'):
+        proof=read(key)
+        assert proof['candidate_SHA256']==digest and proof['passed']
+        assert set(proof['rows'])=={'MARIO','LUIGI'}
+        if key=='wipe':lives.verify_wipe(proof,'coop-wipe.json')
+        else:lives.verify(proof,'coop-'+key+'.json',lead=key=='lead-loss')
     from coop_motion_checks import check_bump
     report['block_arguments']=check_bump(image)
     assert report['block_arguments']==4096
@@ -49,7 +59,7 @@ def run():
     target=Path('build/coop-physics/SMB-Crossover-2P-Physics-MMC5.nes')
     assert not target.is_symlink() and target.resolve().parent==Path.cwd()/'build'/'coop-physics'
     if target.exists():
-        assert audit.N.H(target.read_bytes()) in (digest,'578e6b05185a154e2d1d93a56868e853d66de14e7593087e212092290f749a9d')
+        assert audit.N.H(target.read_bytes()) in (digest,'2cf4be6e5c3db22dabf0a01fbdfcc5c906d229c07d10f7275716012e64c5e49f')
     target.write_bytes(image)
     assert target.read_bytes()==image
     Path('docs/qa/coop-partner-gate.json').write_text(json.dumps(report,indent=2)+'\n')

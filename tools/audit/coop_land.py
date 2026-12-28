@@ -802,6 +802,15 @@ jmp $a6c1
     old=image[start:start+0x652]
     assert sha256(old).hexdigest()=='fc7d4e44993bc4ba50d26d9165bce7c31c8394bcf4f4c51084bf59321e725481'
     data=assemble(LAND,0xc4b9)
+    from coop_rejoin import worker
+    assert 0xc4b9+len(data)==0xca29
+    # The sole farcall to LuigiSourceNativeTractionBody follows the
+    # retired B93E entry above. Leave the next CB58 function intact.
+    assert image[16+8192+0x193e]==0x60
+    tail=image[start+0x652:start+0x652+77]
+    assert sha256(tail).hexdigest()=='16388a446081b652ef7c2191aa72ea54fb154a9df4e21a4e0d814e7d060009d0'
+    old+=tail
+    data+=worker()
     assert len(data)<=len(old)
     image[start:start+len(data)]=data
     from coop_sky import mount as sky

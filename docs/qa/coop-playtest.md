@@ -2,6 +2,14 @@
 
 These controls apply to the private MMC5 co-op candidate. The Downloads nightly still uses the solo menu.
 
+## Partner and death playtest
+
+Open `build/coop-physics/SMB-Crossover-2P-Physics-MMC5.nes`. Press Start on controller 2 at the title. Choose P1 first, then use controller 2 to choose P2. Both players may select the same character. The menu accepts 102 leads and 46 partners, including Celeste Mario and Madeline. Both new partners use standard land movement pending independent dash and climbing.
+
+With reserve lives available, a defeated player rejoins beside the survivor with temporary protection. Losing both players restarts the stage. The two brothers passed both survivor orders and the team restart in Mesen. The assembled reserve debit was tested separately in both directions. P2 disappears during the delay and P1 uses the native death arc.
+
+Still incomplete are the out-of-lives spectator and continue paths, player-specific 1-Up credit (currently credited to the lead), and full character-specific recovery. A P1 loss with no available reserves can end the game while P2 is alive. Death timing, music recovery and respawn safety near obstacles still need testing across the roster. See `coop-partner-gate.json` for the tested image and scope.
+
 ## Land physics playtest
 
 Open `build/coop-physics/SMB-Crossover-2P-Physics-MMC5.nes` for the movement revision. Mario, Luigi, Toad and Mario the Tank use standard SMB land movement. Peach shares the movement tables and can hover for up to 60 updates by holding A near the apex. This follows Super Duper Mario Bros. 4P v44 and v45.
