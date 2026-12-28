@@ -22,16 +22,23 @@ def covers(path,digest,group):
     return (data.get('candidate_SHA256')==digest and data.get('passed')
             and data.get(flag) and set(data['rows'])==set(GROUPS.get(group,('MARIO','LUIGI'))))
 
-def run_missing(luigi):
+def run_missing(luigi,limit=20):
+    """Admit whole groups, keeping a single invocation within the runner timeout."""
     from coop_private_probe import run
     from coop_alias_checks import M,K,N
-    digest=N.H(M.compose(K.probe(N.Lives.T.B.ROM.read_bytes())))
+    base=N.Lives.T.B.ROM.read_bytes()
+    digest=N.H(M.compose(K.probe(base)))
+    count=0
     for group,names in GROUPS.items():
         path=receipt(group,luigi)
         if covers(path,digest,group):continue
+        if count and count+len(names)>limit:return
+        assert N.Lives.T.B.ROM.read_bytes()==base
         print('Starting',path,flush=True)
         run(guests=names,luigi=luigi)
         assert covers(path,digest,group),path
+        count+=len(names)
+    if not covers(receipt('private-probe',False),digest,'private-probe'):run()
     if not covers(receipt('mirror',False),digest,'mirror'):run(mirror=True)
 
 def verify(digest,roster):
@@ -69,10 +76,25 @@ def verify(digest,roster):
     assert seen==required,seen^required
     return len(seen)
 
-if __name__=='__main__':
+def summarize():
     import coop_alias_checks as audit
     from roster_madeline_1226 import roster
+    from coop_menu_matrix import check
+    from coop_local_playtest import stage_coverage
     base=audit.N.Lives.T.B.ROM.read_bytes()
     image=audit.M.compose(audit.K.probe(base))
-    assert image==Path('build/coop-local/SMB-Crossover-2P-MMC5.nes').read_bytes()
-    print(verify(audit.N.H(image),roster(audit.C.source_parent(base))))
+    assert image==Path('build/coop-physics/SMB-Crossover-2P-Physics-MMC5.nes').read_bytes()
+    digest=audit.N.H(image)
+    rows=roster(audit.C.source_parent(base))
+    matrix=check(image,rows)
+    result=dict(candidate_SHA256=digest,
+                simulated_menu_pairs=matrix['accepted'],
+                locked_menu_pairs=matrix['locked'],
+                native_openings=verify(digest,rows),
+                stages=stage_coverage(digest,matrix['partners']),
+                scope='Mesen openings pair each lead with Mario and Luigi. Stage runs pair each partner with both brothers as leads. Menu combinations are CPU simulations.')
+    print(result)
+    Path('docs/qa/coop-opening-coverage.json').write_text(json.dumps(result,indent=2)+'\n')
+
+if __name__=='__main__':
+    summarize()
