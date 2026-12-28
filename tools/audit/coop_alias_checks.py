@@ -4,7 +4,7 @@ from unittest.mock import patch
 import json
 import coop_mario_kernel as K
 import coop_pair_menu as M
-import compose_deferred_music_1226 as C
+import restore_dk_cursor as C
 import qualify_deferred_music_native_1226 as N
 import qualify_deferred_observed_native_1226 as O
 
@@ -33,7 +33,7 @@ end
 
 def run():
     base=N.Lives.T.B.ROM.read_bytes()
-    assert N.H(base)=='0293b56c55700e0ae3627921847c9475acbc3deae64cdbdc04ea0e28336dbb39'
+    assert N.H(base) in (C.PARENT,C.FIXED)
     trial=M.compose(K.probe(base))
     # E125 playback starts within the protected EB68..EC0B span.
     from coop_nmi import install

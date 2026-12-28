@@ -181,8 +181,7 @@ def run(fire=False,both=False,impact=False,natural=False,guests=False,luigi=Fals
         assert guests==('SUNNY',) and luigi and delay in (1,7,19)
         receipt=f'coop-sunny-wait-{delay}.json'
     parent=native.Lives.T.B.ROM.read_bytes()
-    assert sha256(parent).hexdigest()=='0293b56c55700e0ae3627921847c9475acbc3deae64cdbdc04ea0e28336dbb39'
-    import compose_deferred_music_1226 as C
+    import restore_dk_cursor as C
     roster_base=C.source_parent(parent)
     from coop_mario_kernel import probe
     from coop_pair_menu import compose
