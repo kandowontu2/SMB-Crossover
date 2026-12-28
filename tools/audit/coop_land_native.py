@@ -3,16 +3,13 @@ import json
 from pathlib import Path
 
 LEADS=('MARIO','LUIGI','TOAD','PEACH','MARIO THE TANK')
-IDS=(0,8,10,12,0)
+IDS=(0,8,10,12,14)
 VARIANTS=(0,1,5,6,7)
 
 def route(text,name,mode):
     a=text.index(' for cycle=1,12 do')
     b=text.index(' qm.pair_selection=',a)
-    if name=='MARIO THE TANK':
-        text=text[:a]+text[a:b].replace('==8 and r(0x730a)==8//8','==0 and r(0x730a)==0').replace("==8,'P2 alternate","==0,'P2 alternate")+text[b:]
-    else:
-        text=text[:a]+text[b:]
+    text=text[:a]+text[b:]
     a=text.index(' emu.setInput({right=(n>=50')
     b=text.index('end),emu.eventType.inputPolled)',a)
     text=text[:a]+"""

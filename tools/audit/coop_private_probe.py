@@ -68,7 +68,7 @@ def check_swimming(image):
     from py65.devices.mpu6502 import MPU
     base=16+43*8192
     cases=0
-    for partner in (0,8,10,12,1,129,135,131,133,137,139,141,143,21,3,11,17,49,81,5,7,13,9,145,147,149,151,53,55,61,63,29,31,16,*range(209,224,2)):
+    for partner in (0,8,10,12,14,1,129,135,131,133,137,139,141,143,21,3,11,17,49,81,5,7,13,9,145,147,149,151,53,55,61,63,29,31,16,*range(209,224,2)):
         for form in range(3):
             for phase in range(4):
                 cpu=MPU()
@@ -169,7 +169,7 @@ def run(fire=False,both=False,impact=False,natural=False,guests=False,luigi=Fals
     if extra_stage:
         receipt=f'coop-stage-{alt or mega}.json'
     elif stage and alt:
-        assert stage is True and alt in ('toad','peach','sunny')
+        assert stage is True and alt in ('toad','peach','tank','sunny')
         receipt=f'coop-stage-{alt}.json'
     elif stage and mega:
         assert stage is True and mega in CLASSES+MODES+TURTLES+ICE+('pit','gbpit','rygar','bass','ryu','sophia','scrooge','chip','dale','mike','jay','steve','samus','bill','lance')

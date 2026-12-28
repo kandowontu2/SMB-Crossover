@@ -85,7 +85,7 @@ def route(text,powered,partner=False):
   table.insert(qm.route,{n,x,y,u,v,r(15),r(0x761),r(0x767),r(0x768),r(0x5d9c),r(0x5daa)})
  end
 """+text[b:]
-    native_pair=partner in ('toad','peach','sunny')
+    native_pair=partner in ('toad','peach','tank','sunny')
     if partner=='peach':
         script=script.replace('x>=1480 and x<1730','x>=1400 and x<1730')
     if native_pair:partner=False
@@ -161,6 +161,10 @@ def route(text,powered,partner=False):
         script=script.replace('x<1070','x<1150')
     if partner or native_pair:
         script=script.replace('  qm.finished=n\n  qm.reentry=',"""  qm.arrived=qm.arrived or n
+  if r(0x768)==14 and n>qm.arrived then
+   assert(qm.bank7==14,'Tank lost stock atlas '..tostring(qm.bank7))
+   qm.tankAtlas=(qm.tankAtlas or 0)+1
+  end
   if n>=qm.arrived+32 then qm.finished=n end
   qm.reentry=""")
         if partner:script=script.replace('right=true,a=r(0x5d9f)', 'right=true,b=n%24<5,a=r(0x5d9f)')
@@ -182,6 +186,9 @@ emu.addMemoryCallback(guarded(function(a,v)
  if r(0x768)==16 then
   assert(page==724,'Sunny CHR '..page)
   qm.returnPages={['724']=true}
+ elseif r(0x768)==14 then
+  assert(page==14,'Tank page '..page)
+  qm.returnPages={['14']=true}
  elseif r(0x768)==10 or r(0x768)==12 then
   local base=r(0x768)==10 and 902 or 909
   assert(page==base or page==base+1,'Partner page '..page)
@@ -287,6 +294,9 @@ def check(result,powered,receipt,mirror=False,partner=False):
         assert q.get('pole') and q.get('finished') and q['route'][-1][5:8]==[8,1,194]
         lead=0 if name=='MARIO' else 8
         second=137 if partner=='rygar' else 9 if partner else lead if mirror else 8-lead
+        if partner=='tank':
+            second=14
+            assert q['returnPages']=={'14':True}
         if partner=='sunny':
             second=16
             assert q['returnPages']=={'724':True}
@@ -315,7 +325,12 @@ def check(result,powered,receipt,mirror=False,partner=False):
         assert q['reentry']==[lead,second,lead//8]
         assert q['route'][-1][8:10]==[second,194]
         if partner:
-            assert q['reentryVariant']==int(partner=='gbpit') and q['reentryWrites']>5
+            assert q['reentryVariant']==int(partner=='gbpit')
+            if partner=='tank':
+                # Stock atlas is retained until its bank changes.
+                assert q['reentryWrites']>=1 and q['tankAtlas']==32
+            else:
+                assert q['reentryWrites']>5
             assert q['finished']>=q['arrived']+32
         if mirror:
             assert len(q['lifeChanges'])==1 and not q.get('restarts')

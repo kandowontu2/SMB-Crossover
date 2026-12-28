@@ -318,7 +318,7 @@ lda $730a
 cmp #$02
 bcc @accept
 sbc #$05
-cmp #$02
+cmp #$03
 bcs @reject
 asl a
 adc #$0a
@@ -474,7 +474,7 @@ lda $730a
 cmp #$02
 bcc @available
 sbc #$05
-cmp #$02
+cmp #$03
 bcc @available
 locked:
 txa

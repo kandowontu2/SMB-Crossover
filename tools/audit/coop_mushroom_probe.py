@@ -17,7 +17,9 @@ def route(text,alt):
  assert(r(0x7309)==22 and r(0x6002)==23 and r(0x766)==2,'Sunny P2')
 """+text[b:]
         return text.replace('if n%10==0 then\n  local s=', 'if n>=30 and n<=150 then\n  local s=').replace('select=p==32','select=p==32,right=p==1,down=p==4')
-    variant={'toad':5,'peach':6}[alt]
+    if alt=='tank':
+        text=text.replace('right=n>=70','b=n>=35 and n<50,right=n>=70').replace('if n%10==0 then','if n>=30 then')
+    variant={'toad':5,'peach':6,'tank':7}[alt]
     a=text.index('  if r(0x6002)==',text.index(' for cycle=1,12 do'))
     text=text[:a]+f"  if r(0x730a)=={variant} then break end\n end\n assert(r(0x730a)=={variant},'P2 alternate')\n"+text[text.index(' qm.pair_selection=',a):]
     text=text.replace('a=n>=80 and n<93','a=n>=80 and n<199')
@@ -36,6 +38,7 @@ def route(text,alt):
      table.insert(tiles,{r(i+1)&62,r(i+3)-r(0x5d9d),r(i)-r(0x5d9e)})
     end
    end
+   if r(0x768)==14 and r(0x5dac)~=0 and r(0x5dad)~=0 and r(0x5daa)==0 then qm.tankDual=true end
    qm.pose=qm.pose or {}
    qm.pose[tostring(n)]={r(0x768),r(0x6002),r(0x730a),r(0x5d9e),r(0x73e7),qm.bank7,tiles}
   end
@@ -63,6 +66,21 @@ def check(result,alt,receipt):
                 assert p[6][0][0] in (0,12,16,20) and p[6][1][0]==p[6][0][0]+2,p
             assert poses['30'][6][0][0]==0 and poses['90'][6][0][0]==20
         result['scope']='Sunny P2 opening, identity, small pose tiles, jump and physical page.'
+        Path('docs/qa',receipt).write_text(json.dumps(result,separators=(',',':'))+'\n')
+        return
+    if alt=='tank':
+        for name,v in result['rows'].items():
+            q=v['receipt']['qm']
+            poses=q['pose']
+            print(name,q['pages'],poses['30'],poses['90'],q['dual']['40'])
+            assert q.get('tankDual') and q['pages']=={'14':True} and len(poses)==121
+            for p in poses.values():
+                assert p[:3]==[14,8 if name=='LUIGI' else 0,int(name=='LUIGI')]
+                assert p[4:6]==[0,14] and len(p[6])==2,p
+                t=p[6][0][0]
+                assert t in (0,4,8,12,20) and p[6][1][0]==t+2
+            assert poses['90'][3]<poses['30'][3]==poses['150'][3]
+        result['scope']='Tank P2 opening, identity, small body and jump.'
         Path('docs/qa',receipt).write_text(json.dumps(result,separators=(',',':'))+'\n')
         return
     base=902 if alt=='toad' else 909

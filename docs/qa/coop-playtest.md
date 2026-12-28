@@ -4,9 +4,11 @@ These controls apply to the private MMC5 co-op candidate. The Downloads nightly 
 
 ## Land physics playtest
 
-Open `build/coop-physics/SMB-Crossover-2P-Physics-MMC5.nes` for the movement revision. Mario, Luigi, Toad and Mario the Tank use standard SMB land movement. Peach shares the movement tables and can hover for up to 60 updates by holding A near the apex. This follows Super Duper Mario Bros. 4P v44 and v45. Mario the Tank is a P1 choice only.
+Open `build/coop-physics/SMB-Crossover-2P-Physics-MMC5.nes` for the movement revision. Mario, Luigi, Toad and Mario the Tank use standard SMB land movement. Peach shares the movement tables and can hover for up to 60 updates by holding A near the apex. This follows Super Duper Mario Bros. 4P v44 and v45.
 
-The physics checks compare 211 updates per input sequence for walking, reversing, running, tapped jumps and held jumps. Mario the Tank is paired with Mario. The other four use matching partners. Both brothers cleared 1-1 as leads with Mario, Luigi, Toad, Peach and Sunny as partners. Luigi with Sunny needed a checkpoint restart. The older full-roster results apply to the earlier playtest only.
+To choose **Mario the Tank** as P2, highlight Mario and press Select on controller 2 until the name appears. Hold B to keep firing up to two bouncing shots, even before collecting a Fire Flower. P2 uses the standard Mario body without P1's flashing shoes.
+
+The physics checks compare 211 updates per input sequence for each of the five matching pairs. They cover walking, reversing, running, tapped jumps and held jumps. Both brothers cleared 1-1 as leads with Mario, Luigi, Toad, Peach, Mario the Tank and Sunny as partners. The full-roster results below apply only to the earlier playtest.
 
 ## Taking the high route in 1-2
 

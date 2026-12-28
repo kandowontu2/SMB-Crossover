@@ -14,6 +14,13 @@ ranged:
 lda $dd
 and #$40
 tax
+ldy $0768
+cpy #$0e
+bne @edge
+and #$40
+bne @allowed
+beq @run
+edge:
 eor $5db6
 and $dd
 stx $5db6

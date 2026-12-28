@@ -791,7 +791,8 @@ jsr @collect
 render:
 lda $013c
 bne @retained
-lda $0768
+ldy $0768
+tya
 lsr a
 bcc @brother
 retained:
@@ -799,7 +800,7 @@ rts
 brother:
 ; Index one of five poses in the lower or upper half of the pair table.
 lda #$04
-ldy $5d9f
+ldx $5d9f
 bne @index
 lda $dd
 and #$03
@@ -811,7 +812,8 @@ and #$03
 bne @index
 lda #$02
 index:
-ldy $0768
+cpy #$0e
+beq @firstPlayer
 cpy #$0a
 bcc @stock
 tax
@@ -845,12 +847,14 @@ inc $0146
 txa
 rol a
 asl a
-jmp @cursor
+bcc @cursor
 stock:
-cpy #$08
-bcc @firstPlayer
-adc #$09
+; Only Mario (0) and Luigi (8) reach here with carry clear.
+dey
+bmi @firstPlayer
+adc #$0a
 firstPlayer:
+clc
 ldy $5daa
 sty $5dbc
 beq @mario

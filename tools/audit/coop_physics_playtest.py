@@ -13,7 +13,7 @@ def run():
     proof=read('alias-scope')
     assert audit.N.H(base)==proof['parent'] and digest==proof['candidate']
     matrix=menu(image,roster(audit.C.source_parent(base)))
-    assert len(matrix['partners'])==43
+    assert len(matrix['partners'])==44
     def verified(key):
         data=read(key)
         assert data['passed'] and data['candidate_SHA256']==digest,key
@@ -22,14 +22,14 @@ def run():
     from coop_nmi import verify
     from coop_guests import VEHICLES
     from coop_lift_checks import check as lifts
-    assert lifts(image)==756
+    assert lifts(image)==774
     from coop_lift_checks import fixture as lift_fixture, verify as verify_lift
     for mode in ('carry','pairlift'):
         result=read(mode)
         test_image=lift_fixture(image,mode)
         assert len(test_image)==len(image) and result['candidate_SHA256']==audit.N.H(test_image)
         verify_lift(result,mode)
-    assert check_partners(image)==252
+    assert check_partners(image)==258
     print(verify(base,image))
     sky=verified('sky')
     assert set(sky['rows'])==set(VEHICLES+('KIRBY',))
@@ -59,15 +59,21 @@ def run():
         check(verified('physics-'+mode),None,mode)
     assert len(verified('solo-native')['rows'])==14
     assert verified('alias-sound')['receipt']['deferred_music']['wrap']==73
-    assert verified('private-probe')['synthetic_swim_checks']==504
-    for key in ('camera','camera-reverse','mirror','p2-toad','p2-peach','p2-sunny'):
+    assert verified('private-probe')['synthetic_swim_checks']==516
+    for key in ('camera','camera-reverse','mirror','p2-toad','p2-peach','p2-tank','p2-sunny'):
         assert set(verified(key)['rows'])=={'MARIO','LUIGI'}
-    for key in ('stage','mirror-stage','stage-toad','stage-peach','stage-sunny'):
+        if key=='p2-tank':
+            for row in verified(key)['rows'].values():
+                q=row['receipt']['qm']
+                assert q['tankDual'] and len(q['pose'])==121 and q['pages']=={'14':True}
+    for key in ('stage','mirror-stage','stage-toad','stage-peach','stage-tank','stage-sunny'):
         rows=verified(key)['rows']
         for lead,owner in [('MARIO',0),('LUIGI',8)]:
             q=rows[lead]['receipt']['qm']
             other={'stage':8-owner,'mirror-stage':owner,'stage-toad':10,
-                   'stage-peach':12,'stage-sunny':16}[key]
+                   'stage-peach':12,'stage-tank':14,'stage-sunny':16}[key]
+            if key=='stage-tank':
+                assert q['tankAtlas']==32 and q['returnPages']=={'14':True}
             assert q['pole']<q['finished'] and q['reentry']==[owner,other,owner//8]
             assert q['route'][-1][5:10]==[8,1,194,other,194]
     target=Path('build/coop-physics/SMB-Crossover-2P-Physics-MMC5.nes')
