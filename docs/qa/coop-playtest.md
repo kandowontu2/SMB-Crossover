@@ -30,7 +30,9 @@ The [combined playtest checks](coop-body-gate.json) cover those four partners wi
 
 **Mini Mario on controller 2** now shows the same idle, walk and jump tiles as P1. Holding B keeps the walking animation active. The [matching pair and held-button checks](coop-tiny-gate.json) cover the opening of 1-1. P2 still uses the shared movement and projectile rules.
 
-**Current limitations.** The 55 new partners use a shared palette and provisional abilities. Sixteen have multiple poses. The other 39 move using their standing pose.
+**Bub, Bob, Kamikaze Mario, Karnov and Supermaaa Mario** now walk and jump using tiles from their P1 gameplay sprites. The [matching pair tests](coop-runs-gate.json) cover the opening of 1-1. P2 Supermaaa Mario has a fixed torso length.
+
+**Current limitations.** The 55 new partners use a shared palette and provisional abilities. Twenty-one have multiple poses. The other 34 move using their standing pose.
 
 **Kirby on controller 2** can hold Up to inflate and rise. Release Up to descend. B currently fires the shared ranged shots. Inhale and copy powers are still pending. The controller tests cover flight with Mario, Luigi, Kirby and Meta Knight leading, plus a 1-1 clear and 1-2 reentry with each brother. The earlier flight build covered 4,794 menu pairs, including 47 matching pairs. See [the flight checks](coop-flight-gate.json) for the exact private build and [the preceding checks](coop-partner-gate.json) for earlier tests.
 

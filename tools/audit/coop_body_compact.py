@@ -133,7 +133,7 @@ def geometry(record):
                  for value in record[j + 1:j + 3])
 
 
-def compile_worker(image, base=0xA000, *, names=None, palette_map=(1, 1, 1, 1), all_partners=False, shared_counts=False, merge_axes=None, direct_static=False, relative=False, nibble_counts=False, count_runs=False, uniform=False, short_scan=False):
+def compile_worker(image, base=0xA000, *, names=None, palette_map=(1, 1, 1, 1), all_partners=False, shared_counts=False, merge_axes=None, direct_static=False, relative=False, nibble_counts=False, count_runs=False, uniform=False, short_scan=False, tile_runs=False):
     """Return the API-compatible compact alternative, without installing it."""
     reference = REFERENCE_COMPILE(image, base, names=names, palette_map=palette_map,
                                   all_partners=all_partners)
@@ -304,6 +304,36 @@ sta $0200,x
 lda $07
 clc
 '''+template[end:]
+    if tile_runs:
+        # Priority bit zero is guaranteed for all inputs to this renderer.
+        # Odd first codes hold (tile/2 - 2) modulo 128 and a run tag.
+        assert short_scan and all(not any(t&1 for t in r[2::3]) for r in record_dict)
+        start=template.index('write:\nlda ($09),y')
+        end=template.index('tya\nclc\nadc $04',start)
+        template=template[:start]+f'''write:
+sty $07
+ldy #$02
+lda ($09),y
+lsr a
+bcc @literal
+clc
+adc $07
+asl a
+jmp @tile
+literal:
+ldy $07
+lda ($09),y
+tile:
+pha
+ora #$c1
+sta $0201,x
+pla
+and #$c0
+eor $08
+ora #${palette_map[0]:02x}
+sta $0202,x
+ldy $07
+'''+template[end:]
     dummy = assemble(template.format(**params), base)
     params['lo'] = base + len(dummy)
     params['hi'] = params['lo'] + len(names)
@@ -357,6 +387,10 @@ clc
             assert expanded==expected
         else:
             assert bytes(expanded) == record
+        if tile_runs and all(t==tiles[0]+2*j for j,t in enumerate(tiles)):
+            tag=((tiles[0]-4)&255)|1
+            assert bytes(((tag&254)+4+2*j)&255 for j in range(len(tiles)))==tiles
+            payload=payload[:2]+bytes([tag])
         record_dict[record] = cursor
         compact_records[record] = payload
         cursor += len(payload)

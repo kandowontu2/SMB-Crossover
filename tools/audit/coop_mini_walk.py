@@ -6,7 +6,7 @@ from coop_bass_aim import H,walk,g
 from coop_machine_pair import compact,CHR,PAGES,START,QA
 from coop_expanded_gate import read
 
-def observe(image,name,receipt,mirror=True,held=False):
+def observe(image,name,receipt,mirror=True,held=False,*,transform=None,expected_pages=None):
     import coop_private_probe as probe
     import coop_quick_isolation as quick
     import coop_expansion_native as n
@@ -16,6 +16,7 @@ def observe(image,name,receipt,mirror=True,held=False):
         if held:text=text.replace('right=n>=70','b=n>=69 and n<104,right=n>=70')
         marker='qm.bodyChecks=(qm.bodyChecks or 0)+1'
         assert marker in text
+        if transform:return transform(text,marker)
         return text.replace(marker,marker+"""
    local p1,p2={},{}
    for j=0x200,0x2fc,4 do
@@ -38,6 +39,8 @@ def observe(image,name,receipt,mirror=True,held=False):
     isolate=quick.apply
     def extend(parent,meta):
         _,info=isolate(parent,meta)
+        if expected_pages:
+            info=dict(info,pages={**info['pages'],name:expected_pages})
         return image,dict(info,candidate_SHA256=H(image))
     run=probe.native.verify_game
     def separate(candidate,**kw):
@@ -48,7 +51,7 @@ def observe(image,name,receipt,mirror=True,held=False):
         q=probe.run(expansion=name,fleet='quick',mirror=mirror)
     assert q['candidate']==H(image)
     checks={k:q[k] for k in ('script','emulator','readback','cookie','pages','origin','jump','landing','bodyChecks','motion') if k in q}
-    print(name,checks['motion'][:12],flush=True)
+    print(name,len(checks['motion']),flush=True)
     (QA/('coop-'+receipt+'.json')).write_text(json.dumps(dict(candidate_SHA256=H(image),name=name,checks=checks),indent=1)+'\n')
 
 previous=walk.poses
