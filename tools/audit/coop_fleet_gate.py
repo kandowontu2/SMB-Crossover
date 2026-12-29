@@ -121,7 +121,7 @@ def compact(data):
     recorded=('pair_selection','turns','route','lifeChanges','failedLife','restarts','reentry',
               'pole','arrived','finished','readback','cookie','bodyChecks','reentryVariant',
               'reentryWrites','returnPages','shots','kirbyFrames','checkedKirby','ringChecks',
-              'restores','flightPages','leadAnchor','peak','landedY','spectator')
+              'restores','flightPages','leadAnchor','peak','landedY','spectator','flash')
     for row in data['rows'].values():
         raw=row['receipt']
         assert raw['controller_only'] and raw['script_RAM_writes'] is False and raw['passed']

@@ -132,7 +132,7 @@ def geometry(record):
                  for value in record[j + 1:j + 3])
 
 
-def compile_worker(image, base=0xA000, *, names=None, palette_map=(1, 1, 1, 1), all_partners=False, shared_counts=False, merge_axes=None):
+def compile_worker(image, base=0xA000, *, names=None, palette_map=(1, 1, 1, 1), all_partners=False, shared_counts=False, merge_axes=None, direct_static=False):
     """Return the API-compatible compact alternative, without installing it."""
     reference = REFERENCE_COMPILE(image, base, names=names, palette_map=palette_map,
                                   all_partners=all_partners)
@@ -157,6 +157,22 @@ def compile_worker(image, base=0xA000, *, names=None, palette_map=(1, 1, 1, 1), 
             geometry_dict.setdefault(g, len(geometry_dict))
     assert len(geometry_dict) <= 256
     template = source()
+    if direct_static:
+        # Static mirrored profiles need just the record pointer. Its high
+        # bit is clear in the table only. Restore the A-window address here.
+        assert base==0xa000
+        template=template.replace('sta $0a\nldy #$00\nlda ($09),y\nsta $0b','''bmi @planned
+ora #$80
+sta $0a
+lda $5da2
+and #$40
+sta $08
+jmp @record
+planned:
+sta $0a
+ldy #$00
+lda ($09),y
+sta $0b''').replace('sta $09\nldy #$00\nlda ($09),y\nsta $014e','sta $09\nrecord:\nldy #$00\nlda ($09),y\nsta $014e')
     params = dict(count=len(names), lo=0xFE00, hi=0xFE40, palette=0xFE80,
                   geo_lo=0xFE84, geo_hi=0xFEC0)
     if shared_counts:
@@ -187,6 +203,10 @@ def compile_worker(image, base=0xA000, *, names=None, palette_map=(1, 1, 1, 1), 
         cursor+=len(geometry_dict)
     plan_addresses = []
     for flags, frame_records in plans:
+        if direct_static and flags==0:
+            assert len(frame_records)==1
+            plan_addresses.append(None)
+            continue
         plan_addresses.append(cursor)
         cursor += 1 + 2 * len(frame_records)
     geometry_addresses = []
@@ -224,7 +244,8 @@ def compile_worker(image, base=0xA000, *, names=None, palette_map=(1, 1, 1, 1), 
     code = assemble(template.format(**params), base)
     assert len(code) == len(dummy)
     blob = bytearray(code)
-    pointers = [plan_addresses[index] for index in named_profiles]
+    pointers = [plan_addresses[index] if plan_addresses[index] is not None else
+                record_dict[plans[index][1][0]] & 0x7fff for index in named_profiles]
     blob.extend(p & 255 for p in pointers)
     blob.extend(p >> 8 for p in pointers)
     blob.extend(palette_map)
@@ -233,6 +254,8 @@ def compile_worker(image, base=0xA000, *, names=None, palette_map=(1, 1, 1, 1), 
     if shared_counts:
         blob.extend(len(g)//2 for g in geometry_dict)
     for address, (flags, frame_records) in zip(plan_addresses, plans):
+        if address is None:
+            continue
         assert base + len(blob) == address
         blob.append(flags)
         for record in frame_records:
@@ -250,7 +273,7 @@ def compile_worker(image, base=0xA000, *, names=None, palette_map=(1, 1, 1, 1), 
     assert base + len(blob) == cursor and base + len(blob) <= 0xC000
     geom_bytes = sum(map(len, axes if merge_axes else geometry_dict)) + (len(geometry_dict) if shared_counts else 0)
     compact_bytes = sum(map(len, compact_records.values()))
-    profile_bytes = sum(1 + 2 * len(v) for _, v in plans)
+    profile_bytes = sum(1 + 2 * len(v) for flags, v in plans if not direct_static or flags)
     result = dict(reference)
     if len(blob) >= reference['bytes']:
         result.update(reference_bytes=reference['bytes'], saved_bytes=0,
