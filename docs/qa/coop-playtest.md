@@ -16,7 +16,9 @@ Open `build/coop-physics/SMB-Crossover-2P-Physics-MMC5.nes`. Press Start on cont
 
 **Pit and GB Pit on controller 2** can hold A during a fully powered jump for up to 60 updates of lift. Release A or hold Down to stop using fuel. Landing restores it. Flight is disabled underwater. The [powered tests](coop-pit-lift.md) used a test build that supplied the power tier.
 
-**Celeste Mario and Madeline on controller 2** stay small after powering up. At full power, tap B and aim with the D-pad to dash in eight directions. With no direction held, you dash the way you face. Landing restores the dash. You can adjust your aim during the first four updates. The [dash tests](coop-dash-gate.json) cover powered starts and separate regular level runs. P2 still uses standard land movement and whole-pixel dash speeds. Wall climbing is pending.
+**Celeste Mario and Madeline on controller 2** stay small after powering up. After the first power-up, press toward a wall in the air to slide. Add Up to hold your position. Press A to kick away. Holding Up during the kick costs extra stamina. Landing restores stamina. The [wall checks](coop-wall-gate.json) include tests at the second pipe in 1-1.
+
+At full power, tap B and aim with the D-pad to dash in eight directions. With no direction held, you dash the way you face. Landing restores the dash. You can adjust your aim during the first four updates. The [dash tests](coop-dash-gate.json) cover powered starts and separate regular level runs. P2 still uses standard land movement, whole-pixel dash speeds and the regular jump sprite for wall moves.
 
 The [combined playtest checks](coop-body-gate.json) cover those four partners with Mario and Luigi leading through 1-1 and into 1-2. Power-specific tests are separate from the level clears.
 
