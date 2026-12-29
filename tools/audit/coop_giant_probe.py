@@ -226,3 +226,34 @@ def check_rows(parent):
                     assert cpu.memory[0xa38b] == expected and cpu.x == cursor
                     count += 1
     return count
+
+
+def check_atlas(parent):
+    """Every occupied cell must get a turn, including different simultaneous poses."""
+    image = stage_draw(parent)
+    p = 1048592 + 212 * 1024 + 16
+    poses = [image[p+n*10:p+n*10+10] for n in range(13)]
+    assert poses[0][:2] == bytes((168, 170))
+    for top, bottom, *rows in poses:
+        for y, occupied in enumerate(rows):
+            for x in range(8):
+                address = 1048592 + (top if y < 4 else bottom)*1024 + ((y % 4)*8+x)*32
+                assert bool(occupied & (1 << x)) == any(image[address:address+32]), (top, bottom, y, x)
+    count = 0
+    for columns in range(1, 8):
+        cursor = 256 - 32*columns
+        masks = [[split(cursor, phase, y+1) for y in range(8)] for phase in range(16)]
+        for first in poses:
+            for second in poses:
+                seen = [0]*16
+                for phase in masks:
+                    used = 0
+                    for y, (left, right) in enumerate(phase):
+                        a, b = left & first[2+y], right & second[2+y]
+                        seen[y] |= a
+                        seen[8+y] |= b
+                        used += a.bit_count() + b.bit_count()
+                    assert used <= columns*8
+                    count += 1
+                assert bytes(seen) == first[2:] + second[2:]
+    return count
