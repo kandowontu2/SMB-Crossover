@@ -142,7 +142,7 @@ def native():
         for tier,name,lead in ((None,'base','LEONARDO'),(1,'mushroom','LEONARDO'),(2,'flower','LEONARDO'),(None,'double','RYGAR')):
             pair.native(lambda:compose(parent,tier),lead,'reach-'+name)
 
-def test(image,*,contact_pc=None):
+def test(image,*,contact_pc=None,body_height=0):
     from itertools import product
     from py65.devices.mpu6502 import MPU
     packet=b''.join(image[CHR+p*1024:CHR+(p+1)*1024] for p in PAGES)
@@ -167,6 +167,7 @@ def test(image,*,contact_pc=None):
                 cpu.step()
             raise AssertionError(hex(cpu.pc))
         m[0x768],m[0x75b]=137,p1
+        m[0x5dbc]=body_height
         m[0x5d9d],m[0x5d9e],m[0x5da2]=128,192,64 if face<0 else 0
         for item in range(tier):
             m[0x15],m[0x1c],m[0xaa],m[0x7b],m[0xc3]=1,46,1,128,192
