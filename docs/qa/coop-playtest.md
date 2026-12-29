@@ -14,7 +14,13 @@ Open `build/coop-physics/SMB-Crossover-2P-Physics-MMC5.nes`. Press Start on cont
 
 **Quick Man** now keeps his movement state separate from P2’s projectile positions. In the previous co-op build, he could freeze shortly after the level started. The [Quick Man checks](coop-quick-gate.json) cover a matching pair, Donkey Kong and Vic Viper as partners, Mario with Quick Man on controller 2, and solo play. The [55 matching-pair checks](coop-quick-doubles.json) cover selection and the opening of 1-1, including names, movement, landing, P1 music ownership and P2 graphics pages.
 
-**Current limitations.** The 55 new partners use a shared palette and provisional abilities. Eleven have multiple poses. The other 44 move using their standing pose. Celeste Mario and Madeline still use standard land movement as P2. Their independent dash and climbing are pending.
+**Pit and GB Pit on controller 2** can hold A during a fully powered jump for up to 60 updates of lift. Release A or hold Down to stop using fuel. Landing restores it. Flight is disabled underwater. The [powered tests](coop-pit-lift.md) used a test build that supplied the power tier.
+
+**Celeste Mario and Madeline on controller 2** stay small after powering up. Their head, enemy contact and coin reach stay at the lower row. Both still use standard land movement as P2. Their independent dash and climbing are pending.
+
+The [combined playtest checks](coop-body-gate.json) cover those four partners with Mario and Luigi leading through 1-1 and into 1-2. Power-specific tests are separate from the level clears.
+
+**Current limitations.** The 55 new partners use a shared palette and provisional abilities. Eleven have multiple poses. The other 44 move using their standing pose.
 
 **Kirby on controller 2** can hold Up to inflate and rise. Release Up to descend. B currently fires the shared ranged shots. Inhale and copy powers are still pending. The controller tests cover flight with Mario, Luigi, Kirby and Meta Knight leading, plus a 1-1 clear and 1-2 reentry with each brother. The earlier flight build covered 4,794 menu pairs, including 47 matching pairs. See [the flight checks](coop-flight-gate.json) for the exact private build and [the preceding checks](coop-partner-gate.json) for earlier tests.
 

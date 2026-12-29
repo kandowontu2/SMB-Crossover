@@ -1,0 +1,233 @@
+{
+  "private_only": true,
+  "candidate_SHA256": "e50b4123c329eadd573bcc3d75a3fa784dc459c2d6d27111ba8a0f83d32444a4",
+  "parent_SHA256": "d63fc7766a033b1d657df5f8d45776e1fd7f74944fb0d3d67ed44ab94e0b3cb3",
+  "installed_solo_SHA256": "4eab0d8393ca9ccc43f1454e3aaab0e39b9ac7efc59534f51962ec18d1b53bbe",
+  "tests": {
+    "coin_cases": 3438,
+    "block_arguments": 4096,
+    "height_cases": 66,
+    "interaction_cases": 36,
+    "flight_variants": 2
+  },
+  "motion": {
+    "unchanged_other_routes": 1372,
+    "free_flight": 2700,
+    "solid_probes": 48,
+    "minimum_SP": 231
+  },
+  "menu": {
+    "pairs": 10404,
+    "blocked": 0,
+    "duplicates": 102,
+    "selection_inputs": [
+      "A",
+      "Start"
+    ],
+    "menu_bytes": 1173,
+    "code_SHA256": "c5f6a8a2787c693c9cbde43cb75350ee9410cd99614467a7b4aaacda4c6ba51d",
+    "saved_bytes": 31
+  },
+  "gateway": {
+    "matches": 102,
+    "alias_solo": 1,
+    "genuine_calls": 511
+  },
+  "bootstrap": {
+    "verified": 8,
+    "alias_refusals": 8,
+    "fault_refusals": 9,
+    "cycles_max": 278919,
+    "stack_bytes_max": 17,
+    "scope": "Split reset hook after the original initialization call. Genuine PRG and WRAM windows, CHR restore, zero page and stack. Reset rewrites the PPU address afterward."
+  },
+  "routes": {
+    "MARIO + celeste": {
+      "pole": 2127,
+      "reentry": [
+        0,
+        18,
+        0
+      ],
+      "lives": [
+        [
+          1,
+          40,
+          2
+        ],
+        [
+          1286,
+          1891,
+          1
+        ]
+      ],
+      "restarts": []
+    },
+    "LUIGI + celeste": {
+      "pole": 2250,
+      "reentry": [
+        8,
+        18,
+        1
+      ],
+      "lives": [
+        [
+          1,
+          40,
+          2
+        ],
+        [
+          1443,
+          2126,
+          1
+        ]
+      ],
+      "restarts": []
+    },
+    "MARIO + madeline": {
+      "pole": 2127,
+      "reentry": [
+        0,
+        20,
+        0
+      ],
+      "lives": [
+        [
+          1,
+          40,
+          2
+        ],
+        [
+          1286,
+          1891,
+          1
+        ]
+      ],
+      "restarts": []
+    },
+    "LUIGI + madeline": {
+      "pole": 2250,
+      "reentry": [
+        8,
+        20,
+        1
+      ],
+      "lives": [
+        [
+          1,
+          40,
+          2
+        ],
+        [
+          1443,
+          2126,
+          1
+        ]
+      ],
+      "restarts": []
+    },
+    "MARIO + pit": {
+      "pole": 2906,
+      "reentry": [
+        0,
+        9,
+        0
+      ],
+      "lives": [
+        [
+          1,
+          40,
+          2
+        ],
+        [
+          1518,
+          1514,
+          1
+        ]
+      ],
+      "restarts": []
+    },
+    "LUIGI + pit": {
+      "pole": 3922,
+      "reentry": [
+        8,
+        9,
+        1
+      ],
+      "lives": [
+        [
+          1,
+          40,
+          2
+        ],
+        [
+          2356,
+          2581,
+          1
+        ],
+        [
+          3576,
+          2698,
+          0
+        ]
+      ],
+      "restarts": [
+        [
+          2358,
+          2581,
+          1320,
+          1
+        ]
+      ]
+    },
+    "MARIO + gbpit": {
+      "pole": 2906,
+      "reentry": [
+        0,
+        9,
+        0
+      ],
+      "lives": [
+        [
+          1,
+          40,
+          2
+        ],
+        [
+          1518,
+          1514,
+          1
+        ]
+      ],
+      "restarts": []
+    },
+    "LUIGI + gbpit": {
+      "pole": 3202,
+      "reentry": [
+        8,
+        9,
+        1
+      ],
+      "lives": [
+        [
+          1,
+          40,
+          2
+        ],
+        [
+          1283,
+          1323,
+          1
+        ],
+        [
+          2682,
+          2572,
+          0
+        ]
+      ],
+      "restarts": []
+    }
+  },
+  "mapper_SHA256": "afc2453385247a8189109c409f3c78a88eff493ea7f840a79b50b340bf5fb943",
+  "scope": "Mesen controller runs to 1-2. CPU checks cover powered collision, coin reach, Pit lift and block arguments. No physical N8 or full-roster gameplay claim."
+}

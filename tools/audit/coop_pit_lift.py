@@ -90,8 +90,26 @@ rts
     return bytes(image)
 
 
+def source_parent():
+    """The local playtest image can already include this overlay."""
+    from coop_fleet_gate import TARGET
+    current = TARGET.read_bytes()
+    if H(current) == BASE:
+        return current
+    from coop_expanded_checks import assemble as build
+    from coop_quick_isolation import apply as isolate
+    from coop_fleet import apply as ships
+    *_, image, meta = build()
+    original, _ = isolate(*ships(image, meta))
+    assert H(original) == BASE
+    return original
+
+
 def verify(parent):
-    image = apply(parent)
+    return verify_image(apply(parent))
+
+
+def verify_image(image):
     for variant in (0, 1):
         m = FlightBus(image)
         cpu = m.cpu = MPU(memory=m)
@@ -135,7 +153,7 @@ def verify(parent):
 if __name__ == '__main__':
     from coop_fleet_gate import TARGET, motion_cases
     from coop_fleet import registry
-    base = TARGET.read_bytes()
+    base = source_parent()
     print(verify(base))
     print(motion_cases(apply(base), dict(names=registry(True)), base))
 
@@ -151,7 +169,7 @@ def native(variant, *, fixture=False):
     def extend(image, meta):
         older, info = compose(image, meta)
         assert H(older) == previous
-        result = apply(TARGET.read_bytes(), fixture=fixture)
+        result = apply(source_parent(), fixture=fixture)
         return result, dict(info, parent=BASE, candidate_SHA256=H(result))
     with patch.object(coop_fleet, 'apply', extend):
         return coop_private_probe.run(expansion=True, fleet='lift', mega=variant)

@@ -63,9 +63,9 @@ rts
     return bytes(image)
 
 
-def check():
-    parent = coop_pit_lift.apply(TARGET.read_bytes())
-    image = apply(parent)
+def check(image=None):
+    if image is None:
+        image = apply(coop_pit_lift.apply(coop_pit_lift.source_parent()))
     m = FlightBus(image)
     cpu = m.cpu = MPU(memory=m)
     def call(pc):
@@ -95,8 +95,9 @@ def check():
     return H(image),cases
 
 
-def interactions():
-    image = apply(coop_pit_lift.apply(TARGET.read_bytes()))
+def interactions(image=None):
+    if image is None:
+        image = apply(coop_pit_lift.apply(coop_pit_lift.source_parent()))
     # Walk through a one-tile-high tunnel and touch enemies at both heights.
     def test(ident,tier,enemy_y):
         m = FlightBus(image)
@@ -156,7 +157,7 @@ def qualify():
     from coop_fleet import registry
     child, sizes = check()
     assert child == 'a138d1ce7e279e1317cfe6f8a53b6bb1888710b91046ff47a802b2304d9e670e'
-    parent = coop_pit_lift.apply(TARGET.read_bytes())
+    parent = coop_pit_lift.apply(coop_pit_lift.source_parent())
     print(child,sizes,interactions(),motion_cases(apply(parent),dict(names=registry(True)),parent))
     for alt in ('celeste','madeline'):
         name = 'coop-fleet-stage-'+alt+'.json'

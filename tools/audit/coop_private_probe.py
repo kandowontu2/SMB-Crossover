@@ -226,9 +226,14 @@ def run(fire=False,both=False,impact=False,natural=False,guests=False,luigi=Fals
         if fleet:
             from coop_fleet import apply
             image,extended=apply(image,extended)
-            if fleet=='quick':
+            if fleet in ('quick','body'):
                 from coop_quick_isolation import apply as isolate
                 image,extended=isolate(image,extended)
+                if fleet=='body':
+                    import coop_body_coins as body
+                    image=body.apply(body.height.apply(body.pit.apply(image)))
+                    assert body.H(image)==body.CHILD
+                    extended=dict(extended,parent=body.BASE,candidate_SHA256=body.CHILD)
         if lead_out:
             from coop_rejoin import fixture
             image=fixture(image,'continue')
@@ -328,6 +333,9 @@ bpl @fixture
         receipt='coop-expanded-pilot.json' if custom else receipt.replace('coop-','coop-all-',1)
         if custom and stage:receipt='coop-all-traverse-'+expansion.lower().replace(' ','-')+'.json'
         if fleet:receipt=receipt.replace('coop-all-', 'coop-fleet-')
+        if fleet=='body':
+            assert not custom
+            receipt=receipt.replace('coop-fleet-', 'coop-body-')
         if fleet=='quick':
             receipt=receipt.replace('coop-fleet-','coop-quick-')
             if custom:receipt='coop-expanded-pilot.json'
