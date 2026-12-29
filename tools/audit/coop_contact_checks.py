@@ -3,7 +3,7 @@ from py65.devices.mpu6502 import MPU
 from itertools import product
 
 
-def check(image):
+def check(image,*,contact_pc=None):
     cpu=MPU()
     m=cpu.memory
     native=16+8192*126
@@ -22,7 +22,8 @@ def check(image):
                 return
             cpu.step()
         raise AssertionError(hex(cpu.pc))
-    entry=load(43,'ae ab 5d a9 00 8d ab 5d ad a8 5d f0 04 ce a8 5d 60')
+    entry=load(43,'ae ab 5d a9 00 8d ab 5d ad a8 5d'+(' f0 04 ce a8 5d 60' if contact_pc is None else ''))
+    if contact_pc is not None:assert entry==contact_pc
     points={5:6,7:6,8:2,17:5,20:2,51:2}
     hazards=(10,11,12,13,18,21)
     contacts=0

@@ -142,14 +142,15 @@ def native():
         for tier,name,lead in ((None,'base','LEONARDO'),(1,'mushroom','LEONARDO'),(2,'flower','LEONARDO'),(None,'double','RYGAR')):
             pair.native(lambda:compose(parent,tier),lead,'reach-'+name)
 
-def test(image):
+def test(image,*,contact_pc=None):
     from itertools import product
     from py65.devices.mpu6502 import MPU
     packet=b''.join(image[CHR+p*1024:CHR+(p+1)*1024] for p in PAGES)
     def bank(n):
         return image[at(n,0xa000):at(n,0xa000)+8192]
     contact=bank(43)
-    pickup=0xa000+contact.index(bytes.fromhex('ae ab 5d a9 00 8d ab 5d ad a8 5d f0 04 ce a8 5d 60'))
+    pickup=0xa000+contact.index(bytes.fromhex('ae ab 5d a9 00 8d ab 5d ad a8 5d'+(' f0 04 ce a8 5d 60' if contact_pc is None else '')))
+    if contact_pc is not None:assert pickup==contact_pc
     common=bank(110)
     count=0
     for tier,face,kind,hold,move,p1 in product(range(3),(-1,1),('enemy','brick','air'),(0,1),(0,1),range(3)):
