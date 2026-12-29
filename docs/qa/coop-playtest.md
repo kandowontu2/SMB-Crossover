@@ -32,7 +32,7 @@ The [combined playtest checks](coop-body-gate.json) cover those four partners wi
 
 **Bub, Bob, Kamikaze Mario, Karnov and Supermaaa Mario** now walk and jump using tiles from their P1 gameplay sprites. The [matching pair tests](coop-runs-gate.json) cover the opening of 1-1. P2 Supermaaa Mario has a fixed torso length.
 
-**Kamikaze Mario on controller 2** uses Mario’s land controls. Hold B to run and hold A for a higher jump. The [movement tests](coop-guestsmb-gate.json) matched P1 Mario’s jump height and measured up to two pixels of horizontal drift after reversing and running. P1 Kamikaze still moves differently.
+**Kamikaze Mario on controller 2** uses Mario’s land controls. Hold B to run and hold A for a higher jump. After collecting a Fire Flower, tap B to fire up to two shots. If you were already holding B when you picked up the flower, release it and press again. Losing fire power lets existing shots finish. The [firing checks](coop-costume-gate.json) cover power changes and running. The shots still fly straight. The [movement tests](coop-guestsmb-gate.json) matched P1 Mario’s jump height and measured up to two pixels of horizontal drift after reversing and running. P1 Kamikaze still moves differently.
 
 **Mega Giant Mario on controller 2** flashes and defeats enemies vulnerable to star power by touching them. He still uses the small sprite and cannot smash through terrain. Both Mario variants still use the shared guest shots.
 

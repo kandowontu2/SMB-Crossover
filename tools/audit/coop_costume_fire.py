@@ -73,6 +73,7 @@ def qualify():
     assert H(image) == CHILD and read('guestsmb-gate')['candidate_SHA256'] == base.CHILD
     assert check_mount(image) == read('wall-gate')['bootstrap']
     assert transitions(image) == 1296 and base.giant_checks(image) == 540
+    assert in_flight(image) == 504
     old, new = [read('costume-' + tag) for tag in ('before', 'after')]
     for row, digest in ((old, base.CHILD), (new, CHILD)):
         assert row['candidate_SHA256'] == digest and row['name'] == base.KAMIKAZE
@@ -113,3 +114,36 @@ def install():
         TARGET.write_bytes(image)
     assert TARGET.read_bytes() == image
     print(TARGET, H(image))
+
+
+def in_flight(image):
+    """Two live shots must finish after damage, without an unpowered refill."""
+    pos = at(110, 0xa000)
+    checks = 0
+    for lead, direction in product(range(3), (1, 2)):
+        m = g.FlightBus(image)
+        m[0x768], m[0x76b] = 35, base.NAMES.index(base.KAMIKAZE)
+        m[0x75b] = lead
+        step = 4 if direction == 1 else -4
+        m[0x5da2] = 0 if direction == 1 else 64
+        origins = {}
+        for frame in range(42):
+            m[0xdd] = direction | (64 if frame % 2 == 0 else 0)
+            tier = 2 if frame < 5 else 1
+            m[0x5daa] = tier
+            m[0x5d9c:0x5da0] = [194, 112, 160, 0]
+            g.tick(m)
+            m[0xa000:0xc000] = image[pos:pos+8192]
+            g.tick(m, 0xa880)
+            for slot, spawn in enumerate((2, 0)):
+                if frame == spawn:
+                    origins[slot] = m[0x5d9d] + 4
+                x = origins.get(slot, 0) + step*(frame - spawn + 1)
+                live = frame >= spawn and 0 <= x < 248
+                expected = step % 256 if live else 0
+                assert m[0x5dac+slot] == expected, (direction, frame, slot, m[0x5dac+slot], expected)
+                if live:
+                    assert m[0x5dae+slot] == x, (direction, frame, slot, x, m[0x5dae+slot])
+                checks += 1
+            assert m[0x75b] == lead and m[0x5daa] == tier
+    return checks
