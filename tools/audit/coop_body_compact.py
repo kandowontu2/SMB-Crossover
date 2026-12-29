@@ -133,7 +133,7 @@ def geometry(record):
                  for value in record[j + 1:j + 3])
 
 
-def compile_worker(image, base=0xA000, *, names=None, palette_map=(1, 1, 1, 1), all_partners=False, shared_counts=False, merge_axes=None, direct_static=False, relative=False, nibble_counts=False, count_runs=False, uniform=False):
+def compile_worker(image, base=0xA000, *, names=None, palette_map=(1, 1, 1, 1), all_partners=False, shared_counts=False, merge_axes=None, direct_static=False, relative=False, nibble_counts=False, count_runs=False, uniform=False, short_scan=False):
     """Return the API-compatible compact alternative, without installing it."""
     reference = REFERENCE_COMPILE(image, base, names=names, palette_map=palette_map,
                                   all_partners=all_partners)
@@ -273,6 +273,36 @@ ora #${palette_map[0]:02x}
 sta $0202,x
 ldy $07
 pla
+'''+template[end:]
+    if short_scan:
+        assert uniform and relative and count_runs
+        facing='lda $5da2\nand #$40\nsta $08\n'
+        assert template.count(facing)==2
+        template=template.replace(facing,'').replace('valid:\n','valid:\n'+facing)
+        template=template.replace('lda #$00\nsta $08\nlda $0b\nand #$04\nbeq @mirrorFacing',
+                                  'lda $0b\nand #$04\nbeq @pointer\nlda #$00\nsta $08')
+        template=template.replace('inc $04\nbne @pointer\nmirrorFacing:', 'inc $04')
+        template=template.replace('lda ($09),y\nsta $0b\nldx #$00\nbit $0b','ldx #$00\nlda ($09),y\nsta $0b')
+        template=template.replace('bcs @write\njmp @next','bcc @next').replace('beq @done\njmp @scan','bne @scan')
+        template=template.replace('and #$01\nasl a\nasl a\nasl a\nasl a\nasl a','and #$01\nbeq @front\nlda #$20\nfront:')
+        start=template.index('ora $06\nsta $06\nsty $07')
+        end=template.index('adc $05\ntay',start)
+        template=template[:start]+f'''ora $06
+ora #${palette_map[0]:02x}
+sta $0202,x
+sty $07
+tya
+clc
+adc $04
+tay
+lda ${{ys:04x}},y
+sta $06
+lda $5d9e
+sec
+sbc $06
+sta $0200,x
+lda $07
+clc
 '''+template[end:]
     dummy = assemble(template.format(**params), base)
     params['lo'] = base + len(dummy)

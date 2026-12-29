@@ -28,7 +28,9 @@ The [combined playtest checks](coop-body-gate.json) cover those four partners wi
 
 **SMB3 Mario, Luigi, Peach and Toad on controller 2** use their small walking and jumping sprites. Holding B keeps the animation going. The [movement checks](coop-walk-gate.json) cover the opening of 1-1 with and without B held. Suit graphics and individual abilities still need work.
 
-**Current limitations.** The 55 new partners use a shared palette and provisional abilities. Fifteen have multiple poses. The other 40 move using their standing pose.
+**Mini Mario on controller 2** now shows the same idle, walk and jump tiles as P1. Holding B keeps the walking animation active. The [matching pair and held-button checks](coop-tiny-gate.json) cover the opening of 1-1. P2 still uses the shared movement and projectile rules.
+
+**Current limitations.** The 55 new partners use a shared palette and provisional abilities. Sixteen have multiple poses. The other 39 move using their standing pose.
 
 **Kirby on controller 2** can hold Up to inflate and rise. Release Up to descend. B currently fires the shared ranged shots. Inhale and copy powers are still pending. The controller tests cover flight with Mario, Luigi, Kirby and Meta Knight leading, plus a 1-1 clear and 1-2 reentry with each brother. The earlier flight build covered 4,794 menu pairs, including 47 matching pairs. See [the flight checks](coop-flight-gate.json) for the exact private build and [the preceding checks](coop-partner-gate.json) for earlier tests.
 
