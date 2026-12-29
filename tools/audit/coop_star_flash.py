@@ -105,7 +105,7 @@ def raw_input():
 def build():
     return compose(star.build(),raw_input())
 
-def render(image,case,timer,frame=0x40):
+def render(image,case,timer,frame=0x40,*,velocity=0,height=192,water=0):
     from coop_fleet_gate import FlightBus,MPU
     from coop_full_selector import PARTNERS,EXTENDED
     name,left,pad,free,retain=case
@@ -116,6 +116,7 @@ def render(image,case,timer,frame=0x40):
     m[0x13c],m[0x774],m[0x5da8],m[0xe]=retain,1,timer,frame
     m[0x5d9d],m[0x5d9e],m[0x5da2],m[0x5da3]=112,192,left*64,8
     m[0xdd],m[0x5daa]=pad,1
+    m[0x5d9f],m[0x5d9e],m[0x706]=velocity,height,water
     m[0x6002]=0
     m[0x200:0x300]=bytes([80,199,225,112])*64
     for slot in [s for s in range(0x210,0x300,4) if (s//4)%5][:free]:
@@ -136,7 +137,7 @@ def render(image,case,timer,frame=0x40):
 
 ALIVE=star.addr('alive')
 
-def cases(parent,image,*,animated=()):
+def cases(parent,image,*,animated=(),parent_flashes=False):
     from coop_full_selector import PARTNERS
     roster=sorted((*geometry.registry(True),*PARTNERS))
     assert len(set(roster))==len(roster)==102
@@ -146,7 +147,7 @@ def cases(parent,image,*,animated=()):
         visible=0
         for args in [(0,0,60,0),(1,1,24,0),(0,64,60,0),(1,0,2,0),(0,0,0,0),(0,0,60,1)]:
             case=(name,*args)
-            initial,before,body,_,cost=render(parent,case,0 if animated else 244)
+            initial,before,body,_,cost=render(parent,case,0 if animated or parent_flashes else 244)
             if name in animated:
                 # New poses have their own independent geometry checks.
                 _,normal,state,_,cost=render(image,case,0)

@@ -132,7 +132,7 @@ def geometry(record):
                  for value in record[j + 1:j + 3])
 
 
-def compile_worker(image, base=0xA000, *, names=None, palette_map=(1, 1, 1, 1), all_partners=False, shared_counts=False, merge_axes=None, direct_static=False, relative=False):
+def compile_worker(image, base=0xA000, *, names=None, palette_map=(1, 1, 1, 1), all_partners=False, shared_counts=False, merge_axes=None, direct_static=False, relative=False, nibble_counts=False):
     """Return the API-compatible compact alternative, without installing it."""
     reference = REFERENCE_COMPILE(image, base, names=names, palette_map=palette_map,
                                   all_partners=all_partners)
@@ -219,6 +219,26 @@ sta $0a
 pla
 sta $09
 """+template[end:]
+    if nibble_counts:
+        assert shared_counts and len(geometry_dict)%2==0
+        # Direct static poses have already branched to record.
+        assert direct_static and all(not flags or flags&1 for flags,_ in plans)
+        template=template.replace('and #$01\nbeq @chosen\n','')
+        assert max(map(len,geometry_dict))<=30
+        template=template.replace('tax\nlda ${counts:04x},x\nsta $0b','''tax
+lsr a
+tay
+lda ${counts:04x},y
+bcc @lowCount
+lsr a
+lsr a
+lsr a
+lsr a
+lowCount:
+and #$0f
+sta $0b
+ldy #$01''')
+    count_bytes=len(geometry_dict)//(2 if nibble_counts else 1) if shared_counts else 0
     dummy = assemble(template.format(**params), base)
     params['lo'] = base + len(dummy)
     params['hi'] = params['lo'] + len(names)
@@ -228,7 +248,7 @@ sta $09
     cursor = params['geo_hi'] + len(geometry_dict)
     if shared_counts:
         params['counts']=cursor
-        cursor+=len(geometry_dict)
+        cursor+=count_bytes
     plan_addresses = []
     for flags, frame_records in plans:
         if direct_static and flags==0:
@@ -237,7 +257,7 @@ sta $09
             continue
         plan_addresses.append(cursor)
         cursor += (3 + len(frame_records)) if relative else (1 + 2 * len(frame_records))
-    profile_bytes=cursor-params['geo_hi']-len(geometry_dict)*(1+int(shared_counts))
+    profile_bytes=cursor-params['geo_hi']-len(geometry_dict)-count_bytes
     geometry_addresses = []
     if merge_axes:
         for g in geometry_dict:
@@ -280,7 +300,10 @@ sta $09
     blob.extend(palette_map)
     blob.extend(p & 255 for p in geometry_addresses)
     blob.extend(p >> 8 for p in geometry_addresses)
-    if shared_counts:
+    if nibble_counts:
+        counts=[len(g)//2 for g in geometry_dict]
+        blob.extend(lo | (hi<<4) for lo,hi in zip(counts[::2],counts[1::2]))
+    elif shared_counts:
         blob.extend(len(g)//2 for g in geometry_dict)
     for address, (flags, frame_records) in zip(plan_addresses, plans):
         if address is None:
@@ -307,7 +330,7 @@ sta $09
         assert base + len(blob) == address
         blob.extend(compact_records[record])
     assert base + len(blob) == cursor and base + len(blob) <= 0xC000
-    geom_bytes = sum(map(len, axes if merge_axes else geometry_dict)) + (len(geometry_dict) if shared_counts else 0)
+    geom_bytes = sum(map(len, axes if merge_axes else geometry_dict)) + count_bytes
     compact_bytes = sum(map(len, compact_records.values()))
     result = dict(reference)
     if len(blob) >= reference['bytes']:
