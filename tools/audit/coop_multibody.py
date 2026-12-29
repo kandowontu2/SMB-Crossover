@@ -310,11 +310,10 @@ def _state(pad, velocity, clock, profile):
     return 'idle'
 
 
-def check(image, *, base=0xA000, all_partners=False):
+def check(image, *, base=0xA000, all_partners=False, palette_map=(1, 2, 3, 0)):
     """Actual assembled worker, exact pixel inputs, clipping and OAM pressure."""
     from itertools import product
     from py65.devices.mpu6502 import MPU
-    palette_map = (1, 2, 3, 0)
     module = compile_worker(image, base, palette_map=palette_map, all_partners=all_partners)
     cpu = MPU(memory=bytearray(65536))
     m = cpu.memory

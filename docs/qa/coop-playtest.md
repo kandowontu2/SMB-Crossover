@@ -108,7 +108,7 @@ Use Left and Right to move and A to jump. Tap B for each shot. P2 can have two s
 | Toad, Peach | Try the same jump with both partners. Hold A through the apex as Peach to hover for up to 60 gameplay updates. |
 | Mega Man, Proto Man | Fire forward on the ground or while jumping. |
 | Samus | Hold Up and tap B to shoot vertically, including while moving. |
-| Bill, Lance | Aim with the D-pad and tap B. Hold Up to shoot vertically. Combine Left or Right with Up or Down for a diagonal shot. Shoot straight down while airborne. |
+| Bill, Lance | Tap B to fire. After a mushroom, hold B for automatic fire. Aim with the D-pad, including diagonals and straight down in midair. P2 can have two shots on screen. The flower tier still uses single shots. |
 | Link, Zelda II Link | Press Select on Link to switch versions. Tap B to thrust in the direction Link faces. The first part of the swing reaches farthest. Release and press B again for the next attack. Zelda II Link uses his own sprites and shares the partner sword controls. His RPG progression and spells are unavailable on P2. |
 | Simon Belmont | Tap B to whip. Face the target before attacking. The tip reaches farther than Link's sword at the start of the swing. P2 uses the basic whip without subweapons or upgrades. |
 | Pit, GB Pit | Highlight Pit and press Select to switch versions. Tap B to fire forward. Two shots can travel together. Each version has its own standing, walking, jumping and shooting graphics. Both use the shared ring projectile. Flight and upgrades are pending. |

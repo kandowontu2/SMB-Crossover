@@ -1,8 +1,9 @@
 """Portable alternative P2 body representation with shared geometry.
 
 No installer, allocation, ROM output or changes to the existing worker.
-The public compile_worker/registry/check API matches coop_multibody. Every
-stored pose expands byte-for-byte into its existing packed representation.
+The public compile_worker/registry/check API matches coop_multibody.
+Uniform mode discards palette role bits only when all roles map to one
+palette. Other modes preserve every packed pose byte.
 Only $04..$0B scratch is used; geometry lives in the immutable worker blob.
 """
 from hashlib import sha256
@@ -132,11 +133,16 @@ def geometry(record):
                  for value in record[j + 1:j + 3])
 
 
-def compile_worker(image, base=0xA000, *, names=None, palette_map=(1, 1, 1, 1), all_partners=False, shared_counts=False, merge_axes=None, direct_static=False, relative=False, nibble_counts=False, count_runs=False):
+def compile_worker(image, base=0xA000, *, names=None, palette_map=(1, 1, 1, 1), all_partners=False, shared_counts=False, merge_axes=None, direct_static=False, relative=False, nibble_counts=False, count_runs=False, uniform=False):
     """Return the API-compatible compact alternative, without installing it."""
     reference = REFERENCE_COMPILE(image, base, names=names, palette_map=palette_map,
                                   all_partners=all_partners)
     names = reference['names']
+    def layout_for(record):
+        data=geometry(record)
+        if not uniform:return data
+        assert count_runs and len(set(palette_map))==1
+        return bytes(v if j%2 else v&63 for j,v in enumerate(data))
     plans, record_dict, geometry_dict, profile_dict, named_profiles = [], {}, {}, {}, []
     for name in names:
         profile = reference['profiles'][name]
@@ -156,7 +162,7 @@ def compile_worker(image, base=0xA000, *, names=None, palette_map=(1, 1, 1, 1), 
         named_profiles.append(profile_dict[key])
         for record in frame_records:
             record_dict.setdefault(record, None)
-            g = geometry(record)
+            g = layout_for(record)
             geometry_dict.setdefault(g, len(geometry_dict))
     assert len(geometry_dict) <= 256
     template = source()
@@ -227,7 +233,7 @@ sta $09
                      for n in range(1,max(map(len,geometry_dict))//2+1))
         template=template.replace('sec\nsbc #$02\nclc','clc')
     if nibble_counts:
-        assert shared_counts and len(geometry_dict)%2==0
+        assert shared_counts and (count_runs or len(geometry_dict)%2==0)
         # Direct static poses have already branched to record.
         assert direct_static and all(not flags or flags&1 for flags,_ in plans)
         template=template.replace('and #$01\nbeq @chosen\n','')
@@ -258,11 +264,21 @@ iny
 bcs @nextCount
 sty $0b
 '''+template[end:]
+    if uniform:
+        start=template.index('pha\nlsr a\nlsr a\nlsr a\nlsr a\nlsr a\nlsr a\ntay')
+        end=template.index('sta $06\nlda $5d9e',start)
+        template=template[:start]+f'''pha
+lda $06
+ora #${palette_map[0]:02x}
+sta $0202,x
+ldy $07
+pla
+'''+template[end:]
     dummy = assemble(template.format(**params), base)
     params['lo'] = base + len(dummy)
     params['hi'] = params['lo'] + len(names)
     params['palette'] = params['hi'] + len(names)
-    params['geo_lo'] = params['palette'] + 4
+    params['geo_lo'] = params['palette'] + (0 if uniform else 4)
     params['geo_hi'] = params['geo_lo'] + len(geometry_dict)
     cursor = params['geo_hi'] + len(geometry_dict)
     if shared_counts:
@@ -289,7 +305,7 @@ sty $0b
             cursor += len(g)
     compact_records = {}
     for record in record_dict:
-        g = geometry(record)
+        g = layout_for(record)
         if shared_counts:
             payload = bytes((record[0], (record[1] & 192) | geometry_dict[g])) + record[2::3]
             layout = tuple(geometry_dict)[payload[1] & 63]
@@ -305,7 +321,12 @@ sty $0b
         expanded = bytearray(header)
         for j, tile in enumerate(tiles):
             expanded.extend((tile, *layout[2 * j:2 * j + 2]))
-        assert bytes(expanded) == record
+        if uniform:
+            expected=bytearray(record)
+            expected[3::3]=bytes(v&63 for v in expected[3::3])
+            assert expanded==expected
+        else:
+            assert bytes(expanded) == record
         record_dict[record] = cursor
         compact_records[record] = payload
         cursor += len(payload)
@@ -316,7 +337,7 @@ sty $0b
                 record_dict[plans[index][1][0]] & 0x7fff for index in named_profiles]
     blob.extend(p & 255 for p in pointers)
     blob.extend(p >> 8 for p in pointers)
-    blob.extend(palette_map)
+    if not uniform:blob.extend(palette_map)
     blob.extend(p & 255 for p in geometry_addresses)
     blob.extend(p >> 8 for p in geometry_addresses)
     if count_runs:
