@@ -132,7 +132,7 @@ def geometry(record):
                  for value in record[j + 1:j + 3])
 
 
-def compile_worker(image, base=0xA000, *, names=None, palette_map=(1, 1, 1, 1), all_partners=False, shared_counts=False, merge_axes=None, direct_static=False):
+def compile_worker(image, base=0xA000, *, names=None, palette_map=(1, 1, 1, 1), all_partners=False, shared_counts=False, merge_axes=None, direct_static=False, relative=False):
     """Return the API-compatible compact alternative, without installing it."""
     reference = REFERENCE_COMPILE(image, base, names=names, palette_map=palette_map,
                                   all_partners=all_partners)
@@ -146,6 +146,9 @@ def compile_worker(image, base=0xA000, *, names=None, palette_map=(1, 1, 1, 1), 
         faces = (0, 1) if native_left else (0,)
         frame_records = tuple(profile['frames'][state, face] for state in states for face in faces)
         flags = int(profile['animated']) | (int(profile['idle_cycle']) << 1) | (int(native_left) << 2)
+        if profile.get('run_button'):
+            assert relative and profile['animated']
+            flags |= 128
         key = flags, frame_records
         if key not in profile_dict:
             profile_dict[key] = len(plans)
@@ -191,6 +194,31 @@ sta $0b''').replace('sta $09\nldy #$00\nlda ($09),y\nsta $014e','sta $09\nrecord
         template=template.replace('sbc #$02\nasl a\ntay\niny','sbc #$02\nclc\nadc $05\ntay')
         template=template.replace('($04),y','${xs:04x},y')
         params.update(ys=0xfe00,xs=0xfe00)
+    if relative:
+        # One unsigned byte per pose relative to the plan's lowest address.
+        assert direct_static
+        template=template.replace('bit $dd\nbvs @attack','bit $0b\nbmi @motion\nbit $dd\nbvs @attack\nmotion:')
+        template=template.replace('chosen:\ntxa\nasl a\nsta $04','chosen:\nstx $04')
+        template=template.replace('inc $04\ninc $04','inc $04')
+        begin=template.index('pointer:\n')
+        end=template.index('record:\n',begin)
+        template=template[:begin]+"""pointer:
+ldy $04
+iny
+iny
+iny
+lda ($09),y
+ldy #$01
+clc
+adc ($09),y
+pha
+iny
+lda ($09),y
+adc #$00
+sta $0a
+pla
+sta $09
+"""+template[end:]
     dummy = assemble(template.format(**params), base)
     params['lo'] = base + len(dummy)
     params['hi'] = params['lo'] + len(names)
@@ -208,7 +236,8 @@ sta $0b''').replace('sta $09\nldy #$00\nlda ($09),y\nsta $014e','sta $09\nrecord
             plan_addresses.append(None)
             continue
         plan_addresses.append(cursor)
-        cursor += 1 + 2 * len(frame_records)
+        cursor += (3 + len(frame_records)) if relative else (1 + 2 * len(frame_records))
+    profile_bytes=cursor-params['geo_hi']-len(geometry_dict)*(1+int(shared_counts))
     geometry_addresses = []
     if merge_axes:
         for g in geometry_dict:
@@ -258,6 +287,13 @@ sta $0b''').replace('sta $09\nldy #$00\nlda ($09),y\nsta $014e','sta $09\nrecord
             continue
         assert base + len(blob) == address
         blob.append(flags)
+        if relative:
+            addresses=[record_dict[r] for r in frame_records]
+            origin=min(addresses)
+            assert max(addresses)-origin<=255,addresses
+            blob.extend(origin.to_bytes(2,'little'))
+            blob.extend(p-origin for p in addresses)
+            continue
         for record in frame_records:
             pointer = record_dict[record]
             blob.extend((pointer & 255, pointer >> 8))
@@ -273,7 +309,6 @@ sta $0b''').replace('sta $09\nldy #$00\nlda ($09),y\nsta $014e','sta $09\nrecord
     assert base + len(blob) == cursor and base + len(blob) <= 0xC000
     geom_bytes = sum(map(len, axes if merge_axes else geometry_dict)) + (len(geometry_dict) if shared_counts else 0)
     compact_bytes = sum(map(len, compact_records.values()))
-    profile_bytes = sum(1 + 2 * len(v) for flags, v in plans if not direct_static or flags)
     result = dict(reference)
     if len(blob) >= reference['bytes']:
         result.update(reference_bytes=reference['bytes'], saved_bytes=0,

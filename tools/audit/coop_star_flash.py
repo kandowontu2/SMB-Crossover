@@ -136,7 +136,7 @@ def render(image,case,timer,frame=0x40):
 
 ALIVE=star.addr('alive')
 
-def cases(parent,image):
+def cases(parent,image,*,animated=()):
     from coop_full_selector import PARTNERS
     roster=sorted((*geometry.registry(True),*PARTNERS))
     assert len(set(roster))==len(roster)==102
@@ -146,7 +146,13 @@ def cases(parent,image):
         visible=0
         for args in [(0,0,60,0),(1,1,24,0),(0,64,60,0),(1,0,2,0),(0,0,0,0),(0,0,60,1)]:
             case=(name,*args)
-            initial,before,body,_,cost=render(parent,case,244)
+            initial,before,body,_,cost=render(parent,case,0 if animated else 244)
+            if name in animated:
+                # New poses have their own independent geometry checks.
+                _,normal,state,_,cost=render(image,case,0)
+                assert state==body
+                if not args[1]&3:assert normal==before
+                before=normal
             expected=bytearray(before)
             for i in range(16,256,4):
                 if initial[i]>=240 and before[i]<240 and before[i+1]&193==193 and not args[3]:

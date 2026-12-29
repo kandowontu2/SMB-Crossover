@@ -24,7 +24,9 @@ At full power, tap B and aim with the D-pad to dash in eight directions. With no
 
 The [combined playtest checks](coop-body-gate.json) cover those four partners with Mario and Luigi leading through 1-1 and into 1-2. Power-specific tests are separate from the level clears.
 
-**Current limitations.** The 55 new partners use a shared palette and provisional abilities. Eleven have multiple poses. The other 44 move using their standing pose.
+**SMB3 Mario, Luigi, Peach and Toad on controller 2** use their small walking and jumping sprites. Holding B keeps the animation going. The [movement checks](coop-walk-gate.json) cover the opening of 1-1 with and without B held. Suit graphics and individual abilities still need work.
+
+**Current limitations.** The 55 new partners use a shared palette and provisional abilities. Fifteen have multiple poses. The other 40 move using their standing pose.
 
 **Kirby on controller 2** can hold Up to inflate and rise. Release Up to descend. B currently fires the shared ranged shots. Inhale and copy powers are still pending. The controller tests cover flight with Mario, Luigi, Kirby and Meta Knight leading, plus a 1-1 clear and 1-2 reentry with each brother. The earlier flight build covered 4,794 menu pairs, including 47 matching pairs. See [the flight checks](coop-flight-gate.json) for the exact private build and [the preceding checks](coop-partner-gate.json) for earlier tests.
 

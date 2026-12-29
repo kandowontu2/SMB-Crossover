@@ -300,7 +300,7 @@ def report(module):
 def _state(pad, velocity, clock, profile):
     if not profile['animated']:
         return 'idle'
-    if pad & 64:
+    if pad & 64 and not profile.get('run_button'):
         return 'attack'
     if velocity:
         return 'rise' if velocity & 128 else 'fall'
@@ -324,7 +324,10 @@ def check(image, *, base=0xA000, all_partners=False):
               (1, 0, 12), (0, 252, 0), (0, 3, 0), (64, 252, 0))
     for index, name in enumerate(module['names']):
         profile = module['profiles'][name]
-        for (pad, velocity, clock), face, x, y, free in product(states, (0, 1), (0, 120, 252), (0, 192, 239), (0, 1, 48)):
+        tested=states
+        if profile.get('run_button'):
+            tested+=((65,0,0),(66,0,4),(65,0,8),(66,0,12),(65,3,0))
+        for (pad, velocity, clock), face, x, y, free in product(tested, (0, 1), (0, 120, 252), (0, 192, 239), (0, 1, 48)):
             m[:0x8000] = bytes(0x8000)
             m[0x13C], m[0x76B], m[0x768] = 0, index, 35
             m[0xDD], m[0x5D9F], m[0x5DA3], m[0x5DA2] = pad, velocity, clock, face * 64
