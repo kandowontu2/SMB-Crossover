@@ -132,7 +132,7 @@ def geometry(record):
                  for value in record[j + 1:j + 3])
 
 
-def compile_worker(image, base=0xA000, *, names=None, palette_map=(1, 1, 1, 1), all_partners=False, shared_counts=False):
+def compile_worker(image, base=0xA000, *, names=None, palette_map=(1, 1, 1, 1), all_partners=False, shared_counts=False, merge_axes=None):
     """Return the API-compatible compact alternative, without installing it."""
     reference = REFERENCE_COMPILE(image, base, names=names, palette_map=palette_map,
                                   all_partners=all_partners)
@@ -166,6 +166,15 @@ def compile_worker(image, base=0xA000, *, names=None, palette_map=(1, 1, 1, 1), 
         template=template.replace('sta $0b\niny\nlda ($09),y\ntax','tax\nlda ${counts:04x},x\nsta $0b')
         template=template.replace('sbc #$03','sbc #$02')
         params['counts']=0xfe00
+    if merge_axes:
+        assert shared_counts
+        # Pack X and Y independently. Each pool fits in a single indexed read.
+        axes=[merge_axes([g[i::2] for g in geometry_dict]) for i in (0,1)]
+        assert max(map(len,axes))<=256
+        template=template.replace('sbc #$02\nasl a\ntay\nlda ($04),y','sbc #$02\nclc\nadc $04\ntay\nlda ${ys:04x},y')
+        template=template.replace('sbc #$02\nasl a\ntay\niny','sbc #$02\nclc\nadc $05\ntay')
+        template=template.replace('($04),y','${xs:04x},y')
+        params.update(ys=0xfe00,xs=0xfe00)
     dummy = assemble(template.format(**params), base)
     params['lo'] = base + len(dummy)
     params['hi'] = params['lo'] + len(names)
@@ -181,9 +190,15 @@ def compile_worker(image, base=0xA000, *, names=None, palette_map=(1, 1, 1, 1), 
         plan_addresses.append(cursor)
         cursor += 1 + 2 * len(frame_records)
     geometry_addresses = []
-    for g in geometry_dict:
-        geometry_addresses.append(cursor)
-        cursor += len(g)
+    if merge_axes:
+        for g in geometry_dict:
+            geometry_addresses.append(axes[0].index(g[::2])+256*axes[1].index(g[1::2]))
+        params.update(ys=cursor,xs=cursor+len(axes[0]))
+        cursor+=sum(map(len,axes))
+    else:
+        for g in geometry_dict:
+            geometry_addresses.append(cursor)
+            cursor += len(g)
     compact_records = {}
     for record in record_dict:
         g = geometry(record)
@@ -223,14 +238,17 @@ def compile_worker(image, base=0xA000, *, names=None, palette_map=(1, 1, 1, 1), 
         for record in frame_records:
             pointer = record_dict[record]
             blob.extend((pointer & 255, pointer >> 8))
-    for address, g in zip(geometry_addresses, geometry_dict):
-        assert base + len(blob) == address
-        blob.extend(g)
+    if merge_axes:
+        blob.extend(b''.join(axes))
+    else:
+        for address, g in zip(geometry_addresses, geometry_dict):
+            assert base + len(blob) == address
+            blob.extend(g)
     for record, address in record_dict.items():
         assert base + len(blob) == address
         blob.extend(compact_records[record])
     assert base + len(blob) == cursor and base + len(blob) <= 0xC000
-    geom_bytes = sum(map(len, geometry_dict)) + (len(geometry_dict) if shared_counts else 0)
+    geom_bytes = sum(map(len, axes if merge_axes else geometry_dict)) + (len(geometry_dict) if shared_counts else 0)
     compact_bytes = sum(map(len, compact_records.values()))
     profile_bytes = sum(1 + 2 * len(v) for _, v in plans)
     result = dict(reference)
