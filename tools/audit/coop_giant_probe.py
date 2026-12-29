@@ -73,3 +73,85 @@ def check_split():
             count += 1
         assert totals == [[255 if free >= 8 else 0] * 8 for _ in range(2)]
     return count
+
+
+# Standalone 6502 source. No live address or additional scratch lease.
+# X is the next byte in OAM, A is the shared draw phase. Return the first
+# two masks at 04/05. Rotate each one left once before each subsequent row.
+SPLIT = """
+sta $06
+txa
+eor #$ff
+clc
+adc #$01
+lsr a
+lsr a
+lsr a
+lsr a
+lsr a
+lsr a
+tay
+bcc @equal
+lda $06
+lsr a
+bcc @extraSecond
+iny
+lda @table,y
+dey
+bpl @first
+extraSecond:
+lda @table,y
+iny
+bne @first
+equal:
+lda @table,y
+first:
+sta $04
+lda @table,y
+sta $05
+lda $06
+lsr a
+and #$07
+tay
+beq @last
+shift:
+asl $04
+bcc @second
+inc $04
+second:
+asl $05
+bcc @next
+inc $05
+next:
+dey
+bne @shift
+last:
+asl $05
+bcc @done
+inc $05
+done:
+rts
+table:
+.hex 0001112555
+"""
+
+
+def check_cpu():
+    from coop_mario_kernel import MPU, assemble
+    blob = assemble(SPLIT, 0x8000)
+    cpu = MPU()
+    cpu.memory[0x8000:0x8000+len(blob)] = blob
+    worst = 0
+    for cursor in range(16, 256, 4):
+        for phase in range(256):
+            cpu.pc, cpu.x, cpu.a, cpu.sp, cpu.p = 0x8000, cursor, phase, 244, 0x20
+            cpu.stPushWord(0x7ffe)
+            start = cpu.processorCycles
+            for _ in range(150):
+                if cpu.pc == 0x7fff:
+                    break
+                cpu.step()
+            assert cpu.pc == 0x7fff and cpu.sp == 244 and cpu.x == cursor
+            assert tuple(cpu.memory[4:6]) == split(cursor, phase, 0)
+            worst = max(worst, cpu.processorCycles-start)
+    return len(blob), worst
