@@ -132,7 +132,7 @@ def geometry(record):
                  for value in record[j + 1:j + 3])
 
 
-def compile_worker(image, base=0xA000, *, names=None, palette_map=(1, 1, 1, 1), all_partners=False):
+def compile_worker(image, base=0xA000, *, names=None, palette_map=(1, 1, 1, 1), all_partners=False, shared_counts=False):
     """Return the API-compatible compact alternative, without installing it."""
     reference = REFERENCE_COMPILE(image, base, names=names, palette_map=palette_map,
                                   all_partners=all_partners)
@@ -159,6 +159,13 @@ def compile_worker(image, base=0xA000, *, names=None, palette_map=(1, 1, 1, 1), 
     template = source()
     params = dict(count=len(names), lo=0xFE00, hi=0xFE40, palette=0xFE80,
                   geo_lo=0xFE84, geo_hi=0xFEC0)
+    if shared_counts:
+        # Low six bits identify a geometry whose length determines the count.
+        # Keep the original two high CHR bits. Y now starts at 2, not 3.
+        assert len(geometry_dict)<=64
+        template=template.replace('sta $0b\niny\nlda ($09),y\ntax','tax\nlda ${counts:04x},x\nsta $0b')
+        template=template.replace('sbc #$03','sbc #$02')
+        params['counts']=0xfe00
     dummy = assemble(template.format(**params), base)
     params['lo'] = base + len(dummy)
     params['hi'] = params['lo'] + len(names)
@@ -166,6 +173,9 @@ def compile_worker(image, base=0xA000, *, names=None, palette_map=(1, 1, 1, 1), 
     params['geo_lo'] = params['palette'] + 4
     params['geo_hi'] = params['geo_lo'] + len(geometry_dict)
     cursor = params['geo_hi'] + len(geometry_dict)
+    if shared_counts:
+        params['counts']=cursor
+        cursor+=len(geometry_dict)
     plan_addresses = []
     for flags, frame_records in plans:
         plan_addresses.append(cursor)
@@ -177,13 +187,21 @@ def compile_worker(image, base=0xA000, *, names=None, palette_map=(1, 1, 1, 1), 
     compact_records = {}
     for record in record_dict:
         g = geometry(record)
-        payload = record[:2] + bytes((geometry_dict[g],)) + record[2::3]
-        assert len(payload) == 3 + (record[1] & 63)
+        if shared_counts:
+            payload = bytes((record[0], (record[1] & 192) | geometry_dict[g])) + record[2::3]
+            layout = tuple(geometry_dict)[payload[1] & 63]
+            count = len(layout) // 2
+            header = bytes((payload[0], (payload[1] & 192) | count))
+            tiles = payload[2:]
+        else:
+            payload = record[:2] + bytes((geometry_dict[g],)) + record[2::3]
+            layout, header, tiles = g, payload[:2], payload[3:]
+        assert len(tiles) == (record[1] & 63)
         # Expansion preserves every CHR/count/header, tile, flip, priority,
         # original palette role, signed coordinate and piece ordering byte.
-        expanded = bytearray(payload[:2])
-        for j, tile in enumerate(payload[3:]):
-            expanded.extend((tile, *g[2 * j:2 * j + 2]))
+        expanded = bytearray(header)
+        for j, tile in enumerate(tiles):
+            expanded.extend((tile, *layout[2 * j:2 * j + 2]))
         assert bytes(expanded) == record
         record_dict[record] = cursor
         compact_records[record] = payload
@@ -197,6 +215,8 @@ def compile_worker(image, base=0xA000, *, names=None, palette_map=(1, 1, 1, 1), 
     blob.extend(palette_map)
     blob.extend(p & 255 for p in geometry_addresses)
     blob.extend(p >> 8 for p in geometry_addresses)
+    if shared_counts:
+        blob.extend(len(g)//2 for g in geometry_dict)
     for address, (flags, frame_records) in zip(plan_addresses, plans):
         assert base + len(blob) == address
         blob.append(flags)
@@ -210,7 +230,7 @@ def compile_worker(image, base=0xA000, *, names=None, palette_map=(1, 1, 1, 1), 
         assert base + len(blob) == address
         blob.extend(compact_records[record])
     assert base + len(blob) == cursor and base + len(blob) <= 0xC000
-    geom_bytes = sum(map(len, geometry_dict))
+    geom_bytes = sum(map(len, geometry_dict)) + (len(geometry_dict) if shared_counts else 0)
     compact_bytes = sum(map(len, compact_records.values()))
     profile_bytes = sum(1 + 2 * len(v) for _, v in plans)
     result = dict(reference)

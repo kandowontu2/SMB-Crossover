@@ -330,32 +330,32 @@ def native(alt,fixture=True):
         probe.run(expansion=True,fleet='body',alt=alt,stage=True)
 
 
-def partners():
+def partners(*,builder=build,digest=CHILD,receipt="coop-wall-opening.json"):
     """Sample the repacked renderer through complete two-pad openings."""
     from unittest.mock import patch
     import coop_private_probe as probe
     import coop_quick_isolation as quick
     from coop_expanded_gate import QA
     import json
-    image=build()
-    assert H(image)==CHILD
+    image=builder()
+    assert H(image)==digest
     run=probe.native.verify_game
     isolate=quick.apply
     def extend(parent,meta):
         _,info=isolate(parent,meta)
-        return image,dict(info,candidate_SHA256=CHILD)
+        return image,dict(info,candidate_SHA256=digest)
     def separate(candidate,**kw):
-        assert H(candidate)==CHILD
-        kw['receipt_name']='coop-wall-opening.json'
+        assert H(candidate)==digest
+        kw['receipt_name']=receipt
         return run(candidate,**kw)
     results={}
     with patch.object(quick,'apply',extend),patch.object(probe.native,'verify_game',separate):
         for name in ('QUICK MAN','VIC VIPER','DONKEY KONG'):
             q=probe.run(expansion=name,fleet='quick',mirror=True)
-            assert q['candidate']==CHILD
+            assert q['candidate']==digest
             results[name]={k:q[k] for k in ('script','emulator','readback','cookie','pages','origin','jump',
                 'landing','bodyChecks','turns','exchanges','jointFire','actionReads','hover','autofire') if k in q}
-    (QA/'coop-wall-opening.json').write_text(json.dumps(dict(candidate_SHA256=CHILD,rows=results),indent=1)+'\n')
+    (QA/receipt).write_text(json.dumps(dict(candidate_SHA256=digest,rows=results),indent=1)+'\n')
 
 
 def qualify():

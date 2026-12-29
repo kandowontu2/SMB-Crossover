@@ -123,17 +123,17 @@ def build():
     assert H(image)==CHILD
     return image
 
-def native(kind='pole'):
+def native(kind='pole',*,builder=build,prefix='survivor'):
     from unittest.mock import patch
     import coop_lead_native as lead
     import coop_private_probe as probe
     from coop_fleet_gate import compact
     from pathlib import Path
     assert kind in ('pole','continue','stage')
-    image=build()
+    image=builder()
     candidate=image if kind=='stage' else fixture(image,'continue')
     original=probe.native.verify_game
-    path=Path('docs/qa/coop-survivor-'+kind+'.json')
+    path=Path('docs/qa/coop-'+prefix+'-'+kind+'.json')
     verify=lead.verify
     def launch(image,**kw):
         assert image==(dashbase if kind=='stage' else fixture(dashbase,'continue'))
@@ -162,7 +162,7 @@ def native(kind='pole'):
         import coop_stage
         original_check=coop_stage.check
         def stage_check(result,powered,_,mirror,mode):
-            assert result['candidate_SHA256']==CHILD
+            assert result['candidate_SHA256']==H(candidate)
             compact(result)
             original_check(result,powered,path.name,mirror,mode)
         with patch.object(coop_stage,'check',stage_check),patch.object(probe.native,'verify_game',launch):
@@ -171,7 +171,7 @@ def native(kind='pole'):
         probe.run(expansion=True,fleet='body',natural='lead-watch' if kind=='pole' else 'lead-continue')
 
 
-def tiles(image):
+def tiles(image,entry=ENTRY):
     from coop_celeste_wall import FlightBus, MPU
     m=FlightBus(image)
     m.map(1,12)
@@ -181,7 +181,7 @@ def tiles(image):
         m[0x75f],m[15],m[0x5daa]=255,6,2
         m[0x5d9d],m[0x5d9e]=130,112
         m[0x359]=tile
-        cpu.pc,cpu.sp=ENTRY,244
+        cpu.pc,cpu.sp=entry,244
         for _ in range(300):
             if cpu.pc in (0xb0e2,0x9e47):break
             cpu.step()

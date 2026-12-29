@@ -34,9 +34,9 @@ Each player starts with two reserves. A 1-Up goes to the player who picks it up.
 
 P2 can press Start to continue after running out of lives, then rejoin P1 with two fresh reserves. The starting-reserve fixtures check borrowing in both directions and P2 continuing with mixed and identical brother pairs. The movement compactor saves 67 bytes, which supplies this continue helper within the existing movement allocation.
 
-If P1 runs out of lives, P2 can keep scrolling and take the flag alone. The timer pauses while P1 is out. Press Start on controller 1 to bring P1 back alongside P2 with two reserves. Bring P1 back before entering a pipe.
+If P1 runs out of lives, P2 can keep scrolling, enter pipes and take the flag alone. Stand over the center of the fourth pipe in 1-1 and press Down. In the underground room, walk right into the exit pipe. The timer pauses while P1 is out. Press Start on controller 1 to bring P1 back alongside P2 with two reserves.
 
-In [Mesen tests](coop-survivor-gate.json), Mario and Luigi each finished 1-1 alone on controller 2 and kept moving in 1-2. The tests used a build with zero starting reserves to trigger the last-life case. Separate runs checked P1 rejoining and normal two-player clears. The sprite shown during the slide, powered forms after the transition, and other character pairs still need checking.
+In Mesen, Mario and Luigi each finished 1-1 alone on controller 2 and kept moving in 1-2. The [shortcut runs](coop-shortcut-pipe.json) and [earlier surface runs](coop-survivor-pole.json) used zero starting reserves to trigger the last-life case. Separate runs checked P1 rejoining and normal two-player clears. Warp zones, the sprite shown during transitions, powered forms after the transition, and other character pairs still need checking.
 
 ## Land physics playtest
 
