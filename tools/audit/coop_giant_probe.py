@@ -91,30 +91,23 @@ lsr a
 lsr a
 lsr a
 lsr a
+sta $05
+lsr $06
+adc #$00
 lsr a
 tay
-bcc @equal
-lda $06
-lsr a
-bcc @extraSecond
-iny
 lda @table,y
-dey
-bpl @first
-extraSecond:
-lda @table,y
-iny
-bne @first
-equal:
-lda @table,y
-first:
 sta $04
+lda $05
+sec
+sty $05
+sbc $05
+tay
 lda @table,y
 cmp #$80
 rol a
 sta $05
 lda $06
-lsr a
 and #$07
 tay
 beq @last
