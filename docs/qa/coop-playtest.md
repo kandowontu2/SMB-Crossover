@@ -32,6 +32,8 @@ With reserve lives available, a defeated player rejoins beside the survivor with
 
 Each player starts with two reserves. A 1-Up goes to the player who picks it up. P2 receives the life immediately, while P1 receives it during the native points popup. The 1-Up test replaces the contents of the first mushroom block and checks both collectors with Mario/Mario, Mario/Luigi, Luigi/Mario and Luigi/Luigi.
 
+On the [unmodified co-op build](coop-live-growth-gate.json), P2 opened the first mushroom block in 1-1. Only the player who caught the mushroom grew, even when both chose the same brother. All four pairs passed with either player catching it. When P2 grew, a second jump broke the nearby brick.
+
 P2 can press Start to continue after running out of lives, then rejoin P1 with two fresh reserves. The starting-reserve fixtures check borrowing in both directions and P2 continuing with mixed and identical brother pairs. The movement compactor saves 67 bytes, which supplies this continue helper within the existing movement allocation.
 
 If P1 runs out of lives, P2 can keep scrolling, enter pipes and take the flag alone. Stand over the center of the fourth pipe in 1-1 and press Down. In the underground room, walk right into the exit pipe. The timer pauses while P1 is out. Press Start on controller 1 to bring P1 back alongside P2 with two reserves.
