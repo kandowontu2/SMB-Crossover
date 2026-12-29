@@ -1,0 +1,175 @@
+{
+  "private_only": true,
+  "candidate_SHA256": "61b7a0d61cf7334185993cecd00252b3a29c327eb907129f9de60dac581d7a40",
+  "parent_SHA256": "e50b4123c329eadd573bcc3d75a3fa784dc459c2d6d27111ba8a0f83d32444a4",
+  "fixture_SHA256": "0e6735c35840fcaf04e487900a3efe5bba583f2b13dd0fed0edd9db56cf02152",
+  "installed_solo_SHA256": "4eab0d8393ca9ccc43f1454e3aaab0e39b9ac7efc59534f51962ec18d1b53bbe",
+  "mapper_SHA256": "afc2453385247a8189109c409f3c78a88eff493ea7f840a79b50b340bf5fb943",
+  "menu": {
+    "pairs": 10404,
+    "blocked": 0,
+    "duplicates": 102,
+    "selection_inputs": [
+      "A",
+      "Start"
+    ],
+    "menu_bytes": 963,
+    "code_SHA256": "ce466b1822ceefd65e6cd107e8c77a0edb6883c38e303d2da6b1a079c7b30b65",
+    "saved_bytes": 31
+  },
+  "decoder": {
+    "passed": true,
+    "cases": 10464,
+    "original_decoder_bytes": 711,
+    "compact_decoder_bytes": 501,
+    "saved_bytes": 210,
+    "maximum_added_CPU_cycles": 83,
+    "minimum_SP": 234,
+    "entry_SP": 239,
+    "exact": "Actual A/X/Y/P/SP, ZP03/04 and live caller stack; original three selector tables retained byte for byte."
+  },
+  "gateway": {
+    "matches": 102,
+    "alias_solo": 1,
+    "genuine_calls": 511
+  },
+  "bootstrap": {
+    "verified": 8,
+    "alias_refusals": 8,
+    "fault_refusals": 9,
+    "cycles_max": 278919,
+    "stack_bytes_max": 17,
+    "scope": "Split reset hook after the original initialization call. Genuine PRG and WRAM windows, CHR restore, zero page and stack. Reset rewrites the PPU address afterward."
+  },
+  "cases": 54,
+  "obstacles": 8,
+  "routes": {
+    "MARIO + celeste powered": [
+      [
+        100,
+        12,
+        1,
+        77,
+        143,
+        0
+      ],
+      [
+        112,
+        128,
+        1,
+        125,
+        95,
+        0
+      ]
+    ],
+    "LUIGI + celeste powered": [
+      [
+        100,
+        12,
+        1,
+        77,
+        143,
+        0
+      ],
+      [
+        112,
+        128,
+        1,
+        125,
+        95,
+        0
+      ]
+    ],
+    "MARIO + celeste stage": {
+      "pole": 2127,
+      "lives": [
+        [
+          1,
+          40,
+          2
+        ],
+        [
+          1286,
+          1891,
+          1
+        ]
+      ],
+      "restarts": []
+    },
+    "LUIGI + celeste stage": {
+      "pole": 2274,
+      "lives": [
+        [
+          1,
+          40,
+          2
+        ]
+      ],
+      "restarts": []
+    },
+    "MARIO + madeline powered": [
+      [
+        100,
+        12,
+        1,
+        77,
+        143,
+        0
+      ],
+      [
+        112,
+        128,
+        1,
+        125,
+        95,
+        0
+      ]
+    ],
+    "LUIGI + madeline powered": [
+      [
+        100,
+        12,
+        1,
+        77,
+        143,
+        0
+      ],
+      [
+        112,
+        128,
+        1,
+        125,
+        95,
+        0
+      ]
+    ],
+    "MARIO + madeline stage": {
+      "pole": 2127,
+      "lives": [
+        [
+          1,
+          40,
+          2
+        ],
+        [
+          1286,
+          1891,
+          1
+        ]
+      ],
+      "restarts": []
+    },
+    "LUIGI + madeline stage": {
+      "pole": 2274,
+      "lives": [
+        [
+          1,
+          40,
+          2
+        ]
+      ],
+      "restarts": []
+    }
+  },
+  "scope": "P2 tier 2 only. Direction table, four aim updates and twelve movement updates. Integer speed approximation. Powered starts in separate test ROMs. No wall climb or physical hardware qualification."
+}
