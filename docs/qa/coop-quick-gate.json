@@ -1,0 +1,78 @@
+{
+  "private_only": true,
+  "candidate_SHA256": "d63fc7766a033b1d657df5f8d45776e1fd7f74944fb0d3d67ed44ab94e0b3cb3",
+  "parent_SHA256": "f97c19e74e3fbf3655f59a39fa81de29694be28ce189c4285e91e9da6f051c43",
+  "installed_solo_SHA256": "4eab0d8393ca9ccc43f1454e3aaab0e39b9ac7efc59534f51962ec18d1b53bbe",
+  "header_WRAM_KiB": 128,
+  "menu": {
+    "pairs": 10404,
+    "blocked": 0,
+    "duplicates": 102,
+    "selection_inputs": [
+      "A",
+      "Start"
+    ],
+    "menu_bytes": 1173,
+    "code_SHA256": "c5f6a8a2787c693c9cbde43cb75350ee9410cd99614467a7b4aaacda4c6ba51d",
+    "saved_bytes": 31
+  },
+  "mapper_SHA256": "afc2453385247a8189109c409f3c78a88eff493ea7f840a79b50b340bf5fb943",
+  "bootstrap": {
+    "verified": 8,
+    "alias_refusals": 8,
+    "fault_refusals": 9,
+    "cycles_max": 278919,
+    "stack_bytes_max": 17,
+    "scope": "Split reset hook after the original initialization call. Genuine PRG and WRAM windows, CHR restore, zero page and stack. Reset rewrites the PPU address afterward."
+  },
+  "motion": {
+    "unchanged_other_routes": 1372,
+    "free_flight": 2700,
+    "solid_probes": 48,
+    "minimum_SP": 233
+  },
+  "quick_tests": {
+    "init": 16,
+    "actor_masks": 64,
+    "action_dispatch": 3328,
+    "operands": 140,
+    "accesses": 1045
+  },
+  "changed_bytes": 170,
+  "cookie": "a70920080b3b08ab5017e5ec4b94f162",
+  "native": {
+    "pairs": [
+      "QUICK MAN + QUICK MAN",
+      "QUICK MAN + DONKEY KONG",
+      "QUICK MAN + VIC VIPER",
+      "MARIO + QUICK MAN"
+    ],
+    "action_reads": 552,
+    "avoided_invalid_action_reads": 281,
+    "doubles": {
+      "verified": 55,
+      "emulator": "8b92daa209ee5052845e02a663aeb1afd6194eca55d86e6628c51114c61da0a9",
+      "body_checks": 5610
+    },
+    "solo_action_reads": 185,
+    "inputs": [
+      "coop-quick-doubles.json",
+      "coop-quick-pairs.json",
+      "coop-quick-solo.json"
+    ]
+  },
+  "source_packet_SHA256": "cfe72f04fdb93c60de8f6aae9860930c8208f970f09bde41aaeb07f693ef3f8b",
+  "private_RAM1": "BB89..BBC5 inclusive",
+  "replaced": "Quick N5, N6 and N7 in 5D89..5DC5 inclusive. Rest of Quick state unchanged.",
+  "original_failure": {
+    "update": 71,
+    "action": 7,
+    "overwritten_with": 74,
+    "action_address": "5DAF",
+    "indirect_jump": "A0E9",
+    "invalid_destination": "FFFF"
+  },
+  "scope": "Private MMC5. Matching partner openings, not full clears. See coop-fleet-gate.json for pre-fix ship and stage checks. Shared palettes, provisional attacks and other limitations remain. No physical cartridge verification.",
+  "mapper_bench_SHA256": "80708eb89fd65fff2c82898b36c2e05cdedb9ac2d671add2aa60b78c6d820cd3",
+  "verified_local_path": "build/coop-physics/SMB-Crossover-2P-Physics-MMC5.nes"
+}

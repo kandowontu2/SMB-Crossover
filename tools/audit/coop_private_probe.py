@@ -102,7 +102,10 @@ def check_swimming(image):
                 cases+=1
     return cases
 
-def run(fire=False,both=False,impact=False,natural=False,guests=False,luigi=False,mega=False,camera=False,stage=False,alt=None,delay=0,shell=False,mirror=False,tour=False,physics=False,partner_scan=False,flight=False,spectator=False,expansion=False,fleet=False):
+def run(fire=False,both=False,impact=False,natural=False,guests=False,luigi=False,mega=False,camera=False,stage=False,alt=None,delay=0,shell=False,mirror=False,tour=False,physics=False,partner_scan=False,flight=False,spectator=False,expansion=False,fleet=False,expanded_lead=None):
+    if expanded_lead is not None:
+        assert fleet=='quick' and expanded_lead=='QUICK MAN' and not mirror
+        assert expansion in ('DONKEY KONG','VIC VIPER') and not stage
     if fleet:assert expansion
     if stage=='rescue':assert fleet and mirror and expansion is True and not natural
     lead_out=natural in ('lead-continue','lead-watch','lead-scroll')
@@ -223,6 +226,9 @@ def run(fire=False,both=False,impact=False,natural=False,guests=False,luigi=Fals
         if fleet:
             from coop_fleet import apply
             image,extended=apply(image,extended)
+            if fleet=='quick':
+                from coop_quick_isolation import apply as isolate
+                image,extended=isolate(image,extended)
         if lead_out:
             from coop_rejoin import fixture
             image=fixture(image,'continue')
@@ -322,6 +328,9 @@ bpl @fixture
         receipt='coop-expanded-pilot.json' if custom else receipt.replace('coop-','coop-all-',1)
         if custom and stage:receipt='coop-all-traverse-'+expansion.lower().replace(' ','-')+'.json'
         if fleet:receipt=receipt.replace('coop-all-', 'coop-fleet-')
+        if fleet=='quick':
+            receipt=receipt.replace('coop-fleet-','coop-quick-')
+            if custom:receipt='coop-expanded-pilot.json'
     def controller(*args,**kwargs):
         text=original(*args,**kwargs)
         if natural in ('lead-borrow','continue') or lead_out:
@@ -615,7 +624,8 @@ end),emu.eventType.endFrame)
         return launch(cmd,*a,**kw)
     with patch.object(subprocess,"Popen",dual),patch.object(native.Lives,'controller',controller):
         names=(('MADELINE' if alt=='madeline' else 'CELESTE MARIO'),) if twins else coop_land_native.LEADS if physics else guests or ('MARIO','LUIGI')
-        if custom:names=(expansion if mirror else 'MARIO',)
+        if custom:
+            names=(expansion if mirror else (expanded_lead or 'MARIO'),)
         result=native.verify_game(image,names=names,roster_source=roster_base,
             receipt_name=receipt)
     if custom:

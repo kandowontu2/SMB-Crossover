@@ -12,6 +12,8 @@ Open `build/coop-physics/SMB-Crossover-2P-Physics-MMC5.nes`. Press Start on cont
 
 **Coverage.** The [expanded menu and controller checks](coop-expanded-gate.json) cover all 10,404 menu combinations in simulation and the 55 newly available partners in Mesen with Mario leading. This revision uses 128 KiB WRAM. If banks 4 and 12 mirror each other, the startup check leaves solo input active. The title still shows the co-op hint in that case.
 
+**Quick Man** now keeps his movement state separate from P2’s projectile positions. In the previous co-op build, he could freeze shortly after the level started. The [Quick Man checks](coop-quick-gate.json) cover a matching pair, Donkey Kong and Vic Viper as partners, Mario with Quick Man on controller 2, and solo play. The [55 matching-pair checks](coop-quick-doubles.json) cover selection and the opening of 1-1, including names, movement, landing, P1 music ownership and P2 graphics pages.
+
 **Current limitations.** The 55 new partners use a shared palette and provisional abilities. Eleven have multiple poses. The other 44 move using their standing pose. Celeste Mario and Madeline still use standard land movement as P2. Their independent dash and climbing are pending.
 
 **Kirby on controller 2** can hold Up to inflate and rise. Release Up to descend. B currently fires the shared ranged shots. Inhale and copy powers are still pending. The controller tests cover flight with Mario, Luigi, Kirby and Meta Knight leading, plus a 1-1 clear and 1-2 reentry with each brother. The earlier flight build covered 4,794 menu pairs, including 47 matching pairs. See [the flight checks](coop-flight-gate.json) for the exact private build and [the preceding checks](coop-partner-gate.json) for earlier tests.

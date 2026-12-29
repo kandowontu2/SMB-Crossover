@@ -30,6 +30,34 @@ def rtl():
     assert test.count(before)==1
     test=test.replace(before,before+" wr(16'h5116,i);")
     test=test.replace('for(j=0;j<3;j=j+1) begin','for(j=0;j<4;j=j+1) begin',1)
+    key="    for(i=0;i<128;i=i+1) begin"
+    assert test.count(key)==1
+    # Use the actual cartridge-facing RAM signals for every relocated byte.
+    # The external SRAM is not emulated here. Internal ExRAM is read back.
+    test=test.replace(key,"""
+    wr(16'h5104,2);
+    wr(16'h5102,2);wr(16'h5103,1);
+    for(i=0;i<33;i=i+1) wr(16'h5d9c+i,i+64);
+    for(j=0;j<3;j=j+1) begin
+      wr(16'h5115,j==1?12:1);
+      for(i=0;i<61;i=i+1) begin
+        bus.cpu.addr=16'hbb89+i;bus.cpu.rw=j==1;#50;
+        if(!result.srm.ce || result.prg.ce ||
+           result.srm.addr[16:0]!==((j==1?12:1)*8192+16'h1b89+i))
+          $fatal(1,"Quick address %d %d",j,i);
+        if(j!=1 && (!result.srm.we || result.srm.oe)) $fatal(1,"Quick write %d",i);
+        bus.cpu.rw=1;#50;
+        if(!result.srm.oe || result.srm.we) $fatal(1,"Quick read %d",i);
+      end
+      for(i=0;i<33;i=i+1) begin
+        bus.cpu.addr=16'h5d9c+i;bus.cpu.m2=1;#200;
+        if(result.srm.ce || !result.map_cpu_oe || result.map_cpu_do!==i+64)
+          $fatal(1,"ExRAM partner byte %d %d",j,i);
+        bus.cpu.m2=0;#100;
+      end
+    end
+    $display("PASS Quick RAM1 61 addresses, 33 P2 ExRAM bytes through RAM1/12/1");
+"""+key)
     ppu=[]
     for page in PAGES:
         ppu.append(f"""
@@ -70,7 +98,7 @@ def rtl():
                     SRC/'005/map_005.sv',SRC/'005/snd_mmc5.sv',bench],check=True)
         result=subprocess.run(['vvp',exe],capture_output=True,text=True,timeout=120)
         print(result.stdout,result.stderr[-360:])
-        assert result.returncode==0 and result.stdout.count('PASS')==4
+        assert result.returncode==0 and result.stdout.count('PASS')==5
     report=dict(passed=True,mapper_SHA256=PIN,source_count=len(meta['sources']),
         upstream=meta['upstream'],bench_SHA256=H(test.encode()),pages=list(PAGES),
         license_SHA256=H((SUPPLIED/'LICENSE.txt').read_bytes()),
@@ -91,6 +119,13 @@ def pair():
         assert gate['parent_SHA256']==valid['candidate_SHA256']
         assert gate['candidate_SHA256']==CHILD and gate['mapper_SHA256']==PIN
         accepted.add(CHILD)
+        quick=Path('docs/qa/coop-quick-gate.json')
+        if quick.exists():
+            from coop_quick_isolation import CHILD as QUICK
+            repair=json.loads(quick.read_text())
+            assert repair['parent_SHA256']==CHILD and repair['candidate_SHA256']==QUICK
+            assert repair['mapper_SHA256']==PIN and repair['native']['doubles']['verified']==55
+            accepted.add(QUICK)
     assert H(image) in accepted and image[10]==11
     assert data['passed'] and data['mapper_SHA256']==H(RBF.read_bytes())==PIN
     assert TARGET.parent.resolve()==Path.cwd()/'build/coop-physics'

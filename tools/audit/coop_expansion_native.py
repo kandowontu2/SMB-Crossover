@@ -4,13 +4,17 @@ from coop_expansion import PAGES
 
 def route(text,lead,partner,meta,stage=False):
     same=lead['name']==partner['name']
-    assert lead['name']=='MARIO' or same
+    quick=meta.get('quick') and lead['name']=='QUICK MAN'
+    assert lead['name']=='MARIO' or same or quick
     raw=42 if lead['name']=='GETSU FUMA' else lead['raw']
     owner=255 if lead['slot']==0 or lead['name']=='SMB1 BOWSER' else raw
     owner={'ROGUE DAWN':130,'MINI MARIO':41}.get(lead['name'],owner)
     text=text.replace("r(0x7309)==0,'P1 input",f"r(0x7309)=={lead['slot']},'P1 input")
     slot=partner['slot']
     keys=[] if same else [4]*(slot//8)+[1]*(slot%8)+[32]*partner['cycle']
+    if quick and not same:
+        assert slot//8>=lead['slot']//8 and slot%8>=lead['slot']%8
+        keys=[4]*(slot//8-lead['slot']//8)+[1]*(slot%8-lead['slot']%8)+[32]*partner['cycle']
     index=meta['names'].index(partner['name'])
     a=text.index(' for cycle=1,12 do')
     b=text.index(' qm.pair_selection=',a)
@@ -53,6 +57,15 @@ def route(text,lead,partner,meta,stage=False):
 """.replace('INDEX',str(index)).replace('LEAD',str(raw)).replace('OWNER',str(owner)))
     if stage:
         text=traverse(text,index)
+    elif same and 'ships' in meta and raw!=18:
+        # When P1 moves the camera, screen X can decrease as P2 walks
+        # right. Record the matching scroll position on the same tick.
+        text=text.replace('  if update==30 then qm.origin=',"""
+  if update==30 or update==90 or update==180 then
+   qm.camera=qm.camera or {}
+   qm.camera[tostring(update)]=r(0x71f)+256*r(0x71d)
+  end
+  if update==30 then qm.origin=""")
     if partner['name'] in meta.get('ships',()):
         from coop_fleet import native_route
         text=native_route(text,stage)
@@ -68,6 +81,9 @@ def route(text,lead,partner,meta,stage=False):
             part=part.replace('r(0x6d9d)', 'r(0x6d9d)+r(0x71f)+256*r(0x71d)')
             from coop_fleet import verify_exchange
             text=verify_exchange(text[:start]+part+text[stop:])
+    if quick:
+        from coop_quick_isolation import observe
+        text=observe(text,same)
     return text+"""
 emu.addMemoryCallback(guarded(function(a,v)
  if r(0x7da1)==12 then qm.cookie=v end
@@ -101,7 +117,7 @@ def verify(data,name,meta,lead='MARIO',stage=False):
         assert qm['autofire']>5
         if lead==name:
             assert qm['exchanges']>=120 and qm['jointFire']>0
-    assert qm['jump'][0]>qm['origin'][0] and qm['jump'][1]<qm['origin'][1]
+    assert moved_right(qm) and qm['jump'][1]<qm['origin'][1],(name,qm['origin'],qm['jump'],qm.get('camera'))
     assert qm['landing'][1]==qm['origin'][1]
     assert set(map(int,qm['pages']))<=set(meta['pages'][name]),(name,qm['pages'],meta['pages'][name])
     qm['candidate']=meta['candidate_SHA256']
@@ -111,7 +127,18 @@ def verify(data,name,meta,lead='MARIO',stage=False):
     return qm
 
 
-def batch(mirror=False,limit=55):
+def moved_right(qm):
+    # Old checks with only screen positions give a conservative lower
+    # bound because the opening in 1-1 cannot scroll to the left.
+    shift=0
+    if 'camera' in qm:
+        x0,x1,x2=(qm['camera'][str(t)] for t in (30,90,180))
+        assert 0<=x0<=x1<=x2<256
+        shift=x1-x0
+    return qm['jump'][0]+shift>qm['origin'][0]
+
+
+def batch(mirror=False,limit=55,*,fleet=False):
     """One emulator queue and a single resumable audit for the partner group."""
     import json
     from pathlib import Path
@@ -124,8 +151,16 @@ def batch(mirror=False,limit=55):
     parent=a.N.Lives.T.B.ROM.read_bytes()
     flight=bytearray(a.M.compose(a.K.probe(parent)))
     install(flight)
-    _,meta=compose(bytes(flight),roster(a.C.source_parent(parent)),full=True)
-    path=Path('docs/qa/coop-expanded-'+('doubles' if mirror else 'openings')+'.json')
+    base,meta=compose(bytes(flight),roster(a.C.source_parent(parent)),full=True)
+    if fleet:
+        from coop_fleet import apply
+        ship,meta=apply(base,meta)
+    if fleet=='quick':
+        from coop_quick_isolation import apply as revise
+        _,meta=revise(ship,meta)
+    prefix='quick-' if fleet=='quick' else 'fleet-' if fleet else 'expanded-'
+    suffix='doubles' if mirror else ('partners' if fleet else 'openings')
+    path=Path('docs/qa/coop-'+prefix+suffix+'.json')
     result=json.loads(path.read_text()) if path.exists() else {}
     if result.get('candidate_SHA256')!=meta['candidate_SHA256']:
         result=dict(candidate_SHA256=meta['candidate_SHA256'],matching=mirror,
@@ -136,9 +171,14 @@ def batch(mirror=False,limit=55):
     for name in names:
         if name in result['rows']:continue
         try:
-            qm=run(expansion=name,mirror=mirror)
+            qm=run(expansion=name,mirror=mirror,fleet=fleet)
             assert qm['candidate']==meta['candidate_SHA256']
             result['rows'][name]={key:qm[key] for key in ('script','emulator','readback','cookie','pages','origin','jump','landing','bodyChecks','turns')}
+            if 'camera' in qm:result['rows'][name]['camera']=qm['camera']
+            if fleet and name in meta['ships']:
+                for key in ('hover','autofire','exchanges','jointFire'):
+                    if key in qm:result['rows'][name][key]=qm[key]
+            if 'actionReads' in qm:result['rows'][name]['actionReads']=qm['actionReads']
             result['failures'].pop(name,None)
         except Exception as err:
             import traceback
@@ -169,3 +209,26 @@ def traverse(text,index):
  qm.returnPages=qm.returnPages or {}
  qm.returnPages[tostring(page)]=true
 """.replace('INDEX',str(index))+text[b:]
+
+
+def check_doubles(data,info):
+    """Check the aggregate with the catalog and digest from the tested image."""
+    assert data['passed'] and not data['failures'] and data['matching']
+    assert data['candidate_SHA256']==info['candidate_SHA256']
+    assert len(data['rows'])==55 and set(data['rows'])==set(info['names'])
+    versions=set()
+    for name,v in data['rows'].items():
+        assert v['cookie']==165 and v['readback']==6144 and v['bodyChecks']>=16
+        assert v['pages'] and set(map(int,v['pages']))<=set(info['pages'][name])
+        assert len(v['turns'])==2
+        for i,line in enumerate(v['turns'],1):
+            assert line[4:6]=='P'+str(i) and line[6:25].strip()==name and line[25:29]=='OK  ',(name,line)
+        assert moved_right(v) and v['origin'][1]==v['landing'][1]>v['jump'][1]
+        assert len(bytes.fromhex(v['script']))==len(bytes.fromhex(v['emulator']))==32
+        versions.add(v['emulator'])
+        if name in info['ships']:
+            assert v['exchanges']>=120 and v['jointFire']>0
+            assert v['hover']==v['jump'] and v['autofire']>5
+    assert len(versions)==1
+    return dict(verified=len(data['rows']),emulator=versions.pop(),
+                body_checks=sum(v['bodyChecks'] for v in data['rows'].values()))
