@@ -159,3 +159,9 @@ The paired Pit test in `coop-pit-pair.json` checks both selection orders. It ver
 Partner support is partial. The roster, special moves, weapon upgrades, palettes, collision coverage and campaign tests are unfinished. The aiming tests cover two active shots, camera motion and independent P1 fire. They do not establish full visual parity. Bill and Lance still use a shared airborne pose for different firing angles. Scrooge uses the shared melee reach and stomp rules. His floor bounce does not yet include the solo cane's special enemy or block interactions.
 
 The 1-1 controller test records each life change and checkpoint restart in `coop-stage.json`. Check both fields before calling a run deathless. The shell and Spiny tests change the opening enemy in a test ROM. Their results are separate from normal level play.
+
+### Mega Giant Mario on both controllers
+
+P2 still looks small. The opening test on 8b1367d6 found 29 visible P1 sprite pieces in one sample and 38 distinct tile pairs across eight stationary samples on CHR pages 168 and 170. P2 used only tiles 2 and 0 on page 18 throughout. These are sampled counts within the probe's horizontal window, so the full body may require more. The compact P2 renderer supports 15 pieces and one page per pose. A single replacement pose cannot hold this body. Test a separate rendering path with both players visible before changing the collision size.
+
+`coop_giant_probe.reproduce()` checks the known failure in `coop-runs-giantsrc-mega-giant-mario.json`. Use a fresh tag for `collect(image, tag)` and `opening(digest, tag)` when comparing a candidate.
