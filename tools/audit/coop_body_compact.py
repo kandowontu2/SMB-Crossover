@@ -132,7 +132,7 @@ def geometry(record):
                  for value in record[j + 1:j + 3])
 
 
-def compile_worker(image, base=0xA000, *, names=None, palette_map=(1, 1, 1, 1), all_partners=False, shared_counts=False, merge_axes=None, direct_static=False, relative=False, nibble_counts=False):
+def compile_worker(image, base=0xA000, *, names=None, palette_map=(1, 1, 1, 1), all_partners=False, shared_counts=False, merge_axes=None, direct_static=False, relative=False, nibble_counts=False, count_runs=False):
     """Return the API-compatible compact alternative, without installing it."""
     reference = REFERENCE_COMPILE(image, base, names=names, palette_map=palette_map,
                                   all_partners=all_partners)
@@ -219,6 +219,13 @@ sta $0a
 pla
 sta $09
 """+template[end:]
+    if count_runs:
+        assert nibble_counts and merge_axes and max(map(len,axes))<=254
+        # Boundaries indexed by the number of pieces in each layout.
+        geometry_dict={g:j for j,g in enumerate(sorted(geometry_dict,key=len))}
+        bounds=bytes(sum(len(g)<=2*n for g in geometry_dict)
+                     for n in range(1,max(map(len,geometry_dict))//2+1))
+        template=template.replace('sec\nsbc #$02\nclc','clc')
     if nibble_counts:
         assert shared_counts and len(geometry_dict)%2==0
         # Direct static poses have already branched to record.
@@ -239,6 +246,18 @@ and #$0f
 sta $0b
 ldy #$01''')
     count_bytes=len(geometry_dict)//(2 if nibble_counts else 1) if shared_counts else 0
+    if count_runs:
+        count_bytes=len(bounds)
+        begin=template.index('tax\nlsr a\ntay\nlda ${counts')
+        end=template.index('ldy #$01',begin)
+        template=template[:begin]+'''tax
+ldy #$00
+nextCount:
+cmp ${counts:04x},y
+iny
+bcs @nextCount
+sty $0b
+'''+template[end:]
     dummy = assemble(template.format(**params), base)
     params['lo'] = base + len(dummy)
     params['hi'] = params['lo'] + len(names)
@@ -262,7 +281,7 @@ ldy #$01''')
     if merge_axes:
         for g in geometry_dict:
             geometry_addresses.append(axes[0].index(g[::2])+256*axes[1].index(g[1::2]))
-        params.update(ys=cursor,xs=cursor+len(axes[0]))
+        params.update(ys=cursor-2*count_runs,xs=cursor+len(axes[0])-2*count_runs)
         cursor+=sum(map(len,axes))
     else:
         for g in geometry_dict:
@@ -300,7 +319,9 @@ ldy #$01''')
     blob.extend(palette_map)
     blob.extend(p & 255 for p in geometry_addresses)
     blob.extend(p >> 8 for p in geometry_addresses)
-    if nibble_counts:
+    if count_runs:
+        blob.extend(bounds)
+    elif nibble_counts:
         counts=[len(g)//2 for g in geometry_dict]
         blob.extend(lo | (hi<<4) for lo,hi in zip(counts[::2],counts[1::2]))
     elif shared_counts:

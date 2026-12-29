@@ -105,7 +105,7 @@ def raw_input():
 def build():
     return compose(star.build(),raw_input())
 
-def render(image,case,timer,frame=0x40,*,velocity=0,height=192,water=0):
+def render(image,case,timer,frame=0x40,*,velocity=0,height=192,water=0,body_height=0):
     from coop_fleet_gate import FlightBus,MPU
     from coop_full_selector import PARTNERS,EXTENDED
     name,left,pad,free,retain=case
@@ -117,6 +117,7 @@ def render(image,case,timer,frame=0x40,*,velocity=0,height=192,water=0):
     m[0x5d9d],m[0x5d9e],m[0x5da2],m[0x5da3]=112,192,left*64,8
     m[0xdd],m[0x5daa]=pad,1
     m[0x5d9f],m[0x5d9e],m[0x706]=velocity,height,water
+    m[0x5dbc]=body_height
     m[0x6002]=0
     m[0x200:0x300]=bytes([80,199,225,112])*64
     for slot in [s for s in range(0x210,0x300,4) if (s//4)%5][:free]:
