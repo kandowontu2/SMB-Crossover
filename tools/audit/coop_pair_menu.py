@@ -72,7 +72,7 @@ def roll_windows(image):
         assert pos==base+end and count==0
     return touched
 
-def compose(parent):
+def compose(parent, *, expanded=True):
     image=bytearray(parent)
     roll_windows(image)
     fourth_windows(image)
@@ -132,6 +132,9 @@ def compose(parent):
         image[at:at+len(code)]=code
     from coop_nmi import install
     install(image)
+    if expanded:
+        from coop_partner_extension import install as extend
+        extend(image)
     return bytes(image)
 
 def visible_start(image):

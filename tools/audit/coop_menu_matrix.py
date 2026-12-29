@@ -10,6 +10,7 @@ from py65.devices.mpu6502 import MPU
 from coop_smb2 import NAMES
 
 PARTNERS = {
+    'KIRBY':33,
     'CELESTE MARIO':18,'MADELINE':20,
     'LEONARDO':53,'RAPHAEL':55,'MICHELANGELO':61,'DONATELLO':63,'SUNNY':16,'POPO':29,'NANA':31,
     **{name:209+2*i for i,name in enumerate(NAMES)},
@@ -124,8 +125,11 @@ if __name__=='__main__':
     import coop_alias_checks as audit
     import roster_madeline_1226 as roster
     original=audit.N.Lives.T.B.ROM.read_bytes()
-    image=Path('build/coop-local/SMB-Crossover-2P-MMC5.nes').read_bytes()
-    assert image==audit.M.compose(audit.K.probe(original))
+    from coop_kirby_flight import install
+    current=bytearray(audit.M.compose(audit.K.probe(original)))
+    install(current)
+    image=Path('build/coop-physics/SMB-Crossover-2P-Physics-MMC5.nes').read_bytes()
+    assert image==current
     result=check(image,roster.roster(audit.C.source_parent(original)))
     print(result)
     Path('docs/qa/coop-menu-matrix.json').write_text(json.dumps(result,indent=2)+'\n')

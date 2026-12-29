@@ -102,7 +102,7 @@ def check_swimming(image):
                 cases+=1
     return cases
 
-def run(fire=False,both=False,impact=False,natural=False,guests=False,luigi=False,mega=False,camera=False,stage=False,alt=None,delay=0,shell=False,mirror=False,tour=False,physics=False,partner_scan=False):
+def run(fire=False,both=False,impact=False,natural=False,guests=False,luigi=False,mega=False,camera=False,stage=False,alt=None,delay=0,shell=False,mirror=False,tour=False,physics=False,partner_scan=False,flight=False):
     fire=fire or impact
     fire=fire or both
     receipt="coop-four-shots.json" if both else "coop-fire-fixture.json" if fire else "coop-private-probe.json"
@@ -155,6 +155,10 @@ def run(fire=False,both=False,impact=False,natural=False,guests=False,luigi=Fals
     if mega=='pitpair':
         guests=('PIT','GB PIT')
         receipt='coop-pit-pair.json'
+    if mega=='kirby':receipt='coop-p2-kirby.json'
+    if mega=='kirbypair':
+        guests=('KIRBY','META KNIGHT')
+        receipt='coop-kirby-pair.json'
     if mega=='samus':receipt="coop-p2-samus.json"
     if mega in ('bill','lance','bass','ryu','sophia','scrooge','chip','dale','mike','jay','steve'):receipt=f"coop-p2-{mega}.json"
     if mega=='contra':
@@ -179,7 +183,7 @@ def run(fire=False,both=False,impact=False,natural=False,guests=False,luigi=Fals
         assert stage is True and alt in ('toad','peach','tank','sunny','celeste','madeline')
         receipt=f'coop-stage-{alt}.json'
     elif stage and mega:
-        assert stage is True and mega in CLASSES+MODES+TURTLES+ICE+('pit','gbpit','rygar','bass','ryu','sophia','scrooge','chip','dale','mike','jay','steve','samus','bill','lance')
+        assert stage is True and mega in CLASSES+MODES+TURTLES+ICE+('kirby','pit','gbpit','rygar','bass','ryu','sophia','scrooge','chip','dale','mike','jay','steve','samus','bill','lance')
         receipt=f'coop-stage-{mega}.json'
     twins=mirror and alt in ('celeste','madeline')
     if twins:
@@ -246,10 +250,15 @@ bpl @fixture
 """
         if shell=='spiny':
             seed=seed.replace('lda #$00','lda #$12')
-        import coop_native_pose as pose
         # Only the two brothers run this fixture. Borrow the idle Pit reader.
-        with patch.object(pose,'READER',seed+'rts'):
-            image=compose(probe(parent))
+        def replace_reader(rom):
+            from coop_pose_space import layout
+            offset=16+109*8192+0xcb7
+            old=layout()['Pit_front'][2]
+            code=kernel.assemble(seed+'rts',0xacb7)
+            assert rom[offset:offset+len(old)]==old and len(code)<=len(old)
+            return rom[:offset]+code+rom[offset+len(code):]
+        image=replace_reader(image)
     if stage=='powered':
         import coop_mario_kernel as kernel
         altered=kernel.SOURCE.replace('reset:\n','reset:\ncmp #$04\nbne @ordinary\nlsr a\nsta $5daa\nordinary:\n',1)
@@ -264,6 +273,13 @@ bpl @fixture
     if partner_scan:
         assert guests and not any((fire,mega,luigi,camera,stage,alt,shell,tour,physics))
         receipt='coop-partner-scan.json'
+    if flight:
+        from coop_kirby_flight import install
+        active=bytearray(image)
+        install(active)
+        image=bytes(active)
+        if flight=='up':assert mega in ('kirby','kirbypair') and not stage
+        receipt=receipt.replace('coop-','coop-'+('up-' if flight=='up' else 'flight-'),1)
     def controller(*args,**kwargs):
         text=original(*args,**kwargs)
         if natural in ('lead-borrow','continue'):
@@ -399,7 +415,11 @@ end),emu.eventType.endFrame)
             if mega in TURTLES:from coop_turtles import route
             if mega in ICE:from coop_ice_native import route
             if mega in MODES:from coop_smb2 import route
+            if mega in ('kirby','kirbypair'):from coop_kirby_native import route
             text=route(text,args[1],mega)
+            if flight=='up':
+                from coop_kirby_native import flight_route
+                text=flight_route(text)
         if alt and not extra_stage:
             if alt in ('link','z2','simon','cane'):
                 from coop_link_probe import route
@@ -410,7 +430,7 @@ end),emu.eventType.endFrame)
                 a=text.index(' for cycle=1,12 do')
                 b=text.index(' qm.pair_selection=',a)
                 text=text[:a]+text[b:]
-        if guests and mega not in ('contra','pitpair','cdpair','jspair'):
+        if guests and mega not in ('contra','pitpair','cdpair','jspair','kirbypair'):
             from coop_guests import route
             text=route(text,args[1],luigi)
             if tour:
@@ -592,6 +612,8 @@ end),emu.eventType.endFrame)
         if mega in TURTLES:from coop_turtles import check_opening as check
         if mega in ICE:from coop_ice_native import check_opening as check
         if mega in MODES:from coop_smb2 import check_opening as check
+        if mega in ('kirby','kirbypair'):from coop_kirby_native import check
+        if flight=='up':from coop_kirby_native import check_flight as check
         check(result,mega,receipt)
         return
     if guests:

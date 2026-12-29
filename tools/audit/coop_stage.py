@@ -101,7 +101,7 @@ def route(text,powered,partner=False):
                               'a=r(0x5d9f)>=128 or r(0x5d9f)==0 and jump(u,v+16,25)')
     if (not partner or partner=='mike' or partner in TURTLES+ICE) and not powered:
         script=script.replace('if x<1780 then','if x<1745 then')
-    if partner in ROW_TWO or partner in CLASSES+MODES+TURTLES+ICE:
+    if partner in ROW_TWO or partner in CLASSES+MODES+TURTLES+ICE or partner=='kirby':
         # A shot may hit an enemy before the opening probe's fixed sample.
         script=script.replace("if n==50 then assert(pellets==2,'missing Buster graphics') end",
                               "if n==150 then assert((qm.ringChecks or 0)>0,'No visible stage shots') end")
@@ -145,6 +145,10 @@ emu.addMemoryCallback(guarded(function(a,v)
  elseif r(0x768)==135 or r(0x768)==131 or r(0x768)==133 then
   qm.gunPages=qm.gunPages or {}
   qm.gunPages[tostring(page)]=r(0x14e)
+ elseif r(0x768)==33 then
+  assert(page==340 or page==342,'Reentry Kirby graphics '..page)
+  qm.returnPages=qm.returnPages or {}
+  qm.returnPages[tostring(page)]=true
  elseif r(0x768)==17 then assert(page==708,'Reentry Mike graphics '..page)
  elseif r(0x768)==49 then assert(r(0x14e)==216 and page==216,'Reentry Jay graphics '..page)
  elseif r(0x768)==81 then assert(r(0x14e)==220 and page==220,'Reentry Steve graphics '..page)
@@ -239,6 +243,9 @@ def check(result,powered,receipt,mirror=False,partner=False):
             second=10 if partner=='toad' else 12
             assert q['returnPages'] and q['pole']<q['arrived']
         if partner in ROW_TWO:second=ROW_TWO[partner][1]
+        if partner=='kirby':
+            second=33
+            assert q['returnPages'] and q['checkedKirby']>5 and q['ringChecks']>0
         if partner in MODES:
             second=209+2*MODES.index(partner)
             check_stage(q,partner,lead)

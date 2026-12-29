@@ -6,7 +6,62 @@ from coop_menu_matrix import check
 from coop_private_probe import check_forms, check_swimming
 from roster_madeline_1226 import roster
 
-def run():
+PREVIOUS='8e658df4703798e7e8da65054909fa94998c96b2aa96d43c855f7a2c7e42f720'
+
+
+def check_extension(base,image,report):
+    from coop_partner_extension import install
+    from coop_pose_checks import check as compare
+    from coop_shared_pose import check as scan
+    from coop_kirby_partner import check as kirby
+    from coop_kirby_native import check as check_kirby
+    from coop_stage import check as check_stage
+    from coop_contact_checks import check_direct,check_native_poses
+    old=audit.M.compose(audit.K.probe(base),expanded=False)
+    assert audit.N.H(old)==PREVIOUS
+    copy=bytearray(old)
+    patch=install(copy)
+    assert copy==image and patch['candidate_SHA256']==report['candidate_SHA256']
+    for part in (patch,patch['kirby'],patch['shared']):
+        for record in reversed(part['journal']):
+            at=record['offset']
+            before,after=map(bytes.fromhex,(record['before'],record['after']))
+            assert len(before)==len(after) and copy[at:at+len(after)]==after
+            copy[at:at+len(before)]=before
+    assert copy==old
+    report['sprite_repack']=dict(reference=PREVIOUS,round_trip=True,
+        unchanged_header_and_CHR=image[:16]==old[:16] and image[1048592:]==old[1048592:],
+        original_record_checks=check_direct(old)+check_native_poses(old),
+        released=patch['shared']['released'],reader=scan(),callers=compare(old,expanded=True),
+        kirby=kirby(image))
+    details=report['sprite_repack']
+    assert details['unchanged_header_and_CHR'] and details['original_record_checks']==756
+    assert details['callers']['candidate_SHA256']==report['candidate_SHA256']
+    assert details['reader']['cases']==3600 and details['callers']['cases']==1143
+    assert details['kirby']['cases']==504
+    checks={}
+    for key in ('pit-pair','cd-pair','js-pair','p2-nana','p2-leo','p2-imajin','p2-s2peach',
+                'p2-bill','p2-mega','p2-proto','p2-kirby','kirby-pair','stage-kirby'):
+        data=read(key)
+        assert data['passed'] and data['candidate_SHA256']==report['candidate_SHA256'],key
+        assert len(data['rows'])==2 and all(row['passed'] for row in data['rows'].values()),key
+        filename='coop-'+key+'.json'
+        if key in ('p2-kirby','kirby-pair'):
+            check_kirby(data,'kirbypair' if key=='kirby-pair' else 'kirby',filename)
+        elif key=='stage-kirby':
+            check_stage(data,False,filename,partner='kirby')
+        else:
+            mode={'pit-pair':'pitpair','cd-pair':'cdpair','js-pair':'jspair'}.get(key,key[3:])
+            from coop_mega_probe import check as opening
+            if mode=='nana':from coop_ice_native import check_opening as opening
+            if mode=='leo':from coop_turtles import check_opening as opening
+            if mode in ('imajin','s2peach'):from coop_smb2 import check_opening as opening
+            opening(data,mode,filename)
+        checks[key]=list(data['rows'])
+    report['renderer_native_tests']=checks
+
+
+def qualify_ground():
     base=audit.N.Lives.T.B.ROM.read_bytes()
     image=audit.M.compose(audit.K.probe(base))
     digest=audit.N.H(image)
@@ -57,10 +112,10 @@ def run():
     from coop_motion_checks import check_bump
     report['block_arguments']=check_bump(image)
     assert report['block_arguments']==4096
-    assert len(report['duplicate_picks'])==46 and report['accepted']==4692
+    assert len(report['duplicate_picks'])==47 and report['accepted']==4794
     report['P2_form_cases']=check_forms(image,True)
     report['swim_cases']=check_swimming(image)
-    assert report['P2_form_cases']==4968 and report['swim_cases']==540
+    assert report['P2_form_cases']==5076 and report['swim_cases']==552
     growth=read('natural')
     assert growth['candidate_SHA256']==digest and growth['natural_checks_passed']
     from coop_natural import check_life
@@ -87,14 +142,24 @@ def run():
                 else:
                     assert q['pages']=={str(760-ident):True}
                     assert len(q['pose'])==121 and all(p[0]==ident for p in q['pose'].values())
-    report['native_scope']='Celeste Mario and Madeline duplicate openings and 1-1 as P2 with each brother. Shared P2 movement. Special abilities unqualified.'
+    check_extension(base,image,report)
+    report['native_scope']='Kirby, Celeste Mario and Madeline duplicate openings and 1-1 as P2 with each brother. Shared P2 movement. Special abilities unqualified. Selected reader regressions only. No full pairwise gameplay or physical console claim.'
+    return image,report
+
+
+def run():
+    from coop_flight_gate import qualify
+    parent,ground=qualify_ground()
+    image,report=qualify(parent,ground)
+    digest=report['candidate_SHA256']
     target=Path('build/coop-physics/SMB-Crossover-2P-Physics-MMC5.nes')
     assert not target.is_symlink() and target.resolve().parent==Path.cwd()/'build'/'coop-physics'
     if target.exists():
-        assert audit.N.H(target.read_bytes()) in (digest,'bef9f3878fd941b178f9bd6f78f7d79a0b1811409ee45d7dcc45bf8f39afa373')
+        assert audit.N.H(target.read_bytes()) in (digest,report['parent_SHA256'],PREVIOUS)
     target.write_bytes(image)
     assert target.read_bytes()==image
-    Path('docs/qa/coop-partner-gate.json').write_text(json.dumps(report,indent=2)+'\n')
+    Path('docs/qa/coop-partner-gate.json').write_text(json.dumps(ground,indent=2)+'\n')
+    Path('docs/qa/coop-flight-gate.json').write_text(json.dumps(report,indent=2)+'\n')
     print(target,digest)
 
 if __name__=='__main__':

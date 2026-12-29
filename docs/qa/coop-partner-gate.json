@@ -1,5 +1,5 @@
 {
-  "candidate_SHA256": "8e658df4703798e7e8da65054909fa94998c96b2aa96d43c855f7a2c7e42f720",
+  "candidate_SHA256": "debe3adeeef93ac5c5fb59b09c149f797b85bc2d64fe3a99fd590606d5041ecc",
   "leads": 102,
   "duplicate_picks": [
     "MARIO",
@@ -24,6 +24,7 @@
     "BASS",
     "RYU HAYABUSA",
     "SOPHIA III",
+    "KIRBY",
     "CHIP",
     "DALE",
     "MIKE JONES",
@@ -50,6 +51,7 @@
     "MAMA"
   ],
   "partners": {
+    "KIRBY": 33,
     "CELESTE MARIO": 18,
     "MADELINE": 20,
     "LEONARDO": 53,
@@ -97,8 +99,8 @@
     "JAY MCCRAY": 49,
     "STEVE HERMANN": 81
   },
-  "accepted": 4692,
-  "locked": 5712,
+  "accepted": 4794,
+  "locked": 5610,
   "confirmation_inputs": [
     "Start",
     "A"
@@ -129,7 +131,7 @@
     24
   ],
   "scope": "Injected roster tuples. Assembled menu including controller ownership and P1 identity restore. FarCall transport simulated. No gameplay or audio playback.",
-  "pending_status_checks": 9384,
+  "pending_status_checks": 9588,
   "camera_decisions": 6048,
   "rescue_scroll": 24,
   "uninstalled_preview_analysis": {
@@ -153,7 +155,6 @@
       "IRON",
       "KAMIKAZE MARIO",
       "KARNOV",
-      "KIRBY",
       "LITTLE MAC",
       "MEGA GIANT MARIO",
       "META KNIGHT",
@@ -214,7 +215,7 @@
         849
       ]
     },
-    "packed_bytes": 800,
+    "packed_bytes": 792,
     "scope": "Recorded menu poses only. No runtime partner or palette qualification."
   },
   "movement_allocation": {
@@ -256,8 +257,214 @@
     "compact_sha256": "64894f853cf156a24858b953fefc8c932a7c3d6d67baefec59bad2e3fb7ccd08"
   },
   "block_arguments": 4096,
-  "P2_form_cases": 4968,
-  "swim_cases": 540,
+  "P2_form_cases": 5076,
+  "swim_cases": 552,
   "pickup_scope": "Natural growth and brick break in both brother orders. Each player collects the fixture 1-Up in all four brother pairings.",
-  "native_scope": "Celeste Mario and Madeline duplicate openings and 1-1 as P2 with each brother. Shared P2 movement. Special abilities unqualified."
+  "sprite_repack": {
+    "reference": "8e658df4703798e7e8da65054909fa94998c96b2aa96d43c855f7a2c7e42f720",
+    "round_trip": true,
+    "unchanged_header_and_CHR": true,
+    "original_record_checks": 756,
+    "released": [
+      {
+        "physical_PRG": 119,
+        "start": "AA5C",
+        "end": "AA96",
+        "bytes": 58
+      },
+      {
+        "physical_PRG": 125,
+        "start": "ACD3",
+        "end": "AD0A",
+        "bytes": 55
+      }
+    ],
+    "reader": {
+      "cases": 3600,
+      "reader_bytes": 98,
+      "reader_SHA256": "d794b183d9962fba672041a5d373b52a742c984e941d77bf6441c8e6ca9ede55",
+      "scope": "OAM, X/Y, zero page and ExRAM equivalence. Direct reader entries. FarCall, interrupts and native runtime pending.",
+      "source_only": true
+    },
+    "callers": {
+      "passed": true,
+      "cases": 1143,
+      "routes": {
+        "Pit": 39,
+        "Mega": 294,
+        "Native": 420,
+        "Turtle": 146,
+        "Ice": 98,
+        "SMB2": 146
+      },
+      "parent_SHA256": "8e658df4703798e7e8da65054909fa94998c96b2aa96d43c855f7a2c7e42f720",
+      "candidate_SHA256": "debe3adeeef93ac5c5fb59b09c149f797b85bc2d64fe3a99fd590606d5041ecc",
+      "released_bytes": 113,
+      "minimum_SP": 239,
+      "maximum_extra_cycles": 224,
+      "FarCallCommon_ROM_bytes": 33,
+      "FarCallCommon_RAM": "015A..<017B",
+      "representative_genuine_farcall_paths": {
+        "Pit": [
+          [
+            237,
+            43922
+          ],
+          [
+            248,
+            44201
+          ],
+          [
+            237,
+            44117
+          ]
+        ],
+        "Mega": [
+          [
+            247,
+            43392
+          ],
+          [
+            237,
+            44117
+          ]
+        ],
+        "Native": [
+          [
+            248,
+            44087
+          ],
+          [
+            237,
+            44117
+          ]
+        ],
+        "Turtle": [
+          [
+            253,
+            44054
+          ],
+          [
+            237,
+            44117
+          ]
+        ],
+        "Ice": [
+          [
+            253,
+            44054
+          ],
+          [
+            237,
+            44117
+          ]
+        ],
+        "SMB2": [
+          [
+            248,
+            43699
+          ],
+          [
+            237,
+            44117
+          ],
+          [
+            237,
+            43376
+          ],
+          [
+            238,
+            43136
+          ]
+        ]
+      },
+      "scratch_boundary_differences": {
+        "Pit:$04": 36,
+        "Pit:$06": 36,
+        "Mega:$04": 294,
+        "Mega:$06": 294,
+        "Native:$06": 420,
+        "Turtle:$04": 144,
+        "Ice:$04": 96,
+        "SMB2:$06": 144
+      },
+      "V_boundary_differences": {},
+      "compared": "Full RAM except actually retired stack $01F0..<$0200, five declared FarCall SMC operands, and $04/$06 temporaries; exact page1 publication fields and A/X/Y/P/SP; exact final mapper tuple/CurrentBank/C; native source pointers and genuine FarCall execution.",
+      "scratch_lifetime": "No $04/$06 read after the common reader returns through the exercised actual caller continuations. Their differing final values are foreground scratch, not preserved output.",
+      "saved_C": "Actual PHA saves the original C tag below nested genuine FarCall frames; literal until original PLA; original C write sequence and final mapping exact.",
+      "limitations": [
+        "The harness ends at the genuine outer FarCall return. Subsequent arbitrary callers and concurrent foreground reuse are outside this typed scratch-lifetime scope.",
+        "No IRQ/NMI injection or native emulator qualification. FarCall SMC, foreground scratch and the saved C frame are not reentrant without the real interrupt save/restore contract."
+      ],
+      "native_qualification": false,
+      "source_only": true
+    },
+    "kirby": {
+      "cases": 504,
+      "native_records": 12,
+      "pages": [
+        340,
+        342
+      ],
+      "worker_bytes": 108,
+      "source_only": true,
+      "FarCall_transport": "simulated",
+      "native_qualification": false
+    }
+  },
+  "renderer_native_tests": {
+    "pit-pair": [
+      "PIT",
+      "GB PIT"
+    ],
+    "cd-pair": [
+      "CHIP",
+      "DALE"
+    ],
+    "js-pair": [
+      "JAY MCCRAY",
+      "STEVE HERMANN"
+    ],
+    "p2-nana": [
+      "MARIO",
+      "LUIGI"
+    ],
+    "p2-leo": [
+      "MARIO",
+      "LUIGI"
+    ],
+    "p2-imajin": [
+      "MARIO",
+      "LUIGI"
+    ],
+    "p2-s2peach": [
+      "MARIO",
+      "LUIGI"
+    ],
+    "p2-bill": [
+      "MARIO",
+      "LUIGI"
+    ],
+    "p2-mega": [
+      "MARIO",
+      "LUIGI"
+    ],
+    "p2-proto": [
+      "MARIO",
+      "LUIGI"
+    ],
+    "p2-kirby": [
+      "MARIO",
+      "LUIGI"
+    ],
+    "kirby-pair": [
+      "KIRBY",
+      "META KNIGHT"
+    ],
+    "stage-kirby": [
+      "MARIO",
+      "LUIGI"
+    ]
+  },
+  "native_scope": "Kirby, Celeste Mario and Madeline duplicate openings and 1-1 as P2 with each brother. Shared P2 movement. Special abilities unqualified. Selected reader regressions only. No full pairwise gameplay or physical console claim."
 }

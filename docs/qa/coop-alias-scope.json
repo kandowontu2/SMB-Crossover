@@ -1,6 +1,119 @@
 {
-  "native_pose_checks": 420,
-  "candidate": "899f7ff5b7bcfd43ad4daf6b7dc91191ba53c82265b8e511dac13d74714a3f59",
+  "reference_pose_checks": 420,
+  "shared_pose_checks": {
+    "passed": true,
+    "cases": 1143,
+    "routes": {
+      "Pit": 39,
+      "Mega": 294,
+      "Native": 420,
+      "Turtle": 146,
+      "Ice": 98,
+      "SMB2": 146
+    },
+    "parent_SHA256": "8e658df4703798e7e8da65054909fa94998c96b2aa96d43c855f7a2c7e42f720",
+    "candidate_SHA256": "debe3adeeef93ac5c5fb59b09c149f797b85bc2d64fe3a99fd590606d5041ecc",
+    "released_bytes": 113,
+    "minimum_SP": 239,
+    "maximum_extra_cycles": 224,
+    "FarCallCommon_ROM_bytes": 33,
+    "FarCallCommon_RAM": "015A..<017B",
+    "representative_genuine_farcall_paths": {
+      "Pit": [
+        [
+          237,
+          43922
+        ],
+        [
+          248,
+          44201
+        ],
+        [
+          237,
+          44117
+        ]
+      ],
+      "Mega": [
+        [
+          247,
+          43392
+        ],
+        [
+          237,
+          44117
+        ]
+      ],
+      "Native": [
+        [
+          248,
+          44087
+        ],
+        [
+          237,
+          44117
+        ]
+      ],
+      "Turtle": [
+        [
+          253,
+          44054
+        ],
+        [
+          237,
+          44117
+        ]
+      ],
+      "Ice": [
+        [
+          253,
+          44054
+        ],
+        [
+          237,
+          44117
+        ]
+      ],
+      "SMB2": [
+        [
+          248,
+          43699
+        ],
+        [
+          237,
+          44117
+        ],
+        [
+          237,
+          43376
+        ],
+        [
+          238,
+          43136
+        ]
+      ]
+    },
+    "scratch_boundary_differences": {
+      "Pit:$04": 36,
+      "Pit:$06": 36,
+      "Mega:$04": 294,
+      "Mega:$06": 294,
+      "Native:$06": 420,
+      "Turtle:$04": 144,
+      "Ice:$04": 96,
+      "SMB2:$06": 144
+    },
+    "V_boundary_differences": {},
+    "compared": "Full RAM except actually retired stack $01F0..<$0200, five declared FarCall SMC operands, and $04/$06 temporaries; exact page1 publication fields and A/X/Y/P/SP; exact final mapper tuple/CurrentBank/C; native source pointers and genuine FarCall execution.",
+    "scratch_lifetime": "No $04/$06 read after the common reader returns through the exercised actual caller continuations. Their differing final values are foreground scratch, not preserved output.",
+    "saved_C": "Actual PHA saves the original C tag below nested genuine FarCall frames; literal until original PLA; original C write sequence and final mapping exact.",
+    "limitations": [
+      "The harness ends at the genuine outer FarCall return. Subsequent arbitrary callers and concurrent foreground reuse are outside this typed scratch-lifetime scope.",
+      "No IRQ/NMI injection or native emulator qualification. FarCall SMC, foreground scratch and the saved C frame are not reentrant without the real interrupt save/restore contract."
+    ],
+    "native_qualification": false,
+    "source_only": true
+  },
+  "candidate": "c85acb0435b3a2a8e6752054e2027e319d780dbc575b4646f796c6f420a914c6",
   "parent": "4eab0d8393ca9ccc43f1454e3aaab0e39b9ac7efc59534f51962ec18d1b53bbe",
   "spans": [
     [
@@ -21,7 +134,7 @@
     [
       109,
       2416,
-      466
+      463
     ],
     [
       126,
@@ -120,8 +233,8 @@
     ],
     [
       109,
-      2882,
-      80
+      2879,
+      83
     ],
     [
       109,
@@ -256,7 +369,7 @@
     [
       78,
       1209,
-      1392
+      1694
     ],
     [
       1,

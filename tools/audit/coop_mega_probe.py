@@ -189,7 +189,7 @@ local previousC
 emu.addMemoryCallback(guarded(function(a)
  if emu.convertAddress(a).address//8192~=109 then return end
  previousC={r(0x7da1),emu.convertAddress(0xc000).address}
-end),emu.callbackType.exec,0xac55)
+end),emu.callbackType.exec,0xacb7)
 emu.addMemoryCallback(guarded(function(a)
  if emu.convertAddress(a).address//8192~=109 then return end
  assert(previousC and previousC[1]==r(0x7da1) and previousC[2]==emu.convertAddress(0xc000).address,'P2 C window restoration')
@@ -265,6 +265,10 @@ end),emu.callbackType.exec,0xa892)
   end
  end
  """)
+    if chip_pair:
+        # An input poll may span two completed logical updates on a
+        # retained frame. Hold each press across separate polling windows.
+        text=text.replace('b=n==35 or','b=(n>=34 and n<=38) or')
     a=text.index('  if n>=30 then assert(qm.bank7')
     b=text.index('  qm.phaseNow=',a)
     observe="""

@@ -34,7 +34,13 @@ end
 def run():
     base=N.Lives.T.B.ROM.read_bytes()
     assert N.H(base) in (C.PARENT,C.FIXED)
-    trial=M.compose(K.probe(base))
+    kernel=K.probe(base)
+    original_pair=M.compose(kernel,expanded=False)
+    ground=M.compose(kernel)
+    from coop_kirby_flight import install as fly
+    trial=bytearray(ground)
+    flight=fly(trial)
+    trial=bytes(trial)
     # E125 playback starts within the protected EB68..EC0B span.
     from coop_nmi import install
     protected=bytearray(base)
@@ -45,6 +51,20 @@ def run():
     from coop_turtles import mount
     turtle_span=mount(protected)
     start=16+125*8192
+    assert original_pair[start:start+8192]==protected[start:start+8192]
+    from coop_partner_extension import install as extend
+    paired=bytearray(original_pair)
+    extension=extend(paired)
+    assert paired==ground
+    for layer in (extension['shared'],extension['kirby'],extension,flight):
+        for record in layer['journal']:
+            pos=record['offset']
+            if (pos-16)//8192!=125:continue
+            data=bytes.fromhex(record['after'])
+            assert protected[pos:pos+len(data)]==bytes.fromhex(record['before'])
+            assert (start+0x880<=pos and pos+len(data)<=start+0xb68 or
+                    start+0xc0b<=pos and pos+len(data)<=start+0xd0a)
+            protected[pos:pos+len(data)]=data
     assert trial[start:start+8192]==protected[start:start+8192]
     offset=16+86*8192
     assert trial[offset:offset+8192]==base[offset:offset+8192]
@@ -90,7 +110,7 @@ def run():
     for bank,start,size in ranges:
         at=16+bank*8192+start
         changed.difference_update(range(at,at+size))
-    assert not changed
+    assert not changed, sorted(changed)[:12]
     single=N.verify_game(trial,names=('GOKU','SAMUS ARAN','MARIO','LUIGI','ROLL',
         'MEGA GIANT MARIO','MADELINE','MR GIMMICK','DONKEY KONG','DONKEY KONG JR','SUNNY','ZELDA II LINK','POPO','NANA'),
         roster_source=C.source_parent(base),receipt_name='coop-solo-native.json')
@@ -127,7 +147,10 @@ end),emu.callbackType.write,0x5117)
     assert report['receipt']['deferred_music']['alias125']['eb84']>0
     print(report['receipt']['deferred_music']['tags'])
     from coop_contact_checks import check_native_poses
-    result=dict(native_pose_checks=check_native_poses(trial),candidate=N.H(trial),parent=N.H(base),spans=ranges,roll_window_bytes=len(roll),
+    from coop_pose_checks import check as check_shared
+    shared=check_shared(original_pair,expanded=True)
+    assert shared['candidate_SHA256']==N.H(ground)==flight['parent_SHA256']
+    result=dict(reference_pose_checks=check_native_poses(original_pair),shared_pose_checks=shared,candidate=N.H(trial),parent=N.H(base),spans=ranges,roll_window_bytes=len(roll),
         DragonPowerBank86=N.H(trial[offset:offset+8192]),single=list(single['rows']),
         scope='Private alias investigation. No installation or exhaustive DMC safety claim.')
     Path('docs/qa/coop-alias-scope.json').write_text(json.dumps(result,indent=2)+'\n')
