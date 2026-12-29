@@ -162,3 +162,67 @@ def check_cpu(draw=False):
                 assert all(cpu.memory[i] == i for i in (0, 1, 3, 5, 6, 7))
             worst = max(worst, cpu.processorCycles-cycles)
     return len(blob), worst
+
+
+def stage_draw(parent):
+    """Mount the worker in memory for CPU checks. No game dispatch or install."""
+    from hashlib import sha256
+    from pathlib import Path
+    from coop_costume_fire import CHILD
+    from coop_mario_kernel import assemble
+    assert sha256(parent).hexdigest() == CHILD
+    p = 1048592 + 214 * 1024
+    cookie = 16 + 84 * 8192 + 0x1eec
+    meta = parent[p-2048:p-1024]
+    scene = Path('tools/reference/mega_giant_mario_selection_1110.s').read_bytes()
+
+    def signature(code):
+        return sha256(meta + code[:512] + bytes([255])*128 + code[640:] + scene).digest()[:8]
+
+    row = bytearray(parent[p:p+1024])
+    assert parent[cookie:cookie+12] == bytes((167, 0, 9, 2)) + signature(row)
+    assert row[0x320:0x330] == bytes.fromhex('0e8ba39003ee8ba32d8ba32d8ea360ff')
+    assert row[0x330:0x380] == bytes([255])*80
+    blob = assemble(draw_source(), 0xa330)
+    assert len(blob) == 79
+    row[0x330:0x37f] = blob
+    trial = bytearray(parent)
+    trial[p:p+1024] = row
+    trial[cookie+4:cookie+12] = signature(row)
+    return bytes(trial)
+
+
+def check_rows(parent):
+    """Run the actual resident clip/rotate leaf with both proposed masks."""
+    from coop_mario_kernel import MPU
+    image = stage_draw(parent)
+    p = 1048592 + 214 * 1024
+    cpu = MPU()
+    cpu.memory[0xa000:0xa400] = image[p:p+1024]
+
+    def call(pc, a):
+        cpu.pc, cpu.a, cpu.sp = pc, a, 244
+        cpu.stPushWord(0x7ffe)
+        for _ in range(150):
+            if cpu.pc == 0x7fff:
+                break
+            cpu.step()
+        assert cpu.pc == 0x7fff and cpu.sp == 244
+        return cpu.a
+
+    count = 0
+    for cursor in (0, *range(16, 256, 4)):
+        for phase in range(16):
+            cpu.x = cursor
+            call(0xa330, phase)
+            for partner, address in enumerate((4, 0xa384)):
+                cpu.memory[0xa38b] = cpu.memory[address]
+                for row in range(8):
+                    clip = (255, 127, 240, 0)[phase % 4]
+                    body = (255, 85, 170, 60)[row % 4]
+                    cpu.memory[0xa38e] = clip
+                    expected = split(cursor, phase, row + 1)[partner]
+                    assert call(0xa320, body) == expected & clip & body
+                    assert cpu.memory[0xa38b] == expected and cpu.x == cursor
+                    count += 1
+    return count
