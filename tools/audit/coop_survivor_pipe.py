@@ -119,7 +119,7 @@ def shortcut(text,kind):
  qm.lastX=u
 """+text[end:]
 
-def native():
+def native(*,builder=build,route=shortcut,receipt='coop-shortcut-pipe.json',description=None):
     import json
     from pathlib import Path
     import coop_private_probe as probe
@@ -127,9 +127,9 @@ def native():
     import coop_body_coins
     from coop_fleet_gate import compact
     base=coop_body_coins.compose()[0]
-    candidate=pole.fixture(build(),'continue')
+    candidate=pole.fixture(builder(),'continue')
     original=probe.native.verify_game
-    path=Path('docs/qa/coop-shortcut-pipe.json')
+    path=Path('docs/qa',receipt)
     def launch(image,**kw):
         assert image==pole.fixture(base,'continue')
         kw['receipt_name']=path.name
@@ -143,10 +143,10 @@ def native():
             paths[name]=q['trace']
         compact(result)
         result['trace']=paths
-        result['scope']='Last-life fixture. P2 presses Down on the fourth pipe and walks right in the underground room, then clears 1-1.'
+        result['scope']=description or 'Last-life fixture. P2 presses Down on the fourth pipe and walks right in the underground room, then clears 1-1.'
         path.write_text(json.dumps(result,separators=(',',':'))+'\n')
         for trace in paths.values():assert trace[-1][9]==6
-    with patch.object(lead,'route',shortcut),patch.object(lead,'verify',check),patch.object(probe.native,'verify_game',launch):
+    with patch.object(lead,'route',route),patch.object(lead,'verify',check),patch.object(probe.native,'verify_game',launch):
         probe.run(expansion=True,fleet='body',natural='lead-watch')
 
 def tile_tests(image):

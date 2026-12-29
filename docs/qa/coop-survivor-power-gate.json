@@ -1,0 +1,51 @@
+{
+  "private_SHA256": "96564e5b1779e2e67ee94bc11b558520cfaac8c70e90a44b9dc78e775416a1b4",
+  "fixture_SHA256": "10cfa73a026ee97f7b05248fc1e200655a65042cc1fb36941d4f00d6d65cce31",
+  "routes": {
+    "MARIO power": {
+      "pipe": 1114,
+      "surface": 1558,
+      "damage": [
+        1627
+      ],
+      "pole": 1929,
+      "reentry": 2979,
+      "rejoin": 3010,
+      "P2_tier": 1,
+      "two_live_shots": false
+    },
+    "LUIGI power": {
+      "pipe": 1114,
+      "surface": 1558,
+      "damage": [
+        1627
+      ],
+      "pole": 1929,
+      "reentry": 2979,
+      "rejoin": 3010,
+      "P2_tier": 1,
+      "two_live_shots": false
+    },
+    "MARIO fire": {
+      "pipe": 1114,
+      "surface": 1558,
+      "damage": [],
+      "pole": 1929,
+      "reentry": 2979,
+      "rejoin": 3010,
+      "P2_tier": 2,
+      "two_live_shots": true
+    },
+    "LUIGI fire": {
+      "pipe": 1114,
+      "surface": 1558,
+      "damage": [],
+      "pole": 1929,
+      "reentry": 2979,
+      "rejoin": 3010,
+      "P2_tier": 2,
+      "two_live_shots": true
+    }
+  },
+  "scope": "Two controller orders, with and without contact damage. Single test-only P2 fire grant at the fourth pipe. P1 returns small. Checks projectile state, not rendered pixels or natural item acquisition."
+}
