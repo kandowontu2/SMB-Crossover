@@ -140,7 +140,13 @@ def check(image):
     assert m[0x9d31]==m[0x9d57]==0x8d
     m[0x9d31]=m[0x9d57]=0x60
     coins=0
-    load(109,'20 85 a9 20 55 ac ad 74 07')
+    # The Kirby pose reader moved the second JSR target from AC55 to
+    # ACB7. The collection entry after both calls stays at AB98.
+    start=16+109*8192+0xb92
+    signature=image[start:start+9]
+    assert signature in (bytes.fromhex('20 85 a9 20 55 ac ad 74 07'),
+                         bytes.fromhex('20 85 a9 20 b7 ac ad 74 07'))
+    assert load(109,signature.hex())==0xab92
     for page in (0,1):
         for scroll in (0,159,160,255):
             for tile in (1,193,194,195,196):

@@ -3,14 +3,17 @@
     "handoff": "docs/qa/madeline-coop-jukebox-progress-1226.md",
     "usage_floor": "Cancelled explicitly by user",
     "nightly": "4eab0d8393ca9ccc43f1454e3aaab0e39b9ac7efc59534f51962ec18d1b53bbe",
-    "next": "Continue simultaneous 2P toward all 102x102 combinations and separate mechanics, powerups, inventories and cooldowns. The private build accepts 102 leads and 47 partners. Kirby now flies as P2 but still needs inhale and copy abilities. Benj-style borrowing works in both directions. P1 spectator and continue, character-specific recovery and independent Celeste and Madeline movement remain incomplete. Keep the solo Downloads nightly and GitHub releases unchanged. The user is handling the Drive update.",
+    "next": "Both controllers have all 102 choices, including doubles. The private 128 KiB image includes P1 spectator, scroll and Start continue. P1 still needs to return to use the pole and pipes. Continue independent abilities, power-ups, palettes and 44 static poses. Keep solo Downloads and releases unchanged. User handles Drive.",
     "private_coop": {
       "path": "build/coop-physics/SMB-Crossover-2P-Physics-MMC5.nes",
-      "SHA256": "c85acb0435b3a2a8e6752054e2027e319d780dbc575b4646f796c6f420a914c6",
-      "scope": "docs/qa/coop-flight-gate.json",
+      "SHA256": "c6ea60c2dde21ace4886f8738a7f29a0f02dec873ab58abcd23fbd5b1d1d5f68",
+      "scope": "docs/qa/coop-expanded-gate.json",
       "controls": "docs/qa/coop-playtest.md",
-      "source": "tools/audit/coop_partner_playtest.py",
-      "roster_missing_P2": 55
+      "source": "tools/audit/coop_expanded_gate.py",
+      "mapper": "build/coop-physics/SMB-Crossover-2P-Physics-MMC5.rbf",
+      "mapper_SHA256": "afc2453385247a8189109c409f3c78a88eff493ea7f840a79b50b340bf5fb943",
+      "mapper_checks": "docs/qa/coop-edn8-bus.json",
+      "roster_missing_P2": 0
     }
   },
   "SESSION_CHECKPOINT_1226": {

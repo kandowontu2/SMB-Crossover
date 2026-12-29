@@ -4,9 +4,15 @@ These controls apply to the private MMC5 co-op candidate. The Downloads nightly 
 
 ## Partner and death playtest
 
-Open `build/coop-physics/SMB-Crossover-2P-Physics-MMC5.nes`. Press Start on controller 2 at the title. Choose P1 first, then use controller 2 to choose P2. Both players may select the same character. The menu accepts 102 leads and 47 partners. Celeste Mario and Madeline still use standard land movement as P2. Their independent dash and climbing are pending.
+Open `build/coop-physics/SMB-Crossover-2P-Physics-MMC5.nes`. Press Start on controller 2 at the title. Choose P1 first, then use controller 2 to choose P2. Both players may select the same character. Both controllers can choose any of the 102 characters. P1 sets the soundtrack. Starting with controller 1 launches solo play.
 
-**Kirby on controller 2** can hold Up to inflate and rise. Release Up to descend. B currently fires the shared ranged shots. Inhale and copy powers are still pending. The controller tests cover flight with Mario, Luigi, Kirby and Meta Knight leading, plus a 1-1 clear and 1-2 reentry with each brother. The menu tests cover all 4,794 accepted pairs, including 47 matching pairs. See [the flight checks](coop-flight-gate.json) for the exact private build and [the preceding checks](coop-partner-gate.json) for earlier tests.
+**On an EverDrive N8 Pro**, copy the private folder with the matching `.nes`, `.rbf` and license together outside EDN8. Open the NES file fresh. The mapper comes from the supplied Planet Mario MMC5 ANS Test 6 folder. Its [bus simulation](coop-edn8-bus.json) covers all 16 RAM banks, the co-op loader's six pages and every sprite page. The physical N8 Pro still needs testing. Mesen uses the NES file by itself. Old save states are incompatible with the expanded RAM layout.
+
+**Coverage.** The [expanded menu and controller checks](coop-expanded-gate.json) cover all 10,404 menu combinations in simulation and the 55 newly available partners in Mesen with Mario leading. This revision uses 128 KiB WRAM. If banks 4 and 12 mirror each other, the startup check leaves solo input active. The title still shows the co-op hint in that case.
+
+**Current limitations.** The 55 new partners use a shared palette and provisional abilities. Eleven have multiple poses. The other 44 move using their standing pose. Celeste Mario and Madeline still use standard land movement as P2. Their independent dash and climbing are pending.
+
+**Kirby on controller 2** can hold Up to inflate and rise. Release Up to descend. B currently fires the shared ranged shots. Inhale and copy powers are still pending. The controller tests cover flight with Mario, Luigi, Kirby and Meta Knight leading, plus a 1-1 clear and 1-2 reentry with each brother. The earlier flight build covered 4,794 menu pairs, including 47 matching pairs. See [the flight checks](coop-flight-gate.json) for the exact private build and [the preceding checks](coop-partner-gate.json) for earlier tests.
 
 With reserve lives available, a defeated player rejoins beside the survivor with temporary protection. Losing both players restarts the stage. The two brothers passed both survivor orders and the team restart in Mesen. The assembled reserve debit was tested separately in both directions. P2 disappears during the delay and P1 uses the native death arc.
 
@@ -14,7 +20,7 @@ Each player starts with two reserves. A 1-Up goes to the player who picks it up.
 
 P2 can press Start to continue after running out of lives, then rejoin P1 with two fresh reserves. The starting-reserve fixtures check borrowing in both directions and P2 continuing with mixed and identical brother pairs. The movement compactor saves 67 bytes, which supplies this continue helper within the existing movement allocation.
 
-Still incomplete are P1's out-of-lives spectator and continue paths and full character-specific recovery. A P1 loss with no available reserves can end the game while P2 is alive. Death timing, music recovery and respawn safety near obstacles still need testing across the roster. See `coop-partner-gate.json` for the tested image and scope.
+If P1 is out of lives and P2 survives, P2 can keep moving and scrolling. Press Start on controller 1 to bring P1 back alongside P2 with two reserves. The level timer pauses while P1 is out. P1 needs to return before using pipes or the flagpole. Respawn positions near obstacles, the death animation and music recovery still need testing across the roster.
 
 ## Land physics playtest
 
@@ -52,11 +58,11 @@ The shared P2 collision routine allows movement above the top brick row and stil
 
 1. Connect standard NES controllers to ports 1 and 2. Press Start on **controller 2** at the title.
 2. When the prompt says **P1**, use controller 1 to choose the lead. Press A or Start to confirm.
-3. When the prompt says **P2**, release Start and use controller 2 to choose a partner. Select cycles supported alternates. Confirm an **OK** entry with A or Start. **LOCK** means that partner is unavailable.
+3. When the prompt says **P2**, release Start and use controller 2 to choose a partner. Select cycles alternates. Confirm with A or Start.
 
 P1 sets the soundtrack. The players can pass through each other. When P2 trails at the left edge, the camera stops and P1 waits near mid-screen. When P2 leads, they can walk to the right edge while P1 catches up. Falling into a pit or taking damage can still bring P2 back to P1.
 
-If P1 chose an alternate like Rogue Dawn and the same slot says **LOCK** for P2, press Select on controller 2 to cycle back to Samus. The same works for Simon, Rygar, Scrooge, Bass, Ryu and Sophia. P1 keeps their original choice.
+To use two different characters in one slot, press Select on controller 2 after P1 confirms. For example, P1 can keep Rogue Dawn and P2 can switch to Samus.
 
 To play as two Marios or two Luigis, confirm the same choice on controller 2 without pressing Select. P2 uses a separate sprite palette. The opening and stage checks are in `coop-mirror.json` and `coop-mirror-stage.json`.
 
@@ -105,7 +111,7 @@ All 16 final SMB2 and Doki Doki Panic partner routes with Mario and Luigi reache
 
 Mesen reached 1-2 with Mario and Luigi each leading Samus, Bill and Lance. Luigi with Lance lost one life. The stage checks verify the lead, music owner, P2 identity and graphics page mappings during reentry. See `coop-stage-samus.json`, `coop-stage-bill.json` and `coop-stage-lance.json`.
 
-The private build checks each named lead against every named partner with both Start and A. The results in `coop-menu-matrix.json` cover the OK and LOCK text, controller ownership, Select availability and restoration of the saved lead fields. This simulation sets the cursor directly. The separate Mesen test in `coop-cursor.json` starts from one lead per slot and uses controller two to visit every supported partner before starting with Mario. It does not establish a stage clear for each pairing.
+The [current menu matrix](coop-expanded-source.json) checks A and Start for each pairing and restoration of the saved P1 identity. The [opening tests](coop-expanded-openings.json) use real controller inputs to verify the 55 added partners with Mario leading. Full game coverage of every pairing remains open.
 
 Mesen verified independent and simultaneous strokes in both Mario/Luigi orders on an earlier build. The test ROM redirects the opening area to the 2-2 water room, so the entry pipe and full crossing remain untested. See `coop-swim.json`. Separate simulated checks cover 41 movement IDs, three form values and four gravity phases. Pit and GB Pit share a movement ID.
 

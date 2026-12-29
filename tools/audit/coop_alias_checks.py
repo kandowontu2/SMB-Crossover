@@ -111,9 +111,20 @@ def run():
         at=16+bank*8192+start
         changed.difference_update(range(at,at+size))
     assert not changed, sorted(changed)[:12]
+    single,report=regress(base,trial)
+    from coop_contact_checks import check_native_poses
+    from coop_pose_checks import check as check_shared
+    shared=check_shared(original_pair,expanded=True)
+    assert shared['candidate_SHA256']==N.H(ground)==flight['parent_SHA256']
+    result=dict(reference_pose_checks=check_native_poses(original_pair),shared_pose_checks=shared,candidate=N.H(trial),parent=N.H(base),spans=ranges,roll_window_bytes=len(roll),
+        DragonPowerBank86=N.H(trial[offset:offset+8192]),single=list(single['rows']),
+        scope='Private alias investigation. No installation or exhaustive DMC safety claim.')
+    Path('docs/qa/coop-alias-scope.json').write_text(json.dumps(result,indent=2)+'\n')
+
+def regress(base,trial,prefix='coop-'):
     single=N.verify_game(trial,names=('GOKU','SAMUS ARAN','MARIO','LUIGI','ROLL',
         'MEGA GIANT MARIO','MADELINE','MR GIMMICK','DONKEY KONG','DONKEY KONG JR','SUNNY','ZELDA II LINK','POPO','NANA'),
-        roster_source=C.source_parent(base),receipt_name='coop-solo-native.json')
+        roster_source=C.source_parent(base),receipt_name=prefix+'solo-native.json')
     original=O.controller
     def observer(*a,**kw):
         text=original(*a,**kw)
@@ -142,16 +153,10 @@ end),emu.callbackType.write,0x5117)
 """+alias_guard('exec','read')
     cases=[dict(route="Down from initial row through first wrap",kind=0,cue=0)]
     with patch.object(O,'controller',observer):
-        report=O.verify(trial,cases,receipt_name='coop-alias-sound.json')
+        report=O.verify(trial,cases,receipt_name=prefix+'alias-sound.json')
     assert report["receipt"]["deferred_music"]["wrap"]==len(report["receipt"]["deferred_music"]["loads"])
     assert report['receipt']['deferred_music']['alias125']['eb84']>0
     print(report['receipt']['deferred_music']['tags'])
-    from coop_contact_checks import check_native_poses
-    from coop_pose_checks import check as check_shared
-    shared=check_shared(original_pair,expanded=True)
-    assert shared['candidate_SHA256']==N.H(ground)==flight['parent_SHA256']
-    result=dict(reference_pose_checks=check_native_poses(original_pair),shared_pose_checks=shared,candidate=N.H(trial),parent=N.H(base),spans=ranges,roll_window_bytes=len(roll),
-        DragonPowerBank86=N.H(trial[offset:offset+8192]),single=list(single['rows']),
-        scope='Private alias investigation. No installation or exhaustive DMC safety claim.')
-    Path('docs/qa/coop-alias-scope.json').write_text(json.dumps(result,indent=2)+'\n')
+    return single,report
+
 if __name__=='__main__':run()

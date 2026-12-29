@@ -102,7 +102,11 @@ def check_swimming(image):
                 cases+=1
     return cases
 
-def run(fire=False,both=False,impact=False,natural=False,guests=False,luigi=False,mega=False,camera=False,stage=False,alt=None,delay=0,shell=False,mirror=False,tour=False,physics=False,partner_scan=False,flight=False):
+def run(fire=False,both=False,impact=False,natural=False,guests=False,luigi=False,mega=False,camera=False,stage=False,alt=None,delay=0,shell=False,mirror=False,tour=False,physics=False,partner_scan=False,flight=False,spectator=False,expansion=False,fleet=False):
+    if fleet:assert expansion
+    lead_out=natural in ('lead-continue','lead-watch','lead-scroll')
+    if lead_out:assert spectator or expansion
+    custom=isinstance(expansion,str)
     fire=fire or impact
     fire=fire or both
     receipt="coop-four-shots.json" if both else "coop-fire-fixture.json" if fire else "coop-private-probe.json"
@@ -203,6 +207,36 @@ def run(fire=False,both=False,impact=False,natural=False,guests=False,luigi=Fals
     from coop_mario_kernel import probe
     from coop_pair_menu import compose
     image=compose(probe(parent))
+    if expansion:
+        from coop_expansion import compose as expand
+        from coop_kirby_flight import install as inflate
+        from roster_madeline_1226 import roster
+        assert not any((flight,spectator,fire,shell,stage=='powered',mega=='helmet'))
+        if custom:assert not any((natural,tour,guests,alt,mega,camera,physics)) and stage in (False,True)
+        rows=roster(roster_base)
+        active=bytearray(image)
+        inflate(active)
+        image,extended=expand(bytes(active),rows,full=True)
+        if fleet:
+            from coop_fleet import apply
+            image,extended=apply(image,extended)
+        if lead_out:
+            from coop_rejoin import fixture
+            image=fixture(image,'continue')
+            receipt='coop-'+natural+('-mirror' if mirror else '')+'.json'
+    if spectator:
+        assert not (shell or fire or flight or stage=='powered' or mega=='helmet')
+        from coop_kirby_flight import install as inflate
+        from coop_lead_spectator import install as lead
+        active=bytearray(image)
+        inflate(active)
+        lead(active)
+        image=bytes(active)
+        if lead_out:
+            from coop_rejoin import fixture
+            image=fixture(image,'continue')
+            receipt='coop-'+natural+('-mirror' if mirror else '')+'.json'
+        receipt=receipt.replace('coop-','coop-spectator-',1)
     if natural in ('borrow','lead-borrow','continue'):
         from coop_rejoin import fixture
         image=fixture(image,natural)
@@ -280,9 +314,13 @@ bpl @fixture
         image=bytes(active)
         if flight=='up':assert mega in ('kirby','kirbypair') and not stage
         receipt=receipt.replace('coop-','coop-'+('up-' if flight=='up' else 'flight-'),1)
+    if expansion:
+        receipt='coop-expanded-pilot.json' if custom else receipt.replace('coop-','coop-all-',1)
+        if custom and stage:receipt='coop-all-traverse-'+expansion.lower().replace(' ','-')+'.json'
+        if fleet:receipt=receipt.replace('coop-all-', 'coop-fleet-')
     def controller(*args,**kwargs):
         text=original(*args,**kwargs)
-        if natural in ('lead-borrow','continue'):
+        if natural in ('lead-borrow','continue') or lead_out:
             seed="r(0x75f)==2 and r(0x754)==5"
             assert text.count(seed)==1
             text=text.replace(seed,"r(0x75f)==0 and r(0x754)==5")
@@ -346,7 +384,10 @@ end),emu.eventType.inputPolled)
         if not any((physics,guests,stage,camera,alt,mega,natural,shell,fire)):
             text=text.replace('right=n>=70 and n<103','right=n>=70 and n<84').replace('left=n>=121 and n<140','left=n>=99 and n<139')
         if physics:text=coop_land_native.route(text,args[1]['name'],physics)
-        if mirror and not twins:
+        if custom:
+            from coop_expansion_native import route as expanded_route
+            text=expanded_route(text,args[1],rows[expansion],extended,stage)
+        if mirror and not twins and not custom:
             a=text.index(' for cycle=1,12 do')
             b=text.index(" assert(r(0x6002)==",a)
             text=text[:a]+text[b:]
@@ -417,6 +458,9 @@ end),emu.eventType.endFrame)
             if mega in MODES:from coop_smb2 import route
             if mega in ('kirby','kirbypair'):from coop_kirby_native import route
             text=route(text,args[1],mega)
+            if expansion and mega in ('kirby','kirbypair'):
+                # The Select alternate at this slot, Meta Knight, is now playable.
+                text=text.replace("checkTurn('P2','LOCK')","checkTurn('P2','OK  ')")
             if flight=='up':
                 from coop_kirby_native import flight_route
                 text=flight_route(text)
@@ -493,7 +537,7 @@ end),emu.eventType.endFrame)
 """+text[b:]
         elif extra_stage:
             text=extra_stage.route(text,alt) if alt else extra_stage.route(text,args[1],mega)
-        elif stage:
+        elif stage and not custom:
             from coop_stage import route
             if alt:
                 text=text.replace('#qm.stage_Main_costs>=225','#qm.stage_Main_costs>=186').replace('#audio.frames<=290','#audio.frames<=192')
@@ -502,14 +546,17 @@ end),emu.eventType.endFrame)
             if mirror:text=text.replace('x>=1880 and (x<1900','x>=1914 and (x<1950')
         if natural:
             from coop_natural import route
-            if natural in ('rejoin','lead-loss','wipe','borrow','lead-borrow','continue'):from coop_rejoin import route
+            if natural in ('rejoin','lead-loss','wipe','borrow','lead-borrow','continue') or lead_out:from coop_rejoin import route
             text=route(text)
             if natural=='continue':
                 text=text.replace('right=n>=80 and n<340','start=n>=500 and n<504,right=n>=80 and n<340')
             if natural=='wipe':
                 text=text.replace('right=n>14 and px<130,a=jump','right=(n>14 and px<130) or (n>245 and n<325)')
-            if natural in ('lead-loss','lead-borrow'):
+            if natural in ('lead-loss','lead-borrow') or lead_out:
                 text=text.replace('right=n>14 and px<130,a=jump','right=n>14 and n<250').replace('right=n>=80 and n<340','right=n>=30 and n<90')
+            if lead_out:
+                from coop_lead_native import route as watch
+                text=watch(text,natural)
             if natural in ('life','life-p1'):
                 from coop_natural import life_fixture
                 text=life_fixture(text)
@@ -555,9 +602,16 @@ end),emu.eventType.endFrame)
         return launch(cmd,*a,**kw)
     with patch.object(subprocess,"Popen",dual),patch.object(native.Lives,'controller',controller):
         names=(('MADELINE' if alt=='madeline' else 'CELESTE MARIO'),) if twins else coop_land_native.LEADS if physics else guests or ('MARIO','LUIGI')
+        if custom:names=(expansion if mirror else 'MARIO',)
         result=native.verify_game(image,names=names,roster_source=roster_base,
             receipt_name=receipt)
+    if custom:
+        from coop_expansion_native import verify as expanded_verify
+        return expanded_verify(result,expansion,extended,names[0],stage)
     if partner_scan:return result
+    if lead_out:
+        from coop_lead_native import verify
+        return verify(result,natural,receipt)
     if physics:return coop_land_native.check(result,receipt,physics)
     if shell:
         from coop_shell_probe import check
@@ -811,16 +865,20 @@ def check_contacts():
                 assert not m[0x105] and not m[0x5da8] and m[0x5d9f]==4
     return 48
 
-def check_forms(image,all_partners=False):
+def check_forms(image,all_partners=False,extended=()):
     """Run assembled contact and rendering. Stub only the Ryu-specific erase extension."""
     from coop_mario_kernel import SOURCE,assemble
     from py65.devices.mpu6502 import MPU
     contact=assemble('contact:'+SOURCE.split('contact:')[1].replace('.org ac0b',''),0xb800)
     from coop_menu_matrix import PARTNERS
+    from coop_full_selector import EXTENDED
+    assert not set(extended).intersection(PARTNERS)
+    if extended:assert all_partners
     count=0
     for p1 in (0,1,2):
-        for name in (PARTNERS if all_partners else ('MARIO','LUIGI')):
-            guest=PARTNERS[name]
+        for name in ((*PARTNERS,*extended) if all_partners else ('MARIO','LUIGI')):
+            guest=PARTNERS.get(name,EXTENDED)
+            variant=extended.index(name) if guest==EXTENDED else int(name=='GB PIT')
             for face in (0,64):
                 for item in ((0,1,3) if all_partners else (0,1)):
                     for slot in range(6):
@@ -832,7 +890,7 @@ def check_forms(image,all_partners=False):
                         m[0x9fdd]=0x60
                         m[0xb800:0xb800+len(contact)]=contact
                         m[0x75b],m[0x768],m[0x5da2]=p1,guest,face
-                        m[0x76b]=int(name=='GB PIT')
+                        m[0x76b]=variant
                         if item==3:
                             m[0x5daa]=2-p1
                             m[0x766],m[0x75f]=(0,2,127)[p1],6
@@ -855,7 +913,7 @@ def check_forms(image,all_partners=False):
                             assert m[0x5daa]==2-p1 and m[0x75b]==p1
                             assert m[0x10+slot]==0 and m[0x10d+slot]==11 and m[0x129+slot]==42
                             assert m[0x766]==(1,3,127)[p1] and m[0x75f]==6 and m[0x104]&64
-                            assert m[0x768]==guest and m[0x76b]==int(name=='GB PIT')
+                            assert m[0x768]==guest and m[0x76b]==variant
                             invoke(0xb800)
                             assert not m[0x5dab]
                             count+=1
@@ -869,7 +927,7 @@ def check_forms(image,all_partners=False):
                         m[0x10+slot],m[0x17+slot],m[0x1f+slot]=1,6,0
                         invoke(0xb800)
                         assert m[0x5daa]==item and m[0x75b]==p1
-                        assert m[0x768]==guest and m[0x76b]==int(name=='GB PIT')
+                        assert m[0x768]==guest and m[0x76b]==variant
                         count+=1
     return count
 

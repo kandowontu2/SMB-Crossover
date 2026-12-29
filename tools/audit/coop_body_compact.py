@@ -1,0 +1,262 @@
+"""Portable alternative P2 body representation with shared geometry.
+
+No installer, allocation, ROM output or changes to the existing worker.
+The public compile_worker/registry/check API matches coop_multibody. Every
+stored pose expands byte-for-byte into its existing packed representation.
+Only $04..$0B scratch is used; geometry lives in the immutable worker blob.
+"""
+from hashlib import sha256
+from unittest.mock import patch
+
+import coop_multibody as Original
+from coop_mario_kernel import assemble
+from coop_multibody_sources import STATES, mirror
+
+REFERENCE_COMPILE = Original.compile_worker
+registry = Original.registry
+
+
+def source():
+    marker = 'pla\nand #$3f\nsta $05\n'
+    assert Original.SOURCE.count(marker) == 1
+    prefix = Original.SOURCE.split(marker, 1)[0]
+    return prefix + """
+pla
+and #$3f
+sta $0b
+iny
+lda ($09),y
+tax
+lda ${geo_lo:04x},x
+sta $04
+lda ${geo_hi:04x},x
+sta $05
+iny
+ldx #$10
+scan:
+lda $0200,x
+cmp #$f0
+bcs @write
+jmp @next
+write:
+lda ($09),y
+ora #$c1
+sta $0201,x
+lda ($09),y
+and #$c0
+eor $08
+sta $06
+lda ($09),y
+and #$01
+asl a
+asl a
+asl a
+asl a
+asl a
+ora $06
+sta $06
+sty $07
+tya
+sec
+sbc #$03
+asl a
+tay
+lda ($04),y
+pha
+lsr a
+lsr a
+lsr a
+lsr a
+lsr a
+lsr a
+tay
+lda ${palette:04x},y
+ora $06
+sta $0202,x
+ldy $07
+pla
+and #$3f
+sta $06
+lda $5d9e
+sec
+sbc $06
+sta $0200,x
+tya
+sec
+sbc #$03
+asl a
+tay
+iny
+lda $08
+beq @nativeX
+lda #$08
+sec
+sbc ($04),y
+jmp @positionX
+nativeX:
+lda ($04),y
+positionX:
+clc
+bmi @negative
+adc $5d9d
+bcs @hide
+bcc @save
+negative:
+adc $5d9d
+bcs @save
+hide:
+lda #$f8
+sta $0200,x
+save:
+sta $0203,x
+ldy $07
+iny
+dec $0b
+beq @done
+next:
+inx
+inx
+inx
+inx
+beq @done
+jmp @scan
+done:
+rts
+"""
+
+
+def geometry(record):
+    """Native palette-role/Y and signed X bytes, in unchanged piece order."""
+    assert len(record) == 2 + (record[1] & 63) * 3
+    return bytes(value for j in range(2, len(record), 3)
+                 for value in record[j + 1:j + 3])
+
+
+def compile_worker(image, base=0xA000, *, names=None, palette_map=(1, 1, 1, 1), all_partners=False):
+    """Return the API-compatible compact alternative, without installing it."""
+    reference = REFERENCE_COMPILE(image, base, names=names, palette_map=palette_map,
+                                  all_partners=all_partners)
+    names = reference['names']
+    plans, record_dict, geometry_dict, profile_dict, named_profiles = [], {}, {}, {}, []
+    for name in names:
+        profile = reference['profiles'][name]
+        native_left = any(profile['frames'][state, 1] != mirror(profile['frames'][state, 0])
+                          for state in STATES)
+        states = STATES if profile['animated'] else STATES[:1]
+        faces = (0, 1) if native_left else (0,)
+        frame_records = tuple(profile['frames'][state, face] for state in states for face in faces)
+        flags = int(profile['animated']) | (int(profile['idle_cycle']) << 1) | (int(native_left) << 2)
+        key = flags, frame_records
+        if key not in profile_dict:
+            profile_dict[key] = len(plans)
+            plans.append((flags, frame_records))
+        named_profiles.append(profile_dict[key])
+        for record in frame_records:
+            record_dict.setdefault(record, None)
+            g = geometry(record)
+            geometry_dict.setdefault(g, len(geometry_dict))
+    assert len(geometry_dict) <= 256
+    template = source()
+    params = dict(count=len(names), lo=0xFE00, hi=0xFE40, palette=0xFE80,
+                  geo_lo=0xFE84, geo_hi=0xFEC0)
+    dummy = assemble(template.format(**params), base)
+    params['lo'] = base + len(dummy)
+    params['hi'] = params['lo'] + len(names)
+    params['palette'] = params['hi'] + len(names)
+    params['geo_lo'] = params['palette'] + 4
+    params['geo_hi'] = params['geo_lo'] + len(geometry_dict)
+    cursor = params['geo_hi'] + len(geometry_dict)
+    plan_addresses = []
+    for flags, frame_records in plans:
+        plan_addresses.append(cursor)
+        cursor += 1 + 2 * len(frame_records)
+    geometry_addresses = []
+    for g in geometry_dict:
+        geometry_addresses.append(cursor)
+        cursor += len(g)
+    compact_records = {}
+    for record in record_dict:
+        g = geometry(record)
+        payload = record[:2] + bytes((geometry_dict[g],)) + record[2::3]
+        assert len(payload) == 3 + (record[1] & 63)
+        # Expansion preserves every CHR/count/header, tile, flip, priority,
+        # original palette role, signed coordinate and piece ordering byte.
+        expanded = bytearray(payload[:2])
+        for j, tile in enumerate(payload[3:]):
+            expanded.extend((tile, *g[2 * j:2 * j + 2]))
+        assert bytes(expanded) == record
+        record_dict[record] = cursor
+        compact_records[record] = payload
+        cursor += len(payload)
+    code = assemble(template.format(**params), base)
+    assert len(code) == len(dummy)
+    blob = bytearray(code)
+    pointers = [plan_addresses[index] for index in named_profiles]
+    blob.extend(p & 255 for p in pointers)
+    blob.extend(p >> 8 for p in pointers)
+    blob.extend(palette_map)
+    blob.extend(p & 255 for p in geometry_addresses)
+    blob.extend(p >> 8 for p in geometry_addresses)
+    for address, (flags, frame_records) in zip(plan_addresses, plans):
+        assert base + len(blob) == address
+        blob.append(flags)
+        for record in frame_records:
+            pointer = record_dict[record]
+            blob.extend((pointer & 255, pointer >> 8))
+    for address, g in zip(geometry_addresses, geometry_dict):
+        assert base + len(blob) == address
+        blob.extend(g)
+    for record, address in record_dict.items():
+        assert base + len(blob) == address
+        blob.extend(compact_records[record])
+    assert base + len(blob) == cursor and base + len(blob) <= 0xC000
+    geom_bytes = sum(map(len, geometry_dict))
+    compact_bytes = sum(map(len, compact_records.values()))
+    profile_bytes = sum(1 + 2 * len(v) for _, v in plans)
+    result = dict(reference)
+    if len(blob) >= reference['bytes']:
+        result.update(reference_bytes=reference['bytes'], saved_bytes=0,
+                      reference_SHA256=reference['SHA256'], geometry_bytes=0,
+                      geometry_count=0, geometry_pointer_bytes=0,
+                      compact_record_bytes=reference['record_bytes'], profile_count=len(names),
+                      expanded_record_comparisons=len(record_dict),
+                      representation='Original packed records are smaller for this selection')
+        return result
+    result.update(blob=bytes(blob), entry=base, palette_address=params['palette'],
+                  bytes=len(blob), code_bytes=len(code), profile_bytes=profile_bytes,
+                  record_bytes=compact_bytes + geom_bytes + 2 * len(geometry_dict),
+                  geometry_bytes=geom_bytes, geometry_count=len(geometry_dict),
+                  geometry_pointer_bytes=2 * len(geometry_dict),
+                  compact_record_bytes=compact_bytes,
+                  record_count=len(record_dict), profile_count=len(plans),
+                  reference_bytes=reference['bytes'], saved_bytes=reference['bytes'] - len(blob),
+                  reference_SHA256=reference['SHA256'], SHA256=sha256(blob).hexdigest(),
+                  representation='Shared immutable palette-role/Y/X geometry and per-pose native tile bytes',
+                  expanded_record_comparisons=len(record_dict), source_only=True,
+                  allocated=False, native_qualification=False)
+    assert result['profiles'] == reference['profiles']
+    assert result['repack'] == reference['repack']
+    assert result['names'] == reference['names']
+    return result
+
+
+def report(module):
+    result = Original.report(module)
+    for key in ('reference_bytes', 'saved_bytes', 'reference_SHA256', 'geometry_count',
+                'geometry_bytes', 'geometry_pointer_bytes', 'compact_record_bytes',
+                'profile_count', 'expanded_record_comparisons', 'representation'):
+        result[key] = module[key]
+    return result
+
+
+def check(image, *, base=0xA000, all_partners=False):
+    """Run all unchanged existing cases against the compact assembled worker."""
+    module = compile_worker(image, base, all_partners=all_partners)
+    with patch.object(Original, 'compile_worker', compile_worker):
+        result = Original.check(image, base=base, all_partners=all_partners)
+    result.update(reference_bytes=module['reference_bytes'], saved_bytes=module['saved_bytes'],
+                  reference_SHA256=module['reference_SHA256'], compact_SHA256=module['SHA256'],
+                  geometry_count=module['geometry_count'],
+                  expanded_record_comparisons=module['expanded_record_comparisons'],
+                  original_test_cases_unmodified=True)
+    return result

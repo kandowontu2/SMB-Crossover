@@ -1,0 +1,25 @@
+{
+  "64": {
+    "receipt": {
+      "ROM_SHA256": "1dae6c6c40520003eddff4b14d43dc0dc8d056ee2c3129c2c1cb2fd48645ced2",
+      "passed": true,
+      "frames": 499,
+      "mismatch": "1111111100000000111111110000000011111111000000001111111100000000"
+    },
+    "runner": "8b92daa209ee5052845e02a663aeb1afd6194eca55d86e6628c51114c61da0a9",
+    "observer": "a8e6e705f2f5dd60138c4967507605932e36c0d7a343cbae78b00c51027ac8f1"
+  },
+  "128": {
+    "receipt": {
+      "ROM_SHA256": "cd369c7b64df43174450ce7441ac498b35c99bf710e8cf0337f6f82e5100a86b",
+      "passed": true,
+      "frames": 455,
+      "mismatch": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "runner": "8b92daa209ee5052845e02a663aeb1afd6194eca55d86e6628c51114c61da0a9",
+    "observer": "a8e6e705f2f5dd60138c4967507605932e36c0d7a343cbae78b00c51027ac8f1"
+  },
+  "scope": "Synthetic MMC5 cartridge, no game changes. Write all 16 banks via $5115. Read each byte via $5113, $5114, $5115 and $5116. A one indicates a bank mismatch. No physical EverDrive qualification.",
+  "written_per_run": 131072,
+  "compared_per_run": 524288
+}

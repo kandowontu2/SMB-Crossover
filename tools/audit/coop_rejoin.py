@@ -31,7 +31,11 @@ rts
 
 def worker():
     from coop_mario_kernel import assemble
-    return assemble("""
+    return assemble(worker_source(),0xca29)
+
+
+def worker_source():
+    return """
 lda $0f
 cmp #$06
 bne @partner
@@ -168,7 +172,7 @@ mirror:
 sbc #$0a
 clc
 rts
-""",0xca29)
+"""
 
 def continue_partner():
     """Use only the partner's existing reserves and delay fields."""
@@ -197,12 +201,21 @@ def fixture(image,kind):
         from coop_mario_kernel import assemble
         from coop_pair_menu import COMMIT
         seed=assemble(COMMIT,0xab3f)
-        assert image.count(seed)==1 and seed.count(bytes.fromhex('8c6607'))==1
-        # A is the zero CV3 alternate for Mario/Luigi. Keep Y=2 to
-        # restore all three fields of the parked P1 menu snapshot.
-        image=image.replace(seed,seed.replace(bytes.fromhex('8c6607'),bytes.fromhex('8d6607')))
+        if image[10]==11:
+            # The 128 KiB selector initializes P2 in the verified CHR
+            # packet. Edit that initial grant only, before boot readback.
+            seed=bytes.fromhex('a9028d6607a9c28d6707ee6a0760')
+            assert image.count(seed)==1 and image.index(seed)>16+128*8192
+            image=image.replace(seed,b'\xa9\x00'+seed[2:])
+        else:
+            assert image.count(seed)==1 and seed.count(bytes.fromhex('8c6607'))==1
+            # A is the zero CV3 alternate for Mario/Luigi. Keep Y=2 to
+            # restore all three fields of the parked P1 menu snapshot.
+            image=image.replace(seed,seed.replace(bytes.fromhex('8c6607'),bytes.fromhex('8d6607')))
     if kind in ('lead-borrow','continue'):
-        seed=bytes.fromhex('a9028d5f07')
+        # The lead continue path also grants two reserves. Only edit the
+        # initial new-game grant, leaving both continue routines intact.
+        seed=bytes.fromhex('a9028d5f078d6607a9008d7507')
         assert image.count(seed)==1
         image=image.replace(seed,b'\xa9\x00'+seed[2:])
     return image
