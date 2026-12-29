@@ -359,7 +359,7 @@ def route(text,mode=True):
         script=script.replace('right=n>14 and x<285,a=gap<55','right=n>=245,a=gap<55').replace('right=n>=190,a=n>=312','right=n>14 and n<245')
     return script
 
-def check(result,mode=True):
+def check(result,mode=True,*,receipt=None):
     if mode=='warp':
         for name,v in result['rows'].items():
             q=v['receipt']['qm']
@@ -370,7 +370,7 @@ def check(result,mode=True):
                        for n,x,y,cam,u,v,state,world,tile in q['route']),name
         result['scope']='First area byte changed to underground 1-2. Controller-driven roof traversal to a warp pipe.'
         key='warp' if set(result['rows'])=={'KIRBY'} else 'warp-ships'
-        Path(f'docs/qa/coop-{key}.json').write_text(json.dumps(result,separators=(',',':'))+'\n')
+        Path('docs/qa',receipt or f'coop-{key}.json').write_text(json.dumps(result,separators=(',',':'))+'\n')
         return
     if mode=='sky':
         from coop_guests import VEHICLES
@@ -381,7 +381,7 @@ def check(result,mode=True):
             assert all(p[4:]==[1,8] for p in route)
             assert min(p[3] for p in route)<=8 and route[-1][3]>=40
         result['scope']='Hold Up above the first terrain row and descend without screen wrap in 1-1.'
-        Path('docs/qa/coop-sky.json').write_text(json.dumps(result,separators=(',',':'))+'\n')
+        Path('docs/qa',receipt or 'coop-sky.json').write_text(json.dumps(result,separators=(',',':'))+'\n')
         return
     for name,v in result['rows'].items():
         q=v['receipt']['qm']
@@ -411,7 +411,7 @@ def check(result,mode=True):
         assert set(result['rows'])==set(VEHICLES)
         result['scope']='Ship auto-scroll stops for idle P2, resumes on movement, then stops again.'
     suffix={True:'','reverse':'-reverse','ships':'-ships'}[mode]
-    Path(f'docs/qa/coop-camera{suffix}.json').write_text(json.dumps(result,separators=(',',':'))+'\n')
+    Path('docs/qa',receipt or f'coop-camera{suffix}.json').write_text(json.dumps(result,separators=(',',':'))+'\n')
 
 if __name__=='__main__':
     from coop_private_probe import run

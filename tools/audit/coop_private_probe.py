@@ -104,6 +104,7 @@ def check_swimming(image):
 
 def run(fire=False,both=False,impact=False,natural=False,guests=False,luigi=False,mega=False,camera=False,stage=False,alt=None,delay=0,shell=False,mirror=False,tour=False,physics=False,partner_scan=False,flight=False,spectator=False,expansion=False,fleet=False):
     if fleet:assert expansion
+    if stage=='rescue':assert fleet and mirror and expansion is True and not natural
     lead_out=natural in ('lead-continue','lead-watch','lead-scroll')
     if lead_out:assert spectator or expansion
     custom=isinstance(expansion,str)
@@ -196,8 +197,9 @@ def run(fire=False,both=False,impact=False,natural=False,guests=False,luigi=Fals
     elif mirror and natural:
         receipt=receipt.replace('.json','-mirror.json')
     elif mirror:
-        assert not any((fire,natural,guests,luigi,mega,camera,alt,delay,shell)) and stage in (False,True)
+        assert not any((fire,natural,guests,luigi,mega,camera,alt,delay,shell)) and stage in (False,True,'rescue')
         receipt='coop-mirror-stage.json' if stage else 'coop-mirror.json'
+        if stage=='rescue':receipt='coop-rescue-stage.json'
     if delay:
         assert guests==('SUNNY',) and luigi and delay in (1,7,19)
         receipt=f'coop-sunny-wait-{delay}.json'
@@ -211,7 +213,8 @@ def run(fire=False,both=False,impact=False,natural=False,guests=False,luigi=Fals
         from coop_expansion import compose as expand
         from coop_kirby_flight import install as inflate
         from roster_madeline_1226 import roster
-        assert not any((flight,spectator,fire,shell,stage=='powered',mega=='helmet'))
+        assert not any((spectator,fire,shell,stage=='powered',mega=='helmet'))
+        if flight:assert flight=='up' and mega in ('kirby','kirbypair') and not stage
         if custom:assert not any((natural,tour,guests,alt,mega,camera,physics)) and stage in (False,True)
         rows=roster(roster_base)
         active=bytearray(image)
@@ -307,7 +310,7 @@ bpl @fixture
     if partner_scan:
         assert guests and not any((fire,mega,luigi,camera,stage,alt,shell,tour,physics))
         receipt='coop-partner-scan.json'
-    if flight:
+    if flight and not expansion:
         from coop_kirby_flight import install
         active=bytearray(image)
         install(active)
@@ -315,6 +318,7 @@ bpl @fixture
         if flight=='up':assert mega in ('kirby','kirbypair') and not stage
         receipt=receipt.replace('coop-','coop-'+('up-' if flight=='up' else 'flight-'),1)
     if expansion:
+        if flight=='up':receipt=receipt.replace('coop-','coop-up-',1)
         receipt='coop-expanded-pilot.json' if custom else receipt.replace('coop-','coop-all-',1)
         if custom and stage:receipt='coop-all-traverse-'+expansion.lower().replace(' ','-')+'.json'
         if fleet:receipt=receipt.replace('coop-all-', 'coop-fleet-')
@@ -542,6 +546,15 @@ end),emu.eventType.endFrame)
             if alt:
                 text=text.replace('#qm.stage_Main_costs>=225','#qm.stage_Main_costs>=186').replace('#audio.frames<=290','#audio.frames<=192')
             text=route(text,stage=='powered',alt or mega)
+            if fleet and mirror and stage is True:
+                # Keep the late jump for the separate recovery run.
+                text=text.replace('qm.hold=x<1760 and -10 or n+12',
+                                  'qm.hold=(x>=1745 and x<1765) and n+3 or -10')
+                text=text.replace('b=not slow,a=n<=','b=not slow and (x<1800 or x>=1980),a=n<=')
+                text=text.replace(' emu.setInput({right=not qm.startHold', '''
+ if r(0x6002)==0 and x>=2270 and x<2440 and x-u>45 then qm.waitForPartner=true
+ elseif x-u<30 or x>=2440 then qm.waitForPartner=false end
+ emu.setInput({right=not qm.startHold''')
             if alt:text=text.replace('local page=qm.upper','local page=upper')
             if mirror:text=text.replace('x>=1880 and (x<1900','x>=1914 and (x<1950')
         if natural:
@@ -644,6 +657,12 @@ end),emu.eventType.endFrame)
         return
     if extra_stage:
         return extra_stage.check(result,receipt,alt or mega)
+    if stage=='rescue':
+        from coop_fleet_gate import recovery_check
+        recovery_check(result)
+        result['scope']='Both identical brother teams lose P1 once, debit a reserve, rejoin, clear 1-1 and resume as the same pair in 1-2.'
+        Path('docs/qa',receipt).write_text(json.dumps(result,separators=(',',':'))+'\n')
+        return
     if stage:
         from coop_stage import check
         check(result,stage=='powered',receipt,mirror,alt or mega)
@@ -658,6 +677,7 @@ end),emu.eventType.endFrame)
     if camera:
         from coop_camera import check
         if camera in ("carry","pairlift","rightlift","droplift"):from coop_lift_checks import verify as check
+        elif expansion:return check(result,camera,receipt=receipt)
         check(result,camera)
         return
     if mega:

@@ -83,7 +83,15 @@ def pair():
     data=json.loads(RECEIPT.read_text())
     image=TARGET.read_bytes()
     valid=json.loads(Path('docs/qa/coop-expanded-gate.json').read_text())
-    assert H(image)==valid['candidate_SHA256'] and image[10]==11
+    accepted={valid['candidate_SHA256']}
+    child=Path('docs/qa/coop-fleet-gate.json')
+    if child.exists():
+        from coop_fleet_gate import CHILD
+        gate=json.loads(child.read_text())
+        assert gate['parent_SHA256']==valid['candidate_SHA256']
+        assert gate['candidate_SHA256']==CHILD and gate['mapper_SHA256']==PIN
+        accepted.add(CHILD)
+    assert H(image) in accepted and image[10]==11
     assert data['passed'] and data['mapper_SHA256']==H(RBF.read_bytes())==PIN
     assert TARGET.parent.resolve()==Path.cwd()/'build/coop-physics'
     files={TARGET.with_suffix('.rbf'):RBF.read_bytes(),

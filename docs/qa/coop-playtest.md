@@ -4,15 +4,19 @@ These controls apply to the private MMC5 co-op candidate. The Downloads nightly 
 
 ## Partner and death playtest
 
-Open `build/coop-physics/SMB-Crossover-2P-Physics-MMC5.nes`. Press Start on controller 2 at the title. Choose P1 first, then use controller 2 to choose P2. Both players may select the same character. Both controllers can choose any of the 102 characters. P1 sets the soundtrack. Starting with controller 1 launches solo play.
+Open `build/coop-physics/SMB-Crossover-2P-Physics-MMC5.nes`. Press Start on controller 2 at the title. Choose P1 first, then use controller 2 to choose P2. Press Select to cycle alternates and A or Start to confirm. Both players may select the same character. Both controllers can choose any of the 102 characters. P1 sets the soundtrack. Starting with controller 1 launches solo play.
 
 **On an EverDrive N8 Pro**, copy the private folder with the matching `.nes`, `.rbf` and license together outside EDN8. Open the NES file fresh. The mapper comes from the supplied Planet Mario MMC5 ANS Test 6 folder. Its [bus simulation](coop-edn8-bus.json) covers all 16 RAM banks, the co-op loader's six pages and every sprite page. The physical N8 Pro still needs testing. Mesen uses the NES file by itself. Old save states are incompatible with the expanded RAM layout.
+
+**Vic Viper, Octopus, TwinBee and Pentarou on controller 2** fly in eight directions with the D-pad. Release it to hover. Hold B to fire. P1 controls the level’s scrolling rules. Each ship cleared 1-1 with Mario and resumed in 1-2. The [ship checks](coop-fleet-gate.json) also cover simultaneous fire with both players piloting the same ship. P2 still uses the two shared shot lanes. The individual ship upgrade bars and weapons are pending.
 
 **Coverage.** The [expanded menu and controller checks](coop-expanded-gate.json) cover all 10,404 menu combinations in simulation and the 55 newly available partners in Mesen with Mario leading. This revision uses 128 KiB WRAM. If banks 4 and 12 mirror each other, the startup check leaves solo input active. The title still shows the co-op hint in that case.
 
 **Current limitations.** The 55 new partners use a shared palette and provisional abilities. Eleven have multiple poses. The other 44 move using their standing pose. Celeste Mario and Madeline still use standard land movement as P2. Their independent dash and climbing are pending.
 
 **Kirby on controller 2** can hold Up to inflate and rise. Release Up to descend. B currently fires the shared ranged shots. Inhale and copy powers are still pending. The controller tests cover flight with Mario, Luigi, Kirby and Meta Knight leading, plus a 1-1 clear and 1-2 reentry with each brother. The earlier flight build covered 4,794 menu pairs, including 47 matching pairs. See [the flight checks](coop-flight-gate.json) for the exact private build and [the preceding checks](coop-partner-gate.json) for earlier tests.
+
+Mario/Mario and Luigi/Luigi each reached 1-2 twice on the ship build. One route tested P1 losing a reserve and rejoining. A second route kept P1 on the first life. P2 lives were not counted on those routes.
 
 With reserve lives available, a defeated player rejoins beside the survivor with temporary protection. Losing both players restarts the stage. The two brothers passed both survivor orders and the team restart in Mesen. The assembled reserve debit was tested separately in both directions. P2 disappears during the delay and P1 uses the native death arc.
 
