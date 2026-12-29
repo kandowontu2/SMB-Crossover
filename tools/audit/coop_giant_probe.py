@@ -35,3 +35,41 @@ def reproduce():
     result = opening(guest.CHILD)
     assert result['partner'] == [(18, (2, 0))]
     return result
+
+
+# Model the shared OAM budget before replacing the fixed 12-entry guest
+# reservation in coop_giant. Slot 0..3 stay protected. Both bodies have
+# eight rows. At most eight sprites across both bodies can show per line.
+MASKS = (0x00, 0x01, 0x11, 0x25, 0x55)
+
+
+def split(cursor, phase, row):
+    free = (256 - cursor) // 4
+    columns = free // 8
+    a = (columns + (phase & 1)) // 2
+    b = columns - a
+    # Advance once per pair of frames so alternate grants visit all columns.
+    shift = ((phase >> 1) + row) & 7
+
+    def rotate(mask, n):
+        return ((mask << n) | (mask >> (8 - n))) & 255
+    return rotate(MASKS[a], shift), rotate(MASKS[b], (shift+1) & 7)
+
+
+def check_split():
+    """Exhaust all legal nonwrapped OAM cursors over a 16-update period."""
+    count = 0
+    for cursor in range(16, 256, 4):
+        free = (256 - cursor) // 4
+        totals = [[0] * 8 for _ in range(2)]
+        for phase in range(16):
+            rows = [split(cursor, phase, row) for row in range(8)]
+            used = [sum(pair[p].bit_count() for pair in rows) for p in range(2)]
+            assert sum(used) <= free and abs(used[0]-used[1]) <= 8
+            assert max(a.bit_count() for a, b in rows) + max(b.bit_count() for a, b in rows) <= 8
+            for row, pair in enumerate(rows):
+                for p, bits in enumerate(pair):
+                    totals[p][row] |= bits
+            count += 1
+        assert totals == [[255 if free >= 8 else 0] * 8 for _ in range(2)]
+    return count
