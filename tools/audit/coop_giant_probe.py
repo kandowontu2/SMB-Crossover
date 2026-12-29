@@ -129,22 +129,36 @@ table:
 """
 
 
-def check_cpu():
+def draw_source():
+    # At the P1 post-column hook, R6/R7 are the live grid Y and R5 is
+    # outside the draw ABI. GridX has completed its last column. Reuse
+    # its low byte with R2 and R4, initialized by DrawRow and its caller.
+    return SPLIT.replace('$05', '$a384').replace('$06', '$02')
+
+
+def check_cpu(draw=False):
     from coop_mario_kernel import MPU, assemble
-    blob = assemble(SPLIT, 0x8000)
+    start = 0xa330 if draw else 0x8000
+    blob = assemble(draw_source() if draw else SPLIT, start)
+    if draw:
+        assert start + len(blob) <= 0xa380, len(blob)
     cpu = MPU()
-    cpu.memory[0x8000:0x8000+len(blob)] = blob
+    cpu.memory[start:start+len(blob)] = blob
+    cpu.memory[:8] = list(range(8))
     worst = 0
     for cursor in (0, *range(16, 256, 4)):
         for phase in range(256):
-            cpu.pc, cpu.x, cpu.a, cpu.sp, cpu.p = 0x8000, cursor, phase, 244, 0x20
+            cpu.pc, cpu.x, cpu.a, cpu.sp, cpu.p = start, cursor, phase, 244, 0x20
             cpu.stPushWord(0x7ffe)
-            start = cpu.processorCycles
+            cycles = cpu.processorCycles
             for _ in range(150):
                 if cpu.pc == 0x7fff:
                     break
                 cpu.step()
             assert cpu.pc == 0x7fff and cpu.sp == 244 and cpu.x == cursor
-            assert tuple(cpu.memory[4:6]) == split(cursor, phase, 0)
-            worst = max(worst, cpu.processorCycles-start)
+            masks = (cpu.memory[4], cpu.memory[0xa384]) if draw else cpu.memory[4:6]
+            assert tuple(masks) == split(cursor, phase, 0)
+            if draw:
+                assert all(cpu.memory[i] == i for i in (0, 1, 3, 5, 6, 7))
+            worst = max(worst, cpu.processorCycles-cycles)
     return len(blob), worst
