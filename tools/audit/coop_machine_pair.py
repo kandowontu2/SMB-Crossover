@@ -125,7 +125,7 @@ def qualify():
     assert H(image)==CHILD and read('discfast-gate')['candidate_SHA256']==H(parent)
     verify(parent,image,raw,CHILD,'machine',False)
 
-def verify(parent,image,raw,digest,prefix,rapid):
+def verify(parent,image,raw,digest,prefix,rapid,*,aim=None):
     from coop_expanded_checks import check_mount
     from coop_edn8_pair import PIN
     assert H(image)==digest
@@ -175,6 +175,10 @@ def verify(parent,image,raw,digest,prefix,rapid):
                lag_NMI=lags,stances=96,throws=216,edges=8676,rendered=rendered['cases'],sprites=sprites['cases'],
                movement=motion,max_extra_cycles=cost,cadence_cases=cadence,
                scope=('Bass auto-fire, forward shots only. ' if rapid else '')+'P2 Bill and Lance grab the mushroom and hold B with Mario in Mesen. Two shot slots. No six-shot pause or spread. Leo/Rygar standing and duck replays, brother transitions and three openings. No hardware test.')
+    if aim:
+        assert rapid and aim['directions']==7 and aim['spawn_checks']>=6768
+        proof.update(aim)
+        proof['scope']=proof['scope'].replace('forward shots only','seven directions in Mesen with integer velocities and shared shot graphics')
     (QA/f'coop-{prefix}-gate.json').write_text(json.dumps(proof,indent=2)+'\n')
     print(proof)
 
