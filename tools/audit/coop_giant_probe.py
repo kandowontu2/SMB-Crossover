@@ -44,7 +44,9 @@ MASKS = (0x00, 0x01, 0x11, 0x25, 0x55)
 
 
 def split(cursor, phase, row):
-    free = (256 - cursor) // 4
+    # Zero means the OAM writer has wrapped and there is no space left.
+    assert cursor == 0 or (16 <= cursor < 256 and cursor % 4 == 0)
+    free = ((256 - cursor) & 255) // 4
     columns = free // 8
     a = (columns + (phase & 1)) // 2
     b = columns - a
@@ -108,6 +110,8 @@ lda @table,y
 first:
 sta $04
 lda @table,y
+cmp #$80
+rol a
 sta $05
 lda $06
 lsr a
@@ -115,21 +119,17 @@ and #$07
 tay
 beq @last
 shift:
-asl $04
-bcc @second
-inc $04
-second:
-asl $05
-bcc @next
-inc $05
-next:
+lda $04
+cmp #$80
+rol a
+sta $04
+lda $05
+cmp #$80
+rol a
+sta $05
 dey
 bne @shift
 last:
-asl $05
-bcc @done
-inc $05
-done:
 rts
 table:
 .hex 0001112555
@@ -142,7 +142,7 @@ def check_cpu():
     cpu = MPU()
     cpu.memory[0x8000:0x8000+len(blob)] = blob
     worst = 0
-    for cursor in range(16, 256, 4):
+    for cursor in (0, *range(16, 256, 4)):
         for phase in range(256):
             cpu.pc, cpu.x, cpu.a, cpu.sp, cpu.p = 0x8000, cursor, phase, 244, 0x20
             cpu.stPushWord(0x7ffe)
