@@ -3,7 +3,7 @@ from py65.devices.mpu6502 import MPU
 from itertools import product
 
 
-def check(image,*,contact_pc=None):
+def check(image,*,contact_pc=None,contact_only=False):
     cpu=MPU()
     m=cpu.memory
     native=16+8192*126
@@ -79,6 +79,9 @@ def check(image,*,contact_pc=None):
                         assert m[2]==1
                     assert (m[4],m[13])==(77,88)
                     melee+=1
+    if contact_only:
+        # The remaining cases exercise the historical projectile driver.
+        return dict(contacts=contacts, melee=melee)
     entry=load(110,'a0 05 b9 10 00')
     # Count the native collision ingress, without invoking its unrelated
     # reward code. Mesen's impact route exercises that continuation.
