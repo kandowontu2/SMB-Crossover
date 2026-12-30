@@ -85,7 +85,7 @@ def build():
     return compose(previous.build())
 
 
-def render_checks(parent,image,*,skin=False,changed=None):
+def render_checks(parent,image,*,skin=False,changed=None,body_page=None):
     from coop_mario_kernel import MPU
     from itertools import product
     from coop_multibody import registry
@@ -93,6 +93,9 @@ def render_checks(parent,image,*,skin=False,changed=None):
     def mounted(data):
         ram=bytearray(65536)
         ram[0xa000:0xbc00]=b''.join(data[CHR+p*1024:CHR+(p+1)*1024] for p in (*PAGES,212))
+        if body_page is not None:
+            start=CHR+body_page*1024
+            ram[0xbc00:0xbf00]=data[start:start+768]
         return MPU(memory=ram)
     old,new=mounted(parent),mounted(image)
     count=0

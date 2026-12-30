@@ -44,7 +44,9 @@ The [combined playtest checks](coop-body-gate.json) cover those four partners wi
 
 **Rash and Zitz on controller 2** now walk and jump using four original poses. They share the partner movement timing, colors and basic attack. The [pose checks](coop-toads-gate.json) cover both facing directions with Mario leading and with two players choosing the same Battletoad.
 
-**Current limitations.** The 55 new partners use a shared palette and provisional abilities. Twenty-four have multiple poses including Giant. The other 31 move using their standing pose.
+**Wrestlers on controller 2** now use their full gameplay sprites. Hulk Hogan, Bam Bam Bigelow, Honky Tonk Man, Randy Savage, Ted DiBiase and Andre the Giant have an idle pose and two walking poses. Jumping reuses the longer stride. The [opening tests](coop-ring-gate.json) cover each wrestler with Mario leading and both players choosing the same wrestler.
+
+**Current limitations.** The 55 new partners use a shared palette and provisional abilities. Thirty have multiple poses including Giant. The other 25 move using their standing pose.
 
 **Kirby on controller 2** can hold Up to inflate and rise. Release Up to descend. B currently fires the shared ranged shots. Inhale and copy powers are still pending. The controller tests cover flight with Mario, Luigi, Kirby and Meta Knight leading, plus a 1-1 clear and 1-2 reentry with each brother. The earlier flight build covered 4,794 menu pairs, including 47 matching pairs. See [the flight checks](coop-flight-gate.json) for the exact private build and [the preceding checks](coop-partner-gate.json) for earlier tests.
 
