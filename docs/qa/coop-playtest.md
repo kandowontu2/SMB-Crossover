@@ -66,7 +66,9 @@ P2 can press Start to continue after running out of lives, then rejoin P1 with t
 
 If P1 runs out of lives, P2 can keep scrolling, enter pipes and take the flag alone. Stand over the center of the fourth pipe in 1-1 and press Down. In the underground room, walk right into the exit pipe. The timer pauses while P1 is out. Press Start on controller 1 to bring P1 back alongside P2 with two reserves.
 
-In Mesen, Mario and Luigi each finished 1-1 alone on controller 2 and kept moving in 1-2. The [shortcut runs](coop-shortcut-pipe.json) and [earlier surface runs](coop-survivor-pole.json) used zero starting reserves to trigger the last-life case. Separate runs checked P1 rejoining and normal two-player clears. Warp zones, the sprite shown during transitions and other character pairs still need checking.
+In Mesen, Mario and Luigi each finished 1-1 alone on controller 2 and kept moving in 1-2. The [shortcut runs](coop-shortcut-pipe.json) and [surface runs](coop-survivor-pole.json) used zero starting reserves to trigger the last-life case. Separate runs checked P1 rejoining and normal two-player clears.
+
+**Known issue when P1 is out of lives.** The [sprite trace](coop-visual-pole.json) shows P1 during the flag slide, castle walk and 1-2 entrance in both Mario/Luigi orders. P2 returns when control resumes. The game keeps P1 at zero lives throughout.
 
 In the [powered shortcut tests](coop-survivor-power-gate.json), P2 received fire power once at pipe entry. Both brothers kept it through the underground room. With no damage, P2 could fire two shots in 1-2 after P1 rejoined small. Taking a hit on the surface left P2 big and unable to shoot, even after the stage change. These tests skip the initial item pickup.
 
