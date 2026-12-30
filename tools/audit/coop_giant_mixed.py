@@ -393,14 +393,16 @@ def check_draw(image):
         assert m[0x5dbc] == (4 if pose==11 else 3)
         run(0xa000)
         peak = max(peak,cpu.processorCycles-start)
-        record = 0xb8a0+10*pose
-        assert m[0x14d:0x14f] == m[record:record+2]
+        # The first two records overlap the parked selector, so use
+        # the original physical metadata as the independent reference.
+        record = CHR+212*1024+16+10*pose
+        assert m[0x14d:0x14f] == image[record:record+2]
         assert m[0x73e6:0x73e8] == bytes((128,128))
         mask = (0,1,17,37,85,173,119,239)[free//8]
         pieces = 0
         for row in range(8):
             shift = (phase+row+1)%8
-            visible = ((mask<<shift)|(mask>>(8-shift))) & m[record+2+row]
+            visible = ((mask<<shift)|(mask>>(8-shift))) & image[record+2+row]
             for col in range(8):
                 sx = x+(32-8*col if left else 8*col-24)
                 sy = y-112+16*row

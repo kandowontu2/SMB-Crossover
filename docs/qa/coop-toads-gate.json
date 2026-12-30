@@ -1,0 +1,38 @@
+{
+  "candidate_SHA256": "6bd2bc3943a708f91fd77a0652fb2be523e76b130ed7862b48cee9fb0f476d6d",
+  "parent_SHA256": "b80b81f9cfc0d09814916e9e535e55a26818ed79477e9263784cdc2e2de6f733",
+  "mapper_SHA256": "afc2453385247a8189109c409f3c78a88eff493ea7f840a79b50b340bf5fb943",
+  "private_only": true,
+  "forms": {
+    "toads-rash-double": {
+      "redraws": 145,
+      "pose_changes": 11
+    },
+    "toads-rash-mario": {
+      "redraws": 157,
+      "pose_changes": 10
+    },
+    "toads-zitz-double": {
+      "redraws": 150,
+      "pose_changes": 11
+    },
+    "toads-zitz-mario": {
+      "redraws": 157,
+      "pose_changes": 10
+    }
+  },
+  "draw_cases": 5940,
+  "giant_draw": 1920,
+  "giant_draw_peak_cycles": 7140,
+  "giant_block_cases": 478,
+  "movement": 9792,
+  "mount": {
+    "verified": 8,
+    "alias_refusals": 8,
+    "fault_refusals": 16,
+    "cycles_max": 325119,
+    "stack_bytes_max": 17,
+    "scope": "Split reset hook after the original initialization call. Genuine PRG and WRAM windows, CHR restore, zero page and stack. Reset rewrites the PPU address afterward."
+  },
+  "scope": "Rash and Zitz use original poses 1,4,5,6 on the shared partner timer. Pose 5 in air. Mesen checks changed OAM layouts, not scanline visibility. Shared colors and attacks. No hardware test."
+}
