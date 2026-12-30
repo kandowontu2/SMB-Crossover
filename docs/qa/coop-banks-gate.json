@@ -1,0 +1,46 @@
+{
+  "candidate_SHA256": "e4dd6340300f1a5534f114a3f3f324b4d967644ef425b3b99c662e05c95f0b51",
+  "parent_SHA256": "4e8aa2f2006f047f6658a72db42c9bdd1d2b7526e10f1526c312dd28a6fe704b",
+  "mapper_SHA256": "afc2453385247a8189109c409f3c78a88eff493ea7f840a79b50b340bf5fb943",
+  "private_only": true,
+  "draw_cases": 5940,
+  "mount": {
+    "verified": 8,
+    "alias_refusals": 8,
+    "fault_refusals": 16,
+    "cycles_max": 325119,
+    "stack_bytes_max": 17,
+    "scope": "Split reset hook after the original initialization call. Genuine PRG and WRAM windows, CHR restore, zero page and stack. Reset rewrites the PPU address afterward."
+  },
+  "scope": "P2 Sonic and Super Sonic standing poses, both directions. No new walk frames or palette changes. Mesen only.",
+  "forms": {
+    "SONIC": {
+      "before": {
+        "redraws": 80,
+        "p2_page": 272
+      },
+      "after": {
+        "redraws": 80,
+        "p2_page": 224
+      },
+      "mario": {
+        "redraws": 157,
+        "p2_page": 224
+      }
+    },
+    "SUPER SONIC": {
+      "before": {
+        "redraws": 80,
+        "p2_page": 273
+      },
+      "after": {
+        "redraws": 80,
+        "p2_page": 226
+      },
+      "mario": {
+        "redraws": 157,
+        "p2_page": 226
+      }
+    }
+  }
+}

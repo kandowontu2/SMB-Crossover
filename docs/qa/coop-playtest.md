@@ -38,7 +38,9 @@ The [combined playtest checks](coop-body-gate.json) cover those four partners wi
 
 **Mega Giant Mario on controller 2** defeats enemies vulnerable to star power on contact. Walk into bricks to smash them or into question blocks to release their contents. The [1-1 test](coop-giantcrush-gate.json) recorded seven hits and a mushroom for P2. He can trigger one block per eligible redraw. Hold Down on the ground to crouch and lower his reach. P2 still uses ordinary terrain collision for pipes and floors. If the lead is using the required graphics page or fewer than eight sprite slots remain, the mixed pair temporarily uses the small body and reach. Both Mario variants still use the shared guest shots.
 
-**Current limitations.** The 55 new partners use a shared palette and provisional abilities. Twenty-one have multiple poses. The other 34 move using their standing pose.
+**Sonic and Super Sonic on controller 2** use the same [graphics pages](coop-banks-gate.json) as their P1 counterparts. Both turn when you change direction. They still use a standing pose and the shared partner palette.
+
+**Current limitations.** The 55 new partners use a shared palette and provisional abilities. Twenty-two have multiple poses including Giant. The other 33 move using their standing pose.
 
 **Kirby on controller 2** can hold Up to inflate and rise. Release Up to descend. B currently fires the shared ranged shots. Inhale and copy powers are still pending. The controller tests cover flight with Mario, Luigi, Kirby and Meta Knight leading, plus a 1-1 clear and 1-2 reentry with each brother. The earlier flight build covered 4,794 menu pairs, including 47 matching pairs. See [the flight checks](coop-flight-gate.json) for the exact private build and [the preceding checks](coop-partner-gate.json) for earlier tests.
 
