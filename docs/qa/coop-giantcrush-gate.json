@@ -1,0 +1,60 @@
+{
+  "candidate_SHA256": "4e8aa2f2006f047f6658a72db42c9bdd1d2b7526e10f1526c312dd28a6fe704b",
+  "parent_SHA256": "5d9532c918ef8a108caf00c54c308c5a90fd1b6c8f81a2eb93ea6c316898162a",
+  "mapper_SHA256": "afc2453385247a8189109c409f3c78a88eff493ea7f840a79b50b340bf5fb943",
+  "private_only": true,
+  "bootstrap": {
+    "verified": 8,
+    "alias_refusals": 8,
+    "fault_refusals": 16,
+    "cycles_max": 325119,
+    "stack_bytes_max": 17,
+    "scope": "Split reset hook after the original initialization call. Genuine PRG and WRAM windows, CHR restore, zero page and stack. Reset rewrites the PPU address afterward."
+  },
+  "packet_bytes": 7168,
+  "pairs": {
+    "MARIO": {
+      "redraws": 118,
+      "top_min": 17,
+      "lower_min": 18
+    },
+    "LEONARDO": {
+      "redraws": 81,
+      "top_min": 11,
+      "lower_min": 13
+    },
+    "RYGAR": {
+      "redraws": 79,
+      "top_min": 11,
+      "lower_min": 18
+    },
+    "MEGA GIANT MARIO": {
+      "redraws": 79,
+      "top_min": 7,
+      "lower_min": 7
+    },
+    "QUICK MAN": {
+      "redraws": 79,
+      "top_min": 11,
+      "lower_min": 15
+    }
+  },
+  "draw_cases": 1920,
+  "peak_cycles": 7148,
+  "occupied_window_cases": 64,
+  "movement": 9792,
+  "enemy_item_boundaries": 1500,
+  "sweep_cases": 478,
+  "bump_cases": 4096,
+  "world_x": [
+    256,
+    320,
+    336,
+    352,
+    352,
+    368,
+    384
+  ],
+  "restores": 7,
+  "scope": "Controller-driven Mario and P2 Giant in 1-1. Mirrored probes tested on CPU. Terrain footprint unchanged. No hardware test."
+}

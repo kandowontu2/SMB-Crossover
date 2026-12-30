@@ -456,11 +456,11 @@ class MixedBus(box.g.FlightBus):
         return super().__setitem__(address,value)
 
 
-def movement(parent, image):
+def movement(parent, image, *, mixed_parent=False):
     from itertools import product
     from coop_full_selector import PARTNERS
     names = box.giant.guest.NAMES
-    old, new = box.g.FlightBus(parent),MixedBus(image)
+    old, new = (MixedBus if mixed_parent else box.g.FlightBus)(parent),MixedBus(image)
     count = 0
     for key,pad,tier,kind in product((*names,*PARTNERS), (0,1,2,4,65,129,132,255), range(3), ('floor','water','air','pair')):
         results = []
@@ -480,7 +480,7 @@ def movement(parent, image):
                 bus[0x706] = int(kind=='water')
             carry,_ = box.g.tick(bus)
             state = bytearray(bus[0x5d9c:0x5dbd])
-            if bus is old and key==box.giant.guest.GIANT and kind!='pair':
+            if not mixed_parent and bus is old and key==box.giant.guest.GIANT and kind!='pair':
                 state[-1] = 4 if (pad&4 and not state[3]) else 3
             results.append((state,carry))
         assert results[0]==results[1], (key,pad,tier,kind,results)
@@ -498,14 +498,24 @@ def qualify():
     parent = box.build()
     image = compose(parent)
     assert H(parent)==read('giantbox-gate')['candidate_SHA256'] and H(image)==CHILD
+    report=verify_pair(parent,image,'mixedgiant','giantbox',mixed_parent=False)
+    report['scope']='Mixed P2 Giant poses and reach. CPU verifies 7 KiB, Mesen compares 6144 plus 992 bytes outside the parked selector. No hardware or scanline test. Uses small fallback when slot 6 is busy or fewer than 8 OAM slots remain. No terrain demolition.'
+    (QA/'coop-mixedgiant-gate.json').write_text(json.dumps(report,indent=2)+'\n')
+    return image
+
+
+def verify_pair(parent,image,prefix,previous,*,mixed_parent):
+    from coop_expanded_checks import check_mount
+    from coop_edn8_pair import PIN
+    digest=H(image)
     bootstrap=check_mount(image,extra_page=212)
     cases,peak = check_draw(image)
-    assert cases==1920 and movement(parent,image)==9792
+    assert cases==1920 and movement(parent,image,mixed_parent=mixed_parent)==9792
     assert box.boundaries(image)==1500
     pairs = {}
     for lead, suffix in LEADS:
-        row = read('mixedgiant'+suffix)
-        assert row['candidate_SHA256']==CHILD and row['name']==box.giant.guest.GIANT
+        row = read(prefix+suffix)
+        assert row['candidate_SHA256']==digest and row['name']==box.giant.guest.GIANT
         q = row['checks']
         assert q['cookie']==165 and q['readback']==6144
         motion=q['motion']
@@ -515,23 +525,20 @@ def qualify():
         pairs[lead] = dict(redraws=len(motion),top_min=min(r[2] for r in motion),
                            lower_min=min(r[3] for r in motion))
     for pose in ('standing','duck'):
-        row=read('rygar-mixedgiant-'+pose)
-        assert row['passed'] and row['candidate_SHA256']==CHILD
-        assert row['trace']==read('rygar-giantbox-'+pose)['trace']
-    stage=read('mixedgiant-stage')
-    assert stage['passed'] and stage['candidate_SHA256']==CHILD
+        row=read('rygar-'+prefix+'-'+pose)
+        assert row['passed'] and row['candidate_SHA256']==digest
+        assert row['trace']==read('rygar-'+previous+'-'+pose)['trace']
+    stage=read(prefix+'-stage')
+    assert stage['passed'] and stage['candidate_SHA256']==digest
     for name in ('MARIO','LUIGI'):
         q=stage['rows'][name]['receipt']['qm']
         assert q['pole']<q['finished'] and q['route'][-1][9]==194
-    opening=read('mixedgiant-opening')
-    assert opening['candidate_SHA256']==CHILD and set(opening['rows'])=={'QUICK MAN','VIC VIPER','DONKEY KONG'}
-    report=dict(candidate_SHA256=CHILD,parent_SHA256=H(parent),mapper_SHA256=PIN,
+    opening=read(prefix+'-opening')
+    assert opening['candidate_SHA256']==digest and set(opening['rows'])=={'QUICK MAN','VIC VIPER','DONKEY KONG'}
+    return dict(candidate_SHA256=digest,parent_SHA256=H(parent),mapper_SHA256=PIN,
                 private_only=True,bootstrap=bootstrap,packet_bytes=7168,
                 pairs=pairs,draw_cases=cases,peak_cycles=peak,occupied_window_cases=64,
-                movement=9792,enemy_item_boundaries=1500,
-                scope='Mixed P2 Giant poses and reach. CPU verifies 7 KiB, Mesen compares 6144 plus 992 bytes outside the parked selector. No hardware or scanline test. Uses small fallback when slot 6 is busy or fewer than 8 OAM slots remain. No terrain demolition.')
-    (QA/'coop-mixedgiant-gate.json').write_text(json.dumps(report,indent=2)+'\n')
-    return image
+                movement=9792,enemy_item_boundaries=1500)
 
 
 def install():
