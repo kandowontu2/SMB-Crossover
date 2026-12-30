@@ -6,6 +6,8 @@ These controls apply to the private MMC5 co-op candidate. The Downloads nightly 
 
 **Rygar on controller 2** can hold Down and tap B to throw the Diskarmor seven pixels lower. Rygar uses the short collision box while crouching and the tall one while standing, even before a mushroom. The [checks](coop-discfast-gate.json) cover both directions with Leonardo leading in Mesen and simulated enemy contact on terrain and a lift. The standing and low throw replays each recorded seven lag frames in 648 frames.
 
+With Leonardo leading, the [standing throw](coop-rygar-goomba.json) and [low throw](coop-rygar-goomba-low.json) each defeated the first Goomba in 1-1. Both retracted before Rygar touched the enemy. These tests used controller inputs on the private Giant block build.
+
 Open `build/coop-physics/SMB-Crossover-2P-Physics-MMC5.nes`. Press Start on controller 2 at the title. Choose P1 first, then use controller 2 to choose P2. Press Select to cycle alternates and A or Start to confirm. Both players may select the same character. Both controllers can choose any of the 102 characters. P1 sets the soundtrack. Starting with controller 1 launches solo play.
 
 **Stars belong to the player who picks them up.** When P2 collects a star, their sprite flashes for roughly 12 seconds. During that time, running into a Goomba defeats it. Falling into a pit still costs a life. P1 retains control of the soundtrack. The [pickup tests](coop-star-gate.json) and [sprite checks](coop-flash-gate.json) use a test version with a star in the first mushroom block in 1-1. The private playtest keeps the original block contents.
