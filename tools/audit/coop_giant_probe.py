@@ -257,3 +257,135 @@ def check_atlas(parent):
                     count += 1
                 assert bytes(seen) == first[2:] + second[2:]
     return count
+
+
+def reserve_source(parent):
+    """Clear reserved sprites before the P2 drawing pass."""
+    from coop_mario_kernel import assemble
+    p = 1048592 + 214*1024
+    code = bytearray(stage_draw(parent)[p:p+1024])
+    old = bytes(code[0x280:0x2e6])
+    assert old[18:23] == bytes.fromhex('a002adaa5d')
+    assert old.endswith(bytes.fromhex('0001112555ad77ef'))
+    assert code[0x2e6:0x300] == bytes([255])*26
+    # Preserve the entire publisher, including the high byte of JMP $A186.
+    assert code[0x30c:0x320] == bytes.fromhex('4c86a1') + bytes([255])*17
+    # Use dead Mask for P2 and retired GridX for phase. The in-place
+    # rotations save the space to clear the slots before drawing P1.
+    worker = SPLIT.replace('$05', '$02').replace('$06', '$a384')
+    for byte in ('$04', '$02'):
+        worker = worker.replace(f'lda {byte}\ncmp #$80\nrol a\nsta {byte}',
+                                f'asl {byte}\nbcc @rot{byte[1:]}\ninc {byte}\nrot{byte[1:]}:')
+    worker = worker.replace('sbc $02\ntay', '''sbc $02
+pha
+asl a
+asl a
+asl a
+jsr $a30f
+pla
+tay''')
+    body = assemble(worker, 0xa32f)
+    assert len(body) <= 81
+    code[0x32f:0x380] = body.ljust(81, b'\xff')
+    ready = 0xa280 + old.index(bytes.fromhex('8d8ba3a90160')) + 26
+    guard = assemble(f"""
+lda $0768
+cmp #$23
+bne @ordinary
+lda $076b
+cmp #$17
+bne @ordinary
+lda $5da3
+jsr $a32f
+lda $04
+jmp ${ready:04x}
+.hex ea
+ordinary:
+""", 0xa292)
+    assert len(guard) == 26
+    # All relative branches in the existing tail stay internal.
+    table = 0xa2de + len(guard)
+    moved = old[18:].replace(bytes.fromhex('b9dea2'), bytes((0xb9, table & 255, 0xa2)))
+    # The rotation loop also has an absolute back edge.
+    assert moved.count(bytes.fromhex('4ccda2')) == 1
+    moved = moved.replace(bytes.fromhex('4ccda2'), bytes((0x4c, 0xcd + len(guard), 0xa2)))
+    code[0x292:0x2e6+len(guard)] = guard + moved
+    advance = assemble("""
+tay
+beq @done
+lda #$f8
+loop:
+sta $0200,x
+inx
+inx
+inx
+inx
+dey
+bne @loop
+done:
+rts
+""", 0xa30f)
+    assert len(advance) == 16
+    code[0x30f:0x31f] = advance
+    return code
+
+
+def check_reserve(parent):
+    from coop_mario_kernel import MPU
+    cpu = MPU()
+    cpu.memory[0xa000:0xa400] = reserve_source(parent)
+    cpu.memory[0x767:0x769] = [194, 35]
+    cpu.memory[0x76b] = 23
+    count = 0
+    for cursor in range(16, 256, 4):
+        for phase in range(16):
+            cpu.memory[0xa380], cpu.memory[0x5da3] = cursor, phase
+            cpu.pc, cpu.sp = 0xa280, 244
+            cpu.stPushWord(0x7ffe)
+            cpu.memory[0x200:0x300] = list(range(256))
+            for _ in range(600):
+                if cpu.pc == 0x7fff:
+                    break
+                cpu.step()
+            first, second = split(cursor, phase, 0)
+            assert cpu.pc == 0x7fff and cpu.sp == 244 and cpu.a == 1
+            assert cpu.memory[0xa38b] == first and cpu.memory[2] == second
+            assert cpu.x == (cursor + 32*second.bit_count()) % 256
+            expected = list(range(256))
+            for y in range(cursor, cursor + 32*second.bit_count(), 4):
+                expected[y] = 248
+            assert cpu.memory[0x200:0x300] == expected
+            count += 1
+    return count
+
+
+def unchanged_reservations(parent):
+    """Exercise the relocated ordinary loop including wrap, table reads and solo."""
+    from coop_mario_kernel import MPU
+    p = 1048592 + 214*1024
+    old, new = MPU(), MPU()
+    old.memory[0xa000:0xa400] = parent[p:p+1024]
+    new.memory[0xa000:0xa400] = reserve_source(parent)
+    count = 0
+    for mode, hero, variant in ((0, 35, 23), (194, 0, 0), (194, 139, 23), (194, 35, 22)):
+        for tier in range(3):
+            for cursor in range(16, 256, 4):
+                for phase in range(8):
+                    results = []
+                    for cpu in (old, new):
+                        cpu.memory[0x767:0x769] = [mode, hero]
+                        cpu.memory[0x76b], cpu.memory[0x5daa] = variant, tier
+                        cpu.memory[0xa380], cpu.memory[0xa38c] = cursor, phase
+                        cpu.memory[0x200:0x300] = list(range(256))
+                        cpu.pc, cpu.sp, cpu.y, cpu.p = 0xa280, 244, 0, 32
+                        cpu.stPushWord(0x7ffe)
+                        for _ in range(256):
+                            if cpu.pc == 0x7fff:
+                                break
+                            cpu.step()
+                        assert cpu.pc == 0x7fff and cpu.sp == 244
+                        results.append((cpu.a, cpu.x, cpu.y, cpu.memory[0xa380:0xa398],
+                                        cpu.memory[0x200:0x300]))
+                    assert results[0] == results[1], (mode, hero, variant, tier, cursor, phase)
+                    count += 1
+    return count
