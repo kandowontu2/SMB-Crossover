@@ -1,0 +1,56 @@
+{
+  "candidate_SHA256": "b80b81f9cfc0d09814916e9e535e55a26818ed79477e9263784cdc2e2de6f733",
+  "parent_SHA256": "e4dd6340300f1a5534f114a3f3f324b4d967644ef425b3b99c662e05c95f0b51",
+  "mapper_SHA256": "afc2453385247a8189109c409f3c78a88eff493ea7f840a79b50b340bf5fb943",
+  "private_only": true,
+  "menu": {
+    "pairs": 10404,
+    "blocked": 0,
+    "duplicates": 102,
+    "selection_inputs": [
+      "A",
+      "Start"
+    ],
+    "menu_bytes": 961,
+    "code_SHA256": "df3195b9273ac1755cab660666d69946960e8be6b2e864ff94522af96906c3d1",
+    "saved_bytes": 32,
+    "gateway": {
+      "matches": 102,
+      "alias_solo": 1,
+      "genuine_calls": 511
+    }
+  },
+  "mount": {
+    "verified": 8,
+    "alias_refusals": 8,
+    "fault_refusals": 16,
+    "cycles_max": 325119,
+    "stack_bytes_max": 17,
+    "scope": "Split reset hook after the original initialization call. Genuine PRG and WRAM windows, CHR restore, zero page and stack. Reset rewrites the PPU address afterward."
+  },
+  "draw_cases": 5940,
+  "giant_cases": 1920,
+  "physical_pages": {
+    "double": {
+      "lead": 698,
+      "partner": 698,
+      "redraws": 157
+    },
+    "mario": {
+      "lead": 14,
+      "partner": 698,
+      "redraws": 157
+    },
+    "sonic": {
+      "lead": 14,
+      "partner": 224,
+      "redraws": 157
+    },
+    "super-sonic": {
+      "lead": 14,
+      "partner": 226,
+      "redraws": 157
+    }
+  },
+  "scope": "P1 graphics mode saved at selection. Kamikaze small poses. Giant fallback moved to RAM12 BBFC..BBFF. Simulation for full menu, sampled Mesen runs, no hardware test."
+}

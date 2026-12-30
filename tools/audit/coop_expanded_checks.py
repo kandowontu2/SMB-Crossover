@@ -129,7 +129,7 @@ def check_menu(image,rows,snapshots,catalog):
             tick(0,0)
             tick(128,0)
             assert m[0x76a]==2 and not m[0x7308]
-            assert m.ram[12][0x1800:0x181f]==original
+            assert m.ram[12][0x1800:0x1800+len(menu.SAVED)]==original
             tick(0,0)
             tick(0,16)
             assert m[0x76a]==3 and m[0x7308]==16 and m[0x767]==194

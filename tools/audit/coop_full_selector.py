@@ -262,7 +262,7 @@ def matrix(rows,profiles,catalog,entry=ENTRY):
         assert m[0x76a]==2 and m[0x7308]==0
         tick(0,16)
         assert m[0x76a]==2 and m[0x7308]==0
-        assert m[BACKUP:BACKUP+31]==original
+        assert m[BACKUP:BACKUP+len(SAVED)]==original
         for second,values in profiles.items():
             apply(values)
             slot=rows[second]['slot']

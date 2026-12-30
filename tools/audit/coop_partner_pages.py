@@ -85,7 +85,7 @@ def build():
     return compose(previous.build())
 
 
-def render_checks(parent,image):
+def render_checks(parent,image,*,skin=False):
     from coop_mario_kernel import MPU
     from itertools import product
     from coop_multibody import registry
@@ -115,7 +115,10 @@ def render_checks(parent,image):
                 cpu.step()
             assert cpu.pc==0x8000 and cpu.sp==244
             results.append((m[0x14e],m[0x73e7],m[0x200:0x300]))
-        if name not in FORMS:
+        if skin and name=='KAMIKAZE MARIO':
+            assert results[0][:2]==(18,128) and results[1][:2]==(186,130)
+            assert results[0][2]==results[1][2]
+        elif skin or name not in FORMS:
             assert results[0]==results[1],name
         else:
             page=FORMS[name]
