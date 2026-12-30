@@ -16,6 +16,13 @@ SAMPLE="""
    local row=qm.trace[#qm.trace]
    row[13]=pieces
    row[14]=r(0x73f)
+   row[15]=r(0x587)
+   row[16]={}
+   for i=0,252,4 do
+    if sprite(i)>=32 and sprite(i)<224 and sprite(i+1)>=193 and sprite(i+1)<242 then
+     table.insert(row[16],sprite(i+2))
+    end
+   end
   end
 """
 
@@ -40,7 +47,7 @@ def inspect(image,prefix='visual',*,expect_fixed=True):
     report={}
     for name,trace in data['trace'].items():
         assert data['rows'][name]['receipt']['controller_only']
-        rows=[r for r in trace if len(r)==14]
+        rows=[r for r in trace if len(r)>=14]
         assert rows and all(r[2:4]==[255,0] for r in rows)
         def pieces(row):
             # Small brother pairs use even low tiles on P1 and odd tiles
