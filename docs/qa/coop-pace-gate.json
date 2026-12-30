@@ -1,0 +1,119 @@
+{
+  "candidate_SHA256": "8cd11f9514bee57fb940dc8770ad37a2c580dba3ca66f52f82a2debab0321dea",
+  "parent_SHA256": "8a87b9cf607a786f50b1fcf9254168ef3ed54b76c28578dedf96fa7781dbcc33",
+  "mapper_SHA256": "afc2453385247a8189109c409f3c78a88eff493ea7f840a79b50b340bf5fb943",
+  "private_only": true,
+  "paired_motion": {
+    "SMB2 MARIO": {
+      "samples": 136,
+      "lead_samples_unchanged": 135,
+      "prior_max_difference_px": 46,
+      "max_position_difference_px": 2,
+      "walk": 24,
+      "hold_B": 36,
+      "turn_shot": "right while moving left"
+    },
+    "SMB2 LUIGI": {
+      "samples": 137,
+      "lead_samples_unchanged": 134,
+      "prior_max_difference_px": 46,
+      "max_position_difference_px": 2,
+      "walk": 24,
+      "hold_B": 36,
+      "turn_shot": "right while moving left"
+    },
+    "SMB2 TOAD": {
+      "samples": 136,
+      "lead_samples_unchanged": 133,
+      "prior_max_difference_px": 46,
+      "max_position_difference_px": 2,
+      "walk": 24,
+      "hold_B": 36,
+      "turn_shot": "right while moving left"
+    },
+    "SMB2 PEACH": {
+      "samples": 137,
+      "lead_samples_unchanged": 135,
+      "prior_max_difference_px": 46,
+      "max_position_difference_px": 2,
+      "walk": 24,
+      "hold_B": 36,
+      "turn_shot": "right while moving left"
+    },
+    "IMAJIN": {
+      "samples": 137,
+      "lead_samples_unchanged": 137,
+      "prior_max_difference_px": 27,
+      "max_position_difference_px": 2,
+      "walk": 24,
+      "hold_B": 24,
+      "turn_shot": "right while moving left"
+    },
+    "LINA": {
+      "samples": 137,
+      "lead_samples_unchanged": 136,
+      "prior_max_difference_px": 27,
+      "max_position_difference_px": 2,
+      "walk": 24,
+      "hold_B": 24,
+      "turn_shot": "right while moving left"
+    },
+    "PAPA": {
+      "samples": 137,
+      "lead_samples_unchanged": 137,
+      "prior_max_difference_px": 27,
+      "max_position_difference_px": 2,
+      "walk": 24,
+      "hold_B": 24,
+      "turn_shot": "right while moving left"
+    },
+    "MAMA": {
+      "samples": 137,
+      "lead_samples_unchanged": 137,
+      "prior_max_difference_px": 27,
+      "max_position_difference_px": 2,
+      "walk": 24,
+      "hold_B": 24,
+      "turn_shot": "right while moving left"
+    }
+  },
+  "charge": {
+    "SMB2 MARIO": {
+      "short_rise_px": 98,
+      "charged_rise_px": 162,
+      "lead_samples_matched": 154
+    },
+    "SMB2 LUIGI": {
+      "short_rise_px": 156,
+      "charged_rise_px": 192,
+      "lead_samples_matched": 156
+    },
+    "LINA": {
+      "short_rise_px": 98,
+      "charged_rise_px": 162,
+      "lead_samples_matched": 156
+    },
+    "MAMA": {
+      "short_rise_px": 125,
+      "charged_rise_px": 192,
+      "lead_samples_matched": 156
+    }
+  },
+  "simulation": {
+    "motion": 1302,
+    "max_extra_movement_cycles": 0,
+    "stances": 96,
+    "charge_cases": 192,
+    "wall_and_water": 48
+  },
+  "bootstrap": {
+    "verified": 8,
+    "alias_refusals": 8,
+    "fault_refusals": 33,
+    "cycles_max": 468988,
+    "stack_bytes_max": 17,
+    "scope": "Split reset hook after the original initialization call. Genuine PRG and WRAM windows, CHR restore, zero page and stack. Reset rewrites the PPU address afterward."
+  },
+  "worker_bytes": 240,
+  "scope": "Eight same-character paired openings. Ground speeds in sixteenths of a pixel per update. No hardware test. Does not establish complete airborne or carrying physics."
+}
