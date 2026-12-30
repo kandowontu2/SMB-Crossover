@@ -1,0 +1,76 @@
+{
+  "candidate_SHA256": "8a87b9cf607a786f50b1fcf9254168ef3ed54b76c28578dedf96fa7781dbcc33",
+  "parent_SHA256": "144a3bb7ad75ddb368708362a2d305f6f1aaca89530f8ec1ec3169f791ea35c1",
+  "mapper_SHA256": "afc2453385247a8189109c409f3c78a88eff493ea7f840a79b50b340bf5fb943",
+  "shots": {
+    "sprites": 6016,
+    "disc_slots": 2048,
+    "disc_hits": 216,
+    "disc_edges": 8676,
+    "enemy_states": 1536
+  },
+  "private_only": true,
+  "simulation": {
+    "motion": 1414,
+    "max_extra_movement_cycles": 20,
+    "stances": 96,
+    "charge_cases": 192
+  },
+  "openings": {
+    "SMB2 MARIO": {
+      "short_rise_px": 98,
+      "charged_rise_px": 162,
+      "lead_samples_matched": 156
+    },
+    "SMB2 LUIGI": {
+      "short_rise_px": 156,
+      "charged_rise_px": 192,
+      "lead_samples_matched": 156
+    },
+    "SMB2 TOAD": {
+      "short_rise_px": 98,
+      "charged_rise_px": 162,
+      "lead_samples_matched": 156
+    },
+    "SMB2 PEACH": {
+      "short_rise_px": 98,
+      "charged_rise_px": 162,
+      "lead_samples_matched": 156
+    },
+    "IMAJIN": {
+      "short_rise_px": 98,
+      "charged_rise_px": 162,
+      "lead_samples_matched": 156
+    },
+    "LINA": {
+      "short_rise_px": 98,
+      "charged_rise_px": 162,
+      "lead_samples_matched": 156
+    },
+    "PAPA": {
+      "short_rise_px": 98,
+      "charged_rise_px": 162,
+      "lead_samples_matched": 156
+    },
+    "MAMA": {
+      "short_rise_px": 125,
+      "charged_rise_px": 192,
+      "lead_samples_matched": 156
+    }
+  },
+  "double_smb2_mario": {
+    "short_rise_px": 98,
+    "charged_rise_px": 162,
+    "lead_samples_matched": 154
+  },
+  "bootstrap": {
+    "verified": 8,
+    "alias_refusals": 8,
+    "fault_refusals": 33,
+    "cycles_max": 468988,
+    "stack_bytes_max": 17,
+    "scope": "Split reset hook after the original initialization call. Genuine PRG and WRAM windows, CHR restore, zero page and stack. Reset rewrites the PPU address afterward."
+  },
+  "worker_bytes": 121,
+  "scope": "P2 SMB2 and Doki Doki Panic charged jumps. Threshold, normal jump, neutral hold, height, landing and simultaneous P1 Mario jump. Integer partner physics. No hardware test."
+}
