@@ -34,7 +34,7 @@ The [combined playtest checks](coop-body-gate.json) cover those four partners wi
 
 **Kamikaze Mario on controller 2** uses Mario’s land controls. Hold B to run and hold A for a higher jump. After collecting a Fire Flower, tap B to fire up to two shots. If you were already holding B when you picked up the flower, release it and press again. Losing fire power lets existing shots finish. The [firing checks](coop-costume-gate.json) cover power changes and running. The shots still fly straight. The [movement tests](coop-guestsmb-gate.json) matched P1 Mario’s jump height and measured up to two pixels of horizontal drift after reversing and running. P1 Kamikaze still moves differently.
 
-**Mega Giant Mario on controller 2** flashes and defeats enemies vulnerable to star power by touching them. He still uses the small sprite and cannot smash through terrain. Both Mario variants still use the shared guest shots.
+**Mega Giant Mario on controller 2** defeats enemies vulnerable to star power on contact. When both players select him, both use Giant graphics during ordinary gameplay. With a different lead, P2 still uses the small sprite. P2 still has a small collision box and cannot smash through terrain. Both Mario variants still use the shared guest shots.
 
 **Current limitations.** The 55 new partners use a shared palette and provisional abilities. Twenty-one have multiple poses. The other 34 move using their standing pose.
 
@@ -162,6 +162,6 @@ The 1-1 controller test records each life change and checkpoint restart in `coop
 
 ### Mega Giant Mario on both controllers
 
-P2 still looks small. The opening test on 8b1367d6 found 29 visible P1 sprite pieces in one sample and 38 distinct tile pairs across eight stationary samples on CHR pages 168 and 170. P2 used only tiles 2 and 0 on page 18 throughout. These are sampled counts within the probe's horizontal window, so the full body may require more. The compact P2 renderer supports 15 pieces and one page per pose. A single replacement pose cannot hold this body. Test a separate rendering path with both players visible before changing the collision size.
+In [the paired opening test](coop-dual-giant.json), each Giant had two graphics pages and independent poses. The game rotates the visible columns to share limited sprite slots. Expect flicker, particularly where the players overlap. The test measured sprite entries and page selections on 79 redraws. It did not measure which pixels survived the NES scanline limit.
 
-`coop_giant_probe.reproduce()` checks the known failure in `coop-runs-giantsrc-mega-giant-mario.json`. Use a fresh tag for `collect(image, tag)` and `opening(digest, tag)` when comparing a candidate.
+The [qualification report](coop-dualgiant-gate.json) records the CPU and emulator checks. The older `coop_giant_probe.reproduce()` reads the original failure on 8b1367d6.

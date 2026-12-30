@@ -133,7 +133,7 @@ def draw_source():
     # At the P1 post-column hook, R6/R7 are the live grid Y and R5 is
     # outside the draw ABI. GridX has completed its last column. Reuse
     # its low byte with R2 and R4, initialized by DrawRow and its caller.
-    return SPLIT.replace('$05', '$a384').replace('$06', '$02')
+    return SPLIT.replace('$05', '$a384').replace('$06', '$05').replace('$04', '$07')
 
 
 def check_cpu(draw=False):
@@ -156,10 +156,10 @@ def check_cpu(draw=False):
                     break
                 cpu.step()
             assert cpu.pc == 0x7fff and cpu.sp == 244 and cpu.x == cursor
-            masks = (cpu.memory[4], cpu.memory[0xa384]) if draw else cpu.memory[4:6]
+            masks = (cpu.memory[7], cpu.memory[0xa384]) if draw else cpu.memory[4:6]
             assert tuple(masks) == split(cursor, phase, 0)
             if draw:
-                assert all(cpu.memory[i] == i for i in (0, 1, 3, 5, 6, 7))
+                assert all(cpu.memory[i] == i for i in (0, 1, 2, 3, 4, 6))
             worst = max(worst, cpu.processorCycles-cycles)
     return len(blob), worst
 
@@ -215,7 +215,7 @@ def check_rows(parent):
         for phase in range(16):
             cpu.x = cursor
             call(0xa330, phase)
-            for partner, address in enumerate((4, 0xa384)):
+            for partner, address in enumerate((7, 0xa384)):
                 cpu.memory[0xa38b] = cpu.memory[address]
                 for row in range(8):
                     clip = (255, 127, 240, 0)[phase % 4]
@@ -272,11 +272,11 @@ def reserve_source(parent):
     assert code[0x30c:0x320] == bytes.fromhex('4c86a1') + bytes([255])*17
     # Use dead Mask for P2 and retired GridX for phase. The in-place
     # rotations save the space to clear the slots before drawing P1.
-    worker = SPLIT.replace('$05', '$02').replace('$06', '$a384')
-    for byte in ('$04', '$02'):
+    worker = SPLIT.replace('$04', '$07').replace('$06', '$a384')
+    for byte in ('$07', '$05'):
         worker = worker.replace(f'lda {byte}\ncmp #$80\nrol a\nsta {byte}',
                                 f'asl {byte}\nbcc @rot{byte[1:]}\ninc {byte}\nrot{byte[1:]}:')
-    worker = worker.replace('sbc $02\ntay', '''sbc $02
+    worker = worker.replace('sbc $05\ntay', '''sbc $05
 pha
 asl a
 asl a
@@ -297,19 +297,24 @@ cmp #$17
 bne @ordinary
 lda $5da3
 jsr $a32f
-lda $04
-jmp ${ready:04x}
-.hex ea
+lda $05
+sta $a384
+lda $07
+; The last ADC in the split is a column count in 0..7 plus 0..1.
+; It clears V and the rest of the worker never sets V.
+bvc ${ready:04x}
 ordinary:
 """, 0xa292)
-    assert len(guard) == 26
-    # All relative branches in the existing tail stay internal.
-    table = 0xa2de + len(guard)
-    moved = old[18:].replace(bytes.fromhex('b9dea2'), bytes((0xb9, table & 255, 0xa2)))
-    # The rotation loop also has an absolute back edge.
-    assert moved.count(bytes.fromhex('4ccda2')) == 1
-    moved = moved.replace(bytes.fromhex('4ccda2'), bytes((0x4c, 0xcd + len(guard), 0xa2)))
-    code[0x292:0x2e6+len(guard)] = guard + moved
+    assert len(guard) == 29
+    # Fold both INYs into the three constants. On the full path X just
+    # wrapped, so TXA supplies the zero mask. Ready and its table stay fixed.
+    assert old[18:37] == bytes.fromhex('a002adaa5df002a004ad68074a9002a00ac8c8')
+    moved = bytes.fromhex('a004adaa5df002a006ad68074a9002a00c') + old[37:]
+    moved = moved.replace(bytes.fromhex('b9dea2'), bytes.fromhex('b9f8a2'))
+    moved = moved.replace(bytes.fromhex('4ccda2a900'), bytes.fromhex('4ce8a28a'))
+    moved = moved.replace(bytes.fromhex('883008c980'), bytes.fromhex('883007c980'))
+    assert len(guard + moved) == 110
+    code[0x292:0x300] = guard + moved
     advance = assemble("""
 tay
 beq @done
@@ -349,7 +354,7 @@ def check_reserve(parent):
                 cpu.step()
             first, second = split(cursor, phase, 0)
             assert cpu.pc == 0x7fff and cpu.sp == 244 and cpu.a == 1
-            assert cpu.memory[0xa38b] == first and cpu.memory[2] == second
+            assert cpu.memory[0xa38b] == first and cpu.memory[0xa384] == second
             assert cpu.x == (cursor + 32*second.bit_count()) % 256
             expected = list(range(256))
             for y in range(cursor, cursor + 32*second.bit_count(), 4):
@@ -389,3 +394,360 @@ def unchanged_reservations(parent):
                     assert results[0] == results[1], (mode, hero, variant, tier, cursor, phase)
                     count += 1
     return count
+
+
+def check_lead_draw(parent):
+    """Run the resident body from screen conversion through the final OAM write."""
+    from coop_mario_kernel import MPU
+    cpu = MPU()
+    m = cpu.memory
+    m[0xa000:0xa400] = reserve_source(parent)
+    atlas = 1048592 + 212*1024
+    m[0xd000:0xd400] = parent[atlas:atlas+1024]
+    m[0x767:0x769] = [194, 35]
+    m[0x76b], m[0xbd], m[0xa4] = 23, 176, 1
+    count = 0
+    for pose in range(13):
+        offset = 16 + 10*pose
+        for phase in range(16):
+            for pos, left in ((4, False), (96, True), (236, True), (120, False)):
+                cursor = 16 + 4*((pose*16+phase) % 60)
+                m[0x200:0x300] = [99]*256
+                m[0x75], m[0x53e] = pos, 2 if left else 1
+                m[0xa380], m[0x5da3] = cursor, phase
+                m[3:5] = [offset, 0xd0]
+                cpu.pc, cpu.sp, cpu.p = 0xa07b, 244, 32
+                cpu.stPushWord(0x7ffe)
+                for _ in range(2500):
+                    if cpu.pc == 0x7fff:
+                        break
+                    cpu.step()
+                assert cpu.pc == 0x7fff and cpu.sp == 244
+                assert m[3:5] == [offset, 0xd0]
+                assert m[0xa384] == split(cursor, phase, 0)[1]
+                expected = [99]*256
+                end = cursor + 32*split(cursor, phase, 0)[1].bit_count()
+                for index in range(cursor, end, 4):
+                    expected[index] = 248
+                for y in range(8):
+                    mask = m[0xd000+offset+2+y] & split(cursor, phase, y+1)[0]
+                    for col in range(8):
+                        x = pos + (32-col*8 if left else col*8-24)
+                        if 0 <= x < 256 and mask & (1 << col):
+                            expected[end:end+4] = [80+16*y, 1+16*y+2*col, 64 if left else 0, x]
+                            end += 4
+                assert m[0x200:0x300] == expected, (pose, phase, pos, left, cursor)
+                count += 1
+    return count
+
+# After column preparation, draw P1 past the reserved slots. The P2 pass
+# reuses the same coordinate and row routines with a fresh page pair.
+HEAD = """
+bit $a381
+bmi @second
+jsr $a280
+jsr $a120
+lda $0767
+cmp #$c2
+bne @finish
+lda $0768
+cmp #$23
+bne @finish
+lda $076b
+cmp #$17
+bne @finish
+; This call is inside DrawAll. The dispatcher's throttle is reset only
+; after DrawAll returns, so $013c still counts prior skipped updates.
+lda $a384
+beq @finish
+sta $a38b
+txa
+pha
+lda $a381
+pha
+lda #$80
+sta $a381
+jsr $a398
+pla
+sta $a381
+pla
+tax
+finish:
+sec
+rts
+second:
+ldx $a380
+lda #$81
+jmp $a120
+.org a1f2
+inc $0146
+bit $5da2
+bvc @right
+jmp $a0c0
+right:
+jmp $a0a5
+"""
+
+PARTNER = """
+lda $5d9f
+bmi @jump
+bne @fall
+lda $dd
+and #$07
+beq @idle
+cmp #$04
+bcs @duck
+lda $5da3
+lsr a
+lsr a
+and #$03
+tax
+lda @walking,x
+bne @pose
+fall:
+lda #$1a
+bne @pose
+jump:
+lda #$42
+bne @pose
+duck:
+lda #$7e
+bne @pose
+idle:
+lda #$10
+pose:
+; Branch targets supply the row offset directly.
+sta $03
+; The lead's row pointer high byte is still D0.
+ldy #$00
+lda ($03),y
+sta $014d
+iny
+lda ($03),y
+sta $014e
+lda #$80
+sta $73e6
+sta $73e7
+sty $73ee
+sty $06
+lda $5d9d
+sta $a382
+dey
+sty $a383
+lda $5d9e
+sec
+sbc #$70
+sta $09
+tya
+sbc #$00
+sta $0a
+jmp $a1f2
+walking:
+.hex 1a242e1a
+"""
+
+def paired_source(parent):
+    from coop_mario_kernel import assemble
+    code = reserve_source(parent)
+    assert code[0x11b:0x120] == bytes.fromhex('2080a2eaea')
+    code[0x11b:0x11e] = assemble('jmp $a1a7', 0xa11b)
+    for origin, limit, src in ((0xa1a7, 0xa200, HEAD), (0xa398, 0xa400, PARTNER)):
+        data = assemble(src, origin)
+        assert len(data) <= limit-origin
+        index = origin-0xa000
+        assert code[index:index+len(data)] == b'\xff'*len(data)
+        code[index:index+len(data)] = data
+    return code
+
+
+def check_pair(parent):
+    from coop_mario_kernel import MPU
+    cpu = MPU()
+    m = cpu.memory
+    m[0xa000:0xa400] = paired_source(parent)
+    atlas = 1048592 + 212*1024
+    m[0xd000:0xd400] = parent[atlas:atlas+1024]
+    m[0x767:0x769] = [194, 35]
+    m[0x76b], m[0xbd], m[0xa4] = 23, 176, 1
+    count = peak = 0
+    for pose in range(13):
+        offset = 16 + 10*pose
+        for phase in range(16):
+            for pad, vy, row in ((0, 0, 0), (1, 0, (1, 2, 3, 1)[phase//4]),
+                                 (4, 0, 11), (2, 254, 5), (0, 1, 1)):
+                for x2, left, top in ((4, False, 80), (152, True, -16), (236, True, 96)):
+                    cursor = 16 + 4*((pose*16+phase) % 60)
+                    m[0x200:0x300] = [99]*256
+                    m[0x75], m[0x53e] = 88, 1
+                    m[0xa380], m[0x5da3], m[0xa381] = cursor, phase, pose
+                    m[0x5d9d:0x5da0] = [x2, top+112, vy]
+                    m[0x5da2], m[0xdd] = int(left)*64, pad
+                    m[3:5] = [offset, 0xd0]
+                    m[0x14d:0x14f] = [0, 0]
+                    cpu.pc, cpu.sp, cpu.p = 0xa07b, 244, 32
+                    cpu.stPushWord(0x7ffe)
+                    start = cpu.processorCycles
+                    for _ in range(4000):
+                        if cpu.pc == 0x7fff:
+                            break
+                        cpu.step()
+                    assert cpu.pc == 0x7fff and cpu.sp == 244 and cpu.p & 1
+                    peak = max(peak, cpu.processorCycles-start)
+                    assert m[0xa381] == pose
+                    expected = [99]*256
+                    cut = cursor + 32*split(cursor, phase, 0)[1].bit_count()
+                    for j in range(cursor, cut, 4):
+                        expected[j] = 248
+                    for p, index, origin, flip, base_y, frame in (
+                            (0, cut, 88, False, 80, pose), (1, cursor, x2, left, top, row)):
+                        record = 0xd010 + 10*frame
+                        if p and cut > cursor:
+                            assert m[0x14d:0x14f] == m[record:record+2], (pose, phase, pad, vy)
+                        for y in range(8):
+                            mask = m[record+2+y] & split(cursor, phase, y+1)[p]
+                            for col in range(8):
+                                x = origin + (32-col*8 if flip else col*8-24)
+                                sy = base_y+16*y
+                                if 0 <= x < 256 and 0 <= sy < 240 and mask & (1 << col):
+                                    expected[index:index+4] = [sy, 1+128*p+16*y+2*col, 64*flip+p, x]
+                                    index += 4
+                        if p:
+                            assert index <= cut
+                        else:
+                            assert cpu.x == index % 256
+                    assert m[0x200:0x300] == expected, (pose, phase, pad, vy, x2)
+                    count += 1
+    return count, peak
+
+def compose(parent):
+    """Private double-Giant candidate only. Keep the solo selection overlay."""
+    from pathlib import Path
+    from hashlib import sha256
+    from coop_mario_kernel import assemble
+    from coop_guest_marios import CHR, PAGES
+    code = paired_source(parent)
+    meta = parent[CHR+212*1024:CHR+213*1024]
+    scene = Path('tools/reference/mega_giant_mario_selection_1110.s').read_bytes()
+    signature = sha256(meta+code[:512]+bytes([255])*128+code[640:]+scene).digest()[:8]
+    out = bytearray(parent)
+    p = CHR+214*1024
+    out[p:p+1024] = code
+    k = 16+84*8192+0x1eec
+    out[k+4:k+12] = signature
+    # Defer only when both Giant actors are in normal play. P1 spectator
+    # and scripted transitions retain the generic P2 renderer.
+    gate = assemble("""
+lda $013c
+bne @end
+ldx $076b
+cpx #$17
+bne @normal
+lda $6002
+bne @normal
+lda $730a
+cmp #$09
+bne @normal
+lda $075f
+bmi @normal
+lda $0f
+cmp #$08
+beq @end
+normal:
+jmp $a009
+end:
+rts
+""", 0xa800)
+    assert len(gate) <= 48
+    p = CHR+PAGES[2]*1024
+    assert parent[p:p+48] == bytes([234])*48
+    out[p:p+len(gate)] = gate
+    p = CHR+PAGES[0]*1024
+    assert parent[p:p+11] == bytes.fromhex('ad3c01f00160ae6b07e037')
+    out[p:p+3] = assemble('jmp $a800', 0xa000)
+    return bytes(out)
+
+
+def observe(image, tag='dual-giant', diagnostic=False):
+    def track(text, marker):
+        if diagnostic:
+            text=text.replace("assert(count>0,'Missing P2 sprites '..update)", "")
+        return text.replace(marker, marker+"""
+   qm.motion=qm.motion or {}
+   local top,lower,lead=0,0,0
+   for j=0x210,0x2fc,4 do
+    if r(j)<240 then
+     local slot=r(j+1)&193
+     if slot==129 then top=top+1 elseif slot==193 then lower=lower+1
+     elseif slot==1 or slot==65 then lead=lead+1 end
+    end
+   end
+   table.insert(qm.motion,{update,lead,top,lower,r(0x14b),r(0x14c),r(0x14d),r(0x14e),r(0x5d9f),r(0xdd)})
+""")
+    guest.runs.mini.observe(image, guest.GIANT, tag, transform=track,
+                            expected_pages=range(1024) if diagnostic else [170,174,178,182,190,202])
+
+CHILD = '6ce67523f82c4f59ad9a4f25df339f7dc7220bfe99de813812789df073f303d2'
+
+
+def build():
+    import coop_costume_fire as prior
+    return compose(prior.build())
+
+
+def qualify():
+    import json
+    import coop_costume_fire as prior
+    from coop_expanded_checks import check_mount
+    from coop_edn8_pair import PIN
+    read = guest.read
+    parent = prior.build()
+    image = compose(parent)
+    assert guest.H(image) == CHILD and guest.H(parent) == read('costume-gate')['candidate_SHA256']
+    assert check_mount(image) == read('wall-gate')['bootstrap']
+    assert check_reserve(parent) == 960 and unchanged_reservations(parent) == 5760
+    assert check_atlas(parent) == 18928 and check_lead_draw(parent) == 832
+    cases, peak = check_pair(parent)
+    assert cases == 3120
+    row = read('dual-giant')
+    assert row['candidate_SHA256'] == CHILD and row['name'] == guest.GIANT
+    q = row['checks']
+    assert q['readback'] == 6144 and q['cookie'] == 165
+    trace = q['motion']
+    assert len(trace) == q['bodyChecks'] >= 70
+    assert all(min(t[1:4]) > 0 for t in trace)
+    assert any(t[4:6] != t[6:8] for t in trace)
+    assert {168, 172, 176, 180, 188} <= {t[6] for t in trace}
+    for pose in ('standing', 'duck'):
+        row = read('rygar-dualgiant-' + pose)
+        assert row['candidate_SHA256'] == CHILD and row['passed']
+        assert row['trace'] == read('rygar-costume-' + pose)['trace']
+    stage = read('dualgiant-stage')
+    assert stage['candidate_SHA256'] == CHILD and stage['passed']
+    for name in ('MARIO', 'LUIGI'):
+        qm = stage['rows'][name]['receipt']['qm']
+        assert qm['pole'] < qm['finished'] and qm['route'][-1][9] == 194
+    opening = read('dualgiant-opening')
+    assert opening['candidate_SHA256'] == CHILD and set(opening['rows']) == {'QUICK MAN', 'VIC VIPER', 'DONKEY KONG'}
+    report = dict(candidate_SHA256=CHILD, parent_SHA256=prior.CHILD, mapper_SHA256=PIN,
+                  private_only=True, paired_draw_cases=cases, peak_draw_cycles=peak,
+                  native_redraws=len(trace), p2_top_min=min(t[2] for t in trace),
+                  p2_bottom_min=min(t[3] for t in trace), unchanged_reservations=5760,
+                  scope='Both Giants in ordinary 1-1 play. Checks OAM and CHR shadows, not scanline output. Mixed leads still show small P2. P2 collision and demolition unchanged. No hardware test.')
+    (guest.QA/'coop-dualgiant-gate.json').write_text(json.dumps(report, indent=2)+'\n')
+    return image
+
+
+def install():
+    from pathlib import Path
+    import coop_costume_fire as prior
+    from coop_edn8_pair import PIN
+    from coop_expanded_gate import TARGET
+    image = qualify()
+    assert guest.H(TARGET.with_suffix('.rbf').read_bytes()) == PIN
+    assert guest.H(TARGET.with_name('LICENSE.txt').read_bytes()) == guest.read('edn8-bus')['license_SHA256']
+    assert not TARGET.is_symlink() and TARGET.resolve().parent == Path.cwd()/'build'/'coop-physics'
+    assert guest.H(TARGET.read_bytes()) in (prior.CHILD, CHILD)
+    if TARGET.read_bytes() != image:
+        TARGET.write_bytes(image)
+    assert TARGET.read_bytes() == image
+    print(TARGET, guest.H(image))
