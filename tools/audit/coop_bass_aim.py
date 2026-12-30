@@ -119,7 +119,7 @@ def native(image):
     w.pole.native('stage',builder=lambda:image,prefix='seven')
     w.wall.partners(builder=lambda:image,digest=CHILD,receipt='coop-seven-opening.json')
 
-def spawn_checks(parent,image):
+def spawn_checks(parent,image,*,new_beams=None):
     from coop_full_selector import PARTNERS
     from py65.devices.mpu6502 import MPU
     pair=[]
@@ -145,7 +145,12 @@ def spawn_checks(parent,image):
                 cpu.step()
             assert cpu.pc in (0xa90a,0xa903)
             states.append((bytes(m[0x5d9c:0x5dbd]),m[0x105],cpu.sp,cpu.pc))
-        if hero==139 and pad and free:
+        if new_beams is not None and hero in new_beams and pad&8 and free:
+            slot=free-1
+            b=bytearray(states[0][0])
+            b[16+slot],b[24+slot]=128,252
+            states[0]=(bytes(b),*states[0][1:])
+        elif new_beams is None and hero==139 and pad and free:
             slot=free-1
             vx,vy=(4,0)
             if pad&8:vx,vy=(3,-3) if pad&3 else (128,-4)
