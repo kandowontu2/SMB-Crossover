@@ -1,0 +1,320 @@
+{
+  "candidate_SHA256": "144a3bb7ad75ddb368708362a2d305f6f1aaca89530f8ec1ec3169f791ea35c1",
+  "parent_SHA256": "687034d5531add056a637928ddf4e4c047ef7b84addba288cf3605bda6f0b684",
+  "mapper_SHA256": "afc2453385247a8189109c409f3c78a88eff493ea7f840a79b50b340bf5fb943",
+  "private_only": true,
+  "render_checks": 5940,
+  "openings": {
+    "DONKEY KONG JR": [
+      {
+        "redraws": 157,
+        "changes": 11,
+        "combinations": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            64
+          ],
+          [
+            1,
+            64
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            64
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            3,
+            64
+          ]
+        ]
+      },
+      {
+        "redraws": 78,
+        "changes": 12,
+        "combinations": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            64
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            64
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            3,
+            64
+          ]
+        ]
+      }
+    ],
+    "SHINOBI": [
+      {
+        "redraws": 157,
+        "changes": 10,
+        "combinations": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            64
+          ],
+          [
+            1,
+            64
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            64
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            3,
+            64
+          ]
+        ]
+      },
+      {
+        "redraws": 80,
+        "changes": 11,
+        "combinations": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            64
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            64
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            3,
+            64
+          ]
+        ]
+      }
+    ],
+    "THOMAS": [
+      {
+        "redraws": 157,
+        "changes": 9,
+        "combinations": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            64
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            64
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            64
+          ]
+        ]
+      },
+      {
+        "redraws": 78,
+        "changes": 11,
+        "combinations": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            64
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            64
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            64
+          ]
+        ]
+      }
+    ],
+    "METAL STORM": [
+      {
+        "redraws": 157,
+        "changes": 11,
+        "combinations": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            64
+          ],
+          [
+            1,
+            64
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            64
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            3,
+            64
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            4,
+            64
+          ]
+        ]
+      },
+      {
+        "redraws": 78,
+        "changes": 12,
+        "combinations": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            64
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            64
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            3,
+            64
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            4,
+            64
+          ]
+        ]
+      }
+    ]
+  },
+  "bootstrap": {
+    "verified": 8,
+    "alias_refusals": 8,
+    "fault_refusals": 24,
+    "cycles_max": 360065,
+    "stack_bytes_max": 17,
+    "scope": "Split reset hook after the original initialization call. Genuine PRG and WRAM windows, CHR restore, zero page and stack. Reset rewrites the PPU address afterward."
+  },
+  "bowser": {
+    "0": {
+      "ppu_reads": 16400,
+      "temporary_invalid_header_differences": 16,
+      "final_bank_match": true,
+      "constructor_match": true
+    },
+    "8": {
+      "ppu_reads": 16400,
+      "temporary_invalid_header_differences": 16,
+      "final_bank_match": true,
+      "constructor_match": true
+    }
+  },
+  "scope": "Mario lead and matching partners. Opening controller inputs, both facings and all selected poses. Shared palette. Thomas reuses a stride in air, Metal Storm uses single-page substitutes at idle and in air. No hardware test."
+}
