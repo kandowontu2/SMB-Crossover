@@ -196,7 +196,7 @@ def compose(parent):
     out[hook:hook+3]=bytes.fromhex('2000be')
     return bytes(out)
 
-def play(image,lead='MARIO',start=218,stop=256,tag='cane'):
+def play(image,lead='MARIO',start=218,stop=256,tag='cane',edit=lambda s:s):
     from unittest.mock import patch
     pair=prev.pair
     original=pair.route
@@ -238,7 +238,7 @@ def play(image,lead='MARIO',start=218,stop=256,tag='cane'):
                 text=text.replace('dt<150','dt<260').replace('r(0x444)','r(0x445)')
                 text=text.replace('>=186','>=455').replace('#audio.frames<=192','#audio.frames<=580')
                 text=text.replace('qm.hits or {}}','qm.hits or {},r(0x15),r(0x1c),r(0x24),r(0xc3),r(0x5daa)}')
-        return text.replace('>=186','>=355').replace('#audio.frames<=192','#audio.frames<=450')+"""
+        return edit(text.replace('>=186','>=355').replace('#audio.frames<=192','#audio.frames<=450'))+"""
 emu.addMemoryCallback(guarded(function()
  if r(0x5dba)==0 then return end
  qm.hits={r(0x5dba),r(0x75)+256*r(0x5c),r(5),r(9)+256*r(10),r(0x5da5),r(0x5d9e),r(0x5daa),r(0x759)}
@@ -251,7 +251,7 @@ end),emu.callbackType.exec,0x9ef5)
     print([r[:10] for r in t if r[1]>=0 and r[1]%10==0],t[-1],flush=True)
 
 
-def block_checks(image):
+def block_checks(image,forward=False):
     from coop_mario_kernel import MPU
     from coop_partner_charge import Bus
     from itertools import product
@@ -261,7 +261,8 @@ def block_checks(image):
     cpu=m.cpu=MPU(memory=m)
     fields=(0x75,0x5c,0xbd,0x8e,0x759,0x75b,0x717,0x0d)
     count=0
-    def test(tile,x=120,scroll=0,page=0,tier=0,solid=0,protect=0,wet=0,pad=68,air=0,busy=0,budget=0):
+    def test(tile,x=120,scroll=0,page=0,tier=0,solid=0,protect=0,wet=0,pad=68,air=0,busy=0,budget=0,
+             left=False,phase=5,latch=0,y=144):
         nonlocal count
         m[0x200:0x300]=[248]*256
         m[0x300:0x4a0]=[0x51]*416
@@ -271,7 +272,14 @@ def block_checks(image):
         m[0x753],m[0x71d],m[0x71f],m[0x781],m[0x4ae]=1,page,scroll,busy,budget
         m[0x27]=m[0x28]=17 if protect else 0
         m[0x5be]=0
-        world=page*256+x+8+scroll
+        local=x+8
+        if forward:
+            m[0xdd]=pad&0x40
+            m[0x5da2],m[0x5dac],m[0x5dad]=64*left,phase,latch
+            m[0x5d9e],m[0x5da4]=y,0
+            m[0x300:0x4a0]=[0]*416
+            local=x+(-8 if left else 24)
+        world=page*256+local+scroll
         ptr=0x300+208*((world>>8)&1)+(world//16)%16
         m[ptr+112]=tile
         m[ptr+112+0x66d1-0x300]=solid
@@ -291,12 +299,24 @@ def block_checks(image):
         assert m[0x5daa]==tier and m[0x5dba]==0
         assert [m[k] for k in fields]==before,([m[k] for k in fields],before)
         valid=tile==81 or tile==82 and not solid or 85<=tile<=96 or tile in (192,193)
-        if protect or wet or pad&68!=68 or air or busy or budget>=40:valid=False
+        if protect or wet or busy or budget>=40:valid=False
+        if forward:
+            if not (0<local<256 and 2<=phase<=7 and not latch and 136<=y<=158):valid=False
+        elif pad&68!=68 or air:valid=False
         expect=(tile,world&0xfff0,112,ptr,max(1,tier) if tile in (81,82) else tier)
         assert hits==([expect] if valid else []),(hits,expect,valid,x,scroll,page)
         count+=1
         m.reads.clear()
         m.writes.clear()
+    if forward:
+        for tile,side,solid in product(range(256),range(2),range(2)):
+            test(tile,left=side,solid=solid,air=252)
+        for tile,side,x,scroll,tier in product((81,85,192,193),range(2),(0,8,9,120,231,232,240),range(0,256,19),range(3)):
+            test(tile,x,scroll,1,tier,left=side)
+        for side,phase,y in product(range(2),range(13),range(134,161)):
+            test(192,left=side,y=y,phase=phase,pad=0)
+        for key in ('protect','wet','busy','latch','budget'):test(81,**{key:40})
+        return count
     for tile,page,solid in product(range(256),range(2),range(2)):
         test(tile,page=page,solid=solid)
     for tile,tier,x,scroll in product((81,82,85,96,192,193),range(3),(0,120,240),range(0,256,7)):
