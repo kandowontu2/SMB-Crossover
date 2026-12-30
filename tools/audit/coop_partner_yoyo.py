@@ -268,6 +268,23 @@ def native(image,tag='yoyo',lead='MARIO'):
     with patch.object(pair,'route',route):
         pair.native(lambda:image,lead,tag)
 
+def goomba(image):
+    import coop_rygar_goomba as target
+    def approach(text):
+        return target.route(text,route).replace('g-x<=49','g-x<=42')
+    with patch.object(pair,'route',approach):
+        pair.native(lambda:image,'MARIO','yoyo-goomba')
+    check_goomba(image)
+
+def check_goomba(image):
+    report=read('rygar-yoyo-goomba')
+    assert report['passed'] and report['candidate_SHA256']==H(image)
+    trace=report['trace']
+    hit=next(k for k,r in enumerate(trace) if r[4]>=32)
+    assert [r[8]-r[2] for r in trace[hit-4:hit+1]]==list(reach()[:5])
+    assert trace[hit-1][4]==0 and trace[hit][3]-trace[hit][2]>32
+    assert trace[hit][6]==0 and all(r[10]==192 and r[11]==0 for r in trace)
+
 def cpu_for(image,bank):
     cpu=MPU(memory=bytearray(65536))
     addr=at(bank,0xa000)
