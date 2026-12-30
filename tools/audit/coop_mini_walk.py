@@ -6,7 +6,7 @@ from coop_bass_aim import H,walk,g
 from coop_machine_pair import compact,CHR,PAGES,START,QA
 from coop_expanded_gate import read
 
-def observe(image,name,receipt,mirror=True,held=False,*,transform=None,expected_pages=None):
+def observe(image,name,receipt,mirror=True,held=False,*,transform=None,expected_pages=None,lead=None):
     import coop_private_probe as probe
     import coop_quick_isolation as quick
     import coop_expansion_native as n
@@ -48,7 +48,7 @@ def observe(image,name,receipt,mirror=True,held=False,*,transform=None,expected_
         kw['receipt_name']='coop-'+receipt+'.json'
         return run(candidate,**kw)
     with patch.object(quick,'apply',extend),patch.object(n,'route',track),patch.object(probe.native,'verify_game',separate):
-        q=probe.run(expansion=name,fleet='quick',mirror=mirror)
+        q=probe.run(expansion=name,fleet='quick',mirror=mirror,expanded_lead=lead)
     assert q['candidate']==H(image)
     checks={k:q[k] for k in ('script','emulator','readback','cookie','pages','origin','jump','landing','bodyChecks','motion') if k in q}
     print(name,len(checks['motion']),flush=True)

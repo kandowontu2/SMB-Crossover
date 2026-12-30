@@ -5,16 +5,17 @@ from coop_expansion import PAGES
 def route(text,lead,partner,meta,stage=False):
     same=lead['name']==partner['name']
     quick=meta.get('quick') and lead['name']=='QUICK MAN'
-    assert lead['name']=='MARIO' or same or quick
     raw=42 if lead['name']=='GETSU FUMA' else lead['raw']
     owner=255 if lead['slot']==0 or lead['name']=='SMB1 BOWSER' else raw
     owner={'ROGUE DAWN':130,'MINI MARIO':41}.get(lead['name'],owner)
     text=text.replace("r(0x7309)==0,'P1 input",f"r(0x7309)=={lead['slot']},'P1 input")
     slot=partner['slot']
     keys=[] if same else [4]*(slot//8)+[1]*(slot%8)+[32]*partner['cycle']
-    if quick and not same:
-        assert slot//8>=lead['slot']//8 and slot%8>=lead['slot']%8
-        keys=[4]*(slot//8-lead['slot']//8)+[1]*(slot%8-lead['slot']%8)+[32]*partner['cycle']
+    if not same and lead['name']!='MARIO':
+        dy=slot//8-lead['slot']//8
+        dx=slot%8-lead['slot']%8
+        assert dx or dy, 'Same slot alternates need a relative Select count'
+        keys=[4 if dy>0 else 8]*abs(dy)+[1 if dx>0 else 2]*abs(dx)+[32]*partner['cycle']
     index=meta['names'].index(partner['name'])
     a=text.index(' for cycle=1,12 do')
     b=text.index(' qm.pair_selection=',a)
@@ -29,6 +30,8 @@ def route(text,lead,partner,meta,stage=False):
   'Wrong P2 cursor '..r(0x7309)..'/'..r(0x6002)..'/'..r(0x766))
 """.replace('KEYS',','.join(map(str,keys))).replace('SLOT',str(slot)).replace('RAW',str(partner['raw']))+text[b:]
     text=text.replace('start=p==16,select=p==32','start=p==16,select=p==32,right=p==1,down=p==4')
+    if 2 in keys or 8 in keys:
+        text=text.replace('right=p==1,down=p==4','right=p==1,down=p==4,left=p==2,up=p==8')
     text=text.replace('frame<=2000','frame<=4000').replace('#audio.frames<=192','#audio.frames<=700')
     a=text.index('  if n>=30 then assert(qm.bank7')
     b=text.index('  qm.phaseNow=',a)

@@ -37,9 +37,16 @@ def mounted_bus(image,banks,seed,wide,fault=None):
     return m
 
 
-def mount_case(image,banks,seed,wide,fault=None):
+def mount_case(image,banks,seed,wide,fault=None,*,extra_page=None):
     # After the original Init returns, reset is inside the A109 FarCall.
     m=mounted_bus(image,banks,seed,wide,fault)
+    if extra_page is not None:
+        offset=E.CHR+extra_page*1024
+        m.pages[extra_page]=image[offset:offset+1024]
+        m.payload+=m.pages[extra_page]
+        if banks==16:
+            m.ram[12][6144:7168]=bytes(b ^ 0x5a for b in m.pages[extra_page])
+    size=len(m.payload)
     before=[bytes(b) for b in m.ram]
     state=m[3:10]
     pos=E.at(109,0xa880)
@@ -48,7 +55,7 @@ def mount_case(image,banks,seed,wide,fault=None):
     cpu.sp=0xea
     cpu.stPushWord(0x5aff)
     low=cpu.sp
-    for _ in range(160000):
+    for _ in range(160000+20*(size-6144)):
         if cpu.pc==0x5b00:break
         cpu.step()
         low=min(low,cpu.sp)
@@ -63,25 +70,28 @@ def mount_case(image,banks,seed,wide,fault=None):
         assert not m.ppu_reads and all(k==(4,0x1ff0) for k in m.ram_writes)
     else:
         ram=m.ram[12]
-        assert ram[6144:0x1ff3]==before[12][6144:0x1ff3]
+        assert ram[size:0x1ff3]==before[12][size:0x1ff3]
         assert ram[0x1ff4:]==before[12][0x1ff4:]
         if fault:
             assert m.fault_hits and not ram[0x1ff3],fault
         else:
-            assert ram[0x1ff3]==165 and ram[:6144]==m.payload
-            assert all(m.ram_reads[(12,i)] for i in range(6144))
+            assert ram[0x1ff3]==165 and ram[:size]==m.payload
+            assert all(m.ram_reads[(12,i)] for i in range(size))
     return cpu.processorCycles,0xea-low
 
 
-def check_mount(image):
+def check_mount(image,*,extra_page=None):
     cases=[]
     for banks in (8,16):
         for wide in (False,True):
             for seed in (0,1,2,3):
-                cases.append(mount_case(image,banks,seed,wide))
+                cases.append(mount_case(image,banks,seed,wide,extra_page=extra_page))
     faults=([dict(ignore_write=(12,k)) for k in (0,1023,1024,4096,6143)]
             +[dict(ppu_read=k) for k in (2,444,8193,12300)])
-    for f in faults:cases.append(mount_case(image,16,0,True,f))
+    if extra_page is not None:
+        faults.extend(dict(ignore_write=(12,k)) for k in (6144,6304,7167))
+        faults.extend(dict(ppu_read=k) for k in (6152,7175,13327,14350))
+    for f in faults:cases.append(mount_case(image,16,0,True,f,extra_page=extra_page))
     return dict(verified=8,alias_refusals=8,fault_refusals=len(faults),
         cycles_max=max(c for c,s in cases),stack_bytes_max=max(s for c,s in cases),
         scope='Split reset hook after the original initialization call. Genuine PRG and WRAM windows, CHR restore, zero page and stack. Reset rewrites the PPU address afterward.')

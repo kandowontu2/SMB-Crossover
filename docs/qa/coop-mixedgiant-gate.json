@@ -1,0 +1,48 @@
+{
+  "candidate_SHA256": "5d9532c918ef8a108caf00c54c308c5a90fd1b6c8f81a2eb93ea6c316898162a",
+  "parent_SHA256": "b63941fe651a4f5da16dc56805cc8e15dbe85af54fdd20f18ac531994e96ea16",
+  "mapper_SHA256": "afc2453385247a8189109c409f3c78a88eff493ea7f840a79b50b340bf5fb943",
+  "private_only": true,
+  "bootstrap": {
+    "verified": 8,
+    "alias_refusals": 8,
+    "fault_refusals": 16,
+    "cycles_max": 325119,
+    "stack_bytes_max": 17,
+    "scope": "Split reset hook after the original initialization call. Genuine PRG and WRAM windows, CHR restore, zero page and stack. Reset rewrites the PPU address afterward."
+  },
+  "packet_bytes": 7168,
+  "pairs": {
+    "MARIO": {
+      "redraws": 153,
+      "top_min": 18,
+      "lower_min": 17
+    },
+    "LEONARDO": {
+      "redraws": 78,
+      "top_min": 15,
+      "lower_min": 15
+    },
+    "RYGAR": {
+      "redraws": 78,
+      "top_min": 17,
+      "lower_min": 18
+    },
+    "MEGA GIANT MARIO": {
+      "redraws": 79,
+      "top_min": 7,
+      "lower_min": 7
+    },
+    "QUICK MAN": {
+      "redraws": 79,
+      "top_min": 11,
+      "lower_min": 15
+    }
+  },
+  "draw_cases": 1920,
+  "peak_cycles": 7111,
+  "occupied_window_cases": 64,
+  "movement": 9792,
+  "enemy_item_boundaries": 1500,
+  "scope": "Mixed P2 Giant poses and reach. CPU verifies 7 KiB, Mesen compares 6144 plus 992 bytes outside the parked selector. No hardware or scanline test. Uses small fallback when slot 6 is busy or fewer than 8 OAM slots remain. No terrain demolition."
+}
