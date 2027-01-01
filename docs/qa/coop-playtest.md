@@ -42,7 +42,9 @@ Open `build/coop-physics/SMB-Crossover-2P-Physics-MMC5.nes`. Press Start on cont
 
 **Vic’s Shield** starts with five charges. In the [four ship tests](coop-shipguard-gate.json), each P2 ship spent one shield charge on the first Goomba and kept flying. The same collision without protection killed P2. Vic’s test supplied the meter selection before purchase. Octopus, TwinBee and Pentarou started with test charges inserted directly into their counters. Getting those shields in ordinary play remains unverified.
 
-P2 still lacks a visible bar and enemy capsule drops. The three Parodius ships still use generic shots as P2. Big Bell and projectile protection remain open.
+**Octopus, TwinBee and Pentarou on controller 2** now use their native weapon logic. In [1-1 tests](coop-pn-fire-gate.json), each shot the first Goomba, collected the mushroom and bought Speed with B. In separate tests starting with the shield cell highlighted, B activated the shield on P2 alone.
+
+The ships still use a shared projectile graphic and co-op enemy collision. P2 needs the weapon-specific artwork, block effects, a visible bar and enemy capsule drops. Big Bell and projectile protection remain open.
 
 **Fly over solid terrain even with Shield.** Both controllers crash on contact with a solid wall, including during the brief protection after an enemy hit. The [terrain checks](coop-vic-terrain-gate.json) cover both shield states against the first pipe in Mesen and compare all 256 tile IDs with Down released in CPU tests. Flagpoles, axes and side entrances bypass crash damage. Triggering those transitions with each ship still needs testing.
 
