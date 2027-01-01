@@ -116,7 +116,7 @@ The shared P2 collision routine allows movement above the top brick row and stil
 2. When the prompt says **P1**, use controller 1 to choose the lead. Press A or Start to confirm.
 3. When the prompt says **P2**, release Start and use controller 2 to choose a partner. Select cycles alternates. Confirm with A or Start.
 
-P1 sets the soundtrack. The players can pass through each other. When P2 trails at the left edge, the camera stops and P1 waits near mid-screen. When P2 leads, they can walk to the right edge while P1 catches up. Falling into a pit or taking damage can still bring P2 back to P1.
+P1 sets the soundtrack. The players can pass through each other. When P2 trails at the left edge, the camera stops and P1 can walk [three more tiles](coop-room-gate.json) past the midpoint before waiting for P2. When P2 leads, they can walk to the right edge while P1 catches up. Falling into a pit or taking damage can still bring P2 back to P1.
 
 To use two different characters in one slot, press Select on controller 2 after P1 confirms. For example, P1 can keep Rogue Dawn and P2 can switch to Samus.
 
