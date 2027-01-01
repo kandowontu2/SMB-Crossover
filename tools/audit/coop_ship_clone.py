@@ -92,10 +92,10 @@ def fold(src):
     return src[:0x1903] + merged + src[0x19b9:]
 
 
-def mount(image):
+def mount(image, linked=None):
     assert H(image) == PARENT
     src = image[at(75, 0xa000):at(75, 0xa000)+SIZE]
-    src = fold(src)
+    src = fold(src) if linked is None else linked[at(75,0xa000):at(75,0xa000)+SIZE]
     mem = bytearray(65536)
     mem[0xa000:0xba00] = src
     expected = bytearray(src)
@@ -112,7 +112,16 @@ def mount(image):
                 count += 1
             pc += length
         assert pc == end
-    assert count == 805
+    if linked is None:
+        assert count == 805
+    else:
+        # The gateway runs in ROM only. Its parked WRAM copy is never entered.
+        from coop_ship_link import compact, END
+        _, start = compact(image[at(75,0xa000):at(75,0xa000)+SIZE])
+        heads.difference_update(range(start, END))
+        # Loader also rewrites the unused immediate in the parked A15F call.
+        operand = src.index(bytes.fromhex('a95f8d6c01'), start-0xa000, END-0xa000)+1
+        expected[operand] ^= 0xe0
     # A mounted copy cannot mount itself. Its retired loader is not code.
     for idx in range(HOST-0xa000, 0x195e):
         if 0x5c <= expected[idx] < 0x60:
@@ -120,7 +129,8 @@ def mount(image):
     code = assemble(LOADER, HOST)
     assert mem[HOST:HOST+len(code)] == code
     cpu = run(mem, HOST, 350000)
-    assert not cpu.p & 1 and mem[0xc000:0xda00] == expected
+    assert not cpu.p & 1
+    assert mem[0xc000:0xda00] == expected, [hex(0xa000+k) for k,v in enumerate(expected) if mem[0xc000+k]!=v][:12]
     assert mem[0xa000:0xba00] == src
     faults = [0, 0x123, SIZE//2, SIZE-1]
     class Corrupt(bytearray):
@@ -132,8 +142,8 @@ def mount(image):
                                  operand_count=count, verified_bytes=SIZE, rejected_offsets=faults)
 
 
-def qualify(image, save=False):
-    heads, clone, result = mount(image)
+def qualify(image, save=False, linked=None):
+    heads, clone, result = mount(image, linked)
     result.update(source_only=True, parent=PARENT)
     base = bytearray(65536)
     base[0xa000:0xba00] = image[at(75, 0xa000):at(75, 0xa000)+SIZE]
@@ -144,7 +154,7 @@ def qualify(image, save=False):
     result['callback_model'] = 'Empty world. No mapper, video, collision or interrupt qualification.'
     original_heads = heads.copy()
     decoder = Disassembler(MPU(memory=base))
-    pc = 0xb903
+    pc = 0xa8dc
     while pc < 0xb9b9:
         original_heads.add(pc)
         pc += decoder.instruction_at(pc)[0]
@@ -400,7 +410,7 @@ def native(image):
     (QA/'coop-shipmotion-clone0.json').write_text(json.dumps(report, indent=1)+'\n')
 
 
-def natural_test(image):
+def natural_test(image, candidate=None):
     import coop_mini_walk as mini
     from coop_ship_fraction import read
     def track(text, marker):
@@ -430,7 +440,8 @@ def natural_test(image):
   table.insert(qm.motion,{n,px,r(0xbd),cam,x,y,r(0x5daa),r(0x75b),r(0x5da7),mark})
  end
 """ + text[end:]
-    candidate = probe(image, natural=True)
+    if candidate is None:
+        candidate = probe(image, natural=True)
     mini.observe(candidate,'VIC VIPER','ship-natural',mirror=False,transform=track)
     return check_natural(candidate)
 
