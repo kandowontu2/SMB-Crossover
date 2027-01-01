@@ -40,7 +40,9 @@ Open `build/coop-physics/SMB-Crossover-2P-Physics-MMC5.nes`. Press Start on cont
 
 **P2 Vic Viper** uses his native weapon slots. Save pickups before pressing B to select Missile (2), Double (3), Laser (4), Option (5) or Shield (6). The [weapon checks](coop-vic-weapons-openings.json) started each test with a meter selection and verified that P1 kept the base weapon.
 
-**Shield** starts with five charges. In the [first Goomba test](coop-vic-shield-gate.json), P2 spent one charge and kept flying. The same collision without Shield killed P2. The test supplied the meter selection before purchase. Projectile protection still needs testing. P2 lacks a visible bar and enemy capsule drops. The other three ships still use generic shots as P2.
+**Vic’s Shield** starts with five charges. In the [four ship tests](coop-shipguard-gate.json), each P2 ship spent one shield charge on the first Goomba and kept flying. The same collision without protection killed P2. Vic’s test supplied the meter selection before purchase. Octopus, TwinBee and Pentarou started with test charges inserted directly into their counters. Getting those shields in ordinary play remains unverified.
+
+P2 still lacks a visible bar and enemy capsule drops. The three Parodius ships still use generic shots as P2. Big Bell and projectile protection remain open.
 
 **Fly over solid terrain even with Shield.** Both controllers crash on contact with a solid wall, including during the brief protection after an enemy hit. The [terrain checks](coop-vic-terrain-gate.json) cover both shield states against the first pipe in Mesen and compare all 256 tile IDs with Down released in CPU tests. Flagpoles, axes and side entrances bypass crash damage. Triggering those transitions with each ship still needs testing.
 

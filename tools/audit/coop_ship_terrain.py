@@ -124,7 +124,7 @@ def observe(image,armed):
     print(rows[::max(1,len(rows)//10)],rows[-1],flush=True)
 
 
-def decisions(image):
+def decisions(image,entry=0xb4b8):
     """Run the P1 solid/trigger branches and P2 terrain probe with real metatiles."""
     from py65.devices.mpu6502 import MPU
     p=MPU()
@@ -159,7 +159,7 @@ def decisions(image):
             for timer in (0,1,7,241):
                 m[0x5da8]=timer
                 m[0x5daa]=m[0x5dab]=0
-                q.pc=0xb4b8
+                q.pc=entry
                 q.sp=0xfd
                 m[0x1fe:0x200]=[0xfe,0x7f]
                 for _ in range(130):
