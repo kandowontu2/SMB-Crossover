@@ -38,7 +38,9 @@ Open `build/coop-physics/SMB-Crossover-2P-Physics-MMC5.nes`. Press Start on cont
 
 **Coverage.** The [expanded menu and controller checks](coop-expanded-gate.json) cover all 10,404 menu combinations in simulation and the 55 newly available partners in Mesen with Mario leading. This revision uses 128 KiB WRAM. If banks 4 and 12 mirror each other, the startup check leaves solo input active. The title still shows the co-op hint in that case.
 
-In the [ship movement checks](coop-shipmotion-gate.json), P2 keeps a steady screen position during automatic scrolling with another ship. The four ships start at one pixel per update along a straight path. Vic Viper requests repeat fire every 20 updates. The Parodius ships request the first repeat on held update 64 and subsequent repeats every 64 updates. P2 still moves too quickly on Parodius diagonals.
+In the [ship movement checks](coop-shipmotion-gate.json), P2 keeps a steady screen position during automatic scrolling with another ship. The four ships start at one pixel per update along a straight path. Vic Viper requests repeat fire every 20 updates. The Parodius ships request the first repeat on held update 64 and subsequent repeats every 64 updates.
+
+The [diagonal flight checks](coop-shipfraction-gate.json) found matching movement on both controllers in open air, including all four diagonals and reversals. Octopus, TwinBee and Pentarou move 181/256 of a pixel along each axis per diagonal update. Vic Viper moves one pixel along each axis. The compact partner graphics tables add up to 86 CPU cycles per ordinary sprite piece in the coordinate calculation. Full-stage timing remains unverified.
 
 **Quick Man** now keeps his movement state separate from P2’s projectile positions. In the previous co-op build, he could freeze shortly after the level started. The [Quick Man checks](coop-quick-gate.json) cover a matching pair, Donkey Kong and Vic Viper as partners, Mario with Quick Man on controller 2, and solo play. The [55 matching-pair checks](coop-quick-doubles.json) cover selection and the opening of 1-1, including names, movement, landing, P1 music ownership and P2 graphics pages.
 

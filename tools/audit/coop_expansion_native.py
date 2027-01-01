@@ -123,7 +123,23 @@ def verify(data,name,meta,lead='MARIO',stage=False):
         print(name,qm['pole'],qm['arrived'],qm['reentryWrites'],qm['shots'])
         return qm
     if name in meta.get('ships',()):
-        if qm.get('shipMotion'):
+        if qm.get('shipPartner'):
+            rows=qm['motion']
+            assert len(rows)==78 and qm['hover'][1]==qm['jump'][1]
+            assert any(r[2]&15==9 for r in rows) and any(r[-1] or r[-2] for r in rows)
+            for a,b in zip(rows,rows[1:]):
+                mask=b[2]&15
+                assert mask in (0,1,8,9)
+                step=181 if mask==9 and name!='VIC VIPER' else 256
+                assert (b[5]+b[12]-a[5]-a[12])*256+b[10]-a[10]==(step if mask&1 else 0)
+                assert (a[6]-b[6])*256+a[11]-b[11]==(step if mask&8 else 0)
+        elif qm.get('shipFractions'):
+            rows=qm['motion']
+            assert len(rows)==78 and qm['hover'][1]==qm['jump'][1]
+            assert {r[2]&15 for r in rows}>={5,6,9,10}
+            assert all(r[1]==r[2] and r[5]-r[3]==16 and r[6]-r[4]==40 for r in rows)
+            assert any(r[-1] or r[-2] for r in rows)
+        elif qm.get('shipMotion'):
             # Matched inputs: compare displacement to the number of
             # actual sampled Up commands, including diagonal movement.
             step=sum(bool(r[2]&8) for r in qm['motion'])
