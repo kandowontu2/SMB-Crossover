@@ -48,7 +48,9 @@ The [12 additional purchase tests](coop-pn-purchases.json) covered four other me
 
 [All four P2 ships](coop-vic-blocks-gate.json) can shoot the first coin block, break the next brick and release the mushroom behind it. [P2 Scrooge](coop-ship-blocks-gate.json) can break that brick with Down+B from above. These 1-1 tests used Mario on controller 1.
 
-The ships still use a shared projectile graphic and co-op enemy collision. P2 needs the weapon-specific artwork, a visible bar and enemy capsule drops. Big Bell and projectile protection remain open.
+**P2 Vic Viper** can earn a capsule by shooting three Goombas. Fly into the drifting capsule and press B to buy Speed. In the [1-1 capsule test](coop-vic-reward-gate.json), Vic collected it between the third and fourth pipes while Mario stayed small.
+
+The P2 ships still use co-op enemy collision. Special enemies need separate checks. Vic's capsule uses a single pose. The Parodius ships need their own weapon artwork and enemy drops. A visible P2 bar, Big Bell and projectile protection remain open.
 
 **Fly over solid terrain even with Shield.** Both controllers crash on contact with a solid wall, including during the brief protection after an enemy hit. The [terrain checks](coop-vic-terrain-gate.json) cover both shield states against the first pipe in Mesen and compare all 256 tile IDs with Down released in CPU tests. Flagpoles, axes and side entrances bypass crash damage. Triggering those transitions with each ship still needs testing.
 

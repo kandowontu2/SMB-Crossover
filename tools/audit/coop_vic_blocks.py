@@ -34,7 +34,7 @@ rts
     return bytes(out)
 
 
-def route(image):
+def route(image,prefix='vic-impact'):
     import coop_mini_walk as mini
     observe=mini.observe
     def vic(rom,name,key,transform,**kw):
@@ -50,9 +50,9 @@ local function pool()
  """+t[end:]
         return observe(rom,name,key,transform=track,**kw)
     with patch.object(mini,'observe',vic):
-        prev.route(image,0,'vic-impact')
+        prev.route(image,0,prefix)
     for idx in (1,2,3):
-        prev.route(image,idx,'vic-impact')
+        prev.route(image,idx,prefix)
 
 def build():
     image=compose(prev.build())
@@ -60,13 +60,13 @@ def build():
     return image
 
 
-def verify(image):
+def verify(image,prefix='vic-impact',expected=CHILD):
     from coop_ship_fraction import SHIPS
-    assert H(image)==CHILD
+    assert H(image)==expected
     result={}
     for idx,name in enumerate(SHIPS):
-        item=read('vic-impact'+str(idx))
-        assert item['candidate_SHA256']==CHILD and item['name']==name
+        item=read(prefix+str(idx))
+        assert item['candidate_SHA256']==expected and item['name']==name
         checks=item['checks']
         rows=checks['motion']
         assert all(r[10:13]==[0,0,0] for r in rows)
