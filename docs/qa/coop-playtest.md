@@ -4,6 +4,8 @@ These controls apply to the private MMC5 co-op candidate. The Downloads nightly 
 
 ## Partner and death playtest
 
+**Two Mega Giant Marios** can play together. Select Mega Giant Mario for P1 and confirm the same choice on controller 2. Both players share the available sprite slots, so parts of each body can flicker. The [Mesen checks](coop-giantlead-gate.json) also cover Giant and Mini in both player orders.
+
 **P2 block hits** now use the side of the head that touched the block. Try jumping with only one shoulder under the first coin block in 1-1. The [Mesen checks](coop-ceiling-gate.json) confirmed the block at X 256 bumps from either side.
 
 The [co-op lives screen](coop-card-gate.json) shows P1 on the left and P2 on the right. Each counter includes the current life. P1 keeps the original lives portrait. P2 uses the gameplay sprite, so matching characters can differ in size or color. The name above the score still belongs to P1.

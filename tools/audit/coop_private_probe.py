@@ -105,7 +105,7 @@ def check_swimming(image):
 def run(fire=False,both=False,impact=False,natural=False,guests=False,luigi=False,mega=False,camera=False,stage=False,alt=None,delay=0,shell=False,mirror=False,tour=False,physics=False,partner_scan=False,flight=False,spectator=False,expansion=False,fleet=False,expanded_lead=None):
     if expanded_lead is not None:
         assert fleet=='quick' and expansion and not mirror
-        assert expansion in ('DONKEY KONG','VIC VIPER','MEGA GIANT MARIO') and not stage
+        assert expansion in ('DONKEY KONG','VIC VIPER','MEGA GIANT MARIO','MINI MARIO') and not stage
     if fleet:assert expansion
     if stage=='rescue':assert fleet and mirror and expansion is True and not natural
     lead_out=natural in ('lead-continue','lead-watch','lead-scroll')

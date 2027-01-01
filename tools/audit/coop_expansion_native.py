@@ -14,8 +14,12 @@ def route(text,lead,partner,meta,stage=False):
     if not same and lead['name']!='MARIO':
         dy=slot//8-lead['slot']//8
         dx=slot%8-lead['slot']%8
-        assert dx or dy, 'Same slot alternates need a relative Select count'
-        keys=[4 if dy>0 else 8]*abs(dy)+[1 if dx>0 else 2]*abs(dx)+[32]*partner['cycle']
+        if not (dx or dy):
+            assert slot==0
+            from coop_full_selector import MARIO_ORDER
+            keys=[32]*((partner['cycle']-lead['cycle'])%len(MARIO_ORDER))
+        else:
+            keys=[4 if dy>0 else 8]*abs(dy)+[1 if dx>0 else 2]*abs(dx)+[32]*partner['cycle']
     index=meta['names'].index(partner['name'])
     a=text.index(' for cycle=1,12 do')
     b=text.index(' qm.pair_selection=',a)
