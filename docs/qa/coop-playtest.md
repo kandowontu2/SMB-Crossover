@@ -6,7 +6,7 @@ These controls apply to the private MMC5 co-op candidate. The Downloads nightly 
 
 The [co-op lives screen](coop-card-gate.json) shows P1 on the left and P2 on the right. Each counter includes the current life. P1 keeps the original lives portrait. P2 uses the gameplay sprite, so matching characters can differ in size or color. The name above the score still belongs to P1.
 
-**Rygar on controller 2** can hold Down and tap B to throw the Diskarmor seven pixels lower. Rygar uses the short collision box while crouching and the tall one while standing, even before a mushroom. The [checks](coop-discfast-gate.json) cover both directions with Leonardo leading in Mesen and simulated enemy contact on terrain and a lift. The standing and low throw replays each recorded seven lag frames in 648 frames.
+**Rygar on controller 2** can hold Down and tap B to throw the Diskarmor seven pixels lower. Rygar uses the short collision box while crouching and the tall one while standing, even before a mushroom. The [checks](coop-discfast-gate.json) cover both directions with Leonardo leading in Mesen and simulated enemy contact on terrain and a lift. The [latest replay checks](coop-postail-gate.json) recorded seven lag frames standing and eight crouching, down from eight and nine on the previous build.
 
 With Leonardo leading, the [standing throw](coop-rygar-goomba.json) and [low throw](coop-rygar-goomba-low.json) each defeated the first Goomba in 1-1. Both retracted before Rygar touched the enemy. These tests used controller inputs on the private Giant block build.
 
