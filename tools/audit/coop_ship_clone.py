@@ -256,8 +256,8 @@ def qualify(image, save=False):
     return result
 
 
-def probe(image):
-    """Disposable two-Vic bank-switch check. Only the Vic route is valid."""
+def probe(image, *, natural=False):
+    """Disposable bank-switch check for Vic as partner only."""
     from coop_expansion import call
     from coop_ship_fraction import CHR, PAGES
     assert H(image) == PARENT
@@ -266,6 +266,10 @@ def probe(image):
     data[offset:offset+SIZE] = fold(image[offset:offset+SIZE])
     start = CHR+PAGES[5]*1024
     fire = data[start+0x8b:start+0xb6]
+    if natural:
+        assert fire[:6] == bytes.fromhex('a2ff8eab5de8')
+        # The FF floor sentinel skips the entire enemy and item scan.
+        fire = bytes.fromhex('a2008eab5d') + fire[6:]
     source = """
 ldx #$07
 save:
@@ -336,6 +340,22 @@ sta $5da2
 sec
 rts
 """
+    if natural:
+        take = call(13, 0xa15f, False)
+        assert source.count(take) == 1
+        source = source.replace(take, '').replace('active:', '''active:
+lda $5daa
+beq @control
+cmp #$03
+bcs @control
+lda #$00
+sta $5daa
+lda $07ba
+sta $dde9
+''' + take + '''
+control:''')
+        source = source.replace('lda $071f', 'lda $6002\ncmp #$12\nbne @still\nlda $071f')
+        source = source.replace('bne @failure', 'beq @ok\njmp @failure\nok:')
     code = assemble(source, 0xb400)
     assert len(code) <= 271
     data[start:start+len(code)] = code
@@ -378,3 +398,57 @@ def native(image):
     report['purchase'] = dict(update=rows[edge][0], right_ticks=len(moving),
                               displacement=moving[-1][5]-rows[edge][5], lead_speed=0)
     (QA/'coop-shipmotion-clone0.json').write_text(json.dumps(report, indent=1)+'\n')
+
+
+def natural_test(image):
+    import coop_mini_walk as mini
+    from coop_ship_fraction import read
+    def track(text, marker):
+        text = text.replace('#qm.stage_Main_costs>=186','#qm.stage_Main_costs>=560')
+        begin = text.index(' emu.setInput({right=(n>=50')
+        end = text.index('},1,1)',begin)+len('},1,1)')
+        return text[:begin]+"""
+ local cam=r(0x71d)*256+r(0x71f)
+ local x=r(0x5d9d)+cam
+ local y=r(0x5d9e)
+ local px=r(0x75)+r(0x5c)*256
+ local mark={}
+ for i=0,5 do
+  if r(16+i)==1 then
+   table.insert(mark,{r(23+i),r(31+i),r(0x76+i)+256*r(0x5d+i),r(0xbe+i)})
+  end
+ end
+ if n<186 then
+  emu.setInput({},0,0)
+  emu.setInput({right=n>=70 and n<84,up=n>=32 and n<89,down=n>=116,a=n>=40 and n<155},1,1)
+ else
+  emu.setInput({right=px<306,a=n>=432 and n<450},0,0)
+  emu.setInput({right=x<350 or (n>=538 and n<552),up=y>128 and (n>305 or y>184),a=n<305,b=n>=525 and n<532},1,1)
+ end
+ qm.motion=qm.motion or {}
+ if n%20==0 or (n>=500 and n<555) or r(0x5daa)>0 then
+  table.insert(qm.motion,{n,px,r(0xbd),cam,x,y,r(0x5daa),r(0x75b),r(0x5da7),mark})
+ end
+""" + text[end:]
+    candidate = probe(image, natural=True)
+    mini.observe(candidate,'VIC VIPER','ship-natural',mirror=False,transform=track)
+    return check_natural(candidate)
+
+
+def check_natural(candidate):
+    from coop_ship_fraction import read
+    report = read('ship-natural')
+    assert H(candidate) == report['candidate_SHA256']
+    rows = report['checks']['motion']
+    assert all(r[7] == 0 for r in rows)
+    active = [r for r in rows if any(o[0] == 46 and o[1] >= 128 for o in r[9])]
+    pickup, = [r for r in rows if r[6]]
+    assert active and active[-1][0]+1 == pickup[0] and pickup[6] == 1 and not pickup[9]
+    assert all(r[8] == int(r[0] >= 526) for r in rows)
+    movement = [r[4]-pickup[4] for r in rows if 539 <= r[0] <= 552]
+    assert movement == [k*3//2 for k in range(1,15)]
+    report['scope'] = ('Temporary Mario and Vic route. Stock 1-1 question block. '
+                       'P2 accepts the mushroom and spends it on speed. No seeded items.')
+    report['events'] = dict(pickup=pickup[0], purchase=526, right_ticks=14, distance=movement[-1])
+    (QA/'coop-ship-natural.json').write_text(json.dumps(report, indent=1)+'\n')
+    return report['events']
