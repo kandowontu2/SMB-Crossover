@@ -117,12 +117,12 @@ def compose(parent):
     out[tag:tag+8]=signature(out)
     return bytes(out)
 
-def route(image,index):
+def route(image,index,prefix='pn-block'):
     from unittest.mock import patch
     import coop_ship_clone as clone
     import coop_mini_walk as mini
     observe=mini.observe
-    key='pn-block'+str(index)+('-before' if H(image)==PARENT else '')
+    key=prefix+str(index)+('-before' if H(image)==PARENT else '')
     def run(rom,name,old,transform,**kw):
         def track(t,h):
             t=transform(t,h).replace('#qm.stage_Main_costs>=560','#qm.stage_Main_costs>=665')

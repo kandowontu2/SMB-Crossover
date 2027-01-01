@@ -46,7 +46,7 @@ Open `build/coop-physics/SMB-Crossover-2P-Physics-MMC5.nes`. Press Start on cont
 
 The [12 additional purchase tests](coop-pn-purchases.json) covered four other meter positions for each ship. Both players pressed B, but only P2 had a selection. Only P2 gained the weapon. These tests supplied the highlighted cell and counted active objects while both players fired.
 
-P2 Octopus, TwinBee and Pentarou can shoot the first coin block, break the next brick and release the mushroom behind it. P2 Scrooge can break that brick with Down+B from above. The [1-1 block tests](coop-ship-blocks-gate.json) used Mario on controller 1.
+[All four P2 ships](coop-vic-blocks-gate.json) can shoot the first coin block, break the next brick and release the mushroom behind it. [P2 Scrooge](coop-ship-blocks-gate.json) can break that brick with Down+B from above. These 1-1 tests used Mario on controller 1.
 
 The ships still use a shared projectile graphic and co-op enemy collision. P2 needs the weapon-specific artwork, a visible bar and enemy capsule drops. Big Bell and projectile protection remain open.
 
