@@ -1,0 +1,104 @@
+{
+  "parent_SHA256": "8040d66fd22b6c1f70c584441c94d4208fa05abb9d7e00b203bcca7114b2f7a6",
+  "candidate_SHA256": "a0ac04f827cdf1033e928bc6498be2f711c48d758940add17e1266aef1860665",
+  "private_only": true,
+  "mapper_SHA256": "afc2453385247a8189109c409f3c78a88eff493ea7f840a79b50b340bf5fb943",
+  "cpu": {
+    "loader_bytes": 87,
+    "cycles": 534606,
+    "operand_count": 820,
+    "verified_bytes": 6656,
+    "rejected_offsets": [
+      0,
+      291,
+      3328,
+      6655
+    ],
+    "parent": "8040d66fd22b6c1f70c584441c94d4208fa05abb9d7e00b203bcca7114b2f7a6",
+    "callback_model": "Empty world. No mapper, video, collision or interrupt qualification.",
+    "dispatch_checks": 512,
+    "sequences_96_updates": [
+      {
+        "variant": 0,
+        "peak_active": 6,
+        "speed": 1,
+        "final_state": "75afa6091547c5b62c66a12b8ac01abc86da630ec453ffa480fc83a82db924db"
+      },
+      {
+        "variant": 1,
+        "peak_active": 9,
+        "speed": 1,
+        "final_state": "26230d2d223ea72ccd7d5d96a0fc534d71a5f8c9a467d7e604f7222a6553a0bd"
+      },
+      {
+        "variant": 2,
+        "peak_active": 9,
+        "speed": 1,
+        "final_state": "092323215380152fc3e3827912e6b88b9559bee7fe8144a06fa112ea00c7378c"
+      },
+      {
+        "variant": 3,
+        "peak_active": 7,
+        "speed": 1,
+        "final_state": "e027a9bbe467cf35a8d2b861642cd0f47dde1f1c61d16bdc743ca1ef43a611e8"
+      }
+    ],
+    "paired_calls": {
+      "0xa15f": 320,
+      "0xa18e": 384,
+      "0xa1fe": 384,
+      "0xa790": 480,
+      "0xa8dc": 480,
+      "0xa000": 96,
+      "0xa598": 288
+    }
+  },
+  "memory_checks": 84,
+  "native": {
+    "VIC VIPER": {
+      "matched_inputs": 78,
+      "natural": {
+        "pickup": 511,
+        "purchase": 526,
+        "right_ticks": 14,
+        "distance": 21
+      }
+    },
+    "OCTOPUS": {
+      "matched_inputs": 78,
+      "natural": {
+        "pickup": 510,
+        "purchase": 526,
+        "right_ticks": 14,
+        "distance": 21
+      }
+    },
+    "TWINBEE": {
+      "matched_inputs": 78,
+      "natural": {
+        "pickup": 509,
+        "purchase": 526,
+        "right_ticks": 14,
+        "distance": 21
+      }
+    },
+    "PENTAROU": {
+      "matched_inputs": 78,
+      "natural": {
+        "pickup": 508,
+        "purchase": 526,
+        "right_ticks": 14,
+        "distance": 21
+      }
+    }
+  },
+  "scope": "MMC5 private emulator test. 128 KiB WRAM, C13 mount and A13 partner ship state.",
+  "remaining": [
+    "Weapon slots and rendering",
+    "P2 upgrade bar",
+    "Bell and enemy drops",
+    "Shield and death handling",
+    "Pipes and campaign",
+    "Hardware timing"
+  ]
+}

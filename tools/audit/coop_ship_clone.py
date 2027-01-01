@@ -117,7 +117,7 @@ def mount(image, linked=None):
     else:
         # The gateway runs in ROM only. Its parked WRAM copy is never entered.
         from coop_ship_link import compact, END
-        _, start = compact(image[at(75,0xa000):at(75,0xa000)+SIZE])
+        _, start, _ = compact(image[at(75,0xa000):at(75,0xa000)+SIZE])
         heads.difference_update(range(start, END))
         # Loader also rewrites the unused immediate in the parked A15F call.
         operand = src.index(bytes.fromhex('a95f8d6c01'), start-0xa000, END-0xa000)+1
@@ -410,7 +410,7 @@ def native(image):
     (QA/'coop-shipmotion-clone0.json').write_text(json.dumps(report, indent=1)+'\n')
 
 
-def natural_test(image, candidate=None):
+def natural_test(image, candidate=None, n=0):
     import coop_mini_walk as mini
     from coop_ship_fraction import read
     def track(text, marker):
@@ -430,25 +430,29 @@ def natural_test(image, candidate=None):
  end
  if n<186 then
   emu.setInput({},0,0)
-  emu.setInput({right=n>=70 and n<84,up=n>=32 and n<89,down=n>=116,a=n>=40 and n<155},1,1)
+  emu.setInput({right=n>=70 and n<76,up=n>=31 and n<89,down=n>=116 and y<192,a=n>=40 and n<155 and n%10<4},1,1)
  else
   emu.setInput({right=px<306,a=n>=432 and n<450},0,0)
-  emu.setInput({right=x<350 or (n>=538 and n<552),up=y>128 and (n>305 or y>184),a=n<305,b=n>=525 and n<532},1,1)
+  emu.setInput({right=x<350 or (n>=538 and n<552),up=y>128 and (n>305 or y>184),a=n<305 and n%10<4,b=n>=525 and n<532},1,1)
  end
  qm.motion=qm.motion or {}
  if n%20==0 or (n>=500 and n<555) or r(0x5daa)>0 then
-  table.insert(qm.motion,{n,px,r(0xbd),cam,x,y,r(0x5daa),r(0x75b),r(0x5da7),mark})
+  local function ship(off) return emu.read(13*8192+off,emu.memType.nesWorkRam) end
+  table.insert(qm.motion,{n,px,r(0xbd),cam,x,y,r(0x5daa),r(0x75b),r(0x5da7),mark,
+      ship(0x1fea),ship(0x1dda),ship(ship(0x1fea)==0 and 0x1d60 or 0x1c54),r(0xdd)})
  end
 """ + text[end:]
     if candidate is None:
         candidate = probe(image, natural=True)
-    mini.observe(candidate,'VIC VIPER','ship-natural',mirror=False,transform=track)
-    return check_natural(candidate)
+    from coop_ship_fraction import SHIPS
+    key = 'ship-natural'+(str(n) if n else '')
+    mini.observe(candidate,SHIPS[n],key,mirror=False,transform=track)
+    return check_natural(candidate,key)
 
 
-def check_natural(candidate):
+def check_natural(candidate, key='ship-natural'):
     from coop_ship_fraction import read
-    report = read('ship-natural')
+    report = read(key)
     assert H(candidate) == report['candidate_SHA256']
     rows = report['checks']['motion']
     assert all(r[7] == 0 for r in rows)
@@ -457,9 +461,15 @@ def check_natural(candidate):
     assert active and active[-1][0]+1 == pickup[0] and pickup[6] == 1 and not pickup[9]
     assert all(r[8] == int(r[0] >= 526) for r in rows)
     movement = [r[4]-pickup[4] for r in rows if 539 <= r[0] <= 552]
-    assert movement == [k*3//2 for k in range(1,15)]
-    report['scope'] = ('Temporary Mario and Vic route. Stock 1-1 question block. '
+    from coop_ship_fraction import SHIPS
+    variant = SHIPS.index(report['name'])
+    assert all(r[10] == variant for r in rows if r[0] >= 40)
+    assert all(r[11] == int(pickup[0] < r[0] < 526) for r in rows if r[0] >= 40)
+    assert next(r[0] for r in rows if r[13]&64) == 526
+    fixed = [r[4]*256+r[12] for r in rows if 538 <= r[0] <= 552]
+    assert len(fixed)==15 and all(b-a == 384 for a,b in zip(fixed,fixed[1:]))
+    report['scope'] = ('Mario and '+report['name']+'. Stock 1-1 question block. '
                        'P2 accepts the mushroom and spends it on speed. No seeded items.')
     report['events'] = dict(pickup=pickup[0], purchase=526, right_ticks=14, distance=movement[-1])
-    (QA/'coop-ship-natural.json').write_text(json.dumps(report, indent=1)+'\n')
+    (QA/('coop-'+key+'.json')).write_text(json.dumps(report, indent=1)+'\n')
     return report['events']

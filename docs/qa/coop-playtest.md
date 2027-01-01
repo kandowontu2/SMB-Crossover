@@ -34,7 +34,11 @@ Open `build/coop-physics/SMB-Crossover-2P-Physics-MMC5.nes`. Press Start on cont
 
 **On an EverDrive N8 Pro**, copy the private folder with the matching `.nes`, `.rbf` and license together outside EDN8. Open the NES file fresh. The mapper comes from the supplied Planet Mario MMC5 ANS Test 6 folder. Its [bus simulation](coop-edn8-bus.json) covers all 16 RAM banks, the co-op loader's six pages and every sprite page. The physical N8 Pro still needs testing. Mesen uses the NES file by itself. Old save states are incompatible with the expanded RAM layout.
 
-**Vic Viper, Octopus, TwinBee and Pentarou** use the D-pad for eight-way flight. Release it to hover. Hold **A** to fire on either controller. P1 determines the scrolling rules. [Matching ship tests](coop-shipbuttons-gate.json) checked the opening of 1-1. On controller 2, B is reserved for upgrades and currently does nothing. P2 still uses two shared shot slots with a 20-update repeat interval. Separate upgrade bars, weapons and ship-specific timing are pending. The [earlier 1-1 clears with Mario](coop-fleet-gate.json) used the old B control.
+**Vic Viper, Octopus, TwinBee and Pentarou** use the D-pad for eight-way flight. Release it to hover. Hold **A** to fire. P1 determines the scrolling rules.
+
+**P2 can buy Speed Up with B.** Have Mario hit the first mushroom block in 1-1 and fly through the mushroom once it emerges. Press B to spend it. The [four ship tests](coop-shiplink-gate.json) measured 21 pixels in 14 updates after purchase. P1 stayed small. P2 has no visible upgrade bar yet and still fires through two generic shot slots. Weapon effects, enemy drops, shields and death behavior need more work.
+
+The first partner ship update copies and checks the ship code in a separate RAM bank. This costs about 18 NTSC frames of CPU time. The [older stage clears](coop-fleet-gate.json) predate this change.
 
 **Coverage.** The [expanded menu and controller checks](coop-expanded-gate.json) cover all 10,404 menu combinations in simulation and the 55 newly available partners in Mesen with Mario leading. This revision uses 128 KiB WRAM. If banks 4 and 12 mirror each other, the startup check leaves solo input active. The title still shows the co-op hint in that case.
 
