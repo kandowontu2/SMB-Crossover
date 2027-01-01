@@ -10,6 +10,8 @@ The [co-op lives screen](coop-card-gate.json) shows P1 on the left and P2 on the
 
 With Leonardo leading, the [standing throw](coop-rygar-goomba.json) and [low throw](coop-rygar-goomba-low.json) each defeated the first Goomba in 1-1. Both retracted before Rygar touched the enemy. These tests used controller inputs on the private Giant block build.
 
+The [moving platform test](coop-rygar-lift.json) used a single native lift in a cleared 1-1 test room. With Mario and Luigi taking turns as P1, Rygar stayed 12 pixels from the lift’s left edge for 270 sampled updates in each run. He threw the Diskarmor low on both sides of the reversal and then threw it standing. The test room is separate from the playable level.
+
 Open `build/coop-physics/SMB-Crossover-2P-Physics-MMC5.nes`. Press Start on controller 2 at the title. Choose P1 first, then use controller 2 to choose P2. Press Select to cycle alternates and A or Start to confirm. Both players may select the same character. Both controllers can choose any of the 102 characters. P1 sets the soundtrack. Starting with controller 1 launches solo play.
 
 **Stars belong to the player who picks them up.** When P2 collects a star, their sprite flashes for roughly 12 seconds. During that time, running into a Goomba defeats it. Falling into a pit still costs a life. P1 retains control of the soundtrack. The [pickup tests](coop-star-gate.json) and [sprite checks](coop-flash-gate.json) use a test version with a star in the first mushroom block in 1-1. The private playtest keeps the original block contents.
