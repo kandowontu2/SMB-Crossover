@@ -622,6 +622,14 @@ end),emu.eventType.endFrame)
             text=observe(text)
         from coop_alias_checks import alias_guard
         text+=alias_guard('exec')
+        # Only the paired-header build moves the lead up two rows. Keep
+        # the original menu comparison, with its actual P1 nametable row.
+        p=16+3*8192+0x1148
+        if args[0][p:p+3]==bytes.fromhex('4c45bd'):
+            for field in ('qm.lives.top_name_row','qm.stage_top_name_row'):
+                lines=[line for line in text.splitlines() if field in line and '0x2040+i' in line]
+                for line in lines:
+                    text=text.replace(line,line.replace('0x2040+i','0x2000+i'))
         text=text.replace("'Physical bound'", "'Physical bound '..string.format('%x/%x n=%d',emu.getState()['cpu.pc'],r(0x6002),#(qm.stage_Main_costs or {}))")
         return text
     import subprocess
