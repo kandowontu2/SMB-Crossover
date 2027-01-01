@@ -25,7 +25,7 @@ class Bus(BaseBus):
             return list.__setitem__(self,address,value)
         return super().__setitem__(address,value)
 
-def vector(image,name,*,cooperative=True,task=6,count=2,seed=0):
+def vector(image,name,*,cooperative=True,task=6,count=2,seed=0,portrait=False):
     m=Bus(image);cpu=m.cpu=MPU(memory=m,pc=C.PROXY)
     names=registry(True)
     m[0x768]=PARTNERS.get(name,35)
@@ -78,7 +78,25 @@ def vector(image,name,*,cooperative=True,task=6,count=2,seed=0):
     if active and centered:
         assert all(x>=160 or y>=87 or y<64 for x,y in oam), name
         assert all(x<=192 or y>=119 or y<96 for x,y in oam), name
+    if portrait:
+        # Raw CHR shadows only. The hardware publisher can translate them.
+        return [(m[p+3],m[p],m[0x147+s]+256*(m[0x73e0+s]&3),t&62,m[p+2])
+                for p in range(0x220,0x300,4) if m[p]<240
+                for t in (m[p+1],) for s in ((t>>6)+4*(t&1),)]
     return dict(steps=steps,stack_bytes=0xdf-low,pieces=len(oam),oam=oam)
+
+def check_twins():
+    """Compare the rendered bands and mapped tiles, not the page shadows."""
+    from coop_expanded_gate import read
+    import coop_mini_height as mini
+    import coop_giant_native_sweep as giant
+    for key,digest in [('rygar-twinpage',mini.CHILD),('identity-new-twin',giant.CHILD)]:
+        rec=read(key)
+        assert rec['candidate_SHA256']==digest
+        card=(rec['trace'] if 'trace' in rec else rec['checks']['motion'])[0]
+        assert card['chr']['20768']==card['chr']['20775']==14
+        assert all(row[3:5]==row[21:23] for row in card['bands'][5:8])
+        assert sum(sum(row[3:5]) for row in card['bands'][5:8])>0
 
 def check(image):
     names=sorted((*PARTNERS,*registry(True)))

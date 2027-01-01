@@ -4,6 +4,10 @@ These controls apply to the private MMC5 co-op candidate. The Downloads nightly 
 
 ## Partner and death playtest
 
+**P2 Mini Mario** keeps his small collision box after a mushroom. The [stock 1-1 route](coop-progress-mini-stock.json) checks the next block from below. A [separate test layout](coop-progress-mini-height.json) puts a flower in reach and checks two simultaneous shots while P1 stays small.
+
+Both controllers should give a character the same moves and upgrades. Selection and stage clears alone do not establish that. Compare the same action on each controller with the same power level and terrain, then repeat with two copies of the character to check that one player's state cannot overwrite the other's.
+
 **P2 Mega Giant Mario** now uses P1's terrain sweep. Walk right into the first pipe in 1-1 to break it. [Mesen tests](coop-sweep-gate.json) cover Mario, Mini Mario and Mega Giant Mario as P1. The P2 Giant lives portrait uses the same idle tiles as P1 Giant.
 
 **Two Mega Giant Marios** can play together. Select Mega Giant Mario for P1 and confirm the same choice on controller 2. Both players share the available sprite slots, so parts of each body can flicker. The [Mesen checks](coop-giantlead-gate.json) also cover Giant and Mini in both player orders.
