@@ -123,8 +123,16 @@ def verify(data,name,meta,lead='MARIO',stage=False):
         print(name,qm['pole'],qm['arrived'],qm['reentryWrites'],qm['shots'])
         return qm
     if name in meta.get('ships',()):
-        assert qm['hover'][1]==qm['jump'][1] and qm['origin'][1]-qm['hover'][1]>=55,qm['hover']
-        assert qm['autofire']>5
+        if qm.get('shipMotion'):
+            # Matched inputs: compare displacement to the number of
+            # actual sampled Up commands, including diagonal movement.
+            step=sum(bool(r[2]&8) for r in qm['motion'])
+            assert 30<=step<=36 and qm['origin'][1]-qm['hover'][1]==step
+            assert qm['hover'][1]==qm['jump'][1]
+            assert sum(bool(r[12]&128) for r in qm['motion'])>=1
+        else:
+            assert qm['hover'][1]==qm['jump'][1] and qm['origin'][1]-qm['hover'][1]>=55,qm['hover']
+            assert qm['autofire']>5
         if lead==name:
             assert qm['exchanges']>=120 and qm['jointFire']>0
     assert moved_right(qm) and qm['jump'][1]<qm['origin'][1],(name,qm['origin'],qm['jump'],qm.get('camera'))
