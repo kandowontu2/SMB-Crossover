@@ -72,11 +72,19 @@ nop
 
 CHILD='a4677290e32ced7457056e33af5c2d5e52e32b38a5ef3efea663b2a5ef9839f6'
 
+def fixture(image,kind):
+    assert kind in (2,8)
+    seed=bytes.fromhex('1ec2006b068b8663b7')
+    assert image.count(seed)==1 and H(image)==CHILD
+    return image.replace(seed,seed[:4]+bytes([kind])+seed[5:])
+
+
 def native(image,index=0):
     from unittest.mock import patch
     import coop_mini_walk as mini
     import coop_ship_clone as clone
-    key='resistance-'+str(index)
+    prefix='resistance-' if H(image)==CHILD else ('beetle-' if bytes.fromhex('1ec2006b028b8663b7') in image else 'bullet-')
+    key=prefix+str(index)
     observe=mini.observe
     test=clone.natural_test
     def ship(p,q,n):
@@ -104,7 +112,7 @@ end),emu.callbackType.exec,0xaa9e)
 """
         return observe(rom,name,key,transform=track,**kw)
     with patch.object(mini,'observe',run),patch.object(clone,'natural_test',ship),patch.object(prev,'read',lambda _:read(key)):
-        prev.native(image,0,index==0)
+        prev.native(image,0,index==0 and H(image)==CHILD)
     q=read(key)['checks']
     print(q['motion'][-1][-2:],flush=True)
 
@@ -238,3 +246,28 @@ def install():
     assert TARGET.read_bytes()==image
     (QA/'coop-ship-immunity-gate.json').write_text(json.dumps(report,indent=2)+'\n')
     print(H(image),report['comparison'])
+
+
+def fixtures(image):
+    from coop_ship_fraction import SHIPS
+    import json
+    result=dict(private_SHA256=H(image),scope='Controller tests on a one-byte substitution of the first Goomba in World 1-1. No other enemy changes. No fixture installed.',tests={})
+    for kind,prefix in ((2,'beetle'),(8,'bullet')):
+        replacement=fixture(image,kind)
+        changed,=[n for n,(a,b) in enumerate(zip(image,replacement)) if a!=b]
+        assert image[changed]==6 and replacement[changed]==kind
+        test=dict(id=kind,offset=changed,fixture_SHA256=H(replacement),players={})
+        for k,name in enumerate(SHIPS):
+            source=prefix+'-'+str(k)
+            t=read(source)
+            assert t['candidate_SHA256']==H(replacement) and t['name']==name
+            rows=t['checks']['motion']
+            shot,after=rows[-1][-2:]
+            assert shot[1:3]==[kind,13] and after[0]==kind and after[1]&32 and after[2]==13,(name,shot,after)
+            assert all(r[11]==0 for r in rows)
+            if k==0:assert rows[-1][4]==1
+            test['players'][name]=dict(receipt='coop-'+source+'.json',update=shot[-1],state=after[1])
+        assert len(test['players'])==4
+        result['tests'][prefix]=test
+    (QA/'coop-ship-fixtures.json').write_text(json.dumps(result,indent=2)+'\n')
+    print(result)

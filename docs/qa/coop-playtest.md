@@ -50,7 +50,7 @@ The [12 additional purchase tests](coop-pn-purchases.json) covered four other me
 
 **P2 Vic Viper** can earn a capsule by shooting three Goombas. Fly into the drifting capsule and press B to buy Speed. In the [1-1 capsule test](coop-vic-reward-gate.json), Vic collected it between the third and fourth pipes while Mario stayed small.
 
-**P2 ship shots** can defeat Buzzy Beetles and Bullet Bills. Vic gets capsule credit only for a defeated enemy. [CPU tests](coop-ship-immunity-gate.json) cover these enemies and Bowser. Mesen checks cover the first Goomba with all four ships and Vic’s Speed purchase.
+**P2 ship shots** can defeat Buzzy Beetles and Bullet Bills. Vic gets capsule credit only for a defeated enemy. [Eight Mesen tests](coop-ship-fixtures.json) replaced the opening Goomba with each enemy for all four ships. The playable build retains the Goomba. [Additional checks](coop-ship-immunity-gate.json) cover Vic’s Speed purchase in 1-1 and Bowser’s damage handling in CPU tests.
 
 Podoboo still absorbs a shot. Vic's capsule uses a single pose. The Parodius ships need their own weapon artwork and enemy drops. A visible P2 bar, Big Bell and projectile protection remain open.
 
