@@ -44,6 +44,8 @@ Open `build/coop-physics/SMB-Crossover-2P-Physics-MMC5.nes`. Press Start on cont
 
 **Octopus, TwinBee and Pentarou on controller 2** now use their native weapon logic. In [1-1 tests](coop-pn-fire-gate.json), each shot the first Goomba, collected the mushroom and bought Speed with B. In separate tests starting with the shield cell highlighted, B activated the shield on P2 alone.
 
+The [12 additional purchase tests](coop-pn-purchases.json) covered four other meter positions for each ship. Both players pressed B, but only P2 had a selection. Only P2 gained the weapon. These tests supplied the highlighted cell and counted active objects while both players fired.
+
 The ships still use a shared projectile graphic and co-op enemy collision. P2 needs the weapon-specific artwork, block effects, a visible bar and enemy capsule drops. Big Bell and projectile protection remain open.
 
 **Fly over solid terrain even with Shield.** Both controllers crash on contact with a solid wall, including during the brief protection after an enemy hit. The [terrain checks](coop-vic-terrain-gate.json) cover both shield states against the first pipe in Mesen and compare all 256 tile IDs with Down released in CPU tests. Flagpoles, axes and side entrances bypass crash damage. Triggering those transitions with each ship still needs testing.

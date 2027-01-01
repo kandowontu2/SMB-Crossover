@@ -357,3 +357,31 @@ def install():
     assert TARGET.read_bytes()==image
     (QA/'coop-pn-fire-gate.json').write_text(json.dumps(report,indent=2)+'\n')
     print(H(image),report['openings'])
+
+
+def purchases(image):
+    """Condense four additional controlled purchase runs per ship."""
+    import json
+    from coop_ship_fraction import SHIPS
+    assert H(image)==CHILD
+    result={'private_SHA256':CHILD,'scope':'P2 starts with a meter cursor only. Both controllers press B, then hold A. Tests count occupied slots and matching on-screen coordinates on non-busy updates. No pickup-chain or sprite art proof.','ships':{}}
+    for n in (1,2,3):
+        name=SHIPS[n]
+        entries=result['ships'][name]={}
+        for cursor,gun in ((2,8),(4,64),(8,128),(16,1)):
+            item=read(f'pn-weapons-{n}-{cursor}')
+            assert item['candidate_SHA256']==H(seed(image,cursor)) and item['name']==name
+            c=item['checks']
+            rows=c['motion']
+            assert len(rows)==78 and rows[0][20]==cursor and not rows[0][17]
+            assert all(r[1]==r[2] and r[8]==r[16] and r[19]==0 for r in rows)
+            assert rows[-1][17]==gun and rows[-1][20]==0
+            assert any(r[1]&64 for r in rows) and any(r[15] and r[14] for r in rows)
+            assert all(r[15].bit_count()==r[22] for r in rows if not r[21])
+            masks=sorted({r[15] for r in rows})
+            assert any(mask&~65536 for mask in masks)
+            entries[str(cursor)]=dict(gear=gun,masks=masks,updates=len(rows),
+                rendered=sum(r[22] for r in rows if not r[21]),busy=sum(r[21] for r in rows),
+                script=c['script'],emulator=c['emulator'],fixture=item['candidate_SHA256'])
+    (QA/'coop-pn-purchases.json').write_text(json.dumps(result,indent=2)+'\n')
+    return len(entries)*len(result['ships'])
