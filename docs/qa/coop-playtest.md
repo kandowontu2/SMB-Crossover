@@ -50,7 +50,9 @@ The [12 additional purchase tests](coop-pn-purchases.json) covered four other me
 
 **P2 Vic Viper** can earn a capsule by shooting three Goombas. Fly into the drifting capsule and press B to buy Speed. In the [1-1 capsule test](coop-vic-reward-gate.json), Vic collected it between the third and fourth pipes while Mario stayed small.
 
-The P2 ships still use co-op enemy collision. Special enemies need separate checks. Vic's capsule uses a single pose. The Parodius ships need their own weapon artwork and enemy drops. A visible P2 bar, Big Bell and projectile protection remain open.
+**P2 ship shots** can defeat Buzzy Beetles and Bullet Bills. Vic gets capsule credit only for a defeated enemy. [CPU tests](coop-ship-immunity-gate.json) cover these enemies and Bowser. Mesen checks cover the first Goomba with all four ships and Vic’s Speed purchase.
+
+Podoboo still absorbs a shot. Vic's capsule uses a single pose. The Parodius ships need their own weapon artwork and enemy drops. A visible P2 bar, Big Bell and projectile protection remain open.
 
 **Fly over solid terrain even with Shield.** Both controllers crash on contact with a solid wall, including during the brief protection after an enemy hit. The [terrain checks](coop-vic-terrain-gate.json) cover both shield states against the first pipe in Mesen and compare all 256 tile IDs with Down released in CPU tests. Flagpoles, axes and side entrances bypass crash damage. Triggering those transitions with each ship still needs testing.
 
