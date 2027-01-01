@@ -6,7 +6,8 @@ from coop_ship_clone import PARENT, H, at, assemble, SIZE
 BEGIN, END = 0xa8dc, 0xb7e4
 
 
-def compact(src):
+def compact(src, begin=BEGIN, end_exclusive=END):
+    first, stop = begin, end_exclusive
     mem = bytearray(65536)
     mem[0xa000:0xa000+len(src)] = src
     dis = Disassembler(MPU(memory=mem))
@@ -22,15 +23,17 @@ def compact(src):
                 targets[pc] = pc+2+int.from_bytes(inst[pc][1:], 'little', signed=True)
             pc += n
         assert pc == end
-    assert mem[END-1] == 96
-    external = {p:t for p,t in targets.items() if BEGIN < t < END and not BEGIN <= p < END}
-    assert external == {0xa5dd:0xb25d, 0xa63e:0xb156, 0xa8ab:0xb25d}
-    local = [p for p in inst if BEGIN <= p < END]
+    assert mem[stop-1] == 96
+    external = {p:t for p,t in targets.items() if first < t < stop and not first <= p < stop}
+    expected = {BEGIN:{0xa5dd:0xb25d, 0xa63e:0xb156, 0xa8ab:0xb25d},
+                0xa598:{p:0xa5c7 for p in (0xa4e6,0xa525,0xa56c,0xa57f)}}
+    assert external == expected.get(first,{})
+    local = [p for p in inst if first <= p < stop]
     pinned = set(targets.values())
     short = {p for p in local if inst[p][0] & 31 == 16 and inst[p][1] == 3
-             and mem[p+2] == 76 and p+2 not in pinned and BEGIN <= targets[p+2] < END}
+             and mem[p+2] == 76 and p+2 not in pinned and first <= targets[p+2] < stop}
     while True:
-        cursor = BEGIN
+        cursor = first
         reloc = {}
         for p in local:
             if p-2 not in short:
@@ -60,9 +63,9 @@ def compact(src):
         if not retry:
             break
         short -= retry
-    assert len(body) == cursor-BEGIN
+    assert len(body) == cursor-first
     for p, new in reloc.items():
-        op = body[new-BEGIN:new-BEGIN+len(inst[p])]
+        op = body[new-first:new-first+len(inst[p])]
         if p in targets:
             dst = new+2+int.from_bytes(op[1:],'little',signed=True) if len(op)==2 else int.from_bytes(op[1:],'little')
             target = targets[p+2 if p in short else p]
@@ -81,9 +84,9 @@ def inspect(image):
     return hex(start), END-start, links
 
 
-def worker(start):
+def worker(start, vic='', fixture='', reuse_map=False):
     from coop_expansion import call
-    return assemble("""
+    source = """
 lda $6002
 cmp #$12
 bne @dispatch
@@ -154,6 +157,7 @@ sta $dfea
 sta $ddac
 lda #$14
 sta $dde2
+""" + fixture + """
 lda #$56
 sta $da00
 lda #$a5
@@ -215,7 +219,7 @@ lda $dde3
 sta $dde5
 cpx #$00
 bne @parodius
-""" + call(13,0xa000,False) + call(13,0xa18e,False) + """
+""" + call(13,0xa000,False) + call(13,0xa18e,False) + vic + """
 jmp @export
 parodius:
 lda #$cc
@@ -300,7 +304,12 @@ lda #$0d
 sta $7da1
 sta $5116
 rts
-""",start)
+"""
+    if reuse_map:
+        setup = 'lda #$0d\nsta $7da1\nsta $5116'
+        assert source.count(setup) == 3
+        source = source.replace(setup, 'jsr @ram', 2)
+    return assemble(source,start)
 
 
 def compose(image):

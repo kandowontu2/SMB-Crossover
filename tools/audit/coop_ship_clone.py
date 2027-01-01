@@ -154,11 +154,11 @@ def qualify(image, save=False, linked=None):
     result['callback_model'] = 'Empty world. No mapper, video, collision or interrupt qualification.'
     original_heads = heads.copy()
     decoder = Disassembler(MPU(memory=base))
-    pc = 0xa8dc
-    while pc < 0xb9b9:
-        original_heads.add(pc)
-        pc += decoder.instruction_at(pc)[0]
-    assert pc == 0xb9b9
+    for pc, stop in ((0xa000,0xa410),(0xa41f,0xb9b9)):
+        while pc < stop:
+            original_heads.add(pc)
+            pc += decoder.instruction_at(pc)[0]
+        assert pc == stop
     class Isolated(bytearray):
         def __getitem__(self, key):
             if isinstance(key, int):
