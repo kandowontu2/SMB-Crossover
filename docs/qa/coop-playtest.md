@@ -4,6 +4,8 @@ These controls apply to the private MMC5 co-op candidate. The Downloads nightly 
 
 ## Partner and death playtest
 
+**P2 block hits** now use the side of the head that touched the block. Try jumping with only one shoulder under the first coin block in 1-1. The [Mesen checks](coop-ceiling-gate.json) confirmed the block at X 256 bumps from either side.
+
 The [co-op lives screen](coop-card-gate.json) shows P1 on the left and P2 on the right. Each counter includes the current life. P1 keeps the original lives portrait. P2 uses the gameplay sprite, so matching characters can differ in size or color. The name above the score still belongs to P1.
 
 **Rygar on controller 2** can hold Down and tap B to throw the Diskarmor seven pixels lower. Rygar uses the short collision box while crouching and the tall one while standing, even before a mushroom. The [checks](coop-discfast-gate.json) cover both directions with Leonardo leading in Mesen and simulated enemy contact on terrain and a lift. The [latest replay checks](coop-postail-gate.json) recorded seven lag frames standing and eight crouching, down from eight and nine on the previous build.
