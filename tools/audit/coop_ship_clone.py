@@ -254,3 +254,127 @@ def qualify(image, save=False):
     if save:
         (QA/'coop-shipclone-source.json').write_text(json.dumps(result, indent=2)+'\n')
     return result
+
+
+def probe(image):
+    """Disposable two-Vic bank-switch check. Only the Vic route is valid."""
+    from coop_expansion import call
+    from coop_ship_fraction import CHR, PAGES
+    assert H(image) == PARENT
+    data = bytearray(image)
+    offset = at(75, 0xa000)
+    data[offset:offset+SIZE] = fold(image[offset:offset+SIZE])
+    start = CHR+PAGES[5]*1024
+    fire = data[start+0x8b:start+0xb6]
+    source = """
+ldx #$07
+save:
+lda $00,x
+pha
+dex
+bpl @save
+lda $7da1
+pha
+lda #$0d
+sta $7da1
+sta $5116
+lda $5da6
+bmi @active
+""" + call(0xcb, HOST, False) + """
+lda $c000
+cmp #$ad
+bne @failure
+lda #$00
+tax
+clear:
+sta $dc00,x
+sta $dd00,x
+sta $de00,x
+sta $df00,x
+inx
+bne @clear
+lda #$01
+sta $dde8
+""" + call(13, 0xa15f, False) + """
+lda #$a5
+sta $5da6
+active:
+lda $dd
+sta $dde3
+sta $5da0
+lda $071f
+cmp $5db7
+beq @still
+inc $5d9d
+still:
+lda $5d9d
+sta $dd40
+lda $5d9e
+sta $dd00
+""" + call(13, 0xa18e, False) + call(13, 0xa000, False) + """
+lda $ddd8
+sta $5da7
+lda $dd40
+sta $5d9d
+lda $dd00
+sta $5d9e
+failure:
+pla
+sta $7da1
+sta $5116
+ldx #$00
+restore:
+pla
+sta $00,x
+inx
+cpx #$08
+bne @restore
+ldy $076b
+.hex """ + fire.hex() + """
+lda #$00
+sta $5da2
+sec
+rts
+"""
+    code = assemble(source, 0xb400)
+    assert len(code) <= 271
+    data[start:start+len(code)] = code
+    return bytes(data)
+
+
+def native(image):
+    import coop_mini_walk as mini
+    from coop_ship_fraction import read
+    from unittest.mock import patch
+    import coop_ship_motion as flight
+    original = mini.observe
+    def observe(*args, transform, **kw):
+        def track(text, marker):
+            old = 'r(0x6dac),r(0x6dad)'
+            script = transform(text, marker)
+            assert old in script
+            script = script.replace(' emu.setInput(pad,1,1)', """
+ pad.b=n>=89 and n<96
+ pad.right=pad.right or (n>=92 and n<106)
+ emu.setInput(pad,1,1)""")
+            return script.replace(old, old+',r(0x6da6),r(0x6da7)')
+        return original(*args, transform=track, **kw)
+    candidate = probe(image)
+    with patch.object(mini, 'observe', observe):
+        flight.observe(candidate, 0, 'clone')
+    report = read('shipmotion-clone0')
+    assert report['candidate_SHA256'] == H(candidate)
+    rows = report['checks']['motion']
+    assert len(rows) == 78 and all(r[-2] == 165 and r[7] == 0 for r in rows)
+    edge = next(k for k, row in enumerate(rows) if row[2]&64)
+    assert all(row[-1] == int(k >= edge) for k, row in enumerate(rows))
+    moving = [row for row in rows[edge:] if row[2]&1]
+    print('Speed purchase', edge, 'P2 movement', [r[5] for r in moving])
+    assert all(row[5]-row[3] == 16 and row[6]-row[4] == 40 for row in rows[:edge])
+    assert len(moving) == 14
+    assert [r[5]-rows[edge][5] for r in moving] == [k*3//2 for k in range(1,15)]
+    report['scope'] = ('Temporary two-Vic route only. Capsule seeded at entry. Controller 2 buys '
+                       'speed on B. No natural pickup, terrain, full arsenal or release qualification.')
+    report['purchase'] = dict(update=rows[edge][0], right_ticks=len(moving),
+                              displacement=moving[-1][5]-rows[edge][5], lead_speed=0)
+    (QA/'coop-shipmotion-clone0.json').write_text(json.dumps(report, indent=1)+'\n')
