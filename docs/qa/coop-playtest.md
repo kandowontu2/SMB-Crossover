@@ -38,7 +38,9 @@ Open `build/coop-physics/SMB-Crossover-2P-Physics-MMC5.nes`. Press Start on cont
 
 **P2 can buy Speed Up with B.** Have Mario hit the first mushroom block in 1-1 and fly through the mushroom once it emerges. Press B to spend it. The [four ship tests](coop-shiplink-gate.json) measured 21 pixels in 14 updates after purchase. P1 stayed small.
 
-**P2 Vic Viper** uses his native weapon slots. Save pickups before pressing B to select Missile (2), Double (3), Laser (4), Option (5) or Shield (6). The [weapon checks](coop-vic-weapons-openings.json) started each test with a meter selection and verified that P1 kept the base weapon. Shield charges are recorded, but damage protection is unfinished. P2 still lacks a visible bar and enemy capsule drops. The other three ships still use generic shots as P2.
+**P2 Vic Viper** uses his native weapon slots. Save pickups before pressing B to select Missile (2), Double (3), Laser (4), Option (5) or Shield (6). The [weapon checks](coop-vic-weapons-openings.json) started each test with a meter selection and verified that P1 kept the base weapon.
+
+**Shield** starts with five charges. In the [first Goomba test](coop-vic-shield-gate.json), P2 spent one charge and kept flying. The same collision without Shield killed P2. The test supplied the meter selection before purchase. Terrain and projectile protection still need work. P2 lacks a visible bar and enemy capsule drops. The other three ships still use generic shots as P2.
 
 The [sprite checks](coop-vic-fire-gate.json) inspect the first projectile tile in sprite memory. Busy frames can skip the partner redraw, especially with two ships. These checks do not measure the final pixels after the NES sprite limit.
 
