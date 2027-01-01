@@ -171,7 +171,7 @@ def compose(parent):
     assert len(code)==len(OLD)==END-START and parent[p:p+len(OLD)]==OLD
     return parent[:p]+code+parent[p+len(OLD):]
 
-def check(parent,image):
+def check(parent,image,*,ship=False):
     from coop_giant_mixed import MixedBus
     from coop_mario_kernel import MPU
     from itertools import product
@@ -193,6 +193,8 @@ def check(parent,image):
         assert c.pc==0x7fff and c.sp==0xdf and m.maps[1]==131
         return bytes(m[0x4af:0x4af+m[0x4ae]])
     old,new=mount(parent),mount(image)
+    if ship:
+        old[0x6002]=new[0x6002]=18
     count=0
     tail=bytes.fromhex('206d020102206206240000010203')
     for a,prefix,mode in product((2,19,80,81,82,83,84,95),(
@@ -211,8 +213,8 @@ def check(parent,image):
         new[0x4ae]=0
         expected=b''
         for a in order:
-            expected+=bytes.fromhex('2034020102')+bytes.fromhex(
-                '202206240000010203' if a==2 else '206206240405060708')
+            expected+=bytes.fromhex('201c020102' if ship else '2034020102')+bytes.fromhex(
+                ('201206240000010203' if ship else '202206240000010203') if a==2 else '206206240405060708')
             actual=run(new,a)
             assert actual==expected,(a,actual.hex(),expected.hex())
     return dict(solo=count,paired_orders=2)

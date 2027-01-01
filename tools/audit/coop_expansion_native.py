@@ -88,6 +88,9 @@ def route(text,lead,partner,meta,stage=False):
             part=part.replace('r(0x6d9d)', 'r(0x6d9d)+r(0x71f)+256*r(0x71d)')
             from coop_fleet import verify_exchange
             text=verify_exchange(text[:start]+part+text[stop:])
+    elif raw==18 and not stage:
+        # P1 parks every partner here, including non-flying partners.
+        text=text.replace('r(0x5d9d),r(0x5d9e)','r(0x6d9d),r(0x6d9e)')
     if quick:
         from coop_quick_isolation import observe
         text=observe(text,same)

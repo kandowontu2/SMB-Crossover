@@ -4,7 +4,9 @@ These controls apply to the private MMC5 co-op candidate. The Downloads nightly 
 
 ## Partner and death playtest
 
-**Character meters** now have room beside the two scores. Zelda II Link shows the selected spell and experience above HP and MP. Sypha shows health and hearts above the weapon name. The [14 opening checks](coop-meterrows-gate.json) used Mini Mario as P2. These meter positions apply to solo play inside the private build as well. Ship bars and separate P2 ability meters still need work. Rogue Dawn’s energy and Mega Man’s starting weapon were absent in the opening checks.
+**Character meters** now have room beside the two scores. Zelda II Link shows the selected spell and experience above HP and MP. Sypha shows health and hearts above the weapon name. The [14 opening checks](coop-meterrows-gate.json) used Mini Mario as P2. These meter positions apply to solo play inside the private build as well. Separate P2 ability meters still need work. Rogue Dawn’s energy and Mega Man’s starting weapon were absent in the opening checks.
+
+**Ship leads** put the score and coin count next to P1’s name. The [four ship openings](coop-shipheader-gate.json) keep the full second row for the upgrade bar. The Parodius ships use SPD for speed to preserve the alphabet for both players. Two Vic Vipers can fire together. P2 still lacks the full upgrade system.
 
 **P2 Mini Mario** keeps his small collision box after a mushroom. The [stock 1-1 route](coop-progress-mini-stock.json) checks the next block from below. A [separate test layout](coop-progress-mini-height.json) puts a flower in reach and checks two simultaneous shots while P1 stays small.
 
